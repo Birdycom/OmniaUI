@@ -63,6 +63,16 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/components/shot-grid.html",
   "apps/site/src/content/ui/components/sortable-list.html",
   "apps/site/src/content/ui/components/stat-card.html",
+  "apps/site/src/content/ui/components/step-list.html",
+  "apps/site/src/content/ui/components/table-actions.html",
+  "apps/site/src/content/ui/components/table-compact.html",
+  "apps/site/src/content/ui/components/tabs.html",
+  "apps/site/src/content/ui/components/theme-switch.html",
+  "apps/site/src/content/ui/components/time-input.html",
+  "apps/site/src/content/ui/components/titlebar.html",
+  "apps/site/src/content/ui/components/toast.html",
+  "apps/site/src/content/ui/components/upgrade-banner.html",
+  "apps/site/src/content/ui/starter-kits.html",
 ];
 
 // style="…", style='…', style={…} (JSX), :style="…" and v-bind:style="…" (Vue) as an attribute.

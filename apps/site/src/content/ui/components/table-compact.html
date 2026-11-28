@@ -12,7 +12,7 @@
         <p class="oc-section-header__desc">Plain HTML and CSS; each example shows its markup in the HTML tab.</p></div>
         <div class="oc-section-content"><h3 class="oc-section-content__title">Inside a card <span class="oc-badge-version">v0.17.0</span></h3><p class="oc-section-content__desc">Numbers use <code>data-numeric</code> from the table component. The <code>tfoot</code> row becomes a bold total. Snippet: <code>packages/ui/snippets/table-compact.html</code>.</p>
           <oc-demo title="Compact table in a card">
-<div class="oc-card" style="max-width:28rem;width:100%">
+<div class="oc-card w-full max-w-md">
   <div class="oc-card-header"><h3 class="oc-card-title">Materials</h3></div>
   <div class="oc-table-compact">
     <table class="oc-table">
@@ -43,7 +43,7 @@ const rows = [
 
 export function Example() {
   return (
-    &lt;Card style={{ maxWidth: "28rem", width: "100%" }}&gt;
+    &lt;Card className="w-full max-w-md"&gt;
       &lt;CardHeader&gt;&lt;CardTitle&gt;Materials&lt;/CardTitle&gt;&lt;/CardHeader&gt;
       &lt;TableCompact columns={columns} rows={rows} footer={{ item: "Total", price: "€ 1,325.00" }} footerSpan={2} /&gt;
     &lt;/Card&gt;
@@ -66,7 +66,7 @@ const rows = [
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcCard title="Materials" style="max-width:28rem;width:100%"&gt;
+  &lt;OcCard title="Materials" class="w-full max-w-md"&gt;
     &lt;OcTableCompact :columns="columns" :rows="rows" :footer="{ item: 'Total', price: '€ 1,325.00' }" :footer-span="2"&gt;
       &lt;template #cell="{ row, column }"&gt;
         &lt;template v-if="column.key === 'item'"&gt;{{ row.item }} &lt;span v-if="row.note" class="oc-table-compact-muted"&gt;{{ row.note }}&lt;/span&gt;&lt;/template&gt;
@@ -79,7 +79,7 @@ const rows = [
     // An HtmlString cell renders as markup: the muted note after the item.
     $worktop = new Illuminate\Support\HtmlString('Oak worktop &lt;span class="oc-table-compact-muted"&gt;(3 m)&lt;/span&gt;');
 @endphp
-&lt;x-oc::card title="Materials" style="max-width:28rem;width:100%"&gt;
+&lt;x-oc::card title="Materials" class="w-full max-w-md"&gt;
     &lt;x-oc::table-compact
         :columns="['item' =&gt; 'Item', 'qty' =&gt; ['label' =&gt; 'Qty', 'numeric' =&gt; true], 'price' =&gt; ['label' =&gt; 'Price', 'numeric' =&gt; true]]"
         :rows="[
@@ -136,7 +136,7 @@ class MaterialsTable extends Component
 
 {{-- resources/views/livewire/materials-table.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::card title="Materials" style="max-width:28rem;width:100%"&gt;
+    &lt;x-oc::card title="Materials" class="w-full max-w-md"&gt;
         {{-- footer-span="2": "Total" spans the Item and Qty columns --}}
         &lt;x-oc::table-compact
             :columns="['item' =&gt; 'Item', 'qty' =&gt; ['label' =&gt; 'Qty', 'numeric' =&gt; true], 'price' =&gt; ['label' =&gt; 'Price', 'numeric' =&gt; true]]"
@@ -151,7 +151,7 @@ class MaterialsTable extends Component
           <h3 id="bordered-plain">Bordered and plain</h3>
           <p class="desc"><code>--bordered</code> gives the table its own frame when it is not inside a card. <code>--plain</code> removes stripes and the header background for very dense lists. A cell with <code>data-wrap</code> may wrap; all others stay on one line.</p>
           <oc-demo title="Bordered and plain">
-<div style="display:grid;gap:1rem;width:100%;max-width:28rem">
+<div class="gap-1 grid w-full max-w-md">
   <div class="oc-table-compact oc-table-compact--bordered">
     <table class="oc-table">
       <thead><tr><th>Date</th><th data-wrap="">Note</th></tr></thead>
@@ -169,7 +169,7 @@ class MaterialsTable extends Component
 
 export function Example() {
   return (
-    &lt;div style={{ display: "grid", gap: "1rem", width: "100%", maxWidth: "28rem" }}&gt;
+    &lt;div className="gap-1 grid w-full max-w-md"&gt;
       &lt;TableCompact
         bordered
         columns={[{ key: "date", label: "Date" }, { key: "note", label: "Note", wrap: true }]}
@@ -188,7 +188,7 @@ import { OcTableCompact } from '@birdycom/omniaui-vue'
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style="display:grid;gap:1rem;width:100%;max-width:28rem"&gt;
+  &lt;div class="gap-1 grid w-full max-w-md"&gt;
     &lt;OcTableCompact
       bordered
       :columns="[{ key: 'date', label: 'Date' }, { key: 'note', label: 'Note', wrap: true }]"
@@ -201,7 +201,7 @@ import { OcTableCompact } from '@birdycom/omniaui-vue'
     /&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;div style="display:grid;gap:1rem;width:100%;max-width:28rem"&gt;
+<oc-code lang="blade">&lt;div class="gap-1 grid w-full max-w-md"&gt;
     &lt;x-oc::table-compact bordered
         :columns="['date' =&gt; 'Date', 'note' =&gt; ['label' =&gt; 'Note', 'wrap' =&gt; true]]"
         :rows="[['date' =&gt; '2 Oct', 'note' =&gt; 'Measured the room and agreed on the layout.'], ['date' =&gt; '9 Oct', 'note' =&gt; 'Quote sent.']]"
@@ -226,7 +226,7 @@ class ProjectNotes extends Component
 }
 
 {{-- resources/views/livewire/project-notes.blade.php --}}
-&lt;div style="display:grid;gap:1rem;width:100%;max-width:28rem"&gt;
+&lt;div class="gap-1 grid w-full max-w-md"&gt;
     &lt;x-oc::table-compact bordered
         :columns="['date' =&gt; 'Date', 'note' =&gt; ['label' =&gt; 'Note', 'wrap' =&gt; true]]"
         :rows="[['date' =&gt; '2 Oct', 'note' =&gt; 'Measured the room and agreed on the layout.'], ['date' =&gt; '9 Oct', 'note' =&gt; 'Quote sent.']]"
