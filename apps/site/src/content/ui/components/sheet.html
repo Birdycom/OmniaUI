@@ -121,7 +121,7 @@ class TableDesign extends Component
           <h3 class="oc-section-content__title mt-2" id="sides">Sides</h3>
           <p class="oc-section-content__desc">Open each one: the panel slides in from its edge and slides back out when it closes (Esc, the cross, Done or a click on the backdrop), while the backdrop fades. <code>--left</code>, <code>--top</code> and <code>--bottom</code> pick the edge; the default is the right.</p>
           <oc-demo title="Sheet - sides">
-<div style="display:flex;flex-wrap:wrap;gap:.75rem">
+<div class="gap-0.7 flex flex-wrap">
 <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-left">From the left</button>
 <dialog class="oc-sheet oc-sheet--left" id="oc-sheet-left" closedby="any" aria-labelledby="oc-sheet-left-title">
   <div class="oc-sheet-content">
@@ -130,7 +130,7 @@ class TableDesign extends Component
       <h2 class="oc-sheet-title" id="oc-sheet-left-title">Menu</h2>
       <p class="oc-sheet-description">A navigation panel on the start side.</p>
     </div>
-    <div class="oc-sheet-body"><p style="margin:0">Customer 1 · info@company1.example</p></div>
+    <div class="oc-sheet-body"><p class="m-0">Customer 1 · info@company1.example</p></div>
     <div class="oc-sheet-footer">
       <button class="oc-btn" type="button" command="close" commandfor="oc-sheet-left">Done</button>
     </div>
@@ -144,7 +144,7 @@ class TableDesign extends Component
       <h2 class="oc-sheet-title" id="oc-sheet-top-title">Search</h2>
       <p class="oc-sheet-description">A panel that drops down from the top.</p>
     </div>
-    <div class="oc-sheet-body"><p style="margin:0">Customer 1 · info@company1.example</p></div>
+    <div class="oc-sheet-body"><p class="m-0">Customer 1 · info@company1.example</p></div>
     <div class="oc-sheet-footer">
       <button class="oc-btn" type="button" command="close" commandfor="oc-sheet-top">Done</button>
     </div>
@@ -158,7 +158,7 @@ class TableDesign extends Component
       <h2 class="oc-sheet-title" id="oc-sheet-bottom-title">Share</h2>
       <p class="oc-sheet-description">A bottom sheet, as on a phone.</p>
     </div>
-    <div class="oc-sheet-body"><p style="margin:0">Customer 1 · info@company1.example</p></div>
+    <div class="oc-sheet-body"><p class="m-0">Customer 1 · info@company1.example</p></div>
     <div class="oc-sheet-footer">
       <button class="oc-btn" type="button" command="close" commandfor="oc-sheet-bottom">Done</button>
     </div>
@@ -170,7 +170,7 @@ class TableDesign extends Component
 &lt;Button variant="outline" onClick={() =&gt; setSide("bottom")}&gt;From the bottom&lt;/Button&gt;
 
 &lt;Sheet side="left" open={side === "left"} onOpenChange={(o) =&gt; setSide(o ? "left" : null)} title="Menu" description="A navigation panel on the start side." footer={&lt;ModalClose&gt;Done&lt;/ModalClose&gt;}&gt;
-  &lt;p style={{ margin: 0 }}&gt;Customer 1 · info@company1.example&lt;/p&gt;
+  &lt;p className="m-0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
 &lt;/Sheet&gt;
 &lt;Sheet side="top" open={side === "top"} onOpenChange={(o) =&gt; setSide(o ? "top" : null)} title="Search" description="A panel that drops down from the top." footer={&lt;ModalClose&gt;Done&lt;/ModalClose&gt;}&gt;…&lt;/Sheet&gt;
 &lt;Sheet side="bottom" open={side === "bottom"} onOpenChange={(o) =&gt; setSide(o ? "bottom" : null)} title="Share" description="A bottom sheet, as on a phone." footer={&lt;ModalClose&gt;Done&lt;/ModalClose&gt;}&gt;…&lt;/Sheet&gt;</oc-code>
@@ -179,14 +179,14 @@ class TableDesign extends Component
 &lt;OcButton variant="outline" @click="bottom = true"&gt;From the bottom&lt;/OcButton&gt;
 
 &lt;OcSheet v-model:open="left" side="left" title="Menu" description="A navigation panel on the start side."&gt;
-  &lt;p style="margin: 0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
+  &lt;p class="m-0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
   &lt;template #footer="{ close }"&gt;&lt;OcButton @click="close"&gt;Done&lt;/OcButton&gt;&lt;/template&gt;
 &lt;/OcSheet&gt;
 &lt;OcSheet v-model:open="top" side="top" title="Search" description="A panel that drops down from the top."&gt;…&lt;/OcSheet&gt;
 &lt;OcSheet v-model:open="bottom" side="bottom" title="Share" description="A bottom sheet, as on a phone."&gt;…&lt;/OcSheet&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::sheet id="sheet-left" side="left" title="Menu" description="A navigation panel on the start side."&gt;
     &lt;x-slot:trigger&gt;&lt;button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="sheet-left"&gt;From the left&lt;/button&gt;&lt;/x-slot:trigger&gt;
-    &lt;p style="margin:0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
+    &lt;p class="m-0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
     &lt;x-slot:footer&gt;&lt;button class="oc-btn" type="button" command="close" commandfor="sheet-left"&gt;Done&lt;/button&gt;&lt;/x-slot:footer&gt;
 &lt;/x-oc::sheet&gt;
 &lt;x-oc::sheet id="sheet-top" side="top" title="Search" description="A panel that drops down from the top."&gt;…&lt;/x-oc::sheet&gt;
@@ -209,20 +209,20 @@ class SheetSides extends Component
 }
 
 {{-- resources/views/livewire/sheet-sides.blade.php --}}
-&lt;div style="display:flex;flex-wrap:wrap;gap:.75rem"&gt;
+&lt;div class="gap-0.7 flex flex-wrap"&gt;
     &lt;button class="oc-btn oc-btn--outline" type="button" wire:click="openOcModal('left')"&gt;From the left&lt;/button&gt;
     &lt;button class="oc-btn oc-btn--outline" type="button" wire:click="openOcModal('top')"&gt;From the top&lt;/button&gt;
     &lt;button class="oc-btn oc-btn--outline" type="button" wire:click="openOcModal('bottom')"&gt;From the bottom&lt;/button&gt;
 
     &lt;x-oc::wire.sheet name="left" side="left" title="Menu" description="A navigation panel on the start side."&gt;
-        &lt;p style="margin:0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
+        &lt;p class="m-0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
         &lt;x-slot:footer&gt;&lt;button class="oc-btn" type="button" x-on:click="open = false"&gt;Done&lt;/button&gt;&lt;/x-slot:footer&gt;
     &lt;/x-oc::wire.sheet&gt;
     &lt;x-oc::wire.sheet name="top" side="top" title="Search" description="A panel that drops down from the top."&gt;
-        &lt;p style="margin:0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
+        &lt;p class="m-0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
     &lt;/x-oc::wire.sheet&gt;
     &lt;x-oc::wire.sheet name="bottom" side="bottom" title="Share" description="A bottom sheet, as on a phone."&gt;
-        &lt;p style="margin:0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
+        &lt;p class="m-0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
     &lt;/x-oc::wire.sheet&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
@@ -230,8 +230,8 @@ class SheetSides extends Component
           <h3 class="oc-section-content__title mt-2" id="glass">Glass, inset and a footer panel <span class="oc-badge-version">v0.16.0</span></h3>
           <p class="oc-section-content__desc">For a menu over a live view (a map, a game, a dashboard). <code>--glass</code>: the panel lets the page show through, blurred, and the scrim behind it is light and not blurred, so the rest of the page stays visible. Without <code>backdrop-filter</code> the panel is nearly opaque, and with "reduce transparency" switched on in the system it is opaque. <code>--inset</code>: on a phone a strip of the page stays free beside the panel, so you still see where you are and can tap there to close. <code>.oc-sheet-footer--panel</code>: the footer holds content (a brand line, a version) on its own background and stays at the bottom while the body scrolls. The sections inside are <a href="collapsible.html#plain">plain collapsibles</a>. The preview shows the panel standing open over a busy view (the <a href="glass.html">glass stage</a>), so you see the page blur through it; the button opens the real sheet over this page. Try the width buttons of the demo and close it with a click beside the panel.</p>
           <oc-demo title="Sheet - glass, inset, footer panel">
-<div style="display:grid;gap:1rem;inline-size:100%">
-<button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-glass" style="justify-self:start">Open the glass menu</button>
+<div class="gap-1 grid inline-size-full">
+<button class="oc-btn oc-btn--outline justify-self-start" type="button" command="show-modal" commandfor="oc-sheet-glass">Open the glass menu</button>
 <div class="oc-glass-stage oc-glass-stage--landscape" style="position:relative;inline-size:100%;block-size:22rem;border-radius:var(--oc-radius-lg, 0.75rem)">
   <dialog class="oc-sheet oc-sheet--left oc-sheet--glass" open aria-labelledby="oc-sheet-glass-preview-title" style="position:absolute;inset:0 auto 0 0;inline-size:min(18rem, calc(100% - 3.25rem))">
     <div class="oc-sheet-content">
@@ -365,7 +365,7 @@ class GameMenu extends Component
           <h3 class="oc-section-content__title mt-2" id="floating">Floating, rounded and a centered bottom sheet <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc"><code>floating</code> (<code>.oc-sheet--floating</code>): the panel floats free of the edge, with a margin on every side (<code>--oc-sheet-margin</code>, 0.75rem), all corners rounded (<code>--oc-radius-xl</code>) and a border all around. That is not <code>inset</code>, which keeps a strip of the page free on a phone. <code>rounded</code> (<code>.oc-sheet--rounded</code>) only rounds the corners that face the page. A bottom sheet is no longer as wide as a tablet or desktop screen: from 48rem it is centered with <code>--oc-sheet-max</code> (40rem); phones keep the full width.</p>
           <oc-demo title="Sheet - floating and centered bottom sheet">
-<div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+<div class="gap-0.5 flex flex-wrap">
   <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-float">Open the floating panel</button>
   <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-share">Open the bottom sheet</button>
 </div>
@@ -395,7 +395,7 @@ class GameMenu extends Component
     </div>
   </div>
 </dialog>
-<oc-code lang="html">&lt;div style="display:flex;flex-wrap:wrap;gap:0.5rem"&gt;
+<oc-code lang="html">&lt;div class="gap-0.5 flex flex-wrap"&gt;
   &lt;button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-float"&gt;Open the floating panel&lt;/button&gt;
   &lt;button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-share"&gt;Open the bottom sheet&lt;/button&gt;
 &lt;/div&gt;

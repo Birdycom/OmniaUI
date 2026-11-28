@@ -57,6 +57,12 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/components/network-graph.html",
   "apps/site/src/content/ui/components/page-header.html",
   "apps/site/src/content/ui/components/password-requirements.html",
+  "apps/site/src/content/ui/components/resizable.html",
+  "apps/site/src/content/ui/components/result.html",
+  "apps/site/src/content/ui/components/severity-card.html",
+  "apps/site/src/content/ui/components/shot-grid.html",
+  "apps/site/src/content/ui/components/sortable-list.html",
+  "apps/site/src/content/ui/components/stat-card.html",
 ];
 
 // style="…", style='…', style={…} (JSX), :style="…" and v-bind:style="…" (Vue) as an attribute.
