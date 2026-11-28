@@ -13,7 +13,7 @@
         <div class="oc-section-content">
           <h3 class="oc-section-content__title" id="demo-1">Contact form</h3>
           <oc-demo title="Form section" size="tall">
-<form style="inline-size:min(100%,44rem)" onsubmit="event.preventDefault()">
+<form class="inline-size-cap-176" onsubmit="event.preventDefault()">
 <details class="oc-form-section" name="contact" open>
   <summary class="oc-form-section__summary">
     <span class="oc-form-section__icon"><iconify-icon icon="mdi:card-account-details-outline" aria-hidden="true"></iconify-icon></span>
@@ -50,7 +50,7 @@
   </div>
 </details>
 </form>
-<oc-code lang="tsx">&lt;form style={{ inlineSize: "min(100%,44rem)" }} onSubmit={(e) =&gt; e.preventDefault()}&gt;
+<oc-code lang="tsx">&lt;form className="inline-size-cap-176" onSubmit={(e) =&gt; e.preventDefault()}&gt;
   &lt;FormSection name="contact" open title="General" hint="Name, VAT number and type"
     icon={&lt;Webicon name="mdi:card-account-details-outline" /&gt;} status={&lt;Badge variant="success"&gt;Complete&lt;/Badge&gt;}&gt;
     &lt;FormField label="Name"&gt;&lt;Input defaultValue="Company 1" /&gt;&lt;/FormField&gt;
@@ -70,7 +70,7 @@
     &lt;FormField label="Phone"&gt;&lt;Input type="tel" defaultValue="+32 012 34 56 71" /&gt;&lt;/FormField&gt;
   &lt;/FormSection&gt;
 &lt;/form&gt;</oc-code>
-<oc-code lang="vue">&lt;form style="inline-size:min(100%,44rem)" @submit.prevent&gt;
+<oc-code lang="vue">&lt;form class="inline-size-cap-176" @submit.prevent&gt;
   &lt;OcFormSection name="contact" open title="General" hint="Name, VAT number and type"&gt;
     &lt;template #icon&gt;&lt;OcWebicon name="mdi:card-account-details-outline" /&gt;&lt;/template&gt;
     &lt;template #status&gt;&lt;OcBadge variant="success"&gt;Complete&lt;/OcBadge&gt;&lt;/template&gt;
@@ -93,7 +93,7 @@
     &lt;OcFormField label="Phone" v-slot="f"&gt;&lt;OcInput :id="f.id" type="tel" model-value="+32 012 34 56 71" /&gt;&lt;/OcFormField&gt;
   &lt;/OcFormSection&gt;
 &lt;/form&gt;</oc-code>
-<oc-code lang="blade">&lt;form method="POST" action="{{ route('profile.update') }}" style="inline-size:min(100%,44rem)"&gt;
+<oc-code lang="blade">&lt;form method="POST" action="{{ route('profile.update') }}" class="inline-size-cap-176"&gt;
     @csrf
     &lt;x-oc::form-section name="contact" open title="General" hint="Name, VAT number and type" icon="mdi:card-account-details-outline"&gt;
         &lt;x-slot:status&gt;&lt;x-oc::badge variant="success"&gt;Complete&lt;/x-oc::badge&gt;&lt;/x-slot:status&gt;
@@ -171,7 +171,7 @@ class CompanyForm extends Component
 }
 
 {{-- resources/views/livewire/company-form.blade.php --}}
-&lt;form wire:submit="save" style="inline-size:min(100%,44rem)"&gt;
+&lt;form wire:submit="save" class="inline-size-cap-176"&gt;
     @foreach (['general' =&gt; ['General', 'Name, VAT number and type', 'mdi:card-account-details-outline'], 'address' =&gt; ['Address', 'Invoice and delivery address', 'mdi:map-marker-outline'], 'contact' =&gt; ['Contact', 'E-mail and phone', 'mdi:email-outline']] as $key =&gt; [$title, $hint, $icon])
         &lt;x-oc::form-section name="contact" :open="$loop-&gt;first" :title="$title" :hint="$hint" :icon="$icon"
             :invalid="$this-&gt;issues($key) ? 'error' : null" :issues="$this-&gt;issues($key) ?: null" wire:key="section-{{ $key }}"&gt;
@@ -189,7 +189,7 @@ class CompanyForm extends Component
           <h3 class="oc-section-content__title mt-2" id="issues">Errors and warnings from your own checks <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">The red edge above comes from the browser (<code>:user-invalid</code>, <code>aria-invalid</code>). When your app checks more (a step without a location, a photo that is too big), set <code>data-issue="error"</code> or <code>"warning"</code> on the section: the edge and the icon take that color, also while the section is closed, so a problem is never hidden. <code>.oc-form-section__count</code> puts the number in the header. React and Vue: <code>invalid</code> and <code>issues</code>; Blade: <code>invalid</code> and <code>:issues</code>. <code>data-issue</code> also works on <code>.oc-card</code>.</p>
           <oc-demo title="Form section - errors and warnings" size="tall">
-<div style="inline-size:min(100%,44rem)">
+<div class="inline-size-cap-176">
 <details class="oc-form-section" name="step" data-issue="error">
   <summary class="oc-form-section__summary">
     <span class="oc-form-section__icon"><iconify-icon icon="mdi:map-marker-outline" aria-hidden="true"></iconify-icon></span>
@@ -208,7 +208,7 @@ class CompanyForm extends Component
     <span class="oc-form-section__status"><span class="oc-form-section__count" role="img" aria-label="1 warning">1</span></span>
   </summary>
   <div class="oc-form-section__body">
-    <p class="oc-form-section__wide" style="margin:0">The photo is wider than 4000 pixels; it will be made smaller when you save.</p>
+    <p class="oc-form-section__wide m-0">The photo is wider than 4000 pixels; it will be made smaller when you save.</p>
   </div>
 </details>
 <details class="oc-form-section" name="step">
@@ -222,7 +222,7 @@ class CompanyForm extends Component
   </div>
 </details>
 </div>
-<oc-code lang="html">&lt;div style="inline-size:min(100%,44rem)"&gt;
+<oc-code lang="html">&lt;div class="inline-size-cap-176"&gt;
 &lt;details class="oc-form-section" name="step" data-issue="error"&gt;
   &lt;summary class="oc-form-section__summary"&gt;
     &lt;span class="oc-form-section__icon"&gt;&lt;iconify-icon icon="mdi:map-marker-outline" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/span&gt;
@@ -241,7 +241,7 @@ class CompanyForm extends Component
     &lt;span class="oc-form-section__status"&gt;&lt;span class="oc-form-section__count" role="img" aria-label="1 warning"&gt;1&lt;/span&gt;&lt;/span&gt;
   &lt;/summary&gt;
   &lt;div class="oc-form-section__body"&gt;
-    &lt;p class="oc-form-section__wide" style="margin:0"&gt;The photo is wider than 4000 pixels; it will be made smaller when you save.&lt;/p&gt;
+    &lt;p class="oc-form-section__wide m-0"&gt;The photo is wider than 4000 pixels; it will be made smaller when you save.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/details&gt;
 &lt;details class="oc-form-section" name="step"&gt;
@@ -300,7 +300,7 @@ class StepForm extends Component
 }
 
 {{-- resources/views/livewire/step-form.blade.php --}}
-&lt;div style="inline-size:min(100%,44rem)"&gt;
+&lt;div class="inline-size-cap-176"&gt;
     @php($locationErrors = collect(['latitude', 'longitude'])-&gt;filter(fn ($f) =&gt; $errors-&gt;has($f))-&gt;count())
     &lt;x-oc::form-section name="step" title="Location" hint="Where the step starts" icon="mdi:map-marker-outline"
         :invalid="$locationErrors ? 'error' : null" :issues="$locationErrors ?: null"&gt;
@@ -309,7 +309,7 @@ class StepForm extends Component
     &lt;/x-oc::form-section&gt;
     &lt;x-oc::form-section name="step" title="Photo" hint="Shown when the step opens" icon="mdi:image-outline"
         :invalid="$photoWidth &gt; 4000 ? 'warning' : null" :issues="$photoWidth &gt; 4000 ? 1 : null"&gt;
-        &lt;p class="oc-form-section__wide" style="margin:0"&gt;The photo is wider than 4000 pixels; it will be made smaller when you save.&lt;/p&gt;
+        &lt;p class="oc-form-section__wide m-0"&gt;The photo is wider than 4000 pixels; it will be made smaller when you save.&lt;/p&gt;
     &lt;/x-oc::form-section&gt;
     &lt;x-oc::form-section name="step" title="Text" hint="Title and description" icon="mdi:text"&gt;
         &lt;x-slot:status&gt;&lt;x-oc::badge variant="success"&gt;Complete&lt;/x-oc::badge&gt;&lt;/x-slot:status&gt;
@@ -322,7 +322,7 @@ class StepForm extends Component
           <h3 class="oc-section-content__title mt-2" id="dense">Dense and open from the start <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc"><code>dense</code> (<code>.oc-form-section--dense</code>) makes the header, icon and body smaller, for a long form in a side sheet or a panel. React and Vue: <code>defaultOpen</code> opens a section on the first render and leaves it to the visitor after that; Blade: <code>open</code>.</p>
           <oc-demo title="Form section - dense">
-<div style="inline-size:min(100%,36rem)">
+<div class="inline-size-cap-144">
 <details class="oc-form-section oc-form-section--dense" open>
   <summary class="oc-form-section__summary">
     <span class="oc-form-section__icon"><iconify-icon icon="mdi:map-marker-outline" aria-hidden="true"></iconify-icon></span>
@@ -345,7 +345,7 @@ class StepForm extends Component
   </div>
 </details>
 </div>
-<oc-code lang="html">&lt;div style="inline-size:min(100%,36rem)"&gt;
+<oc-code lang="html">&lt;div class="inline-size-cap-144"&gt;
 &lt;details class="oc-form-section oc-form-section--dense" open&gt;
   &lt;summary class="oc-form-section__summary"&gt;
     &lt;span class="oc-form-section__icon"&gt;&lt;iconify-icon icon="mdi:map-marker-outline" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/span&gt;
@@ -372,7 +372,7 @@ class StepForm extends Component
 
 export function Example() {
   return (
-    &lt;div style={{ inlineSize: "min(100%,36rem)" }}&gt;
+    &lt;div className="inline-size-cap-144"&gt;
       &lt;FormSection title="Address" hint="Where we deliver" icon={&lt;Webicon name="mdi:map-marker-outline" /&gt;} dense defaultOpen&gt;
         &lt;FormField label="Street"&gt;&lt;Input defaultValue="Main street 1" /&gt;&lt;/FormField&gt;
         &lt;FormField label="City"&gt;&lt;Input defaultValue="City 1" /&gt;&lt;/FormField&gt;
@@ -434,7 +434,7 @@ class CustomerSheet extends Component
           <h3 class="oc-section-content__title mt-2" id="module">Module colour <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc"><code>module</code> (<code>data-module</code>) gives the icon tile, the focus ring of the fields and a <code>variant="module"</code> badge the <a href="module-color.html">module colour</a>. A section with an error or warning keeps its red or orange tile. Inside a <code>data-module</code> wrapper every section follows without the prop.</p>
           <oc-demo title="Form section - module colour">
-<div style="inline-size:min(100%,36rem)">
+<div class="inline-size-cap-144">
 <details class="oc-form-section" data-module="teal" open>
   <summary class="oc-form-section__summary">
     <span class="oc-form-section__icon"><iconify-icon icon="mdi:truck-outline" aria-hidden="true"></iconify-icon></span>

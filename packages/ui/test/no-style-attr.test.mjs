@@ -35,6 +35,13 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/components/code-plate.html",
   "apps/site/src/content/ui/components/collapsible.html",
   "apps/site/src/content/ui/components/command.html",
+  "apps/site/src/content/ui/components/date-field.html",
+  "apps/site/src/content/ui/components/date-picker.html",
+  "apps/site/src/content/ui/components/definition-list.html",
+  "apps/site/src/content/ui/components/dropdown.html",
+  "apps/site/src/content/ui/components/dropdown-menu.html",
+  "apps/site/src/content/ui/components/empty-state.html",
+  "apps/site/src/content/ui/components/form-section.html",
 ];
 
 // style="…", style='…', style={…} (JSX), :style="…" and v-bind:style="…" (Vue) as an attribute.
