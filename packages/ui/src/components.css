@@ -594,6 +594,15 @@ flex-direction: column;
   overflow: visible;
 }
 
+/* 0.18.0: card padding (rem): --p-0.5 … --p-1.5 on every side, --px-1.25 / --py-1 per axis. A utility such as .p-1
+   would lose against .oc-card (the utilities load first), so the card has its own steps. */
+.oc-card--p-0\.5 { padding: 0.5rem; }
+.oc-card--p-1 { padding: 1rem; }
+.oc-card--p-1\.25 { padding: 1.25rem; }
+.oc-card--p-1\.5 { padding: 1.5rem; }
+.oc-card--px-1\.25 { padding-inline: 1.25rem; }
+.oc-card--py-1 { padding-block: 1rem; }
+
 .oc-card--sm .oc-card-header,
 .oc-card--sm .oc-card-content,
 .oc-card--sm .oc-card-footer { padding: 12px 14px; }
@@ -2778,6 +2787,8 @@ details.oc-accordion-item[open]::details-content {
   color: var(--oc-muted-foreground);
 }
 .oc-heading--sm { margin-block-end: 0.75rem; }
+/* 0.18.0: no space under the heading (it sits in a toolbar, a card header or a grid that sets the gap). */
+.oc-heading--flush { margin: 0; }
 .oc-heading--sm .oc-heading-title { font-size: 1rem; font-weight: 500; }
 
 /* ---- Back link (outline button that names its destination) ---- */
@@ -3806,6 +3817,10 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 /* 0.18.0: with a content width to start from, so the parent does not collapse in a table cell or a fit-content box */
 :where(*:has(> .oc-otp--fit)) { container-type: inline-size; contain-intrinsic-inline-size: var(--oc-otp-block-size, 18rem); }
 .oc-otp.oc-otp--fit { font-size: min(1.5rem, calc(100cqi / (var(--oc-otp-length) * 1.75))); }
+/* 0.18.0: the number of cells as a class (match the input's maxlength): --len-4, --len-6 (default), --len-8. */
+.oc-otp--len-4 { --oc-otp-length: 4; }
+.oc-otp--len-6 { --oc-otp-length: 6; }
+.oc-otp--len-8 { --oc-otp-length: 8; }
 /* --group (0.17.0): a darker divider after every --oc-otp-group cells (default 4: "ABCD EFGH"), so a long code reads
    in parts. Still one input: paste, autofill and the caret work as before. */
 .oc-otp.oc-otp--group {
