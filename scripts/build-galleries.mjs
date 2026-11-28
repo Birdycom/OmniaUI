@@ -109,7 +109,7 @@ function thumbnail(name) {
   return `<span class="gx-shot${dark ? " gx-shot--themed" : ""}">${tag(`${name}.jpg`, "gx-light")}${dark}</span>`;
 }
 
-const tone = (t) => `--c: var(--color-${t}-60); --ci: light-dark(var(--color-${t}-60), var(--color-${t}-20))`;
+const tone = (t) => `gx-tone--${t}`;
 
 const CSS = `
     .gx-hero { display: grid; gap: 1.25rem; }
@@ -290,13 +290,13 @@ for (const [kind, k] of Object.entries(KINDS)) {
     const footer = cli ? `omniaui add ${cli}` : p.pro === "all" ? "OmniaUI Pro" : p.guide ? "Guide" : "";
     // Every card says how to get it: a command that works in every flavour, OmniaUI Pro, or Guide. Never an empty footer.
     if (!footer) throw new Error(`[galleries] ${kind}/${p.name}.html: no "omniaui add" name (no snippet in packages/${kind === "blocks" ? "blocks/blocks" : "ui/snippets"}), not Pro and not a guide (meta "kind": "guide")`);
-    return `<a class="gx-card" href="${kind}/${p.name}.html" style="${tone(t)}">${kind === "blocks" ? thumbnail(p.name) : ""}<div class="gx-head"><b>${esc(p.title)}</b>${fresh}${badge}</div><span>${p.desc}</span><small${cli ? ` class="oc-tooltip" data-tooltip="${footer}"` : ""}><i>${footer}</i>${p.demos ? `<em>${p.demos} ${p.demos === 1 ? "demo" : "demos"}</em>` : ""}</small></a>`;
+    return `<a class="gx-card ${tone(t)}" href="${kind}/${p.name}.html">${kind === "blocks" ? thumbnail(p.name) : ""}<div class="gx-head"><b>${esc(p.title)}</b>${fresh}${badge}</div><span>${p.desc}</span><small${cli ? ` class="oc-tooltip" data-tooltip="${footer}"` : ""}><i>${footer}</i>${p.demos ? `<em>${p.demos} ${p.demos === 1 ? "demo" : "demos"}</em>` : ""}</small></a>`;
   };
   const single = kind === "blocks" ? "block" : "component";
   const body = `<section class="oc-hero gx-hero" id="overview" data-oc-no-compat>
         ${k.hero}
         <ul class="gx-stats"><li><b>${counts.total}</b>${kind}</li><li><b>${counts.free}</b>free</li><li><b>${counts.pro}</b>Pro</li>${freshCount ? `<li><b>${freshCount}</b>new in v${newest}</li>` : ""}${updatedCount ? `<li><b>${updatedCount}</b>updated in v${newest}</li>` : ""}<li><b>${groups.length}</b>categories</li><li><b>4</b>flavours: HTML, React, Vue, Blade (Livewire uses Blade)</li>${guidePages ? `<li><b>${guidePages}</b>guides</li>` : ""}</ul>
-        <nav class="gx-jump" aria-label="Categories">${groups.map((g) => `<a class="gx-chip" href="#${slug(g.title)}" style="${tone(g.tone)}">${esc(g.title)} <small>${g.items.length}</small></a>`).join("")}</nav>${freshPanel(kind, pages, newest)}
+        <nav class="gx-jump" aria-label="Categories">${groups.map((g) => `<a class="gx-chip ${tone(g.tone)}" href="#${slug(g.title)}">${esc(g.title)} <small>${g.items.length}</small></a>`).join("")}</nav>${freshPanel(kind, pages, newest)}
       </section>
 
       <section class="oc-docs-section" id="install">

@@ -93,7 +93,7 @@ test("a page copies all its parts (Vue breadcrumb parts, React TableActions cell
 test("gallery cards: never an empty footer, guides say Guide, a shared name gets --kind", () => {
   for (const kind of ["components", "blocks"]) {
     const html = rd(`${CONTENT}/${kind}.html`);
-    const cards = [...html.matchAll(/<a class="gx-card" href="[^"]+\/([\w-]+)\.html"[^>]*>[\s\S]*?<small[^>]*><i>([^<]*)<\/i>/g)];
+    const cards = [...html.matchAll(/<a class="gx-card[^"]*" href="[^"]+\/([\w-]+)\.html"[^>]*>[\s\S]*?<small[^>]*><i>([^<]*)<\/i>/g)];
     assert.ok(cards.length > 50, `${kind}: cards found`);
     for (const [, name, footer] of cards) {
       assert.notEqual(footer.trim(), "", `${kind}/${name}: empty footer`);

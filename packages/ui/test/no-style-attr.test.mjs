@@ -15,6 +15,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.
 export const STYLE_FREE = [
   "apps/site/src/content/ui/components/button.html",
   "packages/ui/snippets/button.html",
+  "apps/site/src/content/ui/components/kbd.html",
+  "apps/site/src/content/ui/components/breadcrumb.html",
 ];
 
 // style="…", style='…', style={…} (JSX), :style="…" and v-bind:style="…" (Vue) as an attribute.
