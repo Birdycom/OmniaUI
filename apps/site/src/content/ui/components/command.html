@@ -12,7 +12,7 @@
         <div class="oc-section-content">
           <p class="oc-section-content__desc">The look of a command palette: a search field and grouped results, with the selected row, a shortcut and a disabled item. Typing does not filter here; the wrapper component hides the items that do not match.</p>
           <oc-demo title="Command">
-<div class="oc-command" style="inline-size:min(100%, 22rem)" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+<div class="oc-command inline-size-cap-88" role="combobox" aria-expanded="true" aria-haspopup="listbox">
   <input class="oc-command-input" type="search" placeholder="Type a command or search..." aria-label="Search commands">
   <ul class="oc-command-list" role="listbox">
     <li class="oc-command-group-label" role="presentation">Suggestions</li>
@@ -100,7 +100,7 @@ class Command extends Component
           <h3 class="oc-section-content__title mt-2" id="children">Items as children <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc">Next to the <code>groups</code> / <code>items</code> data, the rows can be written as children: <code>&lt;CommandGroup&gt;</code> with <code>&lt;CommandItem&gt;</code> in React, <code>&lt;OcCommandGroup&gt;</code> / <code>&lt;OcCommandItem&gt;</code> in Vue. A row shows its own content (text, <code>&lt;strong&gt;</code>, an icon), is searched by its text (or <code>label</code>, <code>keywords</code>) and may have its own <code>onSelect</code> / <code>@select</code>. Filtering and the arrow keys and Enter work as before. The rows are read from the children as you write them (also inside fragments, <code>.map()</code> and <code>v-for</code>); a row inside your own wrapper component is not found, see <a href="#children-wrapper">Items in your own component</a>. Blade: <code>&lt;x-oc::command.group&gt;</code> and <code>&lt;x-oc::command.item&gt;</code> (markup only). A row is a flex line with a gap after a leading icon: React and Vue put the text after the icon in one <code>&lt;span&gt;</code> for you; in HTML and Blade wrap mixed text such as <code>&lt;strong&gt;New&lt;/strong&gt; invoice</code> in a <code>&lt;span&gt;</code> yourself.</p>
           <oc-demo title="Command - items as children">
-<div class="oc-command" role="combobox" aria-expanded="true" aria-haspopup="listbox" style="inline-size:min(100%, 24rem)">
+<div class="oc-command inline-size-cap-96" role="combobox" aria-expanded="true" aria-haspopup="listbox">
   <input class="oc-command-input" type="search" placeholder="Type a command or search..." aria-label="Search commands">
   <ul class="oc-command-list" role="listbox">
     <li class="oc-command-group-label" role="presentation">Invoices</li>
@@ -113,7 +113,7 @@ class Command extends Component
   </ul>
   <div class="oc-command-empty" hidden>No results found.</div>
 </div>
-<oc-code lang="html">&lt;div class="oc-command" role="combobox" aria-expanded="true" aria-haspopup="listbox" style="inline-size:min(100%, 24rem)"&gt;
+<oc-code lang="html">&lt;div class="oc-command inline-size-cap-96" role="combobox" aria-expanded="true" aria-haspopup="listbox"&gt;
   &lt;input class="oc-command-input" type="search" placeholder="Type a command or search..." aria-label="Search commands"&gt;
   &lt;ul class="oc-command-list" role="listbox"&gt;
     &lt;li class="oc-command-group-label" role="presentation"&gt;Invoices&lt;/li&gt;
@@ -130,7 +130,7 @@ class Command extends Component
 
 export function Example({ onOpen }: { onOpen: (id: string) =&gt; void }) {
   return (
-    &lt;Command style={{ maxInlineSize: "24rem" }} onSelect={(item) =&gt; onOpen(item.id)}&gt;
+    &lt;Command className="max-inline-size-sm" onSelect={(item) =&gt; onOpen(item.id)}&gt;
       &lt;CommandGroup label="Invoices"&gt;
         &lt;CommandItem value="new" shortcut="Ctrl N"&gt;&lt;strong&gt;New&lt;/strong&gt; invoice&lt;/CommandItem&gt;
         &lt;CommandItem value="list" keywords={["overview"]}&gt;All invoices&lt;/CommandItem&gt;
@@ -153,7 +153,7 @@ function open(item: { label: string; value?: string }) {
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcCommand style="max-inline-size:24rem" @select="open"&gt;
+  &lt;OcCommand class="max-inline-size-sm" @select="open"&gt;
     &lt;OcCommandGroup label="Invoices"&gt;
       &lt;OcCommandItem value="new" shortcut="Ctrl N"&gt;&lt;strong&gt;New&lt;/strong&gt; invoice&lt;/OcCommandItem&gt;
       &lt;OcCommandItem value="list"&gt;All invoices&lt;/OcCommandItem&gt;
@@ -163,7 +163,7 @@ function open(item: { label: string; value?: string }) {
     &lt;/OcCommandGroup&gt;
   &lt;/OcCommand&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::command style="max-inline-size:24rem"&gt;
+<oc-code lang="blade">&lt;x-oc::command class="max-inline-size-sm"&gt;
     &lt;x-oc::command.group label="Invoices"&gt;
         &lt;x-oc::command.item value="new" shortcut="Ctrl N" selected&gt;&lt;span&gt;&lt;strong&gt;New&lt;/strong&gt; invoice&lt;/span&gt;&lt;/x-oc::command.item&gt;
         &lt;x-oc::command.item value="list"&gt;All invoices&lt;/x-oc::command.item&gt;
@@ -199,7 +199,7 @@ class CommandChildren extends Component
 
 {{-- resources/views/livewire/command-children.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::command style="max-inline-size:24rem" wire:model.live="search"&gt;
+    &lt;x-oc::command class="max-inline-size-sm" wire:model.live="search"&gt;
         &lt;x-oc::command.group label="Invoices"&gt;
             &lt;x-oc::command.item value="new" shortcut="Ctrl N" wire:click="open('invoices/new')"&gt;&lt;span&gt;&lt;strong&gt;New&lt;/strong&gt; invoice&lt;/span&gt;&lt;/x-oc::command.item&gt;
         &lt;/x-oc::command.group&gt;
@@ -214,10 +214,10 @@ class CommandChildren extends Component
           <h3 class="oc-section-content__title mt-2" id="children-wrapper">Items in your own component <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc">React <code>Command</code> and Vue <code>OcCommand</code> read their rows statically from the children as you write them: the direct children of the Command and of each group, also inside fragments (<code>&lt;&gt;…&lt;/&gt;</code>, <code>&lt;template&gt;</code>), arrays from <code>.map()</code>, <code>v-for</code> and conditions (<code>{open &amp;&amp; …}</code>, <code>v-if</code>). They look at the element type only and do not render your own components to see what comes out. So a <code>CommandItem</code> (or <code>CommandGroup</code>) inside your own wrapper component, such as <code>&lt;CustomerItem&gt;</code> that returns a <code>&lt;CommandItem&gt;</code>, is <strong>not found</strong>: the row is missing, cannot be searched and cannot be chosen, without an error. Keep <code>CommandItem</code> / <code>OcCommandItem</code> directly in the Command or group (in a <code>.map()</code> or <code>v-for</code>) and pass the data as props, call a helper as a function (<code>{customers.map(customerItem)}</code>, not <code>&lt;CustomerItem /&gt;</code>), or hand the rows over as data: React <code>groups</code>, Vue <code>items</code> with <code>group</code>. Blade is not affected: <code>&lt;x-oc::command.item&gt;</code> is plain markup, so your own Blade component around it works.</p>
           <oc-demo title="Command - own wrapper component" hint="Wrong: the customers sit in an own wrapper component and are missing. Right: CommandItem directly in .map(), all rows are there.">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;align-items:stretch;inline-size:100%">
-  <div style="display:grid;grid-template-rows:auto 1fr;gap:0.5rem">
-    <span class="oc-badge oc-badge--destructive" style="justify-self:start">Wrong: own wrapper, customers missing</span>
-    <div class="oc-command" role="combobox" aria-expanded="true" aria-haspopup="listbox" style="block-size:100%">
+<div class="gap-1 grid inline-size-full grid-cols-fit-56 align-items-stretch">
+  <div class="gap-0.5 grid grid-rows-auto-1fr">
+    <span class="oc-badge oc-badge--destructive justify-self-start">Wrong: own wrapper, customers missing</span>
+    <div class="oc-command block-size-full" role="combobox" aria-expanded="true" aria-haspopup="listbox">
       <input class="oc-command-input" type="search" placeholder="Type a command or search..." aria-label="Search commands">
       <ul class="oc-command-list" role="listbox">
         <li class="oc-command-group-label" role="presentation">Invoices</li>
@@ -226,9 +226,9 @@ class CommandChildren extends Component
       <div class="oc-command-empty" hidden>No results found.</div>
     </div>
   </div>
-  <div style="display:grid;grid-template-rows:auto 1fr;gap:0.5rem">
-    <span class="oc-badge oc-badge--success" style="justify-self:start">Right: CommandItem in .map()</span>
-    <div class="oc-command" role="combobox" aria-expanded="true" aria-haspopup="listbox" style="block-size:100%">
+  <div class="gap-0.5 grid grid-rows-auto-1fr">
+    <span class="oc-badge oc-badge--success justify-self-start">Right: CommandItem in .map()</span>
+    <div class="oc-command block-size-full" role="combobox" aria-expanded="true" aria-haspopup="listbox">
       <input class="oc-command-input" type="search" placeholder="Type a command or search..." aria-label="Search commands">
       <ul class="oc-command-list" role="listbox">
         <li class="oc-command-group-label" role="presentation">Invoices</li>

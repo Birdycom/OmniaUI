@@ -50,7 +50,7 @@ class BackLink extends Component
           <h3 class="oc-section-content__title mt-2" id="fallback">Back with a fallback <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">A detail page is often opened from a filtered list, but also from a bookmark or a mail. With a fallback the link goes back in the history when the visitor came from this site (same-origin referrer, or more than one history entry), so the filters and the scroll position stay. Otherwise it follows the fallback address and can show a fuller label. React and Vue do it themselves; plain HTML and Blade need <code>oc-back-link.js</code> (<code>npx omniaui copy-js</code>). Left: came from the list. Right: opened directly.</p>
           <oc-demo title="Back link - fallback">
-<div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center">
+<div class="gap-0.7 flex flex-wrap align-items-center">
   <a class="oc-back-link" tabindex="0">Back</a>
   <a class="oc-back-link" tabindex="0">Back to Products</a>
 </div>
@@ -99,7 +99,7 @@ class ProductBack extends Component
           <h3 class="oc-section-content__title mt-2" id="own-back">Your own back action and router link <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc">React <code>onBack</code>: a plain click runs your own back action (close a panel, <code>navigate(-1)</code>) instead of following the link; Ctrl/Cmd/Shift and middle click still open the <code>href</code> in a new tab. <code>as</code> renders your router link with the back-link classes (<code>to</code> and other props fall through). Vue: <code>@back</code> and <code>as</code> (<code>RouterLink</code>). Plain HTML and Blade: with <code>oc-back-link.js</code> a click on a <code>[data-oc-back]</code> link first fires a cancelable <code>oc-back</code> event; call <code>preventDefault()</code> in a listener to run your own action.</p><p class="oc-section-content__desc" id="blade-no-callback"><strong>Blade has no callback prop.</strong> A Blade component is rendered on the server and cannot hold a JavaScript function, so <code>&lt;x-oc::back-link&gt;</code> has no <code>onBack</code>. Listen for the <code>oc-back</code> event instead: with Alpine (included in Livewire) <code>x-on:oc-back.prevent="panelOpen = false"</code> cancels the navigation and runs your expression (see the Blade tab). The event only fires on a link with <code>fallback-href</code> (that adds <code>data-oc-back</code>) and with <code>oc-back-link.js</code> on the page. In Livewire you can also skip the event and put <code>wire:click.prevent</code> on a plain link, as in the Livewire tab.</p>
           <oc-demo title="Back link - own back action">
-<div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+<div class="gap-0.5 flex flex-wrap align-items-center">
   <a class="oc-back-link" href="#customers" data-oc-back>Back to Customers</a>
 </div>
 <oc-code lang="html">&lt;a class="oc-back-link" href="/customers" data-oc-back id="back-to-customers"&gt;Back to Customers&lt;/a&gt;
@@ -120,7 +120,7 @@ function Link({ to, ...rest }: AnchorHTMLAttributes&lt;HTMLAnchorElement&gt; &am
 
 export function Example({ onClose }: { onClose: () =&gt; void }) {
   return (
-    &lt;div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center" }}&gt;
+    &lt;div className="gap-0.5 flex flex-wrap align-items-center"&gt;
       &lt;BackLink href="/customers" onBack={onClose}&gt;Back to Customers&lt;/BackLink&gt;
       &lt;BackLink as={Link} to="/customers"&gt;Back to Customers&lt;/BackLink&gt;
     &lt;/div&gt;

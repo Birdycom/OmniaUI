@@ -76,7 +76,7 @@ class ColorField extends Component
           <h3 class="oc-section-content__title mt-2" id="contrast">Contrast check for a customer's color <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">When a customer picks a brand color, show at once whether it works. <code>contrastAgainst</code> lists the page backgrounds; the field checks text on the color (light or dark text, whichever reads best, at least 4.5:1) and the color on each background (at least 3:1, so a button or a link stands out). A word says the result, the color only repeats it. The yellow is fine for text but disappears on the light page. The same math is exported: <code>contrastRatio(a, b)</code> and <code>pickOnColor(color)</code> (React, Vue); colors may be theme tokens such as <code>var(--oc-background)</code>.</p>
           <oc-demo title="Color field - contrast check">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem;inline-size:100%">
+<div class="gap-1.5 grid inline-size-full grid-cols-fit-64">
 <div class="oc-field">
   <label class="oc-field-label" for="oc-color-c1">Brand color</label>
   <div class="oc-color-field">
@@ -102,7 +102,7 @@ class ColorField extends Component
   </div>
 </div>
 </div>
-<oc-code lang="html">&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem;inline-size:100%"&gt;
+<oc-code lang="html">&lt;div class="gap-1.5 grid inline-size-full grid-cols-fit-64"&gt;
 &lt;div class="oc-field"&gt;
   &lt;label class="oc-field-label" for="oc-color-c1"&gt;Brand color&lt;/label&gt;
   &lt;div class="oc-color-field"&gt;
@@ -142,7 +142,7 @@ const ink = pickOnColor(brand); // "#ffffff" or "#0b1020"</oc-code>
 <oc-code lang="blade">{{-- contrast-against: the color on each background (at least 3:1), plus text on the color (at least 4.5:1).
      The server measures the first value; the script of the component measures again while the customer picks. --}}
 @php($pages = [['name' =&gt; 'the light page', 'color' =&gt; '#ffffff'], ['name' =&gt; 'the dark page', 'color' =&gt; '#0b1020']])
-&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem;inline-size:100%"&gt;
+&lt;div class="gap-1.5 grid inline-size-full grid-cols-fit-64"&gt;
     &lt;x-oc::color-field label="Brand color" id="oc-color-c1" name="brand" value="#2f80ed" :contrast-against="$pages" /&gt;
     &lt;x-oc::color-field label="Brand color" id="oc-color-c2" name="brand_alt" value="#f2c94c" :contrast-against="$pages" /&gt;
 &lt;/div&gt;</oc-code>
@@ -174,7 +174,7 @@ class ColorFieldContrastCheck extends Component
 }
 
 {{-- resources/views/livewire/color-field-contrast-check.blade.php --}}
-&lt;form wire:submit="save" style="display:grid;gap:1rem;max-inline-size:20rem"&gt;
+&lt;form wire:submit="save" class="gap-1 grid max-inline-size-xs"&gt;
     {{-- wire:model.blur: the server measures the contrast again when the field loses focus --}}
     &lt;x-oc::color-field label="Brand color" id="brand" name="brand" :value="$brand" :contrast-against="$pages" wire:model.blur="brand" /&gt;
     &lt;x-oc::button type="submit"&gt;Save&lt;/x-oc::button&gt;

@@ -27,6 +27,14 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/components/accordion-accent.html",
   "apps/site/src/content/ui/components/alpha-tabs.html",
   "apps/site/src/content/ui/components/avatar-picker.html",
+  "apps/site/src/content/ui/components/back-link.html",
+  "apps/site/src/content/ui/components/calendar.html",
+  "apps/site/src/content/ui/components/callout.html",
+  "apps/site/src/content/ui/components/carousel.html",
+  "apps/site/src/content/ui/components/chip-filter.html",
+  "apps/site/src/content/ui/components/code-plate.html",
+  "apps/site/src/content/ui/components/collapsible.html",
+  "apps/site/src/content/ui/components/command.html",
 ];
 
 // style="…", style='…', style={…} (JSX), :style="…" and v-bind:style="…" (Vue) as an attribute.

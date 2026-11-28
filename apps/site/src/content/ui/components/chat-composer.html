@@ -14,7 +14,7 @@
         <div class="oc-section-content">
           <p class="oc-section-content__desc">Type a few lines, then press the send button: in this preview sending only empties the field.</p>
           <oc-demo title="Chat composer">
-<form class="oc-chat-composer" onsubmit="this.reset(); return false" style="max-inline-size:32rem">
+<form class="oc-chat-composer max-inline-size-lg" onsubmit="this.reset(); return false">
   <label class="oc-visually-hidden" for="oc-chat-input">Message</label>
   <textarea class="oc-chat-composer__input" id="oc-chat-input" name="message" rows="1" placeholder="Write a message…" required></textarea>
   <div class="oc-chat-composer__bar">
@@ -27,7 +27,7 @@
     <button type="submit" class="oc-chat-composer__send" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2l-15 2z"/></svg></button>
   </div>
 </form>
-<oc-code lang="html">&lt;form class="oc-chat-composer" action="/messages" method="post" style="max-inline-size:32rem"&gt;
+<oc-code lang="html">&lt;form class="oc-chat-composer max-inline-size-lg" action="/messages" method="post"&gt;
   &lt;label class="oc-visually-hidden" for="oc-chat-input"&gt;Message&lt;/label&gt;
   &lt;textarea class="oc-chat-composer__input" id="oc-chat-input" name="message" rows="1" placeholder="Write a message…" required&gt;&lt;/textarea&gt;
   &lt;div class="oc-chat-composer__bar"&gt;
@@ -53,7 +53,7 @@
     &lt;button type="button" className="oc-chat-composer__tool" aria-label="Insert emoji"&gt;&lt;Webicon name="mdi:emoticon-outline" bare /&gt;&lt;/button&gt;
   &lt;/&gt;}
 /&gt;</oc-code>
-<oc-code lang="vue">&lt;OcChatComposer style="max-inline-size:32rem" label="Message" placeholder="Write a message…" :send-on-enter="false"
+<oc-code lang="vue">&lt;OcChatComposer class="max-inline-size-lg" label="Message" placeholder="Write a message…" :send-on-enter="false"
   hint="Enter for a new line" @send="send"&gt;
   &lt;template #tools&gt;
     &lt;button type="button" class="oc-chat-composer__tool" aria-label="Attach a file"&gt;&lt;OcWebicon name="mdi:paperclip" bare /&gt;&lt;/button&gt;
@@ -61,7 +61,7 @@
     &lt;button type="button" class="oc-chat-composer__tool" aria-label="Insert emoji"&gt;&lt;OcWebicon name="mdi:emoticon-outline" bare /&gt;&lt;/button&gt;
   &lt;/template&gt;
 &lt;/OcChatComposer&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::chat-composer action="/messages" name="message" hint="Enter for a new line" style="max-inline-size:32rem"&gt;
+<oc-code lang="blade">&lt;x-oc::chat-composer action="/messages" name="message" hint="Enter for a new line" class="max-inline-size-lg"&gt;
     @csrf
     &lt;x-slot:tools&gt;
         &lt;button type="button" class="oc-chat-composer__tool" aria-label="Attach a file"&gt;&lt;x-oc::webicon name="mdi:paperclip" bare /&gt;&lt;/button&gt;
@@ -100,7 +100,7 @@ class ChatBox extends Component
         &lt;p wire:key="message-{{ $loop-&gt;index }}"&gt;{{ $message }}&lt;/p&gt;
     @endforeach
     {{-- the composer is a plain form: hand the text to send() and clear the field --}}
-    &lt;x-oc::chat-composer hint="Enter for a new line" style="max-inline-size:32rem"
+    &lt;x-oc::chat-composer hint="Enter for a new line" class="max-inline-size-lg"
         x-data x-on:submit.prevent="$wire.send($el.elements.message.value); $el.reset()"&gt;
         &lt;x-slot:tools&gt;
             &lt;button type="button" class="oc-chat-composer__tool" aria-label="Attach a file"&gt;&lt;x-oc::webicon name="mdi:paperclip" bare /&gt;&lt;/button&gt;
@@ -112,7 +112,7 @@ class ChatBox extends Component
           </oc-demo>
         <h3 id="inline" class="oc-section-content__title mt-2">Inline row</h3><p class="oc-section-content__desc"><code>.oc-chat-composer--inline</code> puts tools, field and send on one line, for a narrow chat panel. Same markup, the bar becomes <code>display: contents</code>.</p>
           <oc-demo title="Inline row">
-<form class="oc-chat-composer oc-chat-composer--inline" onsubmit="this.reset(); return false" style="max-inline-size:24rem">
+<form class="oc-chat-composer oc-chat-composer--inline max-inline-size-sm" onsubmit="this.reset(); return false">
   <label class="oc-visually-hidden" for="oc-chat-inline">Reply</label>
   <textarea class="oc-chat-composer__input" id="oc-chat-inline" rows="1" placeholder="Reply…" required></textarea>
   <div class="oc-chat-composer__bar">
@@ -120,7 +120,7 @@ class ChatBox extends Component
     <button type="submit" class="oc-chat-composer__send" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2l-15 2z"/></svg></button>
   </div>
 </form>
-<oc-code lang="html">&lt;form class="oc-chat-composer oc-chat-composer--inline" action="/messages" method="post" style="max-inline-size:24rem"&gt;
+<oc-code lang="html">&lt;form class="oc-chat-composer oc-chat-composer--inline max-inline-size-sm" action="/messages" method="post"&gt;
   &lt;label class="oc-visually-hidden" for="oc-chat-inline"&gt;Reply&lt;/label&gt;
   &lt;textarea class="oc-chat-composer__input" id="oc-chat-inline" rows="1" placeholder="Reply…" required&gt;&lt;/textarea&gt;
   &lt;div class="oc-chat-composer__bar"&gt;
@@ -130,10 +130,10 @@ class ChatBox extends Component
 &lt;/form&gt;</oc-code>
 <oc-code lang="tsx">&lt;ChatComposer inline style={{ maxInlineSize: "24rem" }} label="Reply" placeholder="Reply…" onSend={(text) =&gt; reply(text)}
   tools={&lt;button type="button" className="oc-chat-composer__tool" aria-label="Add"&gt;+&lt;/button&gt;} /&gt;</oc-code>
-<oc-code lang="vue">&lt;OcChatComposer inline style="max-inline-size:24rem" label="Reply" placeholder="Reply…" @send="reply"&gt;
+<oc-code lang="vue">&lt;OcChatComposer inline class="max-inline-size-sm" label="Reply" placeholder="Reply…" @send="reply"&gt;
   &lt;template #tools&gt;&lt;button type="button" class="oc-chat-composer__tool" aria-label="Add"&gt;+&lt;/button&gt;&lt;/template&gt;
 &lt;/OcChatComposer&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::chat-composer inline action="/messages" name="reply" label="Reply" placeholder="Reply…" style="max-inline-size:24rem"&gt;
+<oc-code lang="blade">&lt;x-oc::chat-composer inline action="/messages" name="reply" label="Reply" placeholder="Reply…" class="max-inline-size-sm"&gt;
     @csrf
     &lt;x-slot:tools&gt;&lt;button type="button" class="oc-chat-composer__tool" aria-label="Add"&gt;+&lt;/button&gt;&lt;/x-slot:tools&gt;
 &lt;/x-oc::chat-composer&gt;</oc-code>
@@ -160,7 +160,7 @@ class QuickReply extends Component
 
 {{-- resources/views/livewire/quick-reply.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::chat-composer inline name="reply" label="Reply" placeholder="Reply…" style="max-inline-size:24rem"
+    &lt;x-oc::chat-composer inline name="reply" label="Reply" placeholder="Reply…" class="max-inline-size-sm"
         x-data x-on:submit.prevent="$wire.reply($el.elements.reply.value); $el.reset()"&gt;
         &lt;x-slot:tools&gt;&lt;button type="button" class="oc-chat-composer__tool" aria-label="Add"&gt;+&lt;/button&gt;&lt;/x-slot:tools&gt;
     &lt;/x-oc::chat-composer&gt;
