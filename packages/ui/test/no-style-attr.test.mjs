@@ -17,6 +17,8 @@ export const STYLE_FREE = [
   "packages/ui/snippets/button.html",
   "apps/site/src/content/ui/components/kbd.html",
   "apps/site/src/content/ui/components/breadcrumb.html",
+  "apps/site/src/content/ui/blocks/module-header.html",
+  "apps/site/src/content/ui/blocks/product-editor.html",
 ];
 
 // style="…", style='…', style={…} (JSX), :style="…" and v-bind:style="…" (Vue) as an attribute.
