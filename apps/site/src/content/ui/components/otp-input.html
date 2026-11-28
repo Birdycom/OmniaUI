@@ -14,7 +14,7 @@
           <oc-demo title="OTP input">
 <div class="oc-field">
   <label class="oc-field-label" for="oc-otp-demo">Authentication code</label>
-  <input class="oc-otp" id="oc-otp-demo" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6" value="123">
+  <input class="oc-otp oc-otp--len-6" id="oc-otp-demo" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" value="123">
   <p class="oc-field-description">Enter the 6-digit code from your authenticator app.</p>
 </div>
 <oc-code lang="tsx">&lt;FormField label="Authentication code" description="Enter the 6-digit code from your authenticator app."&gt;
@@ -56,12 +56,12 @@ class VerifyCode extends Component
           <h3 class="oc-section-content__title mt-2" id="fit-group">Long codes: fit and group <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">An 8-character code is wide for a phone. <code>.oc-otp--fit</code> lets the cells shrink with the room the parent gives (never larger than the normal size); the parent becomes the size reference. <code>.oc-otp--group</code> draws a darker divider after every <code>--oc-otp-group</code> cells (default 4), so "K7QM 2XPA" reads in two parts. It is still one input: paste, autofill and the caret work as before. This field is only 20rem wide.</p>
           <oc-demo title="OTP input - fit and group">
-<div class="oc-field" style="inline-size:min(100%,20rem)">
+<div class="oc-field inline-size-cap-80">
   <label class="oc-field-label" for="oc-otp-join">Join code</label>
   <input class="oc-otp oc-otp--fit oc-otp--group" id="oc-otp-join" name="join" type="text" inputmode="text" autocomplete="one-time-code" maxlength="8" style="--oc-otp-length: 8; --oc-otp-group: 4" value="K7QM">
   <p class="oc-field-description">The 8 characters on the poster, letters and digits.</p>
 </div>
-<oc-code lang="html">&lt;div class="oc-field" style="inline-size:min(100%,20rem)"&gt;
+<oc-code lang="html">&lt;div class="oc-field inline-size-cap-80"&gt;
   &lt;label class="oc-field-label" for="oc-otp-join"&gt;Join code&lt;/label&gt;
   &lt;input class="oc-otp oc-otp--fit oc-otp--group" id="oc-otp-join" name="join" type="text" inputmode="text" autocomplete="one-time-code" maxlength="8" style="--oc-otp-length: 8; --oc-otp-group: 4" value="K7QM"&gt;
   &lt;p class="oc-field-description"&gt;The 8 characters on the poster, letters and digits.&lt;/p&gt;
@@ -91,7 +91,7 @@ class JoinGame extends Component
 }
 
 {{-- resources/views/livewire/join-game.blade.php --}}
-&lt;div style="inline-size:min(100%,20rem)"&gt;
+&lt;div class="inline-size-cap-80"&gt;
     &lt;x-oc::wire.otp model="join" :length="8" complete="join" label="Join code" description="The 8 characters on the poster, letters and digits."
         class="oc-otp--fit oc-otp--group" style="--oc-otp-group: 4" inputmode="text" pattern="[A-Za-z0-9]*" /&gt;
 &lt;/div&gt;</oc-code>
@@ -187,13 +187,13 @@ class TwoFactor extends Component
 <div style="display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.5rem;align-items:start">
   <div class="oc-field">
     <label class="oc-field-label" for="oc-otp-active">Click a cell or type</label>
-    <input class="oc-otp" id="oc-otp-active" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6" value="48">
+    <input class="oc-otp oc-otp--len-6" id="oc-otp-active" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" value="48">
     <p class="oc-field-description">The cell the next digit goes to is marked.</p>
   </div>
   <div class="oc-field">
     <label class="oc-field-label" for="oc-otp-link">Code from a link</label>
-    <input class="oc-otp" id="oc-otp-link" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6">
-    <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+    <input class="oc-otp oc-otp--len-6" id="oc-otp-link" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*">
+    <div class="gap-0.5 flex flex-wrap align-items-center">
       <button type="button" class="oc-btn oc-btn--outline oc-btn--sm" id="oc-otp-link-fill">Fill from link</button>
       <span class="oc-badge oc-badge--status" data-status="pending" id="oc-otp-link-state"><iconify-icon icon="mdi:clock-outline" aria-hidden="true"></iconify-icon>Waiting</span>
     </div>
@@ -220,7 +220,7 @@ class TwoFactor extends Component
 </script>
 <oc-code lang="html">&lt;!-- the active cell: load oc-form-extras.js once (npx omniaui copy-js form-extras) --&gt;
 &lt;script type="module" src="/js/oc-form-extras.js"&gt;&lt;/script&gt;
-&lt;input class="oc-otp" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6"&gt;
+&lt;input class="oc-otp oc-otp--len-6" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"&gt;
 &lt;script&gt;
   // a value set from script fires no input event: call your check yourself
   const input = document.getElementById('code');
@@ -296,42 +296,42 @@ class MagicLink extends Component
           <p class="oc-section-content__desc">A team code on a tablet: <code>block</code> (<code>.oc-otp--block</code>) takes the full width of the parent and the cells share it, the digits scale with them. <code>size="lg"</code> (<code>.oc-otp--lg</code>) makes the digits larger. <code>tiles</code> (<code>.oc-otp--tiles</code>) draws a tile per character with a bar under it; the bar of the next cell takes the ring color while you type, and turns red with <code>aria-invalid</code>. Still one real input, and the width counts the spacing after the last character, so a full code never scrolls.</p>
           <oc-demo title="OTP input - block, lg and tiles">
 <div style="display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));grid-auto-rows:1fr;gap:1rem;align-items:stretch">
-  <div class="oc-card" style="padding:1rem;block-size:100%">
+  <div class="oc-card oc-card--p-1 block-size-full">
     <div class="oc-field">
       <label class="oc-field-label" for="oc-otp-team">Team code: block, lg</label>
-      <input class="oc-otp oc-otp--block oc-otp--lg" id="oc-otp-team" name="team" type="text" inputmode="text" autocomplete="one-time-code" maxlength="6" style="--oc-otp-length: 6" value="K7Q">
+      <input class="oc-otp oc-otp--block oc-otp--lg oc-otp--len-6" id="oc-otp-team" name="team" type="text" inputmode="text" autocomplete="one-time-code" maxlength="6" value="K7Q">
     </div>
   </div>
-  <div class="oc-card" style="padding:1rem;block-size:100%">
+  <div class="oc-card oc-card--p-1 block-size-full">
     <div class="oc-field">
       <label class="oc-field-label" for="oc-otp-tiles">Team code: tiles, block</label>
-      <input class="oc-otp oc-otp--tiles oc-otp--block oc-otp--lg" id="oc-otp-tiles" name="team2" type="text" inputmode="text" autocomplete="one-time-code" maxlength="6" style="--oc-otp-length: 6" value="M2X">
+      <input class="oc-otp oc-otp--tiles oc-otp--block oc-otp--lg oc-otp--len-6" id="oc-otp-tiles" name="team2" type="text" inputmode="text" autocomplete="one-time-code" maxlength="6" value="M2X">
     </div>
   </div>
-  <div class="oc-card" style="padding:1rem;block-size:100%">
+  <div class="oc-card oc-card--p-1 block-size-full">
     <div class="oc-field">
       <label class="oc-field-label" for="oc-otp-tiles-sm">Tiles, normal size</label>
-      <input class="oc-otp oc-otp--tiles" id="oc-otp-tiles-sm" name="pin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]*" style="--oc-otp-length: 4" value="12">
+      <input class="oc-otp oc-otp--tiles oc-otp--len-4" id="oc-otp-tiles-sm" name="pin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]*" value="12">
     </div>
   </div>
 </div>
 <oc-code lang="html">&lt;div style="display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));grid-auto-rows:1fr;gap:1rem;align-items:stretch"&gt;
-  &lt;div class="oc-card" style="padding:1rem;block-size:100%"&gt;
+  &lt;div class="oc-card oc-card--p-1 block-size-full"&gt;
     &lt;div class="oc-field"&gt;
       &lt;label class="oc-field-label" for="oc-otp-team"&gt;Team code: block, lg&lt;/label&gt;
-      &lt;input class="oc-otp oc-otp--block oc-otp--lg" id="oc-otp-team" name="team" type="text" inputmode="text" autocomplete="one-time-code" maxlength="6" style="--oc-otp-length: 6" value="K7Q"&gt;
+      &lt;input class="oc-otp oc-otp--block oc-otp--lg oc-otp--len-6" id="oc-otp-team" name="team" type="text" inputmode="text" autocomplete="one-time-code" maxlength="6" value="K7Q"&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-  &lt;div class="oc-card" style="padding:1rem;block-size:100%"&gt;
+  &lt;div class="oc-card oc-card--p-1 block-size-full"&gt;
     &lt;div class="oc-field"&gt;
       &lt;label class="oc-field-label" for="oc-otp-tiles"&gt;Team code: tiles, block&lt;/label&gt;
-      &lt;input class="oc-otp oc-otp--tiles oc-otp--block oc-otp--lg" id="oc-otp-tiles" name="team2" type="text" inputmode="text" autocomplete="one-time-code" maxlength="6" style="--oc-otp-length: 6" value="M2X"&gt;
+      &lt;input class="oc-otp oc-otp--tiles oc-otp--block oc-otp--lg oc-otp--len-6" id="oc-otp-tiles" name="team2" type="text" inputmode="text" autocomplete="one-time-code" maxlength="6" value="M2X"&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-  &lt;div class="oc-card" style="padding:1rem;block-size:100%"&gt;
+  &lt;div class="oc-card oc-card--p-1 block-size-full"&gt;
     &lt;div class="oc-field"&gt;
       &lt;label class="oc-field-label" for="oc-otp-tiles-sm"&gt;Tiles, normal size&lt;/label&gt;
-      &lt;input class="oc-otp oc-otp--tiles" id="oc-otp-tiles-sm" name="pin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]*" style="--oc-otp-length: 4" value="12"&gt;
+      &lt;input class="oc-otp oc-otp--tiles oc-otp--len-4" id="oc-otp-tiles-sm" name="pin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]*" value="12"&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</oc-code>

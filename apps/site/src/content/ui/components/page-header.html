@@ -12,7 +12,7 @@
         <p class="oc-section-header__desc">Plain HTML and CSS; each example shows its markup in the HTML tab.</p></div>
         <div class="oc-section-content"><h3 class="oc-section-content__title">Full header</h3><p class="oc-section-content__desc">From 36rem of header width the actions sit at the end of the title row. <code>--bordered</code> adds the line below. Snippet: <code>packages/ui/snippets/page-header.html</code>.</p>
           <oc-demo title="Page header">
-<header class="oc-page-header oc-page-header--bordered" style="width:100%">
+<header class="oc-page-header oc-page-header--bordered w-full">
   <div class="oc-page-header-back"><a class="oc-back-link" href="#demo">Projects</a></div>
   <div class="oc-page-header-main">
     <div class="oc-page-header-text">
@@ -27,7 +27,7 @@
   </div>
 </header>
 <oc-code lang="tsx">&lt;PageHeader
-  style={{ width: "100%" }}
+  className="w-full"
   bordered
   level={2}
   back={&lt;BackLink href="/projects"&gt;Projects&lt;/BackLink&gt;}
@@ -39,7 +39,7 @@
     &lt;Button onClick={newQuote}&gt;New quote&lt;/Button&gt;
   &lt;/&gt;}
 /&gt;</oc-code>
-<oc-code lang="vue">&lt;OcPageHeader style="width:100%" bordered :level="2" subtitle="Street 1, City 1 - started 2 September 2026."&gt;
+<oc-code lang="vue">&lt;OcPageHeader class="w-full" bordered :level="2" subtitle="Street 1, City 1 - started 2 September 2026."&gt;
   &lt;template #back&gt;&lt;OcBackLink href="/projects"&gt;Projects&lt;/OcBackLink&gt;&lt;/template&gt;
   &lt;template #title&gt;Kitchen renovation &lt;OcBadge variant="success"&gt;Active&lt;/OcBadge&gt;&lt;/template&gt;
   &lt;template #meta&gt;&lt;span&gt;Owner: Contact 1&lt;/span&gt;&lt;span&gt;Updated 2 hours ago&lt;/span&gt;&lt;/template&gt;
@@ -48,7 +48,7 @@
     &lt;OcButton @click="newQuote"&gt;New quote&lt;/OcButton&gt;
   &lt;/template&gt;
 &lt;/OcPageHeader&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::page-header style="width:100%" bordered :level="2" title="Kitchen renovation" subtitle="Street 1, City 1 - started 2 September 2026."&gt;
+<oc-code lang="blade">&lt;x-oc::page-header class="w-full" bordered :level="2" title="Kitchen renovation" subtitle="Street 1, City 1 - started 2 September 2026."&gt;
     &lt;x-slot:back&gt;&lt;x-oc::back-link href="/projects"&gt;Projects&lt;/x-oc::back-link&gt;&lt;/x-slot:back&gt;
     &lt;x-oc::badge variant="success"&gt;Active&lt;/x-oc::badge&gt;
     &lt;x-slot:meta&gt;&lt;span&gt;Owner: Contact 1&lt;/span&gt;&lt;span&gt;Updated 2 hours ago&lt;/span&gt;&lt;/x-slot:meta&gt;
@@ -91,7 +91,7 @@ class ProjectHeader extends Component
 
 {{-- resources/views/livewire/project-header.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::page-header style="width:100%" bordered :level="2" :title="$project" subtitle="{{ $address }} - started 2 September 2026."&gt;
+    &lt;x-oc::page-header class="w-full" bordered :level="2" :title="$project" subtitle="{{ $address }} - started 2 September 2026."&gt;
         &lt;x-slot:back&gt;&lt;x-oc::back-link href="/projects" wire:navigate&gt;Projects&lt;/x-oc::back-link&gt;&lt;/x-slot:back&gt;
         @if ($active)
             &lt;x-oc::badge variant="success"&gt;Active&lt;/x-oc::badge&gt;
@@ -108,7 +108,7 @@ class ProjectHeader extends Component
           <h3 id="narrow">Small, in a narrow column</h3>
           <p class="desc">The same markup in a 20rem box: the actions wrap under the title because the container is narrow, even on a wide screen. <code>--sm</code> shrinks the title for sub pages. <code>--sticky</code> keeps the header on top while the page scrolls.</p>
           <oc-demo title="Small page header">
-<div style="max-width:20rem;width:100%;padding:0 1rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius)">
+<div class="round-theme border border-solid border-border p-inline-1 pv-0 w-full max-w-xs">
   <header class="oc-page-header oc-page-header--sm">
     <div class="oc-page-header-main">
       <div class="oc-page-header-text">
@@ -119,16 +119,16 @@ class ProjectHeader extends Component
     </div>
   </header>
 </div>
-<oc-code lang="tsx">&lt;div style={{ maxWidth: "20rem", width: "100%", padding: "0 1rem", border: "1px solid var(--oc-border)", borderRadius: "var(--oc-radius)" }}&gt;
+<oc-code lang="tsx">&lt;div className="round-theme border border-solid border-border p-inline-1 pv-0 w-full max-w-xs"&gt;
   &lt;PageHeader size="sm" level={2} title="Invoices" subtitle="128 invoices, 3 overdue."
     actions={&lt;Button size="sm" onClick={newInvoice}&gt;New invoice&lt;/Button&gt;} /&gt;
 &lt;/div&gt;</oc-code>
-<oc-code lang="vue">&lt;div style="max-width:20rem;width:100%;padding:0 1rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius)"&gt;
+<oc-code lang="vue">&lt;div class="round-theme border border-solid border-border p-inline-1 pv-0 w-full max-w-xs"&gt;
   &lt;OcPageHeader size="sm" :level="2" title="Invoices" subtitle="128 invoices, 3 overdue."&gt;
     &lt;template #actions&gt;&lt;OcButton size="sm" @click="newInvoice"&gt;New invoice&lt;/OcButton&gt;&lt;/template&gt;
   &lt;/OcPageHeader&gt;
 &lt;/div&gt;</oc-code>
-<oc-code lang="blade">&lt;div style="max-width:20rem;width:100%;padding:0 1rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius)"&gt;
+<oc-code lang="blade">&lt;div class="round-theme border border-solid border-border p-inline-1 pv-0 w-full max-w-xs"&gt;
     &lt;x-oc::page-header sm :level="2" title="Invoices" subtitle="128 invoices, 3 overdue."&gt;
         &lt;x-slot:actions&gt;&lt;x-oc::button size="sm" href="/invoices/create"&gt;New invoice&lt;/x-oc::button&gt;&lt;/x-slot:actions&gt;
     &lt;/x-oc::page-header&gt;
@@ -157,7 +157,7 @@ class InvoicesHeader extends Component
 }
 
 {{-- resources/views/livewire/invoices-header.blade.php --}}
-&lt;div style="max-width:20rem;width:100%;padding:0 1rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius)"&gt;
+&lt;div class="round-theme border border-solid border-border p-inline-1 pv-0 w-full max-w-xs"&gt;
     &lt;x-oc::page-header sm :level="2" title="Invoices" subtitle="{{ $total }} invoices, {{ $overdue }} overdue."&gt;
         &lt;x-slot:actions&gt;&lt;x-oc::button size="sm" wire:click="newInvoice"&gt;New invoice&lt;/x-oc::button&gt;&lt;/x-slot:actions&gt;
     &lt;/x-oc::page-header&gt;

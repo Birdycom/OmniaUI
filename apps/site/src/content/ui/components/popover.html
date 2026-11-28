@@ -16,7 +16,7 @@
 <div class="oc-popover" id="oc-popover-demo" popover>
   <h3 class="oc-popover-title">Dimensions</h3>
   <p class="oc-popover-text">Set the width and height of the layer.</p>
-  <div class="oc-field" style="margin-top:.75rem">
+  <div class="oc-field mt-0.7">
     <label class="oc-field-label" for="oc-popover-width">Width</label>
     <input class="oc-input" id="oc-popover-width" value="100%">
   </div>
@@ -28,7 +28,7 @@ export function Example() {
   const [width, setWidth] = useState("100%");
   return (
     &lt;Popover trigger="Dimensions" title="Dimensions" text="Set the width and height of the layer."&gt;
-      &lt;FormField label="Width" style={{ marginTop: ".75rem" }}&gt;
+      &lt;FormField label="Width" className="mt-0.7"&gt;
         &lt;Input value={width} onChange={(e) =&gt; setWidth(e.target.value)} /&gt;
       &lt;/FormField&gt;
     &lt;/Popover&gt;
@@ -43,13 +43,13 @@ const width = ref('100%')
 
 &lt;template&gt;
   &lt;OcPopover label="Dimensions" title="Dimensions" text="Set the width and height of the layer."&gt;
-    &lt;OcFormField label="Width" style="margin-top:.75rem" v-slot="f"&gt;
+    &lt;OcFormField label="Width" class="mt-0.7" v-slot="f"&gt;
       &lt;OcInput :id="f.id" v-model="width" /&gt;
     &lt;/OcFormField&gt;
   &lt;/OcPopover&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::popover id="oc-popover-demo" trigger="Dimensions" title="Dimensions" text="Set the width and height of the layer."&gt;
-    &lt;x-oc::form-field label="Width" for="oc-popover-width" style="margin-top:.75rem"&gt;
+    &lt;x-oc::form-field label="Width" for="oc-popover-width" class="mt-0.7"&gt;
         &lt;x-oc::input id="oc-popover-width" name="width" value="100%" /&gt;
     &lt;/x-oc::form-field&gt;
 &lt;/x-oc::popover&gt;</oc-code>
@@ -73,7 +73,7 @@ class LayerDimensions extends Component
 &lt;div&gt;
     {{-- wire:ignore.self keeps the popover open while Livewire updates the field --}}
     &lt;x-oc::popover id="oc-popover-demo" wire:ignore.self trigger="Dimensions" title="Dimensions" text="Set the width and height of the layer."&gt;
-        &lt;x-oc::form-field label="Width" for="oc-popover-width" style="margin-top:.75rem"&gt;
+        &lt;x-oc::form-field label="Width" for="oc-popover-width" class="mt-0.7"&gt;
             &lt;x-oc::wire.input model="width" blur id="oc-popover-width" /&gt;
         &lt;/x-oc::form-field&gt;
     &lt;/x-oc::popover&gt;
@@ -87,7 +87,7 @@ class LayerDimensions extends Component
 <div class="oc-popover" id="oc-popover-filters" role="dialog" data-side="right" data-align="start" style="--oc-popover-offset: 8px" popover>
   <h3 class="oc-popover-title">Filters</h3>
   <p class="oc-popover-text">Show customers of Company 1 only.</p>
-  <label style="display:flex;gap:.5rem;align-items:center;margin-top:.75rem"><input class="oc-checkbox" type="checkbox" checked> Active customers</label>
+  <label class="gap-0.5 flex align-items-center mt-0.7"><input class="oc-checkbox" type="checkbox" checked> Active customers</label>
 </div>
 <oc-code lang="tsx">import { useState } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@birdycom/omniaui-react";
@@ -99,7 +99,7 @@ export function Example() {
     &lt;Popover open={open} onOpenChange={setOpen}&gt;
       &lt;PopoverTrigger&gt;Filter&lt;/PopoverTrigger&gt;
       &lt;PopoverContent side="right" align="start" sideOffset={8} title="Filters" text="Show customers of Company 1 only."&gt;
-        &lt;label style={{ display: "flex", gap: ".5rem", alignItems: "center", marginTop: ".75rem" }}&gt;
+        &lt;label className="gap-0.5 flex align-items-center mt-0.7"&gt;
           &lt;input className="oc-checkbox" type="checkbox" checked={active} onChange={(e) =&gt; setActive(e.target.checked)} /&gt; Active customers
         &lt;/label&gt;
       &lt;/PopoverContent&gt;
@@ -118,14 +118,14 @@ const active = ref(true)
   &lt;OcPopover id="oc-popover-filters" v-model:open="open"&gt;
     &lt;OcPopoverTrigger&gt;Filter&lt;/OcPopoverTrigger&gt;
     &lt;OcPopoverContent side="right" align="start" :side-offset="8" title="Filters" text="Show customers of Company 1 only."&gt;
-      &lt;label style="display:flex;gap:.5rem;align-items:center;margin-top:.75rem"&gt;&lt;input class="oc-checkbox" v-model="active" type="checkbox"&gt; Active customers&lt;/label&gt;
+      &lt;label class="gap-0.5 flex align-items-center mt-0.7"&gt;&lt;input class="oc-checkbox" v-model="active" type="checkbox"&gt; Active customers&lt;/label&gt;
     &lt;/OcPopoverContent&gt;
   &lt;/OcPopover&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::popover id="oc-popover-filters"&gt;
     &lt;x-oc::popover.trigger&gt;Filter&lt;/x-oc::popover.trigger&gt;
     &lt;x-oc::popover.content side="right" align="start" offset="8" title="Filters" text="Show customers of Company 1 only."&gt;
-        &lt;label style="display:flex;gap:.5rem;align-items:center;margin-top:.75rem"&gt;&lt;input class="oc-checkbox" type="checkbox" name="active" checked&gt; Active customers&lt;/label&gt;
+        &lt;label class="gap-0.5 flex align-items-center mt-0.7"&gt;&lt;input class="oc-checkbox" type="checkbox" name="active" checked&gt; Active customers&lt;/label&gt;
     &lt;/x-oc::popover.content&gt;
 &lt;/x-oc::popover&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
@@ -152,7 +152,7 @@ class CustomerFilters extends Component
     &lt;x-oc::popover id="oc-popover-filters" model="filtersOpen"&gt;
         &lt;x-oc::popover.trigger&gt;Filter&lt;/x-oc::popover.trigger&gt;
         &lt;x-oc::popover.content side="right" align="start" offset="8" title="Filters" text="Show customers of Company 1 only."&gt;
-            &lt;label style="display:flex;gap:.5rem;align-items:center;margin-top:.75rem"&gt;&lt;input class="oc-checkbox" type="checkbox" wire:model.live="active"&gt; Active customers&lt;/label&gt;
+            &lt;label class="gap-0.5 flex align-items-center mt-0.7"&gt;&lt;input class="oc-checkbox" type="checkbox" wire:model.live="active"&gt; Active customers&lt;/label&gt;
         &lt;/x-oc::popover.content&gt;
     &lt;/x-oc::popover&gt;
 &lt;/div&gt;</oc-code>
@@ -172,7 +172,7 @@ class CustomerFilters extends Component
 export function Example() {
   return (
     &lt;Popover&gt;
-      &lt;PopoverTrigger style={{ inlineSize: "16rem", justifyContent: "space-between" }}&gt;Customer 1&lt;/PopoverTrigger&gt;
+      &lt;PopoverTrigger className="justify-between inline-size-64"&gt;Customer 1&lt;/PopoverTrigger&gt;
       &lt;PopoverContent matchTriggerWidth lazy title="Customer 1"&gt;
         &lt;p className="oc-popover-text"&gt;info@company1.example&lt;/p&gt;
         &lt;p className="oc-popover-text"&gt;Company 1, 3 open invoices&lt;/p&gt;
@@ -186,7 +186,7 @@ import { OcPopover, OcPopoverContent, OcPopoverTrigger } from '@birdycom/omniaui
 
 &lt;template&gt;
   &lt;OcPopover id="oc-popover-match"&gt;
-    &lt;OcPopoverTrigger style="inline-size:16rem;justify-content:space-between"&gt;Customer 1&lt;/OcPopoverTrigger&gt;
+    &lt;OcPopoverTrigger class="justify-between inline-size-64"&gt;Customer 1&lt;/OcPopoverTrigger&gt;
     &lt;OcPopoverContent match-trigger-width lazy title="Customer 1"&gt;
       &lt;p class="oc-popover-text"&gt;info@company1.example&lt;/p&gt;
       &lt;p class="oc-popover-text"&gt;Company 1, 3 open invoices&lt;/p&gt;
@@ -194,7 +194,7 @@ import { OcPopover, OcPopoverContent, OcPopoverTrigger } from '@birdycom/omniaui
   &lt;/OcPopover&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::popover id="oc-popover-match"&gt;
-    &lt;x-oc::popover.trigger style="inline-size:16rem;justify-content:space-between"&gt;Customer 1&lt;/x-oc::popover.trigger&gt;
+    &lt;x-oc::popover.trigger class="justify-between inline-size-64"&gt;Customer 1&lt;/x-oc::popover.trigger&gt;
     &lt;x-oc::popover.content match-trigger-width title="Customer 1"&gt;
         &lt;p class="oc-popover-text"&gt;info@company1.example&lt;/p&gt;
         &lt;p class="oc-popover-text"&gt;Company 1, 3 open invoices&lt;/p&gt;
@@ -219,7 +219,7 @@ class CustomerCard extends Component
 {{-- resources/views/livewire/customer-card.blade.php --}}
 &lt;div&gt;
     &lt;x-oc::popover id="oc-popover-match" model="cardOpen"&gt;
-        &lt;x-oc::popover.trigger style="inline-size:16rem;justify-content:space-between"&gt;Customer 1&lt;/x-oc::popover.trigger&gt;
+        &lt;x-oc::popover.trigger class="justify-between inline-size-64"&gt;Customer 1&lt;/x-oc::popover.trigger&gt;
         &lt;x-oc::popover.content match-trigger-width title="Customer 1"&gt;
             @if ($cardOpen)
                 &lt;p class="oc-popover-text"&gt;info@company1.example&lt;/p&gt;

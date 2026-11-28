@@ -14,7 +14,7 @@
           <h3 class="oc-section-content__title" id="demo-1">Quote with titles and parts <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">Click a header to open or close a card. Click a pencil to rename: Enter or clicking elsewhere saves, Escape cancels. On a narrow screen the article count moves under the name.</p>
           <oc-demo title="Name card">
-<div style="display:grid;gap:0.5rem;inline-size:min(100%,40rem)">
+<div class="gap-0.5 grid inline-size-cap-160">
 <details class="oc-name-card oc-name-card--total" open>
   <summary class="oc-name-card__head">
     <span class="oc-name-card__title">Kitchen – ground floor</span>
@@ -89,7 +89,7 @@ export function Example() {
   const rename = (id: string, name: string) =&gt; setParts(parts.map((p) =&gt; (p.id === id ? { ...p, name } : p)));
   const remove = (id: string) =&gt; setParts(parts.filter((p) =&gt; p.id !== id));
   return (
-    &lt;div style={{ display: "grid", gap: "0.5rem", inlineSize: "min(100%,40rem)" }}&gt;
+    &lt;div className="gap-0.5 grid inline-size-cap-160"&gt;
       &lt;NameCard name="Kitchen – ground floor" amount="€ 8.480,00" total open renamable actions={&lt;Button variant="soft-destructive" icon size="sm" aria-label="Delete Kitchen – ground floor" title="Delete"&gt;&lt;Webicon name="mdi:trash-can-outline" /&gt;&lt;/Button&gt;}&gt;
         {parts.map((p) =&gt; (
           &lt;NameCard
@@ -124,7 +124,7 @@ const remove = (id: string) =&gt; { parts.value = parts.value.filter((p) =&gt; p
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style="display:grid;gap:0.5rem;inline-size:min(100%,40rem)"&gt;
+  &lt;div class="gap-0.5 grid inline-size-cap-160"&gt;
     &lt;OcNameCard name="Kitchen – ground floor" amount="€ 8.480,00" renamable total open&gt;
       &lt;template #actions&gt;&lt;OcButton variant="soft-destructive" icon size="sm" aria-label="Delete Kitchen – ground floor" title="Delete"&gt;&lt;OcWebicon name="mdi:trash-can-outline" /&gt;&lt;/OcButton&gt;&lt;/template&gt;
       &lt;OcNameCard v-for="p in parts" :key="p.id" :name="p.name" :meta="p.meta" :amount="p.amount" renamable @rename="rename(p.id, $event)"&gt;
@@ -139,7 +139,7 @@ const remove = (id: string) =&gt; { parts.value = parts.value.filter((p) =&gt; p
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- The pencil needs form-extras.js (npx omniaui copy-js form-extras) --}}
-&lt;div style="display:grid;gap:0.5rem;inline-size:min(100%,40rem)"&gt;
+&lt;div class="gap-0.5 grid inline-size-cap-160"&gt;
     &lt;x-oc::name-card name="Kitchen – ground floor" amount="€ 8.480,00" renamable total open&gt;
         &lt;x-slot:actions&gt;&lt;x-oc::button variant="soft-destructive" icon size="sm" aria-label="Delete Kitchen – ground floor" title="Delete"&gt;&lt;x-oc::webicon name="mdi:trash-can-outline" /&gt;&lt;/x-oc::button&gt;&lt;/x-slot:actions&gt;
         &lt;x-oc::name-card name="Base cabinets" meta="6 articles" amount="€ 4.180,00" renamable&gt;
@@ -191,7 +191,7 @@ class RoomParts extends Component
 }
 
 {{-- resources/views/livewire/room-parts.blade.php --}}
-&lt;div style="display:grid;gap:0.5rem;inline-size:min(100%,40rem)"&gt;
+&lt;div class="gap-0.5 grid inline-size-cap-160"&gt;
     {{-- The pencil (form-extras.js) fires oc-namecard-rename with the new name --}}
     &lt;x-oc::name-card name="Kitchen – ground floor" amount="€ 8.480,00" renamable total open&gt;
         @foreach ($parts as $id =&gt; $part)

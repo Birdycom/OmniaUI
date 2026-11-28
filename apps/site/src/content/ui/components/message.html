@@ -15,7 +15,7 @@
           <h3 class="oc-section-content__title">Message <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">Incoming bubbles on the left, your own on the right, with time, read status and a quoted message. Hover a bubble for its actions. In an app the quote is a link to the original message (<code>href="#message-id"</code>); here it has no link, so the docs page does not jump.</p>
           <oc-demo title="Message">
-<div class="oc-message-list" role="log" aria-label="Conversation with Customer 1" style="max-inline-size:36rem">
+<div class="oc-message-list max-inline-size-xl" role="log" aria-label="Conversation with Customer 1">
   <div class="oc-message-divider"><span>Tuesday 14 October</span></div>
 
   <article class="oc-message" aria-label="Customer 1, 09:12">
@@ -53,7 +53,7 @@
 
   <div class="oc-message-divider oc-message-divider--system" role="note"><span>Customer 1 marked this question as answered</span></div>
 </div>
-<oc-code lang="tsx">&lt;MessageList aria-label="Conversation with Customer 1" style={{ maxInlineSize: "36rem" }}&gt;
+<oc-code lang="tsx">&lt;MessageList aria-label="Conversation with Customer 1" className="max-inline-size-xl"&gt;
   &lt;MessageDivider&gt;Tuesday 14 October&lt;/MessageDivider&gt;
 
   &lt;Message sender="Customer 1" avatar="C1" time="09:12" datetime="2026-10-14T09:12" label="Customer 1, 09:12"
@@ -101,10 +101,10 @@ const items = [
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcMessageList label="Conversation with Customer 1" style="max-inline-size:36rem" :items="items"
+  &lt;OcMessageList label="Conversation with Customer 1" class="max-inline-size-xl" :items="items"
     @action="(name: string) =&gt; (name === 'reply' ? emit('reply') : emit('remove'))" /&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::message.list label="Conversation with Customer 1" style="max-inline-size:36rem"&gt;
+<oc-code lang="blade">&lt;x-oc::message.list label="Conversation with Customer 1" class="max-inline-size-xl"&gt;
     &lt;x-oc::message.divider&gt;Tuesday 14 October&lt;/x-oc::message.divider&gt;
 
     &lt;x-oc::message sender="Customer 1" avatar="C1" time="09:12" datetime="2026-10-14T09:12" label="Customer 1, 09:12"
@@ -177,7 +177,7 @@ class Conversation extends Component
 }
 
 {{-- resources/views/livewire/conversation.blade.php --}}
-&lt;div style="max-inline-size:36rem"&gt;
+&lt;div class="max-inline-size-xl"&gt;
     &lt;x-oc::message.list label="Conversation with Customer 1"&gt;
         &lt;x-oc::message.divider&gt;Tuesday 14 October&lt;/x-oc::message.divider&gt;
         @foreach ($messages as $i =&gt; $message)
@@ -193,7 +193,7 @@ class Conversation extends Component
                 ]))" /&gt;
         @endforeach
     &lt;/x-oc::message.list&gt;
-    &lt;form wire:submit="send" class="mt-1" style="display:flex;gap:.5rem"&gt;
+    &lt;form wire:submit="send" class="mt-1 gap-0.5 flex"&gt;
         &lt;x-oc::wire.input model="reply" aria-label="Reply" :placeholder="$quoting !== null ? 'Write a reply to the quoted message' : 'Write a reply'" /&gt;
         &lt;x-oc::button type="submit"&gt;Send&lt;/x-oc::button&gt;
     &lt;/form&gt;

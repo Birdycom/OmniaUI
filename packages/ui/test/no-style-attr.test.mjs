@@ -50,6 +50,13 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/components/media-card.html",
   "apps/site/src/content/ui/components/media-row.html",
   "apps/site/src/content/ui/components/menu-static.html",
+  "apps/site/src/content/ui/components/message.html",
+  "apps/site/src/content/ui/components/modal.html",
+  "apps/site/src/content/ui/components/name-card.html",
+  "apps/site/src/content/ui/components/native-select.html",
+  "apps/site/src/content/ui/components/network-graph.html",
+  "apps/site/src/content/ui/components/page-header.html",
+  "apps/site/src/content/ui/components/password-requirements.html",
 ];
 
 // style="…", style='…', style={…} (JSX), :style="…" and v-bind:style="…" (Vue) as an attribute.

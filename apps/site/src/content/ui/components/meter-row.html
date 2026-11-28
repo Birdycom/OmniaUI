@@ -14,7 +14,7 @@
           <h3 class="oc-section-content__title" id="demo-1">Usage <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">Label and value above a bar, and a reset line under it. The bar turns orange and red with <code>data-level</code>.</p>
           <oc-demo title="Meter row">
-<div class="oc-meter-list" style="inline-size:min(100%,28rem)">
+<div class="oc-meter-list inline-size-cap-112">
   <div class="oc-meter-row" style="--oc-meter: 62%">
     <span class="oc-meter-row__label">Session (5 hours)</span>
     <span class="oc-meter-row__value"><strong>62%</strong> · 31k / 50k tokens</span>
@@ -45,7 +45,7 @@ const meters = [
 // The level (warn from 75%, critical from 90%) follows from the percentage.
 export function Example() {
   return (
-    &lt;MeterList style={{ inlineSize: "min(100%,28rem)" }}&gt;
+    &lt;MeterList className="inline-size-cap-112"&gt;
       {meters.map((m) =&gt; (
         &lt;MeterRow key={m.label} label={m.label} percent={m.percent} value={m.value} reset={&lt;&gt;&lt;Webicon name="mdi:timer-sand" /&gt;{m.reset}&lt;/&gt;} /&gt;
       ))}
@@ -64,11 +64,11 @@ const meters = [
 
 &lt;template&gt;
   &lt;!-- The level (warn from 75%, critical from 90%) follows from the percentage. --&gt;
-  &lt;OcMeterList style="inline-size:min(100%,28rem)"&gt;
+  &lt;OcMeterList class="inline-size-cap-112"&gt;
     &lt;OcMeterRow v-for="m in meters" :key="m.label" :label="m.label" :percent="m.percent" :value="m.value" :reset="m.reset" /&gt;
   &lt;/OcMeterList&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::meter-list style="inline-size:min(100%,28rem)"&gt;
+<oc-code lang="blade">&lt;x-oc::meter-list class="inline-size-cap-112"&gt;
     &lt;x-oc::meter-row label="Session (5 hours)" :percent="62" value="31k / 50k tokens" reset="Resets in 2 h 14 min" /&gt;
     &lt;x-oc::meter-row label="Week" :percent="81" value="1.6M / 2M tokens" reset="Resets Monday 09:00" /&gt;
     &lt;x-oc::meter-row label="Storage" :percent="96" value="9.6 / 10 GB" reset="Upgrade or clean up to keep syncing" /&gt;
@@ -94,7 +94,7 @@ class UsageMeters extends Component
 }
 
 {{-- resources/views/livewire/usage-meters.blade.php --}}
-&lt;x-oc::meter-list style="inline-size:min(100%,28rem)"&gt;
+&lt;x-oc::meter-list class="inline-size-cap-112"&gt;
     @foreach ($meters as $meter)
         &lt;x-oc::meter-row :label="$meter['label']" :percent="$meter['percent']" :value="$meter['value']" :reset="$meter['reset']" /&gt;
     @endforeach
@@ -103,7 +103,7 @@ class UsageMeters extends Component
           <h3 class="oc-section-content__title mt-2" id="demo-2">Sub-line and dense list <span class="oc-badge-version">v0.14.0</span></h3>
           <p class="oc-section-content__desc">A muted second reading under the bar with its own thin bar (<code>.oc-meter-row__sub</code>, <code>.oc-meter-row__subbar</code>), and <code>.oc-meter-list--dense</code> for a tray widget. A meter that updates every few seconds can carry its own fill element (<code>.oc-meter-row__fill</code>) and patch its inline width in place. The temperatures are <a href="reading.html">readings</a>.</p>
           <oc-demo title="Meter row - sub-line and dense">
-<div class="oc-meter-list oc-meter-list--dense" style="inline-size:min(100%,24rem)">
+<div class="oc-meter-list oc-meter-list--dense inline-size-cap-96">
   <div class="oc-meter-row" style="--oc-meter: 34%">
     <span class="oc-meter-row__label">CPU</span>
     <span class="oc-meter-row__value"><strong>34%</strong><span class="oc-reading">52 °C</span></span>
@@ -126,7 +126,7 @@ class UsageMeters extends Component
 
 export function Example() {
   return (
-    &lt;MeterList variant="dense" style={{ inlineSize: "min(100%,24rem)" }}&gt;
+    &lt;MeterList variant="dense" className="inline-size-cap-96"&gt;
       &lt;MeterRow label="CPU" percent={34} value={&lt;Reading&gt;52 °C&lt;/Reading&gt;} /&gt;
       &lt;MeterRow label="GPU" percent={81} value={&lt;Reading level="warm"&gt;74 °C&lt;/Reading&gt;} sub="VRAM 2.7 / 8.0 GB" subPercent={34} /&gt;
       &lt;MeterRow label="Memory" percent={58} value="18.6 / 32 GB" sub="Swap 1.2 / 4 GB" subPercent={30} /&gt;
@@ -138,7 +138,7 @@ import { OcMeterList, OcMeterRow, OcReading } from '@birdycom/omniaui-vue'
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcMeterList variant="dense" style="inline-size:min(100%,24rem)"&gt;
+  &lt;OcMeterList variant="dense" class="inline-size-cap-96"&gt;
     &lt;OcMeterRow label="CPU" :percent="34"&gt;
       &lt;template #value&gt;&lt;OcReading&gt;52 °C&lt;/OcReading&gt;&lt;/template&gt;
     &lt;/OcMeterRow&gt;
@@ -148,7 +148,7 @@ import { OcMeterList, OcMeterRow, OcReading } from '@birdycom/omniaui-vue'
     &lt;OcMeterRow label="Memory" :percent="58" value="18.6 / 32 GB" sub="Swap 1.2 / 4 GB" :sub-percent="30" /&gt;
   &lt;/OcMeterList&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::meter-list variant="dense" style="inline-size:min(100%,24rem)"&gt;
+<oc-code lang="blade">&lt;x-oc::meter-list variant="dense" class="inline-size-cap-96"&gt;
     &lt;x-oc::meter-row label="CPU" :percent="34"&gt;
         &lt;x-slot:value&gt;&lt;x-oc::reading&gt;52 °C&lt;/x-oc::reading&gt;&lt;/x-slot:value&gt;
     &lt;/x-oc::meter-row&gt;
@@ -179,7 +179,7 @@ class SystemMeters extends Component
 }
 
 {{-- resources/views/livewire/system-meters.blade.php --}}
-&lt;x-oc::meter-list wire:poll.5s variant="dense" style="inline-size:min(100%,24rem)"&gt;
+&lt;x-oc::meter-list wire:poll.5s variant="dense" class="inline-size-cap-96"&gt;
     &lt;x-oc::meter-row label="CPU" :percent="$cpu"&gt;
         &lt;x-slot:value&gt;&lt;x-oc::reading&gt;52 °C&lt;/x-oc::reading&gt;&lt;/x-slot:value&gt;
     &lt;/x-oc::meter-row&gt;
@@ -192,7 +192,7 @@ class SystemMeters extends Component
           <h3 class="oc-section-content__title mt-2" id="demo-3">Meter list component <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc">The list has its own wrapper: <code>&lt;MeterList&gt;</code> in React, <code>&lt;OcMeterList&gt;</code> in Vue and <code>&lt;x-oc::meter-list&gt;</code> in Blade. <code>variant</code> is <code>compact</code>, <code>dense</code> or <code>live</code>; the separate <code>live</code> switch adds <code>--live</code> next to another variant, here a compact list whose values change every few seconds.</p>
           <oc-demo title="Meter row - compact live list">
-<div class="oc-meter-list oc-meter-list--compact oc-meter-list--live" style="inline-size:min(100%,24rem)">
+<div class="oc-meter-list oc-meter-list--compact oc-meter-list--live inline-size-cap-96">
   <div class="oc-meter-row" style="--oc-meter: 42%">
     <span class="oc-meter-row__label">Uploads</span>
     <span class="oc-meter-row__value"><strong>42%</strong> · 21 / 50 files</span>
@@ -208,7 +208,7 @@ class SystemMeters extends Component
 
 export function Example() {
   return (
-    &lt;MeterList variant="compact" live style={{ inlineSize: "min(100%,24rem)" }}&gt;
+    &lt;MeterList variant="compact" live className="inline-size-cap-96"&gt;
       &lt;MeterRow label="Uploads" percent={42} value="21 / 50 files" /&gt;
       &lt;MeterRow label="Queue" percent={78} value="78 / 100 jobs" /&gt;
     &lt;/MeterList&gt;
@@ -219,12 +219,12 @@ import { OcMeterList, OcMeterRow } from '@birdycom/omniaui-vue'
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcMeterList variant="compact" live style="inline-size:min(100%,24rem)"&gt;
+  &lt;OcMeterList variant="compact" live class="inline-size-cap-96"&gt;
     &lt;OcMeterRow label="Uploads" :percent="42" value="21 / 50 files" /&gt;
     &lt;OcMeterRow label="Queue" :percent="78" value="78 / 100 jobs" /&gt;
   &lt;/OcMeterList&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::meter-list variant="compact" live style="inline-size:min(100%,24rem)"&gt;
+<oc-code lang="blade">&lt;x-oc::meter-list variant="compact" live class="inline-size-cap-96"&gt;
     &lt;x-oc::meter-row label="Uploads" :percent="42" value="21 / 50 files" /&gt;
     &lt;x-oc::meter-row label="Queue" :percent="78" value="78 / 100 jobs" /&gt;
 &lt;/x-oc::meter-list&gt;</oc-code>
@@ -248,7 +248,7 @@ class QueueMeters extends Component
 }
 
 {{-- resources/views/livewire/queue-meters.blade.php --}}
-&lt;x-oc::meter-list wire:poll.5s variant="compact" live style="inline-size:min(100%,24rem)"&gt;
+&lt;x-oc::meter-list wire:poll.5s variant="compact" live class="inline-size-cap-96"&gt;
     &lt;x-oc::meter-row label="Uploads" :percent="$uploads" value="{{ $uploads * 50 / 100 }} / 50 files" /&gt;
     &lt;x-oc::meter-row label="Queue" :percent="$queue" value="{{ $queue }} / 100 jobs" /&gt;
 &lt;/x-oc::meter-list&gt;</oc-code>
