@@ -12,7 +12,7 @@
         <p class="oc-section-header__desc">Plain HTML and CSS; each example shows its markup in the HTML tab.</p></div>
         <div class="oc-section-content"><h3 class="oc-section-content__title">Search, count and view toggle</h3><p class="oc-section-content__desc">Click the two view icons. Each panel has <code>data-view="cards"</code> or <code>data-view="table"</code>; the checked radio's <code>value</code> decides which one shows. Search and filtering stay your app's job. Snippet: <code>packages/ui/snippets/list-toolbar.html</code>.</p>
           <oc-demo title="List toolbar with view switch">
-<div class="oc-list-toolbar-scope" style="width:100%">
+<div class="oc-list-toolbar-scope w-full">
   <div class="oc-list-toolbar" role="toolbar" aria-label="Products">
     <div class="oc-list-toolbar-search"><input class="oc-input" type="search" placeholder="Search products" aria-label="Search products"></div>
     <span class="oc-list-toolbar-count">3 items</span>
@@ -48,7 +48,7 @@ export function Example() {
   const [view, setView] = useState("cards");
   const shown = products.filter((p) =&gt; p.toLowerCase().includes(query.toLowerCase()));
   return (
-    &lt;div style={{ width: "100%" }}&gt;
+    &lt;div className="w-full"&gt;
       &lt;ListToolbar
         aria-label="Products"
         search={&lt;Input type="search" placeholder="Search products" aria-label="Search products" value={query} onChange={(e) =&gt; setQuery(e.target.value)} /&gt;}
@@ -82,7 +82,7 @@ const shown = computed(() =&gt; products.filter((p) =&gt; p.toLowerCase().includ
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style="width:100%"&gt;
+  &lt;div class="w-full"&gt;
     &lt;OcListToolbar
       v-model:view="view"
       aria-label="Products"
@@ -102,7 +102,7 @@ const shown = computed(() =&gt; products.filter((p) =&gt; p.toLowerCase().includ
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- the scope + panels switch with CSS only: the checked view radio shows its panel --}}
-&lt;div class="oc-list-toolbar-scope" style="width:100%"&gt;
+&lt;div class="oc-list-toolbar-scope w-full"&gt;
     &lt;x-oc::list-toolbar label="Products" count="3 items" :views="['cards' =&gt; 'Cards', 'table' =&gt; 'Table']" view="cards" name="oc-list-view-docs"&gt;
         &lt;x-slot:search&gt;&lt;x-oc::input type="search" name="q" placeholder="Search products" aria-label="Search products" /&gt;&lt;/x-slot:search&gt;
         &lt;x-slot:actions&gt;&lt;x-oc::button size="sm"&gt;New product&lt;/x-oc::button&gt;&lt;/x-slot:actions&gt;
@@ -151,7 +151,7 @@ class ProductList extends Component
 }
 
 {{-- resources/views/livewire/product-list.blade.php --}}
-&lt;div class="oc-list-toolbar-scope" style="width:100%"&gt;
+&lt;div class="oc-list-toolbar-scope w-full"&gt;
     {{-- the view radios switch the panels with CSS; wire:ignore keeps the chosen view between requests --}}
     &lt;x-oc::list-toolbar label="Products" :count="count($shown).' items'" :views="['cards' =&gt; 'Cards', 'table' =&gt; 'Table']" view="cards" name="oc-list-view-docs" wire:ignore.self&gt;
         &lt;x-slot:search&gt;&lt;x-oc::wire.input type="search" model="search" live placeholder="Search products" aria-label="Search products" /&gt;&lt;/x-slot:search&gt;
@@ -180,7 +180,7 @@ class ProductList extends Component
           <h3 id="bordered">Bordered and sticky</h3>
           <p class="desc"><code>--bordered</code> frames the bar (nice above a card grid). <code>--sticky</code> keeps it at the top of its scroll container. On screens below 36rem the search field takes the whole first row.</p>
           <oc-demo title="Bordered toolbar">
-<div class="oc-list-toolbar oc-list-toolbar--bordered" role="toolbar" aria-label="Invoices" style="width:100%">
+<div class="oc-list-toolbar oc-list-toolbar--bordered w-full" role="toolbar" aria-label="Invoices">
   <div class="oc-list-toolbar-search"><input class="oc-input" type="search" placeholder="Search invoices" aria-label="Search invoices"></div>
   <span class="oc-list-toolbar-count">128 invoices</span>
   <span class="oc-list-toolbar-spacer"></span>
@@ -196,7 +196,7 @@ export function Example() {
     &lt;ListToolbar
       bordered
       aria-label="Invoices"
-      style={{ width: "100%" }}
+      className="w-full"
       search={&lt;Input type="search" placeholder="Search invoices" aria-label="Search invoices" /&gt;}
       count="128 invoices"
       actions={&lt;&gt;
@@ -211,7 +211,7 @@ import { OcButton, OcInput, OcListToolbar } from "@birdycom/omniaui-vue";
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcListToolbar bordered aria-label="Invoices" count="128 invoices" style="width:100%"&gt;
+  &lt;OcListToolbar bordered aria-label="Invoices" count="128 invoices" class="w-full"&gt;
     &lt;template #search&gt;&lt;OcInput type="search" placeholder="Search invoices" aria-label="Search invoices" /&gt;&lt;/template&gt;
     &lt;template #actions&gt;
       &lt;OcButton size="sm" variant="outline"&gt;Export&lt;/OcButton&gt;
@@ -219,7 +219,7 @@ import { OcButton, OcInput, OcListToolbar } from "@birdycom/omniaui-vue";
     &lt;/template&gt;
   &lt;/OcListToolbar&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::list-toolbar bordered label="Invoices" count="128 invoices" style="width:100%"&gt;
+<oc-code lang="blade">&lt;x-oc::list-toolbar bordered label="Invoices" count="128 invoices" class="w-full"&gt;
     &lt;x-slot:search&gt;&lt;x-oc::input type="search" name="q" placeholder="Search invoices" aria-label="Search invoices" /&gt;&lt;/x-slot:search&gt;
     &lt;x-slot:actions&gt;
         &lt;x-oc::button size="sm" variant="outline"&gt;Export&lt;/x-oc::button&gt;
@@ -242,7 +242,7 @@ class ListToolbarBorderedToolbar extends Component
 
 {{-- resources/views/livewire/list-toolbar-bordered-toolbar.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::list-toolbar bordered label="Invoices" count="128 invoices" style="width:100%"&gt;
+    &lt;x-oc::list-toolbar bordered label="Invoices" count="128 invoices" class="w-full"&gt;
         &lt;x-slot:search&gt;&lt;x-oc::input type="search" name="q" placeholder="Search invoices" aria-label="Search invoices" /&gt;&lt;/x-slot:search&gt;
         &lt;x-slot:actions&gt;
             &lt;x-oc::button size="sm" variant="outline"&gt;Export&lt;/x-oc::button&gt;

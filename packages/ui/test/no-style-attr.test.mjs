@@ -42,6 +42,14 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/components/dropdown-menu.html",
   "apps/site/src/content/ui/components/empty-state.html",
   "apps/site/src/content/ui/components/form-section.html",
+  "apps/site/src/content/ui/components/greeting.html",
+  "apps/site/src/content/ui/components/icon-list.html",
+  "apps/site/src/content/ui/components/image-zoom.html",
+  "apps/site/src/content/ui/components/language-select.html",
+  "apps/site/src/content/ui/components/lightbox.html",
+  "apps/site/src/content/ui/components/media-card.html",
+  "apps/site/src/content/ui/components/media-row.html",
+  "apps/site/src/content/ui/components/menu-static.html",
 ];
 
 // style="…", style='…', style={…} (JSX), :style="…" and v-bind:style="…" (Vue) as an attribute.

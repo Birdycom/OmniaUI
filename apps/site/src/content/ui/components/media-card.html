@@ -15,7 +15,7 @@
           <h3 class="oc-section-content__title">Media card <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">A video card: picture with duration and progress, then the title, the channel and a menu. Click the three dots for the menu.</p>
           <oc-demo title="Media card" size="tall">
-<article class="oc-media-card" style="max-inline-size:20rem">
+<article class="oc-media-card max-inline-size-xs">
   <div class="oc-media-thumb">
     <div class="oc-media-art oc-media-art--2"></div>
     <span class="oc-media-thumb__duration">18:32</span>
@@ -41,7 +41,7 @@
 export function Example() {
   return (
     &lt;MediaCard
-      style={{ maxInlineSize: "20rem" }}
+      className="max-inline-size-xs"
       href="#demo"
       title="Building a cabin by the lake, part 3: the roof goes on"
       meta={&lt;&gt;&lt;a href="#demo"&gt;North Studio&lt;/a&gt; · 24K views · 3 days ago&lt;/&gt;}
@@ -64,7 +64,7 @@ import { OcDropdownItem, OcDropdownSeparator, OcMediaCard } from "@birdycom/omni
 
 &lt;template&gt;
   &lt;OcMediaCard
-    style="max-inline-size:20rem"
+    class="max-inline-size-xs"
     href="#demo"
     title="Building a cabin by the lake, part 3: the roof goes on"
     avatar="NS"
@@ -80,7 +80,7 @@ import { OcDropdownItem, OcDropdownSeparator, OcMediaCard } from "@birdycom/omni
   &lt;/OcMediaCard&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- Slot meta: a channel link · views · date (the link stays clickable above the card link) --}}
-&lt;x-oc::media-card style="max-inline-size:20rem" id="oc-media-card" href="#demo"
+&lt;x-oc::media-card class="max-inline-size-xs" id="oc-media-card" href="#demo"
     title="Building a cabin by the lake, part 3: the roof goes on"
     avatar="NS"
     :thumb="['art' =&gt; 2, 'duration' =&gt; '18:32', 'progress' =&gt; 65]"&gt;
@@ -117,7 +117,7 @@ class MediaCard extends Component
 
 {{-- resources/views/livewire/media-card.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::media-card style="max-inline-size:20rem" id="oc-media-card" href="#demo"
+    &lt;x-oc::media-card class="max-inline-size-xs" id="oc-media-card" href="#demo"
         title="Building a cabin by the lake, part 3: the roof goes on"
         avatar="NS"
         :thumb="['art' =&gt; 2, 'duration' =&gt; '18:32', 'progress' =&gt; 65]"&gt;
@@ -133,7 +133,7 @@ class MediaCard extends Component
           </oc-demo>
         <h3 id="grid" class="oc-section-content__title mt-2">Compact grid</h3><p class="oc-section-content__desc"><code>--compact</code> for dense grids. Leave out the avatar on a channel page; the body switches to two columns by itself (<code>:has()</code>).</p>
           <oc-demo title="Compact grid">
-<div class="oc-card-grid oc-card-grid--subgrid w-full" style="--oc-card-min:12rem">
+<div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--min-12">
   <article class="oc-media-card oc-media-card--compact">
     <div class="oc-media-thumb"><div class="oc-media-art"></div><span class="oc-media-thumb__duration">4:51</span></div>
     <div class="oc-media-card__body"><div class="oc-media-card__text"><h3 class="oc-media-card__title"><a href="#grid">Sourdough in 5 steps</a></h3><p class="oc-media-card__meta">1.2K views · 1 week ago</p></div></div>
@@ -163,13 +163,13 @@ import { OcMediaCard } from "@birdycom/omniaui-vue";
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div class="oc-card-grid oc-card-grid--subgrid w-full" style="--oc-card-min:12rem"&gt;
+  &lt;div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--min-12"&gt;
     &lt;OcMediaCard compact href="#grid" title="Sourdough in 5 steps" meta="1.2K views · 1 week ago" :thumb="{ duration: '4:51' }" /&gt;
     &lt;OcMediaCard compact href="#grid" title="Bakery Q&amp;A, live from the kitchen" meta="310 watching" :thumb="{ art: 3, badge: 'LIVE', live: true }" /&gt;
     &lt;OcMediaCard compact href="#grid" title="Rye, spelt and the perfect crust" meta="8.4K views · 1 month ago" :thumb="{ art: 6, duration: '11:20', progress: 100, watched: true }" /&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;div class="oc-card-grid oc-card-grid--subgrid w-full" style="--oc-card-min:12rem"&gt;
+<oc-code lang="blade">&lt;div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--min-12"&gt;
     &lt;x-oc::media-card compact href="#grid" title="Sourdough in 5 steps" meta="1.2K views · 1 week ago" :thumb="['duration' =&gt; '4:51']" /&gt;
     &lt;x-oc::media-card compact href="#grid" title="Bakery Q&amp;A, live from the kitchen" meta="310 watching" :thumb="['art' =&gt; 3, 'badge' =&gt; 'LIVE', 'live' =&gt; true]" /&gt;
     &lt;x-oc::media-card compact href="#grid" title="Rye, spelt and the perfect crust" meta="8.4K views · 1 month ago" :thumb="['art' =&gt; 6, 'duration' =&gt; '11:20', 'progress' =&gt; 100, 'watched' =&gt; true]" /&gt;
@@ -195,7 +195,7 @@ class MediaCardCompactGrid extends Component
 }
 
 {{-- resources/views/livewire/media-card-compact-grid.blade.php --}}
-&lt;div class="oc-card-grid oc-card-grid--subgrid w-full" style="--oc-card-min:12rem"&gt;
+&lt;div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--min-12"&gt;
     @foreach ($videos as $video)
         &lt;x-oc::media-card compact href="#grid" :title="$video['title']" :meta="$video['meta']" :thumb="$video['thumb']" /&gt;
     @endforeach
