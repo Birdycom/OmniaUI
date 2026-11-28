@@ -21,10 +21,10 @@ const ctx = inject(popoverKey, null)
 const btn = ref<ComponentPublicInstance | null>(null)
 watch(btn, (b) => { if (ctx) ctx.triggerEl.value = (b?.$el as HTMLElement | undefined) ?? null })
 const bind = computed(() => ({
-  popovertarget: ctx?.contentId,
+  popovertarget: ctx?.ownId?.value ?? ctx?.contentId,
   'aria-haspopup': 'dialog',
   'aria-expanded': ctx?.open.value ? 'true' : 'false',
-  'aria-controls': ctx?.contentId,
+  'aria-controls': ctx?.ownId?.value ?? ctx?.contentId,
 }))
 </script>
 

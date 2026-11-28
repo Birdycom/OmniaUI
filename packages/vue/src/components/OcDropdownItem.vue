@@ -6,7 +6,8 @@
  * A click closes the popover menu around it; `keep-open` stops that (a check item stays open by default).
  * destructive: a red item (.oc-dropdown-item--destructive); radio (with checked): role menuitemradio.
  * 0.18.0: as-child renders the only slot element (a RouterLink, your own <a>) as the item: it gets the item class, the
- * check column, icon, description and hint around its own text, and a click closes the menu.
+ * check column, icon, description and hint around its own text, and a click closes the menu. Every item has a menu role
+ * (menuitem, or menuitemcheckbox / menuitemradio); a role attribute of your own wins.
  */
 import { computed, h, inject } from 'vue'
 import type { VNodeArrayChildren } from 'vue'
@@ -30,7 +31,7 @@ function onClick(event: MouseEvent) {
 // as-child: the attributes and the content around the child's own text.
 const childBind = computed(() => ({
   class: ['oc-dropdown-item', props.destructive && 'oc-dropdown-item--destructive'],
-  role: props.checked !== undefined ? (props.radio ? 'menuitemradio' : 'menuitemcheckbox') : undefined,
+  role: props.checked !== undefined ? (props.radio ? 'menuitemradio' : 'menuitemcheckbox') : 'menuitem',
   'aria-checked': props.checked !== undefined ? String(props.checked) : undefined,
   onClick,
 }))
@@ -52,7 +53,7 @@ function fill(own: VNodeArrayChildren): VNodeArrayChildren {
     :class="['oc-dropdown-item', destructive && 'oc-dropdown-item--destructive']"
     :href="href"
     :type="href ? undefined : 'button'"
-    :role="checked !== undefined ? (radio ? 'menuitemradio' : 'menuitemcheckbox') : undefined"
+    :role="checked !== undefined ? (radio ? 'menuitemradio' : 'menuitemcheckbox') : 'menuitem'"
     :aria-checked="checked !== undefined ? String(checked) : undefined"
     @click="onClick"
   >

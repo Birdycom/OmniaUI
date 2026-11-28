@@ -4,7 +4,7 @@
 // Same markup as packages/ui/snippets/breadcrumb.html. The ellipsis menu is a native popover (no script).
 import { createContext, forwardRef, useContext, useId } from "react";
 import type { AnchorHTMLAttributes, HTMLAttributes, OlHTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { mergeIntoChild } from "../asChild";
 import { webiconNode } from "./Webicon";
 
@@ -50,7 +50,7 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Brea
   const last = (items?.length ?? 0) - 1;
   const one = (item: BreadcrumbItemData, i: number) =>
     item.href && i < last ? (
-      <a key={i} className="oc-breadcrumb-item" href={item.href}>{webiconNode(item.icon)}{item.label}</a>
+      <a key={i} className="oc-breadcrumb-item" href={safeHref(item.href)}>{webiconNode(item.icon)}{item.label}</a>
     ) : (
       <span key={i} className="oc-breadcrumb-item" aria-current={i === last ? "page" : undefined}>{webiconNode(item.icon)}{item.label}</span>
     );
@@ -167,7 +167,7 @@ export const BreadcrumbEllipsis = forwardRef<HTMLElement, BreadcrumbEllipsisProp
       </button>
       <div className="oc-dropdown-menu" id={menuId} popover="auto" role="menu">
         {children ?? items?.map((item, i) => (
-          <a key={i} className="oc-dropdown-item" role="menuitem" href={item.href}>{webiconNode(item.icon)}{item.label}</a>
+          <a key={i} className="oc-dropdown-item" role="menuitem" href={safeHref(item.href)}>{webiconNode(item.icon)}{item.label}</a>
         ))}
       </div>
     </>

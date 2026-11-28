@@ -43,10 +43,10 @@
         @endif
     </div>
         @if (! empty($row))
-    <ul class="oc-site-footer__row">@foreach ($row as $link)<li><a href="{{ $link['href'] ?? '#' }}">{{ $link['label'] ?? '' }}</a></li>@endforeach</ul>
+    <ul class="oc-site-footer__row">@foreach ($row as $link)<li><a href="{{ \Omniacss\Laravel\Href::safe($link['href'] ?? null) ?? '#' }}">{{ $link['label'] ?? '' }}</a></li>@endforeach</ul>
         @endif
         @if (! empty($social))
-    <ul class="oc-site-footer__social" aria-label="{{ $socialLabel }}">@foreach ($social as $s)<li><a href="{{ $s['href'] ?? '#' }}" aria-label="{{ $s['label'] ?? '' }}"><x-oc::webicon :name="$s['icon']" bare fallback="iconify" /></a></li>@endforeach</ul>
+    <ul class="oc-site-footer__social" aria-label="{{ $socialLabel }}">@foreach ($social as $s)<li><a href="{{ \Omniacss\Laravel\Href::safe($s['href'] ?? null) ?? '#' }}" aria-label="{{ $s['label'] ?? '' }}"><x-oc::webicon :name="$s['icon']" bare fallback="iconify" /></a></li>@endforeach</ul>
         @endif
     @else
     <div class="oc-site-footer__grid">
@@ -69,31 +69,31 @@
             <label class="oc-visually-hidden" for="{{ $mailId }}">{{ $newsletter['label'] ?? 'E-mail' }}</label><input class="oc-input" id="{{ $mailId }}" type="email" name="{{ $newsletter['name'] ?? 'email' }}" @if (isset($newsletter['placeholder'])) placeholder="{{ $newsletter['placeholder'] }}" @endif autocomplete="email" required {{ $bag($newsletter['inputAttributes'] ?? []) }}><button class="oc-btn" type="submit">{{ $newsletter['button'] ?? 'Subscribe' }}</button>
         </form>
             @if (! empty($social))
-        <div style="margin-block-start:1.25rem"><ul class="oc-site-footer__social" aria-label="{{ $socialLabel }}">@foreach ($social as $s)<li><a href="{{ $s['href'] ?? '#' }}" aria-label="{{ $s['label'] ?? '' }}"><x-oc::webicon :name="$s['icon']" bare fallback="iconify" /></a></li>@endforeach</ul></div>
+        <div style="margin-block-start:1.25rem"><ul class="oc-site-footer__social" aria-label="{{ $socialLabel }}">@foreach ($social as $s)<li><a href="{{ \Omniacss\Laravel\Href::safe($s['href'] ?? null) ?? '#' }}" aria-label="{{ $s['label'] ?? '' }}"><x-oc::webicon :name="$s['icon']" bare fallback="iconify" /></a></li>@endforeach</ul></div>
             @endif
         @elseif (! empty($social))
-        <ul class="oc-site-footer__social" aria-label="{{ $socialLabel }}">@foreach ($social as $s)<li><a href="{{ $s['href'] ?? '#' }}" aria-label="{{ $s['label'] ?? '' }}"><x-oc::webicon :name="$s['icon']" bare fallback="iconify" /></a></li>@endforeach</ul>
+        <ul class="oc-site-footer__social" aria-label="{{ $socialLabel }}">@foreach ($social as $s)<li><a href="{{ \Omniacss\Laravel\Href::safe($s['href'] ?? null) ?? '#' }}" aria-label="{{ $s['label'] ?? '' }}"><x-oc::webicon :name="$s['icon']" bare fallback="iconify" /></a></li>@endforeach</ul>
         @endif
       </div>
       @foreach ($columns ?? [] as $col)
       <div>
         <h2 class="oc-site-footer__title">{{ $col['title'] ?? '' }}</h2>
         @if (! empty($col['links']))
-        <ul class="oc-site-footer__list">@foreach ($col['links'] as $link)<li><a href="{{ $link['href'] ?? '#' }}">{{ $link['label'] ?? '' }}</a></li>@endforeach</ul>
+        <ul class="oc-site-footer__list">@foreach ($col['links'] as $link)<li><a href="{{ \Omniacss\Laravel\Href::safe($link['href'] ?? null) ?? '#' }}">{{ $link['label'] ?? '' }}</a></li>@endforeach</ul>
         @endif
         @if (! empty($col['lines']))
-        <address class="oc-site-footer__list">@foreach ($col['lines'] as $line)@if (! empty($line['href']))<a href="{{ $line['href'] }}">{{ $line['label'] ?? '' }}</a>@else<span>{{ $line['label'] ?? '' }}</span>@endif @endforeach</address>
+        <address class="oc-site-footer__list">@foreach ($col['lines'] as $line)@if (! empty($line['href']))<a href="{{ \Omniacss\Laravel\Href::safe($line['href']) ?? '#' }}">{{ $line['label'] ?? '' }}</a>@else<span>{{ $line['label'] ?? '' }}</span>@endif @endforeach</address>
         @endif
         @foreach ($col['more'] ?? [] as $more)
         <h2 class="oc-site-footer__title oc-site-footer__subtitle">{{ $more['title'] ?? '' }}</h2>
-        <ul class="oc-site-footer__list">@foreach ($more['links'] ?? [] as $link)<li><a href="{{ $link['href'] ?? '#' }}">{{ $link['label'] ?? '' }}</a></li>@endforeach</ul>
+        <ul class="oc-site-footer__list">@foreach ($more['links'] ?? [] as $link)<li><a href="{{ \Omniacss\Laravel\Href::safe($link['href'] ?? null) ?? '#' }}">{{ $link['label'] ?? '' }}</a></li>@endforeach</ul>
         @endforeach
       </div>
       @endforeach
       @if (is_array($contact))
       <div>
         <h2 class="oc-site-footer__title">{{ $contact['title'] ?? '' }}</h2>
-        <address class="oc-site-footer__list">@foreach ($contact['lines'] ?? [] as $line)@if (! empty($line['href']))<a href="{{ $line['href'] }}">{{ $line['label'] ?? '' }}</a>@else<span>{{ $line['label'] ?? '' }}</span>@endif @endforeach</address>
+        <address class="oc-site-footer__list">@foreach ($contact['lines'] ?? [] as $line)@if (! empty($line['href']))<a href="{{ \Omniacss\Laravel\Href::safe($line['href']) ?? '#' }}">{{ $line['label'] ?? '' }}</a>@else<span>{{ $line['label'] ?? '' }}</span>@endif @endforeach</address>
       </div>
       @endif
     </div>
@@ -102,7 +102,7 @@
     <div class="oc-site-footer__bottom">
       <span>{{ $copyright }}</span>
       @if ($hasLegal)
-      <ul class="oc-site-footer__legal">@foreach ($legal ?? [] as $link)<li><a href="{{ $link['href'] ?? '#' }}">{{ $link['label'] ?? '' }}</a></li>@endforeach @if ($filled($build))<li class="oc-site-footer__build">{{ $build }}</li>@endif</ul>
+      <ul class="oc-site-footer__legal">@foreach ($legal ?? [] as $link)<li><a href="{{ \Omniacss\Laravel\Href::safe($link['href'] ?? null) ?? '#' }}">{{ $link['label'] ?? '' }}</a></li>@endforeach @if ($filled($build))<li class="oc-site-footer__build">{{ $build }}</li>@endif</ul>
       @endif
       @if ($filled($credit) || (! $hasLegal && ! $center))
       <span>{{ $credit }}</span>

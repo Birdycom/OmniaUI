@@ -85,7 +85,7 @@ describe("exports", () => {
 
 describe("Command row content (0.18.0 QA)", () => {
   addWebicons({ "mdi:file-document-outline": "M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2" });
-  const row = (ui: JSX.Element) => render(<Command>{ui}</Command>).container.querySelector("li.oc-command-item")!;
+  const row = (ui: React.ReactElement) => render(<Command>{ui}</Command>).container.querySelector("li.oc-command-item")!;
 
   it("puts mixed text (<strong>New</strong> invoice) in one span so the row gap does not split it", () => {
     const li = row(<CommandItem value="new" shortcut="Ctrl N"><strong>New</strong> invoice</CommandItem>);

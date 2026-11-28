@@ -8,6 +8,6 @@
 @elseif ($mode === 'both')
 <span>{{ $test }}</span><span>{{ $live }}</span>
 @else
-{{ ['live' => $live, 'staging' => $staging, 'offline' => $offline][$mode] ?? $test }}
+{{ ['test' => $test, 'live' => $live, 'staging' => $staging, 'offline' => $offline][$mode] ?? $mode }}
 @endif
 </span>

@@ -97,7 +97,11 @@ describe('OcProse and OcChartLine', () => {
   it('OcChartLine computes the same paths, dots and axis as the snippet', () => {
     const snippet = chartLineSnippet
     const expected = [...snippet.matchAll(/class="oc-chart-line__path" d="([^"]+)"/g)].map((m) => m[1])
-    const w = mount(OcChartLine)
+    const w = mount(OcChartLine, { props: {
+      title: 'Visitors', sub: 'January – June 2026', label: 'Visitors per month',
+      series: [{ name: 'Desktop', values: [186, 305, 237, 73, 209, 214] }, { name: 'Mobile', values: [80, 200, 120, 190, 130, 140] }],
+      labels: ['January', 'February', 'March', 'April', 'May', 'June'], xLabels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+    } })
     expect(w.findAll('.oc-chart-line__path').map((p) => p.attributes('d'))).toEqual(expected)
     expect(w.findAll('.oc-chart-line__y li').map((li) => li.text())).toEqual(['320', '240', '160', '80', '0'])
     expect(w.findAll('.oc-chart-line__x li').map((li) => li.text())[0]).toBe('Jan')

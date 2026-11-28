@@ -14,7 +14,7 @@
         @endif
         <ul class="oc-toc-list">
             @foreach ($group['items'] as $item)
-                <li @if (! empty($item['sub'])) class="oc-toc-item--sub" @endif><a class="oc-toc-link" href="{{ $item['href'] }}" @if (! empty($item['current'])) aria-current="true" @endif>{{ $item['label'] }}</a></li>
+                <li @if (! empty($item['sub'])) class="oc-toc-item--sub" @endif><a class="oc-toc-link" href="{{ \Omniacss\Laravel\Href::safe($item['href']) ?? '#' }}" @if (! empty($item['current'])) aria-current="true" @endif>{{ $item['label'] }}</a></li>
             @endforeach
         </ul>
     @endforeach

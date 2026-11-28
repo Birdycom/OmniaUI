@@ -8,7 +8,7 @@
  * fallback placement (no anchor positioning) flips to the other side and shifts to stay inside the viewport.
  * Classes: .oc-popover(--sm/--lg)[data-side][data-align][data-match-width], -title, -text
  */
-import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, ref, useAttrs, watch, watchEffect } from 'vue'
 import { popoverKey } from '../composables/keys-d3'
 
 const props = withDefaults(
@@ -97,11 +97,15 @@ const style = computed(() => ({
   ...(ctx?.anchored.value ? { positionAnchor: ctx.anchorName } : {}),
 }))
 const close = () => ctx?.setOpen(false)
+// 0.18.0: an id of your own on the panel: the trigger follows it (popovertarget / aria-controls)
+const ownAttrs = useAttrs()
+watchEffect(() => { if (ctx?.ownId) ctx.ownId.value = (ownAttrs.id as string | undefined) || undefined })
+onBeforeUnmount(() => { if (ctx?.ownId) ctx.ownId.value = undefined })
 </script>
 
 <template>
   <div
-    :id="ctx?.contentId"
+    :id="($attrs.id as string | undefined) || ctx?.contentId"
     ref="el"
     :class="['oc-popover', size !== 'md' && `oc-popover--${size}`]"
     role="dialog"

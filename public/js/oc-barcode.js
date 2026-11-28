@@ -90,12 +90,14 @@ export function encodeCode128(text) {
  *  that was used (EAN13, EAN8, UPC or CODE128). fallback "code128" (0.17.1): when an EAN/UPC value cannot be encoded
  *  (a wrong check digit, a wrong length), draw it as Code 128 and report `fallback: true` instead of throwing. */
 export function encodeBarcode(value, format = "auto", { fallback, level = "M" } = {}) {
-  const code = String(value ?? "").trim();
+  const raw = String(value ?? "");
+  const code = raw.trim();
   if (!code) throw new Error("empty value");
   const kind = format === "auto" ? guessFormat(code) : format.toUpperCase();
   if (kind === "QR") {
-    const qr = encodeQr(code, { level });
-    return { bits: "", text: code, format: "QR", qr };
+    // 0.18.0: a QR code holds the text exactly as given, with its spaces at the start or the end (a payload, a vCard)
+    const qr = encodeQr(raw, { level });
+    return { bits: "", text: raw, format: "QR", qr };
   }
   if (fallback && String(fallback).toUpperCase() === "CODE128" && kind !== "CODE128") {
     try {

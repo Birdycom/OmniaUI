@@ -100,9 +100,9 @@ BLADE);
 
     public function test_decimal_input_currency_and_percent(): void
     {
-        // unchanged default
+        // 0.18.0 fix A15: a minus by default, the same as React and Vue
         $plain = $this->render('<x-oc::decimal-input name="amount" />');
-        $this->assertElement($plain, 'input', 'oc-input oc-decimal-input', ['pattern' => '[0-9.]*(,[0-9]{1,2})?', 'inputmode' => 'decimal']);
+        $this->assertElement($plain, 'input', 'oc-input oc-decimal-input', ['pattern' => '-?[0-9.]*(,[0-9]{1,2})?', 'inputmode' => 'decimal']);
 
         $eur = $this->render('<x-oc::decimal-input name="amount" currency="EUR" :value="1234.5" />');
         $this->assertElement($eur, 'div', 'oc-input-group oc-input-group--affix', ['data-currency' => 'EUR']);
@@ -111,13 +111,13 @@ BLADE);
         $this->assertLessThan(strpos($eur, '<input'), strpos($eur, 'oc-input-addon'));
 
         $pct = $this->render('<x-oc::decimal-input name="vat" percent :value="21" :decimals="0" />');
-        $this->assertElement($pct, 'input', 'oc-input oc-decimal-input', ['value' => '21', 'pattern' => '[0-9.]*']);
+        $this->assertElement($pct, 'input', 'oc-input oc-decimal-input', ['value' => '21', 'pattern' => '-?[0-9.]*']);
         $this->assertGreaterThan(strpos($pct, '<input'), strpos($pct, 'oc-input-addon'));
         $this->assertElement($pct, 'span', 'oc-input-addon', [], '%');
 
         $en = $this->render('<x-oc::decimal-input name="amount" locale="en-US" currency="USD" :value="1234.5" error />');
         $this->assertElement($en, 'div', 'oc-input-group oc-input-group--affix oc-input-group--error');
-        $this->assertElement($en, 'input', 'oc-input oc-decimal-input', ['value' => '1,234.50', 'aria-invalid' => 'true', 'pattern' => '[0-9,]*(\.[0-9]{1,2})?']);
+        $this->assertElement($en, 'input', 'oc-input oc-decimal-input', ['value' => '1,234.50', 'aria-invalid' => 'true', 'pattern' => '-?[0-9,]*(\.[0-9]{1,2})?']);
 
         // a string value (old input) is shown as it is
         $old = $this->render('<x-oc::decimal-input name="amount" currency="EUR" value="12,x" />');

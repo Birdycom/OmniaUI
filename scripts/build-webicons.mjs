@@ -34,6 +34,8 @@ export const BUILTIN = [
   "mdi:tray-arrow-up", "mdi:eye-outline", "mdi:image-outline", "mdi:camera-outline", "mdi:help-circle-outline", "mdi:timer-outline",
   "mdi:plus", "mdi:link-variant", "mdi:open-in-new", "mdi:play-circle", "mdi:play-circle-outline", "mdi:application-cog-outline",
   "mdi:format-list-bulleted", "mdi:calendar-blank-outline",
+  // 0.18.0: the rich text toolbar.
+  "mdi:format-bold", "mdi:format-italic", "mdi:format-underline", "mdi:format-list-numbered", "mdi:format-clear", "mdi:undo", "mdi:redo",
   "flag:nl-4x3", "flag:be-4x3", "flag:fr-4x3", "flag:de-4x3", "flag:gb-4x3", "flag:it-4x3", "flag:us-4x3",
 ];
 

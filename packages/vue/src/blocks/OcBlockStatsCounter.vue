@@ -7,12 +7,12 @@ export interface CounterStat {
   suffix?: string
   label: string
 }
-defineProps<{ items: CounterStat[] }>()
+const props = defineProps<{ items?: CounterStat[]; /** Same as items (the name React uses). */ stats?: CounterStat[] }>()
 </script>
 
 <template>
   <div class="oc-block-stats">
-    <div v-for="item in items" :key="item.label" class="oc-block-stat">
+    <div v-for="(item, i) in props.items ?? props.stats ?? []" :key="i" class="oc-block-stat">
       <OcCounter class="oc-block-stat-value" :to="item.to" :suffix="item.suffix" />
       <span class="oc-block-stat-label">{{ item.label }}</span>
     </div>

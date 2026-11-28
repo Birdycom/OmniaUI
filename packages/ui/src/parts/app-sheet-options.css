@@ -86,6 +86,10 @@ dialog.oc-sheet--floating {
   padding: var(--oc-sheet-margin);
   inline-size: min(calc(24rem + 2 * var(--oc-sheet-margin)), 100%);
 }
+/* 0.18.0: the free margin around the panel is part of the dialog box; without pointer events there a click in it lands on
+   the ::backdrop, so closedby="any" closes the sheet as it does beside a normal sheet. */
+dialog.oc-sheet--floating { pointer-events: none; }
+dialog.oc-sheet--floating > * { pointer-events: auto; }
 dialog.oc-sheet--floating:has(> .oc-sheet-content--wide) { inline-size: min(calc(40rem + 2 * var(--oc-sheet-margin)), 100%); }
 dialog.oc-sheet--floating .oc-sheet-content {
   overflow: clip;

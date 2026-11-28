@@ -14,7 +14,7 @@ export function bindLanguageCode(root: HTMLElement): void;
 export function otpActiveCell(selectionStart: number | null | undefined, valueLength: number, length: number): number;
 /** 0.17.1: marks the active cell of an input.oc-otp (data-otp-active + --oc-otp-active); returns a cleanup function. */
 export function bindOtp(input: HTMLInputElement): () => void;
-/** 0.18.0: a picked slot of .oc-time-picker goes into its .oc-time-input (input + change events) and closes the popover. */
+/** 0.18.0: a picked slot of .oc-time-picker goes into its .oc-time-input (input + change events) and closes the popover on a click, Enter or Space; the arrow keys keep it open. */
 export function bindTimePicker(root: HTMLElement): void;
 /** 0.18.0: selects the whole value of an input[data-oc-select-on-focus] on focus (a click or Tab). */
 export function bindSelectOnFocus(input: HTMLInputElement): void;
@@ -23,5 +23,13 @@ export const PHONE_FORMATS: Record<string, string>;
 /** 0.18.0: "470123456" + "### ## ## ##" (or [3, 2, 2, 2]) -> "470 12 34 56"; without a format: 3, then pairs. */
 export function formatPhoneDigits(digits: string, format?: string | number[] | null): string;
 /** 0.18.0: .oc-phone-input groups the number per country while typing and again when the country changes. */
+/** 0.18.0: the dial code (of dials) an international text starts with ("+31 6 ...", "0031 6 ..."), else null. */
+export function phoneDialOf(text: string, dials: readonly string[]): string | null;
+/** 0.18.0: national digits: without the dial code of an international text and without the trunk 0 (not +39). */
+export function phoneNationalDigits(text: string, dial?: string): string;
+/** 0.18.0: position just after the n-th digit of a grouped text. */
+export function phoneCaretAfter(text: string, n: number): number;
+/** 0.18.0: one edit of a phone field: the national digits and the caret as a count of digits in front of it. */
+export function phoneEdit(text: string, caret: number | null | undefined, prevDigits: string, inputType: string | undefined, dial: string): { digits: string; caretDigits: number };
 export function bindPhoneInput(root: HTMLElement): void;
 export function initFormExtras(scope?: ParentNode): void;

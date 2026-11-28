@@ -47,7 +47,8 @@ function separators(locale: string) {
 export function parseDecimal(text: string, locale = "nl-BE"): number | null {
   const { group, decimal } = separators(locale);
   const clean = text.trim().split(group).join("").replace(decimal, ".").replace(/\s/g, "").replace(/\u2212/g, "-");
-  if (!clean) return null;
+  // 0.18.0: only digits with one decimal mark and an optional sign ("0x10", "1e3" or "Infinity" are not numbers here)
+  if (!clean || !/^[-+]?(\d+\.?\d*|\.\d+)$/.test(clean)) return null;
   const n = Number(clean);
   return Number.isFinite(n) ? n : null;
 }
@@ -95,7 +96,11 @@ export const DecimalInput = forwardRef<HTMLInputElement, DecimalInputProps>(func
   /** The typed text without the characters this field does not take (minus, decimal mark). */
   const clean = (raw: string) => {
     let out = allowNegative ? raw : raw.replace(/[-\u2212]/g, "");
-    if (integer) out = out.split(separators(locale).decimal).join("");
+    // whole numbers: the decimal mark and what follows it go (a pasted "12,50" is 12, not 1250)
+    if (integer) {
+      const at = out.indexOf(separators(locale).decimal);
+      if (at >= 0) out = out.slice(0, at);
+    }
     return out;
   };
   /** The number of a text, rounded to the decimals of the field. */

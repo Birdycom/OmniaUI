@@ -111,7 +111,8 @@ const shown = computed(() => (text.value && !remote.value ? props.options.filter
 const showCustom = computed(() => !!props.allowCustomFromSearch && query.value !== '' && !props.options.some((o) => fold(o.label) === fold(query.value)))
 const rows = computed<Row[]>(() => [
   ...(props.clearLabel ? [{ key: 'clear', kind: 'clear' as const }] : []),
-  ...shown.value.map((o) => ({ key: `o:${String(o.value)}`, kind: 'option' as const, option: o, disabled: o.disabled })),
+  // 0.18.0: keyed by the place in options, so 1 and "1" (or two equal values) stay two rows with their own key and id
+  ...shown.value.map((o) => ({ key: `o:${props.options.indexOf(o)}`, kind: 'option' as const, option: o, disabled: o.disabled })),
   ...(showCustom.value ? [{ key: 'custom', kind: 'custom' as const }] : []),
 ])
 const enabled = computed(() => rows.value.filter((r) => !r.disabled))
@@ -121,7 +122,7 @@ const iconOnlyOn = computed(() => header.value && props.iconOnly)
 const usePortal = computed(() => props.portal ?? header.value)
 const withIcons = computed(() => iconOnlyOn.value || !!props.icon || props.options.some(hasVisual) || hasVisual(props.selected) || hasVisual(chosen.value))
 const fieldItem = computed(() => (hasVisual(chosen.value) ? chosen.value : undefined))
-const rowId = (r: Row) => (r.kind === 'option' ? `${listId}-${props.options.findIndex((o) => same(o.value, r.option!.value))}` : `${listId}-${r.kind}`)
+const rowId = (r: Row) => (r.kind === 'option' ? `${listId}-${props.options.indexOf(r.option!)}` : `${listId}-${r.kind}`)
 const activeId = computed(() => {
   const r = rows.value.find((x) => x.key === active.value)
   return open.value && r ? rowId(r) : undefined

@@ -14,7 +14,9 @@
   padding-block: 0.8rem;
 }
 
-:where(*:has(> .oc-otp--block)) { container-type: inline-size; }
+/* 0.18.0: the parent is a size container; where its width comes from its content (a table cell, a flex row, inline-block,
+   a fit-content dialog) it collapsed to 0: contain-intrinsic-inline-size is the content width to start from. */
+:where(*:has(> .oc-otp--block)) { container-type: inline-size; contain-intrinsic-inline-size: var(--oc-otp-block-size, 18rem); }
 .oc-otp.oc-otp--block {
   --oc-otp-cell: calc(100cqi / var(--oc-otp-length));
   inline-size: 100cqi;

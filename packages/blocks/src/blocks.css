@@ -235,6 +235,14 @@
   flex-direction: column;
 }
 
+/* The cards share the rows of the grid (subgrid): name, description, price, features, button. A longer name or
+   description only moves its own row, so the prices, the lists and the buttons stay on one line in every card. */
+@supports (grid-template-rows: subgrid) {
+  .oc-block-pricing-grid { grid-auto-rows: auto auto auto 1fr auto; }
+  .oc-block-pricing-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .oc-block-pricing-card:not(:has(> .oc-block-pricing-desc)) > .oc-block-pricing-name { grid-row: span 2; }
+}
+
 .oc-block-pricing-card--featured {
   border-color: var(--oc-block-accent);
   box-shadow: 0 0 0 1px var(--oc-block-accent);

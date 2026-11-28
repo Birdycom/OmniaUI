@@ -68,7 +68,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge({ va
   const a11y = iconOnly && title ? { role: "img", "aria-label": title } : {};
   const kind = status ? "status" : variant;
   return (
-    <span ref={ref} className={cx("oc-badge", kind !== "default" && `oc-badge--${kind}`, className)} title={title} data-status={status || undefined} data-module={module || undefined} {...a11y} {...rest}>
+    <span ref={ref} className={cx("oc-badge", kind !== "default" && `oc-badge--${kind}`, title && "oc-tooltip", className)} data-tooltip={title} data-status={status || undefined} data-module={module || undefined} {...a11y} {...rest}>
       {shownIcon != null && (typeof shownIcon === "string" ? <Webicon name={shownIcon} bare fallback="iconify" /> : shownIcon)}
       {kind === "readonly" && label != null ? <span>{label}</span> : label}
     </span>

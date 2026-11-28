@@ -35,8 +35,8 @@ const iconOnly = computed(() => !!(shownIcon.value || slots.icon) && !slots.defa
 
 <template>
   <span
-    :class="['oc-badge', kind !== 'default' && `oc-badge--${kind}`]"
-    :title="title"
+    :class="['oc-badge', kind !== 'default' && `oc-badge--${kind}`, title && 'oc-tooltip']"
+    :data-tooltip="title"
     :data-status="status || undefined"
     :data-module="module || undefined"
     :role="iconOnly && title ? 'img' : undefined"

@@ -454,9 +454,9 @@ class CardToneFooterLineAndEqualHeight extends Component
           </oc-demo>
 
           <h3 class="oc-section-content__title mt-2" id="accent">Accent band <span class="oc-badge-version">v0.16.0</span></h3>
-          <p class="oc-section-content__desc">A card that belongs to one mode or tone: <code>.oc-card--accent</code> with <code>data-tone</code> draws a 2px border in that color, and <code>.oc-card-band</code> puts a soft band in the same color at the top, with a <a href="mode-badge.html">mode badge</a>, a title with one line under it, and a status. <code>data-active="false"</code> marks the set that is not in use now: a dashed border and a calm band, still easy to read. The band runs from border to border (an accent card has no padding of its own; the text sits in <code>.oc-card-content</code>) and has a fixed minimum height, <code>--oc-card-band-min-h</code> (4.25rem), so it does not jump when the status comes or goes. Here the row sets it to the height of the tallest band (the status wraps under the title on a narrow card), so both bands line up and both cards are equally high.</p>
+          <p class="oc-section-content__desc">A card that belongs to one mode or tone: <code>.oc-card--accent</code> with <code>data-tone</code> draws a 2px border in that color, and <code>.oc-card-band</code> puts a soft band in the same color at the top, with a <a href="mode-badge.html">mode badge</a>, a title with one line under it, and a status. <code>data-active="false"</code> marks the set that is not in use now: a dashed border and a calm band, still easy to read. The band runs from border to border (an accent card has no padding of its own; the text sits in <code>.oc-card-content</code>) and has a fixed minimum height, <code>--oc-card-band-min-h</code> (4.25rem), so it does not jump when the status comes or goes. Here the cards sit in an <code>.oc-card-grid--bands</code> (see <a href="#bands">bands in a row</a>): the bands share a row, so both are as high as the tallest one (the status wraps under the title on a narrow card), without a height to guess.</p>
           <oc-demo title="Card - accent band">
-<div class="grid gap-2 w-full" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); grid-auto-rows: 1fr; --oc-card-band-min-h: 7.5rem">
+<div class="oc-card-grid oc-card-grid--bands w-full" style="--oc-card-min: 16rem; --oc-card-gap: 0.5rem">
   <article class="oc-card oc-card--accent oc-card--fill" data-tone="test">
     <div class="oc-card-band">
       <span class="oc-mode-badge oc-mode-badge--lg" data-mode="test">Test</span>
@@ -473,7 +473,7 @@ class CardToneFooterLineAndEqualHeight extends Component
     <div class="oc-card-content">Team codes start with L. Hand them out on the day.</div>
   </article>
 </div>
-<oc-code lang="html">&lt;div class="grid gap-2 w-full" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); grid-auto-rows: 1fr; --oc-card-band-min-h: 7.5rem"&gt;
+<oc-code lang="html">&lt;div class="oc-card-grid oc-card-grid--bands w-full" style="--oc-card-min: 16rem; --oc-card-gap: 0.5rem"&gt;
   &lt;article class="oc-card oc-card--accent oc-card--fill" data-tone="test"&gt;
     &lt;div class="oc-card-band"&gt;
       &lt;span class="oc-mode-badge oc-mode-badge--lg" data-mode="test"&gt;Test&lt;/span&gt;
@@ -696,6 +696,131 @@ class CardBandsInARow extends Component
     &lt;/x-oc::card&gt;
 &lt;/x-oc::card.grid&gt;</oc-code>
           </oc-demo>
+          <h3 class="oc-section-content__title mt-2" id="subgrid">Cards in a grid: every part on one line <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc"><code>.oc-card-grid--subgrid</code> (React <code>&lt;CardGrid subgrid&gt;</code>, Vue <code>&lt;OcCardGrid subgrid&gt;</code>, Blade <code>&lt;x-oc::card.grid subgrid&gt;</code>): the cards share the rows of the grid (CSS subgrid). Each part of a card takes a row, and a header with a title and a description takes two, so the titles, the descriptions, the content and the footers of the cards side by side start on one line, whether a description runs one line or three. The cards are equally high. It works for any card in the grid (product, tint, media and toggle field cards too); the grid counts the parts of its fullest card, up to ten. <code>tracks</code> (<code>--oc-card-tracks</code>) sizes those rows; give the part that differs in length a <code>1fr</code> row (here the description: <code>auto 1fr auto auto</code>) and the cards are equally high across rows too. For a card with bands use <code>--bands</code>.</p>
+          <oc-demo title="Card - subgrid">
+<div class="oc-card-grid oc-card-grid--subgrid w-full" style="--oc-card-min: 14rem; --oc-card-gap: 1rem; --oc-card-tracks: auto 1fr auto auto">
+  <article class="oc-card">
+    <div class="oc-card-header"><h3 class="oc-card-title">Starter</h3><p class="oc-card-description">For a small team that starts today.</p></div>
+    <div class="oc-card-content">3 users</div>
+    <div class="oc-card-footer"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Choose Starter</button></div>
+  </article>
+  <article class="oc-card">
+    <div class="oc-card-header"><h3 class="oc-card-title">Business</h3><p class="oc-card-description">For a company with several departments, sites and their own approval flow.</p></div>
+    <div class="oc-card-content">25 users</div>
+    <div class="oc-card-footer"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Choose Business</button></div>
+  </article>
+  <article class="oc-card">
+    <div class="oc-card-header"><h3 class="oc-card-title">Enterprise</h3><p class="oc-card-description">For groups.</p></div>
+    <div class="oc-card-content">Unlimited users</div>
+    <div class="oc-card-footer"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Contact us</button></div>
+  </article>
+</div>
+<oc-code lang="html">&lt;div class="oc-card-grid oc-card-grid--subgrid" style="--oc-card-min: 14rem; --oc-card-gap: 1rem; --oc-card-tracks: auto 1fr auto auto"&gt;
+  &lt;article class="oc-card"&gt;
+    &lt;div class="oc-card-header"&gt;&lt;h3 class="oc-card-title"&gt;Starter&lt;/h3&gt;&lt;p class="oc-card-description"&gt;For a small team that starts today.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="oc-card-content"&gt;3 users&lt;/div&gt;
+    &lt;div class="oc-card-footer"&gt;&lt;button class="oc-btn oc-btn--outline oc-btn--sm" type="button"&gt;Choose Starter&lt;/button&gt;&lt;/div&gt;
+  &lt;/article&gt;
+  &lt;article class="oc-card"&gt;
+    &lt;div class="oc-card-header"&gt;&lt;h3 class="oc-card-title"&gt;Business&lt;/h3&gt;&lt;p class="oc-card-description"&gt;For a company with several departments, sites and their own approval flow.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="oc-card-content"&gt;25 users&lt;/div&gt;
+    &lt;div class="oc-card-footer"&gt;&lt;button class="oc-btn oc-btn--outline oc-btn--sm" type="button"&gt;Choose Business&lt;/button&gt;&lt;/div&gt;
+  &lt;/article&gt;
+  &lt;article class="oc-card"&gt;
+    &lt;div class="oc-card-header"&gt;&lt;h3 class="oc-card-title"&gt;Enterprise&lt;/h3&gt;&lt;p class="oc-card-description"&gt;For groups.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="oc-card-content"&gt;Unlimited users&lt;/div&gt;
+    &lt;div class="oc-card-footer"&gt;&lt;button class="oc-btn oc-btn--outline oc-btn--sm" type="button"&gt;Contact us&lt;/button&gt;&lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</oc-code>
+<oc-code lang="tsx">import { Button, Card, CardContent, CardDescription, CardFooter, CardGrid, CardHeader, CardTitle } from "@birdycom/omniaui-react";
+
+const plans = [
+  { name: "Starter", description: "For a small team that starts today.", content: "3 users", action: "Choose Starter" },
+  { name: "Business", description: "For a company with several departments, sites and their own approval flow.", content: "25 users", action: "Choose Business" },
+  { name: "Enterprise", description: "For groups.", content: "Unlimited users", action: "Contact us" },
+];
+
+export function Example() {
+  return (
+    &lt;CardGrid subgrid min="14rem" gap="1rem" tracks="auto 1fr auto auto"&gt;
+      {plans.map((plan) =&gt; (
+        &lt;Card key={plan.name}&gt;
+          &lt;CardHeader&gt;&lt;CardTitle&gt;{plan.name}&lt;/CardTitle&gt;&lt;CardDescription&gt;{plan.description}&lt;/CardDescription&gt;&lt;/CardHeader&gt;
+          &lt;CardContent&gt;{plan.content}&lt;/CardContent&gt;
+          &lt;CardFooter&gt;&lt;Button variant="outline" size="sm"&gt;{plan.action}&lt;/Button&gt;&lt;/CardFooter&gt;
+        &lt;/Card&gt;
+      ))}
+    &lt;/CardGrid&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcButton, OcCard, OcCardGrid } from "@birdycom/omniaui-vue";
+
+const plans = [
+  { name: "Starter", description: "For a small team that starts today.", content: "3 users", action: "Choose Starter" },
+  { name: "Business", description: "For a company with several departments, sites and their own approval flow.", content: "25 users", action: "Choose Business" },
+  { name: "Enterprise", description: "For groups.", content: "Unlimited users", action: "Contact us" },
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcCardGrid subgrid min="14rem" gap="1rem" tracks="auto 1fr auto auto"&gt;
+    &lt;OcCard v-for="plan in plans" :key="plan.name" :title="plan.name" :description="plan.description"&gt;
+      {{ plan.content }}
+      &lt;template #footer&gt;&lt;OcButton variant="outline" size="sm"&gt;{{ plan.action }}&lt;/OcButton&gt;&lt;/template&gt;
+    &lt;/OcCard&gt;
+  &lt;/OcCardGrid&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::card.grid subgrid min="14rem" gap="1rem" tracks="auto 1fr auto auto"&gt;
+    @foreach ([
+        ['name' =&gt; 'Starter', 'description' =&gt; 'For a small team that starts today.', 'content' =&gt; '3 users', 'action' =&gt; 'Choose Starter'],
+        ['name' =&gt; 'Business', 'description' =&gt; 'For a company with several departments, sites and their own approval flow.', 'content' =&gt; '25 users', 'action' =&gt; 'Choose Business'],
+        ['name' =&gt; 'Enterprise', 'description' =&gt; 'For groups.', 'content' =&gt; 'Unlimited users', 'action' =&gt; 'Contact us'],
+    ] as $plan)
+        &lt;x-oc::card :title="$plan['name']" :description="$plan['description']"&gt;
+            {{ $plan['content'] }}
+            &lt;x-slot:footer&gt;&lt;x-oc::button variant="outline" size="sm"&gt;{{ $plan['action'] }}&lt;/x-oc::button&gt;&lt;/x-slot:footer&gt;
+        &lt;/x-oc::card&gt;
+    @endforeach
+&lt;/x-oc::card.grid&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class PlanCards extends Component
+{
+    public array $plans = [
+        ['name' =&gt; 'Starter', 'description' =&gt; 'For a small team that starts today.', 'content' =&gt; '3 users', 'action' =&gt; 'Choose Starter'],
+        ['name' =&gt; 'Business', 'description' =&gt; 'For a company with several departments, sites and their own approval flow.', 'content' =&gt; '25 users', 'action' =&gt; 'Choose Business'],
+        ['name' =&gt; 'Enterprise', 'description' =&gt; 'For groups.', 'content' =&gt; 'Unlimited users', 'action' =&gt; 'Contact us'],
+    ];
+
+    public function choose(string $name): void
+    {
+        // your own action
+    }
+
+    public function render()
+    {
+        return view('livewire.plan-cards');
+    }
+}
+
+{{-- resources/views/livewire/plan-cards.blade.php --}}
+&lt;div&gt;
+    &lt;x-oc::card.grid subgrid min="14rem" gap="1rem" tracks="auto 1fr auto auto"&gt;
+        @foreach ($plans as $plan)
+            &lt;x-oc::card :title="$plan['name']" :description="$plan['description']" wire:key="plan-{{ $plan['name'] }}"&gt;
+                {{ $plan['content'] }}
+                &lt;x-slot:footer&gt;&lt;x-oc::button variant="outline" size="sm" wire:click="choose('{{ $plan['name'] }}')"&gt;{{ $plan['action'] }}&lt;/x-oc::button&gt;&lt;/x-slot:footer&gt;
+            &lt;/x-oc::card&gt;
+        @endforeach
+    &lt;/x-oc::card.grid&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
           <h3 class="oc-section-content__title mt-2" id="bare">Bare card <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc">A bare card is the surface without padding and without clipping (<code>.oc-card--bare</code>): your own parts go straight in, a table runs from edge to edge and a menu inside may stick out. React <code>&lt;Card bare&gt;</code>; Vue and Blade <code>bare</code> also leave out the <code>.oc-card-content</code> wrapper. <code>CardAction</code> (<code>.oc-card-action</code>) sits in the top-right corner of the header.</p>
           <oc-demo title="Card - bare">
@@ -839,6 +964,7 @@ class CardBare extends Component
               <tr><td><code>.oc-card--fill</code></td><td>The card takes the full height of its grid or flex cell; the content grows and the footer stays at the bottom. React / Vue / Blade: <code>fill</code>.</td></tr>
               <tr><td><code>data-tone="primary | info | success | warning | destructive"</code></td><td>A border in the tone and a 3px bar on the start side. Own color: <code>--oc-card-tone</code>.</td></tr>
               <tr><td><code>.oc-card--accent[data-tone]</code></td><td>A 2px border in the tone: <code>primary</code>, <code>info</code>, <code>success</code>, <code>warning</code>, <code>destructive</code>, or the modes <code>test</code> / <code>live</code>. <code>data-active="false"</code>: dashed, for a set that is not in use now. React / Vue / Blade: <code>accent</code>, <code>inactive</code>.</td></tr>
+              <tr><td><code>.oc-card-grid--subgrid</code></td><td>v0.18.0: on an <code>.oc-card-grid</code>: the cards share the rows of the grid (subgrid), one row per part (a header with a description: two), so every part lines up with the cards beside it. Prop <code>subgrid</code> on <code>CardGrid</code> / <code>OcCardGrid</code> / <code>&lt;x-oc::card.grid&gt;</code>; <code>--oc-card-rows</code> on the grid sets the number of rows yourself; <code>tracks</code> / <code>--oc-card-tracks</code> sizes them (<code>auto 1fr auto auto</code>: equally high across rows too).</td></tr>
               <tr><td><code>.oc-card-grid--bands</code></td><td>On an <code>.oc-card-grid</code>: the cards share their rows (subgrid), so bands, content and footers of cards side by side line up without a fixed height.</td></tr>
               <tr><td><code>.oc-card-band</code></td><td>Soft band at the top of an accent card, from border to border, at least <code>--oc-card-band-min-h</code> (4.25rem) high: a badge, <code>.oc-card-band__title</code> (with a <code>&lt;small&gt;</code> line) and a status. React <code>&lt;CardBand&gt;</code>, Vue <code>&lt;OcCardBand&gt;</code> (slot <code>band</code> of the card), Blade <code>&lt;x-oc::card-band&gt;</code>.</td></tr>
               <tr><td><code>.oc-card-link</code> / <code>.oc-card-text</code></td><td>A text link in the primary color / muted body text.</td></tr>

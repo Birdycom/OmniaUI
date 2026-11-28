@@ -857,10 +857,12 @@ input.oc-input[type="date"],
 input.oc-input[type="time"],
 input.oc-input[type="datetime-local"],
 input.oc-input[type="month"] { inline-size: auto; min-inline-size: 11rem; }
+/* Chromium pads the date fields 1px top and bottom: without it a date, time or month field is as high as a text field. */
+input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"])::-webkit-datetime-edit-fields-wrapper { padding-block: 0; }
 
 /* ===================================================================
    CHART TOKENS — categorical series colors from the Omnia palette (light-dark). Use as fill/stroke/background.
-   Helpers: .oc-chart-legend · .oc-chart-swatch · .oc-chart-bars (+ --oc-bar) · .oc-chart-pie (conic-gradient from inline stops)
+   Helpers: .oc-chart-legend · .oc-chart-swatch · .oc-chart-bars (+ --oc-bar) · .oc-chart-pie (conic-gradient from --oc-pie-stops)
    Series: nth-child auto-assigns --oc-chart-color 1..5 on .oc-chart-bars > *, .oc-chart-legend > *.
    =================================================================== */
 :root {
@@ -909,7 +911,8 @@ input.oc-input[type="month"] { inline-size: auto; min-inline-size: 11rem; }
 .oc-chart-bars > :nth-child(5n + 3) { --oc-chart-color: var(--oc-chart-3); }
 .oc-chart-bars > :nth-child(5n + 4) { --oc-chart-color: var(--oc-chart-4); }
 .oc-chart-bars > :nth-child(5n + 5) { --oc-chart-color: var(--oc-chart-5); }
-.oc-chart-pie { --oc-pie-size: 9rem; inline-size: var(--oc-pie-size); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--oc-chart-1) 0 40%, var(--oc-chart-2) 0 65%, var(--oc-chart-3) 0 82%, var(--oc-chart-4) 0 100%); }
+/* Pie: stops from --oc-pie-stops (or an inline background); without them an empty muted disc, never sample slices */
+.oc-chart-pie { --oc-pie-size: 9rem; inline-size: var(--oc-pie-size); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--oc-pie-stops, var(--oc-muted) 0 100%)); }
 .oc-chart-pie--donut { mask: radial-gradient(circle, transparent 0 52%, var(--color-black-60) 53%); }
 
 /* ===================================================================

@@ -37,7 +37,7 @@
             @endif
         </div>
         @if ($participants)
-            <div class="oc-avatar-group oc-message-thread__people" aria-label="{{ count($participants) }} participants">@foreach ($participants as $p)<span class="oc-avatar"{!! empty($p['name']) ? '' : ' title="'.e($p['name']).'"' !!}>{{ $p['initials'] }}</span>@endforeach</div>
+            <div class="oc-avatar-group oc-message-thread__people" aria-label="{{ count($participants) }} participants">@foreach ($participants as $p)<span class="oc-avatar oc-tooltip"{!! empty($p['name']) ? '' : ' data-tooltip="'.e($p['name']).'"' !!}>{{ $p['initials'] }}</span>@endforeach</div>
         @endif
         @if ($status || $menu)
             <div class="oc-message-thread__actions">

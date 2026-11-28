@@ -137,7 +137,7 @@ class V0170W2Test extends TestCase
         $counts = $this->render('<x-oc::filter-counts name="v" :options="[[\'value\' => \'a\', \'label\' => \'A\', \'count\' => 1, \'disabled\' => true]]" />');
         $this->assertElement($counts, 'input', '', ['type' => 'radio', 'disabled' => null]);
         $colors = $this->render('<x-oc::color-select name="c" :options="[\'p\' => [\'Purple\', \'var(--color-purple-50)\', true, \'Purple, in use\'], \'r\' => [\'Red\', \'var(--color-red-70)\']]" />');
-        $this->assertElement($colors, 'label', 'oc-color-select-option', ['title' => 'Purple, in use']);
+        $this->assertElement($colors, 'label', 'oc-color-select-option oc-tooltip', ['data-tooltip' => 'Purple, in use']);
         $this->assertSame(1, substr_count($colors, 'disabled'));
     }
 

@@ -176,12 +176,13 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const showCustom = !!allowCustomFromSearch && query !== "" && !options.some((o) => fold(o.label) === fold(query));
   const rows: Row[] = [
     ...(clearLabel ? [{ key: "clear", kind: "clear" as const }] : []),
-    ...shown.map((o) => ({ key: `o:${String(o.value)}`, kind: "option" as const, option: o, disabled: o.disabled })),
+    // 0.18.0: keyed by the place in options, so 1 and "1" (or two equal values) stay two rows with their own key and id
+    ...shown.map((o) => ({ key: `o:${options.indexOf(o)}`, kind: "option" as const, option: o, disabled: o.disabled })),
     ...(showCustom ? [{ key: "custom", kind: "custom" as const }] : []),
   ];
   const enabled = rows.filter((r) => !r.disabled);
   const withIcons = iconOnlyOn || icon != null || options.some(hasVisual) || hasVisual(selected) || hasVisual(chosen);
-  const rowId = (r: Row) => (r.kind === "option" ? `${listId}-${options.findIndex((o) => same(o.value, r.option!.value))}` : `${listId}-${r.kind}`);
+  const rowId = (r: Row) => (r.kind === "option" ? `${listId}-${options.indexOf(r.option!)}` : `${listId}-${r.kind}`);
   const activeRow = rows.find((r) => r.key === active);
 
   // Server search: debounced call with what is typed.
@@ -282,7 +283,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     setOpen(true);
     if (remote) { search(next); setActive(null); return; }
     const first = options.find((o) => !o.disabled && fold(o.label).includes(fold(next).trim()));
-    setActive(first ? `o:${String(first.value)}` : null);
+    setActive(first ? `o:${options.indexOf(first)}` : null);
   };
 
   const footer = manageHref != null || onManage != null;

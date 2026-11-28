@@ -189,8 +189,8 @@ function onKeydown(e: KeyboardEvent) {
         <li v-if="s > 0" class="oc-command-separator" role="separator"></li>
         <li v-if="section.label" class="oc-command-group-label" role="presentation">{{ section.label }}</li>
         <li
-          v-for="item in section.items"
-          :key="item.value ?? item.label"
+          v-for="(item, n) in section.items"
+          :key="`${item.value ?? item.label}~${n}`"
           class="oc-command-item"
           role="option"
           :aria-selected="flat[current()] === item ? 'true' : undefined"

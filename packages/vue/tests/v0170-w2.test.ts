@@ -182,7 +182,7 @@ describe('0.17.0 W2 table compact footer span', () => {
 describe('0.17.0 W2 color select', () => {
   it('disabled option with a title', () => {
     const w = mount(OcColorSelect, { props: { options: [{ value: 'p', label: 'Purple', color: 'var(--color-purple-50)', disabled: true, title: 'Purple, in use' }] } })
-    expect(w.find('label').attributes('title')).toBe('Purple, in use')
+    expect(w.find('label').attributes('data-tooltip')).toBe('Purple, in use')
     expect(w.find('input').attributes('disabled')).toBeDefined()
   })
 })

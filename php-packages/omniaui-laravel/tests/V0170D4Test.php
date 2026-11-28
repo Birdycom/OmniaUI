@@ -110,7 +110,7 @@ class V0170D4Test extends TestCase
     {
         $html = $this->render('<x-oc::data-table table-id="dt" :visible-columns="[\'price\']" :columns="'.self::COLUMNS.'" :rows="'.self::ROWS.'" />');
         $this->assertElement($html, 'div', 'oc-dropdown-menu oc-data-table-colpick', ['id' => 'dt-colpick', 'popover' => null]);
-        $this->assertElement($html, 'button', 'oc-btn oc-btn--plain oc-data-table-columns-btn', ['popovertarget' => 'dt-colpick']);
+        $this->assertElement($html, 'button', 'oc-btn oc-btn--plain oc-data-table-columns-btn oc-tooltip', ['popovertarget' => 'dt-colpick']);
         $this->assertMatchesRegularExpression('#data-oc-visible-col="name" checked disabled#', $html, 'a column that cannot hide stays checked');
         $this->assertMatchesRegularExpression('#data-oc-visible-col="sku"\s*>#', $html, 'a hidden column is unchecked');
         $this->assertMatchesRegularExpression('#data-oc-visible-col="price" checked\s*>#', $html);

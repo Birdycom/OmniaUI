@@ -1,5 +1,6 @@
 <!-- File: packages/vue/src/components/OcTopbar.vue | Map: optional strip -> header.oc-topbar (variant, center, plain, fixed) -> brand (logo + name) -> checkbox toggle + burger -> nav (navmenu links) -> actions -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Site bar with brand, menu (.oc-navmenu--site), actions and a burger menu without JavaScript (checkbox).
  * Slots: brand (brand link content after the logo; default `brand`), default (replaces the navmenu inside the nav),
@@ -54,7 +55,7 @@ const toggleId = useUid('oc-topbar')
       <slot>
         <ul class="oc-navmenu oc-navmenu--site">
           <li v-for="l in links" :key="l.href + l.label">
-            <a class="oc-navmenu-link" :href="l.href" :aria-current="l.current ? 'page' : undefined" :aria-label="l.icon ? l.label : undefined"><OcWebicon v-if="l.icon" :name="l.icon" class="oc-navmenu-icon" bare fallback="iconify" /><template v-else>{{ l.label }}</template></a>
+            <a class="oc-navmenu-link" :href="safeHref(l.href)" :aria-current="l.current ? 'page' : undefined" :aria-label="l.icon ? l.label : undefined"><OcWebicon v-if="l.icon" :name="l.icon" class="oc-navmenu-icon" bare fallback="iconify" /><template v-else>{{ l.label }}</template></a>
           </li>
         </ul>
       </slot>

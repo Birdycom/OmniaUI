@@ -276,7 +276,7 @@ export function DataTableName({ name, initials, avatar, badge, sub }: DataTableN
 }
 
 const defaultActions = (row: DataTableRow, edit = DATA_TABLE_EN.edit) => (
-  <button className="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm" type="button" aria-label={fill(edit, row.values?.name ?? row.key)} title={fill(edit, "").trim()}>
+  <button className="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label={fill(edit, row.values?.name ?? row.key)} data-tooltip={fill(edit, "").trim()}>
     <Icon d={MDI.pencil_outline} />
   </button>
 );
@@ -465,7 +465,7 @@ export function DataTable({
       <div className="oc-data-table-toolbar">
         <div className="oc-data-table-heading">
           <span className="oc-data-table-title">{title}</span>
-          <button className="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm" type="button" popoverTarget={`${tableId}-menu`} aria-label={L.listActions} title={L.listActions}>
+          <button className="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" popoverTarget={`${tableId}-menu`} aria-label={L.listActions} data-tooltip={L.listActions}>
             <Icon d={MDI.tune_variant} />
           </button>
           <div className="oc-dropdown-menu" id={`${tableId}-menu`} popover="auto">
@@ -570,7 +570,7 @@ export function DataTable({
                   <span className="oc-data-table-th">
                     {L.actions}
                     {(columnMenu || picker) && (
-                      <button className="oc-btn oc-btn--plain oc-data-table-columns-btn" type="button" popoverTarget={picker ? `${tableId}-colpick` : `${tableId}-columns`} aria-label={L.columns} title={L.columns}>
+                      <button className="oc-btn oc-btn--plain oc-data-table-columns-btn oc-tooltip" type="button" popoverTarget={picker ? `${tableId}-colpick` : `${tableId}-columns`} aria-label={L.columns} data-tooltip={L.columns}>
                         <Icon d={MDI.view_column_outline} />
                       </button>
                     )}
@@ -604,7 +604,7 @@ export function DataTable({
                     return (
                       <td key={col.key} data-oc-col={col.key} data-numeric={col.numeric ? "" : undefined} data-hide-below={col.hideBelow} data-oc-value={row.values?.[col.key]}>
                         {col.truncate && typeof cell === "string"
-                          ? <span className="oc-data-table-truncate" style={{ ["--oc-data-table-truncate" as string]: col.truncate }} title={cell}>{cell}</span>
+                          ? <span className="oc-data-table-truncate oc-tooltip" style={{ ["--oc-data-table-truncate" as string]: col.truncate }} data-tooltip={cell}>{cell}</span>
                           : cell}
                       </td>
                     );

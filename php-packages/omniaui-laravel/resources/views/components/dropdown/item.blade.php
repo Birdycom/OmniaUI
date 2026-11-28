@@ -10,9 +10,11 @@
     $tag = $href !== null ? 'a' : 'button';
     $check = $checked !== null;
     $extra = array_filter([
-        'href' => $href,
+        // 0.18.0: a javascript:, vbscript: or data: href is dropped
+        'href' => $tag === 'a' ? (\Omniacss\Laravel\Href::safe($href) ?? '#') : null,
         'type' => $tag === 'button' ? 'button' : null,
-        'role' => $check ? ($radio ? 'menuitemradio' : 'menuitemcheckbox') : null,
+        // 0.18.0: every item has a menu role (menuitem, or menuitemcheckbox / menuitemradio); a role attribute of your own wins
+        'role' => $check ? ($radio ? 'menuitemradio' : 'menuitemcheckbox') : 'menuitem',
         'aria-checked' => $check ? ($checked ? 'true' : 'false') : null,
         'aria-disabled' => $disabled ? 'true' : null,
         'disabled' => $disabled && $tag === 'button' ? true : null,

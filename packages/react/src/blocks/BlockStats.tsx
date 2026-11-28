@@ -12,7 +12,7 @@ export interface BlockStatsProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /** `.oc-block-stats`: key figures row. */
-export const BlockStats = forwardRef<HTMLDivElement, BlockStatsProps>(function BlockStats({ stats, className, ...rest }, ref) {
+export const BlockStats = forwardRef<HTMLDivElement, BlockStatsProps>(function BlockStats({ stats = [], className, ...rest }, ref) {
   return (
     <div ref={ref} className={cx("oc-block-stats", className)} {...rest}>
       {stats.map((s, i) => (

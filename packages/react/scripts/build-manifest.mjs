@@ -7,8 +7,12 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Login01 -> login-01: a letter followed by a digit also gets a dash (existing names have none).
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/([a-zA-Z])([0-9])/g, "$1-$2").toLowerCase();
-// Components whose markup lives in another snippet.
-const snippetAlias = { footerbar: "site-footer", "product-card": "fly-in", "badge-source": "badge", "tag-list": "feature-card", topbar: "site-header", "section-block": "page-sections", "stat-list": "definition-list" };
+// Components whose markup lives in another snippet (the docs page they are shown on). Every name keeps working in
+// "omniaui add"; the page name copies the whole group (packages/ui/names.json, scripts/build-names.mjs).
+const snippetAlias = {
+  footerbar: "site-footer", "product-card": "fly-in", "badge-source": "badge", "tag-list": "feature-card", topbar: "site-header", "stat-list": "definition-list",
+  "lazy-image": "lazy", "glass-bar": "glass", "language-menu": "language-select", "link-card": "feature-card", "sidebar-meta": "sidebar", "header-settings": "theme-switch",
+};
 const list = (dir) => fs.readdirSync(path.join(root, "src", dir)).filter((f) => f.endsWith(".tsx")).sort();
 
 const items = [];

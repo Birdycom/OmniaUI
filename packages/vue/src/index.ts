@@ -184,6 +184,7 @@ import OcResizable from './components/OcResizable.vue'
 import OcResizablePanel from './components/OcResizablePanel.vue'
 import OcResult from './components/OcResult.vue'
 import OcRibbon from './components/OcRibbon.vue'
+import OcRichText from './components/OcRichText.vue'
 import OcSaveStatus from './components/OcSaveStatus.vue'
 import OcScrim from './components/OcScrim.vue'
 import OcScrollArea from './components/OcScrollArea.vue'
@@ -503,6 +504,7 @@ export {
   OcResizablePanel,
   OcResult,
   OcRibbon,
+  OcRichText,
   OcSaveStatus,
   OcScrim,
   OcScrollArea,
@@ -908,6 +910,7 @@ export const components: Record<string, Component> = {
   OcResizablePanel,
   OcResult,
   OcRibbon,
+  OcRichText,
   OcSaveStatus,
   OcScrim,
   OcScrollArea,

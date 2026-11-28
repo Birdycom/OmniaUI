@@ -1,5 +1,6 @@
 <!-- File: packages/vue/src/components/OcToc.vue | Map: nav.oc-toc -> title -> groups (label + list) or one list -> slot -> scroll-spy (toc.js) -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * "On this page" list of heading links (snippets/toc.html; groups as in doc-layout.html).
  * Props: items ({ href, label, sub?, current? }[]), groups ({ label, items }[]), title, label (aria-label), spy (toc.js, default true), line.
@@ -42,13 +43,13 @@ onBeforeUnmount(() => stop?.())
       <p class="oc-toc-group-label">{{ group.label }}</p>
       <ul class="oc-toc-list">
         <li v-for="(item, i) in group.items" :key="i" :class="item.sub ? 'oc-toc-item--sub' : undefined">
-          <a class="oc-toc-link" :href="item.href" :aria-current="item.current ? 'true' : undefined">{{ item.label }}</a>
+          <a class="oc-toc-link" :href="safeHref(item.href)" :aria-current="item.current ? 'true' : undefined">{{ item.label }}</a>
         </li>
       </ul>
     </template>
     <ul v-if="items" class="oc-toc-list">
       <li v-for="(item, i) in items" :key="i" :class="item.sub ? 'oc-toc-item--sub' : undefined">
-        <a class="oc-toc-link" :href="item.href" :aria-current="item.current ? 'true' : undefined">{{ item.label }}</a>
+        <a class="oc-toc-link" :href="safeHref(item.href)" :aria-current="item.current ? 'true' : undefined">{{ item.label }}</a>
       </li>
     </ul>
     <slot />

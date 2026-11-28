@@ -20,7 +20,7 @@
                 {{ $item['label'] ?? $item['title'] ?? '' }}
             @endif
             @if (! empty($item['href']))
-                <a class="oc-btn oc-btn--outline oc-btn--sm" href="{{ $item['href'] }}">{{ $item['action'] ?? 'Open' }}</a>
+                <a class="oc-btn oc-btn--outline oc-btn--sm" href="{{ \Omniacss\Laravel\Href::safe($item['href']) ?? '#' }}">{{ $item['action'] ?? 'Open' }}</a>
             @endif
         </li>
     @endforeach

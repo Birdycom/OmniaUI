@@ -110,7 +110,16 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       <div className={listClass} role="tablist" aria-label={listLabel}>
         {tabs.map((t) => (
           <label className="oc-tab-trigger" key={t.value}>
-            <input type="radio" name={group} value={t.value} checked={current === t.value} disabled={t.disabled} onChange={() => setCurrent(t.value)} /> {inner(t)}
+            {/* 0.18.0: the chosen or focused tab scrolls into view in a scrolling tab list */}
+            <input
+              type="radio"
+              name={group}
+              value={t.value}
+              checked={current === t.value}
+              disabled={t.disabled}
+              onChange={(e) => { setCurrent(t.value); revealTab(e.currentTarget.closest<HTMLElement>("label")); }}
+              onFocus={(e) => revealTab(e.currentTarget.closest<HTMLElement>("label"))}
+            /> {inner(t)}
           </label>
         ))}
       </div>

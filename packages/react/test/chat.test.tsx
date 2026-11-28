@@ -114,7 +114,12 @@ describe("Prose and ChartLine", () => {
   it("ChartLine computes the same paths, dots and axis as the snippet", () => {
     const snippet = chartLineSnippet;
     const expected = [...snippet.matchAll(/class="oc-chart-line__path" d="([^"]+)"/g)].map((m) => m[1]);
-    const { container } = render(<ChartLine />);
+    const demo = {
+      title: "Visitors", sub: "January – June 2026", label: "Visitors per month",
+      series: [{ name: "Desktop", values: [186, 305, 237, 73, 209, 214] }, { name: "Mobile", values: [80, 200, 120, 190, 130, 140] }],
+      labels: ["January", "February", "March", "April", "May", "June"], xLabels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    };
+    const { container } = render(<ChartLine {...demo} />);
     expect(Array.from(container.querySelectorAll(".oc-chart-line__path")).map((p) => p.getAttribute("d"))).toEqual(expected);
     expect(container.firstChild).toHaveClass("oc-chart-line", "oc-chart-line--dots");
     expect(Array.from(container.querySelectorAll(".oc-chart-line__y li")).map((li) => li.textContent)).toEqual(["320", "240", "160", "80", "0"]);
@@ -122,6 +127,6 @@ describe("Prose and ChartLine", () => {
     expect(col).toHaveAttribute("aria-label", "January: Desktop 186, Mobile 80");
     expect((col.querySelector(".oc-chart-line__dot") as HTMLElement).style.getPropertyValue("--y")).toBe("58.13%");
     expect(niceMax(305)).toBe(320);
-    expect(render(<ChartLine variant="area" dots={false} />).container.firstChild).toHaveClass("oc-chart-line--area");
+    expect(render(<ChartLine {...demo} variant="area" dots={false} />).container.firstChild).toHaveClass("oc-chart-line--area");
   });
 });

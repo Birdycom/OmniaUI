@@ -7,12 +7,19 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { cwd, exists, pkgDir, posix } from "./project.mjs";
 
+/** 0.18.0: a copied script without its .map file loses the //# sourceMappingURL comment (no 404 in the devtools). */
+export const stripSourceMap = (code) => code.replace(/\r?\n?\/\/[#@] sourceMappingURL=\S+\s*$/, "\n");
+
 /** [package, file in the package, name in the project, what it does]. */
 const SCRIPTS = [
   ["@birdycom/omniaui", "dist/data-table.js", "oc-data-table.js", "list table: sort, filter, select, paginate"],
   ["@birdycom/omniaui", "dist/carousel.js", "oc-carousel.js", "looping carousel (.oc-carousel--loop)"],
   ["@birdycom/omniaui", "dist/barcode.js", "oc-barcode.js", "barcode SVG (.oc-barcode: EAN-13, EAN-8, UPC-A, Code 128, QR)"],
   ["@birdycom/omniaui", "dist/sortable-list.js", "oc-sortable-list.js", "sortable list: reorder by drag (touch, pen, mouse) or Space + arrows, oc-reorder event ([data-oc-sortable])"],
+  // rich text: the engine and the sanitizer first (installed by the app), then the editor; the script tags keep this order
+  ["squire-rte", "dist/squire.js", "oc-squire.js", "rich text engine (squire-rte, MIT, window.Squire): npm install squire-rte"],
+  ["dompurify", "dist/purify.min.js", "oc-purify.js", "HTML sanitizer for the rich text editor (DOMPurify, window.DOMPurify): npm install dompurify"],
+  ["@birdycom/omniaui", "dist/rich-text.js", "oc-rich-text.js", "rich text editor for mail texts and signatures ([data-oc-rich-text]); needs oc-squire.js and oc-purify.js"],
   ["@birdycom/omniaui", "dist/lazy.js", "oc-lazy.js", "lazy images: fade in over the placeholder (.oc-lazy)"],
   ["@birdycom/omniaui", "dist/back-link.js", "oc-back-link.js", "back link: history.back() within the site, else the fallback href and label (.oc-back-link[data-oc-back])"],
   ["@birdycom/omniaui", "dist/contact-form.js", "oc-contact-form.js", "contact form: send with fetch, field errors and the result in place ([data-contact-form])"],
@@ -25,6 +32,7 @@ const SCRIPTS = [
   ["@birdycom/omniaui", "dist/combobox.js", "oc-combobox.js", "combobox: filter while typing, arrow keys, choose with Enter or a click ([data-oc-combobox])"],
   ["@birdycom/omniaui", "dist/logo.js", "oc-logo.js", "logo: a neutral plate only in the theme where the logo would disappear (.oc-logo[data-plate=auto])"],
   ["@birdycom/omniaui", "dist/theme.js","oc-theme.js", "theme: remember the choice of a .oc-theme-switch, data-theme on <html>, a light/dark toggle button"],
+  ["@birdycom/omniaui", "dist/menu.js", "oc-menu.js", "dropdown menu keyboard: focus on open, arrow keys, Home/End, type-ahead, sub-menus, Escape and Tab (.oc-dropdown-menu)"],
   ["@birdycom/omniaui", "dist/tabs.js", "oc-tabs.js", "class-toggle tabs: aria-selected, the .is-active panel and arrow keys ([data-oc-tabs], <x-oc::tabs mode=\"buttons\">)"],
   ["@birdycom/omniaui", "dist/input-mask.js", "oc-input-mask.js", "input masks and validation: IBAN, BIC, VAT, phone or a pattern while typing, checked on blur (input[data-oc-mask], input[data-oc-validate])"],
   ["@birdycom/omniaui", "dist/nav-overflow.js", "oc-nav-overflow.js", "app header overflow: items that do not fit go into a More menu ([data-oc-nav-overflow])"],
@@ -67,7 +75,8 @@ export async function cmdCopyJs(names, flags) {
       await fs.mkdir(dir, { recursive: true });
       // A Pro script that builds on a free one imports "@birdycom/omniaui/<name>.js": in the copy that is ./oc-<name>.js.
       const code = await fs.readFile(from, "utf8");
-      await fs.writeFile(to, code.replace(/(["'])@birdycom\/omniaui\/([\w-]+)\.js\1/g, "$1./oc-$2.js$1"));
+      // 0.18.0: the source map of a vendor build is not copied along, so its sourceMappingURL comment goes (no 404 in devtools)
+      await fs.writeFile(to, stripSourceMap(code.replace(/(["'])@birdycom\/omniaui\/([\w-]+)\.js\1/g, "$1./oc-$2.js$1")));
     }
     console.log(`${flags["dry-run"] ? "would copy" : "copied"} ${rel}  (${what})`);
     copied.push(target);

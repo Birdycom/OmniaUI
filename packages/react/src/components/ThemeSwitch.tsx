@@ -39,7 +39,7 @@ export const ThemeSwitch = forwardRef<HTMLElement, ThemeSwitchProps>(function Th
   const [current, setCurrent] = useControllable<ThemeMode>(value, defaultValue, onChange);
   const iconOnly = icons === true;
   const items = modes.map((m) => (
-    <label key={m} title={iconOnly ? LABELS[m] : undefined}>
+    <label key={m} className={iconOnly ? "oc-tooltip" : undefined} data-tooltip={iconOnly ? LABELS[m] : undefined}>
       <input type="radio" name={group} value={m} checked={current === m} onChange={() => setCurrent(m)} />
       {icons ? <Webicon name={ICONS[m]} bare fallback="iconify" /> : null}
       {iconOnly ? <span className="oc-theme-switch__text">{LABELS[m]}</span> : <> {LABELS[m]}</>}

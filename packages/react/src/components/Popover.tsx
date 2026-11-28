@@ -63,6 +63,8 @@ interface PopoverContextValue {
   triggerRef: RefObject<HTMLElement | null>;
   anchored: boolean;
   setAnchored: (on: boolean) => void;
+  /** 0.18.0: an id given on PopoverContent; the trigger then points to that one. */
+  setContentId: (id: string | undefined) => void;
 }
 const PopoverContext = createContext<PopoverContextValue | null>(null);
 
@@ -77,8 +79,10 @@ function PopoverRoot({ id, open, defaultOpen, onOpenChange, children }: { id: st
   const anchorRef = useRef<HTMLElement | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const [anchored, setAnchored] = useState(false);
+  const [ownId, setContentId] = useState<string | undefined>(undefined);
+  const contentId = ownId ?? id;
   return (
-    <PopoverContext.Provider value={{ open: isOpen, setOpen, contentId: id, anchorName: `--${id}`, anchorRef, triggerRef, anchored, setAnchored }}>
+    <PopoverContext.Provider value={{ open: isOpen, setOpen, contentId, anchorName: `--${id}`, anchorRef, triggerRef, anchored, setAnchored, setContentId }}>
       {children}
     </PopoverContext.Provider>
   );
@@ -192,10 +196,17 @@ export function popoverPosition(
 
 /** `<div class="oc-popover" popover>` of the compound Popover, synced with the open state. */
 export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(function PopoverContent(
-  { side = "bottom", align = "start", sideOffset, size = "md", title, text, lazy, unmountOnClose, matchTriggerWidth, className, style, children, ...rest },
+  { side = "bottom", align = "start", sideOffset, size = "md", title, text, lazy, unmountOnClose, matchTriggerWidth, className, style, children, id, ...rest },
   forwardedRef,
 ) {
   const ctx = usePopover("PopoverContent");
+  // 0.18.0: an id of your own replaced the generated one on the panel only, so popovertarget / aria-controls of the
+  // trigger pointed nowhere; now the trigger follows it
+  const { setContentId } = ctx;
+  useLayoutEffect(() => {
+    setContentId(id || undefined);
+    return () => setContentId(undefined);
+  }, [id, setContentId]);
   // lazy: children from the first open on (and only while open with unmountOnClose).
   const [opened, setOpened] = useState(ctx.open);
   if (ctx.open && !opened) setOpened(true);
@@ -250,7 +261,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(fu
     <div
       ref={ref}
       className={cx("oc-popover", size !== "md" && `oc-popover--${size}`, className)}
-      id={ctx.contentId}
+      id={id || ctx.contentId}
       role="dialog"
       data-side={side}
       data-align={align}

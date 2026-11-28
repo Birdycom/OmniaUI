@@ -22,12 +22,18 @@ const props = withDefaults(
   { value: 0, max: undefined, variant: 'default', size: 'md', levels: false, track: 'plain', segments: undefined },
 )
 const limit = computed(() => props.max ?? 100)
+// 0.18.0: a negative or unreadable part counts as 0; parts that add up to more than max are measured against their sum
+const partValue = (p: { value: number }) => {
+  const n = Number(p.value)
+  return Number.isFinite(n) && n > 0 ? n : 0
+}
 const widths = computed(() => {
   const parts = props.segments ?? []
-  const total = props.max && props.max > 0 ? props.max : parts.reduce((s, p) => s + Math.max(0, p.value), 0)
-  return parts.map((p) => (total > 0 ? Math.round((Math.max(0, p.value) / total) * 10000) / 100 : 0))
+  const sum = parts.reduce((s, p) => s + partValue(p), 0)
+  const total = props.max && props.max > 0 ? Math.max(props.max, sum) : sum
+  return parts.map((p) => (total > 0 ? Math.round((partValue(p) / total) * 10000) / 100 : 0))
 })
-const splitLabel = computed(() => (props.segments ?? []).map((p, i) => `${p.label ?? `Part ${i + 1}`} ${p.value}`).join(', '))
+const splitLabel = computed(() => (props.segments ?? []).map((p, i) => `${p.label ?? `Part ${i + 1}`} ${partValue(p)}`).join(', '))
 const pct = (v: number) => (limit.value > 0 ? Math.min(100, Math.max(0, (v / limit.value) * 100)) : 0)
 const percent = computed(() => Math.round(pct(props.value)))
 const tone = computed(() => {
@@ -47,9 +53,9 @@ const tone = computed(() => {
     <span
       v-for="(p, i) in segments"
       :key="i"
-      :class="['oc-progress-segment', p.tone && p.tone !== 'default' && `oc-progress-segment--${p.tone}`]"
+      :class="['oc-progress-segment', p.tone && p.tone !== 'default' && `oc-progress-segment--${p.tone}`, p.label && 'oc-tooltip']"
       :style="{ inlineSize: `${widths[i]}%` }"
-      :title="p.label ? `${p.label}: ${p.value}` : undefined"
+      :data-tooltip="p.label ? `${p.label}: ${partValue(p)}` : undefined"
     ></span>
   </div>
   <div

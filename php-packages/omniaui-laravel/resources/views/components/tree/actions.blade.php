@@ -11,8 +11,8 @@
                 ->class(['oc-table-actions-icon', 'oc-table-actions-icon--'.$tone => $tone && $tone !== 'default'])
                 ->merge(['aria-label' => $action['label'], 'title' => $action['label']]);
         @endphp
-        @if (! empty($action['href']))
-            <a {{ $bag->merge(['href' => $action['href']]) }}>@if (! empty($action['icon']))<x-oc::webicon :name="$action['icon']" bare fallback="iconify" />@else{{ $action['text'] ?? '' }}@endif</a>
+        @if (\Omniacss\Laravel\Href::safe($action['href'] ?? null))
+            <a {{ $bag->merge(['href' => \Omniacss\Laravel\Href::safe($action['href'])]) }}>@if (! empty($action['icon']))<x-oc::webicon :name="$action['icon']" bare fallback="iconify" />@else{{ $action['text'] ?? '' }}@endif</a>
         @else
             <button {{ $bag->merge(['type' => 'button', 'onclick' => 'event.preventDefault()']) }}>@if (! empty($action['icon']))<x-oc::webicon :name="$action['icon']" bare fallback="iconify" />@else{{ $action['text'] ?? '' }}@endif</button>
         @endif

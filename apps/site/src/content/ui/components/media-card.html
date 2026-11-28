@@ -133,7 +133,7 @@ class MediaCard extends Component
           </oc-demo>
         <h3 id="grid" class="oc-section-content__title mt-2">Compact grid</h3><p class="oc-section-content__desc"><code>--compact</code> for dense grids. Leave out the avatar on a channel page; the body switches to two columns by itself (<code>:has()</code>).</p>
           <oc-demo title="Compact grid">
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:1.25rem;inline-size:100%">
+<div class="oc-card-grid oc-card-grid--subgrid w-full" style="--oc-card-min:12rem">
   <article class="oc-media-card oc-media-card--compact">
     <div class="oc-media-thumb"><div class="oc-media-art"></div><span class="oc-media-thumb__duration">4:51</span></div>
     <div class="oc-media-card__body"><div class="oc-media-card__text"><h3 class="oc-media-card__title"><a href="#grid">Sourdough in 5 steps</a></h3><p class="oc-media-card__meta">1.2K views · 1 week ago</p></div></div>
@@ -147,15 +147,15 @@ class MediaCard extends Component
     <div class="oc-media-card__body"><div class="oc-media-card__text"><h3 class="oc-media-card__title"><a href="#grid">Rye, spelt and the perfect crust</a></h3><p class="oc-media-card__meta">8.4K views · 1 month ago</p></div></div>
   </article>
 </div>
-<oc-code lang="tsx">import { MediaCard } from "@birdycom/omniaui-react";
+<oc-code lang="tsx">import { CardGrid, MediaCard } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    &lt;div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(12rem,1fr))", gap: "1.25rem", inlineSize: "100%" }}&gt;
+    &lt;CardGrid subgrid min="12rem" className="w-full"&gt;
       &lt;MediaCard compact href="#grid" title="Sourdough in 5 steps" meta="1.2K views · 1 week ago" thumb={{ duration: "4:51" }} /&gt;
       &lt;MediaCard compact href="#grid" title="Bakery Q&amp;A, live from the kitchen" meta="310 watching" thumb={{ art: 3, badge: "LIVE", live: true }} /&gt;
       &lt;MediaCard compact href="#grid" title="Rye, spelt and the perfect crust" meta="8.4K views · 1 month ago" thumb={{ art: 6, duration: "11:20", progress: 100, watched: true }} /&gt;
-    &lt;/div&gt;
+    &lt;/CardGrid&gt;
   );
 }</oc-code>
 <oc-code lang="vue">&lt;script setup lang="ts"&gt;
@@ -163,13 +163,13 @@ import { OcMediaCard } from "@birdycom/omniaui-vue";
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:1.25rem;inline-size:100%"&gt;
+  &lt;div class="oc-card-grid oc-card-grid--subgrid w-full" style="--oc-card-min:12rem"&gt;
     &lt;OcMediaCard compact href="#grid" title="Sourdough in 5 steps" meta="1.2K views · 1 week ago" :thumb="{ duration: '4:51' }" /&gt;
     &lt;OcMediaCard compact href="#grid" title="Bakery Q&amp;A, live from the kitchen" meta="310 watching" :thumb="{ art: 3, badge: 'LIVE', live: true }" /&gt;
     &lt;OcMediaCard compact href="#grid" title="Rye, spelt and the perfect crust" meta="8.4K views · 1 month ago" :thumb="{ art: 6, duration: '11:20', progress: 100, watched: true }" /&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:1.25rem;inline-size:100%"&gt;
+<oc-code lang="blade">&lt;div class="oc-card-grid oc-card-grid--subgrid w-full" style="--oc-card-min:12rem"&gt;
     &lt;x-oc::media-card compact href="#grid" title="Sourdough in 5 steps" meta="1.2K views · 1 week ago" :thumb="['duration' =&gt; '4:51']" /&gt;
     &lt;x-oc::media-card compact href="#grid" title="Bakery Q&amp;A, live from the kitchen" meta="310 watching" :thumb="['art' =&gt; 3, 'badge' =&gt; 'LIVE', 'live' =&gt; true]" /&gt;
     &lt;x-oc::media-card compact href="#grid" title="Rye, spelt and the perfect crust" meta="8.4K views · 1 month ago" :thumb="['art' =&gt; 6, 'duration' =&gt; '11:20', 'progress' =&gt; 100, 'watched' =&gt; true]" /&gt;
@@ -195,7 +195,7 @@ class MediaCardCompactGrid extends Component
 }
 
 {{-- resources/views/livewire/media-card-compact-grid.blade.php --}}
-&lt;div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:1.25rem;inline-size:100%"&gt;
+&lt;div class="oc-card-grid oc-card-grid--subgrid w-full" style="--oc-card-min:12rem"&gt;
     @foreach ($videos as $video)
         &lt;x-oc::media-card compact href="#grid" :title="$video['title']" :meta="$video['meta']" :thumb="$video['thumb']" /&gt;
     @endforeach

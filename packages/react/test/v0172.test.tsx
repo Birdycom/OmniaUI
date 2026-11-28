@@ -136,7 +136,7 @@ describe("DataTable bulkActions and column width (0.17.2)", () => {
     expect(name.style.minWidth).toBe("12rem");
     expect(amount.style.width).toBe("8rem");
     expect(container.querySelector<HTMLElement>('th[data-oc-col="code"]')!.getAttribute("style")).toBeNull();
-    expect(container.querySelector(".oc-data-table-truncate")!.getAttribute("title")).toBe("Company 1");
+    expect(container.querySelector(".oc-data-table-truncate")!.getAttribute("data-tooltip")).toBe("Company 1");
   });
 });
 
@@ -153,7 +153,7 @@ describe("Button asChild (0.17.2)", () => {
   it("chains handlers, forwards the ref, disabled becomes aria-disabled and icons go around the label", () => {
     const ours = vi.fn();
     const theirs = vi.fn();
-    const ref = createRef<HTMLElement>();
+    const ref = createRef<HTMLButtonElement>();
     const { container } = render(
       <Button asChild ref={ref} disabled onClick={ours} iconStart={<svg data-x="start" />}>
         <a href="#y" onClick={theirs}>Go</a>

@@ -14,7 +14,7 @@ const expanded = computed(() => (ctx ? !ctx.collapsed.value : undefined))
 </script>
 
 <template>
-  <button type="button" class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-sidebar-trigger" :aria-label="label" :title="label" :aria-expanded="expanded" data-oc-sidebar-trigger @click="ctx?.toggle()">
+  <button type="button" class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-sidebar-trigger oc-tooltip" :aria-label="label" :data-tooltip="label" :aria-expanded="expanded" data-oc-sidebar-trigger @click="ctx?.toggle()">
     <slot><OcWebicon :name="icon" /></slot>
   </button>
 </template>

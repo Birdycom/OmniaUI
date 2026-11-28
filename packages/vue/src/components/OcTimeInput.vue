@@ -5,7 +5,7 @@
  * Same markup as packages/ui/snippets/time-input.html. JS only adds the colon ("0930" -> "09:30").
  * All attributes go to the input.
  * slotsPopover (0.18.0): the slots in a popover under a clock button (.oc-time-picker: native popover, radio chips)
- * instead of the datalist; picking one fills the field and closes it. slotsLabel: name of the button (default "Choose a time").
+ * instead of the datalist; a click, Enter or Space picks one and closes it, the arrow keys fill the field and keep it open. slotsLabel: name of the button (default "Choose a time").
  * selectOnFocus (0.18.0): select the whole time on focus (click or Tab) so the first key types over it; default on with
  * slotsPopover, off otherwise.
  */
@@ -37,15 +37,34 @@ function onMouseUp(e: MouseEvent) {
   e.preventDefault()
 }
 
-/** A picked slot goes into the field; the popover closes. */
-function pick(slot: string) {
-  model.value = slot
+/** A slot goes into the field. Arrow keys move between slots (and fill the field) but keep the panel open; a click,
+ *  Enter or Space picks and closes it. */
+let byPointer = false
+function close() {
   const el = panel.value as (HTMLElement & { hidePopover?: () => void }) | null
   try {
     if (el?.matches(':popover-open')) el.hidePopover?.()
   } catch {
     // No popover support (old browser, test DOM): the panel stays as it is.
   }
+  el?.closest('.oc-time-picker')?.querySelector<HTMLInputElement>('.oc-time-input')?.focus()
+}
+function pick(slot: string) {
+  model.value = slot
+}
+function onSlotPointer() {
+  byPointer = true
+}
+function onSlotClick() {
+  if (!byPointer) return
+  byPointer = false
+  close()
+}
+function onSlotKey(e: KeyboardEvent, slot: string) {
+  if (e.key !== 'Enter' && e.key !== ' ') return
+  e.preventDefault()
+  model.value = slot
+  close()
 }
 
 /** Up to 4 digits with a colon after the first two. A picked datalist option is kept as is. */
@@ -87,9 +106,9 @@ function onBlur() {
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false" data-webicon="mdi:clock-outline"><path d="M12 20a8 8 0 0 0 8-8a8 8 0 0 0-8-8a8 8 0 0 0-8 8a8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10a10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67l-.75 1.23L11 13V7z" /></svg>
     </button>
     <div :id="panelId" ref="panel" class="oc-popover" popover="auto" role="dialog" :aria-label="slotsLabel">
-      <div class="oc-time-slots" role="radiogroup" :aria-label="slotsLabel">
+      <div class="oc-time-slots" role="radiogroup" :aria-label="slotsLabel" @pointerdown="onSlotPointer">
         <label v-for="s in slots" :key="s" class="oc-time-slot"
-          ><input type="radio" :name="panelId" :value="s" :checked="model === s" @change="pick(s)" />{{ s }}</label
+          ><input type="radio" :name="panelId" :value="s" :checked="model === s" @change="pick(s)" @click="onSlotClick" @keydown="onSlotKey($event, s)" />{{ s }}</label
         >
       </div>
     </div>

@@ -18,24 +18,75 @@ export function sortableItems(list) {
   return [...list.children].filter((el) => el.matches(ITEM));
 }
 
-/** The ids of the items (data-id, else their text), in order. */
+/** The ids of the items (data-value, else data-id, else their text), in order. data-value carries the real value when
+ *  data-id had to be made unique (a list with the same value twice). */
 export function sortableOrder(list) {
-  return sortableItems(list).map((el) => el.dataset.id ?? el.textContent.trim());
+  return sortableItems(list).map((el) => el.dataset.value ?? el.dataset.id ?? el.textContent.trim());
+}
+
+/** Unique keys for a framework list (React / Vue): keyOf(item, index), a repeated key gets "~2", "~3", ... After a move,
+ *  pass the keys you moved along (pending = { items, keys }): when the new items are those same values, those keys come
+ *  back, so the moved row keeps its key (and its focus) even when two rows have the same value. */
+export function sortableKeys(items, keyOf, pending) {
+  if (pending && pending.items.length === items.length && pending.items.every((v, i) => Object.is(v, items[i]))) return pending.keys;
+  const seen = new Map();
+  return items.map((item, i) => {
+    const k = String(keyOf(item, i));
+    const n = (seen.get(k) ?? 0) + 1;
+    seen.set(k, n);
+    return n === 1 ? k : `${k}~${n}`;
+  });
+}
+
+/** Move one entry of an array from `from` to `to` (a new array). */
+export function moveEntry(items, from, to) {
+  const next = items.slice();
+  const [moved] = next.splice(from, 1);
+  next.splice(to, 0, moved);
+  return next;
 }
 
 const labelOf = (item) => item.dataset.label || item.querySelector(".oc-sortable-item__body")?.textContent.trim() || item.textContent.trim();
 
-/** A visually hidden live region next to the list (made once). */
+/** A visually hidden live region next to the list (made once). Inside a Livewire component a morph removes every node the
+ *  server did not render, so there it goes to the dialog / popover around the list, else to the end of the body. */
 function liveRegion(list) {
   if (list._ocLive?.isConnected) return list._ocLive;
   const live = list.ownerDocument.createElement("div");
   live.className = "oc-sr-only";
   live.setAttribute("aria-live", "polite");
   live.setAttribute("aria-atomic", "true");
+  live.setAttribute("data-oc-sortable-live", "");
   live.style.cssText = "position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
-  list.after(live);
+  if (list.closest("[wire\\:id]")) (list.closest("dialog, [popover]") ?? list.ownerDocument.body).append(live);
+  else list.after(live);
   list._ocLive = live;
   return live;
+}
+
+/** Livewire: after a morph, bind new lists and give bound lists their state back (grabbed item, aria-pressed, focus). */
+function hookLivewire(win) {
+  if (!win || win._ocSortableHook) return;
+  const doc = win.document;
+  let queued = false;
+  const after = () => {
+    if (queued) return;
+    queued = true;
+    win.queueMicrotask(() => {
+      queued = false;
+      initSortableLists(doc);
+      doc.querySelectorAll("[data-oc-sortable]").forEach((l) => l._ocSortable?.restore());
+    });
+  };
+  win._ocSortableHook = { hooked: false };
+  const hook = () => {
+    if (win._ocSortableHook.hooked || !win.Livewire?.hook) return;
+    win._ocSortableHook.hooked = true;
+    win.Livewire.hook("morphed", after);
+  };
+  hook();
+  if (!win._ocSortableHook.hooked) doc.addEventListener("livewire:init", hook, { once: true });
+  doc.addEventListener("livewire:navigated", after);
 }
 
 /** Bind one list. Options: move (default true: move the DOM node), onReorder(from, to, order), messages
@@ -46,6 +97,8 @@ export function bindSortableList(list, options = {}) {
   const win = doc.defaultView;
   const opts = { move: list.dataset.ocSortableMove !== "false", ...options };
   let moving = false; // true while reorder() moves the node (see onBlur)
+  let focusId = null; // data-id of the item whose grip had the focus at the last move (given back after a Livewire morph)
+  const byId = (id) => (id == null ? null : sortableItems(list).find((el) => el.dataset.id === id) ?? null);
   const text = {
     grabbed: "{label} grabbed. Position {pos} of {count}. Use the arrow keys to move, Space to drop, Escape to cancel.",
     moved: "{label}: position {pos} of {count}.",
@@ -95,7 +148,7 @@ export function bindSortableList(list, options = {}) {
       const target = hadFocus && again ? (again.contains(hadFocus) ? hadFocus : again.querySelector(GRIP)) : null;
       if (target && doc.activeElement !== target) target.focus({ preventScroll: true });
     };
-    if (hadFocus) { refocus(); win.requestAnimationFrame?.(refocus); }
+    if (hadFocus) { focusId = id ?? null; refocus(); win.requestAnimationFrame?.(refocus); }
     return true;
   }
 
@@ -148,7 +201,12 @@ export function bindSortableList(list, options = {}) {
       say("moved", now);
     }
   }
+  // a click somewhere else means the user left: a later morph must not pull the focus back
+  function onDocDown(e) {
+    if (!list.contains(e.target)) focusId = null;
+  }
   function onBlur(e) {
+    if (e.relatedTarget && !list.contains(e.relatedTarget)) focusId = null;
     // Leaving the grabbed grip drops the item where it is. Moving a focused node also fires focusout in Chrome (our own
     // insertBefore, or a React / Vue re-render after onReorder): that is not the user leaving, so a focusout without a
     // new focus target is decided after reorder() gave the grip its focus back (next frames).
@@ -202,12 +260,27 @@ export function bindSortableList(list, options = {}) {
     line.className = "oc-dropline";
     line.setAttribute("role", "presentation");
     line.setAttribute("aria-hidden", "true");
-    doc.body.append(ghost);
+    // in the top layer (popover="manual"), so it stays above an open dialog or sheet; without popovers in the open
+    // dialog around the list (also top layer), else at the end of the body
+    const top = typeof ghost.showPopover === "function";
+    if (top) ghost.setAttribute("popover", "manual");
+    (top ? doc.body : list.closest("dialog[open]") ?? doc.body).append(ghost);
+    if (top) { try { ghost.showPopover(); } catch { /* not supported here */ } }
     item.classList.add("oc-sortable-item--dragging");
     list.classList.add("is-sorting");
     drag = { item, from: sortableItems(list).indexOf(item), ghost, line, dx: e.clientX - rect.left, dy: e.clientY - rect.top, to: null, pointer: e.pointerId };
     try { grip.setPointerCapture?.(e.pointerId); } catch { /* jsdom, old browsers */ }
+    doc.addEventListener("keydown", onDragKey, true);
     onMove(e);
+  }
+  // Escape while dragging cancels the drag: the item stays where it was
+  function onDragKey(e) {
+    if (e.key !== "Escape" || !drag) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const item = drag.item;
+    finish(null, false);
+    say("cancelled", item);
   }
   function onMove(e) {
     if (!drag || e.pointerId !== drag.pointer) return;
@@ -223,6 +296,8 @@ export function bindSortableList(list, options = {}) {
     if (!drag || (e && e.pointerId !== drag.pointer)) return;
     const { item, from, ghost, line, to } = drag;
     drag = null;
+    doc.removeEventListener("keydown", onDragKey, true);
+    try { if (ghost.matches(":popover-open")) ghost.hidePopover(); } catch { /* older engines */ }
     ghost.remove();
     line.remove();
     item.classList.remove("oc-sortable-item--dragging");
@@ -240,7 +315,9 @@ export function bindSortableList(list, options = {}) {
   list.addEventListener("pointerup", onUp);
   list.addEventListener("pointercancel", onCancel);
   list.addEventListener("lostpointercapture", onCancel);
+  doc.addEventListener("pointerdown", onDocDown, true);
   sortableItems(list).forEach((item) => item.querySelector(GRIP)?.setAttribute("aria-pressed", "false"));
+  hookLivewire(win);
 
   const api = {
     order: () => sortableOrder(list),
@@ -255,9 +332,24 @@ export function bindSortableList(list, options = {}) {
       list.removeEventListener("pointerup", onUp);
       list.removeEventListener("pointercancel", onCancel);
       list.removeEventListener("lostpointercapture", onCancel);
+      doc.removeEventListener("pointerdown", onDocDown, true);
       list._ocLive?.remove();
       delete list._ocLive;
       delete list._ocSortable;
+    },
+    /** After a re-render that reset the markup (Livewire morph): aria-pressed on every grip, the grabbed item by its
+     *  data-id, and the focus back on its grip when the morph left it on the body. */
+    restore() {
+      if (grabbed) {
+        const now = byId(grabbed.item.dataset.id) ?? (grabbed.item.isConnected ? grabbed.item : null);
+        if (now) grabbed.item = now;
+        else grabbed = null;
+      }
+      sortableItems(list).forEach((item) => setGrab(item, grabbed?.item === item));
+      const active = doc.activeElement;
+      const lost = !active || active === doc.body || !active.isConnected;
+      const target = grabbed?.item ?? byId(focusId);
+      if (lost && target) target.querySelector(GRIP)?.focus({ preventScroll: true });
     },
     /** Swap in new options (a framework re-render with a new callback). */
     set(next) { Object.assign(opts, next); },
@@ -282,9 +374,8 @@ function autoStart() {
 if (autoStart()) {
   const boot = () => {
     initSortableLists(document);
-    // Livewire re-renders: bind new lists after every update
-    document.addEventListener("livewire:navigated", () => initSortableLists(document));
-    globalThis.Livewire?.hook?.("morphed", () => initSortableLists(document));
+    // Livewire re-renders: bind new lists and restore the state of bound ones after every update
+    hookLivewire(window);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

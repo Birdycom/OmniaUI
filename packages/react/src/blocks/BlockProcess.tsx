@@ -19,7 +19,7 @@ export interface BlockProcessProps extends Omit<HTMLAttributes<HTMLElement>, "ti
 
 /** Numbered steps (CSS counter) plus an optional marquee of technologies. */
 export const BlockProcess = forwardRef<HTMLElement, BlockProcessProps>(function BlockProcess(
-  { eyebrow, title, steps, marquee, marqueeLabel = "Technologies", className, ...rest },
+  { eyebrow, title, steps = [], marquee, marqueeLabel = "Technologies", className, ...rest },
   ref,
 ) {
   return (

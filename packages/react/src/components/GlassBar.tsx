@@ -3,7 +3,7 @@
 import { forwardRef, useRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { useMergedRef } from "../hooks";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { useGlassLens } from "./Glass";
 import { webiconNode } from "./Webicon";
 
@@ -47,7 +47,7 @@ export const GlassBar = forwardRef<HTMLElement, GlassBarProps>(function GlassBar
         const content = <>{webiconNode(item.icon)}{!icons && <span>{item.label}</span>}</>;
         const common = { className: "oc-glass-bar__item", "aria-label": icons ? item.label : undefined };
         return item.href != null ? (
-          <a key={i} {...common} href={item.href} aria-current={item.current ? "page" : undefined} onClick={item.onClick}>{content}</a>
+          <a key={i} {...common} href={safeHref(item.href)} aria-current={item.current ? "page" : undefined} onClick={item.onClick}>{content}</a>
         ) : (
           <button key={i} {...common} type="button" aria-pressed={item.current ?? false} onClick={item.onClick}>{content}</button>
         );

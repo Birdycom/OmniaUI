@@ -98,13 +98,16 @@ const listClass = computed(() => [
   <div v-else class="oc-tabset" :data-module="module">
     <div :class="listClass" role="tablist" :aria-label="listLabel">
       <label v-for="(tab, i) in tabs" :key="key(tab)" class="oc-tab-trigger">
+        <!-- 0.18.0: checked from the active value (v-model next to :checked lost the start value: no panel at start);
+             the chosen or focused tab scrolls into view in a scrolling tab list -->
         <input
-          v-model="model"
           type="radio"
           :name="group"
           :value="key(tab)"
-          :checked="model === undefined && i === firstIndex"
+          :checked="active === key(tab) || (active === undefined && i === firstIndex)"
           :disabled="tab.disabled || undefined"
+          @change="model = key(tab); revealTab(($event.target as HTMLElement).closest<HTMLElement>('label'))"
+          @focus="revealTab(($event.target as HTMLElement).closest<HTMLElement>('label'))"
         />
         <OcWebicon v-if="tab.icon" :name="tab.icon" bare fallback="iconify" />
         {{ tab.label }}

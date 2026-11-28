@@ -19,7 +19,7 @@
   @if (isset($toggle) && trim((string) $toggle) !== '')
       {{ $toggle }}
   @else
-  <label class="oc-btn oc-btn--ghost oc-btn--icon" for="{{ $toggleFor }}" title="Toggle sidebar"><svg data-icon="mdi:menu" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span class="oc-visually-hidden">Toggle sidebar</span></label>
+  <label class="oc-btn oc-btn--ghost oc-btn--icon oc-tooltip oc-tooltip--bottom" for="{{ $toggleFor }}" data-tooltip="Toggle sidebar"><svg data-icon="mdi:menu" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span class="oc-visually-hidden">Toggle sidebar</span></label>
   @endif
   <nav class="oc-block-appbar-nav" aria-label="{{ $navLabel }}"@if ($overflow) data-oc-nav-overflow data-more-label="{{ $moreLabel }}"@endif>
       @if (isset($nav) && trim((string) $nav) !== '')

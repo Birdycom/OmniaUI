@@ -24,7 +24,22 @@
     // National grouping of the selected dial: "### ## ## ##" or [3, 2, 2, 2]; digits beyond it follow in pairs.
     $ocPhoneFormats = array_replace(['+32' => '### ## ## ##', '+31' => '# ## ## ## ##', '+33' => '# ## ## ## ##', '+49' => '### #### ####'], (array) $formats);
     if (is_string($value) || is_int($value)) {
-        $ocDigits = preg_replace('/\D/', '', (string) $value);
+        // 0.18.0: the national digits, as oc-form-extras.js and the wrappers read them: "+32 470 ..." / "0032 470 ..." lose the
+        // dial code, "0470 ..." its trunk 0 (not for Italy, San Marino, Vatican City), so dial + digits is a valid number
+        $ocText = trim((string) $value);
+        $ocDigits = preg_replace('/\D/', '', $ocText);
+        $ocDialDigits = preg_replace('/\D/', '', (string) $dial);
+        if (str_starts_with($ocText, '+') || str_starts_with($ocDigits, '00')) {
+            if (! str_starts_with($ocText, '+')) {
+                $ocDigits = substr($ocDigits, 2);
+            }
+            if ($ocDialDigits !== '' && str_starts_with($ocDigits, $ocDialDigits)) {
+                $ocDigits = substr($ocDigits, strlen($ocDialDigits));
+            }
+        }
+        if (! in_array((string) $dial, ['+39', '+378', '+379'], true)) {
+            $ocDigits = preg_replace('/^0/', '', $ocDigits);
+        }
         $ocFormat = $ocPhoneFormats[(string) $dial] ?? null;
         $ocSizes = is_array($ocFormat) ? array_values(array_filter(array_map('intval', $ocFormat))) : (is_string($ocFormat) && preg_match_all('/#+/', $ocFormat, $ocRuns) ? array_map('strlen', $ocRuns[0]) : [3]);
         $ocParts = [];

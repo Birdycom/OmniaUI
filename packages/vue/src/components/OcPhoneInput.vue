@@ -8,6 +8,7 @@
  * BE 470 12 34 56, NL/FR 6 12 34 56 78, DE 151 2345 6789. Without either: a group of 3, then pairs.
  */
 import { computed, ref } from 'vue'
+import { formatPhoneDigits, phoneCaretAfter, phoneDialOf, phoneEdit } from '../../../ui/src/form-extras.js'
 import { useAttrsSplit } from '../composables/useAttrsSplit'
 
 export interface PhoneInputCountry {
@@ -69,6 +70,27 @@ function emit(nextDial: string, national: string) {
   const digits = national.replace(/\D/g, '')
   model.value = digits ? nextDial + digits : ''
 }
+
+/** 0.18.0: the same edit as oc-form-extras.js: the caret stays behind the same digit, Backspace on a group space removes
+ *  the digit in front, a pasted "+32 ..." or "0470 ..." loses its dial code / trunk 0, a pasted number of another listed
+ *  country picks that country. The field always shows the grouped text (also when the value stays the same). */
+function onNumberInput(e: Event) {
+  const el = e.target as HTMLInputElement
+  const nextDial = phoneDialOf(el.value, props.countries.map((c) => c.dial)) ?? dial.value
+  const { digits, caretDigits } = phoneEdit(el.value, el.selectionStart, parsed.value.national.replace(/\D/g, ''), (e as InputEvent).inputType, nextDial)
+  const country = props.countries.find((c) => c.dial === nextDial)
+  const shown = formatPhoneDigits(digits, country?.groups?.length ? country.groups : country?.format)
+  if (el.value !== shown) el.value = shown
+  if (el.ownerDocument.activeElement === el) {
+    const at = phoneCaretAfter(shown, caretDigits)
+    try {
+      el.setSelectionRange(at, at)
+    } catch {
+      // no selection on this input type
+    }
+  }
+  emit(nextDial, digits)
+}
 </script>
 
 <template>
@@ -85,7 +107,7 @@ function emit(nextDial: string, national: string) {
       :aria-invalid="error ? 'true' : undefined"
       :disabled="disabled"
       :value="grouped"
-      @input="emit(dial, ($event.target as HTMLInputElement).value)"
+      @input="onNumberInput"
     />
   </div>
 </template>

@@ -1,0 +1,52 @@
+<!-- OmniaUI component: rich-text - Small rich text editor for mail texts and signatures. Needs @birdycom/omniaui CSS, rich-text.js and two packages the app installs: squire-rte (engine) and dompurify (sanitizer).
+     File: packages/ui/snippets/rich-text.html | Map: .oc-rich-text[data-oc-rich-text] -> toolbar (toggle groups) -> content -> link popover -> file input -> hidden value -> notice. Behaviour: rich-text.js (0.18.0).
+     Copy the scripts with `npx omniaui copy-js rich-text squire purify` and load them once: <script src="/js/oc-purify.js"></script> <script src="/js/oc-squire.js"></script> <script type="module" src="/js/oc-rich-text.js"></script>
+     (or import Squire / DOMPurify and call bindRichText(el, { engine: Squire, sanitize: DOMPurify })). Without both the editor does not start.
+     Sanitize the HTML on the server as well before you store or send it.
+     Class API (modifiers are extra classes / attributes on the same element):
+       .oc-rich-text[data-oc-rich-text]: The frame (input look, focus ring). data-placeholder, data-name, data-oc-max-image-size (bytes), data-oc-upload-url, data-oc-min-height, data-oc-disabled, data-oc-readonly.
+       .oc-rich-text--paper: A light canvas in both themes, as in a mail program. --error / [aria-invalid]: red border. --disabled / --readonly: set by the script.
+       .oc-rich-text__toolbar[role=toolbar] > .oc-toggle-group: Groups of .oc-toggle buttons [data-oc-rt=bold|italic|underline|bulletList|numberedList|link|image|clear|undo|redo], aria-pressed, .oc-tooltip + data-tooltip. Arrow keys move between them.
+       .oc-rich-text__content: The text (role=textbox). --oc-rich-text-min-height (10rem) / --oc-rich-text-max-height.
+       .oc-rich-text__link[popover]: Link field (.oc-input) with Apply / Remove link. Ctrl+K opens it. Only https, http, mailto and tel.
+       input.oc-rich-text__file: Image picker (PNG, JPEG, GIF, WebP). input.oc-rich-text__value: The HTML for a form (name).
+       .oc-rich-text__notice: Status line (local images left out of a paste, image too large, upload failed).
+       Events on the root: oc-rich-text-change { html }, oc-rich-text-notice { type, message }, oc-rich-text-ready, oc-rich-text-error.
+-->
+<div class="oc-rich-text" data-oc-rich-text data-placeholder="Write your message">
+  <div class="oc-rich-text__toolbar" role="toolbar" aria-label="Formatting">
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group">
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bold" aria-pressed="false" aria-label="Bold" data-tooltip="Bold (Ctrl+B)"><iconify-icon icon="mdi:format-bold" aria-hidden="true"></iconify-icon></button>
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="italic" aria-pressed="false" aria-label="Italic" data-tooltip="Italic (Ctrl+I)"><iconify-icon icon="mdi:format-italic" aria-hidden="true"></iconify-icon></button>
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="underline" aria-pressed="false" aria-label="Underline" data-tooltip="Underline (Ctrl+U)"><iconify-icon icon="mdi:format-underline" aria-hidden="true"></iconify-icon></button>
+    </div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group">
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bulletList" aria-pressed="false" aria-label="Bulleted list" data-tooltip="Bulleted list"><iconify-icon icon="mdi:format-list-bulleted" aria-hidden="true"></iconify-icon></button>
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="numberedList" aria-pressed="false" aria-label="Numbered list" data-tooltip="Numbered list"><iconify-icon icon="mdi:format-list-numbered" aria-hidden="true"></iconify-icon></button>
+    </div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group">
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="link" aria-pressed="false" aria-label="Link" data-tooltip="Link (Ctrl+K)"><iconify-icon icon="mdi:link-variant" aria-hidden="true"></iconify-icon></button>
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="image" aria-label="Image" data-tooltip="Image"><iconify-icon icon="mdi:image-outline" aria-hidden="true"></iconify-icon></button>
+    </div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group">
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="clear" aria-label="Clear formatting" data-tooltip="Clear formatting"><iconify-icon icon="mdi:format-clear" aria-hidden="true"></iconify-icon></button>
+    </div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group">
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="undo" aria-label="Undo" data-tooltip="Undo (Ctrl+Z)"><iconify-icon icon="mdi:undo" aria-hidden="true"></iconify-icon></button>
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="redo" aria-label="Redo" data-tooltip="Redo (Ctrl+Y)"><iconify-icon icon="mdi:redo" aria-hidden="true"></iconify-icon></button>
+    </div>
+  </div>
+  <div class="oc-rich-text__content" aria-label="Message"></div>
+  <div class="oc-popover oc-rich-text__link" id="message-link" popover>
+    <label class="oc-field-label" for="message-link-url">Link address</label>
+    <input class="oc-input" id="message-link-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" aria-describedby="message-link-error">
+    <p class="oc-field-error oc-rich-text__link-error" id="message-link-error"></p>
+    <div class="oc-rich-text__link-actions">
+      <button type="button" class="oc-btn oc-btn--sm" data-oc-rt-link="apply">Apply</button>
+      <button type="button" class="oc-btn oc-btn--ghost oc-btn--sm" data-oc-rt-link="remove">Remove link</button>
+    </div>
+  </div>
+  <input type="file" class="oc-rich-text__file" accept="image/png,image/jpeg,image/gif,image/webp" hidden tabindex="-1" aria-hidden="true">
+  <input type="hidden" class="oc-rich-text__value" name="body" value="&lt;div&gt;Dear {customer},&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Kind regards,&lt;/div&gt;&lt;div&gt;&lt;b&gt;Company 1&lt;/b&gt;&lt;/div&gt;">
+  <p class="oc-rich-text__notice" role="status" aria-live="polite"></p>
+</div>

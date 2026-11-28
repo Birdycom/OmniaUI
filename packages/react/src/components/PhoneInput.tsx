@@ -5,6 +5,7 @@
 
 import { forwardRef, useState } from "react";
 import type { InputHTMLAttributes } from "react";
+import { phoneCaretAfter, phoneDialOf, phoneEdit } from "../../../ui/src/form-extras.js";
 import { cx } from "../utils";
 import { useControllable } from "../hooks";
 
@@ -114,7 +115,22 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
         aria-invalid={error ? true : undefined}
         disabled={disabled}
         value={formatPhoneNational(parsed.national, countries.find((c) => c.dial === dial))}
-        onChange={(e) => emit(dial, e.target.value)}
+        onChange={(e) => {
+          // 0.18.0: the same edit as oc-form-extras.js: the caret stays behind the same digit, Backspace on a group space
+          // removes the digit in front, a pasted "+32 ..." or "0470 ..." loses its dial code / trunk 0, a pasted number of
+          // another listed country picks that country
+          const el = e.target;
+          const nextDial = phoneDialOf(el.value, countries.map((c) => c.dial)) ?? dial;
+          const inputType = (e.nativeEvent as InputEvent).inputType;
+          const { digits, caretDigits } = phoneEdit(el.value, el.selectionStart, parsed.national.replace(/\D/g, ""), inputType, nextDial);
+          const shown = formatPhoneNational(digits, countries.find((c) => c.dial === nextDial));
+          if (el.value !== shown) el.value = shown;
+          if (el.ownerDocument.activeElement === el) {
+            const at = phoneCaretAfter(shown, caretDigits);
+            try { el.setSelectionRange(at, at); } catch { /* no selection on this type */ }
+          }
+          emit(nextDial, digits);
+        }}
         {...rest}
       />
     </div>

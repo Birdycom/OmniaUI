@@ -49,7 +49,7 @@ describe("0.17.1 status badges", () => {
   it("variant readonly wraps the text so it can be cut off", () => {
     const { container } = render(<Badge variant="readonly" icon="mdi:account-outline" title="Customer 1">Customer 1</Badge>);
     const b = container.querySelector("span.oc-badge")!;
-    expect(b.className).toBe("oc-badge oc-badge--readonly");
+    expect(b.className).toBe("oc-badge oc-badge--readonly oc-tooltip");
     expect(b.querySelector(":scope > span")!.textContent).toBe("Customer 1");
   });
 });

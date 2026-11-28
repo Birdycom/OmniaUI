@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * The <ul class="oc-navmenu"> of the navigation menu, without the surrounding <nav>
  * (used by OcNavmenu and by blocks that provide their own <nav>).
@@ -34,11 +35,11 @@ const base = useUid('oc-navmenu')
             <div v-if="item.heading" class="oc-dropdown-label">{{ item.heading }}</div>
             <template v-for="(child, j) in item.children" :key="j">
               <div v-if="child.group" class="oc-dropdown-label">{{ child.group }}</div>
-              <a v-else class="oc-dropdown-item" :href="child.href">{{ child.label }}</a>
+              <a v-else class="oc-dropdown-item" :href="safeHref(child.href)">{{ child.label }}</a>
             </template>
           </div>
         </template>
-        <a v-else class="oc-navmenu-link" :href="item.href ?? '#'" :aria-current="item.current ? 'page' : undefined">{{ item.label }}</a>
+        <a v-else class="oc-navmenu-link" :href="safeHref(item.href) ?? '#'" :aria-current="item.current ? 'page' : undefined">{{ item.label }}</a>
       </li>
     </slot>
   </ul>

@@ -54,7 +54,7 @@ describe("v0.14.0 components", () => {
     expect(on.querySelector(".oc-dropdown-check")).toBeTruthy();
     expect(on.querySelector(".oc-dropdown-hint")?.textContent).toBe("Ctrl+T");
     expect(screen.getByRole("menuitemcheckbox", { name: /Start with Windows/ }).getAttribute("aria-checked")).toBe("false");
-    expect(screen.getByText("Quit").getAttribute("role")).toBeNull();
+    expect(screen.getByText("Quit").getAttribute("role")).toBe("menuitem"); // 0.18.0: every item has a menu role
   });
 
   it("language select shows only the code and follows the choice", () => {

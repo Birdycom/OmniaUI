@@ -56,7 +56,7 @@ describe("Progress striped track and split bar (0.18.0)", () => {
     const parts = bar.querySelectorAll<HTMLElement>(".oc-progress-segment");
     expect([...parts].map((p) => p.style.inlineSize)).toEqual(["60%", "20%", "20%"]);
     expect(parts[0].className).toContain("oc-progress-segment--success");
-    expect(parts[2].className).toBe("oc-progress-segment");
+    expect(parts[2].className).toBe("oc-progress-segment oc-tooltip"); // 0.18.0 fix A13: an Omnia tooltip, no native title
     expect(container.querySelectorAll(".oc-progress-legend li")).toHaveLength(3);
     expect(splitPercents([{ value: 9 }, { value: 3 }], 20)).toEqual([45, 15]);
   });
@@ -157,7 +157,8 @@ describe("SaveStatus sync states (0.18.0)", () => {
     expect(online.querySelector(".oc-status-dot--done")).not.toBeNull();
     expect(compact.className).toContain("oc-status--compact");
     expect(compact.getAttribute("role")).toBe("status");
-    expect(compact.getAttribute("title")).toBe("1 change waiting to sync");
+    expect(compact.getAttribute("data-tooltip")).toBe("1 change waiting to sync"); // 0.18.0 fix A13: an Omnia tooltip, no native title
+    expect(compact.hasAttribute("title")).toBe(false);
     expect(compact.querySelector(".oc-status__count")!.textContent).toBe("1");
     expect(saveStatusText("queued", { queued: "{count} in de wachtrij" }, 4)).toBe("4 in de wachtrij");
   });

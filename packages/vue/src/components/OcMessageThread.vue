@@ -111,7 +111,7 @@ function ctrlEnter(e: KeyboardEvent) {
         <p v-if="project || meta" class="oc-message-thread__meta"><strong v-if="project">{{ project }}</strong><template v-if="project && meta"> · </template>{{ meta }}</p>
       </div>
       <div v-if="participants.length" class="oc-avatar-group oc-message-thread__people" :aria-label="`${participants.length} participants`">
-        <span v-for="(p, i) in participants" :key="i" class="oc-avatar" :title="p.name">{{ p.initials }}</span>
+        <span v-for="(p, i) in participants" :key="i" class="oc-avatar oc-tooltip" :data-tooltip="p.name">{{ p.initials }}</span>
       </div>
       <div v-if="status || menu" class="oc-message-thread__actions">
         <span v-if="status" :class="['oc-badge', status.variant && `oc-badge--${status.variant}`]">{{ status.label }}</span>

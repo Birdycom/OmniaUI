@@ -75,7 +75,7 @@ class ChatTest extends TestCase
 
         $this->assertElement($html, 'section', 'oc-message-thread', ['aria-labelledby' => 't-title', 'aria-busy' => 'true']);
         $this->assertStringContainsString('popovertarget="t-menu" aria-label="Conversation actions"', $html);
-        $this->assertStringContainsString('<span class="oc-avatar" title="Customer 1">C1</span>', $html);
+        $this->assertStringContainsString('<span class="oc-avatar oc-tooltip" data-tooltip="Customer 1">C1</span>', $html);
         $this->assertStringContainsString('<textarea class="oc-chat-composer__input" id="t-input" name="message" rows="1" placeholder="Type your reply…" required></textarea>', $html);
         $this->assertStringContainsString('<p class="oc-message-thread__note">Closed</p>', $html);
         $this->assertSame(1, substr_count($html, 'oc-message-thread__busy'));
@@ -93,7 +93,11 @@ class ChatTest extends TestCase
 
     public function test_chart_line_paths_equal_the_snippet(): void
     {
-        $html = $this->render('<x-oc::chart-line />');
+        $html = $this->render(<<<'BLADE'
+            <x-oc::chart-line title="Visitors" sub="January – June 2026" label="Visitors per month"
+                :series="[['name' => 'Desktop', 'values' => [186, 305, 237, 73, 209, 214]], ['name' => 'Mobile', 'values' => [80, 200, 120, 190, 130, 140]]]"
+                :labels="['January', 'February', 'March', 'April', 'May', 'June']" :x-labels="['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']" />
+            BLADE);
         preg_match_all('/class="oc-chart-line__path" d="([^"]+)"/', file_get_contents(dirname(__DIR__, 3).'/packages/ui/snippets/chart-line.html'), $expected);
 
         $this->assertElement($html, 'figure', 'oc-chart-line oc-chart-line--dots');

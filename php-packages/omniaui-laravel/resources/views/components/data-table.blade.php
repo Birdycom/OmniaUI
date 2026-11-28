@@ -145,7 +145,7 @@
     <div class="oc-data-table-toolbar">
         <div class="oc-data-table-heading">
             <span class="oc-data-table-title">{{ $title }}</span>
-            <button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm" type="button" popovertarget="{{ $tableId }}-menu" aria-label="{{ $L['listActions'] }}" title="{{ $L['listActions'] }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 13c-1.86 0-3.41 1.28-3.86 3H2v2h2.14c.45 1.72 2 3 3.86 3s3.41-1.28 3.86-3H22v-2H11.86c-.45-1.72-2-3-3.86-3m0 6c-1.1 0-2-.9-2-2s.9-2 2-2s2 .9 2 2s-.9 2-2 2M19.86 6c-.45-1.72-2-3-3.86-3s-3.41 1.28-3.86 3H2v2h10.14c.45 1.72 2 3 3.86 3s3.41-1.28 3.86-3H22V6zM16 9c-1.1 0-2-.9-2-2s.9-2 2-2s2 .9 2 2s-.9 2-2 2"/></svg></button>
+            <button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" popovertarget="{{ $tableId }}-menu" aria-label="{{ $L['listActions'] }}" data-tooltip="{{ $L['listActions'] }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 13c-1.86 0-3.41 1.28-3.86 3H2v2h2.14c.45 1.72 2 3 3.86 3s3.41-1.28 3.86-3H22v-2H11.86c-.45-1.72-2-3-3.86-3m0 6c-1.1 0-2-.9-2-2s.9-2 2-2s2 .9 2 2s-.9 2-2 2M19.86 6c-.45-1.72-2-3-3.86-3s-3.41 1.28-3.86 3H2v2h10.14c.45 1.72 2 3 3.86 3s3.41-1.28 3.86-3H22V6zM16 9c-1.1 0-2-.9-2-2s.9-2 2-2s2 .9 2 2s-.9 2-2 2"/></svg></button>
             <div class="oc-dropdown-menu" id="{{ $tableId }}-menu" popover>
                 <button class="oc-dropdown-item" type="button" data-oc-export>{{ $L['exportCsv'] }}</button>
                 @if ($importable)
@@ -257,7 +257,7 @@
                                 </span>
                             </th>
                         @endforeach
-                        <th data-oc-col="actions"><span class="oc-data-table-th">{{ $L['actions'] }} @if ($columnMenu || $picker)<button class="oc-btn oc-btn--plain oc-data-table-columns-btn" type="button" popovertarget="{{ $tableId }}-{{ $picker ? 'colpick' : 'columns' }}" aria-label="{{ $L['columns'] }}" title="{{ $L['columns'] }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5v13h17V5zm10 2v9h-3V7zM6 7h3v9H6zm13 9h-3V7h3z"/></svg></button>@endif</span></th>
+                        <th data-oc-col="actions"><span class="oc-data-table-th">{{ $L['actions'] }} @if ($columnMenu || $picker)<button class="oc-btn oc-btn--plain oc-data-table-columns-btn oc-tooltip" type="button" popovertarget="{{ $tableId }}-{{ $picker ? 'colpick' : 'columns' }}" aria-label="{{ $L['columns'] }}" data-tooltip="{{ $L['columns'] }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5v13h17V5zm10 2v9h-3V7zM6 7h3v9H6zm13 9h-3V7h3z"/></svg></button>@endif</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -280,13 +280,13 @@
                             @foreach ($shown as $column)
                                 @php($cell = $row['cells'][$column['key']] ?? '')
                                 @php($badge = $badgeOf($column, $cell))
-                                <td data-oc-col="{{ $column['key'] }}" @if(!empty($column['numeric'])) data-numeric @endif @if($column['hideBelow']) data-hide-below="{{ $column['hideBelow'] }}" @endif @if(isset($row['values'][$column['key']])) data-oc-value="{{ $row['values'][$column['key']] }}" @elseif($badge) data-oc-value="{{ $badge[0] }}" @endif>@if ($badge)<span @class(['oc-badge', 'oc-badge--'.$badge[1] => ! in_array($badge[1], ['default', 'primary', null, ''], true)])>{{ $badge[0] }}</span>@elseif (!empty($column['truncate']) && is_string($cell))<span class="oc-data-table-truncate" style="--oc-data-table-truncate: {{ $column['truncate'] }}" title="{{ $cell }}">{{ $cell }}</span>@else{{ $cell }}@endif</td>
+                                <td data-oc-col="{{ $column['key'] }}" @if(!empty($column['numeric'])) data-numeric @endif @if($column['hideBelow']) data-hide-below="{{ $column['hideBelow'] }}" @endif @if(isset($row['values'][$column['key']])) data-oc-value="{{ $row['values'][$column['key']] }}" @elseif($badge) data-oc-value="{{ $badge[0] }}" @endif>@if ($badge)<span @class(['oc-badge', 'oc-badge--'.$badge[1] => ! in_array($badge[1], ['default', 'primary', null, ''], true)])>{{ $badge[0] }}</span>@elseif (!empty($column['truncate']) && is_string($cell))<span class="oc-data-table-truncate oc-tooltip" style="--oc-data-table-truncate: {{ $column['truncate'] }}" data-tooltip="{{ $cell }}">{{ $cell }}</span>@else{{ $cell }}@endif</td>
                             @endforeach
                             <td data-oc-col="actions"><div style="display: flex; gap: 0.375rem; justify-content: flex-end">
                                 @if (isset($row['actions']))
                                     {{ $row['actions'] }}
                                 @else
-                                    <button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm" type="button" aria-label="{{ $fill($L['edit'], $label($row)) }}" title="{{ trim($fill($L['edit'], '')) }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg></button>
+                                    <button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="{{ $fill($L['edit'], $label($row)) }}" data-tooltip="{{ trim($fill($L['edit'], '')) }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg></button>
                                 @endif
                             </div></td>
                         </tr>

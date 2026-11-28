@@ -59,7 +59,7 @@ class V0180MiscTest extends TestCase
     public function test_decimal_input_integer_negative_and_rounding(): void
     {
         $int = $this->render('<x-oc::decimal-input integer name="qty" :value="12" />');
-        $this->assertElement($int, 'input', 'oc-input oc-decimal-input', ['inputmode' => 'numeric', 'value' => '12', 'pattern' => '[0-9.]*']);
+        $this->assertElement($int, 'input', 'oc-input oc-decimal-input', ['inputmode' => 'numeric', 'value' => '12', 'pattern' => '-?[0-9.]*']);
 
         $pos = $this->render('<x-oc::decimal-input :allow-negative="false" name="amount" />');
         $this->assertStringContainsString('pattern="[0-9.]*(,[0-9]{1,2})?"', $pos);

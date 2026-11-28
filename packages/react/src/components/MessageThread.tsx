@@ -123,7 +123,7 @@ export const MessageThread = forwardRef<HTMLElement, MessageThreadProps>(functio
         </div>
         {participants.length > 0 && (
           <div className="oc-avatar-group oc-message-thread__people" aria-label={`${participants.length} participants`}>
-            {participants.map((p, i) => <span key={i} className="oc-avatar" title={p.name}>{p.initials}</span>)}
+            {participants.map((p, i) => <span key={i} className="oc-avatar oc-tooltip" data-tooltip={p.name}>{p.initials}</span>)}
           </div>
         )}
         {(status || menu) && (

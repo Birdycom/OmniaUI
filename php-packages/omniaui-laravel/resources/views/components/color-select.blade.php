@@ -15,7 +15,7 @@
             $optionOff = ! empty($option['disabled'] ?? $option[2] ?? false) || in_array((string) $optionValue, $off, true);
             $optionTitle = $option['title'] ?? $option[3] ?? null;
         @endphp
-        <label class="oc-color-select-option" style="--oc-swatch: {{ $optionColor }}" @if ($optionTitle) title="{{ $optionTitle }}" @endif><input type="radio" name="{{ $name }}" value="{{ $optionValue }}" @checked((string) $value === (string) $optionValue) @disabled($optionOff)><span class="oc-color-select-swatch"></span><span class="oc-color-select-name">{{ $optionLabel }}</span></label>
+        <label class="oc-color-select-option oc-tooltip" style="--oc-swatch: {{ $optionColor }}" @if ($optionTitle) data-tooltip="{{ $optionTitle }}" @endif><input type="radio" name="{{ $name }}" value="{{ $optionValue }}" @checked((string) $value === (string) $optionValue) @disabled($optionOff)><span class="oc-color-select-swatch"></span><span class="oc-color-select-name">{{ $optionLabel }}</span></label>
     @endforeach
     {{ $slot }}
 </fieldset>

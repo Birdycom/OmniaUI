@@ -200,6 +200,8 @@
 .oc-block-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  /* 0.18.0: every row as high as the highest card, so the cards are equally high across rows too */
+  grid-auto-rows: 1fr;
   gap: 12px;
 }
 
@@ -1562,9 +1564,10 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
 .oc-tooltip {
   --oc-tooltip-bg: oklch(from var(--oc-popover) l c h / 0.94);
   --oc-tooltip-gap: 8px;
-  position: relative;
   cursor: help;
 }
+/* 0.18.0: without specificity, so an element that is positioned itself (absolute, sticky) keeps its own position. */
+:where(.oc-tooltip) { position: relative; }
 
 .oc-tooltip::after,
 .oc-tooltip > .oc-tooltip__content {
@@ -1591,6 +1594,9 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 
 .oc-tooltip::after { content: attr(data-tooltip); }
+/* 0.18.0: a button, link or label with a tooltip keeps its pointer (the tooltip replaces a native title). */
+.oc-tooltip:is(a[href], button, label, summary, .oc-btn) { cursor: pointer; }
+.oc-tooltip:is(button, .oc-btn):is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
 /* Rich content only: no empty ::after bubble. */
 .oc-tooltip:not([data-tooltip])::after { content: none; }
 
@@ -3797,7 +3803,8 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 
 /* --fit (0.17.0): the cells shrink with the room the parent gives (a phone with an 8-character code). The parent
    becomes the size reference (container-type: inline-size), at most the normal 1.5rem. */
-:where(*:has(> .oc-otp--fit)) { container-type: inline-size; }
+/* 0.18.0: with a content width to start from, so the parent does not collapse in a table cell or a fit-content box */
+:where(*:has(> .oc-otp--fit)) { container-type: inline-size; contain-intrinsic-inline-size: var(--oc-otp-block-size, 18rem); }
 .oc-otp.oc-otp--fit { font-size: min(1.5rem, calc(100cqi / (var(--oc-otp-length) * 1.75))); }
 /* --group (0.17.0): a darker divider after every --oc-otp-group cells (default 4: "ABCD EFGH"), so a long code reads
    in parts. Still one input: paste, autofill and the caret work as before. */
@@ -3894,7 +3901,7 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
    .oc-copy-field-caption is a short explanation in the frame under the code (also on paper; the button is not printed).
    --lg for a code that is read from a distance. The size shrinks to fit a narrow field: set --oc-copy-chars to the
    number of characters shown (the components do). */
-.oc-copy-field--display { container-type: inline-size; flex-wrap: wrap; background: var(--oc-card); }
+.oc-copy-field--display { container-type: inline-size; contain-intrinsic-inline-size: var(--oc-copy-field-block-size, 18rem); flex-wrap: wrap; background: var(--oc-card); }
 .oc-copy-field--display .oc-copy-field-value {
   padding: 0.75rem 1rem;
   font-size: min(1.5rem, calc((100cqi - 6rem) / (var(--oc-copy-chars, 9) * 0.75)));
@@ -3905,6 +3912,11 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 }
 .oc-copy-field--display.oc-copy-field--lg .oc-copy-field-value { padding-block: 1rem; font-size: min(2.25rem, calc((100cqi - 6rem) / (var(--oc-copy-chars, 9) * 0.75))); }
 .oc-copy-field--display .oc-copy-field-button { padding-inline: 1rem; font-size: 0.8125rem; }
+/* 0.18.0: the display field is a grid (code and buttons on the first row, the caption under them). Two fields side by
+   side in a row are equally high; the extra height goes to the code row, so the captions and buttons of both line up. */
+.oc-copy-field--display:has(> .oc-copy-field-caption) { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); grid-template-rows: 1fr auto; }
+.oc-copy-field--display:has(> .oc-copy-field-caption) > :not(.oc-copy-field-caption) { grid-row: 1; }
+.oc-copy-field--display > .oc-copy-field-caption { grid-row: 2; grid-column: 1 / -1; }
 .oc-copy-field-caption {
   flex-basis: 100%;
   margin: 0;
@@ -4107,6 +4119,9 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 .oc-table-sort:hover { color: var(--oc-foreground); }
 .oc-table-sort:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
 .oc-table-actions { white-space: nowrap; text-align: end; }
+/* 0.18.0: the header of the action column (<th class="oc-table-actions">) lines up with its buttons; .oc-table th
+   (start) would win otherwise. */
+.oc-table th.oc-table-actions { text-align: end; }
 .oc-table-actions > * + * { margin-inline-start: 0.25rem; }
 .oc-table-row-action {
   display: inline-flex;

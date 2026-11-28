@@ -6,5 +6,5 @@ defineProps<{ label: string; close?: boolean }>()
 </script>
 
 <template>
-  <button type="button" :class="['oc-titlebar__btn', close && 'oc-titlebar__btn--close']" :aria-label="label" :title="label"><slot /></button>
+  <button class="oc-tooltip" type="button" :class="['oc-titlebar__btn', close && 'oc-titlebar__btn--close']" :aria-label="label" :data-tooltip="label"><slot /></button>
 </template>

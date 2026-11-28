@@ -99,17 +99,28 @@ export interface CardGridProps extends HTMLAttributes<HTMLDivElement> {
   wide?: boolean;
   /** Fewer cards than fit in a row stretch over the full width (`oc-card-grid--fit`). */
   fit?: boolean;
+  /**
+   * 0.18.0: the cards share the rows of the grid (`oc-card-grid--subgrid`): every part of a card (title, description,
+   * price, button, footer) starts on the same line as in the cards beside it, for any card. A card header with a
+   * description and a ToggleField get a title row and a description row.
+   */
+  subgrid?: boolean;
+  /**
+   * 0.18.0: with `subgrid`, the size of the rows of every card (`--oc-card-tracks`, default "auto"), one value per part:
+   * "auto 1fr" gives the part that differs in length the spare room, so the cards are equally high across rows too.
+   */
+  tracks?: string;
 }
 
 const rem = (v: string | number | undefined) => (typeof v === "number" ? `${v}rem` : v);
 
 /** `.oc-card-grid`: a responsive grid of cards (auto-fill columns of at least `min`). */
-export const CardGrid = forwardRef<HTMLDivElement, CardGridProps>(function CardGrid({ min, gap, bands, wide, fit, className, style, ...rest }, ref) {
-  const vars = { ...(min != null && { "--oc-card-min": rem(min) }), ...(gap != null && { "--oc-card-gap": rem(gap) }) };
+export const CardGrid = forwardRef<HTMLDivElement, CardGridProps>(function CardGrid({ min, gap, bands, wide, fit, subgrid, tracks, className, style, ...rest }, ref) {
+  const vars = { ...(min != null && { "--oc-card-min": rem(min) }), ...(gap != null && { "--oc-card-gap": rem(gap) }), ...(tracks ? { "--oc-card-tracks": tracks } : {}) };
   return (
     <div
       ref={ref}
-      className={cx("oc-card-grid", bands && "oc-card-grid--bands", wide && "oc-card-grid--wide", fit && "oc-card-grid--fit", className)}
+      className={cx("oc-card-grid", bands && "oc-card-grid--bands", wide && "oc-card-grid--wide", fit && "oc-card-grid--fit", subgrid && "oc-card-grid--subgrid", className)}
       style={Object.keys(vars).length ? ({ ...vars, ...style } as CSSProperties) : style}
       {...rest}
     />

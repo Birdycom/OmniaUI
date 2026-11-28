@@ -75,7 +75,7 @@ class FormsInputsTest extends TestCase
         $html = $this->render('<x-oc::color-select name="c" value="red" list :options="[\'red\' => [\'Red\', \'var(--color-red-70)\']]" />');
 
         $this->assertElement($html, 'fieldset', 'oc-color-select oc-color-select--list', ['role' => 'radiogroup']);
-        $this->assertElement($html, 'label', 'oc-color-select-option', ['style' => '--oc-swatch: var(--color-red-70)']);
+        $this->assertElement($html, 'label', 'oc-color-select-option oc-tooltip', ['style' => '--oc-swatch: var(--color-red-70)']);
         $this->assertElement($html, 'input', '', ['type' => 'radio', 'value' => 'red', 'checked' => null]);
     }
 

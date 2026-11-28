@@ -21,7 +21,7 @@ withDefaults(
   <div v-if="legend">
     <OcProgress :segments="segments" :max="max" :size="size" :track="track" :label="label" />
     <ul class="oc-progress-legend">
-      <li v-for="(p, i) in segments" :key="i" :class="p.tone && p.tone !== 'default' ? `oc-progress-segment--${p.tone}` : undefined">{{ p.label ?? `Part ${i + 1}` }} {{ p.value }}</li>
+      <li v-for="(p, i) in segments" :key="i" :class="p.tone && p.tone !== 'default' ? `oc-progress-segment--${p.tone}` : undefined">{{ p.label ?? `Part ${i + 1}` }} {{ Number.isFinite(Number(p.value)) && p.value > 0 ? p.value : 0 }}</li>
     </ul>
   </div>
   <OcProgress v-else :segments="segments" :max="max" :size="size" :track="track" :label="label" />

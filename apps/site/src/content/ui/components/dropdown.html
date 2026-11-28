@@ -1,4 +1,4 @@
-<!--oc-page {"title": "OmniaUI - Dropdown", "category": "Overlays", "description": "Dropdown menu on the native popover attribute with anchor positioning: items, labels and separators, plus a class-toggle version with <code>.is-open</code>.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": []}-->
+<!--oc-page {"title": "OmniaUI - Dropdown", "category": "Overlays", "description": "Dropdown menu on the native popover attribute with anchor positioning: items, labels and separators, plus a class-toggle version with <code>.is-open</code>.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": ["<script type=\"module\" src=\"/js/oc-menu.js\"></script>"]}-->
 <section class="oc-hero" id="overview">
         <h1 class="oc-hero-title">Dropdown</h1>
         <p class="oc-hero-text">A menu that opens from a button. The recommended version needs <strong>no JavaScript</strong>: the menu is a native <code>popover</code> opened with <code>popovertarget</code>, closes on outside click or <kbd>Esc</kbd>, lives in the top layer (never clipped by a parent) and is placed next to its button with CSS anchor positioning.</p>
@@ -526,6 +526,145 @@ class CustomerRows extends Component
     @endforeach
 &lt;/div&gt;</oc-code>
 </oc-demo>
+        <h3 id="keyboard" class="oc-section-content__title mt-2">Keyboard: the menu pattern <span class="oc-badge-version">v0.18.0</span></h3><p class="oc-section-content__desc">The dropdown follows the WAI-ARIA menu button pattern. The menu has <code>role="menu"</code>, every item <code>role="menuitem"</code> (check and radio items <code>menuitemcheckbox</code> / <code>menuitemradio</code>), the trigger <code>aria-haspopup="menu"</code> and <code>aria-expanded</code>. On open the first item gets the focus. <kbd>&darr;</kbd> / <kbd>&uarr;</kbd> move to the next or previous item and go round at the ends, <kbd>Home</kbd> / <kbd>End</kbd> jump to the first and last, a letter jumps to the next item that starts with it. <kbd>&rarr;</kbd>, <kbd>Enter</kbd> or <kbd>Space</kbd> on an item with a sub-menu open it on its first item, <kbd>&larr;</kbd> goes back. <kbd>Esc</kbd> closes the menu and puts the focus back on the trigger, <kbd>Tab</kbd> closes it and goes on. <kbd>&darr;</kbd> / <kbd>&uarr;</kbd> on the trigger open the menu on the first or last item. React and Vue do this on their own; for plain HTML and Blade load <code>oc-menu.js</code> (<code>npx omniaui copy-js menu</code>, or <code>import { installMenus } from "@birdycom/omniaui/menu.js"</code>), which works for the popover and the toggle version and for menus Livewire redraws. A site or navigation menu with plain links inside <code>&lt;nav&gt;</code> keeps its own semantics (no <code>role="menu"</code> is forced on it); <code>data-oc-menu="off"</code> turns the pattern off for one menu.</p>
+          <oc-demo title="Dropdown - keyboard" size="tall" hint="Tab to the button, press the down arrow, walk the items with the arrows, open Share with the right arrow, Esc closes.">
+            <button class="oc-btn oc-btn--outline" type="button" popovertarget="demo-dropdown-keys" aria-haspopup="menu">Actions</button>
+            <div class="oc-dropdown-menu" id="demo-dropdown-keys" role="menu" popover>
+              <button class="oc-dropdown-item" type="button" role="menuitem">Edit</button>
+              <button class="oc-dropdown-item" type="button" role="menuitem">Duplicate</button>
+              <div class="oc-dropdown-sub">
+                <button class="oc-dropdown-item" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false">Share</button>
+                <div class="oc-dropdown-submenu" role="menu">
+                  <button class="oc-dropdown-item" type="button" role="menuitem">Copy link</button>
+                  <button class="oc-dropdown-item" type="button" role="menuitem">Send by email</button>
+                </div>
+              </div>
+              <div class="oc-dropdown-separator" role="separator"></div>
+              <button class="oc-dropdown-item" type="button" role="menuitemcheckbox" aria-checked="true" onclick="this.setAttribute('aria-checked',String(this.getAttribute('aria-checked')!=='true'))"><span class="oc-dropdown-check" aria-hidden="true"></span>Show archived</button>
+              <div class="oc-dropdown-separator" role="separator"></div>
+              <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" role="menuitem">Delete</button>
+            </div>
+          <oc-code lang="html">&lt;button class="oc-btn oc-btn--outline" type="button" popovertarget="actions" aria-haspopup="menu"&gt;Actions&lt;/button&gt;
+&lt;div class="oc-dropdown-menu" id="actions" role="menu" popover&gt;
+  &lt;button class="oc-dropdown-item" type="button" role="menuitem"&gt;Edit&lt;/button&gt;
+  &lt;button class="oc-dropdown-item" type="button" role="menuitem"&gt;Duplicate&lt;/button&gt;
+  &lt;div class="oc-dropdown-sub"&gt;
+    &lt;button class="oc-dropdown-item" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false"&gt;Share&lt;/button&gt;
+    &lt;div class="oc-dropdown-submenu" role="menu"&gt;
+      &lt;button class="oc-dropdown-item" type="button" role="menuitem"&gt;Copy link&lt;/button&gt;
+      &lt;button class="oc-dropdown-item" type="button" role="menuitem"&gt;Send by email&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-dropdown-separator" role="separator"&gt;&lt;/div&gt;
+  &lt;button class="oc-dropdown-item" type="button" role="menuitemcheckbox" aria-checked="true"&gt;
+    &lt;span class="oc-dropdown-check" aria-hidden="true"&gt;&lt;/span&gt;Show archived
+  &lt;/button&gt;
+  &lt;div class="oc-dropdown-separator" role="separator"&gt;&lt;/div&gt;
+  &lt;button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" role="menuitem"&gt;Delete&lt;/button&gt;
+&lt;/div&gt;
+&lt;!-- arrow keys, Home/End, type-ahead, sub-menus, Esc and Tab --&gt;
+&lt;script type="module" src="/js/oc-menu.js"&gt;&lt;/script&gt;</oc-code>
+<oc-code lang="tsx">import { useState } from "react";
+import { Dropdown, DropdownItem, DropdownSeparator, DropdownSub } from "@birdycom/omniaui-react";
+
+// Roles, aria-haspopup and the keyboard come with the component.
+export function Example() {
+  const [archived, setArchived] = useState(true);
+  return (
+    &lt;Dropdown trigger="Actions"&gt;
+      &lt;DropdownItem&gt;Edit&lt;/DropdownItem&gt;
+      &lt;DropdownItem&gt;Duplicate&lt;/DropdownItem&gt;
+      &lt;DropdownSub label="Share"&gt;
+        &lt;DropdownItem&gt;Copy link&lt;/DropdownItem&gt;
+        &lt;DropdownItem&gt;Send by email&lt;/DropdownItem&gt;
+      &lt;/DropdownSub&gt;
+      &lt;DropdownSeparator /&gt;
+      &lt;DropdownItem checked={archived} onClick={() =&gt; setArchived(!archived)}&gt;Show archived&lt;/DropdownItem&gt;
+      &lt;DropdownSeparator /&gt;
+      &lt;DropdownItem destructive&gt;Delete&lt;/DropdownItem&gt;
+    &lt;/Dropdown&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from 'vue'
+import { OcDropdown, OcDropdownItem, OcDropdownSeparator, OcDropdownSub } from '@birdycom/omniaui-vue'
+
+const archived = ref(true)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- Roles, aria-haspopup and the keyboard come with the component. --&gt;
+  &lt;OcDropdown label="Actions"&gt;
+    &lt;OcDropdownItem&gt;Edit&lt;/OcDropdownItem&gt;
+    &lt;OcDropdownItem&gt;Duplicate&lt;/OcDropdownItem&gt;
+    &lt;OcDropdownSub label="Share"&gt;
+      &lt;OcDropdownItem&gt;Copy link&lt;/OcDropdownItem&gt;
+      &lt;OcDropdownItem&gt;Send by email&lt;/OcDropdownItem&gt;
+    &lt;/OcDropdownSub&gt;
+    &lt;OcDropdownSeparator /&gt;
+    &lt;OcDropdownItem :checked="archived" @click="archived = !archived"&gt;Show archived&lt;/OcDropdownItem&gt;
+    &lt;OcDropdownSeparator /&gt;
+    &lt;OcDropdownItem destructive&gt;Delete&lt;/OcDropdownItem&gt;
+  &lt;/OcDropdown&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">{{-- Roles and aria-haspopup come with the component; oc-menu.js adds the keyboard. --}}
+&lt;x-oc::dropdown label="Actions"&gt;
+    &lt;x-oc::dropdown.item&gt;Edit&lt;/x-oc::dropdown.item&gt;
+    &lt;x-oc::dropdown.item&gt;Duplicate&lt;/x-oc::dropdown.item&gt;
+    &lt;x-oc::dropdown.sub label="Share"&gt;
+        &lt;x-oc::dropdown.item&gt;Copy link&lt;/x-oc::dropdown.item&gt;
+        &lt;x-oc::dropdown.item&gt;Send by email&lt;/x-oc::dropdown.item&gt;
+    &lt;/x-oc::dropdown.sub&gt;
+    &lt;x-oc::dropdown.separator /&gt;
+    &lt;x-oc::dropdown.item :checked="true"&gt;Show archived&lt;/x-oc::dropdown.item&gt;
+    &lt;x-oc::dropdown.separator /&gt;
+    &lt;x-oc::dropdown.item destructive&gt;Delete&lt;/x-oc::dropdown.item&gt;
+&lt;/x-oc::dropdown&gt;
+&lt;script type="module" src="/js/oc-menu.js"&gt;&lt;/script&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class ActionsMenu extends Component
+{
+    public bool $archived = true;
+
+    public function edit(): void
+    {
+        // open the edit form
+    }
+
+    public function duplicate(): void
+    {
+        // copy the record
+    }
+
+    public function delete(): void
+    {
+        // ask first, then delete
+    }
+
+    public function render()
+    {
+        return view('livewire.actions-menu');
+    }
+}
+
+{{-- resources/views/livewire/actions-menu.blade.php --}}
+{{-- oc-menu.js (in your layout) keeps working after every Livewire update: it listens on the document. --}}
+&lt;div&gt;
+    &lt;x-oc::dropdown label="Actions" id="actions-menu"&gt;
+        &lt;x-oc::dropdown.item wire:click="edit"&gt;Edit&lt;/x-oc::dropdown.item&gt;
+        &lt;x-oc::dropdown.item wire:click="duplicate"&gt;Duplicate&lt;/x-oc::dropdown.item&gt;
+        &lt;x-oc::dropdown.separator /&gt;
+        &lt;x-oc::dropdown.item :checked="$archived" wire:click="$toggle('archived')"&gt;Show archived&lt;/x-oc::dropdown.item&gt;
+        &lt;x-oc::dropdown.separator /&gt;
+        &lt;x-oc::dropdown.item destructive wire:click="delete"&gt;Delete&lt;/x-oc::dropdown.item&gt;
+    &lt;/x-oc::dropdown&gt;
+&lt;/div&gt;</oc-code>
+</oc-demo>
         </div>
       </section><section class="oc-docs-section" id="reference">
         <div class="oc-section-header">
@@ -545,6 +684,7 @@ class CustomerRows extends Component
                 <tr><td><code>.oc-dropdown-radio-group[role="group"]</code> + <code>.oc-dropdown-item[role="menuitemradio"]</code></td><td>Radio group: one item with <code>aria-checked="true"</code>. Components: <code>DropdownRadioGroup</code> / <code>DropdownRadioItem</code>, <code>OcDropdownRadioGroup</code> / <code>OcDropdownRadioItem</code>, <code>&lt;x-oc::dropdown.radio-group&gt;</code> / <code>.radio-item</code> (v0.17.2)</td></tr>
                 <tr><td><code>[data-side]</code> / <code>[data-align]</code></td><td>Position of the menu (v0.18.0): <code>top</code>, <code>right</code>, <code>bottom</code> (default), <code>left</code>; <code>start</code> (default), <code>center</code>, <code>end</code>. Props <code>side</code> / <code>align</code> in React, Vue and Blade. Styles in <code>parts/app-compound-overlays.css</code>.</td></tr>
                 <tr><td>React <code>triggerAsChild</code>, <code>DropdownItem asChild</code></td><td>v0.18.0: the trigger wiring goes onto your own <code>trigger</code> element; an item renders its only child (a router link) as the item and closes the menu on a click. Vue: <code>trigger-as-child</code> (trigger slot), <code>OcDropdownItem as-child</code>.</td></tr>
+                <tr><td><code>role="menu"</code> / <code>menuitem</code>, <code>aria-haspopup="menu"</code>, <code>oc-menu.js</code></td><td>v0.18.0: the WAI-ARIA menu button pattern; focus on open, arrows (round), Home / End, type-ahead, sub-menus, Esc and Tab. Built into React and Vue; plain HTML and Blade load <code>oc-menu.js</code>. <code>data-oc-menu="off"</code> opts a menu out; menus without a role inside <code>&lt;nav&gt;</code> are left alone.</td></tr>
                 <tr><td>Blade <code>&lt;x-oc::dropdown.item&gt;</code>, <code>.label</code>, <code>.separator</code>, <code>.sub</code></td><td>Menu parts as components; attributes such as <code>wire:click</code> go to the item</td></tr>
               </tbody>
             </table>

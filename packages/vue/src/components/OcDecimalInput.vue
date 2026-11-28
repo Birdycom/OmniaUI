@@ -39,8 +39,10 @@ function separators() {
 function parse(text: string): number | null {
   const { group, decimal } = separators()
   const clean = text.trim().split(group).join('').replace(decimal, '.').replace(/\s/g, '').split(MINUS).join('-')
+  // 0.18.0: only digits with one decimal mark and an optional sign ("0x10", "1e3" or "Infinity" are not numbers here)
+  if (!clean || !/^[-+]?(\d+\.?\d*|\.\d+)$/.test(clean)) return null
   const n = Number(clean)
-  return clean && Number.isFinite(n) ? n : null
+  return Number.isFinite(n) ? n : null
 }
 /** Half away from zero on the digits you see (1.005 -> 1.01, 2.675 -> 2.68), not on the binary value. */
 function round(n: number, d: number): number {
@@ -62,7 +64,11 @@ function format(n: number | null): string {
 /** The typed text without the characters this field does not take (minus, decimal mark). */
 function cleanText(raw: string): string {
   let out = props.allowNegative ? raw : raw.split('-').join('').split(MINUS).join('')
-  if (props.integer) out = out.split(separators().decimal).join('')
+  // whole numbers: the decimal mark and what follows it go (a pasted "12,50" is 12, not 1250)
+  if (props.integer) {
+    const at = out.indexOf(separators().decimal)
+    if (at >= 0) out = out.slice(0, at)
+  }
   return out
 }
 

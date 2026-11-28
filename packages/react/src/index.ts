@@ -134,6 +134,7 @@ export * from "./components/RecoveryCodes";
 export * from "./components/Resizable";
 export * from "./components/Result";
 export * from "./components/Ribbon";
+export * from "./components/RichText";
 export * from "./components/Scrim";
 export * from "./components/ScrollArea";
 export * from "./components/Search";

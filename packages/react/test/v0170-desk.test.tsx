@@ -82,8 +82,8 @@ describe("0.17.0 badge icon and title", () => {
   it("draws a webicon before the text and keeps the title as tooltip", () => {
     const { container } = render(<Badge variant="success" icon="mdi:check" title="Paid on 1 March">Paid</Badge>);
     const badge = container.querySelector(".oc-badge")!;
-    expect(badge.className).toBe("oc-badge oc-badge--success");
-    expect(badge.getAttribute("title")).toBe("Paid on 1 March");
+    expect(badge.className).toBe("oc-badge oc-badge--success oc-tooltip");
+    expect(badge.getAttribute("data-tooltip")).toBe("Paid on 1 March");
     expect(badge.getAttribute("role")).toBeNull();
     expect(badge.firstElementChild?.getAttribute("data-webicon")).toBe("mdi:check");
     expect(badge.firstElementChild?.getAttribute("aria-hidden")).toBe("true");
@@ -92,7 +92,7 @@ describe("0.17.0 badge icon and title", () => {
 
   it("an icon-only badge gets its name from the title", () => {
     render(<Badge icon="mdi:check" title="Verified" />);
-    expect(screen.getByRole("img", { name: "Verified" }).className).toBe("oc-badge");
+    expect(screen.getByRole("img", { name: "Verified" }).className).toBe("oc-badge oc-tooltip");
   });
 
   it("an icon node is used as it is", () => {

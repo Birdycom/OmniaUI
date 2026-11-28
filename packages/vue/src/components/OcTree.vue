@@ -1,5 +1,6 @@
 <!-- File: packages/vue/src/components/OcTree.vue | Map: box (+ head row) -> list -> item: folder (details/summary + nested OcTree) or leaf (div row) -> row: icon, label, count, actions -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Nested tree list on details / summary. Renders itself recursively for child lists (`nested`).
  * Per item: icon (webicon name) and actions ({ label, icon?, text?, href?, tone? }[]: icon buttons that emit `action`).
@@ -66,13 +67,13 @@ function run(e: Event, action: OcTreeAction, item: OcTreeItem) {
       <details v-if="item.children?.length" class="oc-tree-node" :open="item.open">
         <summary :class="['oc-tree-row', item.muted && 'is-muted']" :aria-current="item.current && !item.href ? 'true' : undefined">
           <span v-if="$slots.icon || item.icon" class="oc-tree-icon" aria-hidden="true"><slot name="icon" :item="item"><OcWebicon v-if="item.icon" :name="item.icon" bare fallback="iconify" /></slot></span>
-          <span class="oc-tree-label" :title="item.label">{{ item.label }}</span>
+          <span class="oc-tree-label oc-tooltip" :data-tooltip="item.label">{{ item.label }}</span>
           <span v-if="item.count != null" class="oc-tree-count">{{ item.count }}</span>
           <span v-if="$slots.actions || item.actions?.length" class="oc-tree-actions">
             <slot name="actions" :item="item">
               <template v-for="(a, j) in item.actions" :key="j">
-                <a v-if="a.href" :class="actionClass(a)" :href="a.href" :aria-label="a.label" :title="a.label"><OcWebicon v-if="a.icon" :name="a.icon" bare fallback="iconify" /><template v-else>{{ a.text }}</template></a>
-                <button v-else :class="actionClass(a)" type="button" :aria-label="a.label" :title="a.label" @click="run($event, a, item)"><OcWebicon v-if="a.icon" :name="a.icon" bare fallback="iconify" /><template v-else>{{ a.text }}</template></button>
+                <a class="oc-tooltip" v-if="a.href" :class="actionClass(a)" :href="safeHref(a.href)" :aria-label="a.label" :data-tooltip="a.label"><OcWebicon v-if="a.icon" :name="a.icon" bare fallback="iconify" /><template v-else>{{ a.text }}</template></a>
+                <button class="oc-tooltip" v-else :class="actionClass(a)" type="button" :aria-label="a.label" :data-tooltip="a.label" @click="run($event, a, item)"><OcWebicon v-if="a.icon" :name="a.icon" bare fallback="iconify" /><template v-else>{{ a.text }}</template></button>
               </template>
             </slot>
           </span>
@@ -84,14 +85,14 @@ function run(e: Event, action: OcTreeAction, item: OcTreeItem) {
       </details>
       <div v-else :class="['oc-tree-row', item.muted && 'is-muted']" :aria-current="item.current && !item.href ? 'true' : undefined">
         <span v-if="$slots.icon || item.icon" class="oc-tree-icon" aria-hidden="true"><slot name="icon" :item="item"><OcWebicon v-if="item.icon" :name="item.icon" bare fallback="iconify" /></slot></span>
-        <a v-if="item.href" class="oc-tree-label" :href="item.href" :title="item.label" :aria-current="item.current ? 'true' : undefined">{{ item.label }}</a>
-        <span v-else class="oc-tree-label" :title="item.label">{{ item.label }}</span>
+        <a v-if="item.href" class="oc-tree-label oc-tooltip" :href="safeHref(item.href)" :data-tooltip="item.label" :aria-current="item.current ? 'true' : undefined">{{ item.label }}</a>
+        <span v-else class="oc-tree-label oc-tooltip" :data-tooltip="item.label">{{ item.label }}</span>
         <span v-if="item.count != null" class="oc-tree-count">{{ item.count }}</span>
         <span v-if="$slots.actions || item.actions?.length" class="oc-tree-actions">
           <slot name="actions" :item="item">
             <template v-for="(a, j) in item.actions" :key="j">
-              <a v-if="a.href" :class="actionClass(a)" :href="a.href" :aria-label="a.label" :title="a.label"><OcWebicon v-if="a.icon" :name="a.icon" bare fallback="iconify" /><template v-else>{{ a.text }}</template></a>
-              <button v-else :class="actionClass(a)" type="button" :aria-label="a.label" :title="a.label" @click="run($event, a, item)"><OcWebicon v-if="a.icon" :name="a.icon" bare fallback="iconify" /><template v-else>{{ a.text }}</template></button>
+              <a class="oc-tooltip" v-if="a.href" :class="actionClass(a)" :href="safeHref(a.href)" :aria-label="a.label" :data-tooltip="a.label"><OcWebicon v-if="a.icon" :name="a.icon" bare fallback="iconify" /><template v-else>{{ a.text }}</template></a>
+              <button class="oc-tooltip" v-else :class="actionClass(a)" type="button" :aria-label="a.label" :data-tooltip="a.label" @click="run($event, a, item)"><OcWebicon v-if="a.icon" :name="a.icon" bare fallback="iconify" /><template v-else>{{ a.text }}</template></button>
             </template>
           </slot>
         </span>

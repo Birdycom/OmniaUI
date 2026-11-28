@@ -38,7 +38,7 @@ describe('widget components', () => {
     expect(w.find('.oc-titlebar__subtitle').text()).toBe('Usage')
     expect(w.find('.oc-titlebar__actions button').exists()).toBe(true)
     const b = mount(OcTitlebarButton, { props: { label: 'Close', close: true } })
-    expect(b.classes()).toEqual(['oc-titlebar__btn', 'oc-titlebar__btn--close'])
+    expect(b.classes()).toEqual(['oc-tooltip', 'oc-titlebar__btn', 'oc-titlebar__btn--close'])
     expect(b.attributes('aria-label')).toBe('Close')
     expect(mount(OcTitlebarWindow).classes()).toEqual(['oc-titlebar-window'])
     expect(mount(OcTitlebarBody).classes()).toEqual(['oc-titlebar-body'])

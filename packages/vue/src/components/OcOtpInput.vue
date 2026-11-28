@@ -29,6 +29,14 @@ watch(model, (code) => {
   emit('complete', code)
 }, { flush: 'post', immediate: true })
 
+/** 0.18.0: a numeric code (the default) takes digits only, also when letters are typed or pasted (as React does). */
+function onInput(e: Event) {
+  const el = e.target as HTMLInputElement
+  const next = props.numeric ? el.value.replace(/\D/g, '').slice(0, props.length) : el.value.slice(0, props.length)
+  if (el.value !== next) el.value = next
+  model.value = next
+}
+
 const input = useTemplateRef<HTMLInputElement>('input')
 let unbind: (() => void) | undefined
 onMounted(() => { if (input.value) unbind = bindOtp(input.value) })
@@ -38,7 +46,7 @@ onBeforeUnmount(() => unbind?.())
 <template>
   <input
     ref="input"
-    v-model="model"
+    :value="model"
     :class="['oc-otp', fit && 'oc-otp--fit', group && 'oc-otp--group', block && 'oc-otp--block', size === 'lg' && 'oc-otp--lg', tiles && 'oc-otp--tiles']"
     type="text"
     :inputmode="numeric ? 'numeric' : 'text'"
@@ -47,5 +55,6 @@ onBeforeUnmount(() => unbind?.())
     :pattern="numeric ? '[0-9]*' : undefined"
     :aria-invalid="invalid ? 'true' : undefined"
     :style="style"
+    @input="onInput"
   />
 </template>

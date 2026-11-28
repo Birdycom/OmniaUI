@@ -9,7 +9,7 @@
     $input = new \Illuminate\View\ComponentAttributeBag(array_merge($attributes->whereStartsWith('wire:model')->getAttributes(), (array) $inputAttributes));
 @endphp
 <div {{ $attributes->whereDoesntStartWith('wire:model')->class(['oc-avatar-picker', 'oc-avatar-picker--square oc-avatar-picker--logo' => $logo, 'is-invalid' => isset($errors) && $errors->has($name)]) }} @if($maxKb) data-oc-max-kb="{{ $maxKb }}" @endif>
-    <label class="oc-avatar-picker__preview" for="{{ $id }}" title="Choose an image">
+    <label class="oc-avatar-picker__preview oc-tooltip" for="{{ $id }}" data-tooltip="Choose an image">
         @if ($src)<img src="{{ $src }}" alt="">@endif
         <span data-oc-initials @if($src) hidden @endif>{{ $initials }}</span>
         <input {{ $input->class(['oc-avatar-picker__file'])->merge(['id' => $id, 'name' => $name, 'type' => 'file', 'accept' => $accept]) }}>

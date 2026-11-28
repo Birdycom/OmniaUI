@@ -8,7 +8,7 @@
 
 import { forwardRef, useId } from "react";
 import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
-import { attrs, cx } from "../utils";
+import { attrs, cx, safeHref } from "../utils";
 import { useControllable } from "../hooks";
 import { closeMenu } from "./Dropdown";
 import { webiconNode } from "./Webicon";
@@ -104,7 +104,7 @@ export const LanguageMenu = forwardRef<HTMLButtonElement, LanguageMenuProps>(fun
           );
           const common = { className: "oc-dropdown-item", lang: o.value, "aria-current": o.value === current ? ("true" as const) : undefined, onClick: pick(o) };
           return o.href != null
-            ? <a key={o.value} {...common} href={o.href} hrefLang={o.value}>{inner}</a>
+            ? <a key={o.value} {...common} href={safeHref(o.href)} hrefLang={o.value}>{inner}</a>
             : <button key={o.value} type="button" {...common}>{inner}</button>;
         })}
       </div>

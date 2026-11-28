@@ -8,8 +8,12 @@
  * 0.18.0: side (top | right | bottom | left) and align (start | center | end) place the menu (data-side / data-align);
  * trigger-as-child merges popovertarget (or the toggle click) into the only element of the trigger slot, so the slot
  * needs no wiring of its own.
+ * 0.18.0: the WAI-ARIA menu button pattern (menu.js): role="menu", aria-haspopup on the default trigger; the first item gets
+ * the focus on open, arrows (round), Home / End and a letter move between the items, ArrowRight / ArrowLeft open and leave a
+ * sub-menu, Escape closes and focuses the trigger, Tab closes. Your own trigger slot: add aria-haspopup="menu" to it.
  */
-import { computed, onBeforeUnmount, provide, ref, useAttrs, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, provide, ref, useAttrs, watch } from 'vue'
+import { installMenus } from '../../../ui/src/menu.js'
 import { useUid } from '../composables/useUid'
 import { SlotChild } from '../composables/asChild'
 
@@ -32,6 +36,7 @@ const open = defineModel<boolean>('open', { default: false })
 const attrs = useAttrs()
 const id = (attrs.id as string | undefined) ?? useUid('oc-menu')
 const wrap = ref<HTMLElement | null>(null)
+const menuEl = ref<HTMLElement | null>(null)
 
 function toggle() {
   open.value = !open.value
@@ -64,26 +69,33 @@ watch(
   { immediate: true },
 )
 onBeforeUnmount(unlisten)
+// 0.18.0: menu keyboard (delegated on the document, installed once); toggle mode closes on "oc-menu-close" (Escape, Tab)
+const onMenuClose = () => close()
+onMounted(() => {
+  installMenus(menuEl.value?.ownerDocument)
+  if (props.mode === 'toggle') menuEl.value?.addEventListener('oc-menu-close', onMenuClose)
+})
+onBeforeUnmount(() => menuEl.value?.removeEventListener('oc-menu-close', onMenuClose))
 const place = computed(() => (props.side || props.align ? { 'data-side': props.side ?? 'bottom', 'data-align': props.align ?? 'start' } : {}))
-const toggleBind = computed(() => ({ 'aria-expanded': open.value ? 'true' : 'false', 'aria-controls': id, onClick: toggle }))
+const toggleBind = computed(() => ({ 'aria-expanded': open.value ? 'true' : 'false', 'aria-controls': id, 'aria-haspopup': 'menu', onClick: toggle }))
 </script>
 
 <template>
   <div v-if="mode === 'toggle'" ref="wrap" :class="['oc-dropdown', open && 'is-open', wrapperClass]">
     <SlotChild v-if="triggerAsChild && $slots.trigger" v-bind="toggleBind"><slot name="trigger" :id="id" :open="open" :toggle="toggle" /></SlotChild>
     <slot v-else name="trigger" :id="id" :open="open" :toggle="toggle">
-      <button class="oc-btn oc-btn--outline" type="button" :aria-expanded="open" :aria-controls="id" @click="toggle">{{ label }}</button>
+      <button class="oc-btn oc-btn--outline" type="button" :aria-expanded="open" :aria-controls="id" aria-haspopup="menu" @click="toggle">{{ label }}</button>
     </slot>
-    <div v-bind="{ ...attrs, ...place }" :id="id" class="oc-dropdown-menu">
+    <div ref="menuEl" role="menu" v-bind="{ ...attrs, ...place }" :id="id" class="oc-dropdown-menu">
       <slot />
     </div>
   </div>
   <template v-else>
-    <SlotChild v-if="triggerAsChild && $slots.trigger" :popovertarget="id"><slot name="trigger" :id="id" /></SlotChild>
+    <SlotChild v-if="triggerAsChild && $slots.trigger" :popovertarget="id" aria-haspopup="menu"><slot name="trigger" :id="id" /></SlotChild>
     <slot v-else name="trigger" :id="id">
-      <button class="oc-btn oc-btn--outline" type="button" :popovertarget="id">{{ label }}</button>
+      <button class="oc-btn oc-btn--outline" type="button" :popovertarget="id" aria-haspopup="menu">{{ label }}</button>
     </slot>
-    <div v-bind="{ ...attrs, ...place }" :id="id" class="oc-dropdown-menu" popover>
+    <div ref="menuEl" role="menu" v-bind="{ ...attrs, ...place }" :id="id" class="oc-dropdown-menu" popover>
       <slot />
     </div>
   </template>

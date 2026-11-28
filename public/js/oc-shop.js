@@ -183,7 +183,7 @@ export function toggleFavorite(button, pressed = button.getAttribute("aria-press
   const icon = icons.length === 1 && icons[0].localName === "iconify-icon" ? icons[0] : null;
   if (icon) icon.setAttribute("icon", pressed ? icon.dataset.ocIconOn || "mdi:heart" : icon.dataset.ocIconOff || "mdi:heart-outline");
   const label = pressed ? button.dataset.ocLabelOn : button.dataset.ocLabelOff;
-  if (label) { button.setAttribute("aria-label", label); button.title = label; }
+  if (label) { button.setAttribute("aria-label", label); button.dataset.tooltip = label; button.classList.add("oc-tooltip"); }
   button.dispatchEvent(new CustomEvent("oc-favorite-change", { bubbles: true, detail: { pressed } }));
   return pressed;
 }

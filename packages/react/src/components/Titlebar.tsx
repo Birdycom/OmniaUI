@@ -52,7 +52,7 @@ export const TitlebarButton = forwardRef<HTMLButtonElement, TitlebarButtonProps>
   { label, close, className, type = "button", ...rest },
   ref,
 ) {
-  return <button ref={ref} type={type} aria-label={label} title={label} className={cx("oc-titlebar__btn", close && "oc-titlebar__btn--close", className)} {...rest} />;
+  return <button ref={ref} type={type} aria-label={label} data-tooltip={label} className={cx("oc-tooltip", "oc-titlebar__btn", close && "oc-titlebar__btn--close", className)} {...rest} />;
 });
 
 /** `.oc-titlebar-body`: the part of the window that scrolls. */

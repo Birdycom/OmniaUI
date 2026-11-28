@@ -15,11 +15,15 @@
 .oc-progress--split {
   display: flex;
   gap: 2px;
+  /* 0.18.0: no clipping, so the tooltip of a part (.oc-tooltip + data-tooltip) shows; the ends are rounded on the parts */
+  overflow: visible;
+  contain: none;
 }
 .oc-progress-segment {
   --oc-progress-color: var(--oc-primary);
   display: block;
-  flex: none;
+  /* 0.18.0: parts shrink a little to make room for the 2px gaps, so the last one never falls off the end */
+  flex: 0 1 auto;
   min-inline-size: 0;
   block-size: 100%;
   background: var(--oc-progress-color);

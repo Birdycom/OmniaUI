@@ -12,6 +12,6 @@
 <fieldset {{ $attributes->class(['oc-theme-switch', 'oc-theme-switch--icons' => $iconOnly])->merge(['aria-label' => $label]) }}>
     @foreach ($modes as $option)
         @php($text = $texts[$option])
-        <label @if ($iconOnly) title="{{ $text }}" @endif><input type="radio" name="{{ $name }}" value="{{ $option }}" @checked($value === $option)>@if ($icons)<x-oc::webicon :name="$iconNames[$option]" bare fallback="iconify" />@endif @if ($iconOnly)<span class="oc-theme-switch__text">{{ $text }}</span>@else{{ $text }}@endif</label>
+        <label @if ($iconOnly) class="oc-tooltip" data-tooltip="{{ $text }}" @endif><input type="radio" name="{{ $name }}" value="{{ $option }}" @checked($value === $option)>@if ($icons)<x-oc::webicon :name="$iconNames[$option]" bare fallback="iconify" />@endif @if ($iconOnly)<span class="oc-theme-switch__text">{{ $text }}</span>@else{{ $text }}@endif</label>
     @endforeach
 </fieldset>

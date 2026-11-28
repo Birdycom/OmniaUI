@@ -72,7 +72,7 @@ export interface SaveStatusProps extends Omit<StatusProps, "tone" | "children"> 
   savedAt?: Date | string | number;
   /** 0.18.0: number of changes waiting (state `queued`). */
   count?: number;
-  /** 0.18.0: only the dot (`oc-status--compact`), e.g. on a menu button; the text stays for screen readers and as title. */
+  /** 0.18.0: only the dot (`oc-status--compact`), e.g. on a menu button; the text stays for screen readers and as an Omnia tooltip. */
   compact?: boolean;
 }
 
@@ -81,13 +81,16 @@ export const SaveStatus = forwardRef<HTMLParagraphElement, SaveStatusProps>(func
   { state, labels, savedAt, meta, count, compact, className, ...rest },
   ref,
 ) {
-  const time = savedAt != null && meta == null
-    ? new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date(savedAt))
+  // 0.18.0: an unreadable savedAt ("", "later", NaN) shows no time instead of throwing a RangeError
+  const at = savedAt != null && savedAt !== "" ? new Date(savedAt) : null;
+  const time = at && !Number.isNaN(at.getTime()) && meta == null
+    ? new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(at)
     : meta;
   const text = saveStatusText(state, labels, count);
   if (compact) {
+    // the text shows as an Omnia tooltip (data-tooltip), not as a native title
     return (
-      <p ref={ref} className={cx("oc-status", "oc-status--compact", className)} role="status" aria-live="polite" data-state={state} title={text} {...rest}>
+      <p ref={ref} className={cx("oc-status", "oc-status--compact", "oc-tooltip", className)} role="status" aria-live="polite" data-state={state} data-tooltip={text} {...rest}>
         <StatusDot tone={SAVE_TONE[state]} />
         {state === "queued" && count != null && count > 0 && <span className="oc-status__count" aria-hidden="true">{count}</span>}
         <span className="oc-status__text">{text}</span>

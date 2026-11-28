@@ -1,6 +1,6 @@
 # OmniaUI — full reference for AI assistants
 
-> OmniaUI is the component and block library for OmniaCSS: 192 components and
+> OmniaUI is the component and block library for OmniaCSS: 189 components and
 > 104 page blocks (dashboards, auth, pricing, marketing …) as plain HTML with oc-* classes, plus
 > wrappers for React, Vue, Laravel Blade and Livewire. Behaviour comes from native HTML (dialog, popover, details,
 > :has(), anchor positioning), so most components need no JavaScript. Free and MIT licensed; 52 advanced
@@ -60,13 +60,17 @@ Buttons: default, secondary, outline, ghost, destructive and sizes
 <button class="oc-btn oc-btn--sm">Small</button>
 <button class="oc-btn oc-btn--lg">Large</button>
 <!-- 0.17.1 inherit: an outline or ghost button on a dark or coloured band follows the text colour around it -->
-<div class="p-4" style="background: var(--oc-primary); color: var(--oc-primary-foreground)">
+<div class="p-4 bg-primary text-primary-foreground">
   <button class="oc-btn oc-btn--outline oc-btn--inherit">Outline</button>
   <button class="oc-btn oc-btn--ghost oc-btn--inherit">Ghost</button>
 </div>
 <!-- 0.17.1 theming tokens (all unset by default): --oc-btn-radius, --oc-btn-hover-mix, --oc-btn-hover-tint,
      --oc-btn-hover-opacity, --oc-btn-outline-mix, --oc-btn-disabled-opacity -->
-<div style="--oc-btn-radius: 999px; --oc-btn-hover-mix: 85%; --oc-btn-hover-opacity: 1; --oc-btn-outline-mix: 55%">
+<style>
+  /* on :root for every button of the site, or on a wrapper class as here */
+  .brand-buttons { --oc-btn-radius: 999px; --oc-btn-hover-mix: 85%; --oc-btn-hover-opacity: 1; --oc-btn-outline-mix: 55%; }
+</style>
+<div class="brand-buttons">
   <button class="oc-btn">Rounded</button>
   <button class="oc-btn oc-btn--outline">Sturdier edge</button>
 </div>
@@ -125,7 +129,7 @@ Badges
 <span class="oc-badge oc-badge--status" data-status="pending"><iconify-icon icon="mdi:clock-outline" aria-hidden="true"></iconify-icon>Pending</span>
 <span class="oc-badge oc-badge--status" data-status="overdue"><iconify-icon icon="mdi:alert-circle-outline" aria-hidden="true"></iconify-icon>Overdue</span>
 <!-- 0.17.1 read-only value: the inner span is cut off with an ellipsis -->
-<span class="oc-badge oc-badge--readonly" title="Customer 1"><iconify-icon icon="mdi:account-outline" aria-hidden="true"></iconify-icon><span>Customer 1</span></span>
+<span class="oc-badge oc-badge--readonly oc-tooltip" data-tooltip="Customer 1"><iconify-icon icon="mdi:account-outline" aria-hidden="true"></iconify-icon><span>Customer 1</span></span>
 ```
 
 ### alert
@@ -229,9 +233,9 @@ System / light / dark switch — CSS only (color-scheme + :has())
 
 <!-- With icons only (the text stays for screen readers): -->
 <fieldset class="oc-theme-switch oc-theme-switch--icons" aria-label="Color theme">
-  <label title="System"><input type="radio" name="oc-theme" value="system" checked><iconify-icon icon="mdi:monitor" aria-hidden="true"></iconify-icon><span class="oc-theme-switch__text">System</span></label>
-  <label title="Light"><input type="radio" name="oc-theme" value="light"><iconify-icon icon="mdi:white-balance-sunny" aria-hidden="true"></iconify-icon><span class="oc-theme-switch__text">Light</span></label>
-  <label title="Dark"><input type="radio" name="oc-theme" value="dark"><iconify-icon icon="mdi:weather-night" aria-hidden="true"></iconify-icon><span class="oc-theme-switch__text">Dark</span></label>
+  <label class="oc-tooltip" data-tooltip="System"><input type="radio" name="oc-theme" value="system" checked><iconify-icon icon="mdi:monitor" aria-hidden="true"></iconify-icon><span class="oc-theme-switch__text">System</span></label>
+  <label class="oc-tooltip" data-tooltip="Light"><input type="radio" name="oc-theme" value="light"><iconify-icon icon="mdi:white-balance-sunny" aria-hidden="true"></iconify-icon><span class="oc-theme-switch__text">Light</span></label>
+  <label class="oc-tooltip" data-tooltip="Dark"><input type="radio" name="oc-theme" value="dark"><iconify-icon icon="mdi:weather-night" aria-hidden="true"></iconify-icon><span class="oc-theme-switch__text">Dark</span></label>
 </fieldset>
 ```
 
@@ -285,9 +289,9 @@ Progress bar
   <span class="oc-progress-bar" style="width: 37.5%"></span>
 </div>
 <div class="oc-progress oc-progress--split" role="img" aria-label="Right 12, Wrong 4, Open 4">
-  <span class="oc-progress-segment oc-progress-segment--success" style="inline-size: 60%" title="Right: 12"></span>
-  <span class="oc-progress-segment oc-progress-segment--danger" style="inline-size: 20%" title="Wrong: 4"></span>
-  <span class="oc-progress-segment oc-progress-segment--muted" style="inline-size: 20%" title="Open: 4"></span>
+  <span class="oc-progress-segment oc-progress-segment--success oc-tooltip" style="inline-size: 60%" data-tooltip="Right: 12"></span>
+  <span class="oc-progress-segment oc-progress-segment--danger oc-tooltip" style="inline-size: 20%" data-tooltip="Wrong: 4"></span>
+  <span class="oc-progress-segment oc-progress-segment--muted oc-tooltip" style="inline-size: 20%" data-tooltip="Open: 4"></span>
 </div>
 <ul class="oc-progress-legend">
   <li class="oc-progress-segment--success">Right 12</li>
@@ -1673,9 +1677,9 @@ Toggle and toggle group: pressed state on checkbox/radio or aria-pressed
        .oc-toggle-group: connected toggles (radio inputs = single, checkbox inputs = multiple). Modifier: --spaced
 -->
 <div class="oc-toggle-group" role="group" aria-label="Text formatting">
-  <label class="oc-toggle oc-toggle--outline oc-toggle--icon" title="Bold"><input type="checkbox" name="fmt" value="bold" aria-label="Bold" checked><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z"/></svg></label>
-  <label class="oc-toggle oc-toggle--outline oc-toggle--icon" title="Italic"><input type="checkbox" name="fmt" value="italic" aria-label="Italic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg></label>
-  <label class="oc-toggle oc-toggle--outline oc-toggle--icon" title="Underline"><input type="checkbox" name="fmt" value="underline" aria-label="Underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 21h16"/></svg></label>
+  <label class="oc-toggle oc-toggle--outline oc-toggle--icon oc-tooltip" data-tooltip="Bold"><input type="checkbox" name="fmt" value="bold" aria-label="Bold" checked><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z"/></svg></label>
+  <label class="oc-toggle oc-toggle--outline oc-toggle--icon oc-tooltip" data-tooltip="Italic"><input type="checkbox" name="fmt" value="italic" aria-label="Italic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg></label>
+  <label class="oc-toggle oc-toggle--outline oc-toggle--icon oc-tooltip" data-tooltip="Underline"><input type="checkbox" name="fmt" value="underline" aria-label="Underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 21h16"/></svg></label>
 </div>
 
 <div class="oc-toggle-group" role="radiogroup" aria-label="Alignment">
@@ -2152,7 +2156,7 @@ Chart tokens --oc-chart-1..5 (light-dark Omnia colors) with legend, bar and pie 
        --oc-chart-1 .. --oc-chart-5: series colors (blue, teal, orange, purple, pink); --oc-chart-grid, --oc-chart-axis
        .oc-chart-legend > li > .oc-chart-swatch: legend (swatch colors by position)
        .oc-chart-bars > *: bar per item, height from --oc-bar
-       .oc-chart-pie (+ --donut): conic-gradient pie; stops set inline
+       .oc-chart-pie (+ --donut): conic-gradient pie; stops in --oc-pie-stops (an empty muted disc without them)
 -->
 <div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-end">
   <div style="flex:1 1 16rem">
@@ -2163,7 +2167,7 @@ Chart tokens --oc-chart-1..5 (light-dark Omnia colors) with legend, bar and pie 
       <li><span class="oc-chart-swatch"></span>Q1</li><li><span class="oc-chart-swatch"></span>Q2</li><li><span class="oc-chart-swatch"></span>Q3</li><li><span class="oc-chart-swatch"></span>Q4</li>
     </ul>
   </div>
-  <div class="oc-chart-pie oc-chart-pie--donut" role="img" aria-label="Share: 40, 25, 17, 18 percent"></div>
+  <div class="oc-chart-pie oc-chart-pie--donut" style="--oc-pie-stops:var(--oc-chart-1) 0 40%, var(--oc-chart-2) 0 65%, var(--oc-chart-3) 0 82%, var(--oc-chart-4) 0 100%" role="img" aria-label="Share: 40, 25, 17, 18 percent"></div>
 </div>
 
 <svg viewBox="0 0 220 80" width="220" height="80" role="img" aria-label="Line chart with two series">
@@ -2756,8 +2760,8 @@ Search, result count, cards / table view toggle and actions above a list; the to
     <span class="oc-list-toolbar-count">3 items</span>
     <span class="oc-list-toolbar-spacer"></span>
     <div class="oc-list-toolbar-views" role="radiogroup" aria-label="View">
-      <label class="oc-list-toolbar-view" title="Cards"><input type="radio" name="oc-list-view" value="cards" checked aria-label="Cards"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></label>
-      <label class="oc-list-toolbar-view" title="Table"><input type="radio" name="oc-list-view" value="table" aria-label="Table"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></label>
+      <label class="oc-list-toolbar-view oc-tooltip" data-tooltip="Cards"><input type="radio" name="oc-list-view" value="cards" checked aria-label="Cards"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></label>
+      <label class="oc-list-toolbar-view oc-tooltip" data-tooltip="Table"><input type="radio" name="oc-list-view" value="table" aria-label="Table"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></label>
     </div>
     <div class="oc-list-toolbar-actions"><button class="oc-btn oc-btn--sm" type="button">New product</button></div>
   </div>
@@ -3283,9 +3287,9 @@ Row actions as small icon buttons or as one overflow menu (popover) - no JavaScr
       <tr>
         <td>Contact 1</td><td>info@contact1.example</td>
         <td class="oc-table-actions oc-table-actions--icons">
-          <a class="oc-table-actions-icon oc-table-actions-icon--primary" href="#" aria-label="View Contact 1" title="View"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></a>
-          <a class="oc-table-actions-icon" href="#" aria-label="Edit Contact 1" title="Edit"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></a>
-          <button class="oc-table-actions-icon oc-table-actions-icon--destructive" type="button" aria-label="Delete Contact 1" title="Delete"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
+          <a class="oc-table-actions-icon oc-table-actions-icon--primary oc-tooltip" href="#" aria-label="View Contact 1" data-tooltip="View"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></a>
+          <a class="oc-table-actions-icon oc-tooltip" href="#" aria-label="Edit Contact 1" data-tooltip="Edit"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></a>
+          <button class="oc-table-actions-icon oc-table-actions-icon--destructive oc-tooltip" type="button" aria-label="Delete Contact 1" data-tooltip="Delete"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
         </td>
       </tr>
       <tr>
@@ -3349,7 +3353,7 @@ Table variant: compact striped table without outer cell borders, for inside card
        .oc-time-slots: Grid of slot chips (role="radiogroup"). Modifier: --sm.
        .oc-time-slot: Label with one radio input and the time text
        .oc-time-picker (0.18.0): field + clock button (.oc-btn--icon, popovertarget) + the slots in a native popover (.oc-popover);
-         oc-form-extras.js puts a picked slot into the field (input + change events) and closes the popover.
+         oc-form-extras.js puts a picked slot into the field (input + change events); a click, Enter or Space closes the popover, arrows keep it open.
      States: :user-invalid on a wrong time (red), checked slot (primary), disabled slot (struck through)
      Slots: <datalist> options = suggestions while typing; one .oc-time-slot per time in the list.
 -->
@@ -3492,11 +3496,11 @@ Nested tree list on details / summary with a sticky action column - no JavaScrip
         <summary class="oc-tree-row">
           <span class="oc-tree-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
           <span class="oc-tree-label">Kitchen renovation - Main street 12</span><span class="oc-tree-count">3</span>
-          <span class="oc-tree-actions"><button class="oc-table-actions-icon" type="button" aria-label="Add to Kitchen renovation" title="Add">+</button></span>
+          <span class="oc-tree-actions"><button class="oc-table-actions-icon oc-tooltip" type="button" aria-label="Add to Kitchen renovation" data-tooltip="Add">+</button></span>
         </summary>
         <ul class="oc-tree-list">
-          <li><div class="oc-tree-row"><span class="oc-tree-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><a class="oc-tree-label" href="#" aria-current="true">Quote v2.pdf</a><span class="oc-tree-actions"><button class="oc-table-actions-icon" type="button" aria-label="Rename Quote v2.pdf" title="Rename">&#9998;</button></span></div></li>
-          <li><div class="oc-tree-row"><span class="oc-tree-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><a class="oc-tree-label" href="#">Floor plan with very long file name that scrolls.dwg</a><span class="oc-tree-actions"><button class="oc-table-actions-icon" type="button" aria-label="Rename Floor plan" title="Rename">&#9998;</button></span></div></li>
+          <li><div class="oc-tree-row"><span class="oc-tree-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><a class="oc-tree-label" href="#" aria-current="true">Quote v2.pdf</a><span class="oc-tree-actions"><button class="oc-table-actions-icon oc-tooltip" type="button" aria-label="Rename Quote v2.pdf" data-tooltip="Rename">&#9998;</button></span></div></li>
+          <li><div class="oc-tree-row"><span class="oc-tree-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><a class="oc-tree-label" href="#">Floor plan with very long file name that scrolls.dwg</a><span class="oc-tree-actions"><button class="oc-table-actions-icon oc-tooltip" type="button" aria-label="Rename Floor plan" data-tooltip="Rename">&#9998;</button></span></div></li>
         </ul>
       </details>
     </li>
@@ -3809,7 +3813,7 @@ List table for business apps: search, sort, pages, trash filter and bulk actions
   <div class="oc-data-table-toolbar">
     <div class="oc-data-table-heading">
       <span class="oc-data-table-title">Articles</span>
-      <button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm" type="button" popovertarget="oc-articles-menu" aria-label="List actions" title="List actions"><iconify-icon icon="mdi:tune-variant" aria-hidden="true"></iconify-icon></button>
+      <button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" popovertarget="oc-articles-menu" aria-label="List actions" data-tooltip="List actions"><iconify-icon icon="mdi:tune-variant" aria-hidden="true"></iconify-icon></button>
       <div class="oc-dropdown-menu" id="oc-articles-menu" popover="">
         <button class="oc-dropdown-item" type="button" data-oc-export="">Export CSV</button>
         <div class="oc-dropdown-separator"></div>
@@ -3862,7 +3866,7 @@ List table for business apps: search, sort, pages, trash filter and bulk actions
             <td data-oc-col="price" data-numeric="" data-oc-value="5.15">5,15</td>
             <td data-oc-col="supplier">Supplier 1</td>
             <td data-oc-col="status"><span class="oc-badge oc-badge--success">Active</span></td>
-            <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm" type="button" aria-label="Edit" title="Edit"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button></td>
+            <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button></td>
           </tr>
           <tr data-oc-row="" data-oc-key="greep" data-oc-status="active">
             <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Greep"></td>
@@ -3871,7 +3875,7 @@ List table for business apps: search, sort, pages, trash filter and bulk actions
             <td data-oc-col="price" data-numeric="" data-oc-value="12.4">12,40</td>
             <td data-oc-col="supplier">Supplier 1</td>
             <td data-oc-col="status"><span class="oc-badge oc-badge--success">Active</span></td>
-            <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm" type="button" aria-label="Edit" title="Edit"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button></td>
+            <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button></td>
           </tr>
           <tr data-oc-row="" data-oc-key="plaat" data-oc-status="active">
             <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Plaat"></td>
@@ -3880,7 +3884,7 @@ List table for business apps: search, sort, pages, trash filter and bulk actions
             <td data-oc-col="price" data-numeric="" data-oc-value="28">28,00</td>
             <td data-oc-col="supplier">Supplier 2</td>
             <td data-oc-col="status"><span class="oc-badge oc-badge--success">Active</span></td>
-            <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm" type="button" aria-label="Edit" title="Edit"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button></td>
+            <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button></td>
           </tr>
           <tr data-oc-row="" data-oc-key="led" data-oc-status="active">
             <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select LED"></td>
@@ -3889,7 +3893,7 @@ List table for business apps: search, sort, pages, trash filter and bulk actions
             <td data-oc-col="price" data-numeric="" data-oc-value="16.9">16,90</td>
             <td data-oc-col="supplier">Supplier 2</td>
             <td data-oc-col="status"><span class="oc-badge oc-badge--success">Active</span></td>
-            <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm" type="button" aria-label="Edit" title="Edit"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button></td>
+            <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button></td>
           </tr>
           <tr data-oc-row="" data-oc-key="schroef" data-oc-status="deleted">
             <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Schroef"></td>
@@ -3898,7 +3902,7 @@ List table for business apps: search, sort, pages, trash filter and bulk actions
             <td data-oc-col="price" data-numeric="" data-oc-value="0.08">0,08</td>
             <td data-oc-col="supplier">Supplier 1</td>
             <td data-oc-col="status"><span class="oc-badge oc-badge--secondary">Deleted</span></td>
-            <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm" type="button" aria-label="Edit" title="Edit"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button></td>
+            <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button></td>
           </tr>
           <tr data-oc-row="" data-oc-key="kast" data-oc-status="archived">
             <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Kast"></td>
@@ -3907,7 +3911,7 @@ List table for business apps: search, sort, pages, trash filter and bulk actions
             <td data-oc-col="price" data-numeric="" data-oc-value="240">240,00</td>
             <td data-oc-col="supplier">Supplier 2</td>
             <td data-oc-col="status"><span class="oc-badge oc-badge--secondary">Archived</span></td>
-            <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm" type="button" aria-label="Edit" title="Edit"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button></td>
+            <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button></td>
           </tr>
         </tbody>
       </table>
@@ -4168,7 +4172,7 @@ Line and area chart in inline SVG with axes, legend and tooltips on hover and fo
      File: packages/ui/snippets/chart-line.html | Map: figure -> head (title, sub) -> body (y axis, plot: svg series + hover columns, x axis) -> legend
      Class API (modifiers are extra classes / attributes on the same element):
        figure.oc-chart-line: Chart. Height from --oc-chart-line-height (12rem). Modifiers: --area (filled areas), --dots (dots always
-         visible), --spark (no axes or grid; 3rem high)
+         visible), --spark (no axes, grid or legend; 3rem high)
        .oc-chart-line__head > .oc-chart-line__title, .oc-chart-line__sub, .oc-chart-line__value
        .oc-chart-line__body > ul.oc-chart-line__y (labels top to bottom), .oc-chart-line__plot, ol.oc-chart-line__x
        .oc-chart-line__plot (--oc-chart-line-rows: number of gridline rows, 4) > svg.oc-chart-line__svg (viewBox="0 0 100 100"
@@ -4237,7 +4241,7 @@ Scrolling conversation: header with subject, people, status and actions menu, me
       <h3 class="oc-message-thread__title" id="oc-thread-demo-title">Kitchen worktop: which finish?</h3>
       <p class="oc-message-thread__meta"><strong>Project 1</strong> · Customer 1 → Customer 6 · 14 Oct 2026</p>
     </div>
-    <div class="oc-avatar-group oc-message-thread__people" aria-label="2 participants"><span class="oc-avatar" title="Customer 1">C1</span><span class="oc-avatar" title="Customer 6">C6</span></div>
+    <div class="oc-avatar-group oc-message-thread__people" aria-label="2 participants"><span class="oc-avatar oc-tooltip" data-tooltip="Customer 1">C1</span><span class="oc-avatar oc-tooltip" data-tooltip="Customer 6">C6</span></div>
     <div class="oc-message-thread__actions">
       <span class="oc-badge oc-badge--destructive">Urgent</span>
       <button type="button" class="oc-message-thread__icon-btn" popovertarget="oc-thread-demo-menu" aria-label="Conversation actions"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
@@ -4692,7 +4696,7 @@ Avatar or company logo with a preview, Upload and Remove, and drag and drop
 -->
 <div style="display:grid;gap:1.5rem">
 <div class="oc-avatar-picker">
-  <label class="oc-avatar-picker__preview" for="oc-avatar-me" title="Choose an image">
+  <label class="oc-avatar-picker__preview oc-tooltip" for="oc-avatar-me" data-tooltip="Choose an image">
     <span data-oc-initials>C1</span>
     <input class="oc-avatar-picker__file" id="oc-avatar-me" type="file" accept="image/*">
   </label>
@@ -4706,7 +4710,7 @@ Avatar or company logo with a preview, Upload and Remove, and drag and drop
   </div>
 </div>
 <div class="oc-avatar-picker oc-avatar-picker--square oc-avatar-picker--logo">
-  <label class="oc-avatar-picker__preview" for="oc-logo-company" title="Choose an image">
+  <label class="oc-avatar-picker__preview oc-tooltip" for="oc-logo-company" data-tooltip="Choose an image">
     <span data-oc-initials>CO</span>
     <input class="oc-avatar-picker__file" id="oc-logo-company" type="file" accept="image/*">
   </label>
@@ -4967,19 +4971,19 @@ Collapsible card with a name, rename pencil, amount and delete button; nests for
 <details class="oc-name-card oc-name-card--total" open>
   <summary class="oc-name-card__head">
     <span class="oc-name-card__title">Kitchen – ground floor</span>
-    <button type="button" class="oc-btn oc-btn--plain" data-oc-rename aria-label="Rename Kitchen – ground floor" title="Rename"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--plain oc-tooltip" data-oc-rename aria-label="Rename Kitchen – ground floor" data-tooltip="Rename"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button>
     
     <span class="oc-name-card__amount">€ 8.480,00</span>
-    <span class="oc-name-card__actions"><button type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm" aria-label="Delete Kitchen – ground floor" title="Delete"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button></span>
+    <span class="oc-name-card__actions"><button type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Delete Kitchen – ground floor" data-tooltip="Delete"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button></span>
   </summary>
   <div class="oc-name-card__body">
 <details class="oc-name-card">
   <summary class="oc-name-card__head">
     <span class="oc-name-card__title">Base cabinets</span>
-    <button type="button" class="oc-btn oc-btn--plain" data-oc-rename aria-label="Rename Base cabinets" title="Rename"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--plain oc-tooltip" data-oc-rename aria-label="Rename Base cabinets" data-tooltip="Rename"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button>
     <span class="oc-name-card__meta">6 articles</span>
     <span class="oc-name-card__amount">€ 4.180,00</span>
-    <span class="oc-name-card__actions"><button type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm" aria-label="Delete Base cabinets" title="Delete"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button></span>
+    <span class="oc-name-card__actions"><button type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Delete Base cabinets" data-tooltip="Delete"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button></span>
   </summary>
   <div class="oc-name-card__body">
     <p class="m-0 oc-text-muted">6 articles · 2 options</p>
@@ -4988,10 +4992,10 @@ Collapsible card with a name, rename pencil, amount and delete button; nests for
 <details class="oc-name-card">
   <summary class="oc-name-card__head">
     <span class="oc-name-card__title">Wall cabinets</span>
-    <button type="button" class="oc-btn oc-btn--plain" data-oc-rename aria-label="Rename Wall cabinets" title="Rename"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--plain oc-tooltip" data-oc-rename aria-label="Rename Wall cabinets" data-tooltip="Rename"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button>
     <span class="oc-name-card__meta">4 articles</span>
     <span class="oc-name-card__amount">€ 2.360,00</span>
-    <span class="oc-name-card__actions"><button type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm" aria-label="Delete Wall cabinets" title="Delete"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button></span>
+    <span class="oc-name-card__actions"><button type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Delete Wall cabinets" data-tooltip="Delete"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button></span>
   </summary>
   <div class="oc-name-card__body">
     <p class="m-0 oc-text-muted">4 articles</p>
@@ -5000,10 +5004,10 @@ Collapsible card with a name, rename pencil, amount and delete button; nests for
 <details class="oc-name-card">
   <summary class="oc-name-card__head">
     <span class="oc-name-card__title">Worktop</span>
-    <button type="button" class="oc-btn oc-btn--plain" data-oc-rename aria-label="Rename Worktop" title="Rename"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--plain oc-tooltip" data-oc-rename aria-label="Rename Worktop" data-tooltip="Rename"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button>
     <span class="oc-name-card__meta">1 article</span>
     <span class="oc-name-card__amount">€ 1.940,00</span>
-    <span class="oc-name-card__actions"><button type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm" aria-label="Delete Worktop" title="Delete"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button></span>
+    <span class="oc-name-card__actions"><button type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Delete Worktop" data-tooltip="Delete"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button></span>
   </summary>
   <div class="oc-name-card__body">
     <p class="m-0 oc-text-muted">1 article · cut to size</p>
@@ -5014,10 +5018,10 @@ Collapsible card with a name, rename pencil, amount and delete button; nests for
 <details class="oc-name-card">
   <summary class="oc-name-card__head">
     <span class="oc-name-card__title">Bathroom – first floor</span>
-    <button type="button" class="oc-btn oc-btn--plain" data-oc-rename aria-label="Rename Bathroom – first floor" title="Rename"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--plain oc-tooltip" data-oc-rename aria-label="Rename Bathroom – first floor" data-tooltip="Rename"><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></button>
     
     <span class="oc-name-card__amount">€ 3.215,50</span>
-    <span class="oc-name-card__actions"><button type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm" aria-label="Delete Bathroom – first floor" title="Delete"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button></span>
+    <span class="oc-name-card__actions"><button type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Delete Bathroom – first floor" data-tooltip="Delete"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button></span>
   </summary>
   <div class="oc-name-card__body">
     <p class="m-0 oc-text-muted">Add a part with the button below.</p>
@@ -6032,7 +6036,7 @@ Link cards tinted in one color, with a large outline webicon in the corner that 
     <a class="oc-tint-card oc-tint-card--muted" href="#more">
       <iconify-icon class="oc-tint-card__art" icon="mdi-light:sitemap" aria-hidden="true"></iconify-icon>
       <div class="oc-tint-card__head">
-        <h3 class="oc-tint-card__title">More services</h3>
+        <h3 class="oc-tint-card__title">Add-ons</h3>
         <span class="oc-tint-card__go" aria-hidden="true"><iconify-icon icon="material-symbols:arrow-outward-rounded"></iconify-icon></span>
       </div>
       <p class="oc-tint-card__text">Links to your own tools and custom work</p>
@@ -6307,6 +6311,148 @@ A list you reorder with a finger, pen or mouse (pointer events) or the keyboard 
     <span class="oc-sortable-item__arrows"><button type="button" data-oc-move="up" aria-label="Move up: Market square"><iconify-icon icon="mdi:chevron-up" aria-hidden="true"></iconify-icon></button><button type="button" data-oc-move="down" aria-label="Move down: Market square"><iconify-icon icon="mdi:chevron-down" aria-hidden="true"></iconify-icon></button></span>
   </li>
 </ol>
+```
+
+### rich-text
+
+Small rich text editor for mail texts and signatures
+
+```html
+<!-- OmniaUI component: rich-text - Small rich text editor for mail texts and signatures. Needs @birdycom/omniaui CSS, rich-text.js and two packages the app installs: squire-rte (engine) and dompurify (sanitizer).
+     File: packages/ui/snippets/rich-text.html | Map: .oc-rich-text[data-oc-rich-text] -> toolbar (toggle groups) -> content -> link popover -> file input -> hidden value -> notice. Behaviour: rich-text.js (0.18.0).
+     Copy the scripts with `npx omniaui copy-js rich-text squire purify` and load them once: <script src="/js/oc-purify.js"></script> <script src="/js/oc-squire.js"></script> <script type="module" src="/js/oc-rich-text.js"></script>
+     (or import Squire / DOMPurify and call bindRichText(el, { engine: Squire, sanitize: DOMPurify })). Without both the editor does not start.
+     Sanitize the HTML on the server as well before you store or send it.
+     Class API (modifiers are extra classes / attributes on the same element):
+       .oc-rich-text[data-oc-rich-text]: The frame (input look, focus ring). data-placeholder, data-name, data-oc-max-image-size (bytes), data-oc-upload-url, data-oc-min-height, data-oc-disabled, data-oc-readonly.
+       .oc-rich-text--paper: A light canvas in both themes, as in a mail program. --error / [aria-invalid]: red border. --disabled / --readonly: set by the script.
+       .oc-rich-text__toolbar[role=toolbar] > .oc-toggle-group: Groups of .oc-toggle buttons [data-oc-rt=bold|italic|underline|bulletList|numberedList|link|image|clear|undo|redo], aria-pressed, .oc-tooltip + data-tooltip. Arrow keys move between them.
+       .oc-rich-text__content: The text (role=textbox). --oc-rich-text-min-height (10rem) / --oc-rich-text-max-height.
+       .oc-rich-text__link[popover]: Link field (.oc-input) with Apply / Remove link. Ctrl+K opens it. Only https, http, mailto and tel.
+       input.oc-rich-text__file: Image picker (PNG, JPEG, GIF, WebP). input.oc-rich-text__value: The HTML for a form (name).
+       .oc-rich-text__notice: Status line (local images left out of a paste, image too large, upload failed).
+       Events on the root: oc-rich-text-change { html }, oc-rich-text-notice { type, message }, oc-rich-text-ready, oc-rich-text-error.
+-->
+<div class="oc-rich-text" data-oc-rich-text data-placeholder="Write your message">
+  <div class="oc-rich-text__toolbar" role="toolbar" aria-label="Formatting">
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group">
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bold" aria-pressed="false" aria-label="Bold" data-tooltip="Bold (Ctrl+B)"><iconify-icon icon="mdi:format-bold" aria-hidden="true"></iconify-icon></button>
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="italic" aria-pressed="false" aria-label="Italic" data-tooltip="Italic (Ctrl+I)"><iconify-icon icon="mdi:format-italic" aria-hidden="true"></iconify-icon></button>
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="underline" aria-pressed="false" aria-label="Underline" data-tooltip="Underline (Ctrl+U)"><iconify-icon icon="mdi:format-underline" aria-hidden="true"></iconify-icon></button>
+    </div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group">
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bulletList" aria-pressed="false" aria-label="Bulleted list" data-tooltip="Bulleted list"><iconify-icon icon="mdi:format-list-bulleted" aria-hidden="true"></iconify-icon></button>
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="numberedList" aria-pressed="false" aria-label="Numbered list" data-tooltip="Numbered list"><iconify-icon icon="mdi:format-list-numbered" aria-hidden="true"></iconify-icon></button>
+    </div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group">
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="link" aria-pressed="false" aria-label="Link" data-tooltip="Link (Ctrl+K)"><iconify-icon icon="mdi:link-variant" aria-hidden="true"></iconify-icon></button>
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="image" aria-label="Image" data-tooltip="Image"><iconify-icon icon="mdi:image-outline" aria-hidden="true"></iconify-icon></button>
+    </div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group">
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="clear" aria-label="Clear formatting" data-tooltip="Clear formatting"><iconify-icon icon="mdi:format-clear" aria-hidden="true"></iconify-icon></button>
+    </div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group">
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="undo" aria-label="Undo" data-tooltip="Undo (Ctrl+Z)"><iconify-icon icon="mdi:undo" aria-hidden="true"></iconify-icon></button>
+      <button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="redo" aria-label="Redo" data-tooltip="Redo (Ctrl+Y)"><iconify-icon icon="mdi:redo" aria-hidden="true"></iconify-icon></button>
+    </div>
+  </div>
+  <div class="oc-rich-text__content" aria-label="Message"></div>
+  <div class="oc-popover oc-rich-text__link" id="message-link" popover>
+    <label class="oc-field-label" for="message-link-url">Link address</label>
+    <input class="oc-input" id="message-link-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" aria-describedby="message-link-error">
+    <p class="oc-field-error oc-rich-text__link-error" id="message-link-error"></p>
+    <div class="oc-rich-text__link-actions">
+      <button type="button" class="oc-btn oc-btn--sm" data-oc-rt-link="apply">Apply</button>
+      <button type="button" class="oc-btn oc-btn--ghost oc-btn--sm" data-oc-rt-link="remove">Remove link</button>
+    </div>
+  </div>
+  <input type="file" class="oc-rich-text__file" accept="image/png,image/jpeg,image/gif,image/webp" hidden tabindex="-1" aria-hidden="true">
+  <input type="hidden" class="oc-rich-text__value" name="body" value="&lt;div&gt;Dear {customer},&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Kind regards,&lt;/div&gt;&lt;div&gt;&lt;b&gt;Company 1&lt;/b&gt;&lt;/div&gt;">
+  <p class="oc-rich-text__notice" role="status" aria-live="polite"></p>
+</div>
+```
+
+### code
+
+Syntax-highlighted code block with line numbers in the Omnia Dark theme; the tokens are wrapped in spans ahead of time, no highlighting script
+
+```html
+<!-- OmniaUI component: code — Syntax-highlighted code block with line numbers in the Omnia Dark theme; the tokens are wrapped in spans ahead of time, no highlighting script. Needs @birdycom/omniaui CSS. -->
+<div class="oc-code-block">
+  <pre class="oc-code-block__gutter" aria-hidden="true">1
+2
+3
+4</pre>
+  <pre class="code-preview"><code><span class="hl-comment">&lt;!-- Primary action --&gt;</span>
+<span class="hl-tag">&lt;button</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-btn"</span> <span class="hl-attr">type</span>=<span class="hl-string">"submit"</span><span class="hl-tag">&gt;</span>
+  Save changes
+<span class="hl-tag">&lt;/button&gt;</span></code></pre>
+</div>
+```
+
+### sample
+
+Labelled preview row for showing utility values side by side, such as border radii or font sizes
+
+```html
+<!-- OmniaUI component: sample — Labelled preview row for showing utility values side by side, such as border radii or font sizes. Needs @birdycom/omniaui CSS. -->
+<div class="oc-preview oc-preview-row gap-3.5">
+  <div class="oc-preview__item">
+    <span class="oc-preview__label">round-none</span>
+    <div class="round-none border border-solid flex align-items-center justify-center size-24">none</div>
+  </div>
+  <div class="oc-preview__item">
+    <span class="oc-preview__label">round-2</span>
+    <div class="round-2 border border-solid flex align-items-center justify-center size-24">4px</div>
+  </div>
+  <div class="oc-preview__item">
+    <span class="oc-preview__label">round-full</span>
+    <div class="round-full border border-solid flex align-items-center justify-center size-24">pill</div>
+  </div>
+</div>
+```
+
+### section-block
+
+Section card with a header (title, source and version badges, description), a content area and a footer
+
+```html
+<!-- OmniaUI component: section-block — Section card with a header (title, source and version badges, description), a content area and a footer. Needs @birdycom/omniaui CSS. -->
+<section class="oc-section">
+  <div class="oc-section-header">
+    <h2 class="oc-section-header__title">Notifications</h2>
+    <span class="oc-section-header__badge-source oc-badge-source">Settings</span>
+    <span class="oc-section-header__badge-version oc-badge-version">v1.2</span>
+    <p class="oc-section-header__desc">Choose which e-mails you receive.</p>
+  </div>
+  <div class="oc-section-content">
+    <p class="m-0">Weekly summary, new invoices and payment reminders are on.</p>
+  </div>
+  <div class="oc-section-footer">
+    <h3 class="oc-section-footer__title">Need more control?</h3>
+    <p class="oc-section-footer__desc">Per-project settings live on each project page.</p>
+  </div>
+</section>
+```
+
+### section-header
+
+Section header with a title, optional source, file and version badges on one row and a description below
+
+```html
+<!-- OmniaUI component: section-header — Section header with a title, optional source, file and version badges on one row and a description below. Needs @birdycom/omniaui CSS. -->
+<section class="oc-docs-section">
+  <div class="oc-section-header">
+    <h2 class="oc-section-header__title">Justify Content</h2>
+    <span class="oc-section-header__badge-source oc-badge-source">CSS class</span>
+    <span class="oc-section-header__badge-file oc-badge-source-file">justify-content.html</span>
+    <span class="oc-section-header__badge-version oc-badge-version">v0.2.0</span>
+    <p class="oc-section-header__desc">Aligns flex or grid items along the main axis.</p>
+  </div>
+  <div class="oc-section-content">
+    <p class="m-0">Section content goes here.</p>
+  </div>
+</section>
 ```
 
 ## Blocks

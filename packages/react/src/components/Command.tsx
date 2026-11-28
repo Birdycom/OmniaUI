@@ -163,6 +163,18 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
   const q = (query ?? innerQuery).trim().toLowerCase();
   const [activeId, setActiveId] = useState<string | null>(null);
   const groups: Section[] = useMemo(() => [...(groupData ?? []), ...collect(children)], [groupData, children]);
+  // 0.18.0: a unique key per row; two rows with the same label (= the same default id) get "label~2", so React keys and
+  // the active row stay apart
+  const keyOf = useMemo(() => {
+    const seen = new Map<string, number>();
+    const keys = new Map<Row, string>();
+    groups.flatMap((g) => g.items).forEach((item) => {
+      const n = (seen.get(item.id) ?? 0) + 1;
+      seen.set(item.id, n);
+      keys.set(item, n === 1 ? item.id : `${item.id}~${n}`);
+    });
+    return keys;
+  }, [groups]);
   const choose = (item: Row) => {
     // Data rows go out as they came in (same object); JSX rows without their render-only fields.
     if (!("onPick" in item)) return onSelect?.(item);
@@ -175,12 +187,12 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
     () => groups.flatMap((g) => g.items).filter((i) => !i.disabled && matches(i, q)),
     [groups, q],
   );
-  const active = visible.find((i) => i.id === activeId) ?? visible[0];
+  const active = visible.find((i) => keyOf.get(i) === activeId) ?? visible[0];
 
   const move = (delta: number) => {
     if (!visible.length) return;
-    const idx = Math.max(0, visible.findIndex((i) => i.id === active?.id));
-    setActiveId(visible[(idx + delta + visible.length) % visible.length].id);
+    const idx = Math.max(0, visible.findIndex((i) => i === active));
+    setActiveId(keyOf.get(visible[(idx + delta + visible.length) % visible.length]) ?? null);
   };
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
@@ -215,13 +227,13 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
             ),
             ...group.items.map((item) => (
               <li
-                key={item.id}
+                key={keyOf.get(item)}
                 className="oc-command-item"
                 role="option"
                 hidden={!matches(item, q)}
-                aria-selected={active?.id === item.id ? true : undefined}
+                aria-selected={active === item ? true : undefined}
                 aria-disabled={item.disabled ? true : undefined}
-                onMouseMove={() => !item.disabled && setActiveId(item.id)}
+                onMouseMove={() => !item.disabled && setActiveId(keyOf.get(item) ?? null)}
                 onClick={() => !item.disabled && choose(item)}
               >
                 {item.content !== undefined ? rowContent(item.content) : item.label}

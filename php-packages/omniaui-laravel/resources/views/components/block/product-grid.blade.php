@@ -17,7 +17,7 @@
     <p class="oc-eyebrow">@if ($filled($eyebrow)){{ $eyebrow }}@else Software @endif</p>
     @endif
     <h2 class="oc-display oc-display--md">@if ($filled($title)){{ $title }}@else Products, custom work and tools. All our own work. @endif</h2>
-    <div class="oc-card-grid">
+    <div class="oc-card-grid oc-card-grid--subgrid">
       @if (is_array($products))
       @foreach ($products as $product)
       @php($pill = $product['pill'] ?? $product['tag'] ?? null)

@@ -30,15 +30,23 @@ export interface ProgressSegment {
   label?: string;
 }
 
-/** Width in percent of every part of a split bar, against `max` (or the sum when there is no max). */
+/** 0.18.0: the value of a part as the bar uses it: a number of at least 0 (a negative or unreadable value counts as 0). */
+export function segmentValue(p: ProgressSegment): number {
+  const n = Number(p.value);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+/** Width in percent of every part of a split bar, against `max` (or the sum when there is no max). 0.18.0: when the
+ *  parts add up to more than `max`, against their sum, so no part falls off the end. */
 export function splitPercents(segments: ProgressSegment[], max?: number): number[] {
-  const total = max && max > 0 ? max : segments.reduce((s, p) => s + Math.max(0, p.value), 0);
-  return segments.map((p) => (total > 0 ? Math.round((Math.max(0, p.value) / total) * 10000) / 100 : 0));
+  const sum = segments.reduce((s, p) => s + segmentValue(p), 0);
+  const total = max && max > 0 ? Math.max(max, sum) : sum;
+  return segments.map((p) => (total > 0 ? Math.round((segmentValue(p) / total) * 10000) / 100 : 0));
 }
 
 /** Accessible text of a split bar: "Right 12, Wrong 4". */
 export function splitLabel(segments: ProgressSegment[]): string {
-  return segments.map((p, i) => `${p.label ?? `Part ${i + 1}`} ${p.value}`).join(", ");
+  return segments.map((p, i) => `${p.label ?? `Part ${i + 1}`} ${segmentValue(p)}`).join(", ");
 }
 
 /** The bar color for `levels` at a percentage. */
@@ -67,9 +75,9 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
         {segments.map((p, i) => (
           <span
             key={i}
-            className={cx("oc-progress-segment", p.tone && p.tone !== "default" && `oc-progress-segment--${p.tone}`)}
+            className={cx("oc-progress-segment", p.tone && p.tone !== "default" && `oc-progress-segment--${p.tone}`, p.label && "oc-tooltip")}
             style={{ inlineSize: `${widths[i]}%` }}
-            title={p.label ? `${p.label}: ${p.value}` : undefined}
+            data-tooltip={p.label ? `${p.label}: ${segmentValue(p)}` : undefined}
           />
         ))}
       </div>
@@ -109,7 +117,7 @@ export const SplitBar = forwardRef<HTMLDivElement, SplitBarProps>(function Split
       <ul className="oc-progress-legend">
         {segments.map((p, i) => (
           <li key={i} className={cx(p.tone && p.tone !== "default" && `oc-progress-segment--${p.tone}`)}>
-            {p.label ?? `Part ${i + 1}`} {p.value}
+            {p.label ?? `Part ${i + 1}`} {segmentValue(p)}
           </li>
         ))}
       </ul>

@@ -1,7 +1,7 @@
 // File: packages/react/src/components/Topbar.tsx | Map: optional strip -> header.oc-topbar (variant, center, plain, fixed) -> brand (logo + name) -> checkbox toggle + burger -> nav (navmenu links) -> actions
 import { Fragment, forwardRef, useId } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { Webicon } from "./Webicon";
 
 export interface TopbarLink {
@@ -67,7 +67,7 @@ export const Topbar = forwardRef<HTMLElement, TopbarProps>(function Topbar(
           <ul className="oc-navmenu oc-navmenu--site">
             {links.map((l, i) => (
               <li key={i}>
-                <a className="oc-navmenu-link" href={l.href} aria-current={l.current ? "page" : undefined} aria-label={l.ariaLabel ?? (l.icon != null && typeof l.label === "string" ? l.label : undefined)}>
+                <a className="oc-navmenu-link" href={safeHref(l.href)} aria-current={l.current ? "page" : undefined} aria-label={l.ariaLabel ?? (l.icon != null && typeof l.label === "string" ? l.label : undefined)}>
                   {l.icon != null
                     ? (typeof l.icon === "string" && l.icon.includes(":") ? <Webicon name={l.icon} className="oc-navmenu-icon" bare fallback="iconify" /> : l.icon)
                     : l.label}

@@ -160,6 +160,7 @@
     --color-gray-40: oklch(65.5888892835% 0 none);
     --color-gray-50: oklch(62.3878557285% 0 none);
     --color-gray-60: oklch(56.3878557285% 0.008 none);
+    --color-black-2: oklch(56% 0 none);
     --color-black-20: oklch(30% 0 none);
     --color-black-30: oklch(22% 0 none);
     --color-black-40: oklch(14% 0 none);
@@ -294,6 +295,7 @@
     --color-gray-50: oklch(62.3878557285% 0 none);
     --color-gray-60: oklch(56.3878557285% 0.008 none);
     --color-slategray-70: oklch(52.1403653772% 0.0456876939 248.3482690344deg);
+    --color-black-2: oklch(56% 0 none);
     --color-black-20: oklch(30% 0 none);
     --color-black-30: oklch(22% 0 none);
     --color-black-40: oklch(14% 0 none);
@@ -499,6 +501,31 @@ select {
   background-color: var(--color-darkorange-mix-30);
 }
 
+/* ===================================================================
+   CONTRAST COLOR
+   .text-contrast-red-50   -> text in black or white, readable on bg-red-50
+   .text-contrast-red      -> idem for bg-red (step 100)
+   .text-contrast          -> readable on var(--oc-contrast-bg, var(--oc-background))
+   =================================================================== */
+/* ===================================================================
+   SEMANTIC THEME COLORS
+   .bg-card                    -> background-color: var(--oc-card)
+   .bg-foreground.text-background -> an inverted band (dark in light mode, light in dark mode)
+   .bg-primary.text-primary-foreground -> a band in the accent color
+   =================================================================== */
+
+.bg-foreground {
+  background-color: var(--oc-foreground);
+}
+
+.text-background {
+  color: var(--oc-background);
+}
+
+.text-muted {
+  color: var(--oc-muted);
+}
+
 /* The font family property */
 
 .font-monospace {
@@ -506,6 +533,10 @@ select {
 }
 
 /* The font size property */
+
+.font-0\.81 {
+  font-size: 0.8125rem;
+}
 
 .font-0\.8 {
   font-size: 0.875rem;
@@ -606,6 +637,10 @@ select {
 
 /* End The vertical align properties */
 /* The white-space properties */
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
 
 /* End The white-space properties */
 /* The Word-break properties */
@@ -723,6 +758,10 @@ select {
   margin-inline: auto;  /* auto */;
 }
 
+.m-block-start-1 {
+  margin-block-start: 1rem;  /* 16px */;
+}
+
 /* Margin with var(--spacing): .m-var-0 … .m-var-10 (value = calc(var(--spacing) * n)). Uses same --spacing as padding. */
 
 /* End Margin property */
@@ -790,6 +829,10 @@ select {
 
 .w-10 {
   width: 10rem;  /* 160px */;
+}
+
+.w-14 {
+  width: 14rem;  /* 224px */;
 }
 
 .w-perc-1\/3 {
@@ -1037,6 +1080,18 @@ select {
 /* d-* aliases (0.17.0): the same display values with a d- prefix, next to .d-none (layout extras), for
    markup written with d-none / d-block / d-flex. Responsive: sm:d-*, md:d-*, lg:d-* (see _responsive.scss). */
 
+.d-flex {
+  display: flex;
+}
+
+.d-inline-flex {
+  display: inline-flex;
+}
+
+.d-grid {
+  display: grid;
+}
+
 /* Box-sizing — controls how the total width and height is calculated. */
 
 /* End Display property */
@@ -1256,10 +1311,19 @@ select {
 
 /* Subgrid */
 
+/* Label + content (0.18.0): a column as wide as its widest label, the rest for the content (a form or a list of rows). */
+.grid-cols-max-1fr {
+  grid-template-columns: max-content 1fr;
+}
+
 /* End Grid property */
 /* The Alignment properties */
 .justify-center {
   justify-content: center;
+}
+
+.justify-flex-end {
+  justify-content: flex-end;
 }
 
 .justify-between {
@@ -1318,8 +1382,17 @@ select {
   gap: 0.75rem;  /* 12px */;
 }
 
+.gap-row-0\.7 {
+  row-gap: 0.75rem;  /* 12px */;
+}
+
 .gap-1 {
   gap: 1rem;  /* 16px */;
+}
+
+.gap-col-1 {
+  -moz-column-gap: 1rem;
+       column-gap: 1rem;  /* 16px */;
 }
 
 .gap-2 {
@@ -2314,6 +2387,10 @@ select {
 /* SVG geometry properties (responsive shapes inside <svg>) */
 
 /* Size keywords — container-like widths (same values as .max-w-xs … .max-w-7xl) */
+
+.max-inline-size-lg {
+  max-inline-size: 32rem;
+}
 
 /* Line-height units — size a box in lines of text (lh) or root lines (rlh) */
 

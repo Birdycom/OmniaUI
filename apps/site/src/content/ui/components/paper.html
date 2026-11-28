@@ -780,11 +780,130 @@ class PaperPageBackground extends Component
     &lt;/div&gt;
 &lt;/x-oc::paper&gt;</oc-code>
           </oc-demo>
+          <h3 class="oc-section-content__title mt-2" id="demo-5">A table on paper <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc">An invoice preview on a sheet. The paper is a light color scope: on a dark page it sets the light theme tokens for everything on it, so a table, a link, a badge or an input stays readable, also in an app that switches its tokens with <code>.dark</code>. <code>--oc-paper-primary</code> sets the accent on the sheet. On a narrow sheet the quantity column is hidden (<code>data-hide-below="sm"</code>). An app that switches its tokens only in <code>@media (prefers-color-scheme: dark)</code> on <code>:root</code> (no <code>.dark</code> class or <code>data-theme</code>) is not seen by the paper: put <code>class="dark"</code> on <code>&lt;html&gt;</code> in that case. On paper (print) the sheet is white, without grain or shadow.</p>
+          <oc-demo title="Paper - table">
+<div class="oc-paper oc-paper--sheet oc-paper--bright oc-paper--smooth" style="inline-size:100%">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-block-end:1.5rem">
+    <div><strong>Company 1</strong><br><span class="oc-text-muted">info@company1.example</span></div>
+    <div style="text-align:end"><strong>Invoice <a class="oc-link" href="#">INV-0001</a></strong><br><span class="oc-badge oc-badge--success">Paid</span></div>
+  </div>
+  <div style="margin-block-end:1rem">Customer 1</div>
+  <div class="oc-table-wrap">
+    <table class="oc-table oc-table--auto">
+      <thead><tr><th>Description</th><th data-hide-below="sm" data-numeric>Quantity</th><th data-numeric>Price</th><th data-numeric>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Product 1</td><td data-hide-below="sm" data-numeric>2</td><td data-numeric>EUR 40.00</td><td data-numeric>EUR 80.00</td></tr>
+        <tr><td>Service 1</td><td data-hide-below="sm" data-numeric>1</td><td data-numeric>EUR 120.00</td><td data-numeric>EUR 120.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<oc-code lang="html">&lt;div class="oc-paper oc-paper--sheet oc-paper--bright oc-paper--smooth" style="inline-size:100%"&gt;
+  &lt;div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-block-end:1.5rem"&gt;
+    &lt;div&gt;&lt;strong&gt;Company 1&lt;/strong&gt;&lt;br&gt;&lt;span class="oc-text-muted"&gt;info@company1.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div style="text-align:end"&gt;&lt;strong&gt;Invoice &lt;a class="oc-link" href="#"&gt;INV-0001&lt;/a&gt;&lt;/strong&gt;&lt;br&gt;&lt;span class="oc-badge oc-badge--success"&gt;Paid&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div style="margin-block-end:1rem"&gt;Customer 1&lt;/div&gt;
+  &lt;div class="oc-table-wrap"&gt;
+    &lt;table class="oc-table oc-table--auto"&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Description&lt;/th&gt;&lt;th data-hide-below="sm" data-numeric&gt;Quantity&lt;/th&gt;&lt;th data-numeric&gt;Price&lt;/th&gt;&lt;th data-numeric&gt;Total&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Product 1&lt;/td&gt;&lt;td data-hide-below="sm" data-numeric&gt;2&lt;/td&gt;&lt;td data-numeric&gt;EUR 40.00&lt;/td&gt;&lt;td data-numeric&gt;EUR 80.00&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Service 1&lt;/td&gt;&lt;td data-hide-below="sm" data-numeric&gt;1&lt;/td&gt;&lt;td data-numeric&gt;EUR 120.00&lt;/td&gt;&lt;td data-numeric&gt;EUR 120.00&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</oc-code>
+<oc-code lang="tsx">import { Badge, Paper, Table } from "@birdycom/omniaui-react";
+
+export function Example() {
+  return (
+    &lt;Paper sheet tone="bright" smooth style={{ inlineSize: "100%" }}&gt;
+      &lt;div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "1rem", marginBlockEnd: "1.5rem" }}&gt;
+        &lt;div&gt;&lt;strong&gt;Company 1&lt;/strong&gt;&lt;br /&gt;&lt;span className="oc-text-muted"&gt;info@company1.example&lt;/span&gt;&lt;/div&gt;
+        &lt;div style={{ textAlign: "end" }}&gt;&lt;strong&gt;Invoice &lt;a className="oc-link" href="#"&gt;INV-0001&lt;/a&gt;&lt;/strong&gt;&lt;br /&gt;&lt;Badge variant="success"&gt;Paid&lt;/Badge&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div style={{ marginBlockEnd: "1rem" }}&gt;Customer 1&lt;/div&gt;
+      &lt;Table layout="auto"&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Description&lt;/th&gt;&lt;th data-hide-below="sm" data-numeric&gt;Quantity&lt;/th&gt;&lt;th data-numeric&gt;Price&lt;/th&gt;&lt;th data-numeric&gt;Total&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;&lt;td&gt;Product 1&lt;/td&gt;&lt;td data-hide-below="sm" data-numeric&gt;2&lt;/td&gt;&lt;td data-numeric&gt;EUR 40.00&lt;/td&gt;&lt;td data-numeric&gt;EUR 80.00&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td&gt;Service 1&lt;/td&gt;&lt;td data-hide-below="sm" data-numeric&gt;1&lt;/td&gt;&lt;td data-numeric&gt;EUR 120.00&lt;/td&gt;&lt;td data-numeric&gt;EUR 120.00&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/Table&gt;
+    &lt;/Paper&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcBadge, OcPaper, OcTable } from "@birdycom/omniaui-vue";
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcPaper sheet tone="bright" smooth style="inline-size:100%"&gt;
+    &lt;div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-block-end:1.5rem"&gt;
+      &lt;div&gt;&lt;strong&gt;Company 1&lt;/strong&gt;&lt;br&gt;&lt;span class="oc-text-muted"&gt;info@company1.example&lt;/span&gt;&lt;/div&gt;
+      &lt;div style="text-align:end"&gt;&lt;strong&gt;Invoice &lt;a class="oc-link" href="#"&gt;INV-0001&lt;/a&gt;&lt;/strong&gt;&lt;br&gt;&lt;OcBadge variant="success"&gt;Paid&lt;/OcBadge&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style="margin-block-end:1rem"&gt;Customer 1&lt;/div&gt;
+    &lt;OcTable layout="auto"&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Description&lt;/th&gt;&lt;th data-hide-below="sm" data-numeric&gt;Quantity&lt;/th&gt;&lt;th data-numeric&gt;Price&lt;/th&gt;&lt;th data-numeric&gt;Total&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Product 1&lt;/td&gt;&lt;td data-hide-below="sm" data-numeric&gt;2&lt;/td&gt;&lt;td data-numeric&gt;EUR 40.00&lt;/td&gt;&lt;td data-numeric&gt;EUR 80.00&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Service 1&lt;/td&gt;&lt;td data-hide-below="sm" data-numeric&gt;1&lt;/td&gt;&lt;td data-numeric&gt;EUR 120.00&lt;/td&gt;&lt;td data-numeric&gt;EUR 120.00&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/OcTable&gt;
+  &lt;/OcPaper&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::paper sheet tone="bright" smooth style="inline-size:100%"&gt;
+  &lt;div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-block-end:1.5rem"&gt;
+    &lt;div&gt;&lt;strong&gt;Company 1&lt;/strong&gt;&lt;br&gt;&lt;span class="oc-text-muted"&gt;info@company1.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div style="text-align:end"&gt;&lt;strong&gt;Invoice &lt;a class="oc-link" href="#"&gt;INV-0001&lt;/a&gt;&lt;/strong&gt;&lt;br&gt;&lt;x-oc::badge variant="success"&gt;Paid&lt;/x-oc::badge&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div style="margin-block-end:1rem"&gt;Customer 1&lt;/div&gt;
+  &lt;x-oc::table layout="auto"&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Description&lt;/th&gt;&lt;th data-hide-below="sm" data-numeric&gt;Quantity&lt;/th&gt;&lt;th data-numeric&gt;Price&lt;/th&gt;&lt;th data-numeric&gt;Total&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Product 1&lt;/td&gt;&lt;td data-hide-below="sm" data-numeric&gt;2&lt;/td&gt;&lt;td data-numeric&gt;EUR 40.00&lt;/td&gt;&lt;td data-numeric&gt;EUR 80.00&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Service 1&lt;/td&gt;&lt;td data-hide-below="sm" data-numeric&gt;1&lt;/td&gt;&lt;td data-numeric&gt;EUR 120.00&lt;/td&gt;&lt;td data-numeric&gt;EUR 120.00&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/x-oc::table&gt;
+&lt;/x-oc::paper&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class PaperTable extends Component
+{
+    public function render()
+    {
+        return view('livewire.paper-table');
+    }
+}
+
+{{-- resources/views/livewire/paper-table.blade.php --}}
+&lt;x-oc::paper sheet tone="bright" smooth style="inline-size:100%"&gt;
+    &lt;div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-block-end:1.5rem"&gt;
+        &lt;div&gt;&lt;strong&gt;Company 1&lt;/strong&gt;&lt;br&gt;&lt;span class="oc-text-muted"&gt;info@company1.example&lt;/span&gt;&lt;/div&gt;
+        &lt;div style="text-align:end"&gt;&lt;strong&gt;Invoice &lt;a class="oc-link" href="#"&gt;INV-0001&lt;/a&gt;&lt;/strong&gt;&lt;br&gt;&lt;x-oc::badge variant="success"&gt;Paid&lt;/x-oc::badge&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style="margin-block-end:1rem"&gt;Customer 1&lt;/div&gt;
+    &lt;x-oc::table layout="auto"&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Description&lt;/th&gt;&lt;th data-hide-below="sm" data-numeric&gt;Quantity&lt;/th&gt;&lt;th data-numeric&gt;Price&lt;/th&gt;&lt;th data-numeric&gt;Total&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;Product 1&lt;/td&gt;&lt;td data-hide-below="sm" data-numeric&gt;2&lt;/td&gt;&lt;td data-numeric&gt;EUR 40.00&lt;/td&gt;&lt;td data-numeric&gt;EUR 80.00&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Service 1&lt;/td&gt;&lt;td data-hide-below="sm" data-numeric&gt;1&lt;/td&gt;&lt;td data-numeric&gt;EUR 120.00&lt;/td&gt;&lt;td data-numeric&gt;EUR 120.00&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/x-oc::table&gt;
+&lt;/x-oc::paper&gt;</oc-code>
+          </oc-demo>
         </div>
       </section><section class="oc-docs-section" id="reference">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Reference</h2>
-          <p class="oc-section-header__desc">Styles live in <code>packages/ui/src/parts/site-paper.css</code>. The colors come from the Omnia palette. Paper sets <code>color-scheme: light</code>, so it looks the same in light and dark mode and theme colors used on it take their light value.</p>
+          <p class="oc-section-header__desc">Styles live in <code>packages/ui/src/parts/site-paper.css</code>. The colors come from the Omnia palette. Paper sets <code>color-scheme: light</code>, so it looks the same in light and dark mode and theme colors used on it take their light value. On a dark page (<code>.dark</code>, <code>data-theme="dark"</code> or a dark theme switch) it also sets the light theme tokens itself, for apps that switch their tokens with fixed values.</p>
         </div>
         <div class="oc-section-content">
           <table class="oc-table-ref">
@@ -800,6 +919,7 @@ class PaperPageBackground extends Component
               <tr><td><code>.oc-paper--margin</code></td><td>A red margin line on the start side, at <code>--oc-paper-margin-at</code> (3.25rem); the text starts after it.</td></tr>
               <tr><td><code>.oc-paper--grid / --dots</code></td><td>Squared paper and a dot grid; <code>--oc-paper-grid</code> (1.25rem) is the size of a square.</td></tr>
               <tr><td><code>.oc-paper--mm</code></td><td>Millimeter paper in real millimeters: lines every 1, 5 and 10 mm. <code>--oc-paper-mm</code> (1mm) is the size of one square (for example <code>4px</code> for sharp lines on a screen), <code>--oc-paper-mm-color</code> the color (orange).</td></tr>
+              <tr><td><code>--oc-paper-primary / --oc-paper-primary-foreground</code></td><td>Accent and text on the accent on a sheet on a dark page (links, buttons, the focus ring). Default: the light OmniaCSS primary.</td></tr>
               <tr><td><code>--oc-paper-rule / --oc-paper-margin-color</code></td><td>Color of the rules and of the margin line.</td></tr>
               <tr><td><code>.oc-paper--torn / --torn-top / --torn-both</code></td><td>A torn edge at the bottom, the top or both. <code>--oc-paper-tear</code> (0.7rem) is the depth, <code>--oc-paper-tear-width</code> (15rem) the length before the shape repeats.</td></tr>
               <tr><td><code>.oc-paper--zigzag</code></td><td>The zigzag cut of a receipt at the bottom; <code>--oc-paper-tooth</code> (0.75rem) is the width of a tooth.</td></tr>

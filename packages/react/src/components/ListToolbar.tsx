@@ -47,7 +47,7 @@ export const ListToolbar = forwardRef<HTMLDivElement, ListToolbarProps>(function
       {views && views.length > 0 && (
         <div className="oc-list-toolbar-views" role="radiogroup" aria-label={viewsLabel}>
           {views.map((v) => (
-            <label className="oc-list-toolbar-view" title={v.label} key={v.value}>
+            <label className="oc-list-toolbar-view oc-tooltip" data-tooltip={v.label} key={v.value}>
               <input
                 type="radio"
                 name={name}

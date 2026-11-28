@@ -34,6 +34,79 @@
 }
 .oc-paper--smooth { --oc-paper-grain: none; }
 
+/* Light color scope on a dark page. color-scheme: light is enough for the OmniaCSS theme tokens (a light and a dark value), but
+   an app that switches its tokens with fixed values under .dark / [data-theme="dark"] (a shadcn bridge such as
+   --oc-foreground: hsl(var(--foreground))) would still put dark-mode ink and surfaces on the light sheet. On a dark
+   page the paper therefore sets the light values itself (tokens/semantic.json, light column) plus the component
+   tokens that :root derives from them, so a table, a card, an input or a link on the sheet stays readable.
+   --oc-paper-primary / --oc-paper-primary-foreground set the accent on the sheet (default: the OmniaCSS light primary).
+   On a light page nothing changes, so an app's own brand tokens keep working on the paper.
+   Limit (0.18.0): an app that switches its tokens only in @media (prefers-color-scheme: dark) on :root, without a class or
+   data-theme, is not seen here; put class="dark" or data-theme="dark" on <html> in that media query (or set the --oc-*
+   tokens on .oc-paper yourself). */
+:where([data-theme="dark"], .dark, .oc-theme-docs) .oc-paper,
+:where(:root:has(.oc-theme-switch input[value="dark"]:checked:not(.oc-theme-scope *))) .oc-paper,
+:where(.oc-theme-scope:has(.oc-theme-switch input[value="dark"]:checked)) .oc-paper {
+  --oc-background: var(--color-frostblue-2);
+  --oc-foreground: var(--oc-paper-ink);
+  --oc-muted: var(--color-frostblue-60);
+  --oc-muted-foreground: var(--color-stormblue-40);
+  --oc-subtle-foreground: var(--color-stormblue-10);
+  --oc-card: var(--color-white-50);
+  --oc-popover: var(--color-white-50);
+  --oc-popover-foreground: var(--oc-foreground);
+  --oc-surface: oklch(from var(--color-stormblue-50) l c h / 0.04);
+  --oc-surface-strong: oklch(from var(--color-stormblue-50) l c h / 0.08);
+  --oc-primary: var(--oc-paper-primary, var(--color-vividblue-95));
+  --oc-primary-foreground: var(--oc-paper-primary-foreground, var(--color-white-50));
+  --oc-secondary: var(--oc-muted);
+  --oc-secondary-foreground: var(--oc-foreground);
+  --oc-accent: var(--oc-muted);
+  --oc-accent-foreground: var(--oc-foreground);
+  --oc-destructive: var(--color-red-70);
+  --oc-destructive-foreground: var(--color-white-50);
+  --oc-success: var(--color-green-60);
+  --oc-success-foreground: var(--color-white-50);
+  --oc-warning: var(--color-orange-95);
+  --oc-warning-foreground: var(--color-white-50);
+  --oc-info: var(--color-deepskyblue-70);
+  --oc-info-foreground: var(--color-shallowblue-95);
+  --oc-border: var(--color-frostblue-80);
+  --oc-border-strong: var(--color-mistblue-80);
+  --oc-input: var(--oc-border);
+  --oc-ring: var(--oc-primary);
+  --oc-row-alt: var(--color-frostblue-2);
+  --oc-hover: var(--color-frostblue-100);
+  --oc-pressed: var(--color-frostblue-60);
+  --oc-selected: var(--color-mistblue-2);
+  --oc-selected-foreground: var(--oc-foreground);
+  --oc-disabled-foreground: var(--color-duskblue-2);
+  /* Component tokens that :root derives from the ones above (resolved there, so they are set again here). */
+  --oc-card-background: var(--oc-card);
+  --oc-card-border: var(--oc-border);
+  --oc-card-foreground: var(--oc-foreground);
+  --oc-card-muted-foreground: var(--oc-muted-foreground);
+  --oc-table-border: var(--oc-border);
+  --oc-table-text: var(--oc-foreground);
+  --oc-table-text-soft: var(--oc-muted-foreground);
+  --oc-table-code: var(--oc-primary);
+  --oc-table-expandable-text: var(--oc-foreground);
+  --oc-table-expandable-border: var(--oc-border);
+  --oc-link-color: var(--oc-primary);
+  --oc-link-hover: var(--oc-primary);
+  --oc-bg-swatch: var(--oc-muted);
+  --oc-border-swatch: var(--oc-border);
+  --oc-text-swatch: var(--oc-foreground);
+  --oc-text-swatch-soft: var(--oc-muted-foreground);
+  --oc-preview-border: var(--oc-border);
+  --oc-preview-text: var(--oc-foreground);
+  --oc-preview-text-soft: var(--oc-muted-foreground);
+  --oc-section-border: 1px solid var(--oc-border);
+  --oc-section-footer-border-top: 1px solid var(--oc-border);
+  --oc-chart-grid: var(--oc-border);
+  --oc-chart-axis: var(--oc-muted-foreground);
+}
+
 /* Tones. The default is off-white. */
 .oc-paper--bright { --oc-paper-l: 0.992; --oc-paper-c: 0.006; }
 .oc-paper--ivory { --oc-paper-tint: var(--color-gold-50); --oc-paper-l: 0.955; --oc-paper-c: 0.03; }
@@ -187,3 +260,10 @@
   background-color: var(--oc-background);
 }
 .oc-paper-theme.oc-paper { --oc-paper-color: var(--oc-background); color: var(--oc-foreground); }
+
+/* Print (0.18.0): the sheet is the paper itself: white, no grain, no shadow or lift (the rules and the margin line stay). */
+@media print {
+  .oc-paper { --oc-paper-color: var(--color-white-50); --oc-paper-grain: none; }
+  .oc-paper--sheet, .oc-paper-lift > .oc-paper--sheet { box-shadow: none; }
+  .oc-paper-lift { filter: none; }
+}

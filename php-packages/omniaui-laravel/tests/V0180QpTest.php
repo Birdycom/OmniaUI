@@ -32,8 +32,8 @@ class V0180QpTest extends TestCase
 
         $split = $this->render('<x-oc::split-bar legend :segments="[[\'value\' => 12, \'tone\' => \'success\', \'label\' => \'Right\'], [\'value\' => 4, \'tone\' => \'danger\', \'label\' => \'Wrong\'], [\'value\' => 4, \'label\' => \'Open\']]" />');
         $this->assertElement($split, 'div', 'oc-progress oc-progress--split', ['role' => 'img', 'aria-label' => 'Right 12, Wrong 4, Open 4']);
-        $this->assertStringContainsString('class="oc-progress-segment oc-progress-segment--success" style="inline-size: 60%"', $split);
-        $this->assertStringContainsString('class="oc-progress-segment" style="inline-size: 20%"', $split);
+        $this->assertStringContainsString('class="oc-progress-segment oc-progress-segment--success oc-tooltip" style="inline-size: 60%" data-tooltip="Right: 12"', $split);
+        $this->assertStringContainsString('class="oc-progress-segment oc-tooltip" style="inline-size: 20%" data-tooltip="Open: 4"', $split);
         $this->assertSame(3, substr_count($split, '<li'));
 
         $max = $this->render('<x-oc::progress :max="20" :segments="[[\'value\' => 9], [\'value\' => 3, \'tone\' => \'warning\']]" />');
@@ -100,7 +100,7 @@ class V0180QpTest extends TestCase
         $online = $this->render('<x-oc::save-status state="online" />');
         $this->assertStringContainsString('>Online<', $online);
         $compact = $this->render('<x-oc::save-status state="queued" :count="1" compact />');
-        $this->assertElement($compact, 'p', 'oc-status oc-status--compact', ['role' => 'status', 'title' => '1 change waiting to sync']);
+        $this->assertElement($compact, 'p', 'oc-status oc-status--compact oc-tooltip', ['role' => 'status', 'data-tooltip' => '1 change waiting to sync']); // 0.18.0 fix A13: Omnia tooltip
         $this->assertStringContainsString('<span class="oc-status__count" aria-hidden="true">1</span>', $compact);
         $own = $this->render('<x-oc::save-status state="queued" :count="4" :labels="[\'queued\' => \':count in de wachtrij\']" />');
         $this->assertStringContainsString('4 in de wachtrij', $own);

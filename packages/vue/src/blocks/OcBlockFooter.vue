@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { safeHref } from '../href'
 /** Multi-column site footer. Slots: bottom-start, bottom-end (default text via `copyright` / `credit`). Classes: .oc-block-footer, -grid, -col, -bottom */
 export interface FooterColumn {
   title: string
   links: { label: string; href: string }[]
 }
-defineProps<{ columns: FooterColumn[]; copyright?: string; credit?: string }>()
+withDefaults(defineProps<{ columns?: FooterColumn[]; copyright?: string; credit?: string }>(), { columns: () => [] })
 </script>
 
 <template>
@@ -13,7 +14,7 @@ defineProps<{ columns: FooterColumn[]; copyright?: string; credit?: string }>()
       <div v-for="col in columns" :key="col.title" class="oc-block-footer-col">
         <h4>{{ col.title }}</h4>
         <ul>
-          <li v-for="link in col.links" :key="link.href + link.label"><a :href="link.href">{{ link.label }}</a></li>
+          <li v-for="(link, i) in col.links ?? []" :key="i"><a :href="safeHref(link.href) ?? '#'">{{ link.label }}</a></li>
         </ul>
       </div>
     </div>

@@ -228,12 +228,21 @@ export function bindOtp(input) {
     input.style.setProperty("--oc-otp-active", String(cell));
     input.setAttribute("data-otp-active", String(cell));
   };
+  // 0.18.0: a numeric code (pattern [0-9]*, as the Blade component and the snippet write it) keeps digits only, also
+  // when letters are typed or pasted, the same as the React and Vue wrappers
+  const digitsOnly = () => {
+    if (input.getAttribute("pattern") !== "[0-9]*") return;
+    const digits = input.value.replace(/\D/g, "");
+    if (digits !== input.value) input.value = digits;
+  };
+  input.addEventListener("input", digitsOnly);
   // The caret moves after keydown and click: read it on the next frame.
   const later = () => requestAnimationFrame(update);
   const events = ["focus", "blur", "input", "select", "keyup", "keydown", "click", "pointerup"];
   events.forEach((type) => input.addEventListener(type, type === "keydown" || type === "click" ? later : update));
   if (document.activeElement === input) update();
   return () => {
+    input.removeEventListener("input", digitsOnly);
     events.forEach((type) => input.removeEventListener(type, type === "keydown" || type === "click" ? later : update));
     delete input.dataset.ocOtpBound;
     input.removeAttribute("data-otp-active");
@@ -250,15 +259,35 @@ export function bindTimePicker(root) {
   const panel = root.querySelector("[popover]");
   if (!input || !panel || root.dataset.ocBound !== undefined) return;
   root.dataset.ocBound = "";
-  panel.addEventListener("change", (event) => {
-    const radio = event.target;
-    if (!radio || radio.tagName !== "INPUT" || radio.type !== "radio") return;
+  const isRadio = (el) => el && el.tagName === "INPUT" && el.type === "radio";
+  const fill = (radio) => {
+    if (input.value === radio.value) return;
     const Ev = input.ownerDocument.defaultView?.Event ?? Event;
     input.value = radio.value;
     input.dispatchEvent(new Ev("input", { bubbles: true }));
     input.dispatchEvent(new Ev("change", { bubbles: true }));
-    if (typeof panel.hidePopover === "function" && panel.matches(":popover-open")) panel.hidePopover();
+  };
+  const close = () => {
+    try { if (typeof panel.hidePopover === "function" && panel.matches(":popover-open")) panel.hidePopover(); } catch { /* no popover */ }
     input.focus();
+  };
+  // The arrow keys move the checked slot (a change, and a click without pointer): fill the field, keep the panel open.
+  // A click with the pointer, Enter or Space picks the slot and closes the panel.
+  let byPointer = false;
+  panel.addEventListener("pointerdown", () => { byPointer = true; });
+  panel.addEventListener("change", (event) => { if (isRadio(event.target)) fill(event.target); });
+  panel.addEventListener("click", (event) => {
+    if (!isRadio(event.target) || !byPointer) return;
+    byPointer = false;
+    fill(event.target);
+    close();
+  });
+  panel.addEventListener("keydown", (event) => {
+    if (!isRadio(event.target) || (event.key !== "Enter" && event.key !== " ")) return;
+    event.preventDefault();
+    event.target.checked = true;
+    fill(event.target);
+    close();
   });
   panel.addEventListener("toggle", (event) => {
     if (event.newState !== "open") return;
@@ -301,6 +330,64 @@ export function formatPhoneDigits(digits, format) {
   return parts.filter(Boolean).join(" ");
 }
 
+/** Dial codes whose national numbers keep their leading 0 (Italy, San Marino, Vatican City). */
+const PHONE_KEEP_ZERO = new Set(["+39", "+378", "+379"]);
+
+/**
+ * 0.18.0: the dial code an international text starts with ("+31 6 ..." or "0031 6 ..."), the longest of `dials`;
+ * null for a national text or an unknown code.
+ */
+export function phoneDialOf(text, dials) {
+  const t = String(text ?? "").trim();
+  const d = t.replace(/\D/g, "");
+  if (!/^\+/.test(t) && !/^00/.test(d)) return null;
+  const rest = d.startsWith("00") && !/^\+/.test(t) ? d.slice(2) : d;
+  return [...dials].sort((a, b) => b.length - a.length).find((dial) => rest.startsWith(String(dial).replace(/\D/g, ""))) ?? null;
+}
+
+/**
+ * 0.18.0: the national digits of a typed or pasted number for a dial code: "+32 470 12 34 56" and "0032 470 ..." lose
+ * the dial code, "0470 12 34 56" its trunk 0 (not for Italy), so "+32" + digits is a valid full number.
+ */
+export function phoneNationalDigits(text, dial = "") {
+  const t = String(text ?? "").trim();
+  let d = t.replace(/\D/g, "");
+  const dialDigits = String(dial ?? "").replace(/\D/g, "");
+  if (/^\+/.test(t) || /^00/.test(d)) {
+    if (!/^\+/.test(t)) d = d.slice(2);
+    if (dialDigits && d.startsWith(dialDigits)) d = d.slice(dialDigits.length);
+  }
+  if (!PHONE_KEEP_ZERO.has(dial)) d = d.replace(/^0/, "");
+  return d;
+}
+
+/** Position just after the n-th digit of a grouped text (0: in front of the first digit). */
+export function phoneCaretAfter(text, n) {
+  if (n <= 0) return 0;
+  let seen = 0;
+  for (let i = 0; i < text.length; i++) if (/\d/.test(text[i]) && ++seen === n) return i + 1;
+  return text.length;
+}
+
+/**
+ * 0.18.0: one edit of a phone number field, the same in plain HTML, React, Vue and Blade: the national digits and the
+ * caret (as a count of digits in front of it) from the new text, its caret and the digits shown before. Backspace on a
+ * group space removes the digit in front of it (otherwise the grouping would put the space straight back).
+ */
+export function phoneEdit(text, caret, prevDigits, inputType, dial) {
+  const value = String(text ?? "");
+  const at = caret == null ? value.length : caret;
+  const raw = value.replace(/\D/g, "");
+  let digits = phoneNationalDigits(value, dial);
+  // digits dropped at the front (dial code, trunk 0) do not count for the caret
+  let caretDigits = Math.max(0, value.slice(0, at).replace(/\D/g, "").length - (raw.length - digits.length));
+  if (inputType === "deleteContentBackward" && digits === prevDigits && caretDigits > 0) {
+    digits = digits.slice(0, caretDigits - 1) + digits.slice(caretDigits);
+    caretDigits -= 1;
+  }
+  return { digits, caretDigits };
+}
+
 /**
  * 0.18.0: .oc-phone-input (dial select + tel field): the number is grouped the way the selected country writes it, while
  * you type (the caret stays behind the same digit) and again as soon as you pick another country. Formats of your own:
@@ -315,13 +402,7 @@ export function bindPhoneInput(root) {
   try { own = JSON.parse(root.dataset.ocFormats || "{}") ?? {}; } catch { own = {}; }
   const formatOf = (dial) => [...select.options].find((o) => o.value === dial)?.dataset.ocFormat || own[dial] || PHONE_FORMATS[dial];
   const digitsIn = (text) => text.replace(/\D/g, "").length;
-  // Position just after the n-th digit of the grouped text (0: in front of the first digit).
-  const caretAfter = (text, n) => {
-    if (n <= 0) return 0;
-    let seen = 0;
-    for (let i = 0; i < text.length; i++) if (/\d/.test(text[i]) && ++seen === n) return i + 1;
-    return text.length;
-  };
+  const caretAfter = phoneCaretAfter;
   let last = input.value;
   const apply = (digits, caretDigits) => {
     const next = formatPhoneDigits(digits, formatOf(select.value));
@@ -337,14 +418,13 @@ export function bindPhoneInput(root) {
   let sending = false; // the input/change events this script sends after a country change
   input.addEventListener("input", (event) => {
     if (sending) { last = input.value; return; }
-    let digits = input.value.replace(/\D/g, "");
-    let caret = digitsIn(input.value.slice(0, input.selectionStart ?? input.value.length));
-    // Backspace on a space: remove the digit in front of it instead (otherwise the grouping puts the space back).
-    if (event.inputType === "deleteContentBackward" && digits === last.replace(/\D/g, "") && caret > 0) {
-      digits = digits.slice(0, caret - 1) + digits.slice(caret);
-      caret -= 1;
-    }
-    apply(digits, caret);
+    // a pasted international number of another country in the list picks that country ("+31 6 12 34 56 78")
+    const other = phoneDialOf(input.value, [...select.options].map((o) => o.value));
+    const switched = other && other !== select.value;
+    if (switched) select.value = other;
+    const { digits, caretDigits } = phoneEdit(input.value, input.selectionStart, last.replace(/\D/g, ""), event.inputType, select.value);
+    apply(digits, caretDigits);
+    if (switched) select.dispatchEvent(new (input.ownerDocument.defaultView?.Event ?? Event)("change", { bubbles: true }));
   });
   select.addEventListener("change", () => {
     const focused = input.ownerDocument.activeElement === input;

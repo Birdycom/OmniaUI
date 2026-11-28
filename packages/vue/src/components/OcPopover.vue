@@ -29,6 +29,7 @@ provide(popoverKey, {
   open: inner,
   setOpen,
   contentId: id,
+  ownId: ref<string | undefined>(undefined),
   anchorName: `--${id}`,
   anchored: ref(false),
   anchorEl: ref<HTMLElement | null>(null),

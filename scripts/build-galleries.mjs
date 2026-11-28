@@ -55,9 +55,15 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g
 const esc = (s) => s.replace(/&(?!\w+;|#\d+;)/g, "&amp;");
 const sentence = (s) => (/[.!?]$/.test(s) ? s : `${s}.`);
 
-/** The CLI name: the page name, or its numbered variants (login -> login-01 … 05), or "" when there is none. */
+/** packages/ui/names.json (scripts/build-names.mjs): the guides, and per name the React, Vue and Blade wrappers. */
+const NAMES = JSON.parse(fs.readFileSync(path.join(root, "packages/ui/names.json"), "utf8"));
+const GUIDES = new Set(NAMES.guides || []);
+const otherKind = { components: "blocks", blocks: "components" };
+
+/** The CLI name: the page name, or its numbered variants (login -> login-01 … 05), or "" when there is none. A name that
+ *  is both a component and a block (site-header, site-footer, data-table) gets --kind, else the CLI cannot choose. */
 function addName(kind, name) {
-  if (registry[kind].has(name)) return name;
+  if (registry[kind].has(name)) return registry[otherKind[kind]].has(name) ? `${name} --kind ${kind.slice(0, -1)}` : name;
   if (name === "password-reset") return "forgot-password reset-password";
   const stem = name.replace(/s$/, "");
   const variants = [...registry[kind].keys()].filter((n) => n.startsWith(`${stem}-`) && /-\d+$/.test(n)).sort();
@@ -87,6 +93,8 @@ function readPages(kind) {
       src,
       // "all": an OmniaUI Pro block, "some": a family with Pro variants (meta "pro" of the page)
       pro: meta.pro || "",
+      // "guide": an explanation page (forms, theming …): no component of its own, not counted, "Guide" in the card footer
+      guide: meta.kind === "guide" || (kind === "components" && GUIDES.has(name)),
     };
   });
 }
@@ -124,13 +132,26 @@ const CSS = `
     .gx-card:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
     /* Without a thumbnail (components): title row, text that takes the free room, footer at the bottom. */
     .gx-card:not(:has(.gx-shot)) { grid-template-rows: auto 1fr auto; }
+    /* 0.18.0: the cards share the rows of the grid (subgrid): picture, title row, text and footer line start on one line in
+       every card of a row, also when a title or a footer wraps; the texts are as high as the longest one (1fr), across rows too. */
+    @media (min-width: 40.001rem) {
+      .gx-grid { grid-auto-rows: auto auto 1fr auto; }
+      .gx-grid > .gx-card { grid-row: span 4; grid-template-rows: subgrid; }
+      .gx-grid:not(:has(.gx-shot)) { grid-auto-rows: auto 1fr auto; }
+      .gx-grid:not(:has(.gx-shot)) > .gx-card { grid-row: span 3; }
+      .gx-grid:has(.gx-shot) > .gx-card:not(:has(.gx-shot)) > :first-child { grid-row-start: 2; }
+    }
     .gx-card b { font: 600 1.02rem var(--ocd-display); }
     .gx-card span { font-size: 0.86rem; line-height: 1.5; color: var(--oc-muted-foreground); }
     .gx-card span code { font-size: 0.8em; }
     /* Footer: the add command (or Pro) left, the number of demos right, under a hairline. */
-    .gx-card small { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.5rem; margin-block-start: 0.35rem; padding-block-start: 0.6rem; border-block-start: 1px solid var(--oc-border); font: 500 0.7rem var(--ocd-mono); color: var(--oc-muted-foreground); }
-    .gx-card small em { font-style: normal; white-space: nowrap; }
-    .gx-card small i { font-style: normal; color: var(--ci, var(--c)); }
+    .gx-card small { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.5rem; margin-block-start: 0.35rem; padding-block-start: 0.6rem; border-block-start: 1px solid var(--oc-border); font: 500 0.7rem var(--ocd-mono); color: var(--oc-muted-foreground); }
+    .gx-card small em { flex: none; font-style: normal; white-space: nowrap; }
+    /* The footer stays on one line: a long command ends in "…"; the whole command shows as a tooltip (hover, keyboard focus). */
+    .gx-card small i { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; color: var(--ci, var(--c)); }
+    .gx-card small.oc-tooltip { cursor: pointer; }
+    .gx-card small.oc-tooltip::after { font-family: var(--ocd-mono); }
+    .gx-card:focus-visible small.oc-tooltip::after { opacity: 1; scale: 1; }
     .gx-shot { margin: -1rem -1.1rem 0.4rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 13px 13px 0 0; border-block-end: 1px solid var(--oc-border); background: var(--oc-muted); }
     .gx-shot--themed .gx-dark { display: none; }
     @media (prefers-color-scheme: dark) {
@@ -246,7 +267,9 @@ for (const [kind, k] of Object.entries(KINDS)) {
   // Free and Pro: blocks from the two manifests (a card can hold several numbered blocks); free components per page
   // (every page that is not Pro only), Pro components from the Pro manifest (a page can hold a free and a Pro one).
   const proPages = pages.filter((p) => p.pro === "all").length;
-  const free = pages.length - proPages;
+  // Only real components count: guides (explanation pages) are cards in the gallery, not components.
+  const guidePages = pages.filter((p) => p.guide).length;
+  const free = pages.length - proPages - guidePages;
   if (kind === "components") checkProPages(pages);
   const pro = proComponentCount;
   const counts = kind === "blocks"
@@ -262,14 +285,17 @@ for (const [kind, k] of Object.entries(KINDS)) {
   const card = (p, t) => {
     const state = freshness(p.src, newest);
     const fresh = state === "new" ? `<em class="gx-new">New</em>` : state === "updated" ? `<em class="gx-new gx-new--updated">Updated</em>` : "";
-    const cli = p.pro === "all" ? "" : addName(kind, p.name);
+    const cli = p.pro === "all" || p.guide ? "" : addName(kind, p.name);
     const badge = p.pro ? `<em class="gx-pro">${proLabel(p.pro)}</em>` : "";
-    return `<a class="gx-card" href="${kind}/${p.name}.html" style="${tone(t)}">${kind === "blocks" ? thumbnail(p.name) : ""}<div class="gx-head"><b>${esc(p.title)}</b>${fresh}${badge}</div><span>${p.desc}</span><small><i>${cli ? `omniaui add ${cli}` : p.pro === "all" ? "OmniaUI Pro" : ""}</i>${p.demos ? `<em>${p.demos} ${p.demos === 1 ? "demo" : "demos"}</em>` : ""}</small></a>`;
+    const footer = cli ? `omniaui add ${cli}` : p.pro === "all" ? "OmniaUI Pro" : p.guide ? "Guide" : "";
+    // Every card says how to get it: a command that works in every flavour, OmniaUI Pro, or Guide. Never an empty footer.
+    if (!footer) throw new Error(`[galleries] ${kind}/${p.name}.html: no "omniaui add" name (no snippet in packages/${kind === "blocks" ? "blocks/blocks" : "ui/snippets"}), not Pro and not a guide (meta "kind": "guide")`);
+    return `<a class="gx-card" href="${kind}/${p.name}.html" style="${tone(t)}">${kind === "blocks" ? thumbnail(p.name) : ""}<div class="gx-head"><b>${esc(p.title)}</b>${fresh}${badge}</div><span>${p.desc}</span><small${cli ? ` class="oc-tooltip" data-tooltip="${footer}"` : ""}><i>${footer}</i>${p.demos ? `<em>${p.demos} ${p.demos === 1 ? "demo" : "demos"}</em>` : ""}</small></a>`;
   };
   const single = kind === "blocks" ? "block" : "component";
   const body = `<section class="oc-hero gx-hero" id="overview" data-oc-no-compat>
         ${k.hero}
-        <ul class="gx-stats"><li><b>${counts.total}</b>${kind}</li><li><b>${counts.free}</b>free</li><li><b>${counts.pro}</b>Pro</li>${freshCount ? `<li><b>${freshCount}</b>new in v${newest}</li>` : ""}${updatedCount ? `<li><b>${updatedCount}</b>updated in v${newest}</li>` : ""}<li><b>${groups.length}</b>categories</li><li><b>5</b>flavours: HTML, React, Vue, Blade, Livewire</li></ul>
+        <ul class="gx-stats"><li><b>${counts.total}</b>${kind}</li><li><b>${counts.free}</b>free</li><li><b>${counts.pro}</b>Pro</li>${freshCount ? `<li><b>${freshCount}</b>new in v${newest}</li>` : ""}${updatedCount ? `<li><b>${updatedCount}</b>updated in v${newest}</li>` : ""}<li><b>${groups.length}</b>categories</li><li><b>4</b>flavours: HTML, React, Vue, Blade (Livewire uses Blade)</li>${guidePages ? `<li><b>${guidePages}</b>guides</li>` : ""}</ul>
         <nav class="gx-jump" aria-label="Categories">${groups.map((g) => `<a class="gx-chip" href="#${slug(g.title)}" style="${tone(g.tone)}">${esc(g.title)} <small>${g.items.length}</small></a>`).join("")}</nav>${freshPanel(kind, pages, newest)}
       </section>
 

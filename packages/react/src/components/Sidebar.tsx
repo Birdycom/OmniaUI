@@ -5,7 +5,7 @@
 
 import { createContext, forwardRef, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, LiHTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { useControllable } from "../hooks";
 import { Webicon } from "./Webicon";
 
@@ -177,9 +177,9 @@ export const SidebarTrigger = forwardRef<HTMLButtonElement, SidebarTriggerProps>
     <button
       ref={ref}
       type="button"
-      className={cx("oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-sidebar-trigger", className)}
+      className={cx("oc-tooltip", "oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-sidebar-trigger", className)}
       aria-label={label}
-      title={label}
+      data-tooltip={label}
       aria-expanded={ctx ? !ctx.collapsed : undefined}
       data-oc-sidebar-trigger=""
       onClick={(e) => {
@@ -209,9 +209,9 @@ export const SidebarRail = forwardRef<HTMLButtonElement, SidebarRailProps>(funct
       ref={ref}
       type="button"
       tabIndex={-1}
-      className={cx("oc-sidebar-rail", className)}
+      className={cx("oc-tooltip", "oc-sidebar-rail", className)}
       aria-label={label}
-      title={label}
+      data-tooltip={label}
       data-oc-sidebar-rail=""
       onClick={(e) => {
         onClick?.(e);
@@ -381,9 +381,9 @@ export const SidebarMenuAction = forwardRef<HTMLButtonElement, SidebarMenuAction
     <button
       ref={ref}
       type="button"
-      className={cx("oc-sidebar-menu-action", showOnHover && "oc-sidebar-menu-action--hover", className)}
+      className={cx("oc-tooltip", "oc-sidebar-menu-action", showOnHover && "oc-sidebar-menu-action--hover", className)}
       aria-label={label}
-      title={label}
+      data-tooltip={label}
       {...rest}
     >
       {children ?? <Webicon name={icon} />}
@@ -437,7 +437,7 @@ export const SidebarMenuButton = forwardRef<HTMLAnchorElement, SidebarMenuButton
   if (href === undefined) {
     return <button type="button" {...props} {...(rest as object)}>{content}</button>;
   }
-  return <a ref={ref} href={href} {...props} {...rest}>{content}</a>;
+  return <a ref={ref} href={safeHref(href) ?? "#"} {...props} {...rest}>{content}</a>;
 });
 
 export interface SidebarCollapsibleProps extends Omit<HTMLAttributes<HTMLDetailsElement>, "title" | "onToggle"> {

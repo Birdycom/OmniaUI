@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Sidebar item: <a> with `href`, otherwise <button>. State: `current` (aria-current="page"), `disabled`.
  * Slots: icon (inline svg with class oc-sidebar-menu-icon), default (label). `badge` shows a count pill.
@@ -34,7 +35,7 @@ const tag = computed(() => (props.href ? 'a' : 'button'))
     :is="tag"
     :class="['oc-sidebar-menu-button', large && 'oc-sidebar-menu-button--lg', active && 'is-active', tip && 'oc-tooltip oc-tooltip--right']"
     :data-tooltip="tip"
-    :href="href"
+    :href="tag === 'a' ? (safeHref(href) ?? '#') : undefined"
     :type="tag === 'button' ? 'button' : undefined"
     :aria-current="current ? 'page' : undefined"
     :aria-disabled="disabled ? 'true' : undefined"

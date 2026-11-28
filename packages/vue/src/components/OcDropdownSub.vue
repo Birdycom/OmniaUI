@@ -9,7 +9,7 @@ defineProps<{ label?: string; icon?: string }>()
 
 <template>
   <div class="oc-dropdown-sub">
-    <button class="oc-dropdown-item" type="button" role="menuitem" aria-haspopup="menu">
+    <button class="oc-dropdown-item" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false">
       <span v-if="icon" class="oc-dropdown-icon" aria-hidden="true"><OcWebicon :name="icon" bare fallback="iconify" /></span>
       <slot name="label">{{ label }}</slot>
     </button>

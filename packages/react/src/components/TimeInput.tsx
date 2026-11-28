@@ -17,7 +17,8 @@ export interface TimeInputProps extends Omit<InputHTMLAttributes<HTMLInputElemen
   slots?: string[];
   /**
    * 0.18.0: show `slots` in a popover under a clock button (`.oc-time-picker`: native popover, radio chips) instead of
-   * the datalist; picking one fills the field and closes it. Typing keeps working.
+   * the datalist; picking one (click, Enter or Space) fills the field and closes it; the arrow keys move between slots
+   * and fill the field without closing. Typing keeps working.
    */
   slotsPopover?: boolean;
   /** 0.18.0: accessible name of the clock button (default "Choose a time"). */
@@ -63,6 +64,17 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function T
   const selectAll = selectOnFocus ?? !!slotsPopover;
   // A click focuses on mousedown and would drop the selection again at mouseup: keep it for that first mouseup.
   const justFocused = useRef(false);
+  // Arrow keys move the checked slot (and fill the field) but keep the panel open; a click, Enter or Space picks and closes.
+  const byPointer = useRef(false);
+  const close = () => {
+    const el = panel.current as (HTMLDivElement & { hidePopover?: () => void }) | null;
+    try {
+      if (el?.matches(":popover-open")) el.hidePopover?.();
+    } catch {
+      // No popover support (old browser, test DOM): the panel stays as it is.
+    }
+    el?.closest(".oc-time-picker")?.querySelector<HTMLInputElement>(".oc-time-input")?.focus();
+  };
   const field = (
     <input
       ref={ref}
@@ -111,7 +123,7 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function T
           {CLOCK_ICON}
         </button>
         <div ref={panel} className="oc-popover" id={panelId} popover="auto" role="dialog" aria-label={slotsLabel}>
-          <div className="oc-time-slots" role="radiogroup" aria-label={slotsLabel}>
+          <div className="oc-time-slots" role="radiogroup" aria-label={slotsLabel} onPointerDown={() => { byPointer.current = true; }}>
             {slots!.map((s) => (
               <label key={s} className="oc-time-slot">
                 <input
@@ -119,14 +131,17 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function T
                   name={panelId}
                   value={s}
                   checked={current === s}
-                  onChange={() => {
+                  onChange={() => setCurrent(s)}
+                  onClick={() => {
+                    if (!byPointer.current) return;
+                    byPointer.current = false;
+                    close();
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key !== "Enter" && e.key !== " ") return;
+                    e.preventDefault();
                     setCurrent(s);
-                    const el = panel.current as (HTMLDivElement & { hidePopover?: () => void }) | null;
-                    try {
-                      if (el?.matches(":popover-open")) el.hidePopover?.();
-                    } catch {
-                      // No popover support (old browser, test DOM): the panel stays as it is.
-                    }
+                    close();
                   }}
                 />
                 {s}

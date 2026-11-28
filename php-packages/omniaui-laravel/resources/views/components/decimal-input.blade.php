@@ -6,11 +6,11 @@
      percent (0.17.1: "%" after the value; the value is the number you see, 21 = 21 %), group-class (class of the frame).
      Attributes (name, value, id, wire:model ...) go to the input. A numeric value (int or float) is formatted in the locale
      (1234.5 -> 1.234,50); a string value is shown as it is.
-     0.18.0: allow-negative (true: the pattern takes a leading minus; false: a numeric value is shown without sign;
-     not set: the pattern of 0.17 without minus, unchanged), integer (whole numbers:
+     0.18.0: allow-negative (default true, the same as React and Vue: the pattern takes a leading minus; false: no minus in the
+     pattern and a numeric value is shown without sign), integer (whole numbers:
      0 decimals, no decimal mark in the pattern, inputmode numeric). A numeric value is rounded half away from zero. --}}
 @props(['unit' => null, 'start' => false, 'error' => false, 'pattern' => null, 'locale' => 'nl-BE', 'decimals' => null, 'currency' => null, 'percent' => false, 'groupClass' => null,
-    'allowNegative' => null, 'integer' => false])
+    'allowNegative' => true, 'integer' => false])
 @php
     $intl = class_exists(\NumberFormatter::class);
     // Decimal and group separator of the locale (nl-BE: "," and ".").
@@ -44,7 +44,7 @@
     $digits = $integer ? 0 : (int) ($digits ?? 2);
     // Pattern for the browser check: digits with group marks, then up to $digits decimals (nl-BE: [0-9.]*(,[0-9]{1,2})?).
     $groupChar = in_array($grp, ["\u{202F}", "\u{00A0}"], true) ? ' ' : $grp;
-    $pattern ??= ($allowNegative === true ? '-?' : '').'[0-9'.$groupChar.']*'.($digits > 0 ? '('.($dec === '.' ? '\.' : $dec).'[0-9]{1,'.$digits.'})?' : '');
+    $pattern ??= ($allowNegative !== false ? '-?' : '').'[0-9'.$groupChar.']*'.($digits > 0 ? '('.($dec === '.' ? '\.' : $dec).'[0-9]{1,'.$digits.'})?' : '');
     // A numeric value is written in the locale; a string (old input, already formatted) stays as it is.
     $value = $attributes->get('value');
     if (is_int($value) || is_float($value)) {

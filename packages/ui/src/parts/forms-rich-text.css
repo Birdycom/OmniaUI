@@ -1,0 +1,145 @@
+/* File: packages/ui/src/parts/forms-rich-text.css
+   Map: frame (input look, focus ring) -> toolbar (toggle groups, dividers) -> content (min height, placeholder, lists, links,
+        images, tables) -> paper canvas -> notice -> link popover -> disabled / read-only / unavailable / busy
+   Rich text (0.18.0): a small editor for mail texts and signatures, by rich-text.js with an engine (squire-rte) and a sanitizer
+   (DOMPurify) the app passes in. The toolbar reuses .oc-toggle-group / .oc-toggle and .oc-tooltip; the link field is an
+   .oc-popover with .oc-input and .oc-btn. Only tokens: no fixed colours. */
+
+.oc-rich-text {
+  --oc-rich-text-min-height: 10rem;
+  --oc-rich-text-max-height: none;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  color: var(--oc-foreground);
+  background: var(--oc-input-bg, transparent);
+  border: 1px solid var(--oc-input-border, var(--oc-input));
+  border-radius: var(--oc-input-radius, var(--oc-radius));
+  transition: border-color var(--oc-transition-fast), box-shadow var(--oc-transition-fast);
+}
+
+/* Focus ring as on .oc-input, while the text has focus (not while the link popover has it). */
+.oc-rich-text:has(.oc-rich-text__content:focus) {
+  border-color: var(--oc-ring);
+  box-shadow: 0 0 0 var(--oc-ring-width, 2px) color-mix(in srgb, var(--oc-ring) var(--oc-ring-alpha, 25%), transparent);
+}
+
+/* Error state, as on .oc-input. */
+.oc-rich-text[aria-invalid="true"],
+.oc-rich-text--error { border-color: var(--oc-destructive); }
+
+/* Toolbar: groups of toggles, a thin divider between the groups; wraps on a phone. */
+.oc-rich-text__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-block-end: 1px solid var(--oc-border);
+}
+.oc-rich-text__toolbar > .oc-toggle-group + .oc-toggle-group {
+  padding-inline-start: 0.25rem;
+  border-inline-start: 1px solid var(--oc-border);
+}
+.oc-rich-text__toolbar .oc-toggle { color: var(--oc-muted-foreground); }
+.oc-rich-text__toolbar .oc-toggle:hover,
+.oc-rich-text__toolbar .oc-toggle[aria-pressed="true"] { color: var(--oc-foreground); }
+/* .oc-tooltip shows a help cursor; these are buttons. */
+.oc-rich-text__toolbar .oc-toggle.oc-tooltip { cursor: pointer; }
+.oc-rich-text__toolbar .oc-toggle :is(svg, iconify-icon) { inline-size: 1.125rem; block-size: 1.125rem; font-size: 1.125rem; flex: none; }
+
+/* The text. */
+.oc-rich-text__content {
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: var(--oc-rich-text-min-height);
+  max-block-size: var(--oc-rich-text-max-height);
+  overflow-y: auto;
+  /* the Omnia scrollbar, as on .oc-scroll-area (the .oc-scrollbar tokens restyle it too) */
+  scrollbar-width: thin;
+  scrollbar-color: var(--oc-scrollbar-thumb, var(--oc-border-strong)) var(--oc-scrollbar-track, transparent);
+  padding: 0.625rem 0.75rem;
+  font-size: var(--oc-input-size, 0.875rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  outline: none;
+  cursor: text;
+}
+.oc-rich-text__content[data-empty][data-placeholder]::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  inset-block-start: 0.625rem;
+  inset-inline: 0.75rem;
+  color: var(--oc-muted-foreground);
+  pointer-events: none;
+}
+.oc-rich-text__content > :first-child { margin-block-start: 0; }
+.oc-rich-text__content > :last-child { margin-block-end: 0; }
+.oc-rich-text__content :where(p) { margin-block: 0 0.75em; }
+.oc-rich-text__content :where(ul, ol) { margin-block: 0.25em 0.75em; padding-inline-start: 1.5em; }
+.oc-rich-text__content :where(ul) { list-style: disc; }
+.oc-rich-text__content :where(ol) { list-style: decimal; }
+.oc-rich-text__content :where(li) { margin-block: 0.125em; }
+/* list items follow the text colour, also inside a page that colours its own lists */
+.oc-rich-text__content li { color: inherit; }
+.oc-rich-text__content :where(a) { color: var(--oc-primary); text-decoration: underline; text-underline-offset: 0.15em; }
+.oc-rich-text__content :where(img) { max-inline-size: 100%; block-size: auto; vertical-align: middle; }
+.oc-rich-text__content :where(table) { border-collapse: collapse; max-inline-size: 100%; }
+.oc-rich-text__content :where(td, th) { vertical-align: top; }
+.oc-rich-text__content :where(blockquote) { margin: 0 0 0.75em; padding-inline-start: 0.75em; border-inline-start: 3px solid var(--oc-border); color: var(--oc-muted-foreground); }
+
+/* Paper: a light canvas in both themes, as the message looks in a mail program (pasted dark text stays readable). */
+.oc-rich-text--paper .oc-rich-text__content {
+  color-scheme: light;
+  color: var(--color-black-40);
+  background: var(--color-white-50);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+.oc-rich-text--paper .oc-rich-text__content[data-empty][data-placeholder]::before { color: var(--color-black-2); }
+
+/* Status line under the text: a pasted local image, an image that is too large, an upload that failed. */
+.oc-rich-text__notice {
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--oc-muted-foreground);
+  border-block-start: 1px solid var(--oc-border);
+}
+.oc-rich-text__notice:empty { display: none; }
+.oc-rich-text__notice[data-type="warning"] {
+  color: light-dark(oklch(from var(--oc-warning) min(l, 0.5) c h), oklch(from var(--oc-warning) max(l, 0.8) c h));
+}
+.oc-rich-text__notice[data-type="error"] {
+  color: light-dark(oklch(from var(--oc-destructive) min(l, 0.55) c h), oklch(from var(--oc-destructive) max(l, 0.78) c h));
+}
+
+/* Link popover: label, field, error, actions. */
+.oc-rich-text__link .oc-field-label { display: block; margin-block-end: 0.375rem; }
+.oc-rich-text__link-error { margin-block-start: 0.375rem; }
+.oc-rich-text__link-error:empty { display: none; }
+.oc-rich-text__link-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-block-start: 0.75rem; }
+
+/* States. */
+.oc-rich-text--disabled { opacity: 0.6; }
+.oc-rich-text--disabled .oc-rich-text__content { cursor: not-allowed; }
+.oc-rich-text--readonly .oc-rich-text__toolbar { display: none; }
+.oc-rich-text--readonly .oc-rich-text__content { cursor: default; }
+.oc-rich-text[aria-busy="true"] .oc-rich-text__content { cursor: progress; }
+/* No engine or sanitizer: nothing is editable, the notice says why. */
+.oc-rich-text--unavailable .oc-rich-text__toolbar { display: none; }
+.oc-rich-text--unavailable .oc-rich-text__content { min-block-size: 0; padding: 0; }
+.oc-rich-text--unavailable .oc-rich-text__notice { border-block-start: 0; }
+
+/* Small screens: a little less padding, the toolbar wraps on its own. */
+@media (max-width: 30rem) {
+  .oc-rich-text__content { padding: 0.5rem 0.625rem; }
+  .oc-rich-text__toolbar > .oc-toggle-group + .oc-toggle-group { padding-inline-start: 0.125rem; }
+}
+
+/* Print (0.18.0): only the text: no toolbar, no frame, no focus ring, no scrolling box. */
+@media print {
+  .oc-rich-text__toolbar { display: none; }
+  .oc-rich-text { border: 0; box-shadow: none; }
+  .oc-rich-text__content { max-block-size: none; overflow: visible; padding: 0; }
+}

@@ -10,7 +10,7 @@ withDefaults(defineProps<{ mode: 'test' | 'live' | 'both' | 'staging' | 'offline
       <template v-if="mode === 'both'"><span>{{ labels?.test ?? 'Test' }}</span><span>{{ labels?.live ?? 'Live' }}</span></template>
       <template v-else-if="mode === 'staging'">{{ labels?.staging ?? 'Staging' }}</template>
       <template v-else-if="mode === 'offline'">{{ labels?.offline ?? 'Offline' }}</template>
-      <template v-else>{{ mode === 'live' ? (labels?.live ?? 'Live') : (labels?.test ?? 'Test') }}</template>
+      <template v-else>{{ mode === 'live' ? (labels?.live ?? 'Live') : mode === 'test' ? (labels?.test ?? 'Test') : mode }}</template>
     </slot>
   </span>
 </template>

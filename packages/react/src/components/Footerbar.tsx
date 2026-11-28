@@ -3,7 +3,7 @@
 // Same markup as packages/ui/snippets/site-footer.html (and the split / dark variants on the site-footer page).
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface FooterbarLink {
   href: string;
@@ -45,7 +45,7 @@ export const Footerbar = forwardRef<HTMLElement, FooterbarProps>(function Footer
       {links?.length ? (
         <ul className="oc-footerbar-links" aria-label={linksLabel}>
           {links.map((l, i) => (
-            <li key={i}><a href={l.href}>{l.label}</a></li>
+            <li key={i}><a href={safeHref(l.href)}>{l.label}</a></li>
           ))}
         </ul>
       ) : null}

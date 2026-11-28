@@ -11,7 +11,7 @@ describe('v0.15.0 theme switch with icons', () => {
     expect(w.classes()).toContain('oc-theme-switch--icons')
     expect(w.findAll('svg[data-webicon]').map((i) => i.attributes('data-webicon'))).toEqual(['mdi:monitor', 'mdi:white-balance-sunny', 'mdi:weather-night'])
     expect(w.findAll('.oc-theme-switch__text').map((s) => s.text())).toEqual(['System', 'Light', 'Dark'])
-    expect(w.find('label').attributes('title')).toBe('System')
+    expect(w.find('label').attributes('data-tooltip')).toBe('System')
   })
 
   it('icon + text without the modifier; no icons by default', () => {

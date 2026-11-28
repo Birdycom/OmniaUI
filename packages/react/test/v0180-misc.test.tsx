@@ -137,7 +137,7 @@ describe("Command JSX children (0.18.0)", () => {
     expect(onSelect).toHaveBeenCalledWith({ id: "new", label: "New invoice", shortcut: "Ctrl N" });
 
     fireEvent.change(input, { target: { value: "overview" } });
-    expect([...container.querySelectorAll(".oc-command-item")].filter((i) => !i.hidden).map((i) => i.textContent)).toEqual(["All invoices"]);
+    expect([...container.querySelectorAll<HTMLElement>(".oc-command-item")].filter((i) => !i.hidden).map((i) => i.textContent)).toEqual(["All invoices"]);
     fireEvent.click(container.querySelectorAll(".oc-command-item")[1]);
     expect(onSelect).toHaveBeenLastCalledWith({ id: "list", label: "All invoices", keywords: ["overview"] });
   });
@@ -216,10 +216,10 @@ describe("DecimalInput rounding, integer, allowNegative (0.18.0)", () => {
     const input = container.querySelector("input")!;
     expect(input.getAttribute("inputmode")).toBe("numeric");
     fireEvent.change(input, { target: { value: "12,7" } });
-    expect(input.value).toBe("127");
-    expect(onValueChange).toHaveBeenLastCalledWith(127);
+    expect(input.value).toBe("12");
+    expect(onValueChange).toHaveBeenLastCalledWith(12);
     fireEvent.blur(input);
-    expect(input.value).toBe("127");
+    expect(input.value).toBe("12");
   });
 
   it("allowNegative false drops the minus sign; the default keeps it", () => {

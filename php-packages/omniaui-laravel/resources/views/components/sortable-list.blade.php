@@ -7,12 +7,20 @@
 @props(['items' => [], 'ordered' => false, 'arrows' => false, 'name' => null, 'reorder' => null, 'grip' => 'Move :label', 'upLabel' => 'Move up', 'downLabel' => 'Move down'])
 @php
     $tag = $ordered ? 'ol' : 'ul';
-    $rows = array_is_list((array) $items) ? array_combine(array_map('strval', (array) $items), (array) $items) : (array) $items;
+    // [data-id, value, label]: a list uses its values as ids; the same value twice gets a unique id (value~2) and keeps
+    // its value in data-value, the hidden input and the reported order, so no item is dropped
+    $rows = [];
+    $seen = [];
+    foreach ((array) $items as $key => $label) {
+        $value = array_is_list((array) $items) ? (string) $label : (string) $key;
+        $seen[$value] = ($seen[$value] ?? 0) + 1;
+        $rows[] = [$seen[$value] === 1 ? $value : $value . '~' . $seen[$value], $value, (string) $label];
+    }
     $count = count($rows);
 @endphp
 <{{ $tag }} {{ $attributes->class(['oc-sortable-list'])->merge(array_filter(['data-oc-sortable' => '', 'data-oc-reorder-call' => $reorder], fn ($v) => $v !== null)) }}>
-    @foreach ($rows as $id => $label)
-        <li class="oc-sortable-item" data-id="{{ $id }}" data-label="{{ $label }}" wire:key="sortable-{{ $id }}">
+    @foreach ($rows as [$id, $value, $label])
+        <li class="oc-sortable-item" data-id="{{ $id }}" @if ($id !== $value) data-value="{{ $value }}" @endif data-label="{{ $label }}" wire:key="sortable-{{ $id }}">
             <button type="button" class="oc-sortable-row-grip" aria-label="{{ str_replace(':label', $label, $grip) }}"></button>
             <span class="oc-sortable-item__body">{{ $label }}</span>
             @if ($arrows)
@@ -22,7 +30,7 @@
                 </span>
             @endif
             @if ($name)
-                <input type="hidden" name="{{ $name }}[]" value="{{ $id }}">
+                <input type="hidden" name="{{ $name }}[]" value="{{ $value }}">
             @endif
         </li>
     @endforeach

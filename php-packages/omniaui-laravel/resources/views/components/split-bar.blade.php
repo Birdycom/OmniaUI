@@ -8,7 +8,7 @@
     <ul class="oc-progress-legend">
         @foreach (array_values($segments) as $i => $p)
             @php $tone = $p['tone'] ?? 'default'; @endphp
-            <li @class(['oc-progress-segment--'.$tone => $tone !== 'default'])>{{ $p['label'] ?? 'Part '.($i + 1) }} {{ $p['value'] ?? 0 }}</li>
+            <li @class(['oc-progress-segment--'.$tone => $tone !== 'default'])>{{ $p['label'] ?? 'Part '.($i + 1) }} {{ is_numeric($p['value'] ?? null) ? max(0, $p['value'] + 0) : 0 }}</li>
         @endforeach
     </ul>
 </div>

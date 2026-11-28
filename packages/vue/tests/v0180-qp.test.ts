@@ -120,7 +120,8 @@ describe('OcSaveStatus sync states (0.18.0)', () => {
     expect(mount(OcSaveStatus, { props: { state: 'online' } }).find('.oc-status-dot--done').exists()).toBe(true)
     const c = mount(OcSaveStatus, { props: { state: 'queued', count: 2, compact: true } })
     expect(c.classes()).toContain('oc-status--compact')
-    expect(c.attributes('title')).toBe('2 changes waiting to sync')
+    expect(c.attributes('data-tooltip')).toBe('2 changes waiting to sync') // 0.18.0 fix A13: an Omnia tooltip, no native title
+    expect(c.attributes('title')).toBeUndefined()
     expect(c.find('.oc-status__count').text()).toBe('2')
   })
 })

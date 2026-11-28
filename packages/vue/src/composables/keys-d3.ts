@@ -29,6 +29,8 @@ export interface PopoverContext {
   open: Ref<boolean>
   setOpen: (open: boolean) => void
   contentId: string
+  /** 0.18.0: an id given on OcPopoverContent; the trigger then points to that one. */
+  ownId?: Ref<string | undefined>
   anchorName: string
   anchored: Ref<boolean>
   anchorEl: Ref<HTMLElement | null>

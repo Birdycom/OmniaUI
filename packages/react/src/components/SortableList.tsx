@@ -7,16 +7,13 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { bindSortableList } from "../../../ui/src/sortable-list.js";
+import { bindSortableList, moveEntry, sortableKeys } from "../../../ui/src/sortable-list.js";
 import { cx } from "../utils";
 import { Webicon } from "./Webicon";
 
 /** Move one entry of an array from `from` to `to` (a new array). */
 export function moveItem<T>(items: readonly T[], from: number, to: number): T[] {
-  const next = items.slice();
-  const [moved] = next.splice(from, 1);
-  next.splice(to, 0, moved);
-  return next;
+  return moveEntry(items, from, to);
 }
 
 export interface SortableListMessages {
@@ -60,8 +57,11 @@ function SortableListInner<T>(
 ) {
   const list = useRef<HTMLElement>(null);
   useImperativeHandle(ref, () => list.current as HTMLElement);
-  const latest = useRef({ items, onReorder });
-  latest.current = { items, onReorder };
+  // keys: unique (the same value twice gets ~2), and after a move the moved row keeps its key (focus, React reconciliation)
+  const pending = useRef<{ items: readonly T[]; keys: string[] } | null>(null);
+  const keys = sortableKeys(items, getKey, pending.current);
+  const latest = useRef({ items, onReorder, keys });
+  latest.current = { items, onReorder, keys };
 
   useEffect(() => {
     const el = list.current;
@@ -70,14 +70,16 @@ function SortableListInner<T>(
       move: false,
       messages,
       onReorder: (from: number, to: number) => {
-        const { items: now, onReorder: cb } = latest.current;
-        cb(moveItem(now, from, to), { from, to });
+        const { items: now, onReorder: cb, keys: nowKeys } = latest.current;
+        const next = moveItem(now, from, to);
+        pending.current = { items: next, keys: moveEntry(nowKeys, from, to) };
+        cb(next, { from, to });
       },
     });
     return () => api?.destroy();
-    // messages: read once; the list keeps its binding for its life
+    // messages: read once per list element; switching ordered renders a new ul / ol, which gets a new binding
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [Boolean(ordered)]);
 
   const Tag = (ordered ? "ol" : "ul") as "ul";
   return (
@@ -85,7 +87,7 @@ function SortableListInner<T>(
       {items.map((item, i) => {
         const label = getLabel(item);
         return (
-          <li key={getKey(item, i)} className="oc-sortable-item" data-id={getKey(item, i)} data-label={label}>
+          <li key={keys[i]} className="oc-sortable-item" data-id={keys[i]} data-label={label}>
             <button type="button" className="oc-sortable-row-grip" aria-label={gripLabel ? gripLabel(label) : `Move ${label}`} />
             <span className="oc-sortable-item__body">{renderItem ? renderItem(item, i) : label}</span>
             {arrows && (

@@ -3,7 +3,7 @@
 // Folders open and close natively (<details>), so there is no state here.
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { webiconNode } from "./Webicon";
 import { TableActionIcon } from "./TableActions";
 import type { TableActionTone } from "./TableActions";
@@ -58,9 +58,9 @@ function RowContent({ item }: { item: TreeItem }) {
     <>
       {item.icon != null && <span className="oc-tree-icon" aria-hidden="true">{webiconNode(item.icon)}</span>}
       {isLink ? (
-        <a className="oc-tree-label" href={item.href} title={labelTitle(item.label)} aria-current={item.current ? "true" : undefined}>{item.label}</a>
+        <a className="oc-tree-label oc-tooltip" href={safeHref(item.href)} data-tooltip={labelTitle(item.label)} aria-current={item.current ? "true" : undefined}>{item.label}</a>
       ) : (
-        <span className="oc-tree-label" title={labelTitle(item.label)}>{item.label}</span>
+        <span className="oc-tree-label oc-tooltip" data-tooltip={labelTitle(item.label)}>{item.label}</span>
       )}
       {item.count != null && <span className="oc-tree-count">{item.count}</span>}
       {item.actions != null && <span className="oc-tree-actions">{isActionList(item.actions) ? <TreeActions actions={item.actions as TreeAction[]} /> : item.actions}</span>}
@@ -84,7 +84,7 @@ function TreeActions({ actions }: { actions: TreeAction[] }) {
     <>
       {actions.map((a, i) =>
         a.href !== undefined ? (
-          <TableActionIcon key={i} label={a.label} tone={a.tone} href={a.href}>{a.icon != null ? webiconNode(a.icon) : a.text}</TableActionIcon>
+          <TableActionIcon key={i} label={a.label} tone={a.tone} href={safeHref(a.href)}>{a.icon != null ? webiconNode(a.icon) : a.text}</TableActionIcon>
         ) : (
           <TableActionIcon key={i} label={a.label} tone={a.tone} onClick={(e) => { e.preventDefault(); a.onClick?.(); }}>{a.icon != null ? webiconNode(a.icon) : a.text}</TableActionIcon>
         ),

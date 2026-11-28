@@ -7,8 +7,8 @@
  * Classes: .oc-sortable-list, li.oc-sortable-item, .oc-sortable-row-grip, .oc-sortable-item__body, .oc-sortable-item__arrows,
  * .oc-sortable-item--grabbed / --dragging, .oc-dropline, .oc-drag-ghost
  */
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { bindSortableList } from '../../../ui/src/sortable-list.js'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { bindSortableList, moveEntry, sortableKeys } from '../../../ui/src/sortable-list.js'
 import OcWebicon from './OcWebicon.vue'
 
 const props = withDefaults(
@@ -38,28 +38,39 @@ const labelOf = (item: T): string => {
   return String(item)
 }
 
+// keys: unique (the same value twice gets ~2), and after a move the moved row keeps its key (focus, Vue patching)
+let pending: { items: readonly T[]; keys: string[] } | null = null
+const keys = computed(() => sortableKeys(props.items, keyOf, pending))
+
 const list = ref<HTMLElement | null>(null)
 let api: { destroy: () => void } | undefined
-onMounted(() => {
-  if (!list.value) return
-  api = bindSortableList(list.value, {
-    move: false,
-    messages: props.messages,
-    onReorder: (from: number, to: number) => {
-      const next = props.items.slice()
-      const [moved] = next.splice(from, 1)
-      next.splice(to, 0, moved)
-      emit('update:items', next)
-      emit('reorder', { items: next, from, to })
-    },
-  })
-})
+let bound: HTMLElement | null = null
+function bind(el: HTMLElement | null) {
+  if (el === bound) return
+  api?.destroy()
+  api = undefined
+  bound = el
+  if (!el) return
+  api = bindSortableList(el, {
+      move: false,
+      messages: props.messages,
+      onReorder: (from: number, to: number) => {
+        const next = moveEntry(props.items, from, to) as T[]
+        pending = { items: next, keys: moveEntry(keys.value, from, to) }
+        emit('update:items', next)
+        emit('reorder', { items: next, from, to })
+      },
+    })
+}
+onMounted(() => bind(list.value))
+// switching ordered renders a new ul / ol: bind the new element
+watch(list, (el) => bind(el), { flush: 'post' })
 onBeforeUnmount(() => api?.destroy())
 </script>
 
 <template>
   <component :is="ordered ? 'ol' : 'ul'" ref="list" class="oc-sortable-list">
-    <li v-for="(item, i) in items" :key="keyOf(item, i)" class="oc-sortable-item" :data-id="keyOf(item, i)" :data-label="labelOf(item)">
+    <li v-for="(item, i) in items" :key="keys[i]" class="oc-sortable-item" :data-id="keys[i]" :data-label="labelOf(item)">
       <button type="button" class="oc-sortable-row-grip" :aria-label="gripLabel ? gripLabel(labelOf(item)) : `Move ${labelOf(item)}`"></button>
       <span class="oc-sortable-item__body"><slot name="item" :item="item" :index="i">{{ labelOf(item) }}</slot></span>
       <span v-if="arrows" class="oc-sortable-item__arrows">

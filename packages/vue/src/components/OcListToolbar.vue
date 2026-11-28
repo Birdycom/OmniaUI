@@ -27,7 +27,7 @@ const name = useUid('oc-list-view')
     <span v-if="count" class="oc-list-toolbar-count">{{ count }}</span>
     <span class="oc-list-toolbar-spacer"></span>
     <div v-if="views.length" class="oc-list-toolbar-views" role="radiogroup" :aria-label="viewsLabel">
-      <label v-for="v in views" :key="v.value" class="oc-list-toolbar-view" :title="v.label">
+      <label v-for="v in views" :key="v.value" class="oc-list-toolbar-view oc-tooltip" :data-tooltip="v.label">
         <input v-model="view" type="radio" :name="name" :value="v.value" :aria-label="v.label" />
         <slot name="view-icon" :view="v">
           <!-- Built-in webicons for the three common views (mdi:view-grid-outline, mdi:table, mdi:format-list-bulleted). -->

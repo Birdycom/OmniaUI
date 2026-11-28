@@ -25,7 +25,7 @@ export const ModeBadge = forwardRef<HTMLSpanElement, ModeBadgeProps>(function Mo
   const live = labels?.live ?? "Live";
   return (
     <span ref={ref} className={cx("oc-mode-badge", size !== "md" && `oc-mode-badge--${size}`, className)} data-mode={mode} {...rest}>
-      {children ?? (mode === "both" ? <><span>{test}</span><span>{live}</span></> : mode === "live" ? live : mode === "staging" ? (labels?.staging ?? "Staging") : mode === "offline" ? (labels?.offline ?? "Offline") : test)}
+      {children ?? (mode === "both" ? <><span>{test}</span><span>{live}</span></> : mode === "live" ? live : mode === "staging" ? (labels?.staging ?? "Staging") : mode === "offline" ? (labels?.offline ?? "Offline") : mode === "test" ? test : String(mode))}
     </span>
   );
 });

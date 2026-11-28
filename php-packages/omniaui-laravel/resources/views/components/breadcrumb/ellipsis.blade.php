@@ -17,7 +17,7 @@
         {{ $slot }}
     @else
         @foreach ($items as $item)
-            <a class="oc-dropdown-item" role="menuitem" @if (! empty($item['href'])) href="{{ $item['href'] }}" @endif>@if (! empty($item['icon']))<x-oc::webicon :name="$item['icon']" bare fallback="iconify" />@endif{{ $item['label'] }}</a>
+            <a class="oc-dropdown-item" role="menuitem" @if (\Omniacss\Laravel\Href::safe($item['href'] ?? null)) href="{{ \Omniacss\Laravel\Href::safe($item['href']) }}" @endif>@if (! empty($item['icon']))<x-oc::webicon :name="$item['icon']" bare fallback="iconify" />@endif{{ $item['label'] }}</a>
         @endforeach
     @endif
 </div>
