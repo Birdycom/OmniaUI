@@ -155,7 +155,7 @@ class AlertVariants extends Component
           <h3 class="oc-section-content__title mt-2" id="inline">Inline <span class="oc-badge-version">v0.12.3</span></h3>
           <p class="oc-section-content__desc"><code>--inline</code> is a short tinted message right under a field or a form: an error or a hint, without the box spacing. With <code>--danger</code> the text takes the danger color too.</p>
           <oc-demo title="Alert - inline">
-<form class="oc-field" style="inline-size:min(100%, 22rem)" onsubmit="return false">
+<form class="oc-field inline-size-cap-88" onsubmit="return false">
   <label class="oc-label" for="alert-inline-budget">Monthly budget</label>
   <input class="oc-input" id="alert-inline-budget" value="-20" aria-invalid="true" aria-describedby="alert-inline-error">
   <div class="oc-alert oc-alert--inline oc-alert--danger" id="alert-inline-error" role="alert"><p class="oc-alert-description">Enter an amount of 0 or more.</p></div>
@@ -167,7 +167,7 @@ export function Example() {
   const [budget, setBudget] = useState("-20");
   const invalid = Number(budget) &lt; 0;
   return (
-    &lt;form className="oc-field" style={{ inlineSize: "min(100%, 22rem)" }} onSubmit={(e) =&gt; e.preventDefault()}&gt;
+    &lt;form className="oc-field inline-size-cap-88" onSubmit={(e) =&gt; e.preventDefault()}&gt;
       &lt;Label htmlFor="alert-inline-budget"&gt;Monthly budget&lt;/Label&gt;
       &lt;Input id="alert-inline-budget" value={budget} onChange={(e) =&gt; setBudget(e.target.value)} error={invalid} aria-describedby={invalid ? "alert-inline-error" : undefined} /&gt;
       {invalid &amp;&amp; &lt;Alert inline variant="danger" id="alert-inline-error" role="alert"&gt;Enter an amount of 0 or more.&lt;/Alert&gt;}
@@ -183,14 +183,14 @@ const invalid = computed(() =&gt; Number(budget.value) &lt; 0);
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;form class="oc-field" style="inline-size:min(100%, 22rem)" @submit.prevent&gt;
+  &lt;form class="oc-field inline-size-cap-88" @submit.prevent&gt;
     &lt;OcLabel for="alert-inline-budget"&gt;Monthly budget&lt;/OcLabel&gt;
     &lt;OcInput id="alert-inline-budget" v-model="budget" :error="invalid" :aria-describedby="invalid ? 'alert-inline-error' : undefined" /&gt;
     &lt;OcAlert v-if="invalid" inline variant="danger" id="alert-inline-error" role="alert"&gt;Enter an amount of 0 or more.&lt;/OcAlert&gt;
   &lt;/form&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- In your view the message comes from the validator: wrap the alert in @error('budget') … @enderror and use $message --}}
-&lt;form class="oc-field" style="inline-size:min(100%, 22rem)" method="post" action="/budget"&gt;
+&lt;form class="oc-field inline-size-cap-88" method="post" action="/budget"&gt;
     @csrf
     &lt;x-oc::label for="alert-inline-budget"&gt;Monthly budget&lt;/x-oc::label&gt;
     &lt;x-oc::input id="alert-inline-budget" name="budget" value="-20" error aria-describedby="alert-inline-error" /&gt;
@@ -221,7 +221,7 @@ class MonthlyBudget extends Component
 }
 
 {{-- resources/views/livewire/monthly-budget.blade.php --}}
-&lt;form class="oc-field" style="inline-size:min(100%, 22rem)" wire:submit="save"&gt;
+&lt;form class="oc-field inline-size-cap-88" wire:submit="save"&gt;
     &lt;x-oc::label for="alert-inline-budget"&gt;Monthly budget&lt;/x-oc::label&gt;
     &lt;x-oc::wire.input id="alert-inline-budget" model="budget" blur aria-describedby="alert-inline-error" /&gt;
     @error('budget')

@@ -114,9 +114,9 @@ class SiteHeader extends Component
           <h3 class="oc-section-content__title mt-2" id="demo-container">Folds at its own width <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">By default the menu folds into the menu button when the <em>window</em> is narrower than 860px. With <code>.oc-site-header--container</code> it folds when the <em>header itself</em> is narrower than 860px (53.75rem): for a header in a narrow column, a card, a preview or a side panel. The open menu opens right under that header and is as wide as the header. Below: the same header in a wide box of 56rem (full menu; scroll sideways when this page is narrower) and in a box of 24rem (menu button); open the menu in the narrow one. React <code>&lt;BlockSiteHeader container&gt;</code>, Vue <code>&lt;OcBlockSiteHeader container&gt;</code>, Blade <code>&lt;x-oc::block.site-header class="oc-site-header--container"&gt;</code> (the class merges onto the header).</p>
           <oc-demo title="Site header - container">
-<div style="display: grid; gap: 1.5rem; inline-size: 100%">
+<div class="gap-1.5 grid inline-size-full">
   <!-- A wide box (56rem, shown smaller when the preview is narrower; browsers without that math scroll sideways): the full menu. -->
-  <div style="container-type: inline-size; overflow-x: auto; border: 1px solid var(--oc-border); border-radius: var(--oc-radius)">
+  <div class="round-theme border-solid border border-border cq-inline overflow-x-auto">
   <div style="min-inline-size: 56rem; zoom: max(0.6, min(1, 100cqi / 56rem))">
 <header class="oc-site-header oc-site-header--container">
   <div class="oc-container oc-site-header__inner">
@@ -134,7 +134,7 @@ class SiteHeader extends Component
   </div>
   </div>
   <!-- A box of 24rem: the menu button, also on a wide screen. -->
-  <div style="inline-size: 24rem; max-inline-size: 100%; border: 1px solid var(--oc-border); border-radius: var(--oc-radius)">
+  <div class="round-theme border-solid border border-border inline-size-sm max-inline-full">
 <header class="oc-site-header oc-site-header--container">
   <div class="oc-container oc-site-header__inner">
     <a class="oc-site-header__brand" href="#"><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9670;</span>Company 1</a>
@@ -151,7 +151,7 @@ class SiteHeader extends Component
   </div>
 </div>
 <oc-code lang="html">&lt;!-- The header folds at its own width: here in a column of 24rem, also on a wide screen. --&gt;
-&lt;div style="inline-size: 24rem; max-inline-size: 100%"&gt;
+&lt;div class="inline-size-sm max-inline-full"&gt;
 &lt;header class="oc-site-header oc-site-header--container"&gt;
   &lt;div class="oc-container oc-site-header__inner"&gt;
     &lt;a class="oc-site-header__brand" href="#"&gt;&lt;span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true"&gt;&amp;#9670;&lt;/span&gt;Company 1&lt;/a&gt;
@@ -208,7 +208,7 @@ class SiteHeaderContainer extends Component
 }
 
 {{-- resources/views/livewire/site-header-container.blade.php --}}
-&lt;div style="inline-size: 24rem; max-inline-size: 100%"&gt;
+&lt;div class="inline-size-sm max-inline-full"&gt;
     &lt;x-oc::block.site-header class="oc-site-header--container"&gt;
         &lt;x-slot:brand&gt;&lt;span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true"&gt;&amp;#9670;&lt;/span&gt;Company 1&lt;/x-slot:brand&gt;
         &lt;x-slot:nav&gt;
@@ -818,8 +818,8 @@ class SiteHeaderFloating extends Component
           <h3 class="oc-section-content__title mt-2" id="demo-glass">Glass over a photo <span class="oc-badge-version">v0.12.6</span></h3>
           <p class="oc-section-content__desc"><code>--glass</code>: a see-through pill with blur and a light edge, over a hero photo. For a liquid glass menu bar see the <a href="../components/glass.html">Glass component</a>.</p>
           <oc-demo title="Site header - glass over a photo" size="tall">
-            <div class="oc-block-stage" style="min-block-size: 20rem">
-<img class="absolute inset-0 w-full h-full" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" style="object-fit: cover" loading="lazy">
+            <div class="oc-block-stage min-block-size-80">
+<img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy">
 <header class="oc-site-header oc-site-header--glass oc-site-header--container">
   <div class="oc-container oc-site-header__inner">
     <a class="oc-site-header__brand" href="#"><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9670;</span>Company 1</a>
@@ -838,8 +838,8 @@ class SiteHeaderFloating extends Component
 
 export function Example() {
   return (
-    &lt;div className="oc-block-stage" style={{ minBlockSize: "20rem" }}&gt;
-      &lt;img className="absolute inset-0 w-full h-full" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" style={{ objectFit: "cover" }} loading="lazy" /&gt;
+    &lt;div className="oc-block-stage min-block-size-80"&gt;
+      &lt;img className="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy" /&gt;
       &lt;BlockSiteHeader
         container
         variant="glass"
@@ -867,16 +867,16 @@ const links = [
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div class="oc-block-stage" style="min-block-size: 20rem"&gt;
-    &lt;img class="absolute inset-0 w-full h-full" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" style="object-fit: cover" loading="lazy"&gt;
+  &lt;div class="oc-block-stage min-block-size-80"&gt;
+    &lt;img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy"&gt;
     &lt;OcBlockSiteHeader container variant="glass" :items="links"&gt;
       &lt;template #brand&gt;&lt;span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true"&gt;&amp;#9670;&lt;/span&gt;Company 1&lt;/template&gt;
       &lt;template #actions&gt;&lt;OcButton size="sm" href="#"&gt;Get started&lt;/OcButton&gt;&lt;/template&gt;
     &lt;/OcBlockSiteHeader&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;div class="oc-block-stage" style="min-block-size: 20rem"&gt;
-    &lt;img class="absolute inset-0 w-full h-full" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" style="object-fit: cover" loading="lazy"&gt;
+<oc-code lang="blade">&lt;div class="oc-block-stage min-block-size-80"&gt;
+    &lt;img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy"&gt;
     &lt;x-oc::block.site-header class="oc-site-header--container" variant="glass" nav-id="site-nav-glass"&gt;
         &lt;x-slot:brand&gt;&lt;span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true"&gt;&amp;#9670;&lt;/span&gt;Company 1&lt;/x-slot:brand&gt;
         &lt;x-slot:nav&gt;
@@ -919,8 +919,8 @@ class SiteHeaderGlassOverAPhoto extends Component
 
 {{-- resources/views/livewire/site-header-glass-over-a-photo.blade.php --}}
 &lt;div&gt;
-    &lt;div class="oc-block-stage" style="min-block-size: 20rem"&gt;
-        &lt;img class="absolute inset-0 w-full h-full" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" style="object-fit: cover" loading="lazy"&gt;
+    &lt;div class="oc-block-stage min-block-size-80"&gt;
+        &lt;img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy"&gt;
         &lt;x-oc::block.site-header class="oc-site-header--container" variant="glass" nav-id="site-nav-glass"&gt;
             &lt;x-slot:brand&gt;&lt;span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true"&gt;&amp;#9670;&lt;/span&gt;Company 1&lt;/x-slot:brand&gt;
             &lt;x-slot:nav&gt;
