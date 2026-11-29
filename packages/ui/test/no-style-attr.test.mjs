@@ -344,6 +344,9 @@ export const STYLE_FREE = [
   "packages/ui/snippets/table-compact.html",
   "packages/ui/snippets/terminal-log.html",
   "packages/ui/snippets/tint-card.html",
+  "packages/ui/snippets/titlebar.html",
+  "packages/ui/snippets/tree.html",
+  "packages/ui/snippets/webicon.html",
 ];
 
 export { DATA_PROPS, EMAIL_MARKUP } from "./style-data.mjs";
