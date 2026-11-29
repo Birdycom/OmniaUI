@@ -69,7 +69,7 @@
 function LineForm({ id, compact }: { id: string; compact?: boolean }) {
   // .oc-density-compact on a parent makes every control inside 2rem high instead of 2.5rem
   return (
-    &lt;form className={compact ? "oc-density-compact" : undefined} style={{ display: "grid", gap: "0.75rem" }}&gt;
+    &lt;form className={compact ? "oc-density-compact gap-0.7 grid" : "gap-0.7 grid"}&gt;
       &lt;FormField label="Description"&gt;&lt;Input id={`${id}-desc`} defaultValue="Article 1" /&gt;&lt;/FormField&gt;
       &lt;div className="gap-0.7 grid grid-cols-1fr-1fr"&gt;
         &lt;FormField label="Quantity"&gt;&lt;Input id={`${id}-qty`} defaultValue="2" /&gt;&lt;/FormField&gt;
@@ -116,7 +116,7 @@ const forms = [
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- .oc-density-compact on a parent makes every control inside 2rem high instead of 2.5rem --}}
 @foreach (['d' =&gt; false, 'oc-density-compact' =&gt; true] as $id =&gt; $compact)
-    &lt;form @class(['oc-density-compact' =&gt; $compact]) style="display:grid;gap:0.75rem"&gt;
+    &lt;form @class(['gap-0.7 grid', 'oc-density-compact' =&gt; $compact])&gt;
         &lt;x-oc::form-field label="Description" :for="$id.'-desc'"&gt;&lt;x-oc::input :id="$id.'-desc'" value="Article 1" /&gt;&lt;/x-oc::form-field&gt;
         &lt;div class="gap-0.7 grid grid-cols-1fr-1fr"&gt;
             &lt;x-oc::form-field label="Quantity" :for="$id.'-qty'"&gt;&lt;x-oc::input :id="$id.'-qty'" value="2" /&gt;&lt;/x-oc::form-field&gt;
@@ -161,7 +161,7 @@ class InvoiceLine extends Component
 
 {{-- resources/views/livewire/invoice-line.blade.php --}}
 {{-- &lt;livewire:invoice-line /&gt; or &lt;livewire:invoice-line compact /&gt; --}}
-&lt;form wire:submit="save" @class(['oc-density-compact' =&gt; $compact]) style="display:grid;gap:0.75rem"&gt;
+&lt;form wire:submit="save" @class(['gap-0.7 grid', 'oc-density-compact' =&gt; $compact])&gt;
     &lt;x-oc::form-field label="Description" for="line-desc" name="description"&gt;&lt;x-oc::wire.input id="line-desc" model="description" /&gt;&lt;/x-oc::form-field&gt;
     &lt;div class="gap-0.7 grid grid-cols-1fr-1fr"&gt;
         &lt;x-oc::form-field label="Quantity" for="line-qty" name="quantity"&gt;&lt;x-oc::wire.input id="line-qty" model="quantity" /&gt;&lt;/x-oc::form-field&gt;

@@ -90,10 +90,11 @@ class ScreenSizes extends Component
 {
     public string $page = '/samples/company-1.html';
 
-    /** @var list&lt;array{width: int, height: int, title: string}&gt; */
+    /** flex-grow = width / height (1680 / 1050 = 1.6): every frame in the row gets the same height.
+     *  @var list&lt;array{width: int, height: int, grow: string, title: string}&gt; */
     public array $sizes = [
-        ['width' =&gt; 1680, 'height' =&gt; 1050, 'title' =&gt; 'Company 1, wide screen'],
-        ['width' =&gt; 768, 'height' =&gt; 1024, 'title' =&gt; 'Company 1, tablet'],
+        ['width' =&gt; 1680, 'height' =&gt; 1050, 'grow' =&gt; 'flex-1.6', 'title' =&gt; 'Company 1, wide screen'],
+        ['width' =&gt; 768, 'height' =&gt; 1024, 'grow' =&gt; 'flex-0.75', 'title' =&gt; 'Company 1, tablet'],
     ];
 
     public function render()
@@ -105,8 +106,7 @@ class ScreenSizes extends Component
 {{-- resources/views/livewire/screen-sizes.blade.php --}}
 &lt;div class="flex flex-wrap gap-1 w-full"&gt;
     @foreach ($sizes as $size)
-        {{-- flex-grow = width / height: every frame in the row gets the same height --}}
-        &lt;x-oc::live-frame static :width="$size['width']" :height="$size['height']" class="rounded-lg" style="flex: {{ $size['width'] / $size['height'] }} 1 0; min-inline-size: 10rem" :src="$page" :title="$size['title']" /&gt;
+        &lt;x-oc::live-frame static :width="$size['width']" :height="$size['height']" :class="'rounded-lg min-inline-size-40 '.$size['grow']" :src="$page" :title="$size['title']" /&gt;
     @endforeach
 &lt;/div&gt;</oc-code>
           </oc-demo>

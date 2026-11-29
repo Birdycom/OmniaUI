@@ -357,14 +357,14 @@ describe('0.17.0 W4 marketing blocks (vue)', () => {
     const w = mount(OcBlockShowcase, {
       props: {
         title: 'Websites',
-        cardMin: '20rem',
+        cardMin: '26rem',
         projects: [
           { href: '/p1', accent: 'green', pill: 'Website with CMS', name: 'Project 1', image: '/s.png', imageAlt: 'Shot' },
           { href: '/p2', tag: 'Custom website', name: 'Project 2' },
         ],
       },
     })
-    expect(w.find('.oc-card-grid').attributes('style')).toContain('--oc-card-min: 20rem')
+    expect(w.find('.oc-card-grid').attributes('style')).toContain('--oc-card-min: 26rem')
     const pills = w.findAll('.oc-pill')
     expect(pills.map((p) => p.text())).toEqual(['Website with CMS', 'Custom website'])
     expect(pills[0].classes()).toEqual(['oc-pill', 'oc-pill--accent', 'justify-self-start'])

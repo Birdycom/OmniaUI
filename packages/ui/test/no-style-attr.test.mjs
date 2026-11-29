@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { STYLE_ATTR, DATA_PROPS, EMAIL_MARKUP, isDataStyle, emailRanges, forbiddenStyles } from "./style-data.mjs";
+import { STYLE_ATTR, DATA_PROPS, PROP_SIZES, TOKEN_EXAMPLES, EMAIL_MARKUP, isDataStyle, emailRanges, forbiddenStyles, tokenExample } from "./style-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -356,6 +356,23 @@ export const STYLE_FREE = [
   "packages/blocks/blocks/profile-header.html",
   "packages/blocks/blocks/route-progress.html",
   "packages/blocks/blocks/showcase.html",
+  "apps/site/src/content/ui/blocks/charts.html",
+  "apps/site/src/content/ui/components/badge.html",
+  "apps/site/src/content/ui/components/barcode.html",
+  "apps/site/src/content/ui/components/code.html",
+  "apps/site/src/content/ui/components/data-table.html",
+  "apps/site/src/content/ui/components/form-density.html",
+  "apps/site/src/content/ui/components/live-frame.html",
+  "apps/site/src/content/ui/components/mode-badge.html",
+  "apps/site/src/content/ui/components/module-color.html",
+  "apps/site/src/content/ui/components/paper.html",
+  "apps/site/src/content/ui/components/scrim.html",
+  "apps/site/src/content/ui/components/scroll-area.html",
+  "apps/site/src/content/ui/components/sidebar.html",
+  "apps/site/src/content/ui/components/theming.html",
+  "packages/ui/snippets/aspect-ratio.html",
+  "packages/ui/snippets/image-zoom.html",
+  "packages/ui/snippets/step-list.html",
 ];
 
 export { DATA_PROPS, EMAIL_MARKUP } from "./style-data.mjs";
@@ -381,6 +398,38 @@ test("only data custom properties may stay, in every syntax; layout custom prope
   for (const f of allowed) assert.equal(isDataStyle(f, f.search(STYLE_ATTR)), true, f);
   for (const f of denied) assert.equal(isDataStyle(f, f.search(STYLE_ATTR)), false, f);
   assert.ok(!DATA_PROPS.has("--eg-min") && !DATA_PROPS.has("--oc-card-gap"), "layout properties are not data");
+});
+
+test("0.18.0 round 4: chart / status colors, script positions and the CSS docs data are data; decoration and frame sizes are not", () => {
+  for (const k of ["--oc-chart-color", "--oc-badge-status", "--oc-spot-x", "--oc-countdown-left", "--c", "--p", "--at", "--tone", "--gr-rot", "--mix-a"]) assert.ok(DATA_PROPS.has(k), k);
+  for (const k of ["--fx-c", "--sz-c", "--ps-c", "--fx-rw", "--eg-h", "--sz-min", "--oc-shadow-color", "--oc-glass-tint", "--va-accent", "--cols"]) assert.ok(!DATA_PROPS.has(k), k);
+  assert.equal(isDataStyle('<li style="--oc-chart-color: var(--oc-chart-3)">', 4), true);
+  assert.equal(isDataStyle('<div style="--fx-c: var(--color-teal-70)">', 5), false);
+});
+
+test("a size that comes in from a prop may be a custom property; the same size as a fixed value may not", () => {
+  const allowed = ['<div style="--oc-card-min: {{ $cardMin }};">', "<div :style=\"{ '--oc-card-min': cardMin }\">", '<div style={{ "--oc-card-min": cardMin } as CSSProperties}>',
+    "<div style={{ '--oc-block-sb-height': `${h}rem` }}>", '<div style="--oc-block-sb-height: {{ $height }}">'];
+  const denied = ['<div style="--oc-card-min: 15rem">', '<div style={{ "--oc-card-min": "15rem" }}>', "<div :style=\"{ '--oc-card-min': '15rem' }\">",
+    '<div style="--oc-card-min: {{ $min }}rem">', '<div style="--eg-min: {{ $min }}">', '<div style={{ "--oc-card-min": 15 }}>'];
+  for (const f of allowed) assert.equal(isDataStyle(f, f.search(STYLE_ATTR)), true, f);
+  for (const f of denied) assert.equal(isDataStyle(f, f.search(STYLE_ATTR)), false, f);
+  assert.ok(PROP_SIZES.has("--oc-card-min") && !PROP_SIZES.has("--eg-min"));
+});
+
+test("token examples: only in their own file, only in a code tab, only their tokens, exactly as often as listed", () => {
+  const e = TOKEN_EXAMPLES.find((x) => x.file.endsWith("components/theming.html"));
+  assert.ok(e, "theming.html is a token example");
+  const code = '<oc-code lang="vue">&lt;OcCard style="--oc-primary: red; --oc-radius: 1rem"&gt;&lt;/OcCard&gt;</oc-code>';
+  const at = code.search(STYLE_ATTR);
+  assert.ok(tokenExample(e.file, code, at), "a code tab of the page, tokens only");
+  assert.equal(tokenExample("apps/site/src/content/ui/components/button.html", code, at), null, "another file: not exempt");
+  const live = '<div class="oc-card" style="--oc-primary: red">';
+  assert.equal(tokenExample(e.file, live, live.search(STYLE_ATTR)), null, "live markup: not exempt");
+  const mixed = '<oc-code lang="html">&lt;div style="--oc-primary: red; gap: 1rem"&gt;</oc-code>';
+  assert.equal(tokenExample(e.file, mixed, mixed.search(STYLE_ATTR)), null, "a layout declaration next to the tokens: not exempt");
+  assert.throws(() => forbiddenStyles(e.file, code), /token examples instead of/, "a count that is off fails");
+  for (const x of TOKEN_EXAMPLES.filter((t) => fs.existsSync(path.join(root, t.file)))) assert.deepEqual(forbiddenStyles(x.file, fs.readFileSync(path.join(root, x.file), "utf8")), [], x.file);
 });
 
 test("the e-mail markup keeps its inline styles, nothing else is exempt", () => {

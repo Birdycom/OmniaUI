@@ -404,9 +404,9 @@ describe("0.17.0 W4 route blocks (React)", () => {
 describe("0.17.0 W4 marketing blocks", () => {
   it("showcase: pill sits at the start like the snippet, cardMin sets the grid width", () => {
     const { container } = render(
-      <BlockShowcase eyebrow="Work" title="Websites" cardMin="20rem" projects={[{ href: "/p1", accent: "green", pill: "Website with CMS", name: "Project 1", image: "/s.png", imageAlt: "Shot" }]} />,
+      <BlockShowcase eyebrow="Work" title="Websites" cardMin="26rem" projects={[{ href: "/p1", accent: "green", pill: "Website with CMS", name: "Project 1", image: "/s.png", imageAlt: "Shot" }]} />,
     );
-    expect(container.querySelector(".oc-card-grid")!.getAttribute("style")).toContain("--oc-card-min: 20rem");
+    expect(container.querySelector(".oc-card-grid")!.getAttribute("style")).toContain("--oc-card-min: 26rem");
     expect(container.querySelector(".oc-pill")!.className).toBe("oc-pill oc-pill--accent justify-self-start");
     expect(container.querySelector("img")!.getAttribute("alt")).toBe("Shot");
   });

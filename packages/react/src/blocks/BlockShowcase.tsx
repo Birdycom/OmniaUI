@@ -21,13 +21,13 @@ export interface BlockShowcaseProps extends Omit<HTMLAttributes<HTMLElement>, "t
   /** Display title; wrap a word in `<span className="oc-text-gradient">`. */
   title: ReactNode;
   projects: ShowcaseProject[];
-  /** Minimum card width (`--oc-card-min`, default 26rem). */
+  /** Minimum card width (default 20rem, as in the snippet: `.oc-card-grid--min-20`; another value sets `--oc-card-min`). */
   cardMin?: string;
 }
 
 /** Portfolio grid: project cards with a browser frame around the screenshot. */
 export const BlockShowcase = forwardRef<HTMLElement, BlockShowcaseProps>(function BlockShowcase(
-  { eyebrow, title, projects, cardMin = "26rem", className, ...rest },
+  { eyebrow, title, projects, cardMin = "20rem", className, ...rest },
   ref,
 ) {
   return (
@@ -35,7 +35,7 @@ export const BlockShowcase = forwardRef<HTMLElement, BlockShowcaseProps>(functio
       <div className="oc-container">
         {eyebrow != null && <p className="oc-eyebrow">{eyebrow}</p>}
         <h2 className="oc-display oc-display--md">{title}</h2>
-        <div className="oc-card-grid" style={{ "--oc-card-min": cardMin } as CSSProperties}>
+        <div className={cx("oc-card-grid", cardMin === "20rem" && "oc-card-grid--min-20")} style={cardMin === "20rem" ? undefined : ({ "--oc-card-min": cardMin } as CSSProperties)}>
           {projects.map((p, i) => (
             <a className={cx("oc-product-card", p.accent && `oc-accent--${p.accent}`, "p-0 overflow-hidden")} href={p.href} key={i}>
               <span className="oc-browser-frame m-1">

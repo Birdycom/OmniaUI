@@ -34,7 +34,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=bf5d2fd2ca"><link rel="stylesheet" href="/css/oc-components.css?v=957aa68ca1"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=700e13dcc1"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=b484499593"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=4a4d6bc078"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=b3a5f70507"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=52e41ea1f4"><link rel="stylesheet" href="/css/oc-components.css?v=af82fa0bad"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=b484499593"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=4a4d6bc078"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=7046afb29a"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -268,10 +268,11 @@
 {
     <span class="hl-keyword">public</span> <span class="hl-keyword">string</span> <span class="hl-variable">$page</span> = <span class="hl-string">'/samples/company-1.html'</span>;
 
-    <span class="hl-comment">/** @var list&lt;array{width: int, height: int, title: string}&gt; */</span>
+    <span class="hl-comment">/** flex-grow = width / height (1680 / 1050 = 1.6): every frame in the row gets the same height.
+     *  @var list&lt;array{width: int, height: int, grow: string, title: string}&gt; */</span>
     <span class="hl-keyword">public</span> <span class="hl-keyword">array</span> <span class="hl-variable">$sizes</span> = [
-        [<span class="hl-string">'width'</span> =&gt; <span class="hl-number">1680</span>, <span class="hl-string">'height'</span> =&gt; <span class="hl-number">1050</span>, <span class="hl-string">'title'</span> =&gt; <span class="hl-string">'Company 1, wide screen'</span>],
-        [<span class="hl-string">'width'</span> =&gt; <span class="hl-number">768</span>, <span class="hl-string">'height'</span> =&gt; <span class="hl-number">1024</span>, <span class="hl-string">'title'</span> =&gt; <span class="hl-string">'Company 1, tablet'</span>],
+        [<span class="hl-string">'width'</span> =&gt; <span class="hl-number">1680</span>, <span class="hl-string">'height'</span> =&gt; <span class="hl-number">1050</span>, <span class="hl-string">'grow'</span> =&gt; <span class="hl-string">'flex-1.6'</span>, <span class="hl-string">'title'</span> =&gt; <span class="hl-string">'Company 1, wide screen'</span>],
+        [<span class="hl-string">'width'</span> =&gt; <span class="hl-number">768</span>, <span class="hl-string">'height'</span> =&gt; <span class="hl-number">1024</span>, <span class="hl-string">'grow'</span> =&gt; <span class="hl-string">'flex-0.75'</span>, <span class="hl-string">'title'</span> =&gt; <span class="hl-string">'Company 1, tablet'</span>],
     ];
 
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">render</span>()
@@ -283,8 +284,7 @@
 <span class="hl-comment">{{-- resources/views/livewire/screen-sizes.blade.php --}}</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"flex flex-wrap gap-1 w-full"</span><span class="hl-tag">&gt;</span>
     <span class="hl-keyword">@foreach</span> (<span class="hl-variable">$sizes</span> <span class="hl-keyword">as</span> <span class="hl-variable">$size</span>)
-        <span class="hl-comment">{{-- flex-grow = width / height: every frame in the row gets the same height --}}</span>
-        <span class="hl-tag">&lt;x-oc::live-frame</span> <span class="hl-attr">static</span> <span class="hl-attr">:width</span>=<span class="hl-string">"$size['width']"</span> <span class="hl-attr">:height</span>=<span class="hl-string">"$size['height']"</span> <span class="hl-attr">class</span>=<span class="hl-string">"rounded-lg"</span> <span class="hl-attr">style</span>=<span class="hl-string">"flex: {{ $size['width'] / $size['height'] }} 1 0; min-inline-size: 10rem"</span> <span class="hl-attr">:src</span>=<span class="hl-string">"$page"</span> <span class="hl-attr">:title</span>=<span class="hl-string">"$size['title']"</span> <span class="hl-tag">/&gt;</span>
+        <span class="hl-tag">&lt;x-oc::live-frame</span> <span class="hl-attr">static</span> <span class="hl-attr">:width</span>=<span class="hl-string">"$size['width']"</span> <span class="hl-attr">:height</span>=<span class="hl-string">"$size['height']"</span> <span class="hl-attr">:class</span>=<span class="hl-string">"'rounded-lg min-inline-size-40 '.$size['grow']"</span> <span class="hl-attr">:src</span>=<span class="hl-string">"$page"</span> <span class="hl-attr">:title</span>=<span class="hl-string">"$size['title']"</span> <span class="hl-tag">/&gt;</span>
     <span class="hl-keyword">@endforeach</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 

@@ -20,7 +20,7 @@
       <div class="gap-0.5 flex"><button type="button" class="oc-btn">Save</button><button type="button" class="oc-btn oc-btn--outline">Cancel</button></div>
     </div>
   </div>
-  <div class="oc-card oc-card--sm" style="--oc-primary: light-dark(var(--color-purple-40), var(--color-purple-10)); --oc-ring: var(--oc-primary); --oc-radius: 1rem">
+  <div class="oc-card oc-card--sm oc-demo-tokens--brand">
     <div class="oc-card-header"><h3 class="oc-card-title">Custom tokens</h3></div>
     <div class="oc-card-content gap-0.7 grid">
       <input class="oc-input" placeholder="Search">
@@ -31,18 +31,21 @@
 <oc-code lang="tsx">import type { CSSProperties } from "react";
 
 // Tokens are CSS custom properties: set them on any container and everything inside follows
-const custom = { "--oc-primary": "light-dark(var(--color-purple-40), var(--color-purple-10))", "--oc-ring": "var(--oc-primary)", "--oc-radius": "1rem" } as CSSProperties;
-
 &lt;div className="gap-1 grid inline-size-full grid-cols-fit-56"&gt;
-  {[{ title: "Default tokens", style: undefined }, { title: "Custom tokens", style: custom }].map((card) =&gt; (
-    &lt;Card key={card.title} className="oc-card--sm" style={card.style}&gt;
-      &lt;CardHeader&gt;&lt;CardTitle&gt;{card.title}&lt;/CardTitle&gt;&lt;/CardHeader&gt;
-      &lt;CardContent className="gap-0.7 grid"&gt;
-        &lt;Input placeholder="Search" /&gt;
-        &lt;div className="gap-0.5 flex"&gt;&lt;Button&gt;Save&lt;/Button&gt;&lt;Button variant="outline"&gt;Cancel&lt;/Button&gt;&lt;/div&gt;
-      &lt;/CardContent&gt;
-    &lt;/Card&gt;
-  ))}
+  &lt;Card className="oc-card--sm"&gt;
+    &lt;CardHeader&gt;&lt;CardTitle&gt;Default tokens&lt;/CardTitle&gt;&lt;/CardHeader&gt;
+    &lt;CardContent className="gap-0.7 grid"&gt;
+      &lt;Input placeholder="Search" /&gt;
+      &lt;div className="gap-0.5 flex"&gt;&lt;Button&gt;Save&lt;/Button&gt;&lt;Button variant="outline"&gt;Cancel&lt;/Button&gt;&lt;/div&gt;
+    &lt;/CardContent&gt;
+  &lt;/Card&gt;
+  &lt;Card className="oc-card--sm" style={{ "--oc-primary": "light-dark(var(--color-purple-40), var(--color-purple-10))", "--oc-ring": "var(--oc-primary)", "--oc-radius": "1rem" } as CSSProperties}&gt;
+    &lt;CardHeader&gt;&lt;CardTitle&gt;Custom tokens&lt;/CardTitle&gt;&lt;/CardHeader&gt;
+    &lt;CardContent className="gap-0.7 grid"&gt;
+      &lt;Input placeholder="Search" /&gt;
+      &lt;div className="gap-0.5 flex"&gt;&lt;Button&gt;Save&lt;/Button&gt;&lt;Button variant="outline"&gt;Cancel&lt;/Button&gt;&lt;/div&gt;
+    &lt;/CardContent&gt;
+  &lt;/Card&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="vue">&lt;div class="gap-1 grid inline-size-full grid-cols-fit-56"&gt;
   &lt;OcCard size="sm" title="Default tokens"&gt;
