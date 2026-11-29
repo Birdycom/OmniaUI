@@ -46,7 +46,7 @@ defineEmits<{ submit: [event: SubmitEvent] }>()
         <div class="oc-block-authsplit-fields">
           <slot />
           <div v-if="$slots.row" class="oc-block-authsplit-row"><slot name="row" /></div>
-          <slot name="submit"><button class="oc-btn" type="submit" style="width: 100%">{{ submitLabel }}</button></slot>
+          <slot name="submit"><button class="oc-btn w-full" type="submit">{{ submitLabel }}</button></slot>
         </div>
         <slot name="footer" />
       </form>

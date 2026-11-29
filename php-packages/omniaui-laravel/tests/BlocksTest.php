@@ -40,6 +40,33 @@ class BlocksTest extends TestCase
         $this->assertStringContainsString('<aside class="oc-sidebar "', $html);
     }
 
+    /** 0.18.0 regression: the snippet's demo class .oc-block-shell--h-30 must not fix the height of the component. */
+    public function test_app_shell_height_is_only_set_by_the_prop(): void
+    {
+        $plain = $this->render('<x-oc::block.app-shell />');
+        $this->assertStringContainsString('<div class="oc-block-shell">', $plain);
+        $this->assertStringNotContainsString('oc-block-shell--h-', $plain);
+
+        $custom = $this->render('<x-oc::block.app-shell height="42rem" />');
+        $this->assertStringContainsString('<div class="oc-block-shell" style="--oc-block-shell-height: 42rem">', $custom);
+    }
+
+    /** 0.18.0 regression: showcase / hero-code keep their props next to the snippet's modifier classes. */
+    public function test_showcase_card_min_and_hero_code_tiles_stay_adjustable(): void
+    {
+        $this->assertStringContainsString('<div class="oc-card-grid oc-card-grid--min-20">', $this->render('<x-oc::block.showcase />'));
+        $custom = $this->render('<x-oc::block.showcase card-min="14rem" />');
+        $this->assertStringContainsString('<div class="oc-card-grid" style="--oc-card-min: 14rem;">', $custom);
+        $this->assertStringNotContainsString('oc-card-grid--min-20', $custom);
+
+        $hero = $this->render('<x-oc::block.hero-code />');
+        $this->assertStringContainsString('absolute oc-block-hero-tile--2"', $hero);
+        $tiles = [['glyph' => 'A', 'accent' => 'cyan', 'class' => 'oc-block-hero-tile--3'], ['glyph' => 'B', 'accent' => 'green', 'style' => 'inset: 0']];
+        $own = $this->render('<x-oc::block.hero-code :tiles="$tiles" />', ['tiles' => $tiles]);
+        $this->assertStringContainsString('oc-accent--cyan absolute oc-block-hero-tile--3" aria-hidden="true">A</span>', $own);
+        $this->assertStringContainsString('oc-accent--green absolute" style="inset: 0" aria-hidden="true">B</span>', $own);
+    }
+
     public function test_app_shell_sidebar_slot_replaces_the_default_sidebar(): void
     {
         $html = $this->render('<x-oc::block.app-shell><x-slot:sidebar><nav id="mine"></nav></x-slot:sidebar></x-oc::block.app-shell>');
@@ -109,7 +136,8 @@ class BlocksTest extends TestCase
     {
         $snippet = file_get_contents(dirname(__DIR__, 3)."/packages/blocks/blocks/{$name}.html");
         $snippet = preg_replace('/^<!--.*?-->/s', '', $snippet);
-        $snippet = str_replace(' style="--oc-block-shell-height: 30rem"', '', $snippet);
+        // app-shell: the snippet's 30rem demo frame (0.18.0 the class .oc-block-shell--h-30) is the height prop in the component
+        $snippet = str_replace(['class="oc-block-shell oc-block-shell--h-30"', ' style="--oc-block-shell-height: 30rem"'], ['class="oc-block-shell"', ''], $snippet);
 
         // 0.17.0: blocks print icons with <x-oc::webicon> (inline SVG); the snippet keeps <iconify-icon>. Both become [icon:name|label].
         $icons = fn (string $html): string => preg_replace_callback(

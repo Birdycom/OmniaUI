@@ -60,7 +60,7 @@
     <div class="oc-progress" role="progressbar" aria-label="Steps done" aria-valuenow="{{ $done }}" aria-valuemin="0" aria-valuemax="{{ $total }}"><div class="oc-progress-bar" style="width: {{ $pct }}%"></div></div>
     @else
     <div class="oc-block-route-progress-bar-label"><span>3 of 6 steps done</span><span>50%</span></div>
-    <div class="oc-progress" role="progressbar" aria-label="Steps done" aria-valuenow="3" aria-valuemin="0" aria-valuemax="6"><div class="oc-progress-bar" style="width: 50%"></div></div>
+    <div class="oc-progress" role="progressbar" aria-label="Steps done" aria-valuenow="3" aria-valuemin="0" aria-valuemax="6"><div class="oc-progress-bar" style="--oc-progress-value: 50%"></div></div>
     @endif
   </div>
   @if ($next === false)

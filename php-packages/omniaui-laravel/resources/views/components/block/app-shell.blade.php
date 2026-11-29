@@ -1,6 +1,7 @@
 {{-- OmniaUI block: app-shell - Application layout: sidebar, header bar, breadcrumb strip and scrolling content. Needs @birdycom/omniaui-blocks + @birdycom/omniaui CSS.
      Class API (modifiers are extra classes / attributes on the same element):
-       .oc-block-shell: Grid root. Height via --oc-block-shell-height (default 100dvh).
+       .oc-block-shell: Grid root. Height via --oc-block-shell-height (default 100dvh). Modifiers: --h-30 (the 30rem demo frame
+         below; leave it off for a full-height app), --h-auto. The Blade / React / Vue height prop sets the custom property.
        .oc-block-shell-toggle: Hidden checkbox (label for it in the header bar): wide = fold to icons, narrow/small screen = sidebar as overlay
        .oc-sidebar: Sidebar component (first grid child)
        .oc-block-shell-main: Column holding the header bar, breadcrumbs and content
@@ -12,7 +13,7 @@
      Blade slots (each falls back to the snippet content when empty): sidebar, header, breadcrumbs, default.
 --}}
 @props(['height' => null, 'toggleId' => 'oc-shell-toggle', 'sidebar' => null, 'header' => null, 'breadcrumbs' => null])
-<div {{ $attributes->merge(['class' => 'oc-block-shell oc-block-shell--h-30', 'style' => $height ? '--oc-block-shell-height: '.$height : null]) }}>
+<div {{ $attributes->merge(['class' => 'oc-block-shell', 'style' => $height ? '--oc-block-shell-height: '.$height : null]) }}>
   <input class="oc-block-shell-toggle" type="checkbox" id="{{ $toggleId }}" aria-label="Collapse sidebar">
   @if (isset($sidebar) && trim((string) $sidebar) !== '')
       {{ $sidebar }}

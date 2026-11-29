@@ -1,7 +1,7 @@
 {{-- OmniaUI block: showcase — Portfolio grid: project cards with a browser frame around the screenshot. Needs @birdycom/omniaui.
      File: packages/blocks/blocks/showcase.html | Map: section -> container -> eyebrow, title -> .oc-card-grid of browser-framed .oc-product-card links
      Blade: <x-oc::block.showcase> - attributes merge onto the root element. Written by hand (array props).
-     Props (same names as BlockShowcase in React): eyebrow, title, projects, card-min (default 20rem, as in the snippet).
+     Props (same names as BlockShowcase in React): eyebrow, title, projects, card-min (default 20rem, as in the snippet: .oc-card-grid--min-20; another value sets --oc-card-min).
        projects: list of ['href', 'accent', 'background' (CSS background), 'image', 'imageAlt', 'pill' (or 'tag'), 'name', 'summary', 'more'].
        Left out (null), eyebrow, title and projects show the snippet content; :eyebrow="false" hides the eyebrow.
      Blade slots: title (HTML title, e.g. with a .oc-text-gradient word), default (replaces the whole inside of the section).
@@ -17,7 +17,12 @@
     <p class="oc-eyebrow">@if ($filled($eyebrow)){{ $eyebrow }}@else Work @endif</p>
     @endif
     <h2 class="oc-display oc-display--md">@if ($filled($title)){{ $title }}@else Websites made to measure. Different for every client. @endif</h2>
+    {{-- 0.18.0: the default 20rem is the snippet's modifier class; any other card-min stays a custom property. --}}
+    @if ((string) $cardMin === '20rem')
+    <div class="oc-card-grid oc-card-grid--min-20">
+    @else
     <div class="oc-card-grid" style="--oc-card-min: {{ $cardMin }};">
+    @endif
       @if (is_array($projects))
       @foreach ($projects as $project)
       <a @class(['oc-product-card', 'oc-accent--'.($project['accent'] ?? '') => ! empty($project['accent']), 'p-0 overflow-hidden']) href="{{ $project['href'] ?? '#' }}">

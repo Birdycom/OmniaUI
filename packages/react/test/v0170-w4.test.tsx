@@ -418,6 +418,14 @@ describe("0.17.0 W4 marketing blocks", () => {
     const plain = render(<BlockHeroCode title="T" code="x" />);
     expect(plain.container.querySelector(".oc-code-window")!.className).toBe("oc-code-window");
     expect(plain.container.querySelectorAll(".oc-icon-tile--float").length).toBe(3);
+    // 0.18.0: default tiles use the snippet's position classes (no inline style); own tiles take a class and/or style
+    const first = plain.container.querySelector(".oc-icon-tile--float")!;
+    expect(first.className).toBe("oc-icon-tile oc-icon-tile--float oc-accent--green absolute oc-block-hero-tile--1");
+    expect(first.getAttribute("style")).toBeNull();
+    const own = render(<BlockHeroCode title="T" code="x" tiles={[{ glyph: "A", accent: "cyan", className: "oc-block-hero-tile--3" }, { glyph: "B", accent: "green", style: { inset: "0px" } }]} />);
+    const ownTiles = own.container.querySelectorAll(".oc-icon-tile--float");
+    expect(ownTiles[0].className).toContain("oc-block-hero-tile--3");
+    expect(ownTiles[1].getAttribute("style")).toContain("inset: 0px");
   });
 
   it("product-grid: icon as glyph or webicon name", () => {

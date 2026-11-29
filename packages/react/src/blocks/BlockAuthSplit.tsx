@@ -86,7 +86,7 @@ export const BlockAuthSplit = forwardRef<HTMLDivElement, BlockAuthSplitProps>(fu
               <label><input className="oc-checkbox" type="checkbox" name="remember" /> {rememberLabel}</label>
               <a className="oc-link" href={forgotHref}>{forgotLabel}</a>
             </div>
-            <button className="oc-btn" type="submit" style={{ width: "100%" }}>{submitLabel}</button>
+            <button className="oc-btn w-full" type="submit">{submitLabel}</button>
           </div>
         </form>
       </div>

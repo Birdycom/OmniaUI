@@ -6,13 +6,17 @@ import { cx } from "../utils";
 export interface HeroTile {
   glyph: ReactNode;
   accent: string;
-  style: CSSProperties;
+  /** 0.18.0: position class, e.g. `oc-block-hero-tile--1` .. `--3` (the snippet positions). */
+  className?: string;
+  /** Own position (inset, animation-delay), next to or instead of `className`. */
+  style?: CSSProperties;
 }
 
+// 0.18.0: the default positions are the snippet's classes (.oc-block-hero-tile--1..3), no inline style.
 const DEFAULT_TILES: HeroTile[] = [
-  { glyph: "◆", accent: "green", style: { inset: "-0.5rem auto auto 8%" } },
-  { glyph: "◉", accent: "violet", style: { inset: "0 6% auto auto", animationDelay: "-2s" } },
-  { glyph: "▲", accent: "orange", style: { inset: "auto 10% -0.5rem auto", animationDelay: "-4s" } },
+  { glyph: "◆", accent: "green", className: "oc-block-hero-tile--1" },
+  { glyph: "◉", accent: "violet", className: "oc-block-hero-tile--2" },
+  { glyph: "▲", accent: "orange", className: "oc-block-hero-tile--3" },
 ];
 
 export interface BlockHeroCodeProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
@@ -28,7 +32,7 @@ export interface BlockHeroCodeProps extends Omit<HTMLAttributes<HTMLElement>, "t
   codeTitle?: ReactNode;
   /** Code shown in the window. */
   code: string;
-  /** Floating icon tiles (accent name from the accent palette + position style); `[]` for none. */
+  /** Floating icon tiles (accent name from the accent palette + position class or style); `[]` for none. */
   tiles?: HeroTile[];
   /** Dark code window (`oc-code-window--dark`, as in the snippet). */
   codeDark?: boolean;
@@ -51,7 +55,7 @@ export const BlockHeroCode = forwardRef<HTMLElement, BlockHeroCodeProps>(functio
         </div>
         <div className="relative p-2">
           {tiles.map((tile, i) => (
-            <span key={i} className={`oc-icon-tile oc-icon-tile--float oc-accent--${tile.accent} absolute`} style={tile.style} aria-hidden="true">
+            <span key={i} className={cx(`oc-icon-tile oc-icon-tile--float oc-accent--${tile.accent} absolute`, tile.className)} style={tile.style} aria-hidden="true">
               {tile.glyph}
             </span>
           ))}

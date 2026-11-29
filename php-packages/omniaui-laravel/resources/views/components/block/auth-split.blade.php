@@ -74,7 +74,7 @@
           <label><input class="oc-checkbox" type="checkbox" name="remember"> Remember me</label>
           <a class="oc-link" href="#">Forgot password?</a>
         </div>
-        <button class="oc-btn" type="submit" style="width:100%">Sign in</button>
+        <button class="oc-btn w-full" type="submit">Sign in</button>
           @endif
       </div>
     </form>

@@ -381,6 +381,12 @@ describe('0.17.0 W4 marketing blocks (vue)', () => {
     const plain = mount(OcBlockHeroCode, { props: { title: 'T', code: 'x' } })
     expect(plain.findAll('.oc-icon-tile--float').length).toBe(3)
     expect(plain.find('.oc-code-window').classes()).toEqual(['oc-code-window'])
+    // 0.18.0: default tiles use the snippet's position classes (no inline style); own tiles take a class too
+    const first = plain.find('.oc-icon-tile--float')
+    expect(first.classes()).toEqual(['oc-icon-tile', 'oc-icon-tile--float', 'oc-accent--green', 'absolute', 'oc-block-hero-tile--1'])
+    expect(first.attributes('style')).toBeUndefined()
+    const own = mount(OcBlockHeroCode, { props: { title: 'T', code: 'x', tiles: [{ glyph: 'A', accent: 'cyan', class: 'oc-block-hero-tile--3' }] } })
+    expect(own.find('.oc-icon-tile--float').classes()).toContain('oc-block-hero-tile--3')
   })
 
   it('product-grid: pill alias and webicon icon; no empty icon tile', () => {

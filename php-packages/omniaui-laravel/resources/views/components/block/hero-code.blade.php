@@ -3,7 +3,8 @@
      Blade: <x-oc::block.hero-code> - attributes merge onto the root element. Written by hand (array props).
      Props (same names as BlockHeroCode in React): eyebrow, title, lead, code-title, code, tiles, code-dark (default true, as in the snippet),
        heading-level (0.17.0: 1 default; 2 renders the title as an h2 with the same look).
-       tiles: list of ['glyph', 'accent', 'style' (CSS string)]; :tiles="[]" shows no tiles.
+       tiles: list of ['glyph', 'accent', 'class' (position, e.g. oc-block-hero-tile--1 .. --3 as in the snippet), 'style' (CSS string)];
+       :tiles="[]" shows no tiles.
        Left out (null), every prop shows the snippet content; :eyebrow="false" / :lead="false" hide that line.
      Blade slots: title, lead, actions (buttons), default (replaces the whole inside of the section).
 --}}
@@ -37,12 +38,12 @@
     <div class="relative p-2">
       @if (is_array($tiles))
       @foreach ($tiles as $tile)
-      <span class="oc-icon-tile oc-icon-tile--float oc-accent--{{ $tile['accent'] ?? 'green' }} absolute"@if (! empty($tile['style'])) style="{{ $tile['style'] }}"@endif aria-hidden="true">{{ $tile['glyph'] ?? '' }}</span>
+      <span class="oc-icon-tile oc-icon-tile--float oc-accent--{{ $tile['accent'] ?? 'green' }} absolute{{ ! empty($tile['class']) ? ' '.$tile['class'] : '' }}"@if (! empty($tile['style'])) style="{{ $tile['style'] }}"@endif aria-hidden="true">{{ $tile['glyph'] ?? '' }}</span>
       @endforeach
       @else
-      <span class="oc-icon-tile oc-icon-tile--float oc-accent--green absolute" style="inset: -0.5rem auto auto 8%;" aria-hidden="true">&#9670;</span>
-      <span class="oc-icon-tile oc-icon-tile--float oc-accent--violet absolute" style="inset: 0 6% auto auto; animation-delay: -2s;" aria-hidden="true">&#9673;</span>
-      <span class="oc-icon-tile oc-icon-tile--float oc-accent--orange absolute" style="inset: auto 10% -0.5rem auto; animation-delay: -4s;" aria-hidden="true">&#9650;</span>
+      <span class="oc-icon-tile oc-icon-tile--float oc-accent--green absolute oc-block-hero-tile--1" aria-hidden="true">&#9670;</span>
+      <span class="oc-icon-tile oc-icon-tile--float oc-accent--violet absolute oc-block-hero-tile--2" aria-hidden="true">&#9673;</span>
+      <span class="oc-icon-tile oc-icon-tile--float oc-accent--orange absolute oc-block-hero-tile--3" aria-hidden="true">&#9650;</span>
       @endif
       <div @class(['oc-code-window', 'oc-code-window--dark' => $codeDark])>
         <div class="oc-code-window__bar"><i></i><i></i><i></i>@if ($codeTitle !== false)<span class="oc-code-window__title">@if ($filled($codeTitle)){{ $codeTitle }}@else projects.php @endif</span>@endif</div>

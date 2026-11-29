@@ -29,6 +29,7 @@ const external = opts.config ? await import(pathToFileURL(path.resolve(opts.conf
  * gives that h1 a `heading-level` prop (1 default, 2 renders an h2 with the same classes).
  * `classExpr: "<php>"` appends a PHP string expression to the root class (conditional modifiers); `insertBefore: [[match, line]]` puts
  * a Blade line (same indent) before the first line containing `match` (optional parts that are not in the snippet).
+ * 0.18.0: `dropClass: [names]` leaves demo-only modifier classes off the root (a prop sets that value in the component).
  */
 // 0.17.0: the auth page blocks (login, signup, otp, forgot / reset password) share one config: a form prop for the form attributes
 // (action, method, wire:submit), heading-level, and title / text / fields / footer as named slots that also take a plain string
@@ -76,6 +77,9 @@ const CONFIG = external?.CONFIG ?? {
     // 0.17.0: toggle-id renames the collapse checkbox and the toggle label in the default header together.
     props: "'height' => null, 'toggleId' => 'oc-shell-toggle'",
     merge: { style: "$height ? '--oc-block-shell-height: '.$height : null" },
+    // 0.18.0: the snippet shows a 30rem demo frame (.oc-block-shell--h-30). The component keeps the 100dvh default without a
+    // height and only the height prop sets one (as React and Vue), so that demo class stays off the root.
+    dropClass: ["oc-block-shell--h-30"],
     replaceLine: [['id="oc-shell-toggle"', 'id="{{ $toggleId }}"'], ['for="oc-shell-toggle"', 'for="{{ $toggleId }}"']],
     slots: [
       { name: "sidebar", match: '<aside class="oc-sidebar' },
@@ -358,6 +362,8 @@ function build(name) {
   for (const m of om[2].matchAll(/([\w:-]+)(?:="([^"]*)")?/g)) attrs[m[1]] = m[2] ?? "";
   // app-shell drives height from a prop (cfg.merge.style). Every other block keeps a literal root style.
   const staticStyle = attrs.style;
+  // dropClass (0.18.0): demo-only classes of the snippet root that a prop replaces in the component.
+  if (cfg.dropClass && attrs.class != null) attrs.class = attrs.class.split(/\s+/).filter((c) => !cfg.dropClass.includes(c)).join(" ");
   delete attrs.style;
 
   const mergeEntries = [];

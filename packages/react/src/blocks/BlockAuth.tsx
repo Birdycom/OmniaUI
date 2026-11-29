@@ -39,11 +39,11 @@ export const BlockAuth = forwardRef<HTMLDivElement, BlockAuthProps>(function Blo
           <label className="oc-label" htmlFor={`${id}-password`}>Password</label>
           <input className="oc-input" id={`${id}-password`} name="password" type="password" />
         </div>
-        <button className="oc-btn" type="submit" style={{ width: "100%" }}>{submitLabel}</button>
+        <button className="oc-btn w-full" type="submit">{submitLabel}</button>
         {socialLabel != null && (
           <>
             <div className="oc-block-auth-divider">{dividerLabel}</div>
-            <button className="oc-btn oc-btn--outline" type="button" style={{ width: "100%" }} onClick={onSocial}>{socialLabel}</button>
+            <button className="oc-btn oc-btn--outline w-full" type="button" onClick={onSocial}>{socialLabel}</button>
           </>
         )}
       </form>
