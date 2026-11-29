@@ -77,7 +77,8 @@ function attrValue(src, at) {
 
 /** Keys of a JS object literal "{ '--x': 3, ... }" (null when it is not a plain literal with quoted keys). */
 function objectKeys(body) {
-  const t = body.trim();
+  // a TypeScript cast after the literal ({ "--oc-bar": "40%" } as CSSProperties) changes nothing at run time
+  const t = body.trim().replace(/\s+as\s+(?:React\.)?CSSProperties$/, "");
   if (!t.startsWith("{") || !t.endsWith("}")) return null;
   const keys = [];
   for (const part of splitTop(t.slice(1, -1), ",")) {

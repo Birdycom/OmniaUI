@@ -258,8 +258,10 @@ test("the regex finds every form of a style attribute and skips the <style> elem
 
 test("only data custom properties may stay, in every syntax; layout custom properties and plain CSS may not", () => {
   const allowed = ['<i style="--x: 3; --y: 40%">', '<i style="--oc-bar:40%">', "&lt;i style=\"--oc-rating: 4.5\"&gt;", '<i style={{ "--oc-bar": "40%" }}>',
-    "<i style={{ '--x': i, '--y': `${v}%` }}>", "<i :style=\"{ '--oc-meter': pct + '%' }\">", '<i style="--oc-bar: {{ $pct }}%">'];
+    "<i style={{ '--x': i, '--y': `${v}%` }}>", "<i :style=\"{ '--oc-meter': pct + '%' }\">", '<i style="--oc-bar: {{ $pct }}%">', '<i style={{ "--oc-bar": "40%" } as CSSProperties}>',
+    '<i style={{ "--x": 1, "--y": 2 } as React.CSSProperties}>'];
   const denied = ['<i style="--eg-min: 15rem">', '<i style="--oc-card-gap: 1rem">', '<i style="--x: 3; gap: 1rem">', '<i style={{ gap: "1rem" }}>',
+    '<i style={{ "--oc-card-min": "15rem" } as CSSProperties}>', '<i style={{ "--x": 1 } as Foo}>',
     '<i style={{ "--x": 1, ...rest }}>', "<i style={styles}>", '<i :style="brand">', "<i :style=\"{ '--x': 1, color: c }\">", '<i style="">'];
   for (const f of allowed) assert.equal(isDataStyle(f, f.search(STYLE_ATTR)), true, f);
   for (const f of denied) assert.equal(isDataStyle(f, f.search(STYLE_ATTR)), false, f);
