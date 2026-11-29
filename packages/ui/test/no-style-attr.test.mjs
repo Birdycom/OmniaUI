@@ -347,6 +347,15 @@ export const STYLE_FREE = [
   "packages/ui/snippets/titlebar.html",
   "packages/ui/snippets/tree.html",
   "packages/ui/snippets/webicon.html",
+  "packages/blocks/blocks/app-shell.html",
+  "packages/blocks/blocks/auth.html",
+  "packages/blocks/blocks/auth-split.html",
+  "packages/blocks/blocks/data-table.html",
+  "packages/blocks/blocks/hero-code.html",
+  "packages/blocks/blocks/pricing.html",
+  "packages/blocks/blocks/profile-header.html",
+  "packages/blocks/blocks/route-progress.html",
+  "packages/blocks/blocks/showcase.html",
 ];
 
 export { DATA_PROPS, EMAIL_MARKUP } from "./style-data.mjs";

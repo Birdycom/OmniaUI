@@ -12,7 +12,7 @@
      Blade slots (each falls back to the snippet content when empty): sidebar, header, breadcrumbs, default.
 --}}
 @props(['height' => null, 'toggleId' => 'oc-shell-toggle', 'sidebar' => null, 'header' => null, 'breadcrumbs' => null])
-<div {{ $attributes->merge(['class' => 'oc-block-shell', 'style' => $height ? '--oc-block-shell-height: '.$height : null]) }}>
+<div {{ $attributes->merge(['class' => 'oc-block-shell oc-block-shell--h-30', 'style' => $height ? '--oc-block-shell-height: '.$height : null]) }}>
   <input class="oc-block-shell-toggle" type="checkbox" id="{{ $toggleId }}" aria-label="Collapse sidebar">
   @if (isset($sidebar) && trim((string) $sidebar) !== '')
       {{ $sidebar }}

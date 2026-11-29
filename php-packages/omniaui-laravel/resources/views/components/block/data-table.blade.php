@@ -64,7 +64,7 @@
       <table class="oc-table">
         <thead>
           <tr>
-            <th data-oc-col="select" style="width:2.5rem"><input class="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label="Select all"></th>
+            <th data-oc-col="select" class="w-2.5"><input class="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label="Select all"></th>
             <th data-oc-col="name" aria-sort="ascending"><button class="oc-table-sort" type="button">Name</button></th>
             <th data-oc-col="email" data-hide-below="lg"><button class="oc-table-sort" type="button">E-mail</button></th>
             <th data-oc-col="status" data-hide-below="sm"><button class="oc-table-sort" type="button">Status</button></th>
