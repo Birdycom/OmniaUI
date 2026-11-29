@@ -240,6 +240,7 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/components/tooltip.html",
   "apps/site/src/content/ui/components/top-progress.html",
   "apps/site/src/content/ui/components/version-banner.html",
+  "apps/site/src/content/ui/components/webicon.html",
 ];
 
 export { DATA_PROPS, EMAIL_MARKUP } from "./style-data.mjs";
