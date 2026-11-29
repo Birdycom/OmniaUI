@@ -227,6 +227,19 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/components/quantity.html",
   "apps/site/src/content/ui/components/rating.html",
   "apps/site/src/content/ui/components/reading.html",
+  "apps/site/src/content/ui/components/rich-text.html",
+  "apps/site/src/content/ui/components/section-block.html",
+  "apps/site/src/content/ui/components/separator.html",
+  "apps/site/src/content/ui/components/skeleton.html",
+  "apps/site/src/content/ui/components/spinner.html",
+  "apps/site/src/content/ui/components/stack-card.html",
+  "apps/site/src/content/ui/components/stock.html",
+  "apps/site/src/content/ui/components/terminal-log.html",
+  "apps/site/src/content/ui/components/toggle.html",
+  "apps/site/src/content/ui/components/toggle-field.html",
+  "apps/site/src/content/ui/components/tooltip.html",
+  "apps/site/src/content/ui/components/top-progress.html",
+  "apps/site/src/content/ui/components/version-banner.html",
 ];
 
 export { DATA_PROPS, EMAIL_MARKUP } from "./style-data.mjs";
