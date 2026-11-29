@@ -144,10 +144,16 @@ const popup = ref<HTMLElement | null>(null)
 const place = ref<Record<string, string>>({})
 const mounted = ref(false)
 const topLayer = ref(false)
+// 0.18.0: in the top layer with CSS anchor positioning, CSS places the list (no measuring, no style). Same set as the
+// @supports of the stylesheet and anchoredList of combobox.js.
+const byCss = ref(false)
+const anchoredList = () => typeof CSS !== 'undefined' && typeof CSS.supports === 'function'
+  && ['anchor-scope: --a', 'position-area: block-end', 'position-try-fallbacks: flip-block', 'width: anchor-size(width)'].every((d) => CSS.supports(d))
 onMounted(() => {
   mounted.value = true
   watchTab()
   topLayer.value = typeof HTMLElement !== 'undefined' && typeof HTMLElement.prototype.showPopover === 'function'
+  byCss.value = topLayer.value && anchoredList()
 })
 /** A manual popover has no light dismiss: it follows the open state (blur and Escape close it). */
 function syncPopover() {
@@ -190,7 +196,7 @@ function listen(on: boolean) {
   if (on) { last = ''; until = 0; frame = requestAnimationFrame(track) }
 }
 watch(open, (now) => {
-  if (!usePortal.value || typeof window === 'undefined') return
+  if (!usePortal.value || typeof window === 'undefined' || byCss.value) return
   if (now) measure()
   listen(now)
 })
@@ -269,7 +275,7 @@ function rowAttrs(r: Row): Record<string, unknown> {
   return { ...base, class: 'oc-combobox-option', 'data-value': String(o.value), 'aria-selected': String(same(o.value, model.value)), 'aria-disabled': o.disabled ? 'true' : undefined }
 }
 const listClass = computed(() => ['oc-combobox-list', footer.value && 'oc-combobox-list--panel', usePortal.value && 'oc-combobox-list--portal'])
-const portalAttrs = computed(() => (usePortal.value ? { style: place.value, 'data-open': open.value ? '' : 'false', 'data-module': props.module, popover: topLayer.value ? 'manual' : undefined } : {}))
+const portalAttrs = computed(() => (usePortal.value ? { style: byCss.value ? undefined : place.value, 'data-open': open.value ? '' : 'false', 'data-module': props.module, popover: topLayer.value ? 'manual' : undefined } : {}))
 </script>
 
 <template>

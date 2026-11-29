@@ -879,6 +879,7 @@ class HeaderLanguage extends Component
               <tr><td><code>.oc-combobox--header</code></td><td>Compact: 36px high, as wide as the label between 6.5rem and 14rem (<code>field-sizing: content</code>), ellipsis <span class="oc-badge-version">v0.17.2</span></td></tr>
               <tr><td><code>.oc-combobox--icon-only</code> + <code>.oc-combobox-code</code></td><td>With <code>--header</code>: a square 36x36 trigger without label or chevron; the icon slot shows a code, the chosen icon or a dots icon. <code>data-oc-fixed</code> on the slot keeps the code when <code>oc-combobox.js</code> changes the choice <span class="oc-badge-version">v0.17.2</span></td></tr>
               <tr><td><code>data-oc-portal</code></td><td>The list floats above everything so a scrolling or clipping parent cannot cut it off (0.17.0). 0.18.0: the script makes it a manual popover in the top layer where the browser has popovers (closed on blur and <kbd>Esc</kbd>), else it moves it to <code>document.body</code> while open.</td></tr>
+              <tr><td>CSS anchor positioning (0.18.0)</td><td>Where the browser has it, CSS places the portal list in the top layer: <code>anchor-scope</code> on <code>.oc-combobox</code>, <code>anchor-name</code> on the field, <code>position-area: block-end span-inline-end</code>, at least 12rem wide (<code>anchor-size(width)</code>), flipped with <code>position-try-fallbacks</code> when there is no room. No script and no style on the list in Chrome / Edge 131, Firefox 147 and Safari 26 and newer. Older browsers use the script (it measures the field); for the user nothing changes.</td></tr>
             </tbody>
           </table>
           <h3 class="oc-section-content__title mt-2">Platform features used</h3>
@@ -888,6 +889,7 @@ class HeaderLanguage extends Component
               <tr><td><code>visibility</code></td><td>Hides the list while keeping the fade transition</td></tr>
               <tr><td><code>translate</code></td><td>Slide-in of the list</td></tr>
               <tr><td><code>:has()</code></td><td>Options without an icon line up with the labels of options with one; the field makes room for the icon</td></tr>
+              <tr><td><code>anchor-scope</code>, <code>anchor-name</code>, <code>position-area</code>, <code>position-try-fallbacks</code>, <code>anchor-size()</code></td><td>0.18.0: the portal list in the top layer follows its field without a script (Chrome / Edge 131, Firefox 147, Safari 26); older browsers use the script</td></tr>
             </tbody>
           </table>
         <h3 id="anatomy" class="oc-section-content__title mt-2">Anatomy</h3>
@@ -929,7 +931,7 @@ class HeaderLanguage extends Component
           <h2 class="oc-section-header__title">Browser support</h2>
         </div>
         <div class="oc-section-content">
-          <oc-compat features="css.selectors.focus-within css.selectors.has css.properties.translate"></oc-compat>
+          <oc-compat features="css.selectors.focus-within css.selectors.has css.properties.translate css.properties.anchor-scope css.properties.position-area"></oc-compat>
         </div>
       </section>
 <script type="module" src="/js/oc-combobox.js"></script>

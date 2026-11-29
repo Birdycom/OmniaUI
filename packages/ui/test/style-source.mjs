@@ -4,7 +4,7 @@
 // 0.18.0: a component never sets its look with style="…", style={{…}} or :style. What may stay:
 //   - data custom properties (DATA_PROPS) and sizes that come in from a prop (PROP_SIZES, with a dynamic value);
 //   - the style a customer passes in (the `style` prop of a React component, spread or passed through);
-//   - TECH_STYLE: the few properties that are technically per element (a unique anchor name);
+//   - (0.18.0: no anchor names any more; the popover opens with showPopover({ source }) and CSS anchors it there);
 //   - in scripts: a position or size measured while the element is used (a template or a variable as the value)
 //     and clearing a value (""). A fixed value in a script (el.style.display = "none", style.cssText = "…") is not.
 // A style held in a variable or computed value is followed to its definition in the same file and checked the same
@@ -19,11 +19,7 @@ import { DATA_PROPS, PROP_SIZES, STYLE_ATTR, isDataStyle } from "./style-data.mj
 const require = createRequire(import.meta.url);
 const ts = require("typescript");
 
-/** Properties that are technically per element and cannot be a class: the unique anchor name of one popover
- *  (CSS anchor positioning needs a name per anchor). Camel case (React / Vue objects) and CSS spelling. */
-export const TECH_STYLE = new Set(["anchorName", "positionAnchor", "anchor-name", "position-anchor"]);
-
-const okName = (name, dynamic) => DATA_PROPS.has(name) || TECH_STYLE.has(name) || (dynamic && PROP_SIZES.has(name));
+const okName = (name, dynamic) => DATA_PROPS.has(name) || (dynamic && PROP_SIZES.has(name));
 
 /** CSS text with placeholders (\u0000 for ${…} / {{ … }}): the declarations that are not allowed. */
 function cssTextProblems(text) {

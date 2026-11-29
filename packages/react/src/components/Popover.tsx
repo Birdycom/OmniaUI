@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, forwardRef, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import type { CSSProperties, HTMLAttributes, MouseEvent, ReactNode, RefObject } from "react";
+import type { CSSProperties, HTMLAttributes, MouseEvent, MutableRefObject, ReactNode, RefObject } from "react";
 import { attrs, cx } from "../utils";
 import { useControllable, useMergedRef } from "../hooks";
 import { mergeIntoChild } from "../asChild";
@@ -50,21 +50,23 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover
 /* ---------------------------------------------------------------------------------------------
  * Compound Popover (0.17.0): <Popover open onOpenChange><PopoverAnchor/>?<PopoverTrigger>Open</PopoverTrigger>
  * <PopoverContent side="bottom" align="start">...</PopoverContent></Popover>. Native popover in the top layer; the
- * trigger is the implicit anchor (popovertarget), PopoverAnchor names another one (CSS anchor positioning, with a
- * getBoundingClientRect fallback where the browser has none).
+ * trigger is the implicit anchor (popovertarget). 0.18.0: no anchor name in a style any more: every open (a trigger
+ * click, controlled open, defaultOpen) passes showPopover({ source }) with the PopoverAnchor or else the trigger. CSS
+ * anchor positioning places it; a getBoundingClientRect fallback where the browser has none (or ignores the source).
  * ------------------------------------------------------------------------------------------- */
 
 interface PopoverContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
   contentId: string;
-  anchorName: string;
   anchorRef: RefObject<HTMLElement | null>;
   triggerRef: RefObject<HTMLElement | null>;
   anchored: boolean;
   setAnchored: (on: boolean) => void;
   /** 0.18.0: an id given on PopoverContent; the trigger then points to that one. */
   setContentId: (id: string | undefined) => void;
+  /** 0.18.0: set by PopoverContent: opens the panel from its source (or closes it); false when it cannot. */
+  toggleRef: MutableRefObject<(() => boolean) | null>;
 }
 const PopoverContext = createContext<PopoverContextValue | null>(null);
 
@@ -80,9 +82,10 @@ function PopoverRoot({ id, open, defaultOpen, onOpenChange, children }: { id: st
   const triggerRef = useRef<HTMLElement | null>(null);
   const [anchored, setAnchored] = useState(false);
   const [ownId, setContentId] = useState<string | undefined>(undefined);
+  const toggleRef = useRef<(() => boolean) | null>(null);
   const contentId = ownId ?? id;
   return (
-    <PopoverContext.Provider value={{ open: isOpen, setOpen, contentId, anchorName: `--${id}`, anchorRef, triggerRef, anchored, setAnchored, setContentId }}>
+    <PopoverContext.Provider value={{ open: isOpen, setOpen, contentId, anchorRef, triggerRef, anchored, setAnchored, setContentId, toggleRef }}>
       {children}
     </PopoverContext.Provider>
   );
@@ -94,10 +97,20 @@ export interface PopoverTriggerProps extends ButtonProps {
 }
 
 /** Opens and closes the compound Popover (`popovertarget`, so it is also the implicit anchor). */
-export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>(function PopoverTrigger({ asChild, children, ...rest }, forwardedRef) {
+export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>(function PopoverTrigger({ asChild, children, onClick, ...rest }, forwardedRef) {
   const ctx = usePopover("PopoverTrigger");
   const ref = useMergedRef<HTMLButtonElement>(forwardedRef, ctx.triggerRef as RefObject<HTMLButtonElement | null>);
-  const props = { popoverTarget: ctx.contentId, "aria-expanded": ctx.open, "aria-controls": ctx.contentId, "aria-haspopup": "dialog" as const };
+  // 0.18.0: the click opens the panel with showPopover({ source }) from the PopoverAnchor or this trigger, like the
+  // native popovertarget toggle does from the trigger (also after an open without a source, which Firefox would otherwise
+  // keep). The panel's toggle event updates the open state, as before. popovertarget stays, so a press on the open
+  // trigger is no light dismiss.
+  const toggle = (e: MouseEvent<HTMLButtonElement>) => {
+    onClick?.(e);
+    if (e.defaultPrevented) return;
+    e.preventDefault();
+    if (!ctx.toggleRef.current?.()) ctx.setOpen(!ctx.open);
+  };
+  const props = { popoverTarget: ctx.contentId, "aria-expanded": ctx.open, "aria-controls": ctx.contentId, "aria-haspopup": "dialog" as const, onClick: toggle };
   if (asChild) {
     const merged = mergeIntoChild(children, { ...rest, ...props }, ref);
     if (merged) return merged;
@@ -110,8 +123,9 @@ export interface PopoverAnchorProps extends HTMLAttributes<HTMLDivElement> {
   asChild?: boolean;
 }
 
-/** Positions PopoverContent against this element instead of the trigger (`anchor-name` + `position-anchor`). */
-export const PopoverAnchor = forwardRef<HTMLDivElement, PopoverAnchorProps>(function PopoverAnchor({ asChild, style, children, ...rest }, forwardedRef) {
+/** Positions PopoverContent against this element instead of the trigger (0.18.0: the panel opens with this element as
+ *  its source, showPopover({ source }), so CSS anchor positioning uses it; no anchor name in a style). */
+export const PopoverAnchor = forwardRef<HTMLDivElement, PopoverAnchorProps>(function PopoverAnchor({ asChild, children, ...rest }, forwardedRef) {
   const ctx = usePopover("PopoverAnchor");
   const ref = useMergedRef<HTMLDivElement>(forwardedRef, ctx.anchorRef as RefObject<HTMLDivElement | null>);
   const { setAnchored } = ctx;
@@ -119,12 +133,11 @@ export const PopoverAnchor = forwardRef<HTMLDivElement, PopoverAnchorProps>(func
     setAnchored(true);
     return () => setAnchored(false);
   }, [setAnchored]);
-  const anchorStyle = { anchorName: ctx.anchorName, ...style } as CSSProperties;
   if (asChild) {
-    const merged = mergeIntoChild(children, { ...rest, style: anchorStyle, "data-oc-popover-anchor": "" }, ref);
+    const merged = mergeIntoChild(children, { ...rest, "data-oc-popover-anchor": "" }, ref);
     if (merged) return merged;
   }
-  return <div ref={ref} style={anchorStyle} data-oc-popover-anchor="" {...rest}>{children}</div>;
+  return <div ref={ref} data-oc-popover-anchor="" {...rest}>{children}</div>;
 });
 
 export type PopoverSide = "top" | "right" | "bottom" | "left";
@@ -150,8 +163,26 @@ export interface PopoverContentProps extends Omit<HTMLAttributes<HTMLDivElement>
   matchTriggerWidth?: boolean;
 }
 
-/** Whether the browser positions with CSS anchors (no JS placement needed). */
-const supportsAnchors = () => typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("anchor-name: --oc-a");
+/** Whether the browser positions with CSS anchors (no JS placement needed): anchor positioning with position-area. */
+const supportsAnchors = () => typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("anchor-name: --oc-a") && CSS.supports("position-area: block-end");
+
+/** 0.18.0: shows a popover with `source` as its implicit anchor (showPopover({ source })). True when the browser read the
+ *  source option; a browser without it ignores the options and the caller places the panel itself. */
+function showFrom(el: HTMLElement, source: HTMLElement | null): boolean {
+  let taken = false;
+  // A reflow first: Firefox keeps a panel that was hidden in the same frame without its new anchor.
+  void el.offsetWidth;
+  const show = el.showPopover as (this: HTMLElement, options?: { source?: HTMLElement }) => void;
+  if (source) show.call(el, { get source() { taken = true; return source; } });
+  else show.call(el);
+  return taken;
+}
+
+/** The trigger of a panel when no ref reached it (a trigger of your own with popovertarget). */
+function findTrigger(el: HTMLElement): HTMLElement | null {
+  if (!el.id || typeof document === "undefined" || typeof CSS === "undefined" || typeof CSS.escape !== "function") return null;
+  return document.querySelector<HTMLElement>(`[popovertarget="${CSS.escape(el.id)}"]`);
+}
 
 const OPPOSITE: Record<PopoverSide, PopoverSide> = { top: "bottom", bottom: "top", left: "right", right: "left" };
 
@@ -216,6 +247,28 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(fu
   const { open, setOpen } = ctx;
   const openRef = useRef(open);
   openRef.current = open;
+  // 0.18.0: does CSS place the panel of this open (null: closed)? And did the fallback write top / left / width?
+  const byCssRef = useRef<boolean | null>(null);
+  const placedRef = useRef(false);
+  const fromRef = useRef<HTMLElement | null>(null);
+  // The trigger click: open from the source (PopoverAnchor, else the trigger) or close; the toggle event syncs the state.
+  const { toggleRef, anchorRef, triggerRef } = ctx;
+  useLayoutEffect(() => {
+    toggleRef.current = () => {
+      const el = inner.current;
+      if (!el || typeof el.showPopover !== "function") return false;
+      try {
+        if (el.matches(":popover-open")) el.hidePopover();
+        else {
+          const source = anchorRef.current ?? triggerRef.current ?? findTrigger(el);
+          byCssRef.current = showFrom(el, source) && supportsAnchors();
+          fromRef.current = source;
+        }
+      } catch { return false; }
+      return true;
+    };
+    return () => { toggleRef.current = null; };
+  }, [toggleRef, anchorRef, triggerRef]);
 
   // Native toggles (trigger click, Esc, light dismiss) -> onOpenChange.
   useEffect(() => {
@@ -235,26 +288,43 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(fu
     if (!el || typeof el.showPopover !== "function") return;
     let shown = false;
     try { shown = el.matches(":popover-open"); } catch { shown = false; }
+    // The anchor: the PopoverAnchor, else the trigger.
+    const anchor = ctx.anchorRef.current;
+    const source = anchor ?? ctx.triggerRef.current ?? findTrigger(el);
     try {
-      if (open && !shown) el.showPopover();
-      else if (!open && shown) el.hidePopover();
-    } catch { /* not connected or not a popover */ }
-    if (open && !supportsAnchors()) {
-      const target = (ctx.anchored ? ctx.anchorRef.current : null) ?? ctx.triggerRef.current;
-      if (target) {
-        const r = target.getBoundingClientRect();
-        if (matchTriggerWidth) el.style.width = `${r.width}px`;
-        const view = typeof window !== "undefined" ? { width: window.innerWidth, height: window.innerHeight } : undefined;
-        const p = popoverPosition(r, { width: el.offsetWidth, height: el.offsetHeight }, side, align, sideOffset ?? 4, view);
-        el.style.top = `${p.top}px`;
-        el.style.left = `${p.left}px`;
+      // Opened from the state: always with a source, so CSS anchors it like a click on the trigger does.
+      if (open && !shown) {
+        byCssRef.current = showFrom(el, source) && supportsAnchors();
+        fromRef.current = source;
+      } else if (!open && shown) el.hidePopover();
+      else if (open && shown && byCssRef.current && anchor && fromRef.current !== anchor) {
+        // A PopoverAnchor that came after the open (later in the tree, or mounted later): open again from it.
+        el.hidePopover();
+        showFrom(el, anchor);
+        fromRef.current = anchor;
       }
+    } catch { /* not connected or not a popover */ }
+    if (!open) { byCssRef.current = null; fromRef.current = null; return; }
+    // Opened by the browser (a click on the trigger, popovertarget): the trigger is its implicit anchor.
+    if (byCssRef.current == null) byCssRef.current = supportsAnchors();
+    if (byCssRef.current) {
+      // CSS places it: clear what the fallback wrote on an earlier open.
+      if (placedRef.current) { el.style.top = ""; el.style.left = ""; el.style.width = ""; placedRef.current = false; }
+      return;
+    }
+    if (source) {
+      const r = source.getBoundingClientRect();
+      if (matchTriggerWidth) el.style.width = `${r.width}px`;
+      const view = typeof window !== "undefined" ? { width: window.innerWidth, height: window.innerHeight } : undefined;
+      const p = popoverPosition(r, { width: el.offsetWidth, height: el.offsetHeight }, side, align, sideOffset ?? 4, view);
+      el.style.top = `${p.top}px`;
+      el.style.left = `${p.left}px`;
+      placedRef.current = true;
     }
   }, [open, side, align, sideOffset, matchTriggerWidth, renderChildren, ctx.anchored, ctx.anchorRef, ctx.triggerRef]);
 
   const vars = {
     ...(sideOffset != null ? { "--oc-popover-offset": `${sideOffset}px` } : {}),
-    ...(ctx.anchored ? { positionAnchor: ctx.anchorName } : {}),
     ...style,
   } as CSSProperties;
   return (

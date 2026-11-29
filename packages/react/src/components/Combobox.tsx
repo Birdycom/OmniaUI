@@ -134,6 +134,10 @@ const hasVisual = (o?: ComboboxOption | null) => !!o && (o.icon != null || !!o.i
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const same = (a: ComboboxValue | null | undefined, b: ComboboxValue | null | undefined) => a != null && b != null && String(a) === String(b);
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+/** 0.18.0: can CSS place the top-layer list itself (same set as the @supports of the stylesheet and anchoredList of
+ *  combobox.js)? Then nothing is measured and the list gets no style. */
+const anchoredList = () => typeof CSS !== "undefined" && typeof CSS.supports === "function"
+  && ["anchor-scope: --a", "position-area: block-end", "position-try-fallbacks: flip-block", "width: anchor-size(width)"].every((d) => CSS.supports(d));
 
 type Row = { key: string; kind: "clear" | "option" | "custom"; option?: ComboboxOption; disabled?: boolean };
 
@@ -200,11 +204,15 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const popupRef = useRef<HTMLElement | null>(null);
   const [mounted, setMounted] = useState(false);
   const [topLayer, setTopLayer] = useState(false);
+  // 0.18.0: in the top layer with CSS anchor positioning, CSS places the list (no measuring, no style)
+  const [byCss, setByCss] = useState(false);
   const [place, setPlace] = useState<CSSProperties>({});
   useEffect(() => {
     setMounted(true);
     watchTab();
-    setTopLayer(typeof HTMLElement !== "undefined" && typeof HTMLElement.prototype.showPopover === "function");
+    const pop = typeof HTMLElement !== "undefined" && typeof HTMLElement.prototype.showPopover === "function";
+    setTopLayer(pop);
+    setByCss(pop && anchoredList());
   }, []);
   const measure = useCallback(() => {
     const r = wrapRef.current?.getBoundingClientRect();
@@ -216,7 +224,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     setPlace({ "--oc-portal-top": `${r.bottom + 4}px`, "--oc-portal-left": `${left}px`, "--oc-portal-width": `${width}px` } as CSSProperties);
   }, [header]);
   useIsoLayoutEffect(() => {
-    if (!portal || !open) return;
+    if (!portal || !open || byCss) return;
     measure();
     window.addEventListener("scroll", measure, true);
     window.addEventListener("resize", measure);
@@ -237,7 +245,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       window.removeEventListener("resize", measure);
       if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(frame);
     };
-  }, [portal, open, measure]);
+  }, [portal, open, measure, byCss]);
   // A manual popover has no light dismiss: open and close follow the state (blur and Escape close it).
   useIsoLayoutEffect(() => {
     const el = popupRef.current;
@@ -324,7 +332,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       role="listbox"
       aria-label={label}
       aria-busy={loading || undefined}
-      {...(!footer ? { ref: setPopup, popover: popoverAttr, onMouseDown: (e: ReactMouseEvent) => e.preventDefault(), style: portal ? place : undefined, "data-open": portal ? (open ? "" : "false") : undefined, "data-module": portal ? module : undefined } : {})}
+      {...(!footer ? { ref: setPopup, popover: popoverAttr, onMouseDown: (e: ReactMouseEvent) => e.preventDefault(), style: portal && !byCss ? place : undefined, "data-open": portal ? (open ? "" : "false") : undefined, "data-module": portal ? module : undefined } : {})}
     >
       {optionRows}
       {status}
@@ -336,7 +344,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       popover={popoverAttr}
       className={cx("oc-combobox-list oc-combobox-list--panel", portal && "oc-combobox-list--portal")}
       onMouseDown={(e) => { if (!(e.target as Element).closest?.("a, button")) e.preventDefault(); }}
-      style={portal ? place : undefined}
+      style={portal && !byCss ? place : undefined}
       data-open={portal ? (open ? "" : "false") : undefined}
       data-module={portal ? module : undefined}
     >

@@ -49,6 +49,9 @@ test("JSX: fixed values fail; data, prop sizes, the customer's style and conditi
     'const A = ({ open }) => <ul {...{ style: { position: "fixed" } }} />;',
     'const A = () => { const [place, setPlace] = useState({}); setPlace({ position: "fixed", top: 1 }); return <ul style={place} />; };',
     'const A = () => <Part bodyStyle={{ overflow: "auto" }} />;',
+    // 0.18.0: no anchor name in a style any more (the popover opens with showPopover({ source }))
+    'const A = ({ name }) => <div style={{ anchorName: name }} />;',
+    'const A = ({ name }) => <div style={{ positionAnchor: name }} />;',
   ];
   const good = [
     'const A = ({ pct }) => <div style={{ "--oc-progress-value": `${pct}%` } as CSSProperties} />;',
@@ -57,7 +60,6 @@ test("JSX: fixed values fail; data, prop sizes, the customer's style and conditi
     'const A = ({ bodyStyle }) => <div style={bodyStyle} />;',
     'const A = ({ tile }) => <span style={tile.style} />;',
     'const A = () => { const [place, setPlace] = useState({}); setPlace({ "--oc-portal-top": "4px" }); return <ul style={place} />; };',
-    'const A = ({ name }) => <div style={{ anchorName: name }} />;',
     'const n = new Intl.NumberFormat("en", { style: "currency", currency: "EUR" });',
   ];
   for (const s of bad) assert.notDeepEqual(check("x.tsx", s), [], s);

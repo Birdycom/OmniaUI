@@ -13,13 +13,23 @@
 //   data-oc-portal                the list floats above everything (position: fixed under the field). 0.18.0: where the
 //                                 browser has popovers the list stays in place as popover="manual" in the top layer, so
 //                                 it also works inside a modal <dialog> (body content is inert there); elsewhere it moves
-//                                 to document.body while open
+//                                 to document.body while open. Where CSS anchor positioning works (anchoredList) CSS
+//                                 places it and the script writes no style on it
 //   li.oc-combobox-clear          a row with data-value="" that clears the choice
 //   li.oc-combobox-custom         a row that takes what was typed (data-oc-custom-label='Use "{query}"'), shown when nothing matches exactly
 //   .oc-combobox-footer > a       a manage link under the list (event oc-combobox-manage)
 // Events on the wrapper: oc-combobox-change { value, label, custom }, oc-combobox-search { query }, oc-combobox-manage.
 
 const OPTION = ".oc-combobox-option";
+
+/** 0.18.0: can CSS place the top-layer list itself? The whole set the stylesheet uses (same test as its @supports):
+ *  anchor-scope (one name per combobox), position-area, position-try-fallbacks (flip) and anchor-size (width). Then the
+ *  script sets nothing on the list; otherwise it measures the field (fallback). */
+export function anchoredList(win = globalThis) {
+  const css = win.CSS;
+  if (!css || typeof css.supports !== "function") return false;
+  return ["anchor-scope: --a", "position-area: block-end", "position-try-fallbacks: flip-block", "width: anchor-size(width)"].every((d) => css.supports(d));
+}
 const VISUAL = ".oc-combobox-option-icon, .oc-combobox-option-image, .oc-combobox-option-emoji";
 
 /** Text label of an option (without the icon, image, emoji or description). */
@@ -146,6 +156,9 @@ export function bindCombobox(root) {
     popup.classList.add("oc-combobox-list--portal");
     if (root.dataset.module) popup.dataset.module = root.dataset.module;
   }
+  // 0.18.0: in the top layer CSS anchor positioning places the list (under the field, flips when there is no room); only
+  // browsers without it get the measured place below.
+  const byCss = topLayer && anchoredList(win);
   const marker = portal && !topLayer ? doc.createComment("oc-combobox-list") : null;
   const place = () => {
     const r = root.getBoundingClientRect();
@@ -183,14 +196,14 @@ export function bindCombobox(root) {
     if (!portal) return;
     if (topLayer) {
       if (open) {
-        place();
+        if (!byCss) place();
         try { if (!shown()) popup.showPopover(); } catch { /* not connected */ }
         popup.dataset.open = "";
       } else {
         popup.dataset.open = "false";
         try { if (shown()) popup.hidePopover(); } catch { /* already closed */ }
       }
-      follow(open);
+      if (!byCss) follow(open);
       return;
     }
     if (open) {

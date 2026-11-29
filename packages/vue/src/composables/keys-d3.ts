@@ -31,10 +31,13 @@ export interface PopoverContext {
   contentId: string
   /** 0.18.0: an id given on OcPopoverContent; the trigger then points to that one. */
   ownId?: Ref<string | undefined>
-  anchorName: string
+  /** @deprecated 0.18.0: no longer set; the panel opens with showPopover({ source }) instead of an anchor name. */
+  anchorName?: string
   anchored: Ref<boolean>
   anchorEl: Ref<HTMLElement | null>
   triggerEl: Ref<HTMLElement | null>
+  /** 0.18.0: set by OcPopoverContent: opens the panel from its source (or closes it); false when it cannot. */
+  toggle?: { fn: (() => boolean) | null }
 }
 export const popoverKey: InjectionKey<PopoverContext> = Symbol('oc-popover-compound')
 

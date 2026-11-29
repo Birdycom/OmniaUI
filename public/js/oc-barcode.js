@@ -440,7 +440,7 @@ export function barsToSvg(bits, label = "") {
     i += w;
   }
   const width = bits.length + quiet * 2;
-  return `<svg class="oc-barcode__bars" viewBox="0 0 ${width} 50" preserveAspectRatio="none" fill="currentColor" role="img" aria-label="${escapeHtml(label)}" style="--oc-barcode-ratio:${width}/50">${rects}</svg>`;
+  return `<svg class="oc-barcode__bars" viewBox="0 0 ${width} 50" preserveAspectRatio="none" fill="currentColor" role="img" aria-label="${escapeHtml(label)}">${rects}</svg>`;
 }
 
 /** A standalone SVG file (white background, black bars, digits under it) to download, print or put on a label.

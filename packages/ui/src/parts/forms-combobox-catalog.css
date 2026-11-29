@@ -146,6 +146,27 @@ img.oc-combobox-option-image {
 .oc-combobox-list.oc-combobox-list--portal,
 .oc-combobox-list.oc-combobox-list--portal[popover] { top: var(--oc-portal-top, auto); left: var(--oc-portal-left, auto); width: var(--oc-portal-width, auto); }
 
+/* 0.18.0: CSS anchor positioning. Where the browser has the whole set (anchor-scope, position-area,
+   position-try-fallbacks, anchor-size; the script tests the same list) CSS places the top-layer list: under the field,
+   at least 12rem wide, at most the viewport minus 16px, flipped to the other side or above when there is no room. It
+   follows the field while a sheet slides in or the page scrolls, without a script; the script then sets no style on the
+   list. Each .oc-combobox scopes the anchor name, so many comboboxes on one page each anchor to their own field. Older
+   browsers keep the measured place above. */
+@supports (anchor-scope: --a) and (position-area: block-end) and (position-try-fallbacks: flip-block) and (width: anchor-size(width)) {
+  .oc-combobox { anchor-scope: --oc-combobox; }
+  .oc-combobox .oc-combobox-input { anchor-name: --oc-combobox; }
+  .oc-combobox-list.oc-combobox-list--portal[popover] {
+    position-anchor: --oc-combobox;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+    inset: auto;
+    margin: 0;
+    margin-block-start: 4px;
+    inline-size: max(anchor-size(width), 12rem);
+    max-inline-size: calc(100vw - 16px);
+  }
+}
+
 /* Ghost trigger (0.17.2, .oc-combobox--ghost): for a header bar. No border, no shadow, no margin; muted text that gets
    fuller on hover and focus, with a light background (tinted with the module colour when there is one). The focus ring
    is an outline in the module colour (theme ring as fallback). Also with .oc-combobox--ledger. */
