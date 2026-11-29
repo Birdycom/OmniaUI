@@ -242,7 +242,7 @@ class CardHeaderAction extends Component
           <h3 class="oc-section-content__title mt-2">Compact cards in a grid</h3>
           <p class="oc-section-content__desc"><code>.oc-card--sm</code> reduces the padding of every part. In a grid the cards fill their column.</p>
           <oc-demo title="Card - compact grid">
-<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(12rem, 1fr));gap:1rem;inline-size:100%">
+<div class="gap-1 grid inline-size-full grid-cols-fill-48">
   <div class="oc-card oc-card--sm">
     <div class="oc-card-header"><h3 class="oc-card-title">Revenue</h3><p class="oc-card-description">This month</p></div>
     <div class="oc-card-content"><strong>€ 12,480</strong></div>
@@ -266,7 +266,7 @@ const stats = [
 
 export function Example() {
   return (
-    &lt;div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(12rem, 1fr))", gap: "1rem", inlineSize: "100%" }}&gt;
+    &lt;div className="gap-1 grid inline-size-full grid-cols-fill-48"&gt;
       {stats.map((s) =&gt; (
         &lt;Card key={s.title} className="oc-card--sm"&gt;
           &lt;CardHeader&gt;&lt;CardTitle&gt;{s.title}&lt;/CardTitle&gt;&lt;CardDescription&gt;{s.description}&lt;/CardDescription&gt;&lt;/CardHeader&gt;
@@ -287,13 +287,13 @@ const stats = [
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(12rem, 1fr));gap:1rem;inline-size:100%"&gt;
+  &lt;div class="gap-1 grid inline-size-full grid-cols-fill-48"&gt;
     &lt;OcCard v-for="s in stats" :key="s.title" size="sm" :title="s.title" :description="s.description"&gt;
       &lt;strong&gt;{{ s.value }}&lt;/strong&gt;
     &lt;/OcCard&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(12rem, 1fr));gap:1rem;inline-size:100%"&gt;
+<oc-code lang="blade">&lt;div class="gap-1 grid inline-size-full grid-cols-fill-48"&gt;
     &lt;x-oc::card size="sm" title="Revenue" description="This month"&gt;&lt;strong&gt;€ 12,480&lt;/strong&gt;&lt;/x-oc::card&gt;
     &lt;x-oc::card size="sm" title="Invoices" description="Open"&gt;&lt;strong&gt;14&lt;/strong&gt;&lt;/x-oc::card&gt;
     &lt;x-oc::card size="sm" title="Customers" description="Active"&gt;&lt;strong&gt;238&lt;/strong&gt;&lt;/x-oc::card&gt;
@@ -319,7 +319,7 @@ class CardCompactGrid extends Component
 }
 
 {{-- resources/views/livewire/card-compact-grid.blade.php --}}
-&lt;div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(12rem, 1fr));gap:1rem;inline-size:100%"&gt;
+&lt;div class="gap-1 grid inline-size-full grid-cols-fill-48"&gt;
     @foreach ($stats as $stat)
         &lt;x-oc::card size="sm" :title="$stat['title']" :description="$stat['description']"&gt;&lt;strong&gt;{{ $stat['value'] }}&lt;/strong&gt;&lt;/x-oc::card&gt;
     @endforeach
@@ -699,7 +699,7 @@ class CardBandsInARow extends Component
           <h3 class="oc-section-content__title mt-2" id="subgrid">Cards in a grid: every part on one line <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc"><code>.oc-card-grid--subgrid</code> (React <code>&lt;CardGrid subgrid&gt;</code>, Vue <code>&lt;OcCardGrid subgrid&gt;</code>, Blade <code>&lt;x-oc::card.grid subgrid&gt;</code>): the cards share the rows of the grid (CSS subgrid). Each part of a card takes a row, and a header with a title and a description takes two, so the titles, the descriptions, the content and the footers of the cards side by side start on one line, whether a description runs one line or three. The cards are equally high. It works for any card in the grid (product, tint, media and toggle field cards too); the grid counts the parts of its fullest card, up to ten. <code>tracks</code> (<code>--oc-card-tracks</code>) sizes those rows; give the part that differs in length a <code>1fr</code> row (here the description: <code>auto 1fr auto auto</code>) and the cards are equally high across rows too. For a card with bands use <code>--bands</code>.</p>
           <oc-demo title="Card - subgrid">
-<div class="oc-card-grid oc-card-grid--subgrid w-full" style="--oc-card-min: 14rem; --oc-card-gap: 1rem; --oc-card-tracks: auto 1fr auto auto">
+<div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--gap-1 oc-card-grid--min-14 oc-card-grid--tracks-auto-1fr-auto-auto">
   <article class="oc-card">
     <div class="oc-card-header"><h3 class="oc-card-title">Starter</h3><p class="oc-card-description">For a small team that starts today.</p></div>
     <div class="oc-card-content">3 users</div>
@@ -716,7 +716,7 @@ class CardBandsInARow extends Component
     <div class="oc-card-footer"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Contact us</button></div>
   </article>
 </div>
-<oc-code lang="html">&lt;div class="oc-card-grid oc-card-grid--subgrid" style="--oc-card-min: 14rem; --oc-card-gap: 1rem; --oc-card-tracks: auto 1fr auto auto"&gt;
+<oc-code lang="html">&lt;div class="oc-card-grid oc-card-grid--subgrid oc-card-grid--gap-1 oc-card-grid--min-14 oc-card-grid--tracks-auto-1fr-auto-auto"&gt;
   &lt;article class="oc-card"&gt;
     &lt;div class="oc-card-header"&gt;&lt;h3 class="oc-card-title"&gt;Starter&lt;/h3&gt;&lt;p class="oc-card-description"&gt;For a small team that starts today.&lt;/p&gt;&lt;/div&gt;
     &lt;div class="oc-card-content"&gt;3 users&lt;/div&gt;

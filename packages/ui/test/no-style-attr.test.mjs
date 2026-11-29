@@ -184,6 +184,17 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/blocks/route-progress.html",
   "apps/site/src/content/ui/blocks/sidebars.html",
   "apps/site/src/content/ui/components/affix-input.html",
+  "apps/site/src/content/ui/components/alert.html",
+  "apps/site/src/content/ui/components/avatar.html",
+  "apps/site/src/content/ui/components/barcode-input.html",
+  "apps/site/src/content/ui/components/brand-mark.html",
+  "apps/site/src/content/ui/components/button-group.html",
+  "apps/site/src/content/ui/components/card.html",
+  "apps/site/src/content/ui/components/chat-composer.html",
+  "apps/site/src/content/ui/components/color-field.html",
+  "apps/site/src/content/ui/components/combobox.html",
+  "apps/site/src/content/ui/components/countdown.html",
+  "apps/site/src/content/ui/components/decimal-input.html",
 ];
 
 export { DATA_PROPS, EMAIL_MARKUP } from "./style-data.mjs";

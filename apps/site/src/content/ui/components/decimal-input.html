@@ -74,7 +74,7 @@ class AmountField extends Component
           <p class="oc-section-content__desc"><code>.oc-decimal-field</code> puts a unit inside the frame. Type letters in the first field and leave it: the pattern check marks it red, like the second one.</p>
           <oc-demo title="Decimal input - unit and states">
 <div class="oc-eg">
-  <div class="oc-eg__panels" style="--eg-min: 15rem">
+  <div class="oc-eg__panels oc-eg__panels--min-15">
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-decimal-field</code>
       <div class="oc-eg__note">Puts a unit inside the frame, after the number.</div>
@@ -179,7 +179,7 @@ class Measurements extends Component
           <h3 class="oc-section-content__title mt-2" id="currency-percent">Currency and percent <span class="oc-badge-version">v0.17.1</span></h3>
           <p class="oc-section-content__desc">For amount and percentage fields the decimal input takes the symbol of the <a href="affix-input.html">affix input</a> and keeps its own locale notation. <code>currency="EUR"</code> puts the symbol where the locale writes it (€ 1.234,56 in nl-BE, 1 234,56 € in fr-BE) and uses the decimals of that currency; <code>percent</code> puts % after the value, which stays the number you see (21 = 21 %). The value is still a number: typing 1234,5 gives 1234.5 and shows 1.234,50 after leaving the field. Blade formats a numeric <code>value</code> on the server in the <code>locale</code> and writes the matching <code>pattern</code>.</p>
           <oc-demo title="Decimal input - currency and percent">
-<div style="display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;align-items:start">
+<div class="gap-1 grid inline-size-full align-items-start grid-cols-fit-48">
   <div class="oc-field">
     <label class="oc-field-label" for="oc-dec-eur">Amount excl. VAT</label>
     <div class="oc-input-group oc-input-group--affix" data-currency="EUR">
@@ -293,7 +293,7 @@ class InvoiceLine extends Component
           <h3 class="oc-section-content__title mt-2" id="integer-rounding">Whole numbers, no minus, rounding <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc"><code>integer</code>: no decimals and no decimal mark, the numeric keypad on a phone (<code>inputmode="numeric"</code>). <code>allowNegative={false}</code> (Vue <code>:allow-negative="false"</code>) drops the minus sign while typing. The value is rounded to <code>decimals</code> half away from zero on the digits you see (<code>1,005</code> becomes <code>1,01</code>, <code>2,675</code> becomes <code>2,68</code>, also where binary floating point says otherwise), and <code>onValueChange</code> / <code>v-model</code> get that rounded number. <code>parseDecimal</code>, <code>formatDecimal</code> and <code>roundDecimal</code> are exported. Blade: <code>integer</code>, <code>allow-negative</code> (a leading minus in the pattern) and <code>:allow-negative="false"</code>.</p>
           <oc-demo title="Decimal input - whole numbers and rounding">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;max-inline-size:28rem">
+<div class="gap-1 grid max-inline-size-md grid-cols-fit-48">
   <div class="oc-field">
     <label class="oc-field-label" for="oc-dec-qty">Quantity</label>
     <input class="oc-input oc-decimal-input" id="oc-dec-qty" name="quantity" type="text" inputmode="numeric" pattern="[0-9.]*" value="12">
@@ -305,7 +305,7 @@ class InvoiceLine extends Component
     <p class="oc-field-description">1,005 is rounded to 1,01.</p>
   </div>
 </div>
-<oc-code lang="html">&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;max-inline-size:28rem"&gt;
+<oc-code lang="html">&lt;div class="gap-1 grid max-inline-size-md grid-cols-fit-48"&gt;
   &lt;div class="oc-field"&gt;
     &lt;label class="oc-field-label" for="oc-dec-qty"&gt;Quantity&lt;/label&gt;
     &lt;input class="oc-input oc-decimal-input" id="oc-dec-qty" name="quantity" type="text" inputmode="numeric" pattern="[0-9.]*" value="12"&gt;
@@ -325,7 +325,7 @@ export function Example() {
   const [price, setPrice] = useState&lt;number | null&gt;(1.01);
 
   return (
-    &lt;div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(12rem, 1fr))", gap: "1rem", maxInlineSize: "28rem" }}&gt;
+    &lt;div className="gap-1 grid max-inline-size-md grid-cols-fit-48"&gt;
       &lt;FormField label="Quantity" description="Whole numbers only."&gt;
         &lt;DecimalInput id="oc-dec-qty" name="quantity" integer allowNegative={false} value={quantity} onValueChange={setQuantity} /&gt;
       &lt;/FormField&gt;
@@ -344,7 +344,7 @@ const price = ref&lt;number | null&gt;(1.01);
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;max-inline-size:28rem"&gt;
+  &lt;div class="gap-1 grid max-inline-size-md grid-cols-fit-48"&gt;
     &lt;OcFormField label="Quantity" for="oc-dec-qty" description="Whole numbers only."&gt;
       &lt;OcDecimalInput id="oc-dec-qty" v-model="quantity" name="quantity" integer :allow-negative="false" /&gt;
     &lt;/OcFormField&gt;
@@ -353,7 +353,7 @@ const price = ref&lt;number | null&gt;(1.01);
     &lt;/OcFormField&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;max-inline-size:28rem"&gt;
+<oc-code lang="blade">&lt;div class="gap-1 grid max-inline-size-md grid-cols-fit-48"&gt;
     &lt;x-oc::form-field label="Quantity" for="oc-dec-qty" name="quantity" description="Whole numbers only."&gt;
         &lt;x-oc::decimal-input id="oc-dec-qty" name="quantity" integer :allow-negative="false" :value="12" /&gt;
     &lt;/x-oc::form-field&gt;
@@ -382,7 +382,7 @@ class DecimalInputIntegerRounding extends Component
 
 {{-- resources/views/livewire/decimal-input-integer-rounding.blade.php --}}
 &lt;div&gt;
-    &lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;max-inline-size:28rem"&gt;
+    &lt;div class="gap-1 grid max-inline-size-md grid-cols-fit-48"&gt;
         &lt;x-oc::form-field label="Quantity" for="oc-dec-qty" name="quantity" description="Whole numbers only."&gt;
             &lt;x-oc::decimal-input id="oc-dec-qty" integer :allow-negative="false" wire:model.blur="quantity" /&gt;
         &lt;/x-oc::form-field&gt;
