@@ -211,6 +211,22 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/components/link-arrow.html",
   "apps/site/src/content/ui/components/link-row.html",
   "apps/site/src/content/ui/components/list-toolbar.html",
+  "apps/site/src/content/ui/components/logo.html",
+  "apps/site/src/content/ui/components/media-thumb.html",
+  "apps/site/src/content/ui/components/meter-row.html",
+  "apps/site/src/content/ui/components/neon.html",
+  "apps/site/src/content/ui/components/number-input.html",
+  "apps/site/src/content/ui/components/page-sections.html",
+  "apps/site/src/content/ui/components/panel.html",
+  "apps/site/src/content/ui/components/particle-field.html",
+  "apps/site/src/content/ui/components/phone-input.html",
+  "apps/site/src/content/ui/components/popover.html",
+  "apps/site/src/content/ui/components/price.html",
+  "apps/site/src/content/ui/components/product-mark.html",
+  "apps/site/src/content/ui/components/prose.html",
+  "apps/site/src/content/ui/components/quantity.html",
+  "apps/site/src/content/ui/components/rating.html",
+  "apps/site/src/content/ui/components/reading.html",
 ];
 
 export { DATA_PROPS, EMAIL_MARKUP } from "./style-data.mjs";

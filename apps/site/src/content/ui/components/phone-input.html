@@ -88,7 +88,7 @@ class MobileNumber extends Component
           <p class="oc-section-content__desc">Set <code>aria-invalid="true"</code> on the number (server error), or let <code>:user-invalid</code> mark a wrong pattern after typing. <code>--sm</code> makes it compact.</p>
           <oc-demo title="Phone input - states">
 <div class="oc-eg">
-  <div class="oc-eg__panels" style="--eg-min: 18rem">
+  <div class="oc-eg__panels oc-eg__panels--min-18">
     <div class="oc-eg__panel">
       <code class="oc-eg__name">[aria-invalid="true"]</code>
       <div class="oc-eg__note">A number the server refused: red frame and an error under it.</div>
@@ -186,7 +186,7 @@ class PhoneCheck extends Component
           <h3 class="oc-section-content__title mt-2" id="grouping">Grouping per country <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc">The wrappers group the national digits the way each country writes them: BE <code>470 12 34 56</code>, NL and FR <code>6 12 34 56 78</code>, DE <code>151 2345 6789</code>. A country of your own takes <code>format</code> (one <code>#</code> per digit) or <code>groups</code> (<code>[3, 2, 2, 2]</code>); without either it is a group of 3, then pairs. React exports <code>PHONE_COUNTRIES</code>, <code>formatPhoneNational(digits, country)</code> and <code>splitPhone</code>. Blade: <code>:formats="['+352' =&gt; '### ### ###']"</code> formats the value of the selected dial. Pick another country and the number is grouped again straight away (try NL in the first field): the wrappers do it themselves, plain HTML and Blade with <code>oc-form-extras.js</code>, which also groups while you type and keeps the caret behind the same digit.</p>
           <oc-demo title="Phone input - grouping per country">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;max-inline-size:32rem">
+<div class="gap-1 grid max-inline-size-lg grid-cols-fit-56">
   <div class="oc-field">
     <label class="oc-field-label" for="oc-phone-be">Mobile number</label>
     <div class="oc-phone-input">
@@ -212,7 +212,7 @@ class PhoneCheck extends Component
     </div>
   </div>
 </div>
-<oc-code lang="html">&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;max-inline-size:32rem"&gt;
+<oc-code lang="html">&lt;div class="gap-1 grid max-inline-size-lg grid-cols-fit-56"&gt;
   &lt;div class="oc-field"&gt;
     &lt;label class="oc-field-label" for="oc-phone-be"&gt;Mobile number&lt;/label&gt;
     &lt;div class="oc-phone-input"&gt;
@@ -250,7 +250,7 @@ export function Example() {
   const [nl, setNl] = useState("+31612345678");
 
   return (
-    &lt;div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(14rem, 1fr))", gap: "1rem", maxInlineSize: "32rem" }}&gt;
+    &lt;div className="gap-1 grid max-inline-size-lg grid-cols-fit-56"&gt;
       &lt;FormField label="Mobile number"&gt;
         &lt;PhoneInput id="oc-phone-be" countries={countries} value={be} onChange={setBe} /&gt;
       &lt;/FormField&gt;
@@ -274,7 +274,7 @@ const countries = [
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;max-inline-size:32rem"&gt;
+  &lt;div class="gap-1 grid max-inline-size-lg grid-cols-fit-56"&gt;
     &lt;OcFormField label="Mobile number" for="oc-phone-be"&gt;
       &lt;OcPhoneInput id="oc-phone-be" v-model="be" :countries="countries" /&gt;
     &lt;/OcFormField&gt;
@@ -283,7 +283,7 @@ const countries = [
     &lt;/OcFormField&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;max-inline-size:32rem"&gt;
+<oc-code lang="blade">&lt;div class="gap-1 grid max-inline-size-lg grid-cols-fit-56"&gt;
     &lt;x-oc::form-field label="Mobile number" for="oc-phone-be" name="phone_be"&gt;
         &lt;x-oc::phone-input id="oc-phone-be" name="phone_be" dial-name="phone_be_dial" dial="+32" value="470123456" /&gt;
     &lt;/x-oc::form-field&gt;

@@ -102,7 +102,7 @@ class JoinGame extends Component
           <oc-demo title="OTP input - full code and submit">
 <form class="oc-field" id="oc-otp-full-form">
   <label class="oc-field-label" for="oc-otp-full">Authentication code</label>
-  <input class="oc-otp" id="oc-otp-full" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6; --oc-otp-size: 1.75rem" value="482916">
+  <input class="oc-otp oc-otp--size-1.75" id="oc-otp-full" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6" value="482916">
   <p class="oc-field-description">Click the field: the code stays in place.</p>
 </form>
 <script>
@@ -114,7 +114,7 @@ class JoinGame extends Component
 </script>
 <oc-code lang="html">&lt;form class="oc-field" action="/two-factor" method="post"&gt;
   &lt;label class="oc-field-label" for="oc-otp-full"&gt;Authentication code&lt;/label&gt;
-  &lt;input class="oc-otp" id="oc-otp-full" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6; --oc-otp-size: 1.75rem"&gt;
+  &lt;input class="oc-otp oc-otp--size-1.75" id="oc-otp-full" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6"&gt;
 &lt;/form&gt;
 &lt;script&gt;
   // submit once the sixth digit is in: the input already has its value here
@@ -177,14 +177,14 @@ class TwoFactor extends Component
 
 {{-- resources/views/livewire/two-factor.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::wire.otp model="code" complete="verify" label="Authentication code" style="--oc-otp-length: 6; --oc-otp-size: 1.75rem" /&gt;
+    &lt;x-oc::wire.otp model="code" complete="verify" label="Authentication code" class="oc-otp--size-1.75" style="--oc-otp-length: 6" /&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
 
           <h3 class="oc-section-content__title mt-2" id="active-cell">Active cell and a code from outside <span class="oc-badge-version">v0.17.1</span></h3>
           <p class="oc-section-content__desc">While the field has focus, the cell the next character goes to gets a soft tint and a line in the ring colour, so it is clear where typing continues (click a cell to move it). React and Vue do this themselves; in plain HTML, Blade and Livewire load <code>oc-form-extras.js</code>, which sets <code>data-otp-active</code> and <code>--oc-otp-active</code>. <code>onComplete</code> (React), <code>@complete</code> (Vue) and the Livewire <code>complete</code> method now also run when the value arrives complete from outside (a code from a link or set by the server), and on load when it is already complete; once per code.</p>
           <oc-demo title="OTP input - active cell and complete">
-<div style="display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.5rem;align-items:start">
+<div class="gap-1.5 grid inline-size-full align-items-start grid-cols-fit-64">
   <div class="oc-field">
     <label class="oc-field-label" for="oc-otp-active">Click a cell or type</label>
     <input class="oc-otp oc-otp--len-6" id="oc-otp-active" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" value="48">
@@ -295,7 +295,7 @@ class MagicLink extends Component
           <h3 class="oc-section-content__title mt-2" id="block-tiles">Full width, large and tiles <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc">A team code on a tablet: <code>block</code> (<code>.oc-otp--block</code>) takes the full width of the parent and the cells share it, the digits scale with them. <code>size="lg"</code> (<code>.oc-otp--lg</code>) makes the digits larger. <code>tiles</code> (<code>.oc-otp--tiles</code>) draws a tile per character with a bar under it; the bar of the next cell takes the ring color while you type, and turns red with <code>aria-invalid</code>. Still one real input, and the width counts the spacing after the last character, so a full code never scrolls.</p>
           <oc-demo title="OTP input - block, lg and tiles">
-<div style="display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));grid-auto-rows:1fr;gap:1rem;align-items:stretch">
+<div class="gap-1 grid inline-size-full grid-rows-1fr grid-cols-fit-64 align-items-stretch">
   <div class="oc-card oc-card--p-1 block-size-full">
     <div class="oc-field">
       <label class="oc-field-label" for="oc-otp-team">Team code: block, lg</label>
@@ -315,7 +315,7 @@ class MagicLink extends Component
     </div>
   </div>
 </div>
-<oc-code lang="html">&lt;div style="display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));grid-auto-rows:1fr;gap:1rem;align-items:stretch"&gt;
+<oc-code lang="html">&lt;div class="gap-1 grid inline-size-full grid-rows-1fr grid-cols-fit-64 align-items-stretch"&gt;
   &lt;div class="oc-card oc-card--p-1 block-size-full"&gt;
     &lt;div class="oc-field"&gt;
       &lt;label class="oc-field-label" for="oc-otp-team"&gt;Team code: block, lg&lt;/label&gt;
