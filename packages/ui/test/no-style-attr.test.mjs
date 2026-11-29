@@ -169,6 +169,21 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/pro.html",
   "apps/site/src/content/ui/security.html",
   "apps/site/src/content/ui/webicons.html",
+  "apps/site/src/content/ui/blocks/app-header.html",
+  "apps/site/src/content/ui/blocks/app-shell.html",
+  "apps/site/src/content/ui/blocks/auth.html",
+  "apps/site/src/content/ui/blocks/dashboard-01.html",
+  "apps/site/src/content/ui/blocks/data-table.html",
+  "apps/site/src/content/ui/blocks/hero.html",
+  "apps/site/src/content/ui/blocks/onboarding-checklist.html",
+  "apps/site/src/content/ui/blocks/pricing.html",
+  "apps/site/src/content/ui/blocks/product-list.html",
+  "apps/site/src/content/ui/blocks/profile-header.html",
+  "apps/site/src/content/ui/blocks/quote-lines.html",
+  "apps/site/src/content/ui/blocks/relations-list.html",
+  "apps/site/src/content/ui/blocks/route-progress.html",
+  "apps/site/src/content/ui/blocks/sidebars.html",
+  "apps/site/src/content/ui/components/affix-input.html",
 ];
 
 export { DATA_PROPS, EMAIL_MARKUP } from "./style-data.mjs";
