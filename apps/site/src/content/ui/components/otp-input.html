@@ -131,7 +131,7 @@ export function TwoFactor({ submit }: { submit: (code: string) =&gt; void }) {
   // onComplete runs after the render with the full code: the state already holds it
   return (
     &lt;FormField label="Authentication code"&gt;
-      &lt;OtpInput name="code" value={code} onChange={setCode} onComplete={() =&gt; submit(code)} style={{ "--oc-otp-size": "1.75rem" } as CSSProperties} /&gt;
+      &lt;OtpInput name="code" value={code} onChange={setCode} onComplete={() =&gt; submit(code)} className="oc-otp--size-1.75" /&gt;
     &lt;/FormField&gt;
   );
 }</oc-code>
@@ -146,12 +146,12 @@ const code = ref('')
 
 &lt;template&gt;
   &lt;OcFormField label="Authentication code" v-slot="f"&gt;
-    &lt;OcOtpInput :id="f.id" v-model="code" name="code" style="--oc-otp-size: 1.75rem" @complete="emit('submit', code)" /&gt;
+    &lt;OcOtpInput :id="f.id" v-model="code" name="code" class="oc-otp--size-1.75" @complete="emit('submit', code)" /&gt;
   &lt;/OcFormField&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;form method="post" action="{{ route('two-factor.login') }}"&gt;
     @csrf
-    &lt;x-oc::otp-input label="Authentication code" name="code" style="--oc-otp-size: 1.75rem" /&gt;
+    &lt;x-oc::otp-input label="Authentication code" name="code" class="oc-otp--size-1.75" /&gt;
 &lt;/form&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 

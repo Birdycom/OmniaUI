@@ -259,6 +259,22 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/components/doc-viewer.html",
   "apps/site/src/content/ui/components/feature-card.html",
   "apps/site/src/content/ui/components/fly-in.html",
+  "apps/site/src/content/ui/components/glass.html",
+  "apps/site/src/content/ui/components/hover-card.html",
+  "apps/site/src/content/ui/components/hover-effects.html",
+  "apps/site/src/content/ui/components/lazy.html",
+  "apps/site/src/content/ui/components/message-thread.html",
+  "apps/site/src/content/ui/components/otp-input.html",
+  "apps/site/src/content/ui/components/price-card.html",
+  "apps/site/src/content/ui/components/progress.html",
+  "apps/site/src/content/ui/components/ribbon.html",
+  "apps/site/src/content/ui/components/sheet.html",
+  "apps/site/src/content/ui/components/showcase.html",
+  "apps/site/src/content/ui/components/site-header.html",
+  "apps/site/src/content/ui/components/slider.html",
+  "apps/site/src/content/ui/components/tint-card.html",
+  "apps/site/src/content/ui/components/tree.html",
+  "apps/site/src/content/ui/components/watermark.html",
 ];
 
 export { DATA_PROPS, EMAIL_MARKUP } from "./style-data.mjs";
