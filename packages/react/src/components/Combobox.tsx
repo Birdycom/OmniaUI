@@ -212,7 +212,8 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     // A header (or icon-only) trigger is narrow: the list gets at least 12rem and stays inside the viewport.
     const width = header ? Math.max(r.width, 192) : r.width;
     const left = header ? Math.max(8, Math.min(r.left, window.innerWidth - width - 8)) : r.left;
-    setPlace({ position: "fixed", top: r.bottom + 4, left, width });
+    // 0.18.0: the place as data; .oc-combobox-list--portal is fixed and reads it
+    setPlace({ "--oc-portal-top": `${r.bottom + 4}px`, "--oc-portal-left": `${left}px`, "--oc-portal-width": `${width}px` } as CSSProperties);
   }, [header]);
   useIsoLayoutEffect(() => {
     if (!portal || !open) return;

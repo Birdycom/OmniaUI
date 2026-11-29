@@ -37,11 +37,11 @@ export function lensMap(w, h, radius = 28) {
   const ih = Math.max(0, h - 2 * e);
   const r = Math.max(0, Math.min(radius - e / 2, iw / 2, ih / 2));
   const svg = `<svg xmlns="${NS}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`
-    + `<defs><linearGradient id="x" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>`
+    + `<style>.s{mix-blend-mode:screen}</style><defs><linearGradient id="x" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>`
     + `<linearGradient id="y" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#00f"/></linearGradient>`
     + `<filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${blur}"/></filter></defs>`
     + `<rect width="${w}" height="${h}" fill="url(#x)"/>`
-    + `<rect width="${w}" height="${h}" fill="url(#y)" style="mix-blend-mode:screen"/>`
+    + `<rect width="${w}" height="${h}" fill="url(#y)" class="s"/>`
     + `<rect x="${e}" y="${e}" width="${iw}" height="${ih}" rx="${r}" fill="#800080" filter="url(#b)"/></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
@@ -70,7 +70,6 @@ function defs(doc) {
     svg.setAttribute("height", "0");
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
-    svg.style.cssText = "position:absolute;inline-size:0;block-size:0;overflow:hidden;pointer-events:none";
     doc.body.append(svg);
   }
   return svg;

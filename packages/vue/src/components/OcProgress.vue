@@ -54,7 +54,7 @@ const tone = computed(() => {
       v-for="(p, i) in segments"
       :key="i"
       :class="['oc-progress-segment', p.tone && p.tone !== 'default' && `oc-progress-segment--${p.tone}`, p.label && 'oc-tooltip']"
-      :style="{ inlineSize: `${widths[i]}%` }"
+      :style="{ '--oc-progress-value': `${widths[i]}%` }"
       :data-tooltip="p.label ? `${p.label}: ${partValue(p)}` : undefined"
     ></span>
   </div>
@@ -67,7 +67,7 @@ const tone = computed(() => {
     :aria-valuemax="limit"
     :aria-label="label"
   >
-    <div :class="['oc-progress-bar', tone !== 'default' && `oc-progress-bar--${tone}`]" :style="{ width: `${percent}%` }"></div>
-    <span v-if="marker != null" class="oc-progress-marker" :style="{ left: `${pct(marker)}%` }"></span>
+    <div :class="['oc-progress-bar', tone !== 'default' && `oc-progress-bar--${tone}`]" :style="{ '--oc-progress-value': `${percent}%` }"></div>
+    <span v-if="marker != null" class="oc-progress-marker" :style="{ '--oc-progress-at': `${pct(marker)}%` }"></span>
   </div>
 </template>

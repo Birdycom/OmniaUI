@@ -45,7 +45,7 @@ describe("Progress striped track and split bar (0.18.0)", () => {
     const bar = container.querySelector(".oc-progress")!;
     expect(bar.className).toContain("oc-progress--striped");
     expect(bar.getAttribute("role")).toBe("progressbar");
-    expect((bar.firstElementChild as HTMLElement).style.width).toBe("38%");
+    expect((bar.firstElementChild as HTMLElement).style.getPropertyValue("--oc-progress-value")).toBe("38%");
   });
   it("segments make a split bar with role img, widths of the sum or of max, and tones", () => {
     const segments = [{ value: 12, tone: "success" as const, label: "Right" }, { value: 4, tone: "danger" as const, label: "Wrong" }, { value: 4, label: "Open" }];
@@ -54,7 +54,7 @@ describe("Progress striped track and split bar (0.18.0)", () => {
     expect(bar.getAttribute("role")).toBe("img");
     expect(bar.getAttribute("aria-label")).toBe("Right 12, Wrong 4, Open 4");
     const parts = bar.querySelectorAll<HTMLElement>(".oc-progress-segment");
-    expect([...parts].map((p) => p.style.inlineSize)).toEqual(["60%", "20%", "20%"]);
+    expect([...parts].map((p) => p.style.getPropertyValue("--oc-progress-value"))).toEqual(["60%", "20%", "20%"]);
     expect(parts[0].className).toContain("oc-progress-segment--success");
     expect(parts[2].className).toBe("oc-progress-segment oc-tooltip"); // 0.18.0 fix A13: an Omnia tooltip, no native title
     expect(container.querySelectorAll(".oc-progress-legend li")).toHaveLength(3);

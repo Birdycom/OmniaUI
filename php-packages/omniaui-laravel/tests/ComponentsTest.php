@@ -137,7 +137,7 @@ class ComponentsTest extends TestCase
 
         $this->assertStringContainsString('role="progressbar"', $html);
         $this->assertStringContainsString('aria-valuenow="60"', $html);
-        $this->assertStringContainsString('oc-progress-bar oc-progress-bar--success" style="width: 60%"', $html);
+        $this->assertStringContainsString('oc-progress-bar oc-progress-bar--success" style="--oc-progress-value: 60%"', $html);
     }
 
     public function test_accordion_and_item_share_a_group(): void

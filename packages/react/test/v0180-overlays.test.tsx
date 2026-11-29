@@ -65,7 +65,7 @@ describe("Combobox portal in the top layer (0.18.0)", () => {
       fireEvent.click(input);
       expect(list.dataset.testOpen).toBe("1");
       expect(list.getAttribute("data-open")).toBe("");
-      expect(list.style.position).toBe("fixed");
+      expect(list.style.getPropertyValue("--oc-portal-top")).toMatch(/px$/);
       // A press in the list keeps the focus; a click chooses and closes.
       const down = new MouseEvent("mousedown", { bubbles: true, cancelable: true });
       list.querySelector('[data-value="2"]')!.dispatchEvent(down);

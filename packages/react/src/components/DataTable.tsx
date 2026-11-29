@@ -4,9 +4,10 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { bindDataTable, setDataTableSelection } from "../../../ui/src/data-table.js";
 import { useControllable } from "../hooks";
+import { cx } from "../utils";
 import { Icon } from "./Icon";
 import { webiconNode } from "./Webicon";
 
@@ -559,7 +560,7 @@ export function DataTable({
                 {selectable && <th data-oc-col="select"><input className="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label={L.selectAll} /></th>}
                 {draggable && <th data-oc-col="order"><span className="oc-visually-hidden">{L.order}</span></th>}
                 {shown.map((col) => (
-                  <th key={col.key} data-oc-col={col.key} data-oc-sort={col.numeric ? "numeric" : "text"} data-numeric={col.numeric ? "" : undefined} data-hide-below={col.hideBelow} aria-sort={ariaSort(col)} style={col.width || col.minWidth ? { width: col.width, minWidth: col.minWidth } : undefined}>
+                  <th key={col.key} data-oc-col={col.key} data-oc-sort={col.numeric ? "numeric" : "text"} data-numeric={col.numeric ? "" : undefined} data-hide-below={col.hideBelow} aria-sort={ariaSort(col)} className={col.width || col.minWidth ? cx(col.width && "oc-table-col--width", col.minWidth && "oc-table-col--min") : undefined} style={col.width || col.minWidth ? ({ "--oc-col-width": col.width, "--oc-col-min": col.minWidth } as CSSProperties) : undefined}>
                     <span className="oc-data-table-th">
                       {col.sortable === false ? col.header : <button className="oc-table-sort" type="button">{col.header}</button>}
                       {resizable && <span className="oc-data-table-resize" role="separator" aria-orientation="vertical" aria-label={fill(L.resize, col.header)} />}
@@ -609,7 +610,7 @@ export function DataTable({
                       </td>
                     );
                   })}
-                  <td data-oc-col="actions"><div style={{ display: "flex", gap: "0.375rem", justifyContent: "flex-end" }}>{rowActions ? rowActions(row) : defaultActions(row, L.edit)}</div></td>
+                  <td data-oc-col="actions"><div className="flex gap-0.3 justify-flex-end">{rowActions ? rowActions(row) : defaultActions(row, L.edit)}</div></td>
                 </tr>
               ))}
             </tbody>

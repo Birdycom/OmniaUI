@@ -53,11 +53,10 @@ const labelOf = (item) => item.dataset.label || item.querySelector(".oc-sortable
 function liveRegion(list) {
   if (list._ocLive?.isConnected) return list._ocLive;
   const live = list.ownerDocument.createElement("div");
-  live.className = "oc-sr-only";
+  live.className = "oc-sr-only oc-visually-hidden";
   live.setAttribute("aria-live", "polite");
   live.setAttribute("aria-atomic", "true");
   live.setAttribute("data-oc-sortable-live", "");
-  live.style.cssText = "position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
   if (list.closest("[wire\\:id]")) (list.closest("dialog, [popover]") ?? list.ownerDocument.body).append(live);
   else list.after(live);
   list._ocLive = live;

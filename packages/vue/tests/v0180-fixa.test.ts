@@ -152,7 +152,7 @@ describe('A11 / A13 OcSplitBar', () => {
   it('parts above max against their sum, a negative part counts as 0, tooltips instead of title', () => {
     const w = mount(OcSplitBar, { props: { legend: true, max: 10, segments: [{ value: 8, label: 'Done' }, { value: 4, label: 'Late' }, { value: -3, label: 'Lost' }] } })
     const segs = w.findAll('.oc-progress-segment')
-    expect(segs.map((s) => (s.element as HTMLElement).style.inlineSize)).toEqual(['66.67%', '33.33%', '0%'])
+    expect(segs.map((s) => (s.element as HTMLElement).style.getPropertyValue('--oc-progress-value'))).toEqual(['66.67%', '33.33%', '0%'])
     expect(segs[2].attributes('data-tooltip')).toBe('Lost: 0')
     expect(segs[2].attributes('title')).toBeUndefined()
     expect(w.findAll('.oc-progress-legend li')[2].text()).toBe('Lost 0')

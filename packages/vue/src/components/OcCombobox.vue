@@ -167,7 +167,8 @@ function measure() {
   // A header (or icon-only) trigger is narrow: the list gets at least 12rem and stays inside the viewport.
   const width = header.value ? Math.max(r.width, 192) : r.width
   const left = header.value ? Math.max(8, Math.min(r.left, window.innerWidth - width - 8)) : r.left
-  place.value = { position: 'fixed', top: `${r.bottom + 4}px`, left: `${left}px`, width: `${width}px` }
+  // 0.18.0: the place as data; .oc-combobox-list--portal is fixed and reads it
+  place.value = { '--oc-portal-top': `${r.bottom + 4}px`, '--oc-portal-left': `${left}px`, '--oc-portal-width': `${width}px` }
 }
 // 0.18.0: follow the field every frame during the first second, while a sheet or drawer may still be sliding in.
 let frame = 0

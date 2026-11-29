@@ -69,7 +69,7 @@
             <label class="oc-visually-hidden" for="{{ $mailId }}">{{ $newsletter['label'] ?? 'E-mail' }}</label><input class="oc-input" id="{{ $mailId }}" type="email" name="{{ $newsletter['name'] ?? 'email' }}" @if (isset($newsletter['placeholder'])) placeholder="{{ $newsletter['placeholder'] }}" @endif autocomplete="email" required {{ $bag($newsletter['inputAttributes'] ?? []) }}><button class="oc-btn" type="submit">{{ $newsletter['button'] ?? 'Subscribe' }}</button>
         </form>
             @if (! empty($social))
-        <div style="margin-block-start:1.25rem"><ul class="oc-site-footer__social" aria-label="{{ $socialLabel }}">@foreach ($social as $s)<li><a href="{{ \Omniacss\Laravel\Href::safe($s['href'] ?? null) ?? '#' }}" aria-label="{{ $s['label'] ?? '' }}"><x-oc::webicon :name="$s['icon']" bare fallback="iconify" /></a></li>@endforeach</ul></div>
+        <div class="oc-site-footer__social-wrap"><ul class="oc-site-footer__social" aria-label="{{ $socialLabel }}">@foreach ($social as $s)<li><a href="{{ \Omniacss\Laravel\Href::safe($s['href'] ?? null) ?? '#' }}" aria-label="{{ $s['label'] ?? '' }}"><x-oc::webicon :name="$s['icon']" bare fallback="iconify" /></a></li>@endforeach</ul></div>
             @endif
         @elseif (! empty($social))
         <ul class="oc-site-footer__social" aria-label="{{ $socialLabel }}">@foreach ($social as $s)<li><a href="{{ \Omniacss\Laravel\Href::safe($s['href'] ?? null) ?? '#' }}" aria-label="{{ $s['label'] ?? '' }}"><x-oc::webicon :name="$s['icon']" bare fallback="iconify" /></a></li>@endforeach</ul>

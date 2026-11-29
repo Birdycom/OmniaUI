@@ -473,7 +473,7 @@ describe('OcBlockHeroOrbit 0.17.0 options', () => {
     expect(marks[1].attributes('style')).toContain('135deg')
     expect(marks[3].attributes('style')).toContain('300deg')
     expect(marks[0].find('span').classes()).toEqual(['oc-product-mark', 'oc-product-mark--soft', 'oc-accent--green'])
-    expect(w.find('.oc-block-orbit-center').classes()).toEqual(['oc-block-orbit-center', 'oc-product-mark', 'oc-product-mark--xl', 'oc-accent--blue'])
+    expect(w.find('.oc-block-orbit-center').classes()).toEqual(['oc-block-orbit-center', 'oc-block-orbit-center--mark', 'oc-product-mark', 'oc-product-mark--xl', 'oc-accent--blue'])
     expect(w.find('.oc-code-window').exists()).toBe(false)
   })
 })

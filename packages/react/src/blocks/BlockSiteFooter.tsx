@@ -112,7 +112,7 @@ export const BlockSiteFooter = forwardRef<HTMLElement, BlockSiteFooterProps>(fun
               {brandLink}
               {about != null && <p>{about}</p>}
               {signup}
-              {socialList && (signup ? <div style={{ marginBlockStart: "1.25rem" }}>{socialList}</div> : socialList)}
+              {socialList && (signup ? <div className="oc-site-footer__social-wrap">{socialList}</div> : socialList)}
             </div>
             {columns.map((col, i) => (
               <div key={i}>

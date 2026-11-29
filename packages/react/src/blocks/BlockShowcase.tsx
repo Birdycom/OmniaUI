@@ -40,7 +40,7 @@ export const BlockShowcase = forwardRef<HTMLElement, BlockShowcaseProps>(functio
             <a className={cx("oc-product-card", p.accent && `oc-accent--${p.accent}`, "p-0 overflow-hidden")} href={p.href} key={i}>
               <span className="oc-browser-frame m-1">
                 <span className="oc-browser-frame__bar"><i /><i /><i /></span>
-                <span className="oc-browser-frame__body" style={p.background ? { background: p.background } : undefined}>
+                <span className={cx("oc-browser-frame__body", p.background && "oc-browser-frame__body--bg")} style={p.background ? ({ "--oc-browser-frame-bg": p.background } as CSSProperties) : undefined}>
                   {p.image && <img src={p.image} alt={p.imageAlt ?? ""} />}
                 </span>
               </span>

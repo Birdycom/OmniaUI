@@ -65,7 +65,7 @@ const esc = (text: string) => text.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeA
 function printCodes() {
   const frame = document.createElement('iframe')
   frame.setAttribute('aria-hidden', 'true')
-  frame.style.cssText = 'position:fixed;inline-size:0;block-size:0;border:0;inset:auto auto 0 0'
+  frame.className = 'oc-print-frame'
   frame.srcdoc = `<!doctype html><meta charset="utf-8"><title>${esc(props.title)}</title><style>body{font:14px ui-monospace,Consolas,monospace;margin:2cm}h1{font:600 16px system-ui,sans-serif}ul{list-style:none;padding:0;columns:2}</style><h1>${esc(props.title)}</h1><ul>${props.codes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`
   frame.addEventListener('load', () => {
     frame.contentWindow?.print()

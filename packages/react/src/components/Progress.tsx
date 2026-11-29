@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import type { HTMLAttributes } from "react";
+import type { CSSProperties, HTMLAttributes } from "react";
 import { cx } from "../utils";
 
 export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
@@ -76,7 +76,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
           <span
             key={i}
             className={cx("oc-progress-segment", p.tone && p.tone !== "default" && `oc-progress-segment--${p.tone}`, p.label && "oc-tooltip")}
-            style={{ inlineSize: `${widths[i]}%` }}
+            style={{ "--oc-progress-value": `${widths[i]}%` } as CSSProperties}
             data-tooltip={p.label ? `${p.label}: ${segmentValue(p)}` : undefined}
           />
         ))}
@@ -96,8 +96,8 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
       aria-valuemax={max}
       {...rest}
     >
-      <div className={cx("oc-progress-bar", tone !== "default" && `oc-progress-bar--${tone}`)} style={{ width: `${pct}%` }} />
-      {marker != null && <span className="oc-progress-marker" style={{ left: `${percent(marker)}%` }} />}
+      <div className={cx("oc-progress-bar", tone !== "default" && `oc-progress-bar--${tone}`)} style={{ "--oc-progress-value": `${pct}%` } as CSSProperties} />
+      {marker != null && <span className="oc-progress-marker" style={{ "--oc-progress-at": `${percent(marker)}%` } as CSSProperties} />}
     </div>
   );
 });

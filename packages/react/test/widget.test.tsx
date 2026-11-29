@@ -50,7 +50,7 @@ describe("widget components", () => {
     const { container } = render(<Progress value={38} max={50} size="sm" glow levels marker={10} aria-label="Week" />);
     expect(container.firstChild).toHaveClass("oc-progress", "oc-progress--sm", "oc-progress--glow");
     expect(container.querySelector(".oc-progress-bar")).toHaveClass("oc-progress-bar--warning");
-    expect(container.querySelector(".oc-progress-marker")).toHaveStyle({ left: "20%" });
+    expect(container.querySelector<HTMLElement>(".oc-progress-marker")!.style.getPropertyValue("--oc-progress-at")).toBe("20%");
     const fixed = render(<Progress value={95} levels variant="success" />).container;
     expect(fixed.querySelector(".oc-progress-bar")).toHaveClass("oc-progress-bar--success");
   });

@@ -21,7 +21,7 @@ const result = computed(() => {
 
 <template>
   <figure :class="['oc-barcode', result.qr && 'oc-barcode--qr', size !== 'md' && `oc-barcode--${size}`, variant === 'bare' && 'oc-barcode--bare']" :data-error="result.error ? '' : undefined" :data-fallback-used="result.fell ? '' : undefined">
-    <span v-if="result.svg" style="display: contents" v-html="result.svg"></span>
+    <span v-if="result.svg" class="contents" v-html="result.svg"></span>
     <figcaption v-if="digits || result.error" class="oc-barcode__digits">
       <template v-if="result.error">{{ `${value}: ${result.error}` }}</template>
       <span v-for="(g, i) in result.groups" v-else :key="i" class="oc-barcode__group">{{ g }}</span>

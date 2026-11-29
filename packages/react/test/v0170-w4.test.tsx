@@ -521,7 +521,8 @@ describe("BlockHeroOrbit 0.17.0 options", () => {
     expect(marks[3].style.getPropertyValue("--oc-orbit-angle")).toBe("300deg");
     expect(marks[0].firstElementChild?.className).toBe("oc-product-mark oc-product-mark--soft oc-accent--green");
     const center = container.querySelector<HTMLElement>(".oc-block-orbit-center")!;
-    expect(center.className).toBe("oc-block-orbit-center oc-product-mark oc-product-mark--xl oc-accent--blue");
+    expect(center.className).toBe("oc-block-orbit-center oc-block-orbit-center--mark oc-product-mark oc-product-mark--xl oc-accent--blue");
+    expect(center.getAttribute("style")).toBeNull();
     expect(center.getAttribute("aria-hidden")).toBe("true");
     expect(container.querySelector(".oc-code-window")).toBeNull();
   });

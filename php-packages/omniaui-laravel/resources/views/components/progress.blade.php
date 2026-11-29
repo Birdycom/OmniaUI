@@ -28,14 +28,14 @@
 <div {{ $attributes->class(['oc-progress', 'oc-progress--split', 'oc-progress--'.$size => in_array($size, ['xs', 'sm'], true), 'oc-progress--striped' => $track === 'striped'])->merge(['role' => 'img', 'aria-label' => $splitLabel]) }}>
     @foreach (array_values($segments) as $p)
         @php $tone = $p['tone'] ?? 'default'; @endphp
-        <span @class(['oc-progress-segment', 'oc-progress-segment--'.$tone => $tone !== 'default', 'oc-tooltip' => ! empty($p['label'])]) style="inline-size: {{ $splitTotal > 0 ? round($partValue($p) / $splitTotal * 100, 2) : 0 }}%" @if (! empty($p['label'])) data-tooltip="{{ $p['label'] }}: {{ $partValue($p) }}" @endif></span>
+        <span @class(['oc-progress-segment', 'oc-progress-segment--'.$tone => $tone !== 'default', 'oc-tooltip' => ! empty($p['label'])]) style="--oc-progress-value: {{ $splitTotal > 0 ? round($partValue($p) / $splitTotal * 100, 2) : 0 }}%" @if (! empty($p['label'])) data-tooltip="{{ $p['label'] }}: {{ $partValue($p) }}" @endif></span>
     @endforeach
 </div>
 @else
 <div {{ $attributes->class(['oc-progress', 'oc-progress--'.$size => in_array($size, ['xs', 'sm'], true), 'oc-progress--glow' => $glow, 'oc-progress--striped' => $track === 'striped'])->merge(['role' => 'progressbar', 'aria-valuenow' => $value, 'aria-valuemin' => 0, 'aria-valuemax' => $total, 'aria-label' => $label]) }}>
-    <div class="oc-progress-bar{{ $tone ? ' oc-progress-bar--'.$tone : '' }}" style="width: {{ $percent }}%"></div>
+    <div class="oc-progress-bar{{ $tone ? ' oc-progress-bar--'.$tone : '' }}" style="--oc-progress-value: {{ $percent }}%"></div>
     @if ($marker !== null)
-        <span class="oc-progress-marker" style="left: {{ round($pct($marker), 2) }}%"></span>
+        <span class="oc-progress-marker" style="--oc-progress-at: {{ round($pct($marker), 2) }}%"></span>
     @endif
 </div>
 @endif

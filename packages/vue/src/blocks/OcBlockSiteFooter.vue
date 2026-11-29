@@ -109,7 +109,7 @@ function onSubmit(e: Event) {
             <input :id="mailId" v-model="email" class="oc-input" type="email" :name="newsletter.name ?? 'email'" :placeholder="newsletter.placeholder" autocomplete="email" required>
             <button class="oc-btn" type="submit">{{ newsletter.button ?? 'Subscribe' }}</button>
           </form>
-          <div v-if="social?.length && newsletter" style="margin-block-start: 1.25rem">
+          <div v-if="social?.length && newsletter" class="oc-site-footer__social-wrap">
             <ul class="oc-site-footer__social" :aria-label="socialLabel">
               <li v-for="s in social" :key="s.href + s.label"><a :href="s.href" :aria-label="s.label"><OcWebicon :name="s.icon" bare fallback="iconify" /></a></li>
             </ul>

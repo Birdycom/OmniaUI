@@ -52,7 +52,7 @@ export const Barcode = forwardRef<HTMLElement, BarcodeProps>(function Barcode(
       data-fallback-used={result.fell ? "" : undefined}
       {...rest}
     >
-      {result.svg && <span style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: result.svg }} />}
+      {result.svg && <span className="contents" dangerouslySetInnerHTML={{ __html: result.svg }} />}
       {(digits || result.error) && (
         <figcaption className="oc-barcode__digits">
           {result.error

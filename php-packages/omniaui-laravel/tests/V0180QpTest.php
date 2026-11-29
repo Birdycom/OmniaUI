@@ -28,17 +28,17 @@ class V0180QpTest extends TestCase
     {
         $striped = $this->render('<x-oc::progress :value="3" :max="8" track="striped" label="Stops" />');
         $this->assertElement($striped, 'div', 'oc-progress oc-progress--striped', ['role' => 'progressbar', 'aria-valuemax' => '8']);
-        $this->assertStringContainsString('width: 37.5%', $striped);
+        $this->assertStringContainsString('--oc-progress-value: 37.5%', $striped);
 
         $split = $this->render('<x-oc::split-bar legend :segments="[[\'value\' => 12, \'tone\' => \'success\', \'label\' => \'Right\'], [\'value\' => 4, \'tone\' => \'danger\', \'label\' => \'Wrong\'], [\'value\' => 4, \'label\' => \'Open\']]" />');
         $this->assertElement($split, 'div', 'oc-progress oc-progress--split', ['role' => 'img', 'aria-label' => 'Right 12, Wrong 4, Open 4']);
-        $this->assertStringContainsString('class="oc-progress-segment oc-progress-segment--success oc-tooltip" style="inline-size: 60%" data-tooltip="Right: 12"', $split);
-        $this->assertStringContainsString('class="oc-progress-segment oc-tooltip" style="inline-size: 20%" data-tooltip="Open: 4"', $split);
+        $this->assertStringContainsString('class="oc-progress-segment oc-progress-segment--success oc-tooltip" style="--oc-progress-value: 60%" data-tooltip="Right: 12"', $split);
+        $this->assertStringContainsString('class="oc-progress-segment oc-tooltip" style="--oc-progress-value: 20%" data-tooltip="Open: 4"', $split);
         $this->assertSame(3, substr_count($split, '<li'));
 
         $max = $this->render('<x-oc::progress :max="20" :segments="[[\'value\' => 9], [\'value\' => 3, \'tone\' => \'warning\']]" />');
-        $this->assertStringContainsString('inline-size: 45%', $max);
-        $this->assertStringContainsString('inline-size: 15%', $max);
+        $this->assertStringContainsString('--oc-progress-value: 45%', $max);
+        $this->assertStringContainsString('--oc-progress-value: 15%', $max);
     }
 
     public function test_severity_card_compact_and_calm(): void

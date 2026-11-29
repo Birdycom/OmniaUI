@@ -74,7 +74,7 @@
           @endif
       </div>
 @if (is_array($centerMark) && ! (isset($center) && trim((string) $center) !== ''))
-      <span class="oc-block-orbit-center oc-product-mark oc-product-mark--xl{{ ! empty($centerMark['accent']) ? ' oc-accent--'.$centerMark['accent'] : '' }}" style="inline-size: var(--oc-mark-size);" aria-hidden="true">{{ $centerMark['glyph'] ?? '' }}</span>
+      <span class="oc-block-orbit-center oc-product-mark oc-product-mark--xl{{ ! empty($centerMark['accent']) ? ' oc-accent--'.$centerMark['accent'] : '' }} oc-block-orbit-center--mark" aria-hidden="true">{{ $centerMark['glyph'] ?? '' }}</span>
 @else
       <div class="oc-code-window oc-block-orbit-center">
           @if (isset($center) && trim((string) $center) !== '')

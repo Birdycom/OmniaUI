@@ -52,13 +52,13 @@ class V0180FixaTest extends TestCase
     public function test_a11_a13_a44_progress_split_and_bad_values(): void
     {
         $split = $this->render('<x-oc::split-bar legend :max="10" :segments="[[\'value\' => 8, \'label\' => \'Done\'], [\'value\' => 4, \'label\' => \'Late\'], [\'value\' => -3, \'label\' => \'Lost\']]" />');
-        $this->assertStringContainsString('inline-size: 66.67%', $split);
-        $this->assertStringContainsString('inline-size: 33.33%', $split);
+        $this->assertStringContainsString('--oc-progress-value: 66.67%', $split);
+        $this->assertStringContainsString('--oc-progress-value: 33.33%', $split);
         $this->assertStringContainsString('data-tooltip="Lost: 0"', $split);
         $this->assertStringNotContainsString('title=', $split);
         $this->assertStringContainsString('Lost 0</li>', $split);
-        $this->assertStringContainsString('width: 0%', $this->render('<x-oc::progress value="abc" />'));
-        $this->assertStringContainsString('width: 50%', $this->render('<x-oc::progress value="5" max="10" />'));
+        $this->assertStringContainsString('--oc-progress-value: 0%', $this->render('<x-oc::progress value="abc" />'));
+        $this->assertStringContainsString('--oc-progress-value: 50%', $this->render('<x-oc::progress value="5" max="10" />'));
     }
 
     public function test_a19_a21_a48_chart_line_gaps_zero_head_and_negative_values(): void

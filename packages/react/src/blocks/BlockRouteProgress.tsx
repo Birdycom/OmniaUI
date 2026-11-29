@@ -1,6 +1,6 @@
 // File: packages/react/src/blocks/BlockRouteProgress.tsx | Map: types -> BlockRouteProgress (head -> progress -> next-step button -> ol of steps)
 import { forwardRef, useId } from "react";
-import type { HTMLAttributes, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "../utils";
 import { webiconNode } from "../components/Webicon";
 
@@ -68,7 +68,7 @@ export const BlockRouteProgress = forwardRef<HTMLElement, BlockRouteProgressProp
       <div className="oc-block-route-progress-bar">
         <div className="oc-block-route-progress-bar-label"><span>{progressLabel ?? `${done} of ${total} steps done`}</span><span>{pct}%</span></div>
         <div className="oc-progress" role="progressbar" aria-label="Steps done" aria-valuenow={done} aria-valuemin={0} aria-valuemax={total}>
-          <div className="oc-progress-bar" style={{ width: `${pct}%` }} />
+          <div className="oc-progress-bar" style={{ "--oc-progress-value": `${pct}%` } as CSSProperties} />
         </div>
       </div>
       {next && (

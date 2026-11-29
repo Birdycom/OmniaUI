@@ -125,14 +125,8 @@
     $bulkBuiltIn = array_map(fn ($k) => array_merge(['key' => $k, 'label' => $bulkText[$k], 'tone' => ['delete' => 'destructive', 'clear' => 'ghost'][$k] ?? 'outline'], (array) ($bulkOwn[$k] ?? [])), $bulkKeys);
     $bulkExtra = array_values(array_filter((array) $bulkActions, fn ($a) => ! in_array($a['key'] ?? null, $bulkKeys, true)));
     $bulkButtons = array_values(array_filter([...array_slice($bulkBuiltIn, 0, -1), ...$bulkExtra, $bulkBuiltIn[5]], fn ($a) => empty($a['hidden'])));
-    // 0.17.2: column width / min-width on the th.
-    $colStyle = function (array $c): ?string {
-        $w = $c['width'] ?? null;
-        $min = $c['minWidth'] ?? $c['min-width'] ?? null;
-        $css = ($w ? 'width: '.$w.';' : '').($min ? ($w ? ' ' : '').'min-width: '.$min.';' : '');
-
-        return $css !== '' ? $css : null;
-    };
+    // 0.17.2: column width / min-width on the th. 0.18.0: as data (--oc-col-width, --oc-col-min) with the class that uses it.
+    $colMin = fn (array $c): ?string => $c['minWidth'] ?? $c['min-width'] ?? null;
 @endphp
 <div @class(['oc-data-table', 'oc-data-table--bordered' => $variant === 'bordered', 'oc-data-table--plain' => ! $striped, 'oc-column-menu-scope' => $columnMenu]) id="{{ $tableId }}" data-page-size="{{ $pagination ? $pageSize : 0 }}" @if($scriptLabels) data-oc-labels="{{ json_encode($scriptLabels, JSON_UNESCAPED_UNICODE) }}" @endif @unless($view) data-oc-no-grid @endunless @if($live) data-oc-live="true" @endif @if($server) data-oc-server="true" data-oc-total="{{ $total ?? count($rows) }}" data-oc-current-page="{{ $page ?? 1 }}" @endif @if($searchDelay !== null) data-oc-search-delay="{{ (int) $searchDelay }}" @endif @if($loading) aria-busy="true" @endif>
     @if ($tabs)
@@ -244,7 +238,9 @@
                         @endif
                         @foreach ($shown as $column)
                             @php($sorted = $ariaSort($column))
-                            <th data-oc-col="{{ $column['key'] }}" data-oc-sort="{{ !empty($column['numeric']) ? 'numeric' : 'text' }}" @if(!empty($column['numeric'])) data-numeric @endif @if($column['hideBelow']) data-hide-below="{{ $column['hideBelow'] }}" @endif @if($sorted) aria-sort="{{ $sorted }}" @endif @if($colStyle($column)) style="{{ $colStyle($column) }}" @endif>
+                            @php($colW = $column['width'] ?? null)
+                            @php($colMinW = $colMin($column))
+                            <th data-oc-col="{{ $column['key'] }}" data-oc-sort="{{ !empty($column['numeric']) ? 'numeric' : 'text' }}" @if(!empty($column['numeric'])) data-numeric @endif @if($column['hideBelow']) data-hide-below="{{ $column['hideBelow'] }}" @endif @if($sorted) aria-sort="{{ $sorted }}" @endif @if($colW || $colMinW) @class(['oc-table-col--width' => $colW, 'oc-table-col--min' => $colMinW]) style="@if($colW)--oc-col-width: {{ $colW }};@endif @if($colMinW)--oc-col-min: {{ $colMinW }};@endif" @endif>
                                 <span class="oc-data-table-th">
                                     @if (($column['sortable'] ?? true) !== false)
                                         <button class="oc-table-sort" type="button">{{ $column['header'] }}</button>
@@ -282,7 +278,7 @@
                                 @php($badge = $badgeOf($column, $cell))
                                 <td data-oc-col="{{ $column['key'] }}" @if(!empty($column['numeric'])) data-numeric @endif @if($column['hideBelow']) data-hide-below="{{ $column['hideBelow'] }}" @endif @if(isset($row['values'][$column['key']])) data-oc-value="{{ $row['values'][$column['key']] }}" @elseif($badge) data-oc-value="{{ $badge[0] }}" @endif>@if ($badge)<span @class(['oc-badge', 'oc-badge--'.$badge[1] => ! in_array($badge[1], ['default', 'primary', null, ''], true)])>{{ $badge[0] }}</span>@elseif (!empty($column['truncate']) && is_string($cell))<span class="oc-data-table-truncate oc-tooltip" style="--oc-data-table-truncate: {{ $column['truncate'] }}" data-tooltip="{{ $cell }}">{{ $cell }}</span>@else{{ $cell }}@endif</td>
                             @endforeach
-                            <td data-oc-col="actions"><div style="display: flex; gap: 0.375rem; justify-content: flex-end">
+                            <td data-oc-col="actions"><div class="flex gap-0.3 justify-flex-end">
                                 @if (isset($row['actions']))
                                     {{ $row['actions'] }}
                                 @else

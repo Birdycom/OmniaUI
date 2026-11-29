@@ -133,8 +133,10 @@ describe("DataTable bulkActions and column width (0.17.2)", () => {
     const { container } = render(<DataTable columns={columns} rows={rows} />);
     const name = container.querySelector<HTMLElement>('th[data-oc-col="name"]')!;
     const amount = container.querySelector<HTMLElement>('th[data-oc-col="amount"]')!;
-    expect(name.style.minWidth).toBe("12rem");
-    expect(amount.style.width).toBe("8rem");
+    expect(name.style.getPropertyValue("--oc-col-min")).toBe("12rem");
+    expect(name.className).toBe("oc-table-col--min");
+    expect(amount.style.getPropertyValue("--oc-col-width")).toBe("8rem");
+    expect(amount.classList.contains("oc-table-col--width")).toBe(true);
     expect(container.querySelector<HTMLElement>('th[data-oc-col="code"]')!.getAttribute("style")).toBeNull();
     expect(container.querySelector(".oc-data-table-truncate")!.getAttribute("data-tooltip")).toBe("Company 1");
   });

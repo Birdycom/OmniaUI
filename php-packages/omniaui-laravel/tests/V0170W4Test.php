@@ -90,7 +90,7 @@ BLADE);
         $this->assertStringContainsString('name="_token"', $html);
         $this->assertElement($html, 'label', 'oc-visually-hidden', ['for' => 'ft-mail'], 'E-mail');
         $this->assertElement($html, 'input', 'oc-input', ['id' => 'ft-mail', 'type' => 'email', 'name' => 'email', 'placeholder' => 'info@company1.example']);
-        $this->assertStringContainsString('<div style="margin-block-start:1.25rem"><ul class="oc-site-footer__social"', $html);
+        $this->assertStringContainsString('<div class="oc-site-footer__social-wrap"><ul class="oc-site-footer__social"', $html);
     }
 
     public function test_site_footer_newsletter_takes_form_and_input_attributes(): void
@@ -133,7 +133,7 @@ BLADE);
         $this->assertStringContainsString('<b>80</b><span>points</span>', $html);
         $this->assertStringContainsString('<span>5 of 6 steps done</span><span>83%</span>', $html);
         $this->assertStringContainsString('aria-valuenow="5" aria-valuemin="0" aria-valuemax="6"', $html);
-        $this->assertStringContainsString('style="width: 83%"', $html);
+        $this->assertStringContainsString('style="--oc-progress-value: 83%"', $html);
         $this->assertElement($html, 'button', 'oc-block-route-progress-next oc-block-route-progress-next--finish', ['wire:click' => 'finish', 'type' => 'button']);
         $this->assertElement($html, 'span', 'oc-block-route-progress-next-meta', [], '350 m');
         $this->assertElement($html, 'ol', 'oc-block-route-progress-list', ['aria-label' => 'Route steps']);
@@ -286,7 +286,7 @@ BLADE);
         $this->assertStringContainsString('style="--oc-card-min: 26rem;"', $html);
         $this->assertElement($html, 'a', 'oc-product-card oc-accent--green p-0 overflow-hidden', ['href' => '/work/1']);
         $this->assertElement($html, 'a', 'oc-product-card p-0 overflow-hidden', ['href' => '/work/2']);
-        $this->assertStringContainsString('style="background: linear-gradient(135deg, var(--color-green-40), var(--color-teal-80))"', $html);
+        $this->assertStringContainsString('style="--oc-browser-frame-bg: linear-gradient(135deg, var(--color-green-40), var(--color-teal-80))"', $html);
         $this->assertElement($html, 'span', 'oc-pill oc-pill--accent justify-self-start', [], 'Custom website');
         $this->assertStringContainsString('<img src="/shot.png" alt="Shot 2">', $html);
         $this->assertStringNotContainsString('Garden design', $html);
@@ -459,7 +459,7 @@ BLADE);
         $this->assertStringContainsString('style="--oc-orbit-angle: 45deg;"><span class="oc-product-mark oc-product-mark--soft oc-accent--green">A</span>', $html);
         $this->assertStringContainsString('style="--oc-orbit-angle: 135deg;"', $html);
         $this->assertStringContainsString('style="--oc-orbit-angle: 300deg;"', $html);
-        $this->assertElement($html, 'span', 'oc-block-orbit-center oc-product-mark oc-product-mark--xl oc-accent--blue', ['aria-hidden' => 'true', 'style' => 'inline-size: var(--oc-mark-size);'], 'E');
+        $this->assertElement($html, 'span', 'oc-block-orbit-center oc-product-mark oc-product-mark--xl oc-accent--blue oc-block-orbit-center--mark', ['aria-hidden' => 'true'], 'E');
         $this->assertStringNotContainsString('oc-code-window', $html);
     }
 

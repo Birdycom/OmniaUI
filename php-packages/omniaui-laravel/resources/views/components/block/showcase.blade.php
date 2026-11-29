@@ -26,7 +26,7 @@
       @if (is_array($projects))
       @foreach ($projects as $project)
       <a @class(['oc-product-card', 'oc-accent--'.($project['accent'] ?? '') => ! empty($project['accent']), 'p-0 overflow-hidden']) href="{{ $project['href'] ?? '#' }}">
-        <span class="oc-browser-frame m-1"><span class="oc-browser-frame__bar"><i></i><i></i><i></i></span><span class="oc-browser-frame__body"@if (! empty($project['background'])) style="background: {{ $project['background'] }}"@endif>@if (! empty($project['image']))<img src="{{ $project['image'] }}" alt="{{ $project['imageAlt'] ?? '' }}">@endif</span></span>
+        <span class="oc-browser-frame m-1"><span class="oc-browser-frame__bar"><i></i><i></i><i></i></span><span class="oc-browser-frame__body{{ ! empty($project['background']) ? ' oc-browser-frame__body--bg' : '' }}"@if (! empty($project['background'])) style="--oc-browser-frame-bg: {{ $project['background'] }}"@endif>@if (! empty($project['image']))<img src="{{ $project['image'] }}" alt="{{ $project['imageAlt'] ?? '' }}">@endif</span></span>
         <span class="grid gap-0.5 p-1.5 pt-0">
           @if (! empty($project['pill'] ?? $project['tag'] ?? null))
           <span class="oc-pill oc-pill--accent justify-self-start">{{ $project['pill'] ?? $project['tag'] }}</span>

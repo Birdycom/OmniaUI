@@ -409,7 +409,7 @@ export function qrToSvg(matrix, label = "") {
   const width = matrix.length + quiet * 2;
   let d = "";
   matrix.forEach((row, y) => row.forEach((dark, x) => { if (dark) d += `M${x + quiet} ${y + quiet}h1v1h-1z`; }));
-  return `<svg class="oc-barcode__qr" viewBox="0 0 ${width} ${width}" fill="currentColor" shape-rendering="crispEdges" role="img" aria-label="${escapeHtml(label)}" style="aspect-ratio:1/1"><path d="${d}"/></svg>`;
+  return `<svg class="oc-barcode__qr" viewBox="0 0 ${width} ${width}" fill="currentColor" shape-rendering="crispEdges" role="img" aria-label="${escapeHtml(label)}"><path d="${d}"/></svg>`;
 }
 
 /** The human-readable text in groups, as printed on a product: EAN-13 1 · 6 · 6, EAN-8 4 · 4, UPC-A 1 · 5 · 5 · 1
@@ -440,7 +440,7 @@ export function barsToSvg(bits, label = "") {
     i += w;
   }
   const width = bits.length + quiet * 2;
-  return `<svg viewBox="0 0 ${width} 50" preserveAspectRatio="none" fill="currentColor" role="img" aria-label="${escapeHtml(label)}" style="aspect-ratio:${width}/50">${rects}</svg>`;
+  return `<svg class="oc-barcode__bars" viewBox="0 0 ${width} 50" preserveAspectRatio="none" fill="currentColor" role="img" aria-label="${escapeHtml(label)}" style="--oc-barcode-ratio:${width}/50">${rects}</svg>`;
 }
 
 /** A standalone SVG file (white background, black bars, digits under it) to download, print or put on a label.

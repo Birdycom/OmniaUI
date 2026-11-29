@@ -94,8 +94,8 @@ describe('OcDataTable bulk-actions and column width (0.17.2)', () => {
 
   it('puts width and min-width on the th', () => {
     const w = mount(OcDataTable, { props: { columns, rows } })
-    expect((w.find('th[data-oc-col="name"]').element as HTMLElement).style.minWidth).toBe('12rem')
-    expect((w.find('th[data-oc-col="amount"]').element as HTMLElement).style.width).toBe('8rem')
+    expect((w.find('th[data-oc-col="name"]').element as HTMLElement).style.getPropertyValue('--oc-col-min')).toBe('12rem')
+    expect((w.find('th[data-oc-col="amount"]').element as HTMLElement).style.getPropertyValue('--oc-col-width')).toBe('8rem')
     expect(w.find('.oc-data-table-truncate').attributes('data-tooltip')).toBe('Company 1')
   })
 })

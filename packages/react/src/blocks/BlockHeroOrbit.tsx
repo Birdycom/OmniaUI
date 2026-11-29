@@ -81,8 +81,8 @@ export const BlockHeroOrbit = forwardRef<HTMLElement, BlockHeroOrbitProps>(funct
             ))}
           </div>
           {center ?? (centerMark ? (
-            <span className={cx("oc-block-orbit-center oc-product-mark oc-product-mark--xl", centerMark.accent && `oc-accent--${centerMark.accent}`)}
-              style={{ inlineSize: "var(--oc-mark-size)" }} aria-hidden="true">{centerMark.glyph}</span>
+            <span className={cx("oc-block-orbit-center oc-block-orbit-center--mark oc-product-mark oc-product-mark--xl", centerMark.accent && `oc-accent--${centerMark.accent}`)}
+              aria-hidden="true">{centerMark.glyph}</span>
           ) : (
             <div className="oc-code-window oc-block-orbit-center">
               <div className="oc-code-window__bar">

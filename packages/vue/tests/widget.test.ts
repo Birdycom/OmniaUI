@@ -48,7 +48,7 @@ describe('widget components', () => {
     const w = mount(OcProgress, { props: { value: 38, max: 50, size: 'sm', glow: true, levels: true, marker: 10 } })
     expect(w.classes()).toEqual(['oc-progress', 'oc-progress--sm', 'oc-progress--glow'])
     expect(w.find('.oc-progress-bar').classes()).toContain('oc-progress-bar--warning')
-    expect(w.find('.oc-progress-marker').attributes('style')).toContain('left: 20%')
+    expect(w.find('.oc-progress-marker').attributes('style')).toContain('--oc-progress-at: 20%')
     const own = mount(OcProgress, { props: { value: 60, levels: [50, 80] } })
     expect(own.find('.oc-progress-bar').classes()).toContain('oc-progress-bar--warning')
     const fixed = mount(OcProgress, { props: { value: 95, levels: true, variant: 'success' } })

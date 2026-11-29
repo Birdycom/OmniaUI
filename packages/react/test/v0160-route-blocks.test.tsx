@@ -109,7 +109,7 @@ describe("0.16.0 route progress", () => {
       <BlockRouteProgress title="Route 1" score={40} done={3} total={6} next={{ title: "Walk to step 3", meta: "240 m", onClick: onNext, tone: "finish" }}
         steps={[{ name: "Old gate", state: "done", value: "+20" }, { name: "Market square", state: "wrong" }, { name: "Town hall", state: "current" }, { name: "Finish", state: "locked", marker: "mdi:flag-checkered", markerLabel: "Finish" }]} />,
     );
-    expect(container.querySelector<HTMLElement>(".oc-progress-bar")!.style.width).toBe("50%");
+    expect(container.querySelector<HTMLElement>(".oc-progress-bar")!.style.getPropertyValue("--oc-progress-value")).toBe("50%");
     expect(container.querySelector(".oc-progress")!.getAttribute("aria-valuemax")).toBe("6");
     expect(container.querySelector(".oc-block-route-progress-next--finish")).not.toBeNull();
     fireEvent.click(container.querySelector(".oc-block-route-progress-next")!);

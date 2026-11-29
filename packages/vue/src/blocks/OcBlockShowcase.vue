@@ -31,7 +31,7 @@ withDefaults(defineProps<{ eyebrow?: string; title?: string; highlight?: string;
         <a v-for="(p, i) in projects" :key="i" :class="['oc-product-card', p.accent && `oc-accent--${p.accent}`, 'p-0 overflow-hidden']" :href="p.href ?? '#'">
           <span class="oc-browser-frame m-1">
             <span class="oc-browser-frame__bar"><i></i><i></i><i></i></span>
-            <span class="oc-browser-frame__body" :style="p.background ? { background: p.background } : undefined">
+            <span :class="['oc-browser-frame__body', p.background && 'oc-browser-frame__body--bg']" :style="p.background ? { '--oc-browser-frame-bg': p.background } : undefined">
               <img v-if="p.image" :src="p.image" :alt="p.imageAlt ?? ''" />
             </span>
           </span>

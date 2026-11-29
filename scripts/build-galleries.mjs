@@ -123,7 +123,9 @@ const CSS = `
     /* Every card in a grid gets the height of the tallest one (grid-auto-rows: 1fr). */
     .gx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); grid-auto-rows: 1fr; gap: 0.75rem; }
     .gx-grid--blocks { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
-    .gx-card { --c: var(--color-vividblue-60); position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.35rem; padding: 1rem 1.1rem 0.9rem; border: 1px solid var(--oc-border); border-radius: 14px; color: inherit; text-decoration: none; overflow: hidden; transition: border-color 0.2s, translate 0.2s, box-shadow 0.2s; }
+    .gx-card { --c: var(--color-vividblue-60); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 0.35rem; padding: 1rem 1.1rem 0.9rem; border: 1px solid var(--oc-border); border-radius: 14px; color: inherit; text-decoration: none; overflow: hidden; overflow-wrap: break-word; transition: border-color 0.2s, translate 0.2s, box-shadow 0.2s; }
+    /* One column as wide as the card (minmax(0, 1fr)): an auto column grew to the longest footer or title row and
+       pushed badge and text past the edge, where overflow: hidden cut them off. Long words break (overflow-wrap). */
     /* The accent edge stays on the straight part of the left side: running into the rounded corners, it cut the
        border off there. */
     .gx-card::before { content: ""; position: absolute; inset: 14px auto 14px 0; z-index: 1; inline-size: 3px; border-radius: 0 3px 3px 0; background: var(--c); pointer-events: none; opacity: 0; transition: opacity 0.2s; }
@@ -144,14 +146,13 @@ const CSS = `
     .gx-card b { font: 600 1.02rem var(--ocd-display); }
     .gx-card span { font-size: 0.86rem; line-height: 1.5; color: var(--oc-muted-foreground); }
     .gx-card span code { font-size: 0.8em; }
-    /* Footer: the add command (or Pro) left, the number of demos right, under a hairline. */
-    .gx-card small { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.5rem; margin-block-start: 0.35rem; padding-block-start: 0.6rem; border-block-start: 1px solid var(--oc-border); font: 500 0.7rem var(--ocd-mono); color: var(--oc-muted-foreground); }
-    .gx-card small em { flex: none; font-style: normal; white-space: nowrap; }
-    /* The footer stays on one line: a long command ends in "…"; the whole command shows as a tooltip (hover, keyboard focus). */
-    .gx-card small i { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; color: var(--ci, var(--c)); }
-    .gx-card small.oc-tooltip { cursor: pointer; }
-    .gx-card small.oc-tooltip::after { font-family: var(--ocd-mono); }
-    .gx-card:focus-visible small.oc-tooltip::after { opacity: 1; scale: 1; }
+    /* Footer: a grid in two parts under a hairline, the add command (or Pro) left (wraps at its spaces inside its column,
+       nothing cut off), the number of demos right, centred next to it. The footer sits at the bottom of its card
+       (align-self: end): compact footers keep their hairline on one line in a row; only a card with a two-line footer has
+       its hairline higher (on purpose: the other cards are not stretched to match it). */
+    .gx-card small { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-self: end; align-items: center; gap: 0.25rem 0.5rem; margin-block-start: 0.35rem; padding-block-start: 0.6rem; border-block-start: 1px solid var(--oc-border); font: 500 0.7rem var(--ocd-mono); color: var(--oc-muted-foreground); }
+    .gx-card small em { font-style: normal; white-space: nowrap; }
+    .gx-card small i { grid-column: 1; min-inline-size: 0; font-style: normal; color: var(--ci, var(--c)); }
     .gx-shot { margin: -1rem -1.1rem 0.4rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 13px 13px 0 0; border-block-end: 1px solid var(--oc-border); background: var(--oc-muted); }
     .gx-shot--themed .gx-dark { display: none; }
     @media (prefers-color-scheme: dark) {
@@ -290,7 +291,7 @@ for (const [kind, k] of Object.entries(KINDS)) {
     const footer = cli ? `omniaui add ${cli}` : p.pro === "all" ? "OmniaUI Pro" : p.guide ? "Guide" : "";
     // Every card says how to get it: a command that works in every flavour, OmniaUI Pro, or Guide. Never an empty footer.
     if (!footer) throw new Error(`[galleries] ${kind}/${p.name}.html: no "omniaui add" name (no snippet in packages/${kind === "blocks" ? "blocks/blocks" : "ui/snippets"}), not Pro and not a guide (meta "kind": "guide")`);
-    return `<a class="gx-card ${tone(t)}" href="${kind}/${p.name}.html">${kind === "blocks" ? thumbnail(p.name) : ""}<div class="gx-head"><b>${esc(p.title)}</b>${fresh}${badge}</div><span>${p.desc}</span><small${cli ? ` class="oc-tooltip" data-tooltip="${footer}"` : ""}><i>${footer}</i>${p.demos ? `<em>${p.demos} ${p.demos === 1 ? "demo" : "demos"}</em>` : ""}</small></a>`;
+    return `<a class="gx-card ${tone(t)}" href="${kind}/${p.name}.html">${kind === "blocks" ? thumbnail(p.name) : ""}<div class="gx-head"><b>${esc(p.title)}</b>${fresh}${badge}</div><span>${p.desc}</span><small><i>${footer}</i>${p.demos ? `<em>${p.demos} ${p.demos === 1 ? "demo" : "demos"}</em>` : ""}</small></a>`;
   };
   const single = kind === "blocks" ? "block" : "component";
   const body = `<section class="oc-hero gx-hero" id="overview" data-oc-no-compat>

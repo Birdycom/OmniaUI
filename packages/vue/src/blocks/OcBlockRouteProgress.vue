@@ -55,7 +55,7 @@ const itemClass = (st: RouteProgressState = 'todo') => [
     </div>
     <div class="oc-block-route-progress-bar">
       <div class="oc-block-route-progress-bar-label"><span>{{ progressLabel ?? `${done} of ${total} steps done` }}</span><span>{{ pct }}%</span></div>
-      <div class="oc-progress" role="progressbar" aria-label="Steps done" :aria-valuenow="done" aria-valuemin="0" :aria-valuemax="total"><div class="oc-progress-bar" :style="{ width: `${pct}%` }"></div></div>
+      <div class="oc-progress" role="progressbar" aria-label="Steps done" :aria-valuenow="done" aria-valuemin="0" :aria-valuemax="total"><div class="oc-progress-bar" :style="{ '--oc-progress-value': `${pct}%` }"></div></div>
     </div>
     <button v-if="next" type="button" :class="['oc-block-route-progress-next', next.tone && next.tone !== 'default' && `oc-block-route-progress-next--${next.tone}`]" @click="emit('next')">
       <span class="oc-block-route-progress-next-icon" aria-hidden="true"><OcWebicon :name="next.icon ?? 'mdi:walk'" bare fallback="iconify" /></span>

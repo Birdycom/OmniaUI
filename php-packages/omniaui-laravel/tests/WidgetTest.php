@@ -44,7 +44,7 @@ class WidgetTest extends TestCase
 
         $this->assertElement($html, 'div', 'oc-progress oc-progress--sm oc-progress--glow');
         $this->assertElement($html, 'div', 'oc-progress-bar oc-progress-bar--warning');
-        $this->assertStringContainsString('class="oc-progress-marker" style="left: 20%"', $html);
+        $this->assertStringContainsString('class="oc-progress-marker" style="--oc-progress-at: 20%"', $html);
 
         $fixed = $this->render('<x-oc::progress :value="95" levels variant="success" />');
         $this->assertElement($fixed, 'div', 'oc-progress-bar oc-progress-bar--success');

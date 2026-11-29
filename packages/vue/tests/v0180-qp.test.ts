@@ -42,11 +42,11 @@ describe('OcProgress striped + OcSplitBar (0.18.0)', () => {
     expect(bar.attributes('role')).toBe('img')
     expect(bar.attributes('aria-label')).toBe('Right 12, Wrong 4, Open 4')
     const parts = bar.findAll('.oc-progress-segment')
-    expect(parts.map((x) => (x.element as HTMLElement).style.inlineSize)).toEqual(['60%', '20%', '20%'])
+    expect(parts.map((x) => (x.element as HTMLElement).style.getPropertyValue('--oc-progress-value'))).toEqual(['60%', '20%', '20%'])
     expect(parts[1].classes()).toContain('oc-progress-segment--danger')
     expect(s.findAll('.oc-progress-legend li')).toHaveLength(3)
     const max = mount(OcSplitBar, { props: { max: 20, segments: [{ value: 9 }, { value: 3, tone: 'warning' }] } })
-    expect(max.findAll('.oc-progress-segment').map((x) => (x.element as HTMLElement).style.inlineSize)).toEqual(['45%', '15%'])
+    expect(max.findAll('.oc-progress-segment').map((x) => (x.element as HTMLElement).style.getPropertyValue('--oc-progress-value'))).toEqual(['45%', '15%'])
   })
 })
 

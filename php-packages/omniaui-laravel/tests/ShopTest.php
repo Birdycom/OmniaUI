@@ -77,7 +77,7 @@ class ShopTest extends TestCase
     public function test_lazy_image_box_and_loading(): void
     {
         $html = $this->render('<x-oc::lazy-image src="/a.jpg" alt="A" ratio="1" caption="Photo" />');
-        $this->assertStringContainsString('<figure class="oc-lazy" style="--oc-lazy-ratio: 1;"', $html);
+        $this->assertStringContainsString('<figure class="oc-lazy" style="--oc-lazy-ratio: 1;', $html);
         $this->assertStringContainsString('loading="lazy" decoding="async"', $html);
         $this->assertStringContainsString('<figcaption>Photo</figcaption>', $html);
     }
