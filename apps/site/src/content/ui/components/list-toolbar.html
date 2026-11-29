@@ -24,7 +24,7 @@
     <div class="oc-list-toolbar-actions"><button class="oc-btn oc-btn--sm" type="button">New product</button></div>
   </div>
   <div class="oc-list-toolbar-panel" data-view="cards">
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.75rem">
+    <div class="gap-0.7 grid grid-cols-fill-40">
       <div class="oc-card oc-card--sm"><div class="oc-card-content">Oak table</div></div>
       <div class="oc-card oc-card--sm"><div class="oc-card-content">Linen chair</div></div>
       <div class="oc-card oc-card--sm"><div class="oc-card-content">Brass lamp</div></div>
@@ -59,7 +59,7 @@ export function Example() {
         actions={&lt;Button size="sm"&gt;New product&lt;/Button&gt;}
       /&gt;
       {view === "cards" ? (
-        &lt;div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(10rem,1fr))", gap: ".75rem" }}&gt;
+        &lt;div className="gap-0.7 grid grid-cols-fill-40"&gt;
           {shown.map((p) =&gt; &lt;Card key={p} className="oc-card--sm"&gt;&lt;CardContent&gt;{p}&lt;/CardContent&gt;&lt;/Card&gt;)}
         &lt;/div&gt;
       ) : (
@@ -92,7 +92,7 @@ const shown = computed(() =&gt; products.filter((p) =&gt; p.toLowerCase().includ
       &lt;template #search&gt;&lt;OcInput v-model="query" type="search" placeholder="Search products" aria-label="Search products" /&gt;&lt;/template&gt;
       &lt;template #actions&gt;&lt;OcButton size="sm"&gt;New product&lt;/OcButton&gt;&lt;/template&gt;
     &lt;/OcListToolbar&gt;
-    &lt;div v-if="view === 'cards'" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.75rem"&gt;
+    &lt;div v-if="view === 'cards'" class="gap-0.7 grid grid-cols-fill-40"&gt;
       &lt;OcCard v-for="p in shown" :key="p" size="sm"&gt;{{ p }}&lt;/OcCard&gt;
     &lt;/div&gt;
     &lt;table v-else class="oc-table"&gt;
@@ -108,7 +108,7 @@ const shown = computed(() =&gt; products.filter((p) =&gt; p.toLowerCase().includ
         &lt;x-slot:actions&gt;&lt;x-oc::button size="sm"&gt;New product&lt;/x-oc::button&gt;&lt;/x-slot:actions&gt;
     &lt;/x-oc::list-toolbar&gt;
     &lt;div class="oc-list-toolbar-panel" data-view="cards"&gt;
-        &lt;div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.75rem"&gt;
+        &lt;div class="gap-0.7 grid grid-cols-fill-40"&gt;
             @foreach (['Oak table', 'Linen chair', 'Brass lamp'] as $product)
                 &lt;x-oc::card size="sm"&gt;{{ $product }}&lt;/x-oc::card&gt;
             @endforeach
@@ -158,7 +158,7 @@ class ProductList extends Component
         &lt;x-slot:actions&gt;&lt;x-oc::button size="sm" wire:click="create"&gt;New product&lt;/x-oc::button&gt;&lt;/x-slot:actions&gt;
     &lt;/x-oc::list-toolbar&gt;
     &lt;div class="oc-list-toolbar-panel" data-view="cards"&gt;
-        &lt;div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.75rem"&gt;
+        &lt;div class="gap-0.7 grid grid-cols-fill-40"&gt;
             @foreach ($shown as $product)
                 &lt;x-oc::card size="sm" wire:key="card-{{ $product }}"&gt;{{ $product }}&lt;/x-oc::card&gt;
             @endforeach

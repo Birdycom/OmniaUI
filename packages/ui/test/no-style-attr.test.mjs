@@ -195,6 +195,22 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/components/combobox.html",
   "apps/site/src/content/ui/components/countdown.html",
   "apps/site/src/content/ui/components/decimal-input.html",
+  "apps/site/src/content/ui/components/emoji-picker.html",
+  "apps/site/src/content/ui/components/entity-card.html",
+  "apps/site/src/content/ui/components/fact-list.html",
+  "apps/site/src/content/ui/components/flip-card.html",
+  "apps/site/src/content/ui/components/forms.html",
+  "apps/site/src/content/ui/components/gallery.html",
+  "apps/site/src/content/ui/components/graph.html",
+  "apps/site/src/content/ui/components/group.html",
+  "apps/site/src/content/ui/components/heading.html",
+  "apps/site/src/content/ui/components/hero-media.html",
+  "apps/site/src/content/ui/components/item.html",
+  "apps/site/src/content/ui/components/label.html",
+  "apps/site/src/content/ui/components/launcher-card.html",
+  "apps/site/src/content/ui/components/link-arrow.html",
+  "apps/site/src/content/ui/components/link-row.html",
+  "apps/site/src/content/ui/components/list-toolbar.html",
 ];
 
 export { DATA_PROPS, EMAIL_MARKUP } from "./style-data.mjs";
