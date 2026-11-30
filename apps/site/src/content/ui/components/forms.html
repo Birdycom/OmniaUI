@@ -577,28 +577,35 @@ class Newsletter extends Component
   <input class="oc-input" id="fx-search" type="search" placeholder="Search customers">
 </div>
 </div>
-<oc-code lang="html">&lt;div class="oc-field" data-error-key="email"&gt;
-  &lt;div class="oc-field-label-row"&gt;
-    &lt;label class="oc-field-label" for="fx-email"&gt;Email&lt;span class="oc-field-required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
-    &lt;span class="oc-tooltip oc-field-tooltip-wrap" data-tooltip="We send the invoice to this address."&gt;
-      &lt;button type="button" class="oc-field-tooltip" aria-label="More information" aria-describedby="fx-email-tip"&gt;&lt;iconify-icon icon="mdi:information-outline" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/button&gt;
-      &lt;span class="oc-visually-hidden" id="fx-email-tip"&gt;We send the invoice to this address.&lt;/span&gt;
-    &lt;/span&gt;
+<oc-code lang="html">&lt;div class="oc-field-group oc-field-group--row inline-size-cap-160"&gt;
+  &lt;div class="oc-field" data-error-key="email"&gt;
+    &lt;div class="oc-field-label-row"&gt;
+      &lt;label class="oc-field-label" for="fx-email"&gt;
+        Email
+        &lt;span class="oc-field-required" aria-hidden="true"&gt;*&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;span class="oc-tooltip oc-field-tooltip-wrap" data-tooltip="We send the invoice to this address."&gt;
+        &lt;button type="button" class="oc-field-tooltip" aria-label="More information" aria-describedby="fx-email-tip"&gt;
+          &lt;iconify-icon icon="mdi:information-outline" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+        &lt;/button&gt;
+        &lt;span class="oc-visually-hidden" id="fx-email-tip"&gt;We send the invoice to this address.&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/div&gt;
+    &lt;input class="oc-input" id="fx-email" type="email" value="info@company1" required aria-required="true" aria-invalid="true" aria-describedby="email-error"&gt;
+    &lt;p class="oc-field-error" id="email-error" role="alert"&gt;Fill in a valid e-mail address.&lt;/p&gt;
   &lt;/div&gt;
-  &lt;input class="oc-input" id="fx-email" type="email" value="info@company1" required aria-required="true" aria-invalid="true" aria-describedby="email-error"&gt;
-  &lt;p class="oc-field-error" id="email-error" role="alert"&gt;Fill in a valid e-mail address.&lt;/p&gt;
-&lt;/div&gt;
-&lt;div class="oc-field"&gt;
-  &lt;div class="oc-field-label-row"&gt;
-    &lt;label class="oc-field-label" for="fx-reference"&gt;Reference&lt;/label&gt;
-    &lt;span class="oc-field-label-trailing"&gt;Up to 20 characters&lt;/span&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;div class="oc-field-label-row"&gt;
+      &lt;label class="oc-field-label" for="fx-reference"&gt;Reference&lt;/label&gt;
+      &lt;span class="oc-field-label-trailing"&gt;Up to 20 characters&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;input class="oc-input" id="fx-reference" maxlength="20" value="Order 1001" aria-describedby="fx-reference-help"&gt;
+    &lt;p class="oc-field-description" id="fx-reference-help"&gt;Shown on the invoice.&lt;/p&gt;
   &lt;/div&gt;
-  &lt;input class="oc-input" id="fx-reference" maxlength="20" value="Order 1001" aria-describedby="fx-reference-help"&gt;
-  &lt;p class="oc-field-description" id="fx-reference-help"&gt;Shown on the invoice.&lt;/p&gt;
-&lt;/div&gt;
-&lt;div class="oc-field"&gt;
-  &lt;label class="oc-field-label oc-visually-hidden" for="fx-search"&gt;Search customers&lt;/label&gt;
-  &lt;input class="oc-input" id="fx-search" type="search" placeholder="Search customers"&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;label class="oc-field-label oc-visually-hidden" for="fx-search"&gt;Search customers&lt;/label&gt;
+    &lt;input class="oc-input" id="fx-search" type="search" placeholder="Search customers"&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="tsx">import { useState } from "react";
 import { FormField, Input } from "@birdycom/omniaui-react";
@@ -716,21 +723,23 @@ class InvoiceContact extends Component
   <input class="oc-input" id="mask-postcode" name="postcode" placeholder="1234 AB" data-oc-mask="9999 AA">
 </div>
 </div>
-<oc-code lang="html">&lt;div class="oc-field"&gt;
-  &lt;label class="oc-field-label" for="mask-iban"&gt;IBAN&lt;/label&gt;
-  &lt;input class="oc-input" id="mask-iban" name="iban" autocomplete="off" placeholder="BE68 5390 0754 7034" data-oc-mask="iban" data-oc-validate="iban" data-oc-validation-message="This is not a valid IBAN."&gt;
-&lt;/div&gt;
-&lt;div class="oc-field"&gt;
-  &lt;label class="oc-field-label" for="mask-vat"&gt;VAT number&lt;/label&gt;
-  &lt;input class="oc-input" id="mask-vat" name="vat" autocomplete="off" placeholder="BE0123.456.749" data-oc-mask="vat" data-oc-validate="vat" data-oc-validation-message="Use a BE or NL VAT number, such as BE0123.456.749."&gt;
-&lt;/div&gt;
-&lt;div class="oc-field"&gt;
-  &lt;label class="oc-field-label" for="mask-phone"&gt;Phone&lt;/label&gt;
-  &lt;input class="oc-input" id="mask-phone" name="phone" type="tel" placeholder="+32 470 12 34 56" data-oc-mask="phone" data-oc-validate="phone" data-oc-validation-message="Fill in a phone number."&gt;
-&lt;/div&gt;
-&lt;div class="oc-field"&gt;
-  &lt;label class="oc-field-label" for="mask-postcode"&gt;Postcode (pattern 9999 AA)&lt;/label&gt;
-  &lt;input class="oc-input" id="mask-postcode" name="postcode" placeholder="1234 AB" data-oc-mask="9999 AA"&gt;
+<oc-code lang="html">&lt;div class="oc-field-group oc-field-group--row inline-size-cap-160"&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;label class="oc-field-label" for="mask-iban"&gt;IBAN&lt;/label&gt;
+    &lt;input class="oc-input" id="mask-iban" name="iban" autocomplete="off" placeholder="BE68 5390 0754 7034" data-oc-mask="iban" data-oc-validate="iban" data-oc-validation-message="This is not a valid IBAN."&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;label class="oc-field-label" for="mask-vat"&gt;VAT number&lt;/label&gt;
+    &lt;input class="oc-input" id="mask-vat" name="vat" autocomplete="off" placeholder="BE0123.456.749" data-oc-mask="vat" data-oc-validate="vat" data-oc-validation-message="Use a BE or NL VAT number, such as BE0123.456.749."&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;label class="oc-field-label" for="mask-phone"&gt;Phone&lt;/label&gt;
+    &lt;input class="oc-input" id="mask-phone" name="phone" type="tel" placeholder="+32 470 12 34 56" data-oc-mask="phone" data-oc-validate="phone" data-oc-validation-message="Fill in a phone number."&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;label class="oc-field-label" for="mask-postcode"&gt;Postcode (pattern 9999 AA)&lt;/label&gt;
+    &lt;input class="oc-input" id="mask-postcode" name="postcode" placeholder="1234 AB" data-oc-mask="9999 AA"&gt;
+  &lt;/div&gt;
 &lt;/div&gt;
 &lt;script type="module" src="/js/oc-input-mask.js"&gt;&lt;/script&gt;</oc-code>
 <oc-code lang="tsx">import { useState } from "react";

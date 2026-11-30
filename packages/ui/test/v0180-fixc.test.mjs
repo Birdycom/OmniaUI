@@ -23,12 +23,34 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 
 test("C1 docs example kit: panels take three rows of the panels grid (subgrid), stages fill and share 1fr rows", async () => {
   const css = await readRepo("public/css/oc-docs-shell.css");
-  assert.match(css, /\.oc-eg__panels \{[^}]*grid-auto-rows: auto auto 1fr;/);
+  const has = (s) => assert.ok(css.includes(s), s);
+  has("grid-auto-rows: minmax(calc(var(--eg-name-lines, 1) * var(--eg-name-h)), auto) minmax(calc(var(--eg-note-lines, 2) * var(--eg-line-h)), auto) 1fr;");
   assert.match(css, /\.oc-eg__panel \{[^}]*grid-row: span 3;[^}]*grid-template-rows: subgrid;/);
   assert.match(css, /\.oc-eg__stage \{[^}]*align-self: stretch;/);
-  assert.match(css, /\.oc-eg__panels:not\(\.oc-eg__panels--rows\) \.oc-eg__note \{ min-block-size: 2lh; \}/);
-  assert.match(css, /\.oc-eg__stage:has\(> \.oc-paper, > \.oc-paper-lift\), \.oc-eg__stage > \.oc-paper-lift \{ display: grid; \}/);
+  has(".oc-eg__stage:has(> .oc-paper, > .oc-paper-lift), .oc-eg__stage > .oc-paper-lift { display: grid; }");
   assert.doesNotMatch(css, /\.oc-eg__panels \{[^}]*grid-auto-rows: 1fr;/, "no single 1fr row per panel any more");
+});
+
+test("C1b docs example kit (0.18.0): name and note rows equal across row groups in pure CSS (reserved lines, no script); overview titles share one link style", async () => {
+  const css = await readRepo("public/css/oc-docs-shell.css");
+  // whole lines reserved on the name and the note themselves (the subgrid padding adds to the first row)
+  const has = (s) => assert.ok(css.includes(s), s);
+  has(".oc-eg__panels > .oc-eg__panel > .oc-eg__name { min-block-size: calc(var(--eg-name-lines, 1) * 1lh); }");
+  has(".oc-eg__panels > .oc-eg__panel > .oc-eg__note { min-block-size: calc(var(--eg-note-lines, 2) * 1lh); }");
+  has(".oc-eg__panels--note-3 { --eg-note-lines: 3; }");
+  has(".oc-eg__panels--name-2 { --eg-name-lines: 2; }");
+  // one column (container narrower than two panels and the gap): own heights, no reserved lines
+  has(".oc-eg { container: oc-eg / inline-size; }");
+  has('@container oc-eg (width < 31rem) { .oc-eg__panels:not([class*="oc-eg__panels--min-"]) { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }');
+  has("@container oc-eg (width < 27rem) { .oc-eg__panels--min-13 { grid-auto-rows: auto;");
+  has("@container oc-eg (width < 20rem) { .oc-eg__panels--min-9\\.5 {");
+  assert.doesNotMatch(css, /--eg-r1|--eg-r2/, "no measured row heights any more");
+  // overview titles: underlined link; hover and focus only change the line thickness (no layout change), calm with reduced motion
+  assert.match(css, /\.oc-eg__name--link \{[^}]*text-decoration: underline;[^}]*text-decoration-thickness: 1px;/);
+  has(".oc-eg__name--link:hover, .oc-eg__name--link:focus-visible { text-decoration-thickness: 3px; }");
+  has("@media (prefers-reduced-motion: reduce) { .oc-eg__name--link { transition: none; } }");
+  const js = await readRepo("public/js/oc-docs-v2.js");
+  assert.doesNotMatch(js, /oc-eg__panels|CSSStyleSheet|--eg-r/, "no script for panel heights");
 });
 
 test("C2 .oc-card-grid--subgrid: one row per part, counted on the grid; card header and toggle field split into two rows", async () => {

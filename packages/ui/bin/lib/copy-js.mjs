@@ -33,6 +33,7 @@ const SCRIPTS = [
   ["@birdycom/omniaui", "dist/logo.js", "oc-logo.js", "logo: a neutral plate only in the theme where the logo would disappear (.oc-logo[data-plate=auto])"],
   ["@birdycom/omniaui", "dist/theme.js","oc-theme.js", "theme: remember the choice of a .oc-theme-switch, data-theme on <html>, a light/dark toggle button"],
   ["@birdycom/omniaui", "dist/menu.js", "oc-menu.js", "dropdown menu keyboard: focus on open, arrow keys, Home/End, type-ahead, sub-menus, Escape and Tab (.oc-dropdown-menu)"],
+  ["@birdycom/omniaui", "dist/popover.js", "oc-popover.js", "popover in a sheet, drawer or dialog: opens once its trigger has stopped moving, at its place (.oc-popover[popover])"],
   ["@birdycom/omniaui", "dist/tabs.js", "oc-tabs.js", "class-toggle tabs: aria-selected, the .is-active panel and arrow keys ([data-oc-tabs], <x-oc::tabs mode=\"buttons\">)"],
   ["@birdycom/omniaui", "dist/input-mask.js", "oc-input-mask.js", "input masks and validation: IBAN, BIC, VAT, phone or a pattern while typing, checked on blur (input[data-oc-mask], input[data-oc-validate])"],
   ["@birdycom/omniaui", "dist/nav-overflow.js", "oc-nav-overflow.js", "app header overflow: items that do not fit go into a More menu ([data-oc-nav-overflow])"],

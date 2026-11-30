@@ -97,11 +97,15 @@ test("combobox.js: with anchor positioning the open list carries no style (CSS p
   assert.equal(list.getAttribute("style"), null);
 });
 
-test("combobox.js: without it the place is measured (fallback unchanged)", () => {
+test("combobox.js: without it the place is measured, as data only (fallback)", () => {
   const list = open(false);
   assert.equal(list.__open, true);
-  assert.equal(list.style.position, "fixed");
-  assert.match(list.style.top, /px$/);
+  // 0.18.0: the class makes it fixed; the script only sets the place as custom properties
+  assert.equal(list.style.position, "");
+  assert.equal(list.style.top, "");
+  assert.match(list.style.getPropertyValue("--oc-portal-top"), /px$/);
+  assert.match(list.style.getPropertyValue("--oc-portal-left"), /px$/);
+  assert.match(list.style.getPropertyValue("--oc-portal-width"), /px$/);
 });
 
 test("popover: no anchor name in a style in React and Vue; the open passes a source", async () => {

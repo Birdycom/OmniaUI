@@ -24,12 +24,18 @@
   var area = document.getElementById('oc-ctx-area'), menu = document.getElementById('oc-ctx-menu');
   area.addEventListener('contextmenu', function (e) {
     e.preventDefault();
-    menu.style.setProperty('--oc-context-x', Math.min(e.clientX, innerWidth - 220) + 'px');
-    menu.style.setProperty('--oc-context-y', Math.min(e.clientY, innerHeight - 220) + 'px');
+    var x = e.clientX, y = e.clientY;
+    function show() {
+      try { menu.showPopover(); } catch (err) { /* already open */ }
+      // Measured once open: inside the screen, left of / above the pointer when it does not fit (any menu size).
+      var w = menu.offsetWidth, h = menu.offsetHeight;
+      menu.style.setProperty('--oc-context-x', (x + w > innerWidth - 8 ? Math.max(8, x - w) : x) + 'px');
+      menu.style.setProperty('--oc-context-y', (y + h > innerHeight - 8 ? Math.max(8, y - h) : y) + 'px');
+    }
     // Firefox fires contextmenu while the right button is still down: open after the release,
     // or that release would close the menu again right away.
-    if (e.buttons) window.addEventListener('pointerup', function () { setTimeout(function () { menu.showPopover(); }); }, { once: true });
-    else menu.showPopover();
+    if (e.buttons) window.addEventListener('pointerup', function () { setTimeout(show); }, { once: true });
+    else show();
   });
 })();
 </script>
@@ -148,7 +154,7 @@ class BrowserArea extends Component
 <ul>
 <li><strong>Area</strong> any element you attach <code>contextmenu</code> to. Make it focusable and also open on <kbd>Shift</kbd>+<kbd>F10</kbd>/the menu key (the browser fires <code>contextmenu</code> for those).</li>
 <li><strong>Menu</strong> a dropdown-menu popover. Its position comes from <code>--oc-context-x</code> / <code>--oc-context-y</code> instead of anchor positioning.</li>
-<li><strong>Script</strong> five lines: it is the only JavaScript, because the browser has no declarative way to open a popover at pointer coordinates.</li>
+<li><strong>Script</strong> a few lines: it is the only JavaScript, because the browser has no declarative way to open a popover at pointer coordinates. It opens the menu first and then sets the two variables from its size, so the menu stays inside the screen (left of or above the pointer near the right or bottom edge).</li>
 </ul>
         <h3 id="a11y" class="oc-section-content__title mt-2">Accessibility and keyboard</h3>
 <h3 class="oc-section-content__title">Accessibility</h3>

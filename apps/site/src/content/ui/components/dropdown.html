@@ -27,17 +27,23 @@
                 <button class="oc-dropdown-item" popovertarget="oc-menu-demo-2" popovertargetaction="hide">New component</button>
               </div>
             </div>
-          <oc-code lang="html">&lt;button class="oc-btn oc-btn--outline" popovertarget="account-menu"&gt;Options&lt;/button&gt;
-&lt;div class="oc-dropdown-menu" id="account-menu" popover&gt;
-  &lt;div class="oc-dropdown-label"&gt;My account&lt;/div&gt;
-  &lt;a class="oc-dropdown-item" href="/profile"&gt;Profile&lt;/a&gt;
-  &lt;a class="oc-dropdown-item" href="/settings"&gt;Settings&lt;/a&gt;
-  &lt;div class="oc-dropdown-separator"&gt;&lt;/div&gt;
-  &lt;a class="oc-dropdown-item" href="/logout"&gt;Log out&lt;/a&gt;
-&lt;/div&gt;
-
-&lt;!-- A button inside the menu can close it without JavaScript --&gt;
-&lt;button class="oc-dropdown-item" popovertarget="account-menu" popovertargetaction="hide"&gt;Close&lt;/button&gt;</oc-code>
+          <oc-code lang="html">&lt;div class="flex flex-wrap gap-2"&gt;
+  &lt;button class="oc-btn oc-btn--outline" popovertarget="oc-menu-demo"&gt;Options ▾&lt;/button&gt;
+  &lt;div class="oc-dropdown-menu" id="oc-menu-demo" popover=""&gt;
+    &lt;div class="oc-dropdown-label"&gt;My account&lt;/div&gt;
+    &lt;a class="oc-dropdown-item" href="#css-first"&gt;Profile&lt;/a&gt;
+    &lt;a class="oc-dropdown-item" href="#css-first"&gt;Settings&lt;/a&gt;
+    &lt;a class="oc-dropdown-item" href="#css-first"&gt;Keyboard shortcuts&lt;/a&gt;
+    &lt;div class="oc-dropdown-separator"&gt;&lt;/div&gt;
+    &lt;a class="oc-dropdown-item" href="#css-first"&gt;Log out&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;button class="oc-btn" popovertarget="oc-menu-demo-2"&gt;Create ▾&lt;/button&gt;
+  &lt;div class="oc-dropdown-menu" id="oc-menu-demo-2" popover=""&gt;
+    &lt;button class="oc-dropdown-item" popovertarget="oc-menu-demo-2" popovertargetaction="hide"&gt;New page&lt;/button&gt;
+    &lt;button class="oc-dropdown-item" popovertarget="oc-menu-demo-2" popovertargetaction="hide"&gt;New block&lt;/button&gt;
+    &lt;button class="oc-dropdown-item" popovertarget="oc-menu-demo-2" popovertargetaction="hide"&gt;New component&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</oc-code>
 <oc-code lang="tsx">import { Dropdown, DropdownItem, DropdownLabel, DropdownSeparator } from "@birdycom/omniaui-react";
 
 export function Example() {
@@ -123,9 +129,15 @@ class AccountMenu extends Component
                 <button class="oc-dropdown-item">Sign out</button>
               </div>
             </div>
-          <oc-code lang="html">&lt;div class="oc-dropdown"&gt;
-  &lt;button class="oc-btn oc-btn--outline"&gt;Options&lt;/button&gt;
-  &lt;div class="oc-dropdown-menu"&gt;…&lt;/div&gt;
+          <oc-code lang="html">&lt;div class="oc-dropdown" id="demo-dropdown"&gt;
+  &lt;button class="oc-btn oc-btn--outline" onclick="this.parentElement.classList.toggle('is-open')"&gt;Options ▾&lt;/button&gt;
+  &lt;div class="oc-dropdown-menu"&gt;
+    &lt;span class="oc-dropdown-label"&gt;My Account&lt;/span&gt;
+    &lt;button class="oc-dropdown-item"&gt;Profile&lt;/button&gt;
+    &lt;button class="oc-dropdown-item"&gt;Settings&lt;/button&gt;
+    &lt;div class="oc-dropdown-separator"&gt;&lt;/div&gt;
+    &lt;button class="oc-dropdown-item"&gt;Sign out&lt;/button&gt;
+  &lt;/div&gt;
 &lt;/div&gt;
 &lt;!-- your script: dropdown.classList.toggle("is-open") --&gt;</oc-code>
 <oc-code lang="tsx">import { useState } from "react";
@@ -213,15 +225,21 @@ class OptionsMenu extends Component
                 <button class="oc-dropdown-item" type="button" role="menuitemradio" aria-checked="false" data-value="amount"><span class="oc-dropdown-check" aria-hidden="true"></span>Amount</button>
               </div>
             </div>
-          <oc-code lang="html">&lt;button class="oc-btn oc-btn--outline" popovertarget="sort"&gt;Sort by&lt;/button&gt;
-&lt;div class="oc-dropdown-menu" id="sort" popover&gt;
+          <oc-code lang="html">&lt;button class="oc-btn oc-btn--outline" type="button" popovertarget="demo-dropdown-radio"&gt;Sort by&lt;/button&gt;
+&lt;div class="oc-dropdown-menu" id="demo-dropdown-radio" popover=""&gt;
   &lt;span class="oc-dropdown-label"&gt;Sort by&lt;/span&gt;
-  &lt;div class="oc-dropdown-radio-group" role="group"&gt;
+  &lt;div class="oc-dropdown-radio-group" role="group" onclick="const i=event.target.closest('[role=menuitemradio]');if(i)for(const b of this.querySelectorAll('[role=menuitemradio]'))b.setAttribute('aria-checked',String(b===i))"&gt;
     &lt;button class="oc-dropdown-item" type="button" role="menuitemradio" aria-checked="true" data-value="name"&gt;
-      &lt;span class="oc-dropdown-check" aria-hidden="true"&gt;&lt;/span&gt;Name
+      &lt;span class="oc-dropdown-check" aria-hidden="true"&gt;&lt;/span&gt;
+      Name
     &lt;/button&gt;
     &lt;button class="oc-dropdown-item" type="button" role="menuitemradio" aria-checked="false" data-value="date"&gt;
-      &lt;span class="oc-dropdown-check" aria-hidden="true"&gt;&lt;/span&gt;Date added
+      &lt;span class="oc-dropdown-check" aria-hidden="true"&gt;&lt;/span&gt;
+      Date added
+    &lt;/button&gt;
+    &lt;button class="oc-dropdown-item" type="button" role="menuitemradio" aria-checked="false" data-value="amount"&gt;
+      &lt;span class="oc-dropdown-check" aria-hidden="true"&gt;&lt;/span&gt;
+      Amount
     &lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</oc-code>
@@ -417,17 +435,26 @@ class CustomerActions extends Component
   </div>
 </div>
 <oc-code lang="html">&lt;!-- Wrong: the button does not name the menu, nothing opens it --&gt;
-&lt;button class="oc-btn oc-btn--outline" type="button"&gt;Customer actions&lt;/button&gt;
-&lt;div class="oc-dropdown-menu" id="oc-menu-3f9a1c" popover&gt;…&lt;/div&gt;
-
-&lt;!-- Right: popovertarget is the id of the menu --&gt;
-&lt;button class="oc-btn oc-btn--outline" type="button" popovertarget="customer-menu"&gt;Customer actions&lt;/button&gt;
-&lt;div class="oc-dropdown-menu" id="customer-menu" popover&gt;
-  &lt;div class="oc-dropdown-label"&gt;Customer 1&lt;/div&gt;
-  &lt;a class="oc-dropdown-item" href="/customers/1"&gt;Profile&lt;/a&gt;
-  &lt;a class="oc-dropdown-item" href="/customers/1/invoices"&gt;Invoices&lt;/a&gt;
-  &lt;div class="oc-dropdown-separator"&gt;&lt;/div&gt;
-  &lt;button class="oc-dropdown-item oc-dropdown-item--destructive" type="button"&gt;Archive&lt;/button&gt;
+&lt;div class="gap-1 grid inline-size-full align-items-stretch grid-cols-fit-52"&gt;
+  &lt;div class="gap-0.5 grid align-start justify-items-start"&gt;
+    &lt;span class="oc-badge oc-badge--destructive"&gt;Wrong: does not open&lt;/span&gt;
+    &lt;button class="oc-btn oc-btn--outline" type="button"&gt;Customer actions ▾&lt;/button&gt;
+    &lt;div class="oc-dropdown-menu" id="oc-menu-3f9a1c" popover=""&gt;
+      &lt;a class="oc-dropdown-item" href="#profile"&gt;Profile&lt;/a&gt;
+      &lt;a class="oc-dropdown-item" href="#invoices"&gt;Invoices&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="gap-0.5 grid align-start justify-items-start"&gt;
+    &lt;span class="oc-badge oc-badge--success"&gt;Right: opens&lt;/span&gt;
+    &lt;button class="oc-btn oc-btn--outline" type="button" popovertarget="oc-menu-own-trigger"&gt;Customer actions ▾&lt;/button&gt;
+    &lt;div class="oc-dropdown-menu" id="oc-menu-own-trigger" popover=""&gt;
+      &lt;div class="oc-dropdown-label"&gt;Customer 1&lt;/div&gt;
+      &lt;a class="oc-dropdown-item" href="#profile"&gt;Profile&lt;/a&gt;
+      &lt;a class="oc-dropdown-item" href="#invoices"&gt;Invoices&lt;/a&gt;
+      &lt;div class="oc-dropdown-separator"&gt;&lt;/div&gt;
+      &lt;button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" popovertarget="oc-menu-own-trigger" popovertargetaction="hide"&gt;Archive&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="tsx">import { Button, Dropdown, DropdownItem, DropdownLabel, DropdownSeparator } from "@birdycom/omniaui-react";
 

@@ -196,7 +196,8 @@ test("combobox.js: portal moves the list to body while open and back on blur", a
   assert.ok(list.classList.contains("oc-combobox-list--portal"));
   assert.equal(list.dataset.open, "");
   assert.equal(list.dataset.module, "green");
-  assert.equal(list.style.position, "fixed");
+  // 0.18.0: the class makes it fixed; the script sets only the place, as data
+  assert.match(list.style.getPropertyValue("--oc-portal-top"), /px$/);
   // A press in the list keeps the focus in the field.
   const down = new window.MouseEvent("mousedown", { bubbles: true, cancelable: true });
   list.querySelector('[data-value="2"]').dispatchEvent(down);

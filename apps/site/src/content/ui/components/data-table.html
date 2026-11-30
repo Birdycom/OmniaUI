@@ -887,11 +887,9 @@ class GamesList extends Component
   load(last);
 })();
 </script>
-<oc-code lang="html">&lt;!-- The same markup as the client table, plus data-oc-server, data-oc-total (all matches) and data-oc-current-page.
-     The rows in &lt;tbody&gt; are the current page only. --&gt;
-&lt;div class="oc-data-table" id="articles" data-page-size="5" data-oc-server="true" data-oc-total="44" data-oc-current-page="1"&gt;
+<oc-code lang="html">&lt;div class="oc-data-table" id="oc-articles-server" data-page-size="5" data-oc-server="true" data-oc-total="0" data-oc-current-page="1" data-oc-no-grid="" aria-busy="true"&gt;
   &lt;div class="oc-data-table-toolbar"&gt;
-    &lt;div class="oc-data-table-heading"&gt;&lt;span class="oc-data-table-title"&gt;Articles&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="oc-data-table-heading"&gt; &lt;span class="oc-data-table-title"&gt;Articles&lt;/span&gt; &lt;/div&gt;
     &lt;input class="oc-input oc-data-table-search" type="search" placeholder="Search name, article ID or supplier..." aria-label="Search Articles"&gt;
     &lt;div class="oc-filter-pills" role="group" aria-label="Trash filter"&gt;
       &lt;button class="oc-filter-pill" type="button" data-oc-filter="active" aria-current="true"&gt;Active only&lt;/button&gt;
@@ -899,55 +897,77 @@ class GamesList extends Component
       &lt;button class="oc-filter-pill" type="button" data-oc-filter="deleted"&gt;Trash only&lt;/button&gt;
       &lt;button class="oc-filter-pill" type="button" data-oc-filter="archived"&gt;Archive only&lt;/button&gt;
     &lt;/div&gt;
+    &lt;p class="oc-data-table-sort-summary" data-oc-sort-summary="" role="status"&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-dropdown-menu oc-data-table-colpick" id="oc-articles-server-colpick" popover="auto"&gt;
+    &lt;p class="oc-data-table-colpick-title"&gt;Columns&lt;/p&gt;
+    &lt;label class="oc-dropdown-item"&gt;
+      &lt;input type="checkbox" data-oc-visible-col="name" checked disabled&gt;
+      Name
+    &lt;/label&gt;
+    &lt;label class="oc-dropdown-item"&gt;
+      &lt;input type="checkbox" data-oc-visible-col="sku" checked&gt;
+      Article ID
+    &lt;/label&gt;
+    &lt;label class="oc-dropdown-item"&gt;&lt;input type="checkbox" data-oc-visible-col="price" checked=""&gt; Price&lt;/label&gt;
+    &lt;label class="oc-dropdown-item"&gt;
+      &lt;input type="checkbox" data-oc-visible-col="supplier" checked&gt;
+      Supplier
+    &lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-data-table-bulk" hidden&gt;
+    &lt;span data-oc-selected-count=""&gt;0 selected&lt;/span&gt;
+    &lt;button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-bulk="archive"&gt;Move to trash&lt;/button&gt;
+    &lt;button class="oc-btn oc-btn--ghost oc-btn--sm" type="button" data-oc-bulk="clear"&gt;Clear&lt;/button&gt;
   &lt;/div&gt;
   &lt;div class="oc-data-table-frame"&gt;
     &lt;div class="oc-data-table-scroll"&gt;
       &lt;table class="oc-table oc-data-table-table"&gt;
         &lt;thead&gt;
           &lt;tr&gt;
-            &lt;th data-oc-col="select"&gt;&lt;input class="oc-checkbox" type="checkbox" data-oc-select-all aria-label="Select all"&gt;&lt;/th&gt;
-            &lt;th data-oc-col="name"&gt;&lt;span class="oc-data-table-th"&gt;&lt;button class="oc-table-sort" type="button"&gt;Name&lt;/button&gt;&lt;/span&gt;&lt;/th&gt;
-            &lt;th data-oc-col="sku" data-hide-below="sm"&gt;&lt;span class="oc-data-table-th"&gt;&lt;button class="oc-table-sort" type="button"&gt;Article ID&lt;/button&gt;&lt;/span&gt;&lt;/th&gt;
-            &lt;th data-oc-col="price" data-numeric data-hide-below="md"&gt;&lt;span class="oc-data-table-th"&gt;&lt;button class="oc-table-sort" type="button"&gt;Price&lt;/button&gt;&lt;/span&gt;&lt;/th&gt;
-            &lt;th data-oc-col="actions"&gt;&lt;span class="oc-data-table-th"&gt;Actions&lt;/span&gt;&lt;/th&gt;
+            &lt;th data-oc-col="select"&gt;
+              &lt;input class="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label="Select all"&gt;
+            &lt;/th&gt;
+            &lt;th data-oc-col="name" data-oc-sort="text"&gt;
+              &lt;span class="oc-data-table-th"&gt;&lt;button class="oc-table-sort" type="button"&gt;Name&lt;/button&gt;&lt;/span&gt;
+            &lt;/th&gt;
+            &lt;th data-oc-col="sku" data-oc-sort="text" data-hide-below="sm"&gt;
+              &lt;span class="oc-data-table-th"&gt;&lt;button class="oc-table-sort" type="button"&gt;Article ID&lt;/button&gt;&lt;/span&gt;
+            &lt;/th&gt;
+            &lt;th data-oc-col="price" data-oc-sort="numeric" data-numeric="" data-hide-below="md"&gt;
+              &lt;span class="oc-data-table-th"&gt;&lt;button class="oc-table-sort" type="button"&gt;Price&lt;/button&gt;&lt;/span&gt;
+            &lt;/th&gt;
+            &lt;th data-oc-col="supplier" data-oc-sort="text" data-hide-below="sm"&gt;
+              &lt;span class="oc-data-table-th"&gt;&lt;button class="oc-table-sort" type="button"&gt;Supplier&lt;/button&gt;&lt;/span&gt;
+            &lt;/th&gt;
+            &lt;th data-oc-col="actions"&gt;
+              &lt;span class="oc-data-table-th"&gt;
+                Actions
+                &lt;button class="oc-btn oc-btn--plain oc-data-table-columns-btn oc-tooltip" type="button" popovertarget="oc-articles-server-colpick" aria-label="Columns" data-tooltip="Columns"&gt;
+                  &lt;svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M4 5v13h17V5zm10 2v9h-3V7zM6 7h3v9H6zm13 9h-3V7h3z"&gt;&lt;/path&gt;&lt;/svg&gt;
+                &lt;/button&gt;
+              &lt;/span&gt;
+            &lt;/th&gt;
           &lt;/tr&gt;
         &lt;/thead&gt;
-        &lt;tbody&gt;
-          &lt;tr data-oc-row data-oc-key="art-1" data-oc-status="active"&gt;
-            &lt;td data-oc-col="select"&gt;&lt;input class="oc-checkbox" type="checkbox" data-oc-select aria-label="Select Article 1"&gt;&lt;/td&gt;
-            &lt;td data-oc-col="name"&gt;Article 1&lt;/td&gt;&lt;td data-oc-col="sku" data-hide-below="sm"&gt;ART-1000&lt;/td&gt;&lt;td data-oc-col="price" data-numeric data-hide-below="md"&gt;4.95&lt;/td&gt;
-            &lt;td data-oc-col="actions"&gt;&lt;/td&gt;
-          &lt;/tr&gt;
-          &lt;!-- … the other rows of page 1 --&gt;
-        &lt;/tbody&gt;
+        &lt;tbody&gt;&lt;/tbody&gt;
       &lt;/table&gt;
     &lt;/div&gt;
-    &lt;p class="oc-data-table-empty" hidden&gt;No articles match.&lt;/p&gt;
+    &lt;p class="oc-data-table-empty" hidden=""&gt;No articles match.&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class="oc-data-table-footer"&gt;
     &lt;p class="oc-data-table-summary" data-oc-summary=""&gt;&lt;/p&gt;
-    &lt;label class="oc-data-table-per-page"&gt;Rows per page
-      &lt;select class="oc-select" data-oc-page-size aria-label="Rows per page"&gt;&lt;option value="5" selected&gt;5&lt;/option&gt;&lt;option value="10"&gt;10&lt;/option&gt;&lt;option value="20"&gt;20&lt;/option&gt;&lt;/select&gt;
+    &lt;label class="oc-data-table-per-page"&gt;
+      Rows per page
+      &lt;select class="oc-select" data-oc-page-size="" aria-label="Rows per page"&gt;
+        &lt;option value="5" selected=""&gt;5&lt;/option&gt;
+        &lt;option value="10"&gt;10&lt;/option&gt;
+        &lt;option value="20"&gt;20&lt;/option&gt;
+      &lt;/select&gt;
     &lt;/label&gt;
-    &lt;nav class="oc-data-table-pager" data-oc-pager aria-label="Pagination"&gt;&lt;/nav&gt;
+    &lt;nav class="oc-data-table-pager" data-oc-pager="" aria-label="Pagination"&gt;&lt;/nav&gt;
   &lt;/div&gt;
-&lt;/div&gt;
-&lt;script type="module"&gt;
-  import { updateDataTable } from "/js/oc-data-table.js";
-
-  const table = document.getElementById("articles");
-  let ticket = 0;
-  // Every sort, search (after 300 ms), trash pill, page and page size asks for a new page.
-  table.addEventListener("oc-datatable-query", async ({ detail: q }) =&gt; {
-    const mine = ++ticket;
-    updateDataTable(table, { loading: true });
-    const params = new URLSearchParams({ page: q.page, per: q.pageSize, q: q.search, trashed: q.trashed, sort: q.sort ?? "", dir: q.dir });
-    const res = await fetch(`/api/articles?${params}`).then((r) =&gt; r.json());
-    if (mine !== ticket) return; // a newer request is on its way: drop this late answer
-    table.querySelector("tbody").innerHTML = res.html; // or build the rows from res.data
-    updateDataTable(table, { loading: false, total: res.total, page: res.page });
-  });
-&lt;/script&gt;</oc-code>
+&lt;/div&gt;</oc-code>
 <oc-code lang="tsx">import { useEffect, useState } from "react";
 import { DataTable, type DataTableColumn, type DataTableRow, type DataTableSort, type DataTableTrashed } from "@birdycom/omniaui-react";
 

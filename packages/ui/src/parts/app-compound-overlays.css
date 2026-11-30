@@ -27,7 +27,7 @@
 
 /* ---- Popover and dropdown menu: side, align and offset ----
    Compound PopoverContent sets data-side / data-align; 0.18.0: the dropdown menu takes the same (side / align props).
-   0.18.0: a popover in a corner (no room on the side nor at the start) also tries both flips at once. */
+   0.18.0: a popover or dropdown menu in a corner (no room on the side nor at the start) also tries both flips at once. */
 .oc-popover[popover][data-side] { margin: 0; }
 .oc-popover[popover][data-side="bottom"] { margin-block-start: var(--oc-popover-offset, 4px); position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
 .oc-popover[popover][data-side="bottom"][data-align="center"] { position-area: block-end; }
@@ -42,22 +42,29 @@
 .oc-popover[popover][data-side="left"][data-align="center"] { position-area: inline-start; }
 .oc-popover[popover][data-side="left"][data-align="end"] { position-area: inline-start span-block-start; }
 .oc-dropdown-menu[popover][data-side] { margin: 0; }
-.oc-dropdown-menu[popover][data-side="bottom"] { margin-block-start: var(--oc-popover-offset, 4px); position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
+.oc-dropdown-menu[popover][data-side="bottom"] { margin-block-start: var(--oc-popover-offset, 4px); position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
 .oc-dropdown-menu[popover][data-side="bottom"][data-align="center"] { position-area: block-end; }
 .oc-dropdown-menu[popover][data-side="bottom"][data-align="end"] { position-area: block-end span-inline-start; }
-.oc-dropdown-menu[popover][data-side="top"] { margin-block-end: var(--oc-popover-offset, 4px); position-area: block-start span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
+.oc-dropdown-menu[popover][data-side="top"] { margin-block-end: var(--oc-popover-offset, 4px); position-area: block-start span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
 .oc-dropdown-menu[popover][data-side="top"][data-align="center"] { position-area: block-start; }
 .oc-dropdown-menu[popover][data-side="top"][data-align="end"] { position-area: block-start span-inline-start; }
-.oc-dropdown-menu[popover][data-side="right"] { margin-inline-start: var(--oc-popover-offset, 4px); position-area: inline-end span-block-end; position-try-fallbacks: flip-inline, flip-block; }
+.oc-dropdown-menu[popover][data-side="right"] { margin-inline-start: var(--oc-popover-offset, 4px); position-area: inline-end span-block-end; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
 .oc-dropdown-menu[popover][data-side="right"][data-align="center"] { position-area: inline-end; }
 .oc-dropdown-menu[popover][data-side="right"][data-align="end"] { position-area: inline-end span-block-start; }
-.oc-dropdown-menu[popover][data-side="left"] { margin-inline-end: var(--oc-popover-offset, 4px); position-area: inline-start span-block-end; position-try-fallbacks: flip-inline, flip-block; }
+.oc-dropdown-menu[popover][data-side="left"] { margin-inline-end: var(--oc-popover-offset, 4px); position-area: inline-start span-block-end; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
 .oc-dropdown-menu[popover][data-side="left"][data-align="center"] { position-area: inline-start; }
 .oc-dropdown-menu[popover][data-side="left"][data-align="end"] { position-area: inline-start span-block-start; }
 
 /* 0.18.0 Popover as wide as its trigger (or PopoverAnchor): data-match-width. Browsers without anchor-size() get the
    trigger width in px from the React / Vue wrapper; the 18rem default no longer applies. */
 .oc-popover[popover][data-match-width] { inline-size: auto; min-inline-size: 0; }
+
+/* 0.18.0 A popover that opens while its anchor still moves (a sheet sliding in, a dialog scaling up) does not open until
+   the anchor has arrived: oc-popover.js (plain HTML, Blade, Livewire) and the React and Vue panels turn the open down and
+   do it again from the anchor (whenSettled), and mark the closed panel with data-oc-settling while it waits. Firefox would
+   otherwise place it where the anchor was a frame or more earlier. Should an open panel still carry the mark, it stays
+   invisible. */
+.oc-popover[popover][data-oc-settling]:popover-open { opacity: 0; pointer-events: none; }
 @supports (inline-size: anchor-size(width)) {
   .oc-popover[popover][data-match-width] { inline-size: anchor-size(width); }
 }

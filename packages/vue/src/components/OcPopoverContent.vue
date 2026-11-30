@@ -10,6 +10,7 @@
  */
 import { computed, inject, onBeforeUnmount, onMounted, ref, useAttrs, watch, watchEffect } from 'vue'
 import { popoverKey } from '../composables/keys-d3'
+import { whenSettled } from '../composables/settle'
 
 const props = withDefaults(
   defineProps<{
@@ -90,8 +91,11 @@ function place(panel: HTMLElement) {
   const clamp = (v: number, own: number, max: number) => Math.max(m, Math.min(v, max - own - m))
   if (used === 'top' || used === 'bottom') p.left = clamp(p.left, w, vw)
   else p.top = clamp(p.top, h, vh)
-  panel.style.top = `${p.top}px`
-  panel.style.left = `${p.left}px`
+  // 0.18.0: minus the margin the stylesheet puts on the open side (--oc-popover-offset), which the offset in px already
+  // holds; before, both counted and the panel stood 8px from its anchor instead of 4.
+  const cs = getComputedStyle(panel)
+  panel.style.top = `${p.top - (parseFloat(cs.marginTop) || 0)}px`
+  panel.style.left = `${p.left - (parseFloat(cs.marginLeft) || 0)}px`
   placed = true
 }
 
@@ -118,6 +122,52 @@ function sync() {
 function onToggle(e: Event) {
   const now = (e as Event & { newState?: string }).newState === 'open'
   if (now !== isOpen.value) ctx?.setOpen(now)
+}
+
+// 0.18.0: a panel that opens while its anchor still moves (an OcSheet sliding in, an OcModal scaling up) does not open
+// yet: the open is turned down (beforetoggle preventDefault) and done again from the anchor once it has arrived, as
+// oc-popover.js does. Meanwhile the closed panel carries data-oc-settling. Showing it open but invisible was not enough:
+// Firefox places an anchored panel where its anchor was a frame earlier, so the first visible frame could be off.
+let stopSettle: (() => void) | null = null
+let reopening = false
+function onBeforeToggle(e: Event) {
+  const panel = el.value
+  if (!panel || reopening) return
+  if ((e as Event & { newState?: string }).newState !== 'open') {
+    stopSettle?.()
+    stopSettle = null
+    panel.removeAttribute('data-oc-settling')
+    return
+  }
+  if (stopSettle) {
+    // a second open while it waits (another click, the state again): it keeps waiting
+    if (panel.hasAttribute('data-oc-settling')) { e.preventDefault(); return }
+    stopSettle()
+    stopSettle = null
+  }
+  const source = anchorOf(panel)
+  if (!source || !e.cancelable) return
+  let first = true
+  let still = false
+  const cancel = whenSettled(source, () => {
+    if (first) { still = true; return }
+    stopSettle = null
+    if (!panel.hasAttribute('data-oc-settling')) return
+    panel.removeAttribute('data-oc-settling')
+    // the sheet or dialog closed meanwhile: nothing to open
+    if (!source.isConnected || (typeof source.checkVisibility === 'function' && !source.checkVisibility())) return
+    reopening = true
+    try {
+      from = source
+      byCss = showFrom(panel, source) && supportsAnchors()
+      if (byCss === false) place(panel)
+    } catch { /* no longer possible */ } finally { reopening = false }
+  })
+  first = false
+  if (still) return
+  e.preventDefault()
+  panel.setAttribute('data-oc-settling', '')
+  stopSettle = cancel
 }
 
 watch(isOpen, sync, { flush: 'post' })
@@ -148,9 +198,14 @@ watch(() => ctx?.anchorEl.value, (anchor) => {
 }, { flush: 'post' })
 onMounted(() => {
   el.value?.addEventListener('toggle', onToggle)
+  el.value?.addEventListener('beforetoggle', onBeforeToggle)
   sync()
 })
-onBeforeUnmount(() => el.value?.removeEventListener('toggle', onToggle))
+onBeforeUnmount(() => {
+  el.value?.removeEventListener('toggle', onToggle)
+  el.value?.removeEventListener('beforetoggle', onBeforeToggle)
+  stopSettle?.()
+})
 
 const style = computed(() => (props.sideOffset != null ? { '--oc-popover-offset': `${props.sideOffset}px` } : undefined))
 const close = () => ctx?.setOpen(false)

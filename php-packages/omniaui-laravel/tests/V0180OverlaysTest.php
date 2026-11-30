@@ -28,6 +28,28 @@ class V0180OverlaysTest extends TestCase
         $this->assertStringNotContainsString('data-match-width', $plain);
     }
 
+    public function test_popover_has_no_style_and_a_source_for_oc_popover_js(): void
+    {
+        // plain: a popovertarget button for the panel (oc-popover.js finds the trigger there), no inline style
+        $plain = $this->render('<x-oc::popover id="p3" trigger="Dimensions" title="Dimensions">Customer 1</x-oc::popover>');
+        $this->assertElement($plain, 'button', 'oc-btn oc-btn--outline', ['type' => 'button', 'popovertarget' => 'p3'], 'Dimensions');
+        $this->assertElement($plain, 'div', 'oc-popover', ['id' => 'p3', 'popover' => null]);
+        $this->assertStringNotContainsString('style=', $plain);
+
+        // compound: the trigger points at the panel, no style without an offset
+        $compound = $this->render('<x-oc::popover id="p4"><x-oc::popover.trigger>Customer</x-oc::popover.trigger><x-oc::popover.content>Details</x-oc::popover.content></x-oc::popover>');
+        $this->assertStringContainsString('popovertarget="p4"', $compound);
+        $this->assertStringNotContainsString('style=', $compound);
+        $this->assertStringNotContainsString('data-oc-settling', $compound);
+
+        // Livewire model: opened with the trigger as source; turning the model off cancels a waiting open
+        $model = $this->render('<x-oc::popover id="p5" model="filtersOpen"><x-oc::popover.trigger>Filter</x-oc::popover.trigger><x-oc::popover.content>Details</x-oc::popover.content></x-oc::popover>');
+        $this->assertStringContainsString('this.$el.showPopover({ source: t })', $model);
+        $this->assertStringContainsString("\$el.removeAttribute('data-oc-settling')", $model);
+        $this->assertStringContainsString('wire:ignore.self', $model);
+        $this->assertStringNotContainsString('style=', $model);
+    }
+
     public function test_tooltip_as_renders_the_element_itself(): void
     {
         $html = $this->render('<x-oc::tooltip as="button" type="button" class="oc-btn oc-btn--ghost" text="Save" side="bottom">S</x-oc::tooltip>');

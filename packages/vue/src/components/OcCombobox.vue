@@ -20,6 +20,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useUid } from '../composables/useUid'
 import { focusFromTab, watchTab } from '../composables/focusFromTab'
+import { whenSettled } from '../composables/settle'
 import OcWebicon from './OcWebicon.vue'
 
 export interface ComboboxItem {
@@ -142,6 +143,20 @@ function search(q: string) {
 const wrap = ref<HTMLElement | null>(null)
 const popup = ref<HTMLElement | null>(null)
 const place = ref<Record<string, string>>({})
+// 0.18.0: open, and nothing around the field moves any more (an OcSheet, OcDrawer or OcModal still animating in); the
+// field takes keys all the time
+const settled = ref(false)
+const visible = computed(() => open.value && settled.value)
+let stopSettle: (() => void) | null = null
+watch([open, usePortal], () => {
+  stopSettle?.()
+  stopSettle = null
+  if (!usePortal.value || !open.value) { settled.value = false; return }
+  let done = false
+  const stop = whenSettled(wrap.value, () => { done = true; stopSettle = null; settled.value = true })
+  if (!done) stopSettle = stop
+}, { immediate: true, flush: 'sync' })
+onBeforeUnmount(() => stopSettle?.())
 const mounted = ref(false)
 const topLayer = ref(false)
 // 0.18.0: in the top layer with CSS anchor positioning, CSS places the list (no measuring, no style). Same set as the
@@ -162,19 +177,30 @@ function syncPopover() {
   let shown = false
   try { shown = el.matches(':popover-open') } catch { shown = false }
   try {
-    if (open.value && !shown) el.showPopover()
-    else if (!open.value && shown) el.hidePopover()
+    if (visible.value && !shown) {
+      el.showPopover()
+      // shown now, so its height is known: below or above the field
+      if (!byCss.value) measure()
+    } else if (!visible.value && shown) el.hidePopover()
   } catch { /* not connected */ }
 }
-watch([open, topLayer], () => nextTick(syncPopover), { flush: 'post' })
+watch([visible, topLayer], () => nextTick(syncPopover), { flush: 'post' })
 function measure() {
   const r = wrap.value?.getBoundingClientRect()
   if (!r) return
-  // A header (or icon-only) trigger is narrow: the list gets at least 12rem and stays inside the viewport.
-  const width = header.value ? Math.max(r.width, 192) : r.width
-  const left = header.value ? Math.max(8, Math.min(r.left, window.innerWidth - width - 8)) : r.left
+  // 0.18.0: the list is at least 12rem wide (as with CSS anchor positioning), at most the viewport minus 16px.
+  // Inside the viewport (8px from its edges): aligned with the end of the field when it does not fit from its
+  // start (as CSS flip-inline does), and above the field when there is no room below it but more above.
+  const vw = window.innerWidth
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+  const width = Math.min(Math.max(r.width, 12 * rem), vw - 16)
+  const left = Math.max(8, Math.min(r.left + width > vw - 8 ? r.right - width : r.left, vw - width - 8))
+  const height = popup.value?.offsetHeight ?? 0
+  const below = window.innerHeight - r.bottom - 12
+  const above = r.top - 12
+  const top = height > below && above > below ? Math.max(8, r.top - 4 - height) : r.bottom + 4
   // 0.18.0: the place as data; .oc-combobox-list--portal is fixed and reads it
-  place.value = { '--oc-portal-top': `${r.bottom + 4}px`, '--oc-portal-left': `${left}px`, '--oc-portal-width': `${width}px` }
+  place.value = { '--oc-portal-top': `${top}px`, '--oc-portal-left': `${left}px`, '--oc-portal-width': `${width}px` }
 }
 // 0.18.0: follow the field every frame during the first second, while a sheet or drawer may still be sliding in.
 let frame = 0
@@ -182,7 +208,7 @@ let last = ''
 let until = 0
 function track(now: number) {
   const r = wrap.value?.getBoundingClientRect()
-  const key = r ? `${r.left},${r.bottom},${r.width}` : ''
+  const key = r ? `${r.left},${r.bottom},${r.width},${popup.value?.offsetHeight ?? 0}` : ''
   if (key !== last) { last = key; measure() }
   if (!until) until = now + 1000
   if (now < until) frame = requestAnimationFrame(track)
@@ -195,7 +221,7 @@ function listen(on: boolean) {
   cancelAnimationFrame(frame)
   if (on) { last = ''; until = 0; frame = requestAnimationFrame(track) }
 }
-watch(open, (now) => {
+watch(visible, (now) => {
   if (!usePortal.value || typeof window === 'undefined' || byCss.value) return
   if (now) measure()
   listen(now)
@@ -275,7 +301,7 @@ function rowAttrs(r: Row): Record<string, unknown> {
   return { ...base, class: 'oc-combobox-option', 'data-value': String(o.value), 'aria-selected': String(same(o.value, model.value)), 'aria-disabled': o.disabled ? 'true' : undefined }
 }
 const listClass = computed(() => ['oc-combobox-list', footer.value && 'oc-combobox-list--panel', usePortal.value && 'oc-combobox-list--portal'])
-const portalAttrs = computed(() => (usePortal.value ? { style: byCss.value ? undefined : place.value, 'data-open': open.value ? '' : 'false', 'data-module': props.module, popover: topLayer.value ? 'manual' : undefined } : {}))
+const portalAttrs = computed(() => (usePortal.value ? { style: byCss.value ? undefined : place.value, 'data-open': visible.value ? '' : 'false', 'data-module': props.module, popover: topLayer.value ? 'manual' : undefined } : {}))
 </script>
 
 <template>

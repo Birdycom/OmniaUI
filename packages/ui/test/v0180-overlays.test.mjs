@@ -53,7 +53,8 @@ test("combobox.js: with popover support the portal list stays in a modal dialog 
   assert.ok(doc.querySelector("dialog").contains(list));
   assert.equal(list.__open, true);
   assert.equal(list.dataset.open, "");
-  assert.equal(list.style.position, "fixed");
+  // 0.18.0: the class makes it fixed; the script sets only the place, as data
+  assert.match(list.style.getPropertyValue("--oc-portal-top"), /px$/);
   assert.deepEqual(calls.map((c) => c[0]), ["show"]);
 
   // A press in the list keeps the focus in the field; a click chooses and closes the popover.

@@ -116,6 +116,8 @@ async function main() {
   await fs.copyFile(r("packages/ui/src/sortable-list.js"), r("public/js/oc-sortable-list.js"));
   // 0.18.0: dropdown menu keyboard (WAI-ARIA menu button pattern on .oc-dropdown-menu).
   await fs.copyFile(r("packages/ui/src/menu.js"), r("public/js/oc-menu.js"));
+  // 0.18.0: a popover (popovertarget, Livewire model) opened while a sheet or dialog still moves in waits until it stands still.
+  await fs.copyFile(r("packages/ui/src/popover.js"), r("public/js/oc-popover.js"));
   // 0.18.0: rich text editor ([data-oc-rich-text]). Its engine (squire-rte, MIT) and sanitizer (DOMPurify) are optional peers an app
   // installs itself; the docs demo loads local copies from the root devDependencies (no CDN).
   await fs.copyFile(r("packages/ui/src/rich-text.js"), r("public/js/oc-rich-text.js"));

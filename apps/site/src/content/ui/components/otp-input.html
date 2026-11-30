@@ -112,9 +112,10 @@ class JoinGame extends Component
   });
   document.getElementById('oc-otp-full-form').addEventListener('submit', (e) => e.preventDefault());
 </script>
-<oc-code lang="html">&lt;form class="oc-field" action="/two-factor" method="post"&gt;
+<oc-code lang="html">&lt;form class="oc-field" id="oc-otp-full-form"&gt;
   &lt;label class="oc-field-label" for="oc-otp-full"&gt;Authentication code&lt;/label&gt;
-  &lt;input class="oc-otp oc-otp--size-1.75" id="oc-otp-full" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6"&gt;
+  &lt;input class="oc-otp oc-otp--size-1.75" id="oc-otp-full" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6" value="482916"&gt;
+  &lt;p class="oc-field-description"&gt;Click the field: the code stays in place.&lt;/p&gt;
 &lt;/form&gt;
 &lt;script&gt;
   // submit once the sixth digit is in: the input already has its value here
@@ -220,7 +221,24 @@ class TwoFactor extends Component
 </script>
 <oc-code lang="html">&lt;!-- the active cell: load oc-form-extras.js once (npx omniaui copy-js form-extras) --&gt;
 &lt;script type="module" src="/js/oc-form-extras.js"&gt;&lt;/script&gt;
-&lt;input class="oc-otp oc-otp--len-6" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"&gt;
+&lt;div class="gap-1.5 grid inline-size-full align-items-start grid-cols-fit-64"&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;label class="oc-field-label" for="oc-otp-active"&gt;Click a cell or type&lt;/label&gt;
+    &lt;input class="oc-otp oc-otp--len-6" id="oc-otp-active" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" value="48"&gt;
+    &lt;p class="oc-field-description"&gt;The cell the next digit goes to is marked.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;label class="oc-field-label" for="oc-otp-link"&gt;Code from a link&lt;/label&gt;
+    &lt;input class="oc-otp oc-otp--len-6" id="oc-otp-link" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"&gt;
+    &lt;div class="gap-0.5 flex flex-wrap align-items-center"&gt;
+      &lt;button type="button" class="oc-btn oc-btn--outline oc-btn--sm" id="oc-otp-link-fill"&gt;Fill from link&lt;/button&gt;
+      &lt;span class="oc-badge oc-badge--status" data-status="pending" id="oc-otp-link-state"&gt;
+        &lt;iconify-icon icon="mdi:clock-outline" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+        Waiting
+      &lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 &lt;script&gt;
   // a value set from script fires no input event: call your check yourself
   const input = document.getElementById('code');

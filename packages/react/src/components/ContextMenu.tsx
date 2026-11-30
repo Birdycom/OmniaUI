@@ -36,9 +36,17 @@ export const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(function
     e.preventDefault();
     const el = menu.current;
     if (!el) return;
-    el.style.setProperty("--oc-context-x", `${Math.min(e.clientX, window.innerWidth - 220)}px`);
-    el.style.setProperty("--oc-context-y", `${Math.min(e.clientY, window.innerHeight - 220)}px`);
-    const show = () => { try { el.showPopover?.(); } catch { /* already open */ } };
+    const x = e.clientX;
+    const y = e.clientY;
+    const show = () => {
+      try { el.showPopover?.(); } catch { /* already open */ }
+      // 0.18.0: measured once open, so any menu stays inside the screen: left of / above the pointer when it does not fit
+      // to the right of / below it (before: a fixed 220px guess, and a taller menu fell off the bottom).
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      el.style.setProperty("--oc-context-x", `${x + w > window.innerWidth - 8 ? Math.max(8, x - w) : x}px`);
+      el.style.setProperty("--oc-context-y", `${y + h > window.innerHeight - 8 ? Math.max(8, y - h) : y}px`);
+    };
     // Firefox fires contextmenu while the right button is still down: open after the release, or that release
     // would close the menu again right away.
     if (e.buttons) window.addEventListener("pointerup", () => setTimeout(show), { once: true });

@@ -14,7 +14,10 @@
 //                                 browser has popovers the list stays in place as popover="manual" in the top layer, so
 //                                 it also works inside a modal <dialog> (body content is inert there); elsewhere it moves
 //                                 to document.body while open. Where CSS anchor positioning works (anchoredList) CSS
-//                                 places it and the script writes no style on it
+//                                 places it and the script writes no style on it; elsewhere the script sets the place as
+//                                 data (--oc-portal-top / -left / -width), above the field when there is no room below.
+//                                 While a sheet, drawer or dialog around the field is still animating in, the list waits
+//                                 until it has arrived (whenSettled); the field takes typing and keys all the time
 //   li.oc-combobox-clear          a row with data-value="" that clears the choice
 //   li.oc-combobox-custom         a row that takes what was typed (data-oc-custom-label='Use "{query}"'), shown when nothing matches exactly
 //   .oc-combobox-footer > a       a manage link under the list (event oc-combobox-manage)
@@ -31,6 +34,47 @@ export function anchoredList(win = globalThis) {
   return ["anchor-scope: --a", "position-area: block-end", "position-try-fallbacks: flip-block", "width: anchor-size(width)"].every((d) => css.supports(d));
 }
 const VISUAL = ".oc-combobox-option-icon, .oc-combobox-option-image, .oc-combobox-option-emoji";
+
+// 0.18.0: properties whose animation does not move an element. Any other property (translate, scale, transform, inset,
+// margin, size ...) may, so a list anchored to a field inside it waits for it.
+const STILL = /^(offset|easing|composite|computedOffset|opacity|color|caretColor|accentColor|outline\w*|background\w*|border\w*Color|boxShadow|textShadow|textDecorationColor|fill|stroke|filter|backdropFilter|visibility|display|overlay|contentVisibility|zIndex|cursor|pointerEvents)$/;
+/** True when `a` is a running animation with an end, on `anchor` or one of its parents, that moves it. */
+function moves(a, anchor, doc) {
+  const fx = a.effect;
+  const target = fx?.target;
+  if (!target || fx.pseudoElement || typeof target.contains !== "function" || !target.contains(anchor)) return false;
+  if (a.playState !== "running" && !a.pending) return false;
+  if (a.timeline && a.timeline !== doc.timeline) return false;
+  if (!Number.isFinite(fx.getComputedTiming?.().endTime)) return false;
+  let frames;
+  try { frames = fx.getKeyframes(); } catch { return true; }
+  return frames.some((k) => Object.keys(k).some((p) => !STILL.test(p)));
+}
+
+/** 0.18.0: calls `done` once nothing around `anchor` moves any more: at once when no animation runs, else when the running
+ *  ones (a sheet or drawer sliding in, a dialog scaling up) have finished, at most after `max` ms. Firefox places an
+ *  anchored panel where its anchor was a frame or more earlier, so a list shown during the slide trails behind the field;
+ *  shown after it, it sits right in every browser. Returns a function that cancels the wait. */
+export function whenSettled(anchor, done, max = 1000) {
+  const doc = anchor?.ownerDocument;
+  const running = () => (typeof doc?.getAnimations === "function" ? doc.getAnimations().filter((a) => moves(a, anchor, doc)) : []);
+  const first = running();
+  if (!first.length) { done(); return () => {}; }
+  const win = doc.defaultView ?? globalThis;
+  let over = false;
+  const finish = () => { if (over) return; over = true; win.clearTimeout(timer); done(); };
+  const timer = win.setTimeout(finish, max);
+  const wait = (list) => Promise.all(list.map((a) => a.finished.catch(() => {}))).then(() => {
+    if (over) return;
+    const more = running();
+    if (more.length) wait(more);
+    // one frame later: Firefox still places an anchored panel at an older place in the frame the animation ends
+    else if (typeof win.requestAnimationFrame === "function") win.requestAnimationFrame(finish);
+    else finish();
+  });
+  wait(first);
+  return () => { over = true; win.clearTimeout(timer); };
+}
 
 /** Text label of an option (without the icon, image, emoji or description). */
 export function optionLabel(option) {
@@ -160,13 +204,24 @@ export function bindCombobox(root) {
   // browsers without it get the measured place below.
   const byCss = topLayer && anchoredList(win);
   const marker = portal && !topLayer ? doc.createComment("oc-combobox-list") : null;
+  // The measured place, as data (.oc-combobox-list--portal is fixed and reads it; no other style on the list).
   const place = () => {
     const r = root.getBoundingClientRect();
-    // A header (or icon-only) trigger is narrow (0.17.2): the list gets at least 12rem and stays inside the viewport.
-    const header = root.classList.contains("oc-combobox--header");
-    const width = header ? Math.max(r.width, 192) : r.width;
-    const left = header ? Math.max(8, Math.min(r.left, (win.innerWidth || width + 16) - width - 8)) : r.left;
-    Object.assign(popup.style, { position: "fixed", top: `${r.bottom + 4}px`, left: `${left}px`, width: `${width}px` });
+    const vw = win.innerWidth || 0;
+    const vh = win.innerHeight || 0;
+    // 0.18.0: the list is at least 12rem wide (as with CSS anchor positioning), at most the viewport minus 16px.
+    const rem = parseFloat(win.getComputedStyle(doc.documentElement).fontSize) || 16;
+    const width = Math.min(Math.max(r.width, 12 * rem), vw ? vw - 16 : Infinity);
+    // 0.18.0: inside the viewport (8px from its edges): aligned with the end of the field when it does not fit from its
+    // start (as CSS flip-inline does), and above the field when there is no room below it but more above.
+    const left = vw ? Math.max(8, Math.min(r.left + width > vw - 8 ? r.right - width : r.left, vw - width - 8)) : r.left;
+    const height = popup.offsetHeight || 0;
+    const below = vh - r.bottom - 12;
+    const above = r.top - 12;
+    const top = vh && height > below && above > below ? Math.max(8, r.top - 4 - height) : r.bottom + 4;
+    popup.style.setProperty("--oc-portal-top", `${top}px`);
+    popup.style.setProperty("--oc-portal-left", `${left}px`);
+    popup.style.setProperty("--oc-portal-width", `${width}px`);
   };
   // While open the list follows the field: scroll and resize, and (0.18.0) every frame during the first second, so it
   // keeps up with a sheet or drawer that is still sliding in (a dialog focuses the field before its panel has arrived).
@@ -176,7 +231,7 @@ export function bindCombobox(root) {
   let until = 0;
   const track = (now) => {
     const r = root.getBoundingClientRect();
-    const key = `${r.left},${r.bottom},${r.width}`;
+    const key = `${r.left},${r.bottom},${r.width},${popup.offsetHeight}`;
     if (key !== last) { last = key; place(); }
     if (!until) until = now + 1000;
     if (now < until) frame = win.requestAnimationFrame(track);
@@ -192,12 +247,25 @@ export function bindCombobox(root) {
     else win.cancelAnimationFrame(frame);
   };
   const shown = () => { try { return popup.matches(":popover-open"); } catch { return false; } };
+  // 0.18.0: the list is shown once nothing around the field moves (whenSettled); closing cancels a wait.
+  let waiting = null;
   const showPortal = (open) => {
     if (!portal) return;
+    if (waiting) { waiting(); waiting = null; }
+    if (!open) { reveal(false); return; }
+    let now = true;
+    let done = false;
+    const stop = whenSettled(input, () => { done = true; if (!now) waiting = null; reveal(true); });
+    now = false;
+    if (!done) waiting = stop;
+  };
+  const reveal = (open) => {
     if (topLayer) {
       if (open) {
         if (!byCss) place();
         try { if (!shown()) popup.showPopover(); } catch { /* not connected */ }
+        // shown now, so its height is known: below or above the field
+        if (!byCss) place();
         popup.dataset.open = "";
       } else {
         popup.dataset.open = "false";
@@ -268,6 +336,7 @@ export function bindCombobox(root) {
     if (empty) empty.hidden = shown > 0 || withCustom || list.getAttribute("aria-busy") === "true";
     if (slot && !q) slot.innerHTML = placeholderIcon;
     setActive(enabled().find((o) => !o.matches(".oc-combobox-clear")) ?? null);
+    if (following) place();
   };
   const choose = (option) => {
     if (!option || option.getAttribute("aria-disabled") === "true") return;

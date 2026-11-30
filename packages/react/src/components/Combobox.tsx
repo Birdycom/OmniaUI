@@ -9,6 +9,7 @@
 // (allowCustomFromSearch), a floating list (portal) and options with a description, an image or an emoji.
 // 0.18.0: the portal list stays in the tree as popover="manual" in the top layer where the browser has popovers, so it
 // also works inside a modal Dialog, Sheet or Drawer (document.body is inert there); elsewhere it goes to document.body.
+// It shows once nothing around the field moves (whenSettled: a Sheet still sliding in); the field takes keys all the time.
 "use client";
 
 import { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -18,6 +19,7 @@ import { cx } from "../utils";
 import { useControllable } from "../hooks";
 import { webiconNode } from "./Webicon";
 import { focusFromTab, watchTab } from "../focusFromTab";
+import { whenSettled } from "../settle";
 
 export type ComboboxValue = string | number;
 
@@ -207,6 +209,13 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   // 0.18.0: in the top layer with CSS anchor positioning, CSS places the list (no measuring, no style)
   const [byCss, setByCss] = useState(false);
   const [place, setPlace] = useState<CSSProperties>({});
+  // 0.18.0: open, and nothing around the field moves any more (a Sheet, Drawer or Dialog still animating in)
+  const [settled, setSettled] = useState(false);
+  const visible = open && settled;
+  useIsoLayoutEffect(() => {
+    if (!portal || !open) { setSettled(false); return; }
+    return whenSettled(wrapRef.current, () => setSettled(true));
+  }, [portal, open]);
   useEffect(() => {
     setMounted(true);
     watchTab();
@@ -217,14 +226,22 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const measure = useCallback(() => {
     const r = wrapRef.current?.getBoundingClientRect();
     if (!r) return;
-    // A header (or icon-only) trigger is narrow: the list gets at least 12rem and stays inside the viewport.
-    const width = header ? Math.max(r.width, 192) : r.width;
-    const left = header ? Math.max(8, Math.min(r.left, window.innerWidth - width - 8)) : r.left;
+    // 0.18.0: the list is at least 12rem wide (as with CSS anchor positioning), at most the viewport minus 16px.
+    // Inside the viewport (8px from its edges): aligned with the end of the field when it does not fit from its
+    // start (as CSS flip-inline does), and above the field when there is no room below it but more above.
+    const vw = window.innerWidth;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const width = Math.min(Math.max(r.width, 12 * rem), vw - 16);
+    const left = Math.max(8, Math.min(r.left + width > vw - 8 ? r.right - width : r.left, vw - width - 8));
+    const height = popupRef.current?.offsetHeight ?? 0;
+    const below = window.innerHeight - r.bottom - 12;
+    const above = r.top - 12;
+    const top = height > below && above > below ? Math.max(8, r.top - 4 - height) : r.bottom + 4;
     // 0.18.0: the place as data; .oc-combobox-list--portal is fixed and reads it
-    setPlace({ "--oc-portal-top": `${r.bottom + 4}px`, "--oc-portal-left": `${left}px`, "--oc-portal-width": `${width}px` } as CSSProperties);
+    setPlace({ "--oc-portal-top": `${top}px`, "--oc-portal-left": `${left}px`, "--oc-portal-width": `${width}px` } as CSSProperties);
   }, [header]);
   useIsoLayoutEffect(() => {
-    if (!portal || !open || byCss) return;
+    if (!portal || !visible || byCss) return;
     measure();
     window.addEventListener("scroll", measure, true);
     window.addEventListener("resize", measure);
@@ -234,7 +251,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     let until = 0;
     const track = (now: number) => {
       const r = wrapRef.current?.getBoundingClientRect();
-      const key = r ? `${r.left},${r.bottom},${r.width}` : "";
+      const key = r ? `${r.left},${r.bottom},${r.width},${popupRef.current?.offsetHeight ?? 0}` : "";
       if (key !== last) { last = key; measure(); }
       if (!until) until = now + 1000;
       if (now < until) frame = requestAnimationFrame(track);
@@ -245,7 +262,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       window.removeEventListener("resize", measure);
       if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(frame);
     };
-  }, [portal, open, measure, byCss]);
+  }, [portal, visible, measure, byCss]);
   // A manual popover has no light dismiss: open and close follow the state (blur and Escape close it).
   useIsoLayoutEffect(() => {
     const el = popupRef.current;
@@ -253,10 +270,13 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     let shown = false;
     try { shown = el.matches(":popover-open"); } catch { shown = false; }
     try {
-      if (open && !shown) el.showPopover();
-      else if (!open && shown) el.hidePopover();
+      if (visible && !shown) {
+        el.showPopover();
+        // shown now, so its height is known: below or above the field
+        if (!byCss) measure();
+      } else if (!visible && shown) el.hidePopover();
     } catch { /* not connected */ }
-  }, [portal, topLayer, open]);
+  }, [portal, topLayer, visible, byCss, measure]);
 
   const close = () => { setOpen(false); setText(null); setActive(null); };
   const emit = (v: ComboboxValue | null) => setCurrent(v);
@@ -332,7 +352,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       role="listbox"
       aria-label={label}
       aria-busy={loading || undefined}
-      {...(!footer ? { ref: setPopup, popover: popoverAttr, onMouseDown: (e: ReactMouseEvent) => e.preventDefault(), style: portal && !byCss ? place : undefined, "data-open": portal ? (open ? "" : "false") : undefined, "data-module": portal ? module : undefined } : {})}
+      {...(!footer ? { ref: setPopup, popover: popoverAttr, onMouseDown: (e: ReactMouseEvent) => e.preventDefault(), style: portal && !byCss ? place : undefined, "data-open": portal ? (visible ? "" : "false") : undefined, "data-module": portal ? module : undefined } : {})}
     >
       {optionRows}
       {status}
@@ -345,7 +365,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       className={cx("oc-combobox-list oc-combobox-list--panel", portal && "oc-combobox-list--portal")}
       onMouseDown={(e) => { if (!(e.target as Element).closest?.("a, button")) e.preventDefault(); }}
       style={portal && !byCss ? place : undefined}
-      data-open={portal ? (open ? "" : "false") : undefined}
+      data-open={portal ? (visible ? "" : "false") : undefined}
       data-module={portal ? module : undefined}
     >
       {listbox}

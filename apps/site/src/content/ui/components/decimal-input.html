@@ -74,7 +74,7 @@ class AmountField extends Component
           <p class="oc-section-content__desc"><code>.oc-decimal-field</code> puts a unit inside the frame. Type letters in the first field and leave it: the pattern check marks it red, like the second one.</p>
           <oc-demo title="Decimal input - unit and states">
 <div class="oc-eg">
-  <div class="oc-eg__panels oc-eg__panels--min-15">
+  <div class="oc-eg__panels oc-eg__panels--min-15 oc-eg__panels--note-3">
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-decimal-field</code>
       <div class="oc-eg__note">Puts a unit inside the frame, after the number.</div>
@@ -203,13 +203,28 @@ class Measurements extends Component
   </div>
 </div>
 <oc-code lang="html">&lt;!-- € before the value (nl-BE), % after it: the affix frame of the affix input around the decimal field --&gt;
-&lt;div class="oc-input-group oc-input-group--affix" data-currency="EUR"&gt;
-  &lt;span class="oc-input-addon" aria-hidden="true"&gt;€&lt;/span&gt;
-  &lt;input class="oc-input oc-decimal-input" name="amount" type="text" inputmode="decimal" pattern="[0-9.]*(,[0-9]{1,2})?" value="1.234,50" aria-label="Amount excl. VAT"&gt;
-&lt;/div&gt;
-&lt;div class="oc-input-group oc-input-group--affix"&gt;
-  &lt;input class="oc-input oc-decimal-input" name="vat" type="text" inputmode="decimal" pattern="[0-9.]*(,[0-9]{1,2})?" value="21,00" aria-label="VAT rate"&gt;
-  &lt;span class="oc-input-addon" aria-hidden="true"&gt;%&lt;/span&gt;
+&lt;div class="gap-1 grid inline-size-full align-items-start grid-cols-fit-48"&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;label class="oc-field-label" for="oc-dec-eur"&gt;Amount excl. VAT&lt;/label&gt;
+    &lt;div class="oc-input-group oc-input-group--affix" data-currency="EUR"&gt;
+      &lt;span class="oc-input-addon" aria-hidden="true"&gt;€&lt;/span&gt;
+      &lt;input class="oc-input oc-decimal-input" id="oc-dec-eur" name="amount" type="text" inputmode="decimal" pattern="[0-9.]*(,[0-9]{1,2})?" value="1.234,50"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;label class="oc-field-label" for="oc-dec-vat"&gt;VAT rate&lt;/label&gt;
+    &lt;div class="oc-input-group oc-input-group--affix"&gt;
+      &lt;input class="oc-input oc-decimal-input" id="oc-dec-vat" name="vat" type="text" inputmode="decimal" pattern="[0-9.]*(,[0-9]{1,2})?" value="21,00"&gt;
+      &lt;span class="oc-input-addon" aria-hidden="true"&gt;%&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;label class="oc-field-label" for="oc-dec-fr"&gt;Amount (fr-BE)&lt;/label&gt;
+    &lt;div class="oc-input-group oc-input-group--affix" data-currency="EUR"&gt;
+      &lt;input class="oc-input oc-decimal-input" id="oc-dec-fr" name="amount_fr" type="text" inputmode="decimal" value="1 234,50"&gt;
+      &lt;span class="oc-input-addon" aria-hidden="true"&gt;€&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="tsx">import { useState } from "react";
 import { DecimalInput, FormField } from "@birdycom/omniaui-react";

@@ -5,6 +5,7 @@ import type { CSSProperties, HTMLAttributes, MouseEvent, MutableRefObject, React
 import { attrs, cx } from "../utils";
 import { useControllable, useMergedRef } from "../hooks";
 import { mergeIntoChild } from "../asChild";
+import { whenSettled } from "../settle";
 import { Button } from "./Button";
 import type { ButtonProps } from "./Button";
 
@@ -251,6 +252,21 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(fu
   const byCssRef = useRef<boolean | null>(null);
   const placedRef = useRef(false);
   const fromRef = useRef<HTMLElement | null>(null);
+  // The fallback place (no anchor positioning, or a browser that ignored the source): fixed top / left in px. 0.18.0: minus
+  // the margin the stylesheet puts on the open side (--oc-popover-offset), which the offset in px already holds; before,
+  // both counted and the panel stood 8px from its anchor instead of 4.
+  const placeFallback = (el: HTMLElement, source: HTMLElement) => {
+    const r = source.getBoundingClientRect();
+    if (matchTriggerWidth) el.style.width = `${r.width}px`;
+    const view = typeof window !== "undefined" ? { width: window.innerWidth, height: window.innerHeight } : undefined;
+    const p = popoverPosition(r, { width: el.offsetWidth, height: el.offsetHeight }, side, align, sideOffset ?? 4, view);
+    const cs = typeof getComputedStyle === "function" ? getComputedStyle(el) : null;
+    el.style.top = `${p.top - (parseFloat(cs?.marginTop ?? "") || 0)}px`;
+    el.style.left = `${p.left - (parseFloat(cs?.marginLeft ?? "") || 0)}px`;
+    placedRef.current = true;
+  };
+  const placeRef = useRef(placeFallback);
+  placeRef.current = placeFallback;
   // The trigger click: open from the source (PopoverAnchor, else the trigger) or close; the toggle event syncs the state.
   const { toggleRef, anchorRef, triggerRef } = ctx;
   useLayoutEffect(() => {
@@ -282,6 +298,57 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(fu
     return () => el.removeEventListener("toggle", onToggle);
   }, [setOpen]);
 
+  // 0.18.0: a panel that opens while its anchor still moves (a Sheet sliding in, a Dialog scaling up) does not open yet:
+  // the open is turned down (beforetoggle preventDefault) and done again from the anchor once it has arrived, as
+  // oc-popover.js does. Meanwhile the closed panel carries data-oc-settling. Showing it open but invisible was not enough:
+  // Firefox places an anchored panel where its anchor was a frame earlier, so the first visible frame could be off.
+  useEffect(() => {
+    const el = inner.current;
+    if (!el) return;
+    let stop: (() => void) | null = null;
+    let reopening = false;
+    const onBefore = (e: Event) => {
+      if (reopening) return;
+      if ((e as Event & { newState?: string }).newState !== "open") {
+        stop?.();
+        stop = null;
+        el.removeAttribute("data-oc-settling");
+        return;
+      }
+      if (stop) {
+        // a second open while it waits (another click, the state again): it keeps waiting
+        if (el.hasAttribute("data-oc-settling")) { e.preventDefault(); return; }
+        stop();
+        stop = null;
+      }
+      const source = anchorRef.current ?? triggerRef.current ?? findTrigger(el);
+      if (!source || !e.cancelable) return;
+      let sync = true;
+      let still = false;
+      const cancel = whenSettled(source, () => {
+        if (sync) { still = true; return; }
+        stop = null;
+        if (!el.hasAttribute("data-oc-settling")) return;
+        el.removeAttribute("data-oc-settling");
+        // the sheet or dialog closed meanwhile: nothing to open
+        if (!source.isConnected || (typeof source.checkVisibility === "function" && !source.checkVisibility())) return;
+        reopening = true;
+        try {
+          byCssRef.current = showFrom(el, source) && supportsAnchors();
+          fromRef.current = source;
+          if (byCssRef.current === false) placeRef.current(el, source);
+        } catch { /* no longer possible */ } finally { reopening = false; }
+      });
+      sync = false;
+      if (still) return;
+      e.preventDefault();
+      el.setAttribute("data-oc-settling", "");
+      stop = cancel;
+    };
+    el.addEventListener("beforetoggle", onBefore);
+    return () => { el.removeEventListener("beforetoggle", onBefore); stop?.(); el.removeAttribute("data-oc-settling"); };
+  }, [anchorRef, triggerRef]);
+
   // State -> native popover (controlled open, or a toggle the owner turned down).
   useLayoutEffect(() => {
     const el = inner.current;
@@ -312,15 +379,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(fu
       if (placedRef.current) { el.style.top = ""; el.style.left = ""; el.style.width = ""; placedRef.current = false; }
       return;
     }
-    if (source) {
-      const r = source.getBoundingClientRect();
-      if (matchTriggerWidth) el.style.width = `${r.width}px`;
-      const view = typeof window !== "undefined" ? { width: window.innerWidth, height: window.innerHeight } : undefined;
-      const p = popoverPosition(r, { width: el.offsetWidth, height: el.offsetHeight }, side, align, sideOffset ?? 4, view);
-      el.style.top = `${p.top}px`;
-      el.style.left = `${p.left}px`;
-      placedRef.current = true;
-    }
+    if (source) placeFallback(el, source);
   }, [open, side, align, sideOffset, matchTriggerWidth, renderChildren, ctx.anchored, ctx.anchorRef, ctx.triggerRef]);
 
   const vars = {

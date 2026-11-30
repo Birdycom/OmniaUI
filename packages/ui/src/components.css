@@ -2575,13 +2575,14 @@ dialog.oc-modal[open] .oc-modal-content {
   }
 }
 
-/* Dropdown — popover in the top layer, tethered to its trigger with anchor positioning */
+/* Dropdown — popover in the top layer, tethered to its trigger with anchor positioning. 0.18.0: in a corner (no room
+   below nor at the end) it also tries both flips at once, so it never falls off the bottom right of the screen. */
 .oc-dropdown-menu[popover] {
   position: fixed;
   inset: auto;
   margin: 4px 0 0;
   position-area: block-end span-inline-end;
-  position-try-fallbacks: flip-block, flip-inline;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   transition: opacity var(--oc-transition-fast), display var(--oc-transition-fast) allow-discrete, overlay var(--oc-transition-fast) allow-discrete;
 }
 .oc-dropdown-menu[popover]:popover-open {

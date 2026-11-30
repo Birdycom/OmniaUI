@@ -15,7 +15,7 @@
           <p class="oc-section-content__desc">The script draws each <code>figure.oc-barcode</code> from its <code>data-value</code> and picks the format from the value. Switch to dark mode: the code stays black on white, so it can still be scanned.</p>
           <oc-demo title="Barcode">
 <div class="oc-eg">
-  <div class="oc-eg__panels oc-eg__panels--min-15">
+  <div class="oc-eg__panels oc-eg__panels--min-15 oc-eg__panels--note-3">
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-barcode--hero</code>
       <div class="oc-eg__note">Large, for a product page or a label. 13 digits become an EAN-13.</div>
@@ -144,8 +144,8 @@ class ArticleBarcodes extends Component
 <oc-code lang="html">&lt;!-- Once per page (after npx omniaui copy-js barcode): draws every figure.oc-barcode --&gt;
 &lt;script type="module" src="/js/oc-barcode.js"&gt;&lt;/script&gt;
 
-&lt;div class="oc-card"&gt;
-  &lt;strong&gt;Article 1&lt;/strong&gt;
+&lt;div class="oc-card oc-card--p-1 gap-0.5 grid justify-items-center"&gt;
+  &lt;strong class="font-0.8"&gt;Article 1&lt;/strong&gt;
   &lt;figure class="oc-barcode oc-barcode--bare" data-value="5400000000010"&gt;&lt;/figure&gt;
 &lt;/div&gt;
 
@@ -222,7 +222,20 @@ class ArticleCard extends Component
   <div class="oc-field oc-field--stretch"><span class="oc-field-label">12 digits: UPC-A</span><figure class="oc-barcode oc-barcode--compact" data-value="036000291452"></figure></div>
 </div>
 <oc-code lang="html">&lt;!-- once: &lt;script type="module" src="/js/oc-barcode.js"&gt;&lt;/script&gt; --&gt;
-&lt;figure class="oc-barcode" data-value="4006381333932" data-fallback="code128"&gt;&lt;/figure&gt;
+&lt;div class="gap-1 grid inline-size-full grid-cols-fit-56 grid-rows-1fr align-items-stretch"&gt;
+  &lt;div class="oc-field oc-field--stretch"&gt;
+    &lt;span class="oc-field-label"&gt;fallback="code128"&lt;/span&gt;
+    &lt;figure class="oc-barcode oc-barcode--compact" data-value="4006381333932" data-fallback="code128"&gt;&lt;/figure&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-field oc-field--stretch"&gt;
+    &lt;span class="oc-field-label"&gt;Without fallback&lt;/span&gt;
+    &lt;figure class="oc-barcode oc-barcode--compact" data-value="4006381333932"&gt;&lt;/figure&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-field oc-field--stretch"&gt;
+    &lt;span class="oc-field-label"&gt;12 digits: UPC-A&lt;/span&gt;
+    &lt;figure class="oc-barcode oc-barcode--compact" data-value="036000291452"&gt;&lt;/figure&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 &lt;!-- 12 digits with a valid UPC check digit: UPC-A --&gt;
 &lt;figure class="oc-barcode" data-value="036000291452"&gt;&lt;/figure&gt;</oc-code>
 <oc-code lang="tsx">import { Barcode, guessFormat } from "@birdycom/omniaui-react";

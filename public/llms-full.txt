@@ -623,6 +623,8 @@ Floating panel on popover + anchor positioning - no JavaScript
        button[popovertarget]: Trigger
        [data-side] / [data-align]: top|right|bottom|left, start|center|end (0.17.0)
        [data-match-width]: as wide as the trigger, CSS anchor-size(width) (0.18.0)
+     In a sheet, drawer or dialog that slides or scales in: load popover.js (<script type="module" src="/js/oc-popover.js"></script>,
+     npx omniaui copy-js popover) and the panel opens once its trigger stands still (0.18.0). Without it, it opens at once.
 -->
 <button class="oc-btn oc-btn--outline" type="button" popovertarget="oc-popover-demo">Dimensions</button>
 <div class="oc-popover" id="oc-popover-demo" popover>
@@ -1821,7 +1823,8 @@ Context menu: dropdown menu at the pointer with a minimal documented script
      Class API (modifiers are extra classes / attributes on the same element):
        .oc-dropdown-menu.oc-context-menu[popover]: the menu (role="menu"); position from --oc-context-x / --oc-context-y
        .oc-context-area: dashed right-click target (demo styling)
-       Script: contextmenu -> preventDefault, set the two variables, showPopover() (after pointerup while a button is down: Firefox)
+       Script: contextmenu -> preventDefault, showPopover() (after pointerup while a button is down: Firefox), then set the two
+               variables from the menu size so it stays inside the screen (left of / above the pointer when needed)
 -->
 <div class="oc-context-area" id="oc-ctx-area" tabindex="0">Right-click (or press the menu key) here</div>
 <div class="oc-dropdown-menu oc-context-menu" id="oc-ctx-menu" popover role="menu" aria-label="Actions">
@@ -1836,12 +1839,18 @@ Context menu: dropdown menu at the pointer with a minimal documented script
   var area = document.getElementById('oc-ctx-area'), menu = document.getElementById('oc-ctx-menu');
   area.addEventListener('contextmenu', function (e) {
     e.preventDefault();
-    menu.style.setProperty('--oc-context-x', Math.min(e.clientX, innerWidth - 220) + 'px');
-    menu.style.setProperty('--oc-context-y', Math.min(e.clientY, innerHeight - 220) + 'px');
+    var x = e.clientX, y = e.clientY;
+    function show() {
+      try { menu.showPopover(); } catch (err) { /* already open */ }
+      // Measured once open: inside the screen, left of / above the pointer when it does not fit (any menu size).
+      var w = menu.offsetWidth, h = menu.offsetHeight;
+      menu.style.setProperty('--oc-context-x', (x + w > innerWidth - 8 ? Math.max(8, x - w) : x) + 'px');
+      menu.style.setProperty('--oc-context-y', (y + h > innerHeight - 8 ? Math.max(8, y - h) : y) + 'px');
+    }
     // Firefox fires contextmenu while the right button is still down: open after the release,
     // or that release would close the menu again right away.
-    if (e.buttons) window.addEventListener('pointerup', function () { setTimeout(function () { menu.showPopover(); }); }, { once: true });
-    else menu.showPopover();
+    if (e.buttons) window.addEventListener('pointerup', function () { setTimeout(show); }, { once: true });
+    else show();
   });
 })();
 </script>
