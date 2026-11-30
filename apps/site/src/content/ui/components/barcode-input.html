@@ -154,11 +154,13 @@ class ArticleBarcode extends Component
     &lt;figcaption class="oc-barcode-preview-code"&gt;Use 8 or 13 digits&lt;/figcaption&gt;
   &lt;/figure&gt;
 &lt;/div&gt;</oc-code>
-<oc-code lang="tsx">{/* Valid */}
+<oc-code lang="tsx">import { BarcodeInput } from "@birdycom/omniaui-react";
+
+{/* Valid */}
 &lt;BarcodeInput defaultValue="5412345678908" aria-label="Barcode" /&gt;
 
 {/* Empty */}
-&lt;BarcodeInput aria-label="Barcode (empty)" /&gt;
+&lt;BarcodeInput placeholder="EAN-13 or own code" aria-label="Barcode (empty)" /&gt;
 
 {/* Invalid: errorText goes in the preview instead of the code */}
 &lt;BarcodeInput defaultValue="54123" error errorText="Use 8 or 13 digits" aria-label="Barcode (invalid)" /&gt;</oc-code>
@@ -173,7 +175,7 @@ const invalid = ref('54123')
 
 &lt;template&gt;
   &lt;OcBarcodeInput v-model="valid" aria-label="Barcode" /&gt;
-  &lt;OcBarcodeInput v-model="empty" aria-label="Barcode (empty)" /&gt;
+  &lt;OcBarcodeInput v-model="empty" placeholder="EAN-13 or own code" aria-label="Barcode (empty)" /&gt;
   &lt;!-- error-text goes in the preview instead of the code --&gt;
   &lt;OcBarcodeInput v-model="invalid" error error-text="Use 8 or 13 digits" aria-label="Barcode (invalid)" /&gt;
 &lt;/template&gt;</oc-code>
@@ -181,7 +183,7 @@ const invalid = ref('54123')
 &lt;x-oc::barcode-input name="barcode" value="5412345678908" aria-label="Barcode" /&gt;
 
 {{-- Empty --}}
-&lt;x-oc::barcode-input name="barcode_empty" aria-label="Barcode (empty)" /&gt;
+&lt;x-oc::barcode-input name="barcode_empty" placeholder="EAN-13 or own code" aria-label="Barcode (empty)" /&gt;
 
 {{-- Invalid: error-text goes in the preview instead of the code --}}
 &lt;x-oc::barcode-input name="barcode_invalid" value="54123" error error-text="Use 8 or 13 digits" aria-label="Barcode (invalid)" /&gt;</oc-code>
@@ -194,10 +196,17 @@ use Livewire\Component;
 class BarcodeCheck extends Component
 {
     public string $barcode = '5412345678908';
+    public string $barcodeEmpty = '';
+    public string $barcodeInvalid = '54123';
 
     public function updatedBarcode(): void
     {
         $this-&gt;validateOnly('barcode', ['barcode' =&gt; ['nullable', 'regex:/^(\d{8}|\d{13})$/']], ['barcode.regex' =&gt; 'Use 8 or 13 digits']);
+    }
+
+    public function updatedBarcodeInvalid(): void
+    {
+        $this-&gt;validateOnly('barcodeInvalid', ['barcodeInvalid' =&gt; ['nullable', 'regex:/^(\d{8}|\d{13})$/']], ['barcodeInvalid.regex' =&gt; 'Use 8 or 13 digits']);
     }
 
     public function render()
@@ -208,8 +217,14 @@ class BarcodeCheck extends Component
 
 {{-- resources/views/livewire/barcode-check.blade.php --}}
 &lt;div&gt;
-    {{-- error-text: the validation message goes in the preview instead of the code --}}
-    &lt;x-oc::barcode-input name="barcode" :value="$barcode" wire:model.live.debounce.400ms="barcode" :error="$errors-&gt;has('barcode')" :error-text="$errors-&gt;first('barcode')" aria-label="Barcode" /&gt;
+    {{-- Valid --}}
+    &lt;x-oc::barcode-input name="barcode" :value="$barcode" wire:model.live.debounce.400ms="barcode" aria-label="Barcode" /&gt;
+
+    {{-- Empty --}}
+    &lt;x-oc::barcode-input name="barcode_empty" placeholder="EAN-13 or own code" aria-label="Barcode (empty)" /&gt;
+
+    {{-- Invalid: error-text goes in the preview instead of the code --}}
+    &lt;x-oc::barcode-input name="barcode_invalid" :value="$barcodeInvalid" wire:model.live.debounce.400ms="barcodeInvalid" :error="$errors-&gt;has('barcodeInvalid')" :error-text="$errors-&gt;first('barcodeInvalid') ?? 'Use 8 or 13 digits'" aria-label="Barcode (invalid)" /&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
         </div>

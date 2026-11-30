@@ -157,8 +157,16 @@ class SalesToolbar extends Component
 &lt;div&gt;
     &lt;div data-module="green"&gt;
         &lt;x-oc::button wire:click="newInvoice"&gt;New invoice&lt;/x-oc::button&gt;
+        &lt;x-oc::button variant="outline"&gt;Export&lt;/x-oc::button&gt;
+        &lt;x-oc::button variant="link" href="/settings"&gt;Settings&lt;/x-oc::button&gt;
         &lt;x-oc::badge variant="module"&gt;Sales&lt;/x-oc::badge&gt;
-        &lt;x-oc::badge module="green"&gt;{{ $open }} open&lt;/x-oc::badge&gt;
+        &lt;x-oc::badge module="green"&gt;12 open&lt;/x-oc::badge&gt;
+
+        &lt;x-oc::tabs name="oc-module-tabs" :tabs="['Invoices', 'Quotes', 'Payments']"&gt;
+            &lt;x-oc::tabs.panel&gt;Invoices of Company 1.&lt;/x-oc::tabs.panel&gt;
+            &lt;x-oc::tabs.panel&gt;Quotes waiting for an answer.&lt;/x-oc::tabs.panel&gt;
+            &lt;x-oc::tabs.panel&gt;Payments received this month.&lt;/x-oc::tabs.panel&gt;
+        &lt;/x-oc::tabs&gt;
 
         &lt;x-oc::form-field label="Customer" for="customer"&gt;
             &lt;x-oc::input id="customer" wire:model.blur="customer" /&gt;
@@ -462,6 +470,12 @@ class ProjectsToolbar extends Component
     &lt;div data-module="brand" style="--oc-module: {{ $color }}"&gt;
         &lt;x-oc::button wire:click="create"&gt;New project&lt;/x-oc::button&gt;
         &lt;x-oc::badge variant="module"&gt;Projects&lt;/x-oc::badge&gt;
+        &lt;x-oc::form-field label="Project" for="project"&gt;
+            &lt;x-oc::input id="project" name="project" value="Project 1" /&gt;
+        &lt;/x-oc::form-field&gt;
+        &lt;x-oc::launcher-card href="/projects" active title="Projects" description="Plans, hours and files per customer."&gt;
+            &lt;x-slot:icon&gt;&lt;x-oc::webicon name="mdi:account-outline" /&gt;&lt;/x-slot:icon&gt;
+        &lt;/x-oc::launcher-card&gt;
     &lt;/div&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>

@@ -480,7 +480,19 @@ class ModuleBadge extends Component
 
 {{-- resources/views/livewire/module-badge.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::badge variant="module" :module="$module"&gt;{{ $label }}&lt;/x-oc::badge&gt;
+    &lt;x-oc::badge module="blue"&gt;Sales&lt;/x-oc::badge&gt;
+    &lt;x-oc::badge variant="module" module="green"&gt;Stock&lt;/x-oc::badge&gt;
+    &lt;div data-module="purple"&gt;
+        &lt;x-oc::badge variant="module"&gt;Projects&lt;/x-oc::badge&gt;
+    &lt;/div&gt;
+    &lt;div class="gap-0.5 flex flex-wrap align-items-center"&gt;
+        &lt;x-oc::badge module="blue"&gt;Sales&lt;/x-oc::badge&gt;
+        &lt;x-oc::badge module="green"&gt;Stock&lt;/x-oc::badge&gt;
+        &lt;x-oc::badge module="purple"&gt;Projects&lt;/x-oc::badge&gt;
+        &lt;x-oc::badge variant="module" module="blue"&gt;Sales&lt;/x-oc::badge&gt;
+        &lt;x-oc::badge variant="module" module="green"&gt;Stock&lt;/x-oc::badge&gt;
+        &lt;x-oc::badge variant="module" module="purple"&gt;Projects&lt;/x-oc::badge&gt;
+    &lt;/div&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
 
@@ -600,12 +612,28 @@ class ModuleBadge extends Component
 <oc-code lang="tsx">import { Badge } from "@birdycom/omniaui-react";
 import type { BadgeStatus } from "@birdycom/omniaui-react";
 
-const statuses: BadgeStatus[] = ["paid", "pending", "overdue", "refunded", "draft", "sent", "scheduled", "cancelled", "archived", "approved", "rejected", "read-only", "active", "inactive", "in-progress", "done", "failed"];
+const groups: { label: string; statuses: BadgeStatus[] }[] = [
+  { label: "Payments", statuses: ["paid", "pending", "overdue", "refunded"] },
+  { label: "Documents", statuses: ["draft", "sent", "scheduled", "cancelled", "archived"] },
+  { label: "Review", statuses: ["approved", "rejected", "read-only"] },
+  { label: "Work", statuses: ["active", "inactive", "in-progress", "done", "failed"] },
+];
 
 export function Example() {
   return (
-    &lt;div className="gap-0.5 flex flex-wrap"&gt;
-      {statuses.map((status) =&gt; &lt;Badge key={status} status={status} /&gt;)}
+    &lt;div className="gap-0.7 grid"&gt;
+      {groups.map((group) =&gt; (
+        &lt;div key={group.label} className="gap-0.7 grid align-items-center grid-cols-26-1fr"&gt;
+          &lt;span className="font-semibold font-0.7 uppercase letterspacing-7 text-muted-foreground"&gt;
+            {group.label}
+          &lt;/span&gt;
+          &lt;div className="gap-0.5 flex flex-wrap"&gt;
+            {group.statuses.map((status) =&gt; (
+              &lt;Badge key={status} status={status} /&gt;
+            ))}
+          &lt;/div&gt;
+        &lt;/div&gt;
+      ))}
       {/* your own words keep the icon and the colour */}
       &lt;Badge status="overdue" title="Due on 3 March"&gt;12 days late&lt;/Badge&gt;
     &lt;/div&gt;
@@ -615,19 +643,45 @@ export function Example() {
 import { OcBadge } from "@birdycom/omniaui-vue";
 import type { BadgeStatus } from "@birdycom/omniaui-vue";
 
-const statuses: BadgeStatus[] = ["paid", "pending", "overdue", "refunded", "draft", "sent", "scheduled", "cancelled", "archived", "approved", "rejected", "read-only", "active", "inactive", "in-progress", "done", "failed"];
+const groups: { label: string; statuses: BadgeStatus[] }[] = [
+  { label: "Payments", statuses: ["paid", "pending", "overdue", "refunded"] },
+  { label: "Documents", statuses: ["draft", "sent", "scheduled", "cancelled", "archived"] },
+  { label: "Review", statuses: ["approved", "rejected", "read-only"] },
+  { label: "Work", statuses: ["active", "inactive", "in-progress", "done", "failed"] },
+];
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div class="gap-0.5 flex flex-wrap"&gt;
-    &lt;OcBadge v-for="status in statuses" :key="status" :status="status" /&gt;
+  &lt;div class="gap-0.7 grid"&gt;
+    &lt;div v-for="group in groups" :key="group.label" class="gap-0.7 grid align-items-center grid-cols-26-1fr"&gt;
+      &lt;span class="font-semibold font-0.7 uppercase letterspacing-7 text-muted-foreground"&gt;
+        {{ group.label }}
+      &lt;/span&gt;
+      &lt;div class="gap-0.5 flex flex-wrap"&gt;
+        &lt;OcBadge v-for="status in group.statuses" :key="status" :status="status" /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- your own words keep the icon and the colour --&gt;
     &lt;OcBadge status="overdue" title="Due on 3 March"&gt;12 days late&lt;/OcBadge&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;div class="gap-0.5 flex flex-wrap"&gt;
-    @foreach (['paid', 'pending', 'overdue', 'refunded', 'draft', 'sent', 'scheduled', 'cancelled', 'archived', 'approved', 'rejected', 'read-only', 'active', 'inactive', 'in-progress', 'done', 'failed'] as $status)
-        &lt;x-oc::badge :status="$status" /&gt;
+<oc-code lang="blade">&lt;div class="gap-0.7 grid"&gt;
+    @foreach ([
+        ['label' =&gt; 'Payments', 'statuses' =&gt; ['paid', 'pending', 'overdue', 'refunded']],
+        ['label' =&gt; 'Documents', 'statuses' =&gt; ['draft', 'sent', 'scheduled', 'cancelled', 'archived']],
+        ['label' =&gt; 'Review', 'statuses' =&gt; ['approved', 'rejected', 'read-only']],
+        ['label' =&gt; 'Work', 'statuses' =&gt; ['active', 'inactive', 'in-progress', 'done', 'failed']],
+    ] as $group)
+        &lt;div class="gap-0.7 grid align-items-center grid-cols-26-1fr"&gt;
+            &lt;span class="font-semibold font-0.7 uppercase letterspacing-7 text-muted-foreground"&gt;{{ $group['label'] }}&lt;/span&gt;
+            &lt;div class="gap-0.5 flex flex-wrap"&gt;
+                @foreach ($group['statuses'] as $status)
+                    &lt;x-oc::badge :status="$status" /&gt;
+                @endforeach
+            &lt;/div&gt;
+        &lt;/div&gt;
     @endforeach
+    &lt;!-- your own words keep the icon and the colour --&gt;
     &lt;x-oc::badge status="overdue" title="Due on 3 March"&gt;12 days late&lt;/x-oc::badge&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
@@ -636,7 +690,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
-class InvoiceRow extends Component
+class BadgeStatusSet extends Component
 {
     public string $number = 'INV-2026-0142';
 
@@ -649,15 +703,54 @@ class InvoiceRow extends Component
 
     public function render()
     {
-        return view('livewire.invoice-row');
+        return view('livewire.badge-status-set');
     }
 }
 
-{{-- resources/views/livewire/invoice-row.blade.php --}}
-&lt;div class="gap-0.7 flex align-items-center"&gt;
-    &lt;span&gt;{{ $number }}&lt;/span&gt;
-    &lt;x-oc::badge :status="$status" /&gt;
-    &lt;x-oc::button size="sm" variant="outline" wire:click="markPaid"&gt;Mark as paid&lt;/x-oc::button&gt;
+{{-- resources/views/livewire/badge-status-set.blade.php --}}
+&lt;div class="gap-0.7 grid"&gt;
+    &lt;div class="gap-0.7 grid align-items-center grid-cols-26-1fr"&gt;
+        &lt;span class="font-semibold font-0.7 uppercase letterspacing-7 text-muted-foreground"&gt;Payments&lt;/span&gt;
+        &lt;div class="gap-0.5 flex flex-wrap"&gt;
+            &lt;x-oc::badge status="paid" /&gt;
+            &lt;x-oc::badge status="pending" /&gt;
+            &lt;x-oc::badge status="overdue" /&gt;
+            &lt;x-oc::badge status="refunded" /&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="gap-0.7 grid align-items-center grid-cols-26-1fr"&gt;
+        &lt;span class="font-semibold font-0.7 uppercase letterspacing-7 text-muted-foreground"&gt;Documents&lt;/span&gt;
+        &lt;div class="gap-0.5 flex flex-wrap"&gt;
+            &lt;x-oc::badge status="draft" /&gt;
+            &lt;x-oc::badge status="sent" /&gt;
+            &lt;x-oc::badge status="scheduled" /&gt;
+            &lt;x-oc::badge status="cancelled" /&gt;
+            &lt;x-oc::badge status="archived" /&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="gap-0.7 grid align-items-center grid-cols-26-1fr"&gt;
+        &lt;span class="font-semibold font-0.7 uppercase letterspacing-7 text-muted-foreground"&gt;Review&lt;/span&gt;
+        &lt;div class="gap-0.5 flex flex-wrap"&gt;
+            &lt;x-oc::badge status="approved" /&gt;
+            &lt;x-oc::badge status="rejected" /&gt;
+            &lt;x-oc::badge status="read-only" /&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="gap-0.7 grid align-items-center grid-cols-26-1fr"&gt;
+        &lt;span class="font-semibold font-0.7 uppercase letterspacing-7 text-muted-foreground"&gt;Work&lt;/span&gt;
+        &lt;div class="gap-0.5 flex flex-wrap"&gt;
+            &lt;x-oc::badge status="active" /&gt;
+            &lt;x-oc::badge status="inactive" /&gt;
+            &lt;x-oc::badge status="in-progress" /&gt;
+            &lt;x-oc::badge status="done" /&gt;
+            &lt;x-oc::badge status="failed" /&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="gap-0.7 flex align-items-center"&gt;
+        &lt;span&gt;{{ $number }}&lt;/span&gt;
+        &lt;x-oc::badge :status="$status" /&gt;
+        &lt;x-oc::button size="sm" variant="outline" wire:click="markPaid"&gt;Mark as paid&lt;/x-oc::button&gt;
+    &lt;/div&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
 
@@ -692,29 +785,60 @@ class InvoiceRow extends Component
     &lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</oc-code>
-<oc-code lang="tsx">import { Badge } from "@birdycom/omniaui-react";
+<oc-code lang="tsx">import { Badge, FormField } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    &lt;div className="oc-field"&gt;
-      &lt;span className="oc-field-label"&gt;Customer&lt;/span&gt;
-      &lt;Badge variant="readonly" icon="mdi:account-outline" title="Customer 1"&gt;Customer 1&lt;/Badge&gt;
+    &lt;div className="gap-1 grid inline-size-full align-items-start grid-cols-fit-52"&gt;
+      &lt;FormField label="Customer" className="min-inline-0"&gt;
+        &lt;Badge variant="readonly" icon="mdi:account-outline" title="Customer 1"&gt;
+          Customer 1
+        &lt;/Badge&gt;
+      &lt;/FormField&gt;
+      &lt;FormField label="Account" className="min-inline-0"&gt;
+        &lt;Badge variant="readonly" icon="mdi:book-outline" title="700000 - Sales of goods"&gt;
+          700000 - Sales of goods
+        &lt;/Badge&gt;
+      &lt;/FormField&gt;
+      &lt;FormField label="Project" className="min-inline-0"&gt;
+        &lt;Badge
+          variant="readonly"
+          icon="mdi:folder-outline"
+          title="Company 1 - Kitchen and dining room, ground floor, phase 2"
+        &gt;
+          Company 1 - Kitchen and dining room, ground floor, phase 2
+        &lt;/Badge&gt;
+      &lt;/FormField&gt;
     &lt;/div&gt;
   );
 }</oc-code>
 <oc-code lang="vue">&lt;script setup lang="ts"&gt;
-import { OcBadge } from "@birdycom/omniaui-vue";
+import { OcBadge, OcFormField } from "@birdycom/omniaui-vue";
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div class="oc-field"&gt;
-    &lt;span class="oc-field-label"&gt;Customer&lt;/span&gt;
-    &lt;OcBadge variant="readonly" icon="mdi:account-outline" title="Customer 1"&gt;Customer 1&lt;/OcBadge&gt;
+  &lt;div class="gap-1 grid inline-size-full align-items-start grid-cols-fit-52"&gt;
+    &lt;OcFormField label="Customer" class="min-inline-0"&gt;
+      &lt;OcBadge variant="readonly" icon="mdi:account-outline" title="Customer 1"&gt;Customer 1&lt;/OcBadge&gt;
+    &lt;/OcFormField&gt;
+    &lt;OcFormField label="Account" class="min-inline-0"&gt;
+      &lt;OcBadge variant="readonly" icon="mdi:book-outline" title="700000 - Sales of goods"&gt;700000 - Sales of goods&lt;/OcBadge&gt;
+    &lt;/OcFormField&gt;
+    &lt;OcFormField label="Project" class="min-inline-0"&gt;
+      &lt;OcBadge variant="readonly" icon="mdi:folder-outline" title="Company 1 - Kitchen and dining room, ground floor, phase 2"&gt;Company 1 - Kitchen and dining room, ground floor, phase 2&lt;/OcBadge&gt;
+    &lt;/OcFormField&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;div class="oc-field"&gt;
-    &lt;span class="oc-field-label"&gt;Customer&lt;/span&gt;
-    &lt;x-oc::badge variant="readonly" icon="mdi:account-outline" title="Customer 1"&gt;Customer 1&lt;/x-oc::badge&gt;
+<oc-code lang="blade">&lt;div class="gap-1 grid inline-size-full align-items-start grid-cols-fit-52"&gt;
+    &lt;x-oc::form-field label="Customer" class="min-inline-0"&gt;
+        &lt;x-oc::badge variant="readonly" icon="mdi:account-outline" title="Customer 1"&gt;Customer 1&lt;/x-oc::badge&gt;
+    &lt;/x-oc::form-field&gt;
+    &lt;x-oc::form-field label="Account" class="min-inline-0"&gt;
+        &lt;x-oc::badge variant="readonly" icon="mdi:book-outline" title="700000 - Sales of goods"&gt;700000 - Sales of goods&lt;/x-oc::badge&gt;
+    &lt;/x-oc::form-field&gt;
+    &lt;x-oc::form-field label="Project" class="min-inline-0"&gt;
+        &lt;x-oc::badge variant="readonly" icon="mdi:folder-outline" title="Company 1 - Kitchen and dining room, ground floor, phase 2"&gt;Company 1 - Kitchen and dining room, ground floor, phase 2&lt;/x-oc::badge&gt;
+    &lt;/x-oc::form-field&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
@@ -725,6 +849,8 @@ use Livewire\Component;
 class InvoiceCustomer extends Component
 {
     public string $customer = 'Customer 1';
+    public string $account = '700000 - Sales of goods';
+    public string $project = 'Company 1 - Kitchen and dining room, ground floor, phase 2';
 
     public function render()
     {
@@ -733,9 +859,16 @@ class InvoiceCustomer extends Component
 }
 
 {{-- resources/views/livewire/invoice-customer.blade.php --}}
-&lt;div class="oc-field"&gt;
-    &lt;span class="oc-field-label"&gt;Customer&lt;/span&gt;
-    &lt;x-oc::badge variant="readonly" icon="mdi:account-outline" :title="$customer"&gt;{{ $customer }}&lt;/x-oc::badge&gt;
+&lt;div class="gap-1 grid inline-size-full align-items-start grid-cols-fit-52"&gt;
+    &lt;x-oc::form-field label="Customer" class="min-inline-0"&gt;
+        &lt;x-oc::badge variant="readonly" icon="mdi:account-outline" :title="$customer"&gt;{{ $customer }}&lt;/x-oc::badge&gt;
+    &lt;/x-oc::form-field&gt;
+    &lt;x-oc::form-field label="Account" class="min-inline-0"&gt;
+        &lt;x-oc::badge variant="readonly" icon="mdi:book-outline" :title="$account"&gt;{{ $account }}&lt;/x-oc::badge&gt;
+    &lt;/x-oc::form-field&gt;
+    &lt;x-oc::form-field label="Project" class="min-inline-0"&gt;
+        &lt;x-oc::badge variant="readonly" icon="mdi:folder-outline" :title="$project"&gt;{{ $project }}&lt;/x-oc::badge&gt;
+    &lt;/x-oc::form-field&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
         </div>

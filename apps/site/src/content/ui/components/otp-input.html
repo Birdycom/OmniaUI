@@ -128,11 +128,20 @@ import type { CSSProperties } from "react";
 import { FormField, OtpInput } from "@birdycom/omniaui-react";
 
 export function TwoFactor({ submit }: { submit: (code: string) =&gt; void }) {
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState("482916");
   // onComplete runs after the render with the full code: the state already holds it
   return (
-    &lt;FormField label="Authentication code"&gt;
-      &lt;OtpInput name="code" value={code} onChange={setCode} onComplete={() =&gt; submit(code)} className="oc-otp--size-1.75" /&gt;
+    &lt;FormField
+      label="Authentication code"
+      description="Click the field: the code stays in place."
+    &gt;
+      &lt;OtpInput
+        name="code"
+        value={code}
+        onChange={setCode}
+        onComplete={() =&gt; submit(code)}
+        className="oc-otp--size-1.75"
+      /&gt;
     &lt;/FormField&gt;
   );
 }</oc-code>
@@ -141,18 +150,20 @@ import { ref } from 'vue'
 import { OcFormField, OcOtpInput } from '@birdycom/omniaui-vue'
 
 const emit = defineEmits&lt;{ submit: [code: string] }&gt;()
-const code = ref('')
+const code = ref('482916')
 // @complete fires after the v-model update: code.value is the full code
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcFormField label="Authentication code" v-slot="f"&gt;
+  &lt;OcFormField label="Authentication code" description="Click the field: the code stays in place." v-slot="f"&gt;
     &lt;OcOtpInput :id="f.id" v-model="code" name="code" class="oc-otp--size-1.75" @complete="emit('submit', code)" /&gt;
   &lt;/OcFormField&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;form method="post" action="{{ route('two-factor.login') }}"&gt;
     @csrf
-    &lt;x-oc::otp-input label="Authentication code" name="code" class="oc-otp--size-1.75" /&gt;
+    &lt;x-oc::form-field label="Authentication code" description="Click the field: the code stays in place." for="oc-otp-full"&gt;
+        &lt;x-oc::otp-input id="oc-otp-full" name="code" class="oc-otp--size-1.75" value="482916" /&gt;
+    &lt;/x-oc::form-field&gt;
 &lt;/form&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
@@ -162,7 +173,7 @@ use Livewire\Component;
 
 class TwoFactor extends Component
 {
-    public string $code = '';
+    public string $code = '482916';
 
     public function verify(): void
     {
@@ -178,7 +189,14 @@ class TwoFactor extends Component
 
 {{-- resources/views/livewire/two-factor.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::wire.otp model="code" complete="verify" label="Authentication code" class="oc-otp--size-1.75" style="--oc-otp-length: 6" /&gt;
+    &lt;x-oc::wire.otp 
+        model="code" 
+        complete="verify" 
+        label="Authentication code" 
+        description="Click the field: the code stays in place." 
+        class="oc-otp--size-1.75" 
+        style="--oc-otp-length: 6" 
+    /&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
 
@@ -248,38 +266,158 @@ class TwoFactor extends Component
   verify();
 &lt;/script&gt;</oc-code>
 <oc-code lang="tsx">import { useEffect, useState } from "react";
-import { FormField, OtpInput } from "@birdycom/omniaui-react";
+import { FormField, OtpInput, Button, Badge } from "@birdycom/omniaui-react";
 
 export function MagicLink({ verify }: { verify: (code: string) =&gt; void }) {
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState("48");
+  const [linkCode, setLinkCode] = useState("");
+  const [linkStatus, setLinkStatus] = useState&lt;"pending" | "done"&gt;("pending");
+
   // a code from the link: onComplete runs for it too
-  useEffect(() =&gt; setCode(new URLSearchParams(location.search).get("code") ?? ""), []);
+  useEffect(() =&gt; {
+    const urlCode = new URLSearchParams(location.search).get("code");
+    if (urlCode) {
+      setLinkCode(urlCode);
+      setLinkStatus("done");
+    }
+  }, []);
+
+  const handleFillFromLink = () =&gt; {
+    const urlCode = new URLSearchParams(location.search).get("code");
+    if (urlCode) {
+      setLinkCode(urlCode);
+      setLinkStatus("done");
+    }
+  };
+
   return (
-    &lt;FormField label="Authentication code"&gt;
-      &lt;OtpInput value={code} onChange={setCode} onComplete={verify} /&gt;
-    &lt;/FormField&gt;
+    &lt;div className="gap-1.5 grid inline-size-full align-items-start grid-cols-fit-64"&gt;
+      &lt;FormField
+        label="Click a cell or type"
+        description="The cell the next digit goes to is marked."
+        htmlFor="oc-otp-active"
+      &gt;
+        &lt;OtpInput
+          id="oc-otp-active"
+          value={code}
+          onChange={setCode}
+          onComplete={verify}
+          length={6}
+        /&gt;
+      &lt;/FormField&gt;
+
+      &lt;FormField label="Code from a link" htmlFor="oc-otp-link"&gt;
+        &lt;OtpInput
+          id="oc-otp-link"
+          value={linkCode}
+          onChange={setLinkCode}
+          length={6}
+        /&gt;
+        &lt;div className="gap-0.5 flex flex-wrap align-items-center"&gt;
+          &lt;Button
+            variant="outline"
+            size="sm"
+            id="oc-otp-link-fill"
+            onClick={handleFillFromLink}
+          &gt;
+            Fill from link
+          &lt;/Button&gt;
+          &lt;Badge
+            status={linkStatus === "pending" ? "waiting" : "done"}
+            id="oc-otp-link-state"
+          &gt;
+            {linkStatus === "pending" ? "Waiting" : "Done"}
+          &lt;/Badge&gt;
+        &lt;/div&gt;
+      &lt;/FormField&gt;
+    &lt;/div&gt;
   );
 }</oc-code>
 <oc-code lang="vue">&lt;script setup lang="ts"&gt;
 import { onMounted, ref } from "vue";
-import { OcFormField, OcOtpInput } from "@birdycom/omniaui-vue";
+import { OcFormField, OcOtpInput, OcButton, OcBadge } from "@birdycom/omniaui-vue";
 
 const emit = defineEmits&lt;{ verify: [code: string] }&gt;();
-const code = ref("");
+
+// State for the first field (active cell demo)
+const code = ref("48");
+
+// State for the second field (link demo)
+const linkCode = ref("");
+const linkStatus = ref&lt;"pending" | "done"&gt;("pending");
+
 // a code from the link: @complete fires for it too
-onMounted(() =&gt; (code.value = new URLSearchParams(location.search).get("code") ?? ""));
+onMounted(() =&gt; {
+  const urlCode = new URLSearchParams(location.search).get("code");
+  if (urlCode) {
+    linkCode.value = urlCode;
+    linkStatus.value = "done";
+  }
+});
+
+const handleFillFromLink = () =&gt; {
+  const urlCode = new URLSearchParams(location.search).get("code");
+  if (urlCode) {
+    linkCode.value = urlCode;
+    linkStatus.value = "done";
+  }
+};
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcFormField label="Authentication code" v-slot="f"&gt;
-    &lt;OcOtpInput :id="f.id" v-model="code" @complete="emit('verify', $event)" /&gt;
-  &lt;/OcFormField&gt;
+  &lt;div class="gap-1.5 grid inline-size-full align-items-start grid-cols-fit-64"&gt;
+    &lt;OcFormField
+      label="Click a cell or type"
+      description="The cell the next digit goes to is marked."
+      for="oc-otp-active"
+    &gt;
+      &lt;OcOtpInput
+        id="oc-otp-active"
+        v-model="code"
+        :length="6"
+        @complete="emit('verify', $event)"
+      /&gt;
+    &lt;/OcFormField&gt;
+
+    &lt;OcFormField label="Code from a link" for="oc-otp-link"&gt;
+      &lt;OcOtpInput id="oc-otp-link" v-model="linkCode" :length="6" /&gt;
+      &lt;div class="gap-0.5 flex flex-wrap align-items-center"&gt;
+        &lt;OcButton
+          variant="outline"
+          size="sm"
+          id="oc-otp-link-fill"
+          @click="handleFillFromLink"
+        &gt;
+          Fill from link
+        &lt;/OcButton&gt;
+        &lt;OcBadge
+          :status="linkStatus === 'pending' ? 'waiting' : 'done'"
+          id="oc-otp-link-state"
+        &gt;
+          {{ linkStatus === "pending" ? "Waiting" : "Done" }}
+        &lt;/OcBadge&gt;
+      &lt;/div&gt;
+    &lt;/OcFormField&gt;
+  &lt;/div&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- once in the layout: &lt;script type="module" src="/js/oc-form-extras.js"&gt;&lt;/script&gt; (the active cell) --}}
-&lt;form method="post" action="{{ route('two-factor.login') }}"&gt;
-    @csrf
-    &lt;x-oc::otp-input label="Authentication code" name="code" :value="request('code')" /&gt;
-&lt;/form&gt;</oc-code>
+&lt;div class="gap-1.5 grid inline-size-full align-items-start grid-cols-fit-64"&gt;
+    &lt;x-oc::form-field label="Click a cell or type" for="oc-otp-active" description="The cell the next digit goes to is marked."&gt;
+        &lt;x-oc::otp-input id="oc-otp-active" name="code" :value="'48'" /&gt;
+    &lt;/x-oc::form-field&gt;
+
+    &lt;x-oc::form-field label="Code from a link" for="oc-otp-link"&gt;
+        &lt;x-oc::otp-input id="oc-otp-link" name="link_code" /&gt;
+        &lt;div class="gap-0.5 flex flex-wrap align-items-center"&gt;
+            &lt;x-oc::button variant="outline" size="sm" id="oc-otp-link-fill"&gt;
+                Fill from link
+            &lt;/x-oc::button&gt;
+            &lt;x-oc::badge status="waiting" id="oc-otp-link-state"&gt;
+                Waiting
+            &lt;/x-oc::badge&gt;
+        &lt;/div&gt;
+    &lt;/x-oc::form-field&gt;
+&lt;/div&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
 namespace App\Livewire;

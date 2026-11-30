@@ -334,6 +334,9 @@ const modules = [
 &lt;/x-oc::launcher-card&gt;
 &lt;x-oc::launcher-card href="/stock" module="green" :active="request()-&gt;is('stock*')" title="Stock" description="Products, locations and counts."&gt;
     &lt;x-slot:icon&gt;&lt;x-oc::webicon name="mdi:folder-outline" /&gt;&lt;/x-slot:icon&gt;
+&lt;/x-oc::launcher-card&gt;
+&lt;x-oc::launcher-card href="/contacts" module="purple" title="Contacts" description="Customers and suppliers."&gt;
+    &lt;x-slot:icon&gt;&lt;x-oc::webicon name="mdi:account-outline" /&gt;&lt;/x-slot:icon&gt;
 &lt;/x-oc::launcher-card&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
@@ -344,8 +347,9 @@ use Livewire\Component;
 class ModuleHub extends Component
 {
     public array $modules = [
-        ['href' =&gt; '/sales', 'module' =&gt; 'blue', 'icon' =&gt; 'mdi:file-document-outline', 'title' =&gt; 'Sales', 'description' =&gt; 'Quotes, orders and invoices.'],
-        ['href' =&gt; '/stock', 'module' =&gt; 'green', 'icon' =&gt; 'mdi:folder-outline', 'title' =&gt; 'Stock', 'description' =&gt; 'Products, locations and counts.'],
+        ['href' =&gt; '/sales', 'module' =&gt; 'blue', 'icon' =&gt; 'mdi:file-document-outline', 'title' =&gt; 'Sales', 'description' =&gt; 'Quotes, orders and invoices.', 'active' =&gt; false],
+        ['href' =&gt; '/stock', 'module' =&gt; 'green', 'icon' =&gt; 'mdi:folder-outline', 'title' =&gt; 'Stock', 'description' =&gt; 'Products, locations and counts.', 'active' =&gt; true],
+        ['href' =&gt; '/contacts', 'module' =&gt; 'purple', 'icon' =&gt; 'mdi:account-outline', 'title' =&gt; 'Contacts', 'description' =&gt; 'Customers and suppliers.', 'active' =&gt; false],
     ];
 
     public function render()
@@ -355,9 +359,9 @@ class ModuleHub extends Component
 }
 
 {{-- resources/views/livewire/module-hub.blade.php --}}
-&lt;div&gt;
+&lt;div class="gap-1 grid inline-size-full grid-cols-fit-56 align-items-stretch"&gt;
     @foreach ($modules as $m)
-        &lt;x-oc::launcher-card :href="$m['href']" :module="$m['module']" :title="$m['title']" :description="$m['description']"&gt;
+        &lt;x-oc::launcher-card :href="$m['href']" :module="$m['module']" :title="$m['title']" :description="$m['description']" :active="$m['active']"&gt;
             &lt;x-slot:icon&gt;&lt;x-oc::webicon :name="$m['icon']" /&gt;&lt;/x-slot:icon&gt;
         &lt;/x-oc::launcher-card&gt;
     @endforeach

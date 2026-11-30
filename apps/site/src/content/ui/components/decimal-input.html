@@ -259,11 +259,14 @@ const vat = ref&lt;number | null&gt;(21);
     &lt;OcDecimalInput :id="f.id" v-model="vat" percent locale="nl-BE" /&gt;
   &lt;/OcFormField&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::form-field label="Amount excl. VAT" for="amount" name="amount"&gt;
-    &lt;x-oc::decimal-input id="amount" name="amount" currency="EUR" locale="nl-BE" :value="1234.5" /&gt;
+<oc-code lang="blade">&lt;x-oc::form-field label="Amount excl. VAT" for="oc-dec-eur" name="amount"&gt;
+    &lt;x-oc::decimal-input id="oc-dec-eur" name="amount" currency="EUR" locale="nl-BE" value="1.234,50" /&gt;
 &lt;/x-oc::form-field&gt;
-&lt;x-oc::form-field label="VAT rate" for="vat" name="vat"&gt;
-    &lt;x-oc::decimal-input id="vat" name="vat" percent locale="nl-BE" :value="21" /&gt;
+&lt;x-oc::form-field label="VAT rate" for="oc-dec-vat" name="vat"&gt;
+    &lt;x-oc::decimal-input id="oc-dec-vat" name="vat" percent locale="nl-BE" value="21,00" /&gt;
+&lt;/x-oc::form-field&gt;
+&lt;x-oc::form-field label="Amount (fr-BE)" for="oc-dec-fr" name="amount_fr"&gt;
+    &lt;x-oc::decimal-input id="oc-dec-fr" name="amount_fr" currency="EUR" locale="fr-BE" value="1 234,50" /&gt;
 &lt;/x-oc::form-field&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
@@ -278,15 +281,23 @@ class InvoiceLine extends Component
 
     public string $vat = '21,00';
 
+    /** As typed in fr-BE: 1 234,50 */
+    public string $amountFr = '1 234,50';
+
     public function save(): void
     {
         $this-&gt;validate([
             'amount' =&gt; ['required', 'regex:/^[0-9.]*(,[0-9]{1,2})?$/'],
             'vat' =&gt; ['required', 'regex:/^[0-9.]*(,[0-9]{1,2})?$/'],
+            'amountFr' =&gt; ['required'],
         ]);
+        
         $amount = (float) str_replace(['.', ','], ['', '.'], $this-&gt;amount);
         $vat = (float) str_replace(['.', ','], ['', '.'], $this-&gt;vat);
-        // store $amount and $vat
+        // fr-BE uses space for thousands and comma for decimals
+        $amountFr = (float) str_replace([' ', ','], ['', '.'], $this-&gt;amountFr);
+        
+        // store $amount, $vat and $amountFr
     }
 
     public function render()
@@ -296,12 +307,15 @@ class InvoiceLine extends Component
 }
 
 {{-- resources/views/livewire/invoice-line.blade.php --}}
-&lt;form wire:submit="save" class="gap-1 grid max-inline-size-64"&gt;
+&lt;form wire:submit="save" class="gap-1 grid inline-size-full align-items-start grid-cols-fit-48"&gt;
     &lt;x-oc::form-field label="Amount excl. VAT" for="amount" name="amount"&gt;
         &lt;x-oc::decimal-input id="amount" currency="EUR" wire:model.blur="amount" :error="$errors-&gt;has('amount')" /&gt;
     &lt;/x-oc::form-field&gt;
     &lt;x-oc::form-field label="VAT rate" for="vat" name="vat"&gt;
         &lt;x-oc::decimal-input id="vat" percent wire:model.blur="vat" :error="$errors-&gt;has('vat')" /&gt;
+    &lt;/x-oc::form-field&gt;
+    &lt;x-oc::form-field label="Amount (fr-BE)" for="amount_fr" name="amountFr"&gt;
+        &lt;x-oc::decimal-input id="amount_fr" currency="EUR" locale="fr-BE" wire:model.blur="amountFr" :error="$errors-&gt;has('amountFr')" /&gt;
     &lt;/x-oc::form-field&gt;
 &lt;/form&gt;</oc-code>
           </oc-demo>

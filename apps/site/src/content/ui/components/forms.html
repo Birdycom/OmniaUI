@@ -616,10 +616,16 @@ export function InvoiceContact({ errors }: { errors: Record&lt;string, string | 
   const [search, setSearch] = useState("");
   return (
     &lt;div className="oc-field-group oc-field-group--row"&gt;
-      &lt;FormField label="Email" required tooltip="We send the invoice to this address." errorKey="email" error={errors.email}&gt;
+      &lt;FormField
+        label="Email"
+        required
+        tooltip="We send the invoice to this address."
+        errorKey="email"
+        error={errors.email ?? "Fill in a valid e-mail address."}
+      &gt;
         &lt;Input type="email" value={email} onChange={(e) =&gt; setEmail(e.target.value)} /&gt;
       &lt;/FormField&gt;
-      &lt;FormField label="Reference" labelTrailing={`${reference.length}/20`} description="Shown on the invoice."&gt;
+      &lt;FormField label="Reference" labelTrailing="Up to 20 characters" description="Shown on the invoice."&gt;
         &lt;Input maxLength={20} value={reference} onChange={(e) =&gt; setReference(e.target.value)} /&gt;
       &lt;/FormField&gt;
       &lt;FormField label="Search customers" hideLabel&gt;
@@ -639,22 +645,51 @@ const search = ref('')
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div class="oc-field-group oc-field-group--row"&gt;
-    &lt;OcFormField label="Email" required tooltip="We send the invoice to this address." error-key="email" :error="props.errors.email" v-slot="f"&gt;
-      &lt;OcInput :id="f.id" v-model="email" type="email" :required="f.required" :error="f.invalid" :aria-describedby="f.describedBy" /&gt;
+  &lt;div class="oc-field-group oc-field-group--row inline-size-cap-160"&gt;
+    &lt;OcFormField
+      label="Email"
+      required
+      tooltip="We send the invoice to this address."
+      error-key="email"
+      :error="props.errors.email ?? 'Fill in a valid e-mail address.'"
+      v-slot="f"
+    &gt;
+      &lt;OcInput
+        :id="f.id"
+        v-model="email"
+        type="email"
+        :required="f.required"
+        :error="f.invalid"
+        :aria-describedby="f.describedBy"
+      /&gt;
     &lt;/OcFormField&gt;
-    &lt;OcFormField label="Reference" :label-trailing="`${reference.length}/20`" description="Shown on the invoice." v-slot="f"&gt;
-      &lt;OcInput :id="f.id" v-model="reference" maxlength="20" :aria-describedby="f.describedBy" /&gt;
+    &lt;OcFormField
+      label="Reference"
+      label-trailing="Up to 20 characters"
+      description="Shown on the invoice."
+      v-slot="f"
+    &gt;
+      &lt;OcInput
+        :id="f.id"
+        v-model="reference"
+        maxlength="20"
+        :aria-describedby="f.describedBy"
+      /&gt;
     &lt;/OcFormField&gt;
     &lt;OcFormField label="Search customers" hide-label v-slot="f"&gt;
-      &lt;OcInput :id="f.id" v-model="search" type="search" placeholder="Search customers" /&gt;
+      &lt;OcInput
+        :id="f.id"
+        v-model="search"
+        type="search"
+        placeholder="Search customers"
+      /&gt;
     &lt;/OcFormField&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- error-key="email" shows $errors-&gt;first('email') and gives the message the id email-error --}}
-&lt;div class="oc-field-group oc-field-group--row"&gt;
-    &lt;x-oc::form-field label="Email" for="email" required tooltip="We send the invoice to this address." error-key="email"&gt;
-        &lt;x-oc::input id="email" name="email" type="email" required aria-required="true" aria-describedby="email-error" /&gt;
+&lt;div class="oc-field-group oc-field-group--row inline-size-cap-160"&gt;
+    &lt;x-oc::form-field label="Email" for="email" required tooltip="We send the invoice to this address." error-key="email" error="Fill in a valid e-mail address."&gt;
+        &lt;x-oc::input id="email" name="email" type="email" value="info@company1" required aria-required="true" aria-invalid="true" aria-describedby="email-error" /&gt;
     &lt;/x-oc::form-field&gt;
     &lt;x-oc::form-field label="Reference" for="reference" label-trailing="Up to 20 characters" description="Shown on the invoice."&gt;
         &lt;x-oc::input id="reference" name="reference" maxlength="20" value="Order 1001" aria-describedby="reference-help" /&gt;
@@ -689,11 +724,11 @@ class InvoiceContact extends Component
 }
 
 {{-- resources/views/livewire/invoice-contact.blade.php --}}
-&lt;div class="oc-field-group oc-field-group--row"&gt;
+&lt;div class="oc-field-group oc-field-group--row inline-size-cap-160"&gt;
     &lt;x-oc::form-field label="Email" for="email" required tooltip="We send the invoice to this address." error-key="email"&gt;
         &lt;x-oc::wire.input id="email" model="email" blur type="email" required aria-required="true" aria-describedby="email-error" /&gt;
     &lt;/x-oc::form-field&gt;
-    &lt;x-oc::form-field label="Reference" for="reference" label-trailing="{{ strlen($reference) }}/20" description="Shown on the invoice."&gt;
+    &lt;x-oc::form-field label="Reference" for="reference" label-trailing="Up to 20 characters" description="Shown on the invoice."&gt;
         &lt;x-oc::wire.input id="reference" model="reference" live maxlength="20" aria-describedby="reference-help" /&gt;
     &lt;/x-oc::form-field&gt;
     &lt;x-oc::form-field label="Search customers" for="customer-search" hide-label&gt;

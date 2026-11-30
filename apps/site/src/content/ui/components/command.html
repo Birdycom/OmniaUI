@@ -271,7 +271,7 @@ class CommandChildren extends Component
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</oc-code>
-<oc-code lang="tsx">import { Command, CommandGroup, CommandItem } from "@birdycom/omniaui-react";
+<oc-code lang="tsx">import { Command, CommandGroup, CommandItem, Badge } from "@birdycom/omniaui-react";
 
 type Customer = { id: string; name: string };
 const customers: Customer[] = [
@@ -286,30 +286,44 @@ function CustomerItem({ customer }: { customer: Customer }) {
 
 export function Wrong() {
   return (
-    &lt;Command&gt;
-      &lt;CommandGroup label="Invoices"&gt;
-        &lt;CommandItem value="new"&gt;New invoice&lt;/CommandItem&gt;
-      &lt;/CommandGroup&gt;
-      &lt;CommandGroup label="Customers"&gt;
-        {customers.map((c) =&gt; &lt;CustomerItem key={c.id} customer={c} /&gt;)}
-      &lt;/CommandGroup&gt;
-    &lt;/Command&gt;
+    &lt;div className="gap-0.5 grid grid-rows-auto-1fr"&gt;
+      &lt;Badge variant="destructive" className="justify-self-start"&gt;
+        Wrong: own wrapper, customers missing
+      &lt;/Badge&gt;
+      &lt;div className="block-size-full"&gt;
+        &lt;Command&gt;
+          &lt;CommandGroup label="Invoices"&gt;
+            &lt;CommandItem value="new"&gt;New invoice&lt;/CommandItem&gt;
+          &lt;/CommandGroup&gt;
+          &lt;CommandGroup label="Customers"&gt;
+            {customers.map((c) =&gt; &lt;CustomerItem key={c.id} customer={c} /&gt;)}
+          &lt;/CommandGroup&gt;
+        &lt;/Command&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
   );
 }
 
 // Works: CommandItem directly in .map(), the data as props.
 export function Right() {
   return (
-    &lt;Command&gt;
-      &lt;CommandGroup label="Invoices"&gt;
-        &lt;CommandItem value="new"&gt;New invoice&lt;/CommandItem&gt;
-      &lt;/CommandGroup&gt;
-      &lt;CommandGroup label="Customers"&gt;
-        {customers.map((c) =&gt; (
-          &lt;CommandItem key={c.id} value={c.id}&gt;{c.name}&lt;/CommandItem&gt;
-        ))}
-      &lt;/CommandGroup&gt;
-    &lt;/Command&gt;
+    &lt;div className="gap-0.5 grid grid-rows-auto-1fr"&gt;
+      &lt;Badge variant="success" className="justify-self-start"&gt;
+        Right: CommandItem in .map()
+      &lt;/Badge&gt;
+      &lt;div className="block-size-full"&gt;
+        &lt;Command&gt;
+          &lt;CommandGroup label="Invoices"&gt;
+            &lt;CommandItem value="new"&gt;New invoice&lt;/CommandItem&gt;
+          &lt;/CommandGroup&gt;
+          &lt;CommandGroup label="Customers"&gt;
+            {customers.map((c) =&gt; (
+              &lt;CommandItem key={c.id} value={c.id}&gt;{c.name}&lt;/CommandItem&gt;
+            ))}
+          &lt;/CommandGroup&gt;
+        &lt;/Command&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
   );
 }
 
@@ -327,10 +341,19 @@ export function WithHelper() {
 // Also works: the rows as data.
 export function AsData() {
   return &lt;Command groups={[{ label: "Customers", items: customers.map((c) =&gt; ({ id: c.id, label: c.name })) }]} /&gt;;
+}
+
+export function Demo() {
+  return (
+    &lt;div className="gap-1 grid inline-size-full grid-cols-fit-56 align-items-stretch"&gt;
+      &lt;Wrong /&gt;
+      &lt;Right /&gt;
+    &lt;/div&gt;
+  );
 }</oc-code>
 <oc-code lang="vue">&lt;script setup lang="ts"&gt;
 import { defineComponent, h } from "vue";
-import { OcCommand, OcCommandGroup, OcCommandItem } from "@birdycom/omniaui-vue";
+import { OcCommand, OcCommandGroup, OcCommandItem, OcBadge } from "@birdycom/omniaui-vue";
 
 const customers = [
   { id: "customer-1", name: "Customer 1" },
@@ -346,28 +369,37 @@ const CustomerItem = defineComponent({
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;!-- Wrong: the customers are missing --&gt;
-  &lt;OcCommand&gt;
-    &lt;OcCommandGroup label="Invoices"&gt;
-      &lt;OcCommandItem value="new"&gt;New invoice&lt;/OcCommandItem&gt;
-    &lt;/OcCommandGroup&gt;
-    &lt;OcCommandGroup label="Customers"&gt;
-      &lt;CustomerItem v-for="c in customers" :id="c.id" :key="c.id" :name="c.name" /&gt;
-    &lt;/OcCommandGroup&gt;
-  &lt;/OcCommand&gt;
+  &lt;div class="gap-1 grid inline-size-full grid-cols-fit-56 align-items-stretch"&gt;
+    &lt;!-- Wrong: the customers are missing --&gt;
+    &lt;div class="gap-0.5 grid grid-rows-auto-1fr"&gt;
+      &lt;OcBadge variant="destructive" class="justify-self-start"&gt;Wrong: own wrapper, customers missing&lt;/OcBadge&gt;
+      &lt;div class="block-size-full"&gt;
+        &lt;OcCommand&gt;
+          &lt;OcCommandGroup label="Invoices"&gt;
+            &lt;OcCommandItem value="new"&gt;New invoice&lt;/OcCommandItem&gt;
+          &lt;/OcCommandGroup&gt;
+          &lt;OcCommandGroup label="Customers"&gt;
+            &lt;CustomerItem v-for="c in customers" :id="c.id" :key="c.id" :name="c.name" /&gt;
+          &lt;/OcCommandGroup&gt;
+        &lt;/OcCommand&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
 
-  &lt;!-- Right: OcCommandItem directly in v-for, the data as props --&gt;
-  &lt;OcCommand&gt;
-    &lt;OcCommandGroup label="Invoices"&gt;
-      &lt;OcCommandItem value="new"&gt;New invoice&lt;/OcCommandItem&gt;
-    &lt;/OcCommandGroup&gt;
-    &lt;OcCommandGroup label="Customers"&gt;
-      &lt;OcCommandItem v-for="c in customers" :key="c.id" :value="c.id"&gt;{{ c.name }}&lt;/OcCommandItem&gt;
-    &lt;/OcCommandGroup&gt;
-  &lt;/OcCommand&gt;
-
-  &lt;!-- Also right: the rows as data --&gt;
-  &lt;OcCommand :items="customers.map((c) =&gt; ({ label: c.name, value: c.id, group: 'Customers' }))" /&gt;
+    &lt;!-- Right: OcCommandItem directly in v-for, the data as props --&gt;
+    &lt;div class="gap-0.5 grid grid-rows-auto-1fr"&gt;
+      &lt;OcBadge variant="success" class="justify-self-start"&gt;Right: CommandItem in .map()&lt;/OcBadge&gt;
+      &lt;div class="block-size-full"&gt;
+        &lt;OcCommand&gt;
+          &lt;OcCommandGroup label="Invoices"&gt;
+            &lt;OcCommandItem value="new"&gt;New invoice&lt;/OcCommandItem&gt;
+          &lt;/OcCommandGroup&gt;
+          &lt;OcCommandGroup label="Customers"&gt;
+            &lt;OcCommandItem v-for="c in customers" :key="c.id" :value="c.id"&gt;{{ c.name }}&lt;/OcCommandItem&gt;
+          &lt;/OcCommandGroup&gt;
+        &lt;/OcCommand&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- Blade renders markup, so your own component around &lt;x-oc::command.item&gt; works here --}}
 {{-- resources/views/components/customer-item.blade.php --}}
@@ -375,16 +407,39 @@ const CustomerItem = defineComponent({
 &lt;x-oc::command.item value="customer-{{ $customer }}"&gt;Customer {{ $customer }}&lt;/x-oc::command.item&gt;
 
 {{-- your page --}}
-&lt;x-oc::command&gt;
-    &lt;x-oc::command.group label="Invoices"&gt;
-        &lt;x-oc::command.item value="new" selected&gt;New invoice&lt;/x-oc::command.item&gt;
-    &lt;/x-oc::command.group&gt;
-    &lt;x-oc::command.group label="Customers" separator&gt;
-        @foreach ([1, 2] as $customer)
-            &lt;x-customer-item :customer="$customer" /&gt;
-        @endforeach
-    &lt;/x-oc::command.group&gt;
-&lt;/x-oc::command&gt;</oc-code>
+&lt;div class="gap-1 grid inline-size-full grid-cols-fit-56 align-items-stretch"&gt;
+    &lt;div class="gap-0.5 grid grid-rows-auto-1fr"&gt;
+        &lt;x-oc::badge variant="destructive" class="justify-self-start"&gt;Wrong: own wrapper, customers missing&lt;/x-oc::badge&gt;
+        &lt;div class="block-size-full"&gt;
+            &lt;x-oc::command&gt;
+                &lt;x-oc::command.group label="Invoices"&gt;
+                    &lt;x-oc::command.item value="new" selected&gt;New invoice&lt;/x-oc::command.item&gt;
+                &lt;/x-oc::command.group&gt;
+                &lt;x-oc::command.group label="Customers"&gt;
+                    {{-- Wrong: Using a custom wrapper component means the command palette doesn't see the items directly --}}
+                    {{-- &lt;x-customer-item :customer="1" /&gt; --}}
+                    {{-- &lt;x-customer-item :customer="2" /&gt; --}}
+                &lt;/x-oc::command.group&gt;
+            &lt;/x-oc::command&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="gap-0.5 grid grid-rows-auto-1fr"&gt;
+        &lt;x-oc::badge variant="success" class="justify-self-start"&gt;Right: CommandItem in .map()&lt;/x-oc::badge&gt;
+        &lt;div class="block-size-full"&gt;
+            &lt;x-oc::command&gt;
+                &lt;x-oc::command.group label="Invoices"&gt;
+                    &lt;x-oc::command.item value="new" selected&gt;New invoice&lt;/x-oc::command.item&gt;
+                &lt;/x-oc::command.group&gt;
+                &lt;x-oc::command.group label="Customers" separator&gt;
+                    {{-- Right: Using the component directly in the loop --}}
+                    &lt;x-oc::command.item value="customer-1"&gt;Customer 1&lt;/x-oc::command.item&gt;
+                    &lt;x-oc::command.item value="customer-2"&gt;Customer 2&lt;/x-oc::command.item&gt;
+                &lt;/x-oc::command.group&gt;
+            &lt;/x-oc::command&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
 namespace App\Livewire;

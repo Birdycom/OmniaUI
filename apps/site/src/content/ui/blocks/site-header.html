@@ -195,33 +195,129 @@ class SiteHeader extends Component
     &lt;/header&gt;
   &lt;/div&gt;
 &lt;/div&gt;</oc-code>
-<oc-code lang="tsx">import { BlockSiteHeader } from "@birdycom/omniaui-react";
+<oc-code lang="tsx">import { BlockSiteHeader, ButtonLink } from "@birdycom/omniaui-react";
 
-&lt;BlockSiteHeader
-  container
-  brand="Company 1"
-  links={[
-    { label: "Product", href: "#product", current: true },
-    { label: "Pricing", href: "#pricing" },
-    { label: "Customers", href: "#customers" },
-    { label: "About", href: "#about" },
-  ]}
-/&gt;</oc-code>
-<oc-code lang="vue">&lt;OcBlockSiteHeader
-  container
-  :items="[
-    { label: 'Product', href: '#product', current: true },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'Customers', href: '#customers' },
-    { label: 'About', href: '#about' },
-  ]"
-&gt;
-  &lt;template #brand&gt;Company 1&lt;/template&gt;
-&lt;/OcBlockSiteHeader&gt;</oc-code>
+// The header folds at its own width: here in a column of 24rem, also on a wide screen.
+&lt;div className="gap-1.5 grid inline-size-full"&gt;
+  &lt;div className="round-theme border-solid border border-border cq-inline overflow-x-auto"&gt;
+    &lt;div className="min-inline-size-4xl"&gt;
+      &lt;BlockSiteHeader
+        container
+        brand="Company 1"
+        links={[
+          { label: "Product", href: "#product", current: true },
+          { label: "Pricing", href: "#pricing" },
+          { label: "Customers", href: "#customers" },
+          { label: "About", href: "#about" },
+        ]}
+        cta={
+          &lt;ButtonLink
+            href="#contact"
+            variant="gradient"
+            size="sm"
+            className="oc-site-header__cta"
+          &gt;
+            Contact
+          &lt;/ButtonLink&gt;
+        }
+      /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div className="round-theme border-solid border border-border inline-size-sm max-inline-full"&gt;
+    &lt;BlockSiteHeader
+      container
+      brand="Company 1"
+      links={[
+        { label: "Product", href: "#product", current: true },
+        { label: "Pricing", href: "#pricing" },
+        { label: "Customers", href: "#customers" },
+        { label: "About", href: "#about" },
+      ]}
+      cta={
+        &lt;ButtonLink
+          href="#contact"
+          variant="gradient"
+          size="sm"
+          className="oc-site-header__cta"
+        &gt;
+          Contact
+        &lt;/ButtonLink&gt;
+      }
+    /&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcBlockSiteHeader, OcButton } from "@birdycom/omniaui-vue";
+
+const items = [
+  { label: "Product", href: "#product", current: true },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Customers", href: "#customers" },
+  { label: "About", href: "#about" },
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- The header folds at its own width: here in a column of 24rem, also on a wide screen. --&gt;
+  &lt;div class="gap-1.5 grid inline-size-full"&gt;
+    &lt;div class="round-theme border-solid border border-border cq-inline overflow-x-auto"&gt;
+      &lt;div class="min-inline-size-4xl"&gt;
+        &lt;OcBlockSiteHeader container :items="items"&gt;
+          &lt;template #brand&gt;Company 1&lt;/template&gt;
+          &lt;template #cta&gt;
+            &lt;OcButton href="#contact" variant="gradient" size="sm" class="oc-site-header__cta"&gt;
+              Contact
+            &lt;/OcButton&gt;
+          &lt;/template&gt;
+        &lt;/OcBlockSiteHeader&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="round-theme border-solid border border-border inline-size-sm max-inline-full"&gt;
+      &lt;OcBlockSiteHeader container :items="items"&gt;
+        &lt;template #brand&gt;Company 1&lt;/template&gt;
+        &lt;template #cta&gt;
+          &lt;OcButton href="#contact" variant="gradient" size="sm" class="oc-site-header__cta"&gt;
+            Contact
+          &lt;/OcButton&gt;
+        &lt;/template&gt;
+      &lt;/OcBlockSiteHeader&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- The class merges onto the &lt;header&gt; of the block. --}}
-&lt;x-oc::block.site-header class="oc-site-header--container"&gt;
-  &lt;x-slot:brand&gt;Company 1&lt;/x-slot:brand&gt;
-&lt;/x-oc::block.site-header&gt;</oc-code>
+{{-- The header folds at its own width: here in a column of 24rem, also on a wide screen. --}}
+&lt;div class="gap-1.5 grid inline-size-full"&gt;
+  &lt;div class="round-theme border-solid border border-border cq-inline overflow-x-auto"&gt;
+    &lt;div class="min-inline-size-4xl"&gt;
+      &lt;x-oc::block.site-header class="oc-site-header--container" nav-id="site-nav-wide" nav-label="Main (wide box)"&gt;
+        &lt;x-slot:brand&gt;Company 1&lt;/x-slot:brand&gt;
+        &lt;x-slot:nav&gt;
+          &lt;a href="#product" aria-current="page"&gt;Product&lt;/a&gt;
+          &lt;a href="#pricing"&gt;Pricing&lt;/a&gt;
+          &lt;a href="#customers"&gt;Customers&lt;/a&gt;
+          &lt;a href="#about"&gt;About&lt;/a&gt;
+          &lt;x-oc::button href="#contact" variant="gradient" size="sm" class="oc-site-header__cta"&gt;
+            Contact
+          &lt;/x-oc::button&gt;
+        &lt;/x-slot:nav&gt;
+      &lt;/x-oc::block.site-header&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="round-theme border-solid border border-border inline-size-sm max-inline-full"&gt;
+    &lt;x-oc::block.site-header class="oc-site-header--container" nav-id="site-nav-narrow" nav-label="Main (narrow box)"&gt;
+      &lt;x-slot:brand&gt;Company 1&lt;/x-slot:brand&gt;
+      &lt;x-slot:nav&gt;
+        &lt;a href="#product" aria-current="page"&gt;Product&lt;/a&gt;
+        &lt;a href="#pricing"&gt;Pricing&lt;/a&gt;
+        &lt;a href="#customers"&gt;Customers&lt;/a&gt;
+        &lt;a href="#about"&gt;About&lt;/a&gt;
+        &lt;x-oc::button href="#contact" variant="gradient" size="sm" class="oc-site-header__cta"&gt;
+          Contact
+        &lt;/x-oc::button&gt;
+      &lt;/x-slot:nav&gt;
+    &lt;/x-oc::block.site-header&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
 namespace App\Livewire;

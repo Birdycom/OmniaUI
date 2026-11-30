@@ -238,7 +238,7 @@ class ArticleCard extends Component
 &lt;/div&gt;
 &lt;!-- 12 digits with a valid UPC check digit: UPC-A --&gt;
 &lt;figure class="oc-barcode" data-value="036000291452"&gt;&lt;/figure&gt;</oc-code>
-<oc-code lang="tsx">import { Barcode, guessFormat } from "@birdycom/omniaui-react";
+<oc-code lang="tsx">import { Barcode, FormField, guessFormat } from "@birdycom/omniaui-react";
 
 export function ArticleCode({ code }: { code: string }) {
   // guessFormat("036000291452") === "UPC"
@@ -248,20 +248,56 @@ export function ArticleCode({ code }: { code: string }) {
       &lt;small&gt;{guessFormat(code)}&lt;/small&gt;
     &lt;/&gt;
   );
+}
+
+export function BarcodeCode128Fallback() {
+  return (
+    &lt;div className="gap-1 grid inline-size-full grid-cols-fit-56 grid-rows-1fr align-items-stretch"&gt;
+      &lt;FormField label={'fallback="code128"'}&gt;
+        &lt;Barcode value="4006381333932" fallback="code128" size="compact" /&gt;
+      &lt;/FormField&gt;
+      &lt;FormField label="Without fallback"&gt;
+        &lt;Barcode value="4006381333932" size="compact" /&gt;
+      &lt;/FormField&gt;
+      &lt;FormField label="12 digits: UPC-A"&gt;
+        &lt;Barcode value="036000291452" size="compact" /&gt;
+      &lt;/FormField&gt;
+    &lt;/div&gt;
+  );
 }</oc-code>
 <oc-code lang="vue">&lt;script setup lang="ts"&gt;
-import { OcBarcode, guessFormat } from "@birdycom/omniaui-vue";
+import { OcBarcode, OcFormField, guessFormat } from "@birdycom/omniaui-vue";
 
 defineProps&lt;{ code: string }&gt;();
 &lt;/script&gt;
 
 &lt;template&gt;
+  &lt;div class="gap-1 grid inline-size-full grid-cols-fit-56 grid-rows-1fr align-items-stretch"&gt;
+    &lt;OcFormField label='fallback="code128"'&gt;
+      &lt;OcBarcode value="4006381333932" fallback="code128" size="compact" /&gt;
+    &lt;/OcFormField&gt;
+    &lt;OcFormField label="Without fallback"&gt;
+      &lt;OcBarcode value="4006381333932" size="compact" /&gt;
+    &lt;/OcFormField&gt;
+    &lt;OcFormField label="12 digits: UPC-A"&gt;
+      &lt;OcBarcode value="036000291452" size="compact" /&gt;
+    &lt;/OcFormField&gt;
+  &lt;/div&gt;
   &lt;OcBarcode :value="code" fallback="code128" /&gt;
   &lt;small&gt;{{ guessFormat(code) }}&lt;/small&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- once in the layout: &lt;script type="module" src="/js/oc-barcode.js"&gt;&lt;/script&gt; --}}
-&lt;x-oc::barcode value="4006381333932" fallback="code128" /&gt;
-&lt;x-oc::barcode value="036000291452" /&gt;</oc-code>
+&lt;div class="gap-1 grid inline-size-full grid-cols-fit-56 grid-rows-1fr align-items-stretch"&gt;
+    &lt;x-oc::form-field label='fallback="code128"'&gt;
+        &lt;x-oc::barcode value="4006381333932" fallback="code128" size="compact" /&gt;
+    &lt;/x-oc::form-field&gt;
+    &lt;x-oc::form-field label="Without fallback"&gt;
+        &lt;x-oc::barcode value="4006381333932" size="compact" /&gt;
+    &lt;/x-oc::form-field&gt;
+    &lt;x-oc::form-field label="12 digits: UPC-A"&gt;
+        &lt;x-oc::barcode value="036000291452" size="compact" /&gt;
+    &lt;/x-oc::form-field&gt;
+&lt;/div&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
 namespace App\Livewire;
@@ -272,6 +308,9 @@ class ArticleLabel extends Component
 {
     /** An old internal number with a wrong EAN check digit */
     public string $code = '4006381333932';
+    
+    /** A valid 12-digit UPC-A code */
+    public string $upcCode = '036000291452';
 
     public function render()
     {
@@ -280,8 +319,16 @@ class ArticleLabel extends Component
 }
 
 {{-- resources/views/livewire/article-label.blade.php --}}
-&lt;div&gt;
-    &lt;x-oc::barcode :value="$code" fallback="code128" wire:key="code-{{ $code }}" /&gt;
+&lt;div class="gap-1 grid inline-size-full grid-cols-fit-56 grid-rows-1fr align-items-stretch"&gt;
+    &lt;x-oc::form-field label='fallback="code128"'&gt;
+        &lt;x-oc::barcode :value="$code" fallback="code128" size="compact" wire:key="code-{{ $code }}" /&gt;
+    &lt;/x-oc::form-field&gt;
+    &lt;x-oc::form-field label="Without fallback"&gt;
+        &lt;x-oc::barcode :value="$code" size="compact" wire:key="code-nofb-{{ $code }}" /&gt;
+    &lt;/x-oc::form-field&gt;
+    &lt;x-oc::form-field label="12 digits: UPC-A"&gt;
+        &lt;x-oc::barcode :value="$upcCode" size="compact" wire:key="upc-{{ $upcCode }}" /&gt;
+    &lt;/x-oc::form-field&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
 

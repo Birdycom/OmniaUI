@@ -363,22 +363,25 @@ export function InvoiceLine({ searchCustomers }: { searchCustomers: (query: stri
 
   return (
     &lt;div className="flex flex-wrap gap-2 w-full"&gt;
-      &lt;Combobox
-        label="Customer"
-        placeholder="Search customers"
-        name="customer_id"
-        valueType="number"
-        value={customerId}
-        onChange={setCustomerId}
-        options={results}
-        onSearch={search}
-        loading={loading}
-        selected={company1}
-        clearLabel="No customer"
-        manageHref="/customers"
-        manageLabel="Manage customers"
-        portal
-      /&gt;
+      &lt;div className="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26"&gt;
+        &lt;Combobox
+          label="Customer"
+          placeholder="Search customers"
+          name="customer_id"
+          valueType="number"
+          value={customerId}
+          onChange={setCustomerId}
+          options={results}
+          onSearch={search}
+          loading={loading}
+          selected={company1}
+          clearLabel="No customer"
+          manageHref="/customers"
+          manageLabel="Manage customers"
+          portal
+        /&gt;
+        &lt;p className="oc-text-muted mh-0 mb-0 mt-0.7"&gt;This box scrolls; the list is not clipped.&lt;/p&gt;
+      &lt;/div&gt;
       &lt;Combobox
         label="Unit"
         placeholder="Unit"
@@ -425,40 +428,46 @@ async function search(query: string) {
 
 &lt;template&gt;
   &lt;div class="flex flex-wrap gap-2 w-full"&gt;
-    &lt;OcCombobox
-      v-model="customerId"
-      value-type="number"
-      :options="results"
-      :loading="loading"
-      :selected="company1"
-      label="Customer"
-      placeholder="Search customers"
-      name="customer_id"
-      clear-label="No customer"
-      manage-href="/customers"
-      manage-label="Manage customers"
-      portal
-      @search="search"
-    /&gt;
+    &lt;div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26"&gt;
+      &lt;OcCombobox
+        v-model="customerId"
+        value-type="number"
+        :options="results"
+        :loading="loading"
+        :selected="company1"
+        label="Customer"
+        placeholder="Search customers"
+        name="customer_id"
+        clear-label="No customer"
+        manage-href="/customers"
+        manage-label="Manage customers"
+        portal
+        @search="search"
+      /&gt;
+      &lt;p class="oc-text-muted mh-0 mb-0 mt-0.7"&gt;This box scrolls; the list is not clipped.&lt;/p&gt;
+    &lt;/div&gt;
     &lt;OcCombobox v-model="unit" :options="units" label="Unit" placeholder="Unit" name="unit" variant="ledger" allow-custom-from-search /&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- search-url: the script fetches /customers/search?q=... and expects JSON [{ value, label, description, image }] --}}
 &lt;div class="flex flex-wrap gap-2 w-full"&gt;
-    &lt;x-oc::combobox
-        name="customer_id"
-        label="Customer"
-        placeholder="Search customers"
-        value-type="number"
-        search-url="/customers/search?q="
-        value="1"
-        :selected="['value' =&gt; 1, 'label' =&gt; 'Company 1', 'description' =&gt; 'info@company1.example', 'image' =&gt; '/img/samples/logo-company-1.svg']"
-        :options="[]"
-        clear-label="No customer"
-        manage-href="/customers"
-        manage-label="Manage customers"
-        portal
-    /&gt;
+    &lt;div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26"&gt;
+        &lt;x-oc::combobox
+            name="customer_id"
+            label="Customer"
+            placeholder="Search customers"
+            value-type="number"
+            search-url="/customers/search?q="
+            value="1"
+            :selected="['value' =&gt; 1, 'label' =&gt; 'Company 1', 'description' =&gt; 'info@company1.example', 'image' =&gt; '/img/samples/logo-company-1.svg']"
+            :options="[]"
+            clear-label="No customer"
+            manage-href="/customers"
+            manage-label="Manage customers"
+            portal
+        /&gt;
+        &lt;p class="oc-text-muted mh-0 mb-0 mt-0.7"&gt;This box scrolls; the list is not clipped.&lt;/p&gt;
+    &lt;/div&gt;
     &lt;x-oc::combobox name="unit" label="Unit" placeholder="Unit" variant="ledger" allow-custom-from-search :options="[
         'piece' =&gt; ['label' =&gt; 'Piece', 'emoji' =&gt; '📦'],
         'hour' =&gt; ['label' =&gt; 'Hour', 'emoji' =&gt; '⏱️'],
@@ -507,23 +516,35 @@ class InvoiceLine extends Component
 
 {{-- resources/views/livewire/invoice-line.blade.php --}}
 &lt;div class="flex flex-wrap gap-2 w-full"&gt;
-    {{-- model: the property that gets the choice (like wire:model.live); search: the method above --}}
+    &lt;div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26"&gt;
+        {{-- model: the property that gets the choice (like wire:model.live); search: the method above --}}
+        &lt;x-oc::wire.combobox
+            model="customerId"
+            value-type="number"
+            search="searchCustomers"
+            :value="$customerId"
+            :selected="['value' =&gt; 1, 'label' =&gt; 'Company 1', 'description' =&gt; 'info@company1.example', 'image' =&gt; '/img/samples/logo-company-1.svg']"
+            :options="[]"
+            label="Customer"
+            placeholder="Search customers"
+            clear-label="No customer"
+            manage-href="/customers"
+            manage-label="Manage customers"
+            empty="No results"
+            portal
+        /&gt;
+        &lt;p class="oc-text-muted mh-0 mb-0 mt-0.7"&gt;This box scrolls; the list is not clipped.&lt;/p&gt;
+    &lt;/div&gt;
     &lt;x-oc::wire.combobox
-        model="customerId"
-        value-type="number"
-        search="searchCustomers"
-        :value="$customerId"
-        :selected="['value' =&gt; 1, 'label' =&gt; 'Company 1', 'description' =&gt; 'info@company1.example', 'image' =&gt; '/img/samples/logo-company-1.svg']"
-        :options="[]"
-        label="Customer"
-        placeholder="Search customers"
-        clear-label="No customer"
-        manage-href="/customers"
-        manage-label="Manage customers"
-        portal
+        model="unit"
+        :value="$unit"
+        :options="$units"
+        label="Unit"
+        placeholder="Unit"
+        variant="ledger"
+        allow-custom-from-search
+        empty="No results"
     /&gt;
-    &lt;x-oc::wire.combobox model="unit" :value="$unit" :options="$units" label="Unit" placeholder="Unit" variant="ledger" allow-custom-from-search /&gt;
-    &lt;p class="oc-text-muted"&gt;Customer: {{ $customerId ?? 'none' }}, unit: {{ $unit ?: 'none' }}&lt;/p&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
 

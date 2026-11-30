@@ -339,24 +339,164 @@ class SheetSides extends Component
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;</oc-code>
-<oc-code lang="tsx">&lt;Sheet open={open} onOpenChange={setOpen} side="left" glass inset footerPanel closeRound title="Menu" description="Team 1, round 2 of 5"
-  footer={&lt;&gt;&lt;strong&gt;Company 1&lt;/strong&gt;&lt;div className="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;&lt;/&gt;}&gt;
-  &lt;Collapsible plain defaultOpen title="Settings"&gt;Language, sound and the size of the text.&lt;/Collapsible&gt;
-  &lt;Collapsible plain title="Help"&gt;Call the organiser at any time, or send a message from this menu.&lt;/Collapsible&gt;
-  &lt;Collapsible plain title="About this game"&gt;Five rounds in the old town, about two hours on foot.&lt;/Collapsible&gt;
-&lt;/Sheet&gt;</oc-code>
-<oc-code lang="vue">&lt;OcSheet v-model:open="open" side="left" glass inset footer-panel close-round title="Menu" description="Team 1, round 2 of 5"&gt;
-  &lt;OcCollapsible plain :open="true" title="Settings"&gt;Language, sound and the size of the text.&lt;/OcCollapsible&gt;
-  &lt;OcCollapsible plain title="Help"&gt;Call the organiser at any time, or send a message from this menu.&lt;/OcCollapsible&gt;
-  &lt;OcCollapsible plain title="About this game"&gt;Five rounds in the old town, about two hours on foot.&lt;/OcCollapsible&gt;
-  &lt;template #footer&gt;&lt;strong&gt;Company 1&lt;/strong&gt;&lt;div class="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;&lt;/template&gt;
-&lt;/OcSheet&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::sheet id="menu" side="left" glass inset footer-panel close-round title="Menu" description="Team 1, round 2 of 5"&gt;
-    &lt;x-slot:trigger&gt;&lt;button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="menu"&gt;Open the glass menu&lt;/button&gt;&lt;/x-slot:trigger&gt;
+<oc-code lang="tsx">import { useState } from "react";
+import { Sheet, Collapsible, Button } from "@birdycom/omniaui-react";
+
+export function SheetGlassInsetFooterPanelDemo() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;div className="gap-1 grid inline-size-full"&gt;
+        &lt;Button variant="outline" className="justify-self-start" command="show-modal" commandfor="oc-sheet-glass"&gt;
+          Open the glass menu
+        &lt;/Button&gt;
+        &lt;div className="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88"&gt;
+          &lt;Sheet
+            open
+            side="left"
+            glass
+            inset
+            footerPanel
+            title="Menu"
+            description="Team 1, round 2 of 5"
+            className="inset-y-0 absolute left-0 end-auto oc-sheet--inset-18"
+            aria-labelledby="oc-sheet-glass-preview-title"
+            footer={
+              &lt;&gt;
+                &lt;strong&gt;Company 1&lt;/strong&gt;
+                &lt;div className="oc-sheet-description"&gt;App 1 2.4.0&lt;/div&gt;
+              &lt;/&gt;
+            }
+          &gt;
+            &lt;Collapsible plain defaultOpen title="Settings"&gt;
+              Language, sound and the size of the text.
+            &lt;/Collapsible&gt;
+            &lt;Collapsible plain title="Help"&gt;
+              Call the organiser at any time.
+            &lt;/Collapsible&gt;
+          &lt;/Sheet&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;Sheet
+        open={open}
+        onOpenChange={setOpen}
+        side="left"
+        glass
+        inset
+        footerPanel
+        closeRound
+        title="Menu"
+        description="Team 1, round 2 of 5"
+        id="oc-sheet-glass"
+        aria-labelledby="oc-sheet-glass-title"
+        footer={
+          &lt;&gt;
+            &lt;strong&gt;Company 1&lt;/strong&gt;
+            &lt;div className="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;
+          &lt;/&gt;
+        }
+      &gt;
+        &lt;Collapsible plain defaultOpen title="Settings"&gt;
+          Language, sound and the size of the text.
+        &lt;/Collapsible&gt;
+        &lt;Collapsible plain title="Help"&gt;
+          Call the organiser at any time, or send a message from this menu.
+        &lt;/Collapsible&gt;
+        &lt;Collapsible plain title="About this game"&gt;
+          Five rounds in the old town, about two hours on foot.
+        &lt;/Collapsible&gt;
+      &lt;/Sheet&gt;
+    &lt;/&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from 'vue'
+import { OcSheet, OcCollapsible, OcButton } from '@birdycom/omniaui-vue'
+
+const open = ref(false)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="gap-1 grid inline-size-full"&gt;
+    &lt;OcButton variant="outline" class="justify-self-start" command="show-modal" commandfor="oc-sheet-glass"&gt;
+      Open the glass menu
+    &lt;/OcButton&gt;
+    &lt;div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88"&gt;
+      &lt;OcSheet
+        :open="true"
+        side="left"
+        glass
+        inset
+        footer-panel
+        title="Menu"
+        description="Team 1, round 2 of 5"
+        class="inset-y-0 absolute left-0 end-auto oc-sheet--inset-18"
+        aria-labelledby="oc-sheet-glass-preview-title"
+      &gt;
+        &lt;OcCollapsible plain :open="true" title="Settings"&gt;
+          Language, sound and the size of the text.
+        &lt;/OcCollapsible&gt;
+        &lt;OcCollapsible plain title="Help"&gt;
+          Call the organiser at any time.
+        &lt;/OcCollapsible&gt;
+        &lt;template #footer&gt;
+          &lt;strong&gt;Company 1&lt;/strong&gt;
+          &lt;div class="oc-sheet-description"&gt;App 1 2.4.0&lt;/div&gt;
+        &lt;/template&gt;
+      &lt;/OcSheet&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;OcSheet
+    v-model:open="open"
+    side="left"
+    glass
+    inset
+    footer-panel
+    close-round
+    title="Menu"
+    description="Team 1, round 2 of 5"
+    id="oc-sheet-glass"
+    aria-labelledby="oc-sheet-glass-title"
+  &gt;
+    &lt;OcCollapsible plain :open="true" title="Settings"&gt;
+      Language, sound and the size of the text.
+    &lt;/OcCollapsible&gt;
+    &lt;OcCollapsible plain title="Help"&gt;
+      Call the organiser at any time, or send a message from this menu.
+    &lt;/OcCollapsible&gt;
+    &lt;OcCollapsible plain title="About this game"&gt;
+      Five rounds in the old town, about two hours on foot.
+    &lt;/OcCollapsible&gt;
+    &lt;template #footer&gt;
+      &lt;strong&gt;Company 1&lt;/strong&gt;
+      &lt;div class="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;
+    &lt;/template&gt;
+  &lt;/OcSheet&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;div class="gap-1 grid inline-size-full"&gt;
+    &lt;x-oc::button variant="outline" class="justify-self-start" type="button" command="show-modal" commandfor="oc-sheet-glass"&gt;
+        Open the glass menu
+    &lt;/x-oc::button&gt;
+    &lt;div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88"&gt;
+        &lt;x-oc::sheet id="oc-sheet-glass-preview" side="left" glass inset footer-panel title="Menu" description="Team 1, round 2 of 5" class="inset-y-0 absolute left-0 end-auto oc-sheet--inset-18" aria-labelledby="oc-sheet-glass-preview-title"&gt;
+            &lt;x-oc::collapsible plain open title="Settings"&gt;Language, sound and the size of the text.&lt;/x-oc::collapsible&gt;
+            &lt;x-oc::collapsible plain title="Help"&gt;Call the organiser at any time.&lt;/x-oc::collapsible&gt;
+            &lt;x-slot:footer&gt;
+                &lt;strong&gt;Company 1&lt;/strong&gt;
+                &lt;div class="oc-sheet-description"&gt;App 1 2.4.0&lt;/div&gt;
+            &lt;/x-slot:footer&gt;
+        &lt;/x-oc::sheet&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;x-oc::sheet id="oc-sheet-glass" side="left" glass inset footer-panel close-round title="Menu" description="Team 1, round 2 of 5" aria-labelledby="oc-sheet-glass-title"&gt;
     &lt;x-oc::collapsible plain open title="Settings"&gt;Language, sound and the size of the text.&lt;/x-oc::collapsible&gt;
     &lt;x-oc::collapsible plain title="Help"&gt;Call the organiser at any time, or send a message from this menu.&lt;/x-oc::collapsible&gt;
     &lt;x-oc::collapsible plain title="About this game"&gt;Five rounds in the old town, about two hours on foot.&lt;/x-oc::collapsible&gt;
-    &lt;x-slot:footer&gt;&lt;strong&gt;Company 1&lt;/strong&gt;&lt;div class="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;&lt;/x-slot:footer&gt;
+    &lt;x-slot:footer&gt;
+        &lt;strong&gt;Company 1&lt;/strong&gt;
+        &lt;div class="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;
+    &lt;/x-slot:footer&gt;
 &lt;/x-oc::sheet&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
@@ -376,15 +516,30 @@ class GameMenu extends Component
 }
 
 {{-- resources/views/livewire/game-menu.blade.php --}}
-&lt;div&gt;
-    &lt;button class="oc-btn oc-btn--outline" type="button" wire:click="openOcModal('menu')"&gt;Open the glass menu&lt;/button&gt;
-    {{-- glass and inset are classes on the dialog, the footer panel a class on the footer --}}
-    &lt;x-oc::wire.sheet name="menu" side="left" class="oc-sheet--glass oc-sheet--inset" title="Menu" description="Team 1, round 2 of 5"&gt;
-        &lt;x-oc::collapsible plain open title="Settings"&gt;Language, sound and the size of the text.&lt;/x-oc::collapsible&gt;
-        &lt;x-oc::collapsible plain title="Help"&gt;Call the organiser at any time, or send a message from this menu.&lt;/x-oc::collapsible&gt;
-        &lt;x-oc::collapsible plain title="About this game"&gt;Five rounds in the old town, about two hours on foot.&lt;/x-oc::collapsible&gt;
-    &lt;/x-oc::wire.sheet&gt;
-&lt;/div&gt;</oc-code>
+&lt;div class="gap-1 grid inline-size-full"&gt;
+    &lt;x-oc::button variant="outline" class="justify-self-start" type="button" wire:click="openOcModal('menu')"&gt;
+        Open the glass menu
+    &lt;/x-oc::button&gt;
+    &lt;div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88"&gt;
+        &lt;x-oc::sheet id="oc-sheet-glass-preview" side="left" glass inset footer-panel title="Menu" description="Team 1, round 2 of 5" class="inset-y-0 absolute left-0 end-auto oc-sheet--inset-18" aria-labelledby="oc-sheet-glass-preview-title"&gt;
+            &lt;x-oc::collapsible plain open title="Settings"&gt;Language, sound and the size of the text.&lt;/x-oc::collapsible&gt;
+            &lt;x-oc::collapsible plain title="Help"&gt;Call the organiser at any time.&lt;/x-oc::collapsible&gt;
+            &lt;x-slot:footer&gt;
+                &lt;strong&gt;Company 1&lt;/strong&gt;
+                &lt;div class="oc-sheet-description"&gt;App 1 2.4.0&lt;/div&gt;
+            &lt;/x-slot:footer&gt;
+        &lt;/x-oc::sheet&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;x-oc::wire.sheet name="menu" side="left" class="oc-sheet--glass oc-sheet--inset" title="Menu" description="Team 1, round 2 of 5"&gt;
+    &lt;x-oc::collapsible plain open title="Settings"&gt;Language, sound and the size of the text.&lt;/x-oc::collapsible&gt;
+    &lt;x-oc::collapsible plain title="Help"&gt;Call the organiser at any time, or send a message from this menu.&lt;/x-oc::collapsible&gt;
+    &lt;x-oc::collapsible plain title="About this game"&gt;Five rounds in the old town, about two hours on foot.&lt;/x-oc::collapsible&gt;
+    &lt;x-slot:footer&gt;
+        &lt;strong&gt;Company 1&lt;/strong&gt;
+        &lt;div class="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;
+    &lt;/x-slot:footer&gt;
+&lt;/x-oc::wire.sheet&gt;</oc-code>
           </oc-demo>
 
           <h3 class="oc-section-content__title mt-2" id="floating">Floating, rounded and a centered bottom sheet <span class="oc-badge-version">v0.18.0</span></h3>

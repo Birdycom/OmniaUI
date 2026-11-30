@@ -267,7 +267,7 @@ export function RoundProgress() {
   );
 }</oc-code>
 <oc-code lang="vue">&lt;script setup lang="ts"&gt;
-import { OcProgress, OcSplitBar } from "@birdycom/omniaui-vue";
+import { OcProgress, OcSplitBar, OcCard } from "@birdycom/omniaui-vue";
 
 const answers = [
   { value: 12, tone: "success" as const, label: "Right" },
@@ -281,20 +281,54 @@ const tasks = [
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcProgress :value="3" :max="8" track="striped" label="Stops 3 of 8" /&gt;
-  &lt;OcSplitBar legend :segments="answers" /&gt;
-  &lt;OcSplitBar :max="20" size="sm" track="striped" :segments="tasks" /&gt;
+  &lt;div class="gap-1 grid inline-size-full grid-rows-1fr grid-cols-fit-64 align-items-stretch"&gt;
+    &lt;OcCard class="oc-card--p-1 gap-0.5 grid block-size-full align-start"&gt;
+      &lt;span class="oc-field-label"&gt;Stops 3 / 8, striped track&lt;/span&gt;
+      &lt;OcProgress :value="3" :max="8" track="striped" label="Stops 3 of 8" /&gt;
+    &lt;/OcCard&gt;
+    &lt;OcCard class="oc-card--p-1 gap-0.5 grid block-size-full align-start"&gt;
+      &lt;span class="oc-field-label"&gt;Answers: split bar with legend&lt;/span&gt;
+      &lt;OcSplitBar legend :segments="answers" /&gt;
+      &lt;ul class="oc-progress-legend"&gt;
+        &lt;li class="oc-progress-segment--success"&gt;Right 12&lt;/li&gt;
+        &lt;li class="oc-progress-segment--danger"&gt;Wrong 4&lt;/li&gt;
+        &lt;li class="oc-progress-segment--muted"&gt;Open 4&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/OcCard&gt;
+    &lt;OcCard class="oc-card--p-1 gap-0.5 grid block-size-full align-start"&gt;
+      &lt;span class="oc-field-label"&gt;Tasks of 20: rest on a striped track&lt;/span&gt;
+      &lt;OcSplitBar :max="20" size="sm" track="striped" :segments="tasks" /&gt;
+    &lt;/OcCard&gt;
+  &lt;/div&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::progress :value="3" :max="8" track="striped" label="Stops 3 of 8" /&gt;
-&lt;x-oc::split-bar legend :segments="[
-    ['value' =&gt; 12, 'tone' =&gt; 'success', 'label' =&gt; 'Right'],
-    ['value' =&gt; 4, 'tone' =&gt; 'danger', 'label' =&gt; 'Wrong'],
-    ['value' =&gt; 4, 'tone' =&gt; 'muted', 'label' =&gt; 'Open'],
-]" /&gt;
-&lt;x-oc::split-bar :max="20" size="sm" track="striped" :segments="[
-    ['value' =&gt; 9, 'label' =&gt; 'Done'],
-    ['value' =&gt; 3, 'tone' =&gt; 'warning', 'label' =&gt; 'Late'],
-]" /&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::card.grid fit&gt;
+    &lt;x-oc::card class="oc-card--p-1 gap-0.5 grid block-size-full align-start"&gt;
+        &lt;span class="oc-field-label"&gt;Stops 3 / 8, striped track&lt;/span&gt;
+        &lt;x-oc::progress :value="3" :max="8" track="striped" label="Stops 3 of 8" /&gt;
+    &lt;/x-oc::card&gt;
+
+    &lt;x-oc::card class="oc-card--p-1 gap-0.5 grid block-size-full align-start"&gt;
+        &lt;span class="oc-field-label"&gt;Answers: split bar with legend&lt;/span&gt;
+        &lt;x-oc::split-bar legend :segments="[
+            ['value' =&gt; 12, 'tone' =&gt; 'success', 'label' =&gt; 'Right'],
+            ['value' =&gt; 4, 'tone' =&gt; 'danger', 'label' =&gt; 'Wrong'],
+            ['value' =&gt; 4, 'tone' =&gt; 'muted', 'label' =&gt; 'Open'],
+        ]" /&gt;
+        &lt;ul class="oc-progress-legend"&gt;
+            &lt;li class="oc-progress-segment--success"&gt;Right 12&lt;/li&gt;
+            &lt;li class="oc-progress-segment--danger"&gt;Wrong 4&lt;/li&gt;
+            &lt;li class="oc-progress-segment--muted"&gt;Open 4&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/x-oc::card&gt;
+
+    &lt;x-oc::card class="oc-card--p-1 gap-0.5 grid block-size-full align-start"&gt;
+        &lt;span class="oc-field-label"&gt;Tasks of 20: rest on a striped track&lt;/span&gt;
+        &lt;x-oc::split-bar :max="20" size="sm" track="striped" :segments="[
+            ['value' =&gt; 9, 'label' =&gt; 'Done'],
+            ['value' =&gt; 3, 'tone' =&gt; 'warning', 'label' =&gt; 'Late'],
+        ]" /&gt;
+    &lt;/x-oc::card&gt;
+&lt;/x-oc::card.grid&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
 namespace App\Livewire;

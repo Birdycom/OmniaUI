@@ -134,21 +134,71 @@ class ContactsHeader extends Component
     &lt;/div&gt;
   &lt;/header&gt;
 &lt;/div&gt;</oc-code>
-<oc-code lang="tsx">&lt;BlockModuleHeader module="green" eyebrow="Stock" fixedHeight
-  icon={&lt;Webicon name="mdi:folder-outline" bare /&gt;}
-  title="Products"
-  intro="Everything Company 1 sells, with prices and counts per location."
-/&gt;</oc-code>
-<oc-code lang="vue">&lt;OcBlockModuleHeader module="green" eyebrow="Stock" fixed-height title="Products"
-  intro="Everything Company 1 sells, with prices and counts per location."&gt;
-  &lt;template #icon&gt;&lt;OcWebicon name="mdi:folder-outline" bare /&gt;&lt;/template&gt;
-&lt;/OcBlockModuleHeader&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::block.module-header module="green" eyebrow="Stock" fixed-height title="Products"
-    intro="Everything Company 1 sells, with prices and counts per location."&gt;
-    &lt;x-slot:icon&gt;&lt;x-oc::webicon name="mdi:folder-outline" bare /&gt;&lt;/x-slot:icon&gt;
-    &lt;x-slot:meta&gt;&lt;x-oc::badge variant="module"&gt;128 products&lt;/x-oc::badge&gt;&lt;/x-slot:meta&gt;
-    &lt;x-slot:actions&gt;&lt;x-oc::button href="/products/create"&gt;New product&lt;/x-oc::button&gt;&lt;/x-slot:actions&gt;
-&lt;/x-oc::block.module-header&gt;</oc-code>
+<oc-code lang="tsx">import { BlockModuleHeader, Webicon } from "@birdycom/omniaui-react";
+
+export default function ModuleHeaderDemo() {
+  return (
+    &lt;div className="gap-1 grid"&gt;
+      &lt;BlockModuleHeader
+        module="green"
+        eyebrow="Stock"
+        fixedHeight
+        icon={&lt;Webicon name="mdi:folder-outline" bare /&gt;}
+        title="Products"
+        intro="Everything Company 1 sells, with prices and counts per location."
+      /&gt;
+      &lt;BlockModuleHeader
+        module="blue"
+        eyebrow="Sales"
+        fixedHeight
+        icon={&lt;Webicon name="mdi:file-document-outline" bare /&gt;}
+        title="Invoices"
+      /&gt;
+    &lt;/div&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcBlockModuleHeader, OcWebicon } from "@birdycom/omniaui-vue";
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="gap-1 grid"&gt;
+    &lt;OcBlockModuleHeader
+      module="green"
+      eyebrow="Stock"
+      fixed-height
+      title="Products"
+      intro="Everything Company 1 sells, with prices and counts per location."
+    &gt;
+      &lt;template #icon&gt;
+        &lt;OcWebicon name="mdi:folder-outline" bare /&gt;
+      &lt;/template&gt;
+    &lt;/OcBlockModuleHeader&gt;
+
+    &lt;OcBlockModuleHeader
+      module="blue"
+      eyebrow="Sales"
+      fixed-height
+      title="Invoices"
+    &gt;
+      &lt;template #icon&gt;
+        &lt;OcWebicon name="mdi:file-document-outline" bare /&gt;
+      &lt;/template&gt;
+    &lt;/OcBlockModuleHeader&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;div class="gap-1 grid"&gt;
+    &lt;x-oc::block.module-header module="green" eyebrow="Stock" fixed-height title="Products"
+        intro="Everything Company 1 sells, with prices and counts per location."&gt;
+        &lt;x-slot:icon&gt;&lt;x-oc::webicon name="mdi:folder-outline" bare /&gt;&lt;/x-slot:icon&gt;
+        &lt;x-slot:meta&gt;&lt;x-oc::badge variant="module"&gt;128 products&lt;/x-oc::badge&gt;&lt;/x-slot:meta&gt;
+        &lt;x-slot:actions&gt;&lt;x-oc::button href="/products/create"&gt;New product&lt;/x-oc::button&gt;&lt;/x-slot:actions&gt;
+    &lt;/x-oc::block.module-header&gt;
+
+    &lt;x-oc::block.module-header module="blue" eyebrow="Sales" fixed-height title="Invoices"&gt;
+        &lt;x-slot:icon&gt;&lt;x-oc::webicon name="mdi:file-document-outline" bare /&gt;&lt;/x-slot:icon&gt;
+    &lt;/x-oc::block.module-header&gt;
+&lt;/div&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
 namespace App\Livewire;
@@ -173,12 +223,16 @@ class ProductsHeader extends Component
 }
 
 {{-- resources/views/livewire/products-header.blade.php --}}
-&lt;div&gt;
-    &lt;x-oc::block.module-header module="green" eyebrow="Stock" fixed-height :title="$title"&gt;
+&lt;div class="gap-1 grid"&gt;
+    &lt;x-oc::block.module-header module="green" eyebrow="Stock" fixed-height :title="$title"
+        intro="Everything Company 1 sells, with prices and counts per location."&gt;
         &lt;x-slot:icon&gt;&lt;x-oc::webicon name="mdi:folder-outline" bare /&gt;&lt;/x-slot:icon&gt;
-        &lt;x-slot:intro&gt;{{ $count }} products&lt;/x-slot:intro&gt;
-        &lt;x-slot:meta&gt;&lt;x-oc::badge variant="module"&gt;Stock&lt;/x-oc::badge&gt;&lt;/x-slot:meta&gt;
+        &lt;x-slot:meta&gt;&lt;x-oc::badge variant="module"&gt;128 products&lt;/x-oc::badge&gt;&lt;/x-slot:meta&gt;
         &lt;x-slot:actions&gt;&lt;x-oc::button wire:click="create"&gt;New product&lt;/x-oc::button&gt;&lt;/x-slot:actions&gt;
+    &lt;/x-oc::block.module-header&gt;
+
+    &lt;x-oc::block.module-header module="blue" eyebrow="Sales" fixed-height title="Invoices"&gt;
+        &lt;x-slot:icon&gt;&lt;x-oc::webicon name="mdi:file-document-outline" bare /&gt;&lt;/x-slot:icon&gt;
     &lt;/x-oc::block.module-header&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
