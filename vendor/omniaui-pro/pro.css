@@ -2344,10 +2344,12 @@
   object-fit: cover;
   transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.oc-block-masonry-item > .oc-media-art { --oc-masonry-ratio: 4 / 3; }
-.oc-block-masonry-item--tall > .oc-media-art { --oc-masonry-ratio: 3 / 4; }
-.oc-block-masonry-item--square > .oc-media-art { --oc-masonry-ratio: 1; }
-.oc-block-masonry-item--wide > .oc-media-art { --oc-masonry-ratio: 16 / 9; }
+/* A photo keeps its own shape; art without a photo is 4:3. --tall / --square / --wide crop both (photos with
+   object-fit: cover), so photos that all share one size still pack as masonry. */
+.oc-block-masonry-item > .oc-media-art { aspect-ratio: var(--oc-masonry-ratio, 4 / 3); }
+.oc-block-masonry-item--tall { --oc-masonry-ratio: 3 / 4; }
+.oc-block-masonry-item--square { --oc-masonry-ratio: 1; }
+.oc-block-masonry-item--wide { --oc-masonry-ratio: 16 / 9; }
 .oc-block-masonry-caption {
   position: absolute;
   inset: auto 0 0;
