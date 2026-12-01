@@ -464,17 +464,33 @@ class CommandCustomers extends Component
 
 {{-- resources/views/livewire/command-customers.blade.php --}}
 {{-- Server-rendered markup: an own Blade component around &lt;x-oc::command.item&gt; (here x-customer-item) works too --}}
-&lt;div&gt;
-    &lt;x-oc::command&gt;
-        &lt;x-oc::command.group label="Invoices"&gt;
-            &lt;x-oc::command.item value="new" selected wire:click="open('invoices/new')"&gt;New invoice&lt;/x-oc::command.item&gt;
-        &lt;/x-oc::command.group&gt;
-        &lt;x-oc::command.group label="Customers" separator&gt;
-            @foreach ($customers as $customer)
-                &lt;x-oc::command.item wire:key="customer-{{ $customer }}" wire:click="open('customers/{{ $customer }}')"&gt;Customer {{ $customer }}&lt;/x-oc::command.item&gt;
-            @endforeach
-        &lt;/x-oc::command.group&gt;
-    &lt;/x-oc::command&gt;
+&lt;div class="gap-1 grid inline-size-full grid-cols-fit-56 align-items-stretch"&gt;
+    &lt;div class="gap-0.5 grid grid-rows-auto-1fr"&gt;
+        &lt;x-oc::badge variant="destructive" class="justify-self-start"&gt;Wrong: own wrapper, customers missing&lt;/x-oc::badge&gt;
+        &lt;div class="block-size-full"&gt;
+            &lt;x-oc::command&gt;
+                &lt;x-oc::command.group label="Invoices"&gt;
+                    &lt;x-oc::command.item value="new" selected wire:click="open('invoices/new')"&gt;New invoice&lt;/x-oc::command.item&gt;
+                &lt;/x-oc::command.group&gt;
+            &lt;/x-oc::command&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="gap-0.5 grid grid-rows-auto-1fr"&gt;
+        &lt;x-oc::badge variant="success" class="justify-self-start"&gt;Right: CommandItem in .map()&lt;/x-oc::badge&gt;
+        &lt;div class="block-size-full"&gt;
+            &lt;x-oc::command&gt;
+                &lt;x-oc::command.group label="Invoices"&gt;
+                    &lt;x-oc::command.item value="new" selected wire:click="open('invoices/new')"&gt;New invoice&lt;/x-oc::command.item&gt;
+                &lt;/x-oc::command.group&gt;
+                &lt;x-oc::command.group label="Customers" separator&gt;
+                    @foreach ($customers as $customer)
+                        &lt;x-oc::command.item wire:key="customer-{{ $customer }}" wire:click="open('customers/{{ $customer }}')"&gt;Customer {{ $customer }}&lt;/x-oc::command.item&gt;
+                    @endforeach
+                &lt;/x-oc::command.group&gt;
+            &lt;/x-oc::command&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
         </div>

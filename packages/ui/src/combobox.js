@@ -33,6 +33,21 @@ export function anchoredList(win = globalThis) {
   if (!css || typeof css.supports !== "function") return false;
   return ["anchor-scope: --a", "position-area: block-end", "position-try-fallbacks: flip-block", "width: anchor-size(width)"].every((d) => css.supports(d));
 }
+/** 0.18.0: while you type in an icon-only trigger the field opens towards the start; CSS flips it towards the end when
+ *  the start has no room (anchor-scope + position-try-fallbacks). Without that support: measure once and set
+ *  [data-typing-end] when the field would start left of the screen (right of it in rtl). Returns the flag. */
+export function fitTypingField(root, input, win = globalThis) {
+  const css = win.CSS;
+  if (!root || !input) return false;
+  if (!root.hasAttribute("data-typing")) { root.removeAttribute("data-typing-end"); return false; }
+  if (css && typeof css.supports === "function" && css.supports("anchor-scope: --a") && css.supports("position-try-fallbacks: flip-inline")) return false;
+  root.removeAttribute("data-typing-end");
+  const r = input.getBoundingClientRect();
+  const rtl = win.getComputedStyle?.(root).direction === "rtl";
+  const out = rtl ? r.right > (win.innerWidth || 0) - 4 : r.left < 4;
+  root.toggleAttribute("data-typing-end", out);
+  return out;
+}
 const VISUAL = ".oc-combobox-option-icon, .oc-combobox-option-image, .oc-combobox-option-emoji";
 
 // 0.18.0: properties whose animation does not move an element. Any other property (translate, scale, transform, inset,
@@ -347,6 +362,7 @@ export function bindCombobox(root) {
     const label = isClear ? "" : isCustom ? value : optionLabel(option);
     input.value = label;
     root.removeAttribute("data-typing");
+    root.removeAttribute("data-typing-end");
     if (hidden) hidden.value = value;
     if (slot) slot.innerHTML = (!isClear && !isCustom && visualHtml(option)) || placeholderIcon;
     plain().forEach((o) => { o.hidden = false; });
@@ -405,6 +421,7 @@ export function bindCombobox(root) {
   const onInput = () => {
     // 0.18.0: an icon-only trigger shows the query while you type (CSS: [data-typing])
     root.toggleAttribute("data-typing", input.value !== "");
+    fitTypingField(root, input);
     setOpen(true);
     if (remote) { search(); updateCustom(input.value); }
     filter();
@@ -447,6 +464,7 @@ export function bindCombobox(root) {
   const onBlur = (e) => {
     if (root.contains(e.relatedTarget) || popup.contains(e.relatedTarget)) return;
     root.removeAttribute("data-typing");
+    root.removeAttribute("data-typing-end");
     input.setAttribute("aria-expanded", "false");
     root.removeAttribute("data-open");
     showPortal(false);

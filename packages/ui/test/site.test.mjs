@@ -20,7 +20,7 @@ test("backdrop, footer and band take their colors and columns from tokens", () =
 test("the footer follows its own width (container queries), not the screen", () => {
   assert.match(showcase, /\.oc-site-footer \{[^}]*container-type: inline-size/);
   assert.match(showcase, /@container \(max-width: 66rem\) \{\s*\.oc-site-footer__grid/);
-  assert.match(showcase, /@container \(max-width: 54rem\) \{\s*\.oc-site-footer__grid \{ grid-template-columns: 1fr 1fr; \}/);
+  assert.match(showcase, /@container \(max-width: 54rem\) \{\s*\.oc-site-footer__grid \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
 });
 
 test("brand mark sizes are tokens and the snippets use the classes", () => {

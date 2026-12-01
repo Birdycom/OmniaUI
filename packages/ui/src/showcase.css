@@ -142,9 +142,11 @@
   text-wrap: balance;
 }
 /* A long word (a German or Dutch compound) breaks instead of running off a phone screen. Hyphens need a lang
-   attribute on the page; only words of 10+ letters get a hyphen, so a short title never gets a stray dash. */
+   attribute on the page; only words of 10+ letters get a hyphen, so a short title never gets a stray dash.
+   0.18.0: anywhere instead of break-word, so the title also breaks as a grid or flex item (break-word does not lower
+   the min-content width, and the item then pushed the page wider than the screen). */
 :is(.oc-display, .oc-display--page) {
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   hyphens: auto;
   hyphenate-limit-chars: 10 4 4;
 }
@@ -682,8 +684,14 @@
   .oc-site-footer__about { grid-column: 1 / -1; }
 }
 @container (max-width: 54rem) {
-  .oc-site-footer__grid { grid-template-columns: 1fr 1fr; }
+  .oc-site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* 0.18.0: on a phone (or a narrow preview) the two columns get a smaller gap, and a long word in a link (an e-mail
+   address) breaks instead of pushing the footer wider than the screen. */
+@container (max-width: 30rem) {
+  .oc-site-footer__grid { gap: 1.5rem; }
+}
+.oc-site-footer :is(.oc-site-footer__list, .oc-site-footer__about) a { overflow-wrap: anywhere; }
 
 /* Reveal on scroll: elements slide in when they enter the viewport (scroll-driven, no JS; visible without support) */
 @supports (animation-timeline: view()) {

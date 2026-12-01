@@ -65,8 +65,10 @@
   appearance: none;
   display: block;
   inline-size: 100%;
-  block-size: var(--oc-slider-thumb);
-  margin: 0;
+  /* 0.18.0: 4px of room around the thumb (the negative margin keeps the layout), so its focus ring is not clipped by
+     the input box: a range input paints nothing outside itself. */
+  block-size: calc(var(--oc-slider-thumb) + 8px);
+  margin: -4px 0;
   padding: 0;
   background: transparent;
   cursor: pointer;
@@ -107,11 +109,11 @@
   box-shadow: 0 1px 3px oklch(from var(--color-black-60) l c h / 0.25);
 }
 .oc-slider:hover::-webkit-slider-thumb { scale: 1.08; }
-.oc-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px oklch(from var(--oc-ring) l c h / 0.28); }
-.oc-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px oklch(from var(--oc-ring) l c h / 0.28); }
+.oc-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px oklch(from var(--oc-ring) l c h / 0.45); }
+.oc-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px oklch(from var(--oc-ring) l c h / 0.45); }
 .oc-slider:disabled { opacity: 0.5; cursor: not-allowed; }
 /* In a vertical writing mode the inline axis is vertical: inline-size is the height of the slider. */
-.oc-slider--vertical { writing-mode: vertical-lr; direction: rtl; inline-size: 10rem; block-size: var(--oc-slider-thumb); }
+.oc-slider--vertical { writing-mode: vertical-lr; direction: rtl; inline-size: 10rem; block-size: calc(var(--oc-slider-thumb) + 8px); margin: 0 -4px; }
 /* Scale under a stepped slider: one mark per step (or per labelled value), centered under the thumb positions.
    The padding keeps the first and last mark under the thumb center at min and max. */
 .oc-slider-scale {

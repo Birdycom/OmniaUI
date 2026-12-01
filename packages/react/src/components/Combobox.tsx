@@ -136,6 +136,19 @@ const hasVisual = (o?: ComboboxOption | null) => !!o && (o.icon != null || !!o.i
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const same = (a: ComboboxValue | null | undefined, b: ComboboxValue | null | undefined) => a != null && b != null && String(a) === String(b);
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+/** 0.18.0: without CSS anchor support, flip the typing field of an icon-only trigger towards the end
+ *  ([data-typing-end]) when it would start outside the screen. Same rule as fitTypingField in combobox.js. */
+export function fitTypingField(root: HTMLElement, input: HTMLElement, win: Window & typeof globalThis = window): boolean {
+  if (!root.hasAttribute("data-typing")) { root.removeAttribute("data-typing-end"); return false; }
+  const css = win.CSS;
+  if (css && typeof css.supports === "function" && css.supports("anchor-scope: --a") && css.supports("position-try-fallbacks: flip-inline")) return false;
+  root.removeAttribute("data-typing-end");
+  const r = input.getBoundingClientRect();
+  const rtl = win.getComputedStyle(root).direction === "rtl";
+  const out = rtl ? r.right > win.innerWidth - 4 : r.left < 4;
+  root.toggleAttribute("data-typing-end", out);
+  return out;
+}
 /** 0.18.0: can CSS place the top-layer list itself (same set as the @supports of the stylesheet and anchoredList of
  *  combobox.js)? Then nothing is measured and the list gets no style. */
 const anchoredList = () => typeof CSS !== "undefined" && typeof CSS.supports === "function"
@@ -212,6 +225,13 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   // 0.18.0: open, and nothing around the field moves any more (a Sheet, Drawer or Dialog still animating in)
   const [settled, setSettled] = useState(false);
   const visible = open && settled;
+  // 0.18.0: the typing field of an icon-only trigger stays on screen; CSS flips it (anchor positioning), without that
+  // support data-typing-end is set here once per keystroke (same rule as fitTypingField in combobox.js).
+  useIsoLayoutEffect(() => {
+    const root = wrapRef.current;
+    const input = root?.querySelector<HTMLInputElement>(".oc-combobox-input");
+    if (root && input) fitTypingField(root, input);
+  }, [text]);
   useIsoLayoutEffect(() => {
     if (!portal || !open) { setSettled(false); return; }
     return whenSettled(wrapRef.current, () => setSettled(true));

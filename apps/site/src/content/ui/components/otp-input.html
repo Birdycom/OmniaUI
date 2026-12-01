@@ -427,13 +427,21 @@ use Livewire\Component;
 
 class MagicLink extends Component
 {
-    /** Filled from ?code=… : complete runs for it on load */
+    public string $code = '48';
+
     #[Url]
-    public string $code = '';
+    public string $linkCode = '';
+
+    public bool $filled = false;
+
+    public function fillFromLink(): void
+    {
+        $this-&gt;filled = $this-&gt;linkCode !== '';
+    }
 
     public function verify(): void
     {
-        $this-&gt;validate(['code' =&gt; 'required|digits:6']);
+        $this-&gt;validate(['linkCode' =&gt; 'required|digits:6']);
     }
 
     public function render()
@@ -443,8 +451,16 @@ class MagicLink extends Component
 }
 
 {{-- resources/views/livewire/magic-link.blade.php --}}
-&lt;div&gt;
-    &lt;x-oc::wire.otp model="code" complete="verify" label="Authentication code" /&gt;
+&lt;div class="gap-1.5 grid inline-size-full align-items-start grid-cols-fit-64"&gt;
+    &lt;x-oc::wire.otp model="code" id="oc-otp-active" label="Click a cell or type" description="The cell the next digit goes to is marked." /&gt;
+
+    &lt;div&gt;
+        &lt;x-oc::wire.otp model="linkCode" complete="verify" id="oc-otp-link" label="Code from a link" /&gt;
+        &lt;div class="gap-0.5 flex flex-wrap align-items-center"&gt;
+            &lt;x-oc::button variant="outline" size="sm" wire:click="fillFromLink"&gt;Fill from link&lt;/x-oc::button&gt;
+            &lt;x-oc::badge :status="$filled ? 'done' : 'waiting'"&gt;{{ $filled ? 'Filled' : 'Waiting' }}&lt;/x-oc::badge&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
 

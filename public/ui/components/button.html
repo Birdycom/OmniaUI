@@ -34,7 +34,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=ff5bee4dfc"><link rel="stylesheet" href="/css/oc-components.css?v=2c21cfbbc9"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=e9edd99cce"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=d8eb4cff17"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=ff5bee4dfc"><link rel="stylesheet" href="/css/oc-components.css?v=c4e6d8ecfc"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=e9edd99cce"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=d8eb4cff17"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -2633,7 +2633,14 @@
 20
 21
 22
-23</pre><pre class="code-preview"><code><span class="hl-keyword">&lt;?php</span>
+23
+24
+25
+26
+27
+28
+29
+30</pre><pre class="code-preview"><code><span class="hl-keyword">&lt;?php</span>
 
 <span class="hl-keyword">namespace</span> App\Livewire;
 
@@ -2643,7 +2650,7 @@
 {
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">save</span>(): <span class="hl-keyword">void</span>
     {
-        <span class="hl-comment">// ...</span>
+        <span class="hl-variable">$this</span>-&gt;<span class="hl-function">dispatch</span>(<span class="hl-string">'stock-saved'</span>);
     }
 
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">render</span>()
@@ -2654,7 +2661,14 @@
 
 <span class="hl-comment">{{-- resources/views/livewire/stock-actions.blade.php --}}</span>
 <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">module</span>=<span class="hl-string">"green"</span> <span class="hl-prop">wire:click</span>=<span class="hl-string">"save"</span> <span class="hl-prop">wire:loading.attr</span>=<span class="hl-string">"aria-busy"</span><span class="hl-tag">&gt;</span>Save stock<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">module</span>=<span class="hl-string">"blue"</span><span class="hl-tag">&gt;</span>Sales<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">module</span>=<span class="hl-string">"green"</span> <span class="hl-prop">wire:click</span>=<span class="hl-string">"save"</span> <span class="hl-prop">wire:loading.attr</span>=<span class="hl-string">"aria-busy"</span><span class="hl-tag">&gt;</span>Stock<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">module</span>=<span class="hl-string">"orange"</span> <span class="hl-attr">href</span>=<span class="hl-string">"/planning"</span><span class="hl-tag">&gt;</span>Planning<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;span</span> <span class="hl-attr">data-module</span>=<span class="hl-string">"teal"</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">variant</span>=<span class="hl-string">"soft-primary"</span><span class="hl-tag">&gt;</span>Soft<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">variant</span>=<span class="hl-string">"link"</span> <span class="hl-attr">href</span>=<span class="hl-string">"/help"</span><span class="hl-tag">&gt;</span>Link<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">variant</span>=<span class="hl-string">"outline"</span><span class="hl-tag">&gt;</span>Outline<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h3 class="oc-section-content__title mt-2" id="float">Floating icons <span class="oc-badge-version">v0.17.0</span></h3>

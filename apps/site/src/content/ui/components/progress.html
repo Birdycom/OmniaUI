@@ -240,30 +240,39 @@ class UsageMeters extends Component
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</oc-code>
-<oc-code lang="tsx">import { Progress, SplitBar } from "@birdycom/omniaui-react";
+<oc-code lang="tsx">import { Progress, SplitBar, Card, CardGrid } from "@birdycom/omniaui-react";
 
 export function RoundProgress() {
   return (
-    &lt;&gt;
-      &lt;Progress value={3} max={8} track="striped" aria-label="Stops 3 of 8" /&gt;
-      &lt;SplitBar
-        legend
-        segments={[
-          { value: 12, tone: "success", label: "Right" },
-          { value: 4, tone: "danger", label: "Wrong" },
-          { value: 4, tone: "muted", label: "Open" },
-        ]}
-      /&gt;
-      &lt;SplitBar
-        max={20}
-        size="sm"
-        track="striped"
-        segments={[
-          { value: 9, label: "Done" },
-          { value: 3, tone: "warning", label: "Late" },
-        ]}
-      /&gt;
-    &lt;/&gt;
+    &lt;CardGrid fit className="gap-1 grid inline-size-full grid-rows-1fr grid-cols-fit-64 align-items-stretch"&gt;
+      &lt;Card fill className="oc-card oc-card--p-1 gap-0.5 grid block-size-full align-start"&gt;
+        &lt;span className="oc-field-label"&gt;Stops 3 / 8, striped track&lt;/span&gt;
+        &lt;Progress value={3} max={8} track="striped" aria-label="Stops 3 of 8" /&gt;
+      &lt;/Card&gt;
+      &lt;Card fill className="oc-card oc-card--p-1 gap-0.5 grid block-size-full align-start"&gt;
+        &lt;span className="oc-field-label"&gt;Answers: split bar with legend&lt;/span&gt;
+        &lt;SplitBar
+          legend
+          segments={[
+            { value: 12, tone: "success", label: "Right" },
+            { value: 4, tone: "danger", label: "Wrong" },
+            { value: 4, tone: "muted", label: "Open" },
+          ]}
+        /&gt;
+      &lt;/Card&gt;
+      &lt;Card fill className="oc-card oc-card--p-1 gap-0.5 grid block-size-full align-start"&gt;
+        &lt;span className="oc-field-label"&gt;Tasks of 20: rest on a striped track&lt;/span&gt;
+        &lt;SplitBar
+          max={20}
+          size="sm"
+          track="striped"
+          segments={[
+            { value: 9, label: "Done" },
+            { value: 3, tone: "warning", label: "Late" },
+          ]}
+        /&gt;
+      &lt;/Card&gt;
+    &lt;/CardGrid&gt;
   );
 }</oc-code>
 <oc-code lang="vue">&lt;script setup lang="ts"&gt;
@@ -359,14 +368,35 @@ class RoundScore extends Component
 }
 
 {{-- resources/views/livewire/round-score.blade.php --}}
-&lt;div&gt;
-    &lt;x-oc::split-bar legend :segments="[
-        ['value' =&gt; $right, 'tone' =&gt; 'success', 'label' =&gt; 'Right'],
-        ['value' =&gt; $wrong, 'tone' =&gt; 'danger', 'label' =&gt; 'Wrong'],
-        ['value' =&gt; $open, 'tone' =&gt; 'muted', 'label' =&gt; 'Open'],
-    ]" /&gt;
-    &lt;button type="button" class="oc-btn oc-btn--outline" wire:click="answer(true)"&gt;Right answer&lt;/button&gt;
-&lt;/div&gt;</oc-code>
+&lt;x-oc::card.grid fit&gt;
+    &lt;x-oc::card class="oc-card--p-1 gap-0.5 grid block-size-full align-start"&gt;
+        &lt;span class="oc-field-label"&gt;Stops 3 / 8, striped track&lt;/span&gt;
+        &lt;x-oc::progress :value="3" :max="8" track="striped" label="Stops 3 of 8" /&gt;
+    &lt;/x-oc::card&gt;
+
+    &lt;x-oc::card class="oc-card--p-1 gap-0.5 grid block-size-full align-start"&gt;
+        &lt;span class="oc-field-label"&gt;Answers: split bar with legend&lt;/span&gt;
+        &lt;x-oc::split-bar legend :segments="[
+            ['value' =&gt; $right, 'tone' =&gt; 'success', 'label' =&gt; 'Right'],
+            ['value' =&gt; $wrong, 'tone' =&gt; 'danger', 'label' =&gt; 'Wrong'],
+            ['value' =&gt; $open, 'tone' =&gt; 'muted', 'label' =&gt; 'Open'],
+        ]" /&gt;
+        &lt;ul class="oc-progress-legend"&gt;
+            &lt;li class="oc-progress-segment--success"&gt;Right {{ $right }}&lt;/li&gt;
+            &lt;li class="oc-progress-segment--danger"&gt;Wrong {{ $wrong }}&lt;/li&gt;
+            &lt;li class="oc-progress-segment--muted"&gt;Open {{ $open }}&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;button type="button" class="oc-btn oc-btn--outline" wire:click="answer(true)"&gt;Right answer&lt;/button&gt;
+    &lt;/x-oc::card&gt;
+
+    &lt;x-oc::card class="oc-card--p-1 gap-0.5 grid block-size-full align-start"&gt;
+        &lt;span class="oc-field-label"&gt;Tasks of 20: rest on a striped track&lt;/span&gt;
+        &lt;x-oc::split-bar :max="20" size="sm" track="striped" :segments="[
+            ['value' =&gt; 9, 'label' =&gt; 'Done'],
+            ['value' =&gt; 3, 'tone' =&gt; 'warning', 'label' =&gt; 'Late'],
+        ]" /&gt;
+    &lt;/x-oc::card&gt;
+&lt;/x-oc::card.grid&gt;</oc-code>
           </oc-demo>
         </div>
       </section>

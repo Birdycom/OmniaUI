@@ -141,6 +141,20 @@ function search(q: string) {
 // Portal: fixed under the field, follows scrolling and resizing while open. With popover support (0.18.0) the list stays in
 // the tree as popover="manual" and is shown in the top layer; otherwise it is teleported to document.body.
 const wrap = ref<HTMLElement | null>(null)
+// 0.18.0: the typing field of an icon-only trigger stays on screen; CSS flips it (anchor positioning), without that
+// support data-typing-end is set after each keystroke (same rule as fitTypingField in combobox.js).
+watch(text, () => nextTick(() => {
+  const root = wrap.value
+  const input = root?.querySelector<HTMLElement>('.oc-combobox-input')
+  if (!root || !input) return
+  if (!root.hasAttribute('data-typing')) { root.removeAttribute('data-typing-end'); return }
+  const css = globalThis.CSS
+  if (css && typeof css.supports === 'function' && css.supports('anchor-scope: --a') && css.supports('position-try-fallbacks: flip-inline')) return
+  root.removeAttribute('data-typing-end')
+  const r = input.getBoundingClientRect()
+  const rtl = getComputedStyle(root).direction === 'rtl'
+  root.toggleAttribute('data-typing-end', rtl ? r.right > innerWidth - 4 : r.left < 4)
+}), { flush: 'post' })
 const popup = ref<HTMLElement | null>(null)
 const place = ref<Record<string, string>>({})
 // 0.18.0: open, and nothing around the field moves any more (an OcSheet, OcDrawer or OcModal still animating in); the

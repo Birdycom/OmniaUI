@@ -270,6 +270,29 @@ img.oc-combobox-option-image {
   background: var(--oc-background);
 }
 .oc-combobox.oc-combobox--icon-only[data-typing] > .oc-combobox-icon { visibility: hidden; }
+/* 0.18.0: the open field stays on screen. Anchored to its trigger it opens towards the start and flips towards the end
+   when the start has no room (a language code near the left edge of a phone, long input or not). Browsers without
+   anchor-scope get [data-typing-end] from combobox.js and the wrappers instead (same flip, measured once). */
+.oc-combobox.oc-combobox--icon-only[data-typing][data-typing-end] > .oc-combobox-input,
+.oc-combobox.oc-combobox--icon-only[data-typing][data-typing-end]:has(> .oc-combobox-icon:not(:empty)) > .oc-combobox-input {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+}
+@supports (anchor-scope: all) and (position-try-fallbacks: flip-inline) {
+  .oc-combobox.oc-combobox--icon-only[data-typing] { anchor-name: --oc-combobox-typing; anchor-scope: --oc-combobox-typing; }
+  .oc-combobox.oc-combobox--icon-only[data-typing] > .oc-combobox-input,
+  .oc-combobox.oc-combobox--icon-only[data-typing]:has(> .oc-combobox-icon:not(:empty)) > .oc-combobox-input,
+  .oc-combobox.oc-combobox--icon-only[data-typing][data-typing-end] > .oc-combobox-input,
+  .oc-combobox.oc-combobox--icon-only[data-typing][data-typing-end]:has(> .oc-combobox-icon:not(:empty)) > .oc-combobox-input {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    position-anchor: --oc-combobox-typing;
+    position-area: center span-inline-start;
+    position-try-fallbacks: flip-inline;
+    max-inline-size: calc(100vw - 1rem);
+  }
+}
 .oc-combobox-code {
   font-size: 0.75rem;
   font-weight: 600;

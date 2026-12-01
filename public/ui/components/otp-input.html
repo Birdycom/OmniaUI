@@ -34,7 +34,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=ff5bee4dfc"><link rel="stylesheet" href="/css/oc-components.css?v=2c21cfbbc9"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=e9edd99cce"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=d8eb4cff17"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=ff5bee4dfc"><link rel="stylesheet" href="/css/oc-components.css?v=c4e6d8ecfc"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=e9edd99cce"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=d8eb4cff17"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -857,7 +857,23 @@
 25
 26
 27
-28</pre><pre class="code-preview"><code><span class="hl-keyword">&lt;?php</span>
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44</pre><pre class="code-preview"><code><span class="hl-keyword">&lt;?php</span>
 
 <span class="hl-keyword">namespace</span> App\Livewire;
 
@@ -866,13 +882,21 @@
 
 <span class="hl-keyword">class</span> MagicLink <span class="hl-keyword">extends</span> Component
 {
-    <span class="hl-comment">/** Filled from ?code=… : complete runs for it on load */</span>
+    <span class="hl-keyword">public</span> <span class="hl-keyword">string</span> <span class="hl-variable">$code</span> = <span class="hl-string">'48'</span>;
+
     <span class="hl-attr">#[Url]</span>
-    <span class="hl-keyword">public</span> <span class="hl-keyword">string</span> <span class="hl-variable">$code</span> = <span class="hl-string">''</span>;
+    <span class="hl-keyword">public</span> <span class="hl-keyword">string</span> <span class="hl-variable">$linkCode</span> = <span class="hl-string">''</span>;
+
+    <span class="hl-keyword">public</span> <span class="hl-keyword">bool</span> <span class="hl-variable">$filled</span> = <span class="hl-keyword">false</span>;
+
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">fillFromLink</span>(): <span class="hl-keyword">void</span>
+    {
+        <span class="hl-variable">$this</span>-&gt;filled = <span class="hl-variable">$this</span>-&gt;linkCode !== <span class="hl-string">''</span>;
+    }
 
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">verify</span>(): <span class="hl-keyword">void</span>
     {
-        <span class="hl-variable">$this</span>-&gt;<span class="hl-function">validate</span>([<span class="hl-string">'code'</span> =&gt; <span class="hl-string">'required|digits:6'</span>]);
+        <span class="hl-variable">$this</span>-&gt;<span class="hl-function">validate</span>([<span class="hl-string">'linkCode'</span> =&gt; <span class="hl-string">'required|digits:6'</span>]);
     }
 
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">render</span>()
@@ -882,8 +906,16 @@
 }
 
 <span class="hl-comment">{{-- resources/views/livewire/magic-link.blade.php --}}</span>
-<span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;x-oc::wire.otp</span> <span class="hl-attr">model</span>=<span class="hl-string">"code"</span> <span class="hl-attr">complete</span>=<span class="hl-string">"verify"</span> <span class="hl-attr">label</span>=<span class="hl-string">"Authentication code"</span> <span class="hl-tag">/&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"gap-1.5 grid inline-size-full align-items-start grid-cols-fit-64"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;x-oc::wire.otp</span> <span class="hl-attr">model</span>=<span class="hl-string">"code"</span> <span class="hl-attr">id</span>=<span class="hl-string">"oc-otp-active"</span> <span class="hl-attr">label</span>=<span class="hl-string">"Click a cell or type"</span> <span class="hl-attr">description</span>=<span class="hl-string">"The cell the next digit goes to is marked."</span> <span class="hl-tag">/&gt;</span>
+
+    <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;x-oc::wire.otp</span> <span class="hl-attr">model</span>=<span class="hl-string">"linkCode"</span> <span class="hl-attr">complete</span>=<span class="hl-string">"verify"</span> <span class="hl-attr">id</span>=<span class="hl-string">"oc-otp-link"</span> <span class="hl-attr">label</span>=<span class="hl-string">"Code from a link"</span> <span class="hl-tag">/&gt;</span>
+        <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"gap-0.5 flex flex-wrap align-items-center"</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">variant</span>=<span class="hl-string">"outline"</span> <span class="hl-attr">size</span>=<span class="hl-string">"sm"</span> <span class="hl-prop">wire:click</span>=<span class="hl-string">"fillFromLink"</span><span class="hl-tag">&gt;</span>Fill from link<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;x-oc::badge</span> <span class="hl-attr">:status</span>=<span class="hl-string">"$filled ? 'done' : 'waiting'"</span><span class="hl-tag">&gt;</span><span class="hl-keyword">{{</span> <span class="hl-variable">$filled</span> ? <span class="hl-string">'Filled'</span> : <span class="hl-string">'Waiting'</span> <span class="hl-keyword">}}</span><span class="hl-tag">&lt;/x-oc::badge</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h3 class="oc-section-content__title mt-2" id="block-tiles">Full width, large and tiles <span class="oc-badge-version">v0.18.0</span></h3>

@@ -1101,10 +1101,20 @@ watch([page, pageSize, sort, search, trashed], async () =&gt; {
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- Controller: $paginator = Article::query()-&gt;…-&gt;paginate($request-&gt;integer('per', 5));
      $rows = the current page as rows (key, status, cells), $total = $paginator-&gt;total(). --}}
+@php
+    $columns = [
+        ['key' =&gt; 'name', 'header' =&gt; 'Name', 'hideable' =&gt; false],
+        ['key' =&gt; 'sku', 'header' =&gt; 'Article ID', 'hideBelow' =&gt; 'sm'],
+        ['key' =&gt; 'price', 'header' =&gt; 'Price', 'numeric' =&gt; true, 'hideBelow' =&gt; 'md'],
+        ['key' =&gt; 'supplier', 'header' =&gt; 'Supplier', 'hideBelow' =&gt; 'sm'],
+    ];
+@endphp
 &lt;x-oc::data-table
     table-id="articles"
     title="Articles"
     server
+    search-placeholder="Search name, article ID or supplier..."
+    :labels="['noResults' =&gt; 'No articles match.']"
     :total="$total ?? count($rows)"
     :page="request()-&gt;integer('page', 1)"
     :page-size="request()-&gt;integer('per', 5)"

@@ -4233,10 +4233,11 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 /* Button with its label at the start and the icon at the end (a select-like trigger). */
 .oc-btn--between { justify-content: space-between; }
 /* Progress: a capped track width; the value as a custom property (data: style="--oc-progress-value: 40%"), the
-   marker position the same way (--oc-progress-at). The old style="width: …" / style="left: …" keeps working. */
+   marker position the same way (--oc-progress-at). The old style="width: …" / style="left: …" keeps working, and so does
+   a width utility on the bar (.w-perc-4/5, .w-full): :where() keeps these two rules at zero specificity. */
 .oc-progress--cap-28 { inline-size: min(100%, 28rem); }
-.oc-progress-bar { width: var(--oc-progress-value, auto); }
-.oc-progress-marker { inset-inline-start: var(--oc-progress-at, auto); }
+:where(.oc-progress-bar) { width: var(--oc-progress-value, auto); }
+:where(.oc-progress-marker) { inset-inline-start: var(--oc-progress-at, auto); }
 /* Skeleton text line of 80% (the default line is 60%). */
 .oc-skeleton--w-80 { width: 80%; }
 /* Sidebar of a fixed height (a preview in a page) and of another width. */

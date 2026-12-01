@@ -330,27 +330,33 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
-class ModuleSwatch extends Component
+class ModuleSwatches extends Component
 {
-    public string $module = 'blue';
+    /** @var list&lt;string&gt; */
+    public array $modules = ['blue', 'green', 'purple', 'gold', 'cyan', 'pink', 'red', 'orange', 'teal', 'slate'];
 
-    public function save(): void
+    public string $saved = '';
+
+    public function save(string $module): void
     {
-        // ...
+        $this-&gt;saved = $module;
     }
 
     public function render()
     {
-        return view('livewire.module-swatch');
+        return view('livewire.module-swatches');
     }
 }
 
-{{-- resources/views/livewire/module-swatch.blade.php --}}
-&lt;div&gt;
-    &lt;div data-module="{{ $module }}"&gt;
-        &lt;x-oc::button size="sm" wire:click="save"&gt;Save&lt;/x-oc::button&gt;
-        &lt;x-oc::badge variant="module"&gt;{{ ucfirst($module) }}&lt;/x-oc::badge&gt;
-    &lt;/div&gt;
+{{-- resources/views/livewire/module-swatches.blade.php --}}
+&lt;div class="grid gap-3"&gt;
+    @foreach ($modules as $name)
+        &lt;div data-module="{{ $name }}" wire:key="module-{{ $name }}"&gt;
+            &lt;code&gt;{{ $name }}&lt;/code&gt;
+            &lt;x-oc::button size="sm" wire:click="save('{{ $name }}')"&gt;Save&lt;/x-oc::button&gt;
+            &lt;x-oc::badge variant="module"&gt;Module&lt;/x-oc::badge&gt;
+        &lt;/div&gt;
+    @endforeach
 &lt;/div&gt;</oc-code>
           </oc-demo>
 

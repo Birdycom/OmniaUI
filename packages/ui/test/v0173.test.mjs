@@ -34,7 +34,7 @@ test("blocks: no section sets a fixed side padding on a phone that ignores --oc-
 
 test("display titles: a long word breaks instead of running off a 390px screen", async () => {
   const css = await read("../src/showcase.css");
-  assert.match(css, /:is\(\.oc-display, \.oc-display--page\) \{[^}]*overflow-wrap: break-word;[^}]*hyphens: auto;/);
+  assert.match(css, /:is\(\.oc-display, \.oc-display--page\) \{[^}]*overflow-wrap: anywhere;[^}]*hyphens: auto;/);
   assert.match(css, /hyphenate-limit-chars: 10 4 4;/);
 });
 
