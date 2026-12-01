@@ -1307,6 +1307,17 @@
 
 .oc-block-sb-sub { display: block; font-size: 0.75rem; font-weight: 400; color: var(--oc-muted-foreground); }
 
+/* Phone-width frame: a 16rem sidebar would leave the page a sliver, so the sidebar moves above the page and both take
+   the full width. Measured on the frame (container), so a narrow column on a wide screen stacks as well. A container
+   query cannot restyle the frame itself, so every part spans all columns and takes its own row. */
+@container oc-block-sb (max-width: 30rem) {
+  .oc-block-sb > * { grid-column: 1 / -1; }
+  .oc-block-sb > .oc-sidebar,
+  .oc-block-sb:has(.oc-block-sb-toggle:checked) > .oc-sidebar { inline-size: auto; block-size: auto; order: -1; }
+  .oc-block-sb > .oc-sidebar:not(.oc-sidebar--floating) { border-inline: 0; border-block-end: 1px solid var(--oc-border); }
+  .oc-block-sb > .oc-sidebar--floating { margin-block-end: 0; }
+}
+
 /* ===================================================================
    DASHBOARD-01 + CHARTS — charts are plain SVG/CSS on the --oc-chart-1..5 tokens
    Index: chart (card) · chart-svg · chart-line/-area/-grid · chart-months · donut · radial · hbars · spark

@@ -137,8 +137,13 @@
   .oc-block-sb--both > .oc-sidebar:not(.oc-sidebar--right) .oc-sidebar-menu-button { justify-content: center; padding-inline: 0; }
 }
 @container oc-block-sb (max-width: 30rem) {
-  .oc-block-sb--both { grid-template-columns: auto minmax(0, 1fr); }
   .oc-block-sb--both > .oc-sidebar--right { display: none; }
+  /* The icon rail keeps its line on the side (the free frame stacks the other variants). */
+  .oc-block-sb--both > .oc-sidebar:not(.oc-sidebar--right) { grid-column: auto; order: 0; border-block-end: 0; border-inline-end: 1px solid var(--oc-border); }
+  .oc-block-sb--both > .oc-block-sb-main { grid-column: auto; }
+  /* Phone width: the sidebar (and the rail) go above the page, as the free variants stack. */
+  .oc-block-sb--right > .oc-sidebar { order: -1; }
+  .oc-block-sb--double > .oc-block-sb-rail { order: -2; flex-direction: row; inline-size: auto; border-inline-end: 0; border-block-end: 1px solid var(--oc-border); }
 }
 
 .oc-block-sb--inset { background: var(--oc-muted); }
@@ -154,6 +159,11 @@
   border: 1px solid var(--oc-border);
   border-radius: calc(var(--oc-radius) + 4px);
   overflow: hidden;
+}
+
+/* Phone width: the inset page sits under the sidebar, so it gets its side margin back. */
+@container oc-block-sb (max-width: 30rem) {
+  .oc-block-sb--inset > .oc-block-sb-main { margin-block-start: 0; margin-inline-start: 0.5rem; }
 }
 
 .oc-block-sb-bar--sticky { position: sticky; inset-block-start: 0; z-index: 1; }

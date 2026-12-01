@@ -318,7 +318,7 @@ class ContactsTable extends Component
           </oc-demo>
 
           <h3 class="oc-section-content__title mt-2" id="server">Server-driven: trash pills, columns and loading <span class="oc-badge-version">v0.17.0</span></h3>
-          <p class="oc-section-content__desc">The Livewire table (<code>Omniacss\Livewire\DataTable</code>) renders this block from the server: search, sort and pages run in the query. It now also has the trash pills (<code>$trashed</code>, automatic for a model with SoftDeletes, or your own <code>trashedOptions()</code> and <code>applyTrashed()</code>), a column chooser (<code>columnChooser()</code>, the hidden keys in <code>$hidden</code>) and skeleton rows while a request runs. The preview shows the markup it renders; the button switches the loading state. React and Vue: the <a href="../components/data-table.html#server">server-driven Data table</a>.</p>
+          <p class="oc-section-content__desc">The Livewire table (<code>Omniacss\Livewire\DataTable</code>) renders this block from the server: search, sort and pages run in the query. It now also has the trash pills (<code>$trashed</code>, automatic for a model with SoftDeletes, or your own <code>trashedOptions()</code> and <code>applyTrashed()</code>), a column chooser (<code>columnChooser()</code>, the hidden keys in <code>$hidden</code>) and skeleton rows while a request runs. The preview shows the markup it renders; the button switches the loading state. The React, Vue and Blade tabs build the same block and ask the server for every page; a ready-made table with its own layout is the <a href="../components/data-table.html#server">server-driven Data table</a> component.</p>
           <oc-demo title="Data table - server-driven block" size="tall">
 <p class="mh-0 mt-0 mb-0.7"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button" id="oc-block-server-busy" aria-pressed="false">Show the loading state</button></p>
 <section class="oc-card oc-block-datatable" id="oc-block-server">
@@ -371,7 +371,7 @@ class ContactsTable extends Component
       </table>
     </div>
     <div class="oc-table-footer">
-      <span>Showing 1 to 4 of 44 entries</span>
+      <span>Showing 1 to 4 of 4 entries</span>
       <label>Rows per page <select class="oc-select" aria-label="Rows per page"><option>10</option><option>25</option><option>50</option></select></label>
     </div>
   </div>
@@ -481,7 +481,7 @@ document.getElementById("oc-block-server-busy").addEventListener("click", (e) =>
       &lt;/table&gt;
     &lt;/div&gt;
     &lt;div class="oc-table-footer"&gt;
-      &lt;span&gt;Showing 1 to 4 of 44 entries&lt;/span&gt;
+      &lt;span&gt;Showing 1 to 4 of 4 entries&lt;/span&gt;
       &lt;label&gt;
         Rows per page
         &lt;select class="oc-select" aria-label="Rows per page"&gt;
@@ -494,100 +494,394 @@ document.getElementById("oc-block-server-busy").addEventListener("click", (e) =>
   &lt;/div&gt;
 &lt;/section&gt;</oc-code>
 <oc-code lang="tsx">import { useEffect, useState } from "react";
-import { DataTable, type DataTableColumn, type DataTableQuery, type DataTableRow } from "@birdycom/omniaui-react";
+import { Pagination } from "@birdycom/omniaui-react";
 
-const columns: DataTableColumn[] = [
-  { key: "name", header: "Name", hideable: false },
-  { key: "sku", header: "Article ID" },
-  { key: "price", header: "Price", numeric: true },
-  { key: "supplier", header: "Supplier" },
+// The block itself, filled from the server: every change (search, trash pill, sort, rows per page) asks for one page.
+// GET /api/articles?q=&amp;trashed=active&amp;sort=name&amp;dir=asc&amp;per=10&amp;page=1 answers, for this preview:
+//   { "total": 4, "rows": [
+//     { "id": 1, "name": "Article 1", "sku": "ART-1000", "price": "4.95", "supplier": "Company 1" },
+//     { "id": 2, "name": "Article 2", "sku": "ART-1007", "price": "41.95", "supplier": "Company 2" },
+//     { "id": 3, "name": "Article 3", "sku": "ART-1014", "price": "78.95", "supplier": "Company 1" },
+//     { "id": 4, "name": "Article 4", "sku": "ART-1021", "price": "25.95", "supplier": "Company 3" } ] }
+// and the footer then reads "Showing 1 to 4 of 4 entries".
+type Article = { id: number; name: string; sku: string; price: string; supplier: string };
+type Key = "name" | "sku" | "price" | "supplier";
+type Trashed = "active" | "all" | "archived";
+
+const columns: { key: Key; label: string; numeric?: boolean; hideable?: boolean }[] = [
+  { key: "name", label: "Name", hideable: false },
+  { key: "sku", label: "Article ID" },
+  { key: "price", label: "Price", numeric: true },
+  { key: "supplier", label: "Supplier" },
+];
+const pills: { value: Trashed; label: string }[] = [
+  { value: "active", label: "Active only" },
+  { value: "all", label: "Including trash" },
+  { value: "archived", label: "Archive only" },
 ];
 
-// One fetch for every change: onQueryChange gets the whole query (sort, page, page size, search, trash, filters).
-export function Example() {
-  const [query, setQuery] = useState&lt;Partial&lt;DataTableQuery&gt;&gt;({ page: 1, pageSize: 10, trashed: "active" });
-  const [data, setData] = useState&lt;{ rows: DataTableRow[]; total: number }&gt;({ rows: [], total: 0 });
-  const [loading, setLoading] = useState(true);
-  const [visible, setVisible] = useState(["name", "sku", "price"]);
+export function ArticlesTable() {
+  const [search, setSearch] = useState("");
+  const [trashed, setTrashed] = useState&lt;Trashed&gt;("active");
+  const [sort, setSort] = useState&lt;{ key: Key; dir: "asc" | "desc" }&gt;({ key: "name", dir: "asc" });
+  const [perPage, setPerPage] = useState(10);
+  const [page, setPage] = useState(1);
+  const [hidden, setHidden] = useState&lt;Key[]&gt;(["supplier"]);
+  const [data, setData] = useState&lt;{ rows: Article[]; total: number }&gt;({ rows: [], total: 0 });
+  const [busy, setBusy] = useState(true);
 
   useEffect(() =&gt; {
-    let current = true;
-    setLoading(true);
-    fetch("/api/articles", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(query) })
-      .then((res) =&gt; res.json())
-      .then((json: { rows: DataTableRow[]; total: number }) =&gt; {
-        if (!current) return; // a newer query replaced this one
-        setData(json);
-        setLoading(false);
-      });
+    const ctrl = new AbortController();
+    const timer = setTimeout(() =&gt; {
+      setBusy(true);
+      const query = new URLSearchParams({ q: search, trashed, sort: sort.key, dir: sort.dir, per: String(perPage), page: String(page) });
+      fetch(`/api/articles?${query}`, { signal: ctrl.signal })
+        .then((res) =&gt; res.json())
+        .then((json: { rows: Article[]; total: number }) =&gt; {
+          setData(json);
+          setBusy(false);
+        })
+        .catch(() =&gt; {}); // aborted: a newer query replaced this one
+    }, 300); // wait until the typing stops
     return () =&gt; {
-      current = false;
+      clearTimeout(timer);
+      ctrl.abort();
     };
-  }, [query]);
+  }, [search, trashed, sort, perPage, page]);
+
+  const shown = columns.filter((c) =&gt; c.hideable === false || !hidden.includes(c.key));
+  const from = data.total ? (page - 1) * perPage + 1 : 0;
+  const to = Math.min(page * perPage, data.total);
+  const toggleColumn = (key: Key) =&gt; setHidden((h) =&gt; (h.includes(key) ? h.filter((k) =&gt; k !== key) : [...h, key]));
+  const sortBy = (key: Key) =&gt; {
+    setSort((s) =&gt; ({ key, dir: s.key === key &amp;&amp; s.dir === "asc" ? "desc" : "asc" }));
+    setPage(1);
+  };
 
   return (
-    &lt;DataTable
-      title="Articles"
-      server
-      columns={columns}
-      rows={data.rows}
-      total={data.total}
-      loading={loading}
-      page={query.page}
-      pageSize={10}
-      archive
-      visibleColumns={visible}
-      onVisibleColumnsChange={setVisible}
-      onQueryChange={setQuery}
-    /&gt;
+    &lt;&gt;
+      {/* Demo only: the table sets the loading state itself while a request runs. */}
+      &lt;p className="mh-0 mt-0 mb-0.7"&gt;
+        &lt;button className="oc-btn oc-btn--outline oc-btn--sm" type="button" aria-pressed={busy} onClick={() =&gt; setBusy((b) =&gt; !b)}&gt;Show the loading state&lt;/button&gt;
+      &lt;/p&gt;
+      &lt;section className="oc-card oc-block-datatable" id="oc-block-server" aria-busy={busy || undefined}&gt;
+        &lt;header className="oc-block-datatable-head"&gt;
+          &lt;div&gt;
+            &lt;h2 className="oc-block-datatable-title"&gt;Articles&lt;/h2&gt;
+            &lt;p className="oc-block-datatable-description"&gt;Search, sort and pages run on the server.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/header&gt;
+        &lt;div className="oc-block-datatable-body"&gt;
+          &lt;div className="oc-table-toolbar"&gt;
+            &lt;input className="oc-input" type="search" placeholder="Search..." aria-label="Search..." value={search} onChange={(e) =&gt; { setSearch(e.target.value); setPage(1); }} /&gt;
+            &lt;div className="oc-filter-pills" role="group" aria-label="Trash filter"&gt;
+              {pills.map((p) =&gt; (
+                &lt;button key={p.value} className="oc-filter-pill" type="button" aria-current={trashed === p.value || undefined} onClick={() =&gt; { setTrashed(p.value); setPage(1); }}&gt;{p.label}&lt;/button&gt;
+              ))}
+            &lt;/div&gt;
+            &lt;span className="oc-table-toolbar-spacer"&gt;&lt;/span&gt;
+            &lt;button className="oc-btn oc-btn--outline oc-btn--sm" type="button" popoverTarget="oc-block-server-columns"&gt;Columns&lt;/button&gt;
+            &lt;div className="oc-dropdown-menu oc-data-table-colpick" id="oc-block-server-columns" popover="auto"&gt;
+              &lt;p className="oc-data-table-colpick-title"&gt;Columns&lt;/p&gt;
+              {columns.map((c) =&gt; (
+                &lt;label key={c.key} className="oc-dropdown-item"&gt;
+                  &lt;input type="checkbox" checked={c.hideable === false || !hidden.includes(c.key)} disabled={c.hideable === false} onChange={() =&gt; toggleColumn(c.key)} /&gt; {c.label}
+                &lt;/label&gt;
+              ))}
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div className="oc-table-wrap"&gt;
+            &lt;table className="oc-table"&gt;
+              &lt;thead&gt;
+                &lt;tr&gt;
+                  {shown.map((c) =&gt; (
+                    &lt;th key={c.key} aria-sort={sort.key === c.key ? (sort.dir === "asc" ? "ascending" : "descending") : undefined} data-numeric={c.numeric || undefined}&gt;
+                      &lt;a className="oc-table-sort" href="#" onClick={(e) =&gt; { e.preventDefault(); sortBy(c.key); }}&gt;{c.label}&lt;/a&gt;
+                    &lt;/th&gt;
+                  ))}
+                  &lt;th&gt;&lt;span className="oc-visually-hidden"&gt;Actions&lt;/span&gt;&lt;/th&gt;
+                &lt;/tr&gt;
+              &lt;/thead&gt;
+              &lt;tbody className="oc-data-table-skeleton-body" aria-hidden="true"&gt;
+                {Array.from({ length: Math.max(1, Math.min(data.rows.length || perPage, 10)) }, (_, i) =&gt; (
+                  &lt;tr key={i} className="oc-data-table-skeleton"&gt;
+                    {shown.map((c) =&gt; (
+                      &lt;td key={c.key} data-numeric={c.numeric || undefined}&gt;&lt;span className="oc-skeleton oc-data-table-skeleton-bar"&gt;&lt;/span&gt;&lt;/td&gt;
+                    ))}
+                    &lt;td&gt;&lt;/td&gt;
+                  &lt;/tr&gt;
+                ))}
+              &lt;/tbody&gt;
+              &lt;tbody className="oc-block-datatable-rows"&gt;
+                {data.rows.map((row) =&gt; (
+                  &lt;tr key={row.id}&gt;
+                    {shown.map((c) =&gt; (
+                      &lt;td key={c.key} data-numeric={c.numeric || undefined}&gt;{row[c.key]}&lt;/td&gt;
+                    ))}
+                    &lt;td className="oc-table-actions"&gt;&lt;a className="oc-table-row-action" href={`/articles/${row.id}/edit`}&gt;Edit&lt;/a&gt;&lt;/td&gt;
+                  &lt;/tr&gt;
+                ))}
+              &lt;/tbody&gt;
+            &lt;/table&gt;
+          &lt;/div&gt;
+          &lt;div className="oc-table-footer"&gt;
+            &lt;span&gt;{data.total ? `Showing ${from} to ${to} of ${data.total} entries` : "No entries"}&lt;/span&gt;
+            &lt;label&gt;
+              Rows per page{" "}
+              &lt;select className="oc-select" aria-label="Rows per page" value={perPage} onChange={(e) =&gt; { setPerPage(Number(e.target.value)); setPage(1); }}&gt;
+                {[10, 25, 50].map((n) =&gt; &lt;option key={n} value={n}&gt;{n}&lt;/option&gt;)}
+              &lt;/select&gt;
+            &lt;/label&gt;
+            {data.total &gt; perPage &amp;&amp; &lt;Pagination page={page} pageCount={Math.ceil(data.total / perPage)} onPageChange={setPage} /&gt;}
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/&gt;
   );
 }</oc-code>
 <oc-code lang="vue">&lt;script setup lang="ts"&gt;
-import { ref, watch } from 'vue'
-import { OcDataTable, type DataTableColumn, type DataTableQuery, type DataTableRow } from '@birdycom/omniaui-vue'
+import { computed, ref, watch } from 'vue'
+import { OcPagination } from '@birdycom/omniaui-vue'
 
-const columns: DataTableColumn[] = [
-  { key: 'name', header: 'Name', hideable: false },
-  { key: 'sku', header: 'Article ID' },
-  { key: 'price', header: 'Price', numeric: true },
-  { key: 'supplier', header: 'Supplier' },
+// The block itself, filled from the server: every change (search, trash pill, sort, rows per page) asks for one page.
+// GET /api/articles?q=&amp;trashed=active&amp;sort=name&amp;dir=asc&amp;per=10&amp;page=1 answers, for this preview:
+//   { "total": 4, "rows": [
+//     { "id": 1, "name": "Article 1", "sku": "ART-1000", "price": "4.95", "supplier": "Company 1" },
+//     { "id": 2, "name": "Article 2", "sku": "ART-1007", "price": "41.95", "supplier": "Company 2" },
+//     { "id": 3, "name": "Article 3", "sku": "ART-1014", "price": "78.95", "supplier": "Company 1" },
+//     { "id": 4, "name": "Article 4", "sku": "ART-1021", "price": "25.95", "supplier": "Company 3" } ] }
+// and the footer then reads "Showing 1 to 4 of 4 entries".
+type Article = { id: number; name: string; sku: string; price: string; supplier: string }
+type Key = 'name' | 'sku' | 'price' | 'supplier'
+type Trashed = 'active' | 'all' | 'archived'
+
+const columns: { key: Key; label: string; numeric?: boolean; hideable?: boolean }[] = [
+  { key: 'name', label: 'Name', hideable: false },
+  { key: 'sku', label: 'Article ID' },
+  { key: 'price', label: 'Price', numeric: true },
+  { key: 'supplier', label: 'Supplier' },
 ]
-// One fetch for every change: the query event has the whole query (sort, page, page size, search, trash, filters).
-const query = ref&lt;Partial&lt;DataTableQuery&gt;&gt;({ page: 1, pageSize: 10, trashed: 'active' })
-const rows = ref&lt;DataTableRow[]&gt;([])
-const total = ref(0)
-const loading = ref(true)
-const visible = ref(['name', 'sku', 'price'])
-let ticket = 0
+const pills: { value: Trashed; label: string }[] = [
+  { value: 'active', label: 'Active only' },
+  { value: 'all', label: 'Including trash' },
+  { value: 'archived', label: 'Archive only' },
+]
 
-watch(query, async (q) =&gt; {
-  const mine = ++ticket
-  loading.value = true
-  const json: { rows: DataTableRow[]; total: number } = await fetch('/api/articles', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) }).then((res) =&gt; res.json())
-  if (mine !== ticket) return // a newer query replaced this one
-  rows.value = json.rows
-  total.value = json.total
-  loading.value = false
+const search = ref('')
+const trashed = ref&lt;Trashed&gt;('active')
+const sort = ref&lt;{ key: Key; dir: 'asc' | 'desc' }&gt;({ key: 'name', dir: 'asc' })
+const perPage = ref(10)
+const page = ref(1)
+const hidden = ref&lt;Key[]&gt;(['supplier'])
+const rows = ref&lt;Article[]&gt;([])
+const total = ref(0)
+const busy = ref(true)
+
+const shown = computed(() =&gt; columns.filter((c) =&gt; c.hideable === false || !hidden.value.includes(c.key)))
+const from = computed(() =&gt; (total.value ? (page.value - 1) * perPage.value + 1 : 0))
+const to = computed(() =&gt; Math.min(page.value * perPage.value, total.value))
+const skeletonRows = computed(() =&gt; Math.max(1, Math.min(rows.value.length || perPage.value, 10)))
+
+let ctrl: AbortController | undefined
+let timer: ReturnType&lt;typeof setTimeout&gt; | undefined
+watch([search, trashed, sort, perPage, page], () =&gt; {
+  clearTimeout(timer)
+  timer = setTimeout(async () =&gt; { // wait until the typing stops
+    ctrl?.abort() // a newer query replaces the running one
+    ctrl = new AbortController()
+    busy.value = true
+    const query = new URLSearchParams({ q: search.value, trashed: trashed.value, sort: sort.value.key, dir: sort.value.dir, per: String(perPage.value), page: String(page.value) })
+    try {
+      const json: { rows: Article[]; total: number } = await fetch(`/api/articles?${query}`, { signal: ctrl.signal }).then((res) =&gt; res.json())
+      rows.value = json.rows
+      total.value = json.total
+      busy.value = false
+    } catch {
+      // aborted
+    }
+  }, 300)
 }, { immediate: true })
+
+function sortBy(key: Key) {
+  sort.value = { key, dir: sort.value.key === key &amp;&amp; sort.value.dir === 'asc' ? 'desc' : 'asc' }
+  page.value = 1
+}
+function toggleColumn(key: Key) {
+  hidden.value = hidden.value.includes(key) ? hidden.value.filter((k) =&gt; k !== key) : [...hidden.value, key]
+}
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcDataTable title="Articles" server :columns="columns" :rows="rows" :total="total" :loading="loading" :page="query.page" :page-size="10" archive v-model:visible-columns="visible" @query="query = $event" /&gt;
+  &lt;!-- Demo only: the table sets the loading state itself while a request runs. --&gt;
+  &lt;p class="mh-0 mt-0 mb-0.7"&gt;
+    &lt;button class="oc-btn oc-btn--outline oc-btn--sm" type="button" :aria-pressed="busy" @click="busy = !busy"&gt;Show the loading state&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;section class="oc-card oc-block-datatable" id="oc-block-server" :aria-busy="busy || undefined"&gt;
+    &lt;header class="oc-block-datatable-head"&gt;
+      &lt;div&gt;
+        &lt;h2 class="oc-block-datatable-title"&gt;Articles&lt;/h2&gt;
+        &lt;p class="oc-block-datatable-description"&gt;Search, sort and pages run on the server.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class="oc-block-datatable-body"&gt;
+      &lt;div class="oc-table-toolbar"&gt;
+        &lt;input v-model="search" class="oc-input" type="search" placeholder="Search..." aria-label="Search..." @input="page = 1"&gt;
+        &lt;div class="oc-filter-pills" role="group" aria-label="Trash filter"&gt;
+          &lt;button v-for="p in pills" :key="p.value" class="oc-filter-pill" type="button" :aria-current="trashed === p.value || undefined" @click="trashed = p.value; page = 1"&gt;{{ p.label }}&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;span class="oc-table-toolbar-spacer"&gt;&lt;/span&gt;
+        &lt;button class="oc-btn oc-btn--outline oc-btn--sm" type="button" popovertarget="oc-block-server-columns"&gt;Columns&lt;/button&gt;
+        &lt;div class="oc-dropdown-menu oc-data-table-colpick" id="oc-block-server-columns" popover="auto"&gt;
+          &lt;p class="oc-data-table-colpick-title"&gt;Columns&lt;/p&gt;
+          &lt;label v-for="c in columns" :key="c.key" class="oc-dropdown-item"&gt;
+            &lt;input type="checkbox" :checked="c.hideable === false || !hidden.includes(c.key)" :disabled="c.hideable === false" @change="toggleColumn(c.key)"&gt; {{ c.label }}
+          &lt;/label&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="oc-table-wrap"&gt;
+        &lt;table class="oc-table"&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th v-for="c in shown" :key="c.key" :aria-sort="sort.key === c.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined" :data-numeric="c.numeric || undefined"&gt;
+                &lt;a class="oc-table-sort" href="#" @click.prevent="sortBy(c.key)"&gt;{{ c.label }}&lt;/a&gt;
+              &lt;/th&gt;
+              &lt;th&gt;&lt;span class="oc-visually-hidden"&gt;Actions&lt;/span&gt;&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody class="oc-data-table-skeleton-body" aria-hidden="true"&gt;
+            &lt;tr v-for="i in skeletonRows" :key="i" class="oc-data-table-skeleton"&gt;
+              &lt;td v-for="c in shown" :key="c.key" :data-numeric="c.numeric || undefined"&gt;&lt;span class="oc-skeleton oc-data-table-skeleton-bar"&gt;&lt;/span&gt;&lt;/td&gt;
+              &lt;td&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+          &lt;tbody class="oc-block-datatable-rows"&gt;
+            &lt;tr v-for="row in rows" :key="row.id"&gt;
+              &lt;td v-for="c in shown" :key="c.key" :data-numeric="c.numeric || undefined"&gt;{{ row[c.key] }}&lt;/td&gt;
+              &lt;td class="oc-table-actions"&gt;&lt;a class="oc-table-row-action" :href="`/articles/${row.id}/edit`"&gt;Edit&lt;/a&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+      &lt;div class="oc-table-footer"&gt;
+        &lt;span&gt;{{ total ? `Showing ${from} to ${to} of ${total} entries` : 'No entries' }}&lt;/span&gt;
+        &lt;label&gt;
+          Rows per page
+          &lt;select v-model.number="perPage" class="oc-select" aria-label="Rows per page" @change="page = 1"&gt;
+            &lt;option v-for="n in [10, 25, 50]" :key="n" :value="n"&gt;{{ n }}&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/label&gt;
+        &lt;OcPagination v-if="total &gt; perPage" v-model="page" :pages="Math.ceil(total / perPage)" /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">{{-- Without Livewire: the Blade data table in server mode. $rows = the current page, $total = all matches;
-     the query string carries page, sort and trash (see the server-driven Data table component for the script). --}}
-&lt;x-oc::data-table
-    table-id="articles"
-    title="Articles"
-    server
-    :total="$total ?? count($rows)"
-    :page="request()-&gt;integer('page', 1)"
-    :page-size="10"
-    :trashed="request('trashed', 'active')"
-    :visible-columns="session('article-columns', array_column($columns, 'key'))"
-    :columns="$columns"
-    :rows="$rows"
-/&gt;</oc-code>
+<oc-code lang="blade">{{-- Without Livewire: the block itself in a Blade view, filled by a controller. One GET form carries search, trash pill,
+     sort, rows per page and columns in the query string, so every change is one request to the server.
+
+     Route::get('/articles', function (Illuminate\Http\Request $request) {
+         $columns = ['name' =&gt; 'Name', 'sku' =&gt; 'Article ID', 'price' =&gt; 'Price', 'supplier' =&gt; 'Supplier'];
+         $sort = array_key_exists($request-&gt;query('sort', ''), $columns) ? $request-&gt;query('sort') : 'name';
+         $dir = $request-&gt;query('dir') === 'desc' ? 'desc' : 'asc';
+         $trashed = in_array($request-&gt;query('trashed'), ['all', 'archived'], true) ? $request-&gt;query('trashed') : 'active';
+         $per = in_array($request-&gt;integer('per'), [10, 25, 50], true) ? $request-&gt;integer('per') : 10;
+         $shown = array_values(array_unique(['name', ...array_intersect((array) $request-&gt;query('cols', ['sku', 'price']), array_keys($columns))]));
+         $articles = DB::table('articles')
+             -&gt;when($request-&gt;query('q'), fn ($q, $term) =&gt; $q-&gt;where(fn ($w) =&gt; $w-&gt;where('name', 'like', "%{$term}%")-&gt;orWhere('sku', 'like', "%{$term}%")))
+             -&gt;when($trashed === 'active', fn ($q) =&gt; $q-&gt;where('status', '!=', 'Archived'))
+             -&gt;when($trashed === 'archived', fn ($q) =&gt; $q-&gt;where('status', 'Archived'))
+             -&gt;orderBy($sort, $dir)
+             -&gt;paginate($per)
+             -&gt;withQueryString();
+
+         return view('articles.index', compact('articles', 'columns', 'shown', 'sort', 'dir', 'trashed', 'per'));
+     });
+
+     For this preview the query returns 4 rows: Article 1 (ART-1000, 4.95), Article 2 (ART-1007, 41.95),
+     Article 3 (ART-1014, 78.95) and Article 4 (ART-1021, 25.95); the footer then reads "Showing 1 to 4 of 4 entries". --}}
+@php
+    $pills = ['active' =&gt; 'Active only', 'all' =&gt; 'Including trash', 'archived' =&gt; 'Archive only'];
+@endphp
+{{-- Demo only: while the next page loads, aria-busy on the card shows the skeleton rows (the form sets it on submit). --}}
+&lt;p class="mh-0 mt-0 mb-0.7"&gt;
+  &lt;button class="oc-btn oc-btn--outline oc-btn--sm" type="button" id="oc-block-server-busy" aria-pressed="false" onclick="const on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on); document.getElementById('oc-block-server').toggleAttribute('aria-busy', on)"&gt;Show the loading state&lt;/button&gt;
+&lt;/p&gt;
+&lt;form method="get" action="{{ url()-&gt;current() }}" onsubmit="document.getElementById('oc-block-server').setAttribute('aria-busy', 'true')"&gt;
+  &lt;input type="hidden" name="sort" value="{{ $sort }}"&gt;
+  &lt;input type="hidden" name="dir" value="{{ $dir }}"&gt;
+  &lt;input type="hidden" name="cols[]" value="name"&gt;
+  &lt;section class="oc-card oc-block-datatable" id="oc-block-server"&gt;
+    &lt;header class="oc-block-datatable-head"&gt;
+      &lt;div&gt;
+        &lt;h2 class="oc-block-datatable-title"&gt;Articles&lt;/h2&gt;
+        &lt;p class="oc-block-datatable-description"&gt;Search, sort and pages run on the server.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class="oc-block-datatable-body"&gt;
+      &lt;div class="oc-table-toolbar"&gt;
+        &lt;input class="oc-input" type="search" name="q" value="{{ request('q') }}" placeholder="Search..." aria-label="Search..."&gt;
+        &lt;div class="oc-filter-pills" role="group" aria-label="Trash filter"&gt;
+          @foreach ($pills as $value =&gt; $label)
+            &lt;button class="oc-filter-pill" type="submit" name="trashed" value="{{ $value }}" @if ($trashed === $value) aria-current="true" @endif&gt;{{ $label }}&lt;/button&gt;
+          @endforeach
+        &lt;/div&gt;
+        &lt;span class="oc-table-toolbar-spacer"&gt;&lt;/span&gt;
+        &lt;button class="oc-btn oc-btn--outline oc-btn--sm" type="button" popovertarget="oc-block-server-columns"&gt;Columns&lt;/button&gt;
+        &lt;div class="oc-dropdown-menu oc-data-table-colpick" id="oc-block-server-columns" popover="auto"&gt;
+          &lt;p class="oc-data-table-colpick-title"&gt;Columns&lt;/p&gt;
+          @foreach ($columns as $key =&gt; $label)
+            &lt;label class="oc-dropdown-item"&gt;&lt;input type="checkbox" name="cols[]" value="{{ $key }}" onchange="this.form.requestSubmit()" @checked(in_array($key, $shown, true)) @disabled($key === 'name')&gt; {{ $label }}&lt;/label&gt;
+          @endforeach
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="oc-table-wrap"&gt;
+        &lt;table class="oc-table"&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              @foreach ($shown as $key)
+                &lt;th @if ($sort === $key) aria-sort="{{ $dir === 'desc' ? 'descending' : 'ascending' }}" @endif @if ($key === 'price') data-numeric @endif&gt;
+                  &lt;a class="oc-table-sort" href="{{ request()-&gt;fullUrlWithQuery(['sort' =&gt; $key, 'dir' =&gt; $sort === $key &amp;&amp; $dir === 'asc' ? 'desc' : 'asc', 'page' =&gt; null]) }}"&gt;{{ $columns[$key] }}&lt;/a&gt;
+                &lt;/th&gt;
+              @endforeach
+              &lt;th&gt;&lt;span class="oc-visually-hidden"&gt;Actions&lt;/span&gt;&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody class="oc-data-table-skeleton-body" aria-hidden="true"&gt;
+            @foreach (range(1, max(1, min(10, $articles-&gt;count() ?: $per))) as $i)
+              &lt;tr class="oc-data-table-skeleton"&gt;
+                @foreach ($shown as $key)
+                  &lt;td @if ($key === 'price') data-numeric @endif&gt;&lt;span class="oc-skeleton oc-data-table-skeleton-bar"&gt;&lt;/span&gt;&lt;/td&gt;
+                @endforeach
+                &lt;td&gt;&lt;/td&gt;
+              &lt;/tr&gt;
+            @endforeach
+          &lt;/tbody&gt;
+          &lt;tbody class="oc-block-datatable-rows"&gt;
+            @foreach ($articles as $article)
+              &lt;tr&gt;
+                @foreach ($shown as $key)
+                  &lt;td @if ($key === 'price') data-numeric @endif&gt;{{ $article-&gt;{$key} }}&lt;/td&gt;
+                @endforeach
+                &lt;td class="oc-table-actions"&gt;&lt;a class="oc-table-row-action" href="{{ url('/articles/'.$article-&gt;id.'/edit') }}"&gt;Edit&lt;/a&gt;&lt;/td&gt;
+              &lt;/tr&gt;
+            @endforeach
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+      &lt;div class="oc-table-footer"&gt;
+        &lt;span&gt;{{ $articles-&gt;total() ? "Showing {$articles-&gt;firstItem()} to {$articles-&gt;lastItem()} of {$articles-&gt;total()} entries" : 'No entries' }}&lt;/span&gt;
+        &lt;label&gt;
+          Rows per page
+          &lt;select class="oc-select" name="per" aria-label="Rows per page" onchange="this.form.requestSubmit()"&gt;
+            @foreach ([10, 25, 50] as $n)
+              &lt;option value="{{ $n }}" @selected($per === $n)&gt;{{ $n }}&lt;/option&gt;
+            @endforeach
+          &lt;/select&gt;
+        &lt;/label&gt;
+        &lt;x-oc::pagination :paginator="$articles" /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/form&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
 namespace App\Livewire;
@@ -597,13 +891,33 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use Omniacss\Livewire\DataTable;
 
-// Livewire is server-driven already: search, sort and pages run in the query. 0.17.0 adds the trash pills
-// ($trashed, ?trashed= in the URL), the column chooser ($hidden) and skeleton rows while a request runs.
+// This class renders the block of the preview: search, sort, pages and the trash pills run in the query on the server.
+// While a request runs, wire:loading sets aria-busy on the card and the skeleton rows show (the preview's
+// "Show the loading state" button only switches that state by hand). For this preview the query returns 4 rows:
+// Article 1 (ART-1000, 4.95), Article 2 (ART-1007, 41.95), Article 3 (ART-1014, 78.95), Article 4 (ART-1021, 25.95).
+// The view of the package renders the texts: Search..., Active only / Including trash / Archive only, Columns, Actions,
+// Edit (from actions()), Rows per page (10, 25, 50) and "Showing 1 to 4 of 4 entries".
 class ArticlesServerTable extends DataTable
 {
+    // The column chooser starts with Supplier hidden.
+    public array $hidden = ['supplier'];
+
+    public function mount(): void
+    {
+        // Sorted by name unless the URL (?sort=) says otherwise.
+        if ($this-&gt;sortBy === '') {
+            $this-&gt;sortBy = 'name';
+        }
+    }
+
     protected function title(): ?string
     {
         return 'Articles';
+    }
+
+    protected function description(): ?string
+    {
+        return 'Search, sort and pages run on the server.';
     }
 
     protected function columns(): array
@@ -639,6 +953,17 @@ class ArticlesServerTable extends DataTable
     protected function columnChooser(): bool
     {
         return true;
+    }
+
+    // As many skeleton rows as the list usually has (default: the page size, at most 10).
+    protected function skeletonRows(): int
+    {
+        return 4;
+    }
+
+    protected function actions(mixed $row): array
+    {
+        return [['label' =&gt; 'Edit', 'href' =&gt; url('/articles/'.$row-&gt;id.'/edit')]];
     }
 }
 

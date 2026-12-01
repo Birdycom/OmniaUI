@@ -17,7 +17,8 @@ test("slider: room for the thumb's focus ring inside the input, layout kept with
   assert.match(base, /block-size: calc\(var\(--oc-slider-thumb\) \+ 8px\);/);
   assert.match(base, /margin: -4px 0;/);
   assert.match(css, /\.oc-slider--vertical \{[^}]*block-size: calc\(var\(--oc-slider-thumb\) \+ 8px\);[^}]*margin: 0 -4px;/);
-  assert.match(css, /\.oc-slider:focus-visible::-webkit-slider-thumb \{ box-shadow: 0 0 0 4px oklch\(from var\(--oc-ring\) l c h \/ 0\.45\); \}/);
+  // The ring (a page-colored gap and a solid ring, 4px in all) still fits in that room; see v0180-focus-visible.test.mjs.
+  assert.match(css, /\.oc-slider:focus-visible::-webkit-slider-thumb \{ box-shadow: 0 0 0 2px var\(--oc-background\), 0 0 0 4px var\(--oc-ring\); \}/);
 });
 
 test("color field demo: an empty text value is not copied into the color input", async () => {
