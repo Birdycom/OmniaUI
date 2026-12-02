@@ -2391,6 +2391,37 @@
   display: none;
 }
 
+/* ---- Filter motion, CSS only ----
+   CSS columns cannot slide a tile to its new place, so the tiles that match fade and settle in a short, staggered
+   animation instead of snapping into place like a page reload. Each chip gives the tiles another animation name with
+   the same keyframes: a new name restarts the animation, also on tiles that stayed visible, and a tile that comes back
+   from display: none starts it too. The step (0-5) staggers the six tiles of a row. With
+   reduced motion there is no animation at all: the tiles simply switch. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes oc-masonry-in-0 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  @keyframes oc-masonry-in-1 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  @keyframes oc-masonry-in-2 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  @keyframes oc-masonry-in-3 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  @keyframes oc-masonry-in-4 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  @keyframes oc-masonry-in-5 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  @keyframes oc-masonry-in-6 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  .oc-block-masonry-item {
+    animation: oc-masonry-in-0 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--oc-masonry-step, 0) * 40ms);
+  }
+  .oc-block-masonry-item:nth-child(6n + 2) { --oc-masonry-step: 1; }
+  .oc-block-masonry-item:nth-child(6n + 3) { --oc-masonry-step: 2; }
+  .oc-block-masonry-item:nth-child(6n + 4) { --oc-masonry-step: 3; }
+  .oc-block-masonry-item:nth-child(6n + 5) { --oc-masonry-step: 4; }
+  .oc-block-masonry-item:nth-child(6n + 6) { --oc-masonry-step: 5; }
+  .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(2) input:checked) .oc-block-masonry-item { animation-name: oc-masonry-in-1; }
+  .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(3) input:checked) .oc-block-masonry-item { animation-name: oc-masonry-in-2; }
+  .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(4) input:checked) .oc-block-masonry-item { animation-name: oc-masonry-in-3; }
+  .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(5) input:checked) .oc-block-masonry-item { animation-name: oc-masonry-in-4; }
+  .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(6) input:checked) .oc-block-masonry-item { animation-name: oc-masonry-in-5; }
+  .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(7) input:checked) .oc-block-masonry-item { animation-name: oc-masonry-in-6; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .oc-block-masonry-item > :is(img, .oc-media-art), .oc-block-masonry-caption { transition: none; }
 }
