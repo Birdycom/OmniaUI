@@ -38,12 +38,30 @@
 [data-module="teal"] { --oc-module: light-dark(color-mix(in oklab, var(--color-teal-70), var(--color-green-70)), color-mix(in oklab, var(--color-teal-10), var(--color-green-10))); }
 [data-module="slate"] { --oc-module: light-dark(var(--color-stormblue-30), var(--color-stormblue-2)); }
 
-/* Primary (default) button: flat module colour. Variants (secondary, outline, ghost ...) keep their own look. */
+/* Primary (default) button: flat module colour. Variants (secondary, outline, ghost ...) keep their own look.
+   A bg-* or text-* class wins (0.18.0), as on every .oc-btn: the guarded rules step aside and the (0,0,2) rule fills in
+   the module colours for a class that is no colour class (see BUTTONS in components.css). */
 .oc-btn:where([data-module], [data-module] *):not(:where(
   .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
   .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain,
-  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info
+  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
+  [class*="bg-"]
 )) {
+  background: var(--oc-module, var(--oc-primary));
+}
+.oc-btn:where([data-module], [data-module] *):not(:where(
+  .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
+  .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain,
+  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
+  [class*="text-"]
+)) {
+  color: var(--oc-module-fg, var(--oc-primary-foreground));
+}
+:where(.oc-btn:where([data-module], [data-module] *):not(:where(
+  .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
+  .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain,
+  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info
+))):not(x-oc-btn):not(y-oc-btn) {
   background: var(--oc-module, var(--oc-primary));
   color: var(--oc-module-fg, var(--oc-primary-foreground));
 }
