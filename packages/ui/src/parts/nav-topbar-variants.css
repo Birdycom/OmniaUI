@@ -52,9 +52,10 @@
 /* Dark bar and brand-colour bar: light text, links as soft pills. */
 .oc-topbar:is(.oc-topbar--dark, .oc-topbar--brand) { color: var(--color-white-50); border-block-end-color: transparent; }
 .oc-topbar.oc-topbar--dark { background: var(--oc-dark-band, var(--color-duskblue-95)); }
-.oc-topbar--brand { background: linear-gradient(100deg, var(--oc-accent-from, var(--oc-primary)), var(--oc-accent-to, var(--oc-primary))); }
+/* Brand bar: both stops at most OKLCH L 0.5, so the white links keep 4.5:1, also with the lighter dark-mode accents. */
+.oc-topbar--brand { background: linear-gradient(100deg, oklch(from var(--oc-accent-from, var(--oc-primary)) min(l, 0.5) c h), oklch(from var(--oc-accent-to, var(--oc-primary)) min(l, 0.5) c h)); }
 .oc-topbar:is(.oc-topbar--dark, .oc-topbar--brand) .oc-navmenu--site .oc-navmenu-link {
-  color: oklch(from var(--color-white-50) l c h / 0.8);
+  color: oklch(from var(--color-white-50) l c h / 0.92);
   border-color: transparent;
   background: none;
 }

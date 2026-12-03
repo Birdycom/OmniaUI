@@ -39,7 +39,8 @@ test("glass: the recipe: see-through white fill, thickness from inset light only
   // only inset shadows on the filtered layer: an outer shadow there shifts the lens map in Chrome
   for (const shadow of sheet.match(/box-shadow:[^;]+;/)[0].split(/,\n/)) assert.match(shadow, /inset/);
   assert.doesNotMatch(sheet, /feTurbulence/);
-  assert.match(css, /--oc-glass-sheet: light-dark\(oklch\(100% 0 0deg \/ 0\.12\), /);
+  // 0.18.0: a denser sheet, so small text keeps 4.5:1 over a bright backdrop
+  assert.match(css, /--oc-glass-sheet: light-dark\(oklch\(100% 0 0deg \/ 0\.5\), /);
   assert.match(css, /--oc-glass-edge: light-dark\(oklch\(100% 0 0deg \/ 0\.35\), /);
   assert.match(css, /--oc-glass-edge-hi: light-dark\(oklch\(100% 0 0deg \/ 0\.65\), /);
   assert.match(css, /--oc-glass-blur: 12px;/);

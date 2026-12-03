@@ -144,7 +144,7 @@ const CSS = `
       .gx-grid:has(.gx-shot) > .gx-card:not(:has(.gx-shot)) > :first-child { grid-row-start: 2; }
     }
     .gx-card b { font: 600 1.02rem var(--ocd-display); }
-    .gx-card span { font-size: 0.86rem; line-height: 1.5; color: var(--oc-muted-foreground); }
+    .gx-card span { font-size: 0.86rem; line-height: 1.5; color: var(--oc-muted-foreground); text-wrap: balance; }
     .gx-card span code { font-size: 0.8em; }
     /* Footer: a grid in two parts under a hairline, the add command (or Pro) left (wraps at its spaces inside its column,
        nothing cut off), the number of demos right, centred next to it. The footer sits at the bottom of its card
@@ -152,7 +152,8 @@ const CSS = `
        its hairline higher (on purpose: the other cards are not stretched to match it). */
     .gx-card small { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-self: end; align-items: center; gap: 0.25rem 0.5rem; margin-block-start: 0.35rem; padding-block-start: 0.6rem; border-block-start: 1px solid var(--oc-border); font: 500 0.7rem var(--ocd-mono); color: var(--oc-muted-foreground); }
     .gx-card small em { font-style: normal; white-space: nowrap; }
-    .gx-card small i { grid-column: 1; min-inline-size: 0; font-style: normal; color: var(--ci, var(--c)); }
+    /* The add command keeps the tone of its card, mixed with the text colour so it stays readable (4.5:1) in light and dark. */
+    .gx-card small i { grid-column: 1; min-inline-size: 0; font-style: normal; color: color-mix(in oklch, var(--ci, var(--c)) 45%, var(--oc-foreground)); }
     .gx-shot { margin: -1rem -1.1rem 0.4rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 13px 13px 0 0; border-block-end: 1px solid var(--oc-border); background: var(--oc-muted); }
     .gx-shot--themed .gx-dark { display: none; }
     @media (prefers-color-scheme: dark) {
@@ -175,7 +176,7 @@ const CSS = `
     .gx-shot img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; object-position: center; transition: scale 0.4s; }
     .gx-card:hover .gx-shot img { scale: 1.03; }
     .gx-new--updated { color: light-dark(var(--color-teal-80), var(--color-teal-10)); background: oklch(from var(--color-teal-60) l c h / 0.16); }
-    .gx-pro { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; font: 700 0.65rem var(--ocd-mono); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-primary-foreground); background: var(--ocd-accent); }
+    .gx-pro { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; font: 700 0.65rem var(--ocd-mono); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-foreground); background: color-mix(in oklch, var(--ocd-accent) 22%, var(--oc-card)); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ocd-accent) 45%, transparent); }
     /* What is new (#whats-new): the same panel as the one on the docs home of omniacss.eu. */
     .dx-new { display: grid; gap: 1rem; margin-block: 0.5rem; padding: 1.1rem 1.25rem; border: 1px solid color-mix(in oklch, var(--color-green-60) 45%, var(--oc-border)); border-radius: 14px; background: linear-gradient(160deg, oklch(from var(--color-green-60) l c h / 0.1), transparent 60%); }
     .dx-new-head { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.35rem 0.75rem; }

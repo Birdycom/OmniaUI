@@ -396,7 +396,8 @@
 .oc-pill--accent {
   border-color: oklch(from var(--oc-accent-from) l c h / 0.45);
   background: oklch(from var(--oc-accent-from) l c h / 0.14);
-  color: light-dark(oklch(from var(--oc-accent-from) min(l, 0.52) c h), oklch(from var(--oc-accent-from) max(l, 0.72) c h));
+  /* Small text on its own 14% tint: L at most 0.45 in light, at least 0.8 in dark, so it passes 4.5:1. */
+  color: light-dark(oklch(from var(--oc-accent-from) min(l, 0.45) c h), oklch(from var(--oc-accent-from) max(l, 0.8) c h));
 }
 /* Live dot in a pill (.oc-pill > .oc-status-dot): the ring starts at --oc-status-dot-pulse-alpha of the accent and grows
    to --oc-status-dot-pulse-size. Scoped to the pill: a plain .oc-status-dot is the status light (parts/app-status-dot.css).
@@ -445,7 +446,7 @@
 .oc-stat-strip__item { padding: 2rem 1.5rem; box-shadow: -1px 0 0 var(--oc-border), 0 -1px 0 var(--oc-border); }
 .oc-stat-strip__value { font-family: var(--oc-font-display, inherit); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; }
 .oc-stat-strip__suffix { color: var(--oc-brand-1); }
-.oc-stat-strip__label { display: block; color: var(--oc-muted-foreground); font-size: 0.92rem; }
+.oc-stat-strip__label { text-wrap: balance; display: block; color: var(--oc-muted-foreground); font-size: 0.92rem; }
 /* Plain: no lines and no background of its own, for a strip inside an .oc-band (full width) or a card. */
 .oc-stat-strip--plain { border-block: 0; background: none; }
 /* Four figures on a narrower screen: two rows of two instead of three and one. */

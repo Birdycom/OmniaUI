@@ -1793,6 +1793,7 @@
 .oc-block-ecosystem-map.is-focused :is(.oc-block-ecosystem-node, .oc-block-ecosystem-root):not(.is-linked) { opacity: 0.3; }
 
 .oc-block-ecosystem-caption {
+  text-wrap: balance;
   min-block-size: 2.6em;
   margin-block-start: 1.25rem;
   color: var(--oc-muted-foreground);
@@ -2606,7 +2607,8 @@
   translate: -50% -50%;
   padding: 0.25rem 0.8rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--oc-accent-from), var(--oc-accent-to));
+  /* Both stops at most OKLCH L 0.5: the white label keeps 4.5:1, also with the lighter dark-mode accents. */
+  background: linear-gradient(135deg, oklch(from var(--oc-accent-from) min(l, 0.5) c h), oklch(from var(--oc-accent-to) min(l, 0.5) c h));
   color: var(--color-white-50);
   font-size: 0.75rem;
   font-weight: 700;
@@ -2720,7 +2722,9 @@
   border-radius: var(--oc-radius-lg, 14px);
   background: var(--oc-muted);
 }
-.oc-block-services-media > :is(img, video, .oc-media-art) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.oc-block-services-media > picture { display: contents; }
+.oc-block-services-media > :is(img, video, .oc-media-art),
+.oc-block-services-media > picture > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .oc-block-services-body { display: grid; gap: 0.75rem; }
 .oc-block-services-name { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
 .oc-block-services-text { margin: 0; color: var(--oc-muted-foreground); line-height: 1.65; text-wrap: pretty; }
@@ -2733,7 +2737,8 @@
 /* The document and the video sit side by side: one frame shape (4:3) for both, so the two cards are equally high.
    The preview fills the frame from its top-left corner (the first page reads from there). */
 .oc-block-services-docs .oc-doc-viewer .oc-doc-viewer__frame { aspect-ratio: 4 / 3; }
-.oc-block-services-docs .oc-doc-viewer__frame > :is(img, .oc-media-art) { object-fit: cover; object-position: left top; }
+.oc-block-services-docs .oc-doc-viewer__frame > :is(img, .oc-media-art),
+.oc-block-services-docs .oc-doc-viewer__frame > picture > img { object-fit: cover; object-position: left top; }
 
 /* ---- Narrow: tabs become a scrolling row above the panel ---- */
 @container (width < 40rem) {
@@ -2983,6 +2988,10 @@
   border-radius: var(--oc-radius-md, 0.75rem);
   color: var(--oc-foreground);
   text-decoration: none;
+}
+/* Narrow block (a phone): the thumbnail goes on top of the text, so title and meta keep a full line. */
+@container (max-width: 26rem) {
+  .oc-block-watch .oc-block-watch-item { grid-template-columns: minmax(0, 1fr); }
 }
 .oc-block-watch-item:hover { background: var(--oc-surface-strong); }
 .oc-block-watch-item:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px; }

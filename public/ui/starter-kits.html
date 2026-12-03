@@ -34,7 +34,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=1b4c0c5c85"><link rel="stylesheet" href="/css/oc-components.css?v=96c3a0f112"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=9179e88260"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=d8923332ea"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=01e9521e63"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=758b028d38">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=1b4c0c5c85"><link rel="stylesheet" href="/css/oc-components.css?v=200dd5ee67"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=17cace9e2b"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=b713ab5b20"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=abf42b949f"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=703ac3961a">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -60,18 +60,18 @@
   .gx-card:hover::before { opacity: 1; }
   .gx-card:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
   .gx-card b { font: 600 1.02rem var(--ocd-display); }
-  .gx-card span { font-size: 0.86rem; line-height: 1.5; color: var(--oc-muted-foreground); }
+  .gx-card span { font-size: 0.86rem; line-height: 1.5; color: var(--oc-muted-foreground); text-wrap: balance; }
   /* Footer: the stack left, the number of tests right, under a hairline. */
   .gx-card small { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-self: end; align-items: center; gap: 0.25rem 0.5rem; margin-block-start: 0.35rem; padding-block-start: 0.6rem; border-block-start: 1px solid var(--oc-border); font: 500 0.7rem var(--ocd-mono); color: var(--oc-muted-foreground); }
   .gx-card small em { font-style: normal; white-space: nowrap; }
-  .gx-card small i { grid-column: 1; min-inline-size: 0; font-style: normal; color: var(--ci, var(--c)); }
+  .gx-card small i { grid-column: 1; min-inline-size: 0; font-style: normal; color: color-mix(in oklch, var(--ci, var(--c)) 45%, var(--oc-foreground)); }
   .gx-shot { margin: -1rem -1.1rem 0.4rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 13px 13px 0 0; border-block-end: 1px solid var(--oc-border); background: var(--oc-muted); }
   .gx-shot img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; object-position: center; transition: scale 0.4s; }
   .gx-card:hover .gx-shot img { scale: 1.03; }
   /* Title row: the name with its badge after it, under the thumbnail, never over the image. */
   .gx-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; }
   .gx-head b { margin-inline-end: auto; }
-  .gx-pro { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; font: 700 0.65rem var(--ocd-mono); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-white-50); background: var(--color-orange-60); }
+  .gx-pro { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; font: 700 0.65rem var(--ocd-mono); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-foreground); background: color-mix(in oklch, var(--color-orange-60) 22%, var(--oc-card)); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--color-orange-60) 45%, transparent); }
   .gx-shot--themed .gx-dark { display: none; }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]):not(:has(.oc-theme-switch input[value="light"]:checked:not(.oc-theme-scope *))) .gx-shot--themed .gx-light { display: none; }
@@ -87,7 +87,7 @@
   <header class="oc-topbar oc-topbar--fixed">
     
     <input type="checkbox" id="ocd-nav-toggle" class="ocd-nav-toggle" aria-label="Show the menu">
-    <label class="ocd-nav-button" for="ocd-nav-toggle" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></label>
+    <label class="ocd-nav-button oc-tooltip oc-tooltip--bottom" for="ocd-nav-toggle" aria-label="Menu" data-tooltip="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></label>
     <a class="oc-topbar-brand" href="/">OmniaUI<span class="oc-badge-version ml-1">v0.17.3</span></a>
     <nav class="oc-topbar-nav" aria-label="Main">
       <ul class="oc-navmenu oc-navmenu--site">
@@ -141,6 +141,7 @@
           <p class="oc-section-header__desc">PHP 8.3+, Composer, Node.js and the <a href="https://laravel.com/docs/installation" target="_blank" rel="noopener">Laravel installer</a>. The command creates the app, installs the packages and runs the migrations.</p>
         </div>
         <div class="oc-section-content">
+          <div class="oc-table-wrap">
           <table class="oc-table">
             <thead><tr><th>Kit</th><th>Command</th><th>Live demo</th><th>GitHub</th></tr></thead>
             <tbody>
@@ -150,6 +151,7 @@
             <tr><td>Vue</td><td><code>laravel new my-app --using=birdycom/omniaui-vue-starter-kit</code></td><td><a class="oc-btn oc-btn--outline oc-btn--sm" href="https://demo-vue.omniaui.eu" target="_blank" rel="noopener"><iconify-icon icon="mdi:open-in-new" aria-hidden="true"></iconify-icon>Live demo</a></td><td><a class="oc-btn oc-btn--ghost oc-btn--sm" href="https://github.com/Birdycom/omniaui-vue-starter-kit" target="_blank" rel="noopener"><iconify-icon icon="mdi:github" aria-hidden="true"></iconify-icon>GitHub</a></td></tr>
             </tbody>
           </table>
+          </div>
           <div class="oc-code-block" data-lang="bash"><pre class="oc-code-block__gutter" aria-hidden="true">1
 2
 3</pre><pre class="code-preview"><code>laravel new my<span class="hl-attr">-app</span> <span class="hl-attr">--using</span>=birdycom/omniaui<span class="hl-attr">-livewire-starter-kit</span>

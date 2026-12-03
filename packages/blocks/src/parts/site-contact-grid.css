@@ -26,13 +26,15 @@
 /* 0.18.0: the cards share the rows of the grid (subgrid): the titles and every line start on one line in the cards of a
    row, also when a title or an address wraps in one card only. The grid counts the parts of its fullest card. */
 @supports (grid-template-rows: subgrid) {
-  .oc-block-contact-grid { --_oc-contact-rows: 2; grid-auto-rows: auto; }
-.oc-block-contact-grid:has(> * > :nth-child(3 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 3; }
-.oc-block-contact-grid:has(> * > :nth-child(4 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 4; }
-.oc-block-contact-grid:has(> * > :nth-child(5 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 5; }
-.oc-block-contact-grid:has(> * > :nth-child(6 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 6; }
-.oc-block-contact-grid:has(> * > :nth-child(7 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 7; }
-.oc-block-contact-grid:has(> * > :nth-child(8 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 8; }
+  /* The last row of every card is a flexible track: all flexible tracks of a grid share one size, so the cards are as
+     tall over the rows as well (golden rule), with the extra room under the last line. */
+  .oc-block-contact-grid { --_oc-contact-rows: 2; grid-auto-rows: auto 1fr; }
+.oc-block-contact-grid:has(> * > :nth-child(3 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 3; grid-auto-rows: auto auto 1fr; }
+.oc-block-contact-grid:has(> * > :nth-child(4 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 4; grid-auto-rows: auto auto auto 1fr; }
+.oc-block-contact-grid:has(> * > :nth-child(5 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 5; grid-auto-rows: auto auto auto auto 1fr; }
+.oc-block-contact-grid:has(> * > :nth-child(6 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 6; grid-auto-rows: auto auto auto auto auto 1fr; }
+.oc-block-contact-grid:has(> * > :nth-child(7 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 7; grid-auto-rows: auto auto auto auto auto auto 1fr; }
+.oc-block-contact-grid:has(> * > :nth-child(8 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 8; grid-auto-rows: auto auto auto auto auto auto auto 1fr; }
   .oc-block-contact-grid > .oc-block-contact-card { grid-row: span var(--_oc-contact-rows); grid-template-rows: subgrid; }
 }
 /* Exactly three items: narrower minimum, so they share one row instead of two plus a lone one. */

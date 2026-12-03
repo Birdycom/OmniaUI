@@ -153,8 +153,12 @@
     </div>
   </div>
 </section>
-<oc-code lang="tsx">import { Badge, Button, ButtonLink, DataTable, Tooltip, Webicon, type DataTableColumn, type DataTableRow } from "@birdycom/omniaui-react";
+<oc-code lang="tsx">import { useEffect, useRef } from "react";
+import { Badge, Button, ButtonLink, Tooltip, Webicon } from "@birdycom/omniaui-react";
+import { bindDataTable } from "@birdycom/omniaui/data-table.js";
 
+// The block itself: data-table.js runs search (live, while typing), the status pills, sort, selection,
+// bulk actions and paging in the browser.
 type Contact = { id: number; status: "Active" | "Pending" | "Archived"; balance: number };
 const contacts: Contact[] = [
   [420, "Active"], [840, "Active"], [1260, "Pending"], [1680, "Archived"], [2100, "Active"], [310, "Pending"],
@@ -163,156 +167,258 @@ const contacts: Contact[] = [
 
 const tone = { Active: "success", Pending: "warning", Archived: "secondary" } as const;
 
-const columns: DataTableColumn[] = [
-  { key: "name", header: "Name", defaultSort: "ascending" },
-  { key: "email", header: "E-mail", hideBelow: "lg" },
-  { key: "status", header: "Status", hideBelow: "sm" },
-  { key: "balance", header: "Balance", numeric: true },
-];
-const rows: DataTableRow[] = contacts.map((c) =&gt; ({
-  key: `contact-${c.id}`,
-  status: c.status === "Archived" ? "archived" : "active",
-  cells: {
-    name: `Contact ${c.id}`,
-    email: `info@contact${c.id}.example`,
-    status: &lt;Badge variant={tone[c.status]}&gt;{c.status}&lt;/Badge&gt;,
-    balance: c.balance.toFixed(2),
-  },
-  values: { status: c.status, balance: String(c.balance) },
-}));
-
-export function Example() {
-  // search, filter, sort, select and paging run in the component (live: search while typing)
+export function ContactsTable() {
+  const root = useRef&lt;HTMLElement&gt;(null);
+  useEffect(() =&gt; { if (root.current) bindDataTable(root.current); }, []);
   return (
-    &lt;DataTable
-      id="oc-block-contacts"
-      title="Contacts"
-      columns={columns}
-      rows={rows}
-      pageSize={5}
-      live
-      archive
-      searchPlaceholder="Search contacts..."
-      actions={&lt;&gt;
-        &lt;Button size="sm" variant="outline"&gt;&lt;Webicon name="mdi:download-outline" /&gt;Export&lt;/Button&gt;
-        &lt;Button size="sm"&gt;&lt;Webicon name="mdi:plus" /&gt;New contact&lt;/Button&gt;
-      &lt;/&gt;}
-      rowActions={(row) =&gt; (
-        &lt;Tooltip content="Edit" asChild&gt;&lt;ButtonLink variant="soft-primary" icon size="sm" href={`/contacts/${row.key}/edit`} aria-label="Edit"&gt;&lt;Webicon name="mdi:pencil-outline" /&gt;&lt;/ButtonLink&gt;&lt;/Tooltip&gt;
-      )}
-      onBulk={(action, keys) =&gt; console.log(action, keys)}
-    /&gt;
+    &lt;section ref={root} className="oc-card oc-block-datatable" id="oc-block-contacts" data-oc-data-table="" data-oc-live="true"&gt;
+      &lt;header className="oc-block-datatable-head"&gt;
+        &lt;div&gt;
+          &lt;h2 className="oc-block-datatable-title"&gt;Contacts&lt;/h2&gt;
+          &lt;p className="oc-block-datatable-description"&gt;All customers and suppliers.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;Button size="sm" variant="outline" data-oc-export=""&gt;&lt;Webicon name="mdi:download-outline" /&gt;Export&lt;/Button&gt;
+          &lt;Button size="sm"&gt;&lt;Webicon name="mdi:plus" /&gt;New contact&lt;/Button&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;div className="oc-block-datatable-body"&gt;
+        &lt;div className="oc-table-toolbar"&gt;
+          &lt;input className="oc-input oc-data-table-search" type="search" placeholder="Search contacts..." aria-label="Search contacts" /&gt;
+          &lt;div className="oc-filter-pills" role="group" aria-label="Status filter"&gt;
+            &lt;button className="oc-filter-pill" type="button" data-oc-filter="active" aria-current="true"&gt;Active&lt;/button&gt;
+            &lt;button className="oc-filter-pill" type="button" data-oc-filter="all"&gt;Including archived&lt;/button&gt;
+            &lt;button className="oc-filter-pill" type="button" data-oc-filter="archived"&gt;Archived only&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div className="oc-block-datatable-bulk oc-data-table-bulk" hidden&gt;
+          &lt;span data-oc-selected-count=""&gt;0 selected&lt;/span&gt;
+          &lt;Button size="sm" variant="outline" data-oc-bulk="export"&gt;&lt;Webicon name="mdi:download-outline" /&gt;Export&lt;/Button&gt;
+          &lt;Button size="sm" variant="destructive" data-oc-bulk="delete"&gt;&lt;Webicon name="mdi:delete-outline" /&gt;Delete&lt;/Button&gt;
+        &lt;/div&gt;
+        &lt;div className="oc-table-wrap"&gt;
+          &lt;table className="oc-table"&gt;
+            &lt;thead&gt;
+              &lt;tr&gt;
+                &lt;th data-oc-col="select" className="w-2.5"&gt;&lt;input className="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label="Select all" /&gt;&lt;/th&gt;
+                &lt;th data-oc-col="name" aria-sort="ascending"&gt;&lt;button className="oc-table-sort" type="button"&gt;Name&lt;/button&gt;&lt;/th&gt;
+                &lt;th data-oc-col="email" data-hide-below="lg"&gt;&lt;button className="oc-table-sort" type="button"&gt;E-mail&lt;/button&gt;&lt;/th&gt;
+                &lt;th data-oc-col="status" data-hide-below="sm"&gt;&lt;button className="oc-table-sort" type="button"&gt;Status&lt;/button&gt;&lt;/th&gt;
+                &lt;th data-oc-col="balance" data-numeric=""&gt;&lt;button className="oc-table-sort" type="button"&gt;Balance&lt;/button&gt;&lt;/th&gt;
+                &lt;th data-oc-col="actions"&gt;&lt;span className="oc-visually-hidden"&gt;Actions&lt;/span&gt;&lt;/th&gt;
+              &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+              {contacts.map((c) =&gt; (
+                &lt;tr key={c.id} data-oc-row="" data-oc-key={`contact-${c.id}`} data-oc-status={c.status === "Archived" ? "archived" : "active"}&gt;
+                  &lt;td data-oc-col="select"&gt;&lt;input className="oc-checkbox" type="checkbox" data-oc-select="" aria-label={`Select Contact ${c.id}`} /&gt;&lt;/td&gt;
+                  &lt;td data-oc-col="name"&gt;Contact {c.id}&lt;/td&gt;
+                  &lt;td data-oc-col="email" data-hide-below="lg"&gt;info@contact{c.id}.example&lt;/td&gt;
+                  &lt;td data-oc-col="status" data-hide-below="sm"&gt;&lt;Badge variant={tone[c.status]}&gt;{c.status}&lt;/Badge&gt;&lt;/td&gt;
+                  &lt;td data-oc-col="balance" data-numeric=""&gt;{c.balance.toFixed(2)}&lt;/td&gt;
+                  &lt;td className="oc-table-actions" data-oc-col="actions"&gt;
+                    &lt;Tooltip content="Edit" asChild&gt;&lt;ButtonLink variant="soft-primary" icon size="sm" href={`/contacts/${c.id}/edit`} aria-label={`Edit Contact ${c.id}`}&gt;&lt;Webicon name="mdi:pencil-outline" /&gt;&lt;/ButtonLink&gt;&lt;/Tooltip&gt;
+                    &lt;Tooltip content="Delete" asChild&gt;&lt;Button variant="soft-destructive" icon size="sm" data-oc-row-action="delete" aria-label={`Delete Contact ${c.id}`}&gt;&lt;Webicon name="mdi:delete-outline" /&gt;&lt;/Button&gt;&lt;/Tooltip&gt;
+                  &lt;/td&gt;
+                &lt;/tr&gt;
+              ))}
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+          &lt;p className="oc-data-table-empty" hidden&gt;No contacts found.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div className="oc-table-footer"&gt;
+          &lt;span data-oc-summary="Showing {from} to {to} of {total} entries"&gt;Showing 1 to 5 of 12 entries&lt;/span&gt;
+          &lt;label&gt;Rows per page &lt;select className="oc-select" data-oc-page-size="" aria-label="Rows per page" defaultValue="5"&gt;&lt;option&gt;5&lt;/option&gt;&lt;option&gt;10&lt;/option&gt;&lt;option&gt;25&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+          &lt;nav className="oc-data-table-pager" data-oc-pager="" aria-label="Pagination" /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
   );
 }</oc-code>
 <oc-code lang="vue">&lt;script setup lang="ts"&gt;
-import { OcBadge, OcButton, OcDataTable, OcTooltip, OcWebicon } from "@birdycom/omniaui-vue";
+import { onMounted, ref } from 'vue'
+import { OcBadge, OcButton, OcTooltip, OcWebicon } from '@birdycom/omniaui-vue'
+import { bindDataTable } from '@birdycom/omniaui/data-table.js'
 
-const statuses = ["Active", "Active", "Pending", "Archived", "Active", "Pending", "Active", "Archived", "Active", "Active", "Pending", "Active"];
-const balances = [420, 840, 1260, 1680, 2100, 310, 975, 150, 3240, 560, 1890, 720];
-const tone: Record&lt;string, "success" | "warning" | "secondary"&gt; = { Active: "success", Pending: "warning", Archived: "secondary" };
+// The block itself: data-table.js runs search (live, while typing), the status pills, sort, selection,
+// bulk actions and paging in the browser.
+const statuses = ['Active', 'Active', 'Pending', 'Archived', 'Active', 'Pending', 'Active', 'Archived', 'Active', 'Active', 'Pending', 'Active']
+const balances = [420, 840, 1260, 1680, 2100, 310, 975, 150, 3240, 560, 1890, 720]
+const tone: Record&lt;string, 'success' | 'warning' | 'secondary'&gt; = { Active: 'success', Pending: 'warning', Archived: 'secondary' }
+const contacts = balances.map((balance, i) =&gt; ({ id: i + 1, balance, status: statuses[i] }))
 
-const columns = [
-  { key: "name", header: "Name", defaultSort: "ascending" as const },
-  { key: "email", header: "E-mail", hideBelow: "lg" as const },
-  { key: "status", header: "Status", hideBelow: "sm" as const },
-  { key: "balance", header: "Balance", numeric: true },
-];
-const rows = balances.map((balance, i) =&gt; ({
-  key: `contact-${i + 1}`,
-  status: (statuses[i] === "Archived" ? "archived" : "active") as "archived" | "active",
-  cells: { name: `Contact ${i + 1}`, email: `info@contact${i + 1}.example`, status: statuses[i], balance: balance.toFixed(2) },
-  values: { balance: String(balance) },
-}));
+const root = ref&lt;HTMLElement | null&gt;(null)
+onMounted(() =&gt; { if (root.value) bindDataTable(root.value) })
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;!-- search, filter, sort, select and paging run in the component (live: search while typing) --&gt;
-  &lt;OcDataTable table-id="oc-block-contacts" title="Contacts" :columns="columns" :rows="rows" :page-size="5" live archive search-placeholder="Search contacts..."&gt;
-    &lt;template #page-actions&gt;
-      &lt;OcButton size="sm" variant="outline"&gt;&lt;OcWebicon name="mdi:download-outline" /&gt;Export&lt;/OcButton&gt;
-      &lt;OcButton size="sm"&gt;&lt;OcWebicon name="mdi:plus" /&gt;New contact&lt;/OcButton&gt;
-    &lt;/template&gt;
-    &lt;template #cell-status="{ row }"&gt;&lt;OcBadge :variant="tone[row.cells.status]"&gt;{{ row.cells.status }}&lt;/OcBadge&gt;&lt;/template&gt;
-    &lt;template #actions="{ row }"&gt;
-      &lt;OcTooltip text="Edit" as-child&gt;&lt;OcButton variant="soft-primary" icon size="sm" :href="`/contacts/${row.key}/edit`" aria-label="Edit"&gt;&lt;OcWebicon name="mdi:pencil-outline" /&gt;&lt;/OcButton&gt;&lt;/OcTooltip&gt;
-    &lt;/template&gt;
-  &lt;/OcDataTable&gt;
+  &lt;section ref="root" class="oc-card oc-block-datatable" id="oc-block-contacts" data-oc-data-table="" data-oc-live="true"&gt;
+    &lt;header class="oc-block-datatable-head"&gt;
+      &lt;div&gt;
+        &lt;h2 class="oc-block-datatable-title"&gt;Contacts&lt;/h2&gt;
+        &lt;p class="oc-block-datatable-description"&gt;All customers and suppliers.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-export=""&gt;&lt;OcWebicon name="mdi:download-outline" /&gt;Export&lt;/button&gt;
+        &lt;OcButton size="sm"&gt;&lt;OcWebicon name="mdi:plus" /&gt;New contact&lt;/OcButton&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class="oc-block-datatable-body"&gt;
+      &lt;div class="oc-table-toolbar"&gt;
+        &lt;input class="oc-input oc-data-table-search" type="search" placeholder="Search contacts..." aria-label="Search contacts"&gt;
+        &lt;div class="oc-filter-pills" role="group" aria-label="Status filter"&gt;
+          &lt;button class="oc-filter-pill" type="button" data-oc-filter="active" aria-current="true"&gt;Active&lt;/button&gt;
+          &lt;button class="oc-filter-pill" type="button" data-oc-filter="all"&gt;Including archived&lt;/button&gt;
+          &lt;button class="oc-filter-pill" type="button" data-oc-filter="archived"&gt;Archived only&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="oc-block-datatable-bulk oc-data-table-bulk" hidden&gt;
+        &lt;span data-oc-selected-count=""&gt;0 selected&lt;/span&gt;
+        &lt;button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-bulk="export"&gt;&lt;OcWebicon name="mdi:download-outline" /&gt;Export&lt;/button&gt;
+        &lt;button class="oc-btn oc-btn--destructive oc-btn--sm" type="button" data-oc-bulk="delete"&gt;&lt;OcWebicon name="mdi:delete-outline" /&gt;Delete&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="oc-table-wrap"&gt;
+        &lt;table class="oc-table"&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th data-oc-col="select" class="w-2.5"&gt;&lt;input class="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label="Select all"&gt;&lt;/th&gt;
+              &lt;th data-oc-col="name" aria-sort="ascending"&gt;&lt;button class="oc-table-sort" type="button"&gt;Name&lt;/button&gt;&lt;/th&gt;
+              &lt;th data-oc-col="email" data-hide-below="lg"&gt;&lt;button class="oc-table-sort" type="button"&gt;E-mail&lt;/button&gt;&lt;/th&gt;
+              &lt;th data-oc-col="status" data-hide-below="sm"&gt;&lt;button class="oc-table-sort" type="button"&gt;Status&lt;/button&gt;&lt;/th&gt;
+              &lt;th data-oc-col="balance" data-numeric=""&gt;&lt;button class="oc-table-sort" type="button"&gt;Balance&lt;/button&gt;&lt;/th&gt;
+              &lt;th data-oc-col="actions"&gt;&lt;span class="oc-visually-hidden"&gt;Actions&lt;/span&gt;&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr v-for="c in contacts" :key="c.id" data-oc-row="" :data-oc-key="`contact-${c.id}`" :data-oc-status="c.status === 'Archived' ? 'archived' : 'active'"&gt;
+              &lt;td data-oc-col="select"&gt;&lt;input class="oc-checkbox" type="checkbox" data-oc-select="" :aria-label="`Select Contact ${c.id}`"&gt;&lt;/td&gt;
+              &lt;td data-oc-col="name"&gt;Contact {{ c.id }}&lt;/td&gt;
+              &lt;td data-oc-col="email" data-hide-below="lg"&gt;info@contact{{ c.id }}.example&lt;/td&gt;
+              &lt;td data-oc-col="status" data-hide-below="sm"&gt;&lt;OcBadge :variant="tone[c.status]"&gt;{{ c.status }}&lt;/OcBadge&gt;&lt;/td&gt;
+              &lt;td data-oc-col="balance" data-numeric=""&gt;{{ c.balance.toFixed(2) }}&lt;/td&gt;
+              &lt;td class="oc-table-actions" data-oc-col="actions"&gt;
+                &lt;OcTooltip text="Edit" as-child&gt;&lt;OcButton variant="soft-primary" icon size="sm" :href="`/contacts/${c.id}/edit`" :aria-label="`Edit Contact ${c.id}`"&gt;&lt;OcWebicon name="mdi:pencil-outline" /&gt;&lt;/OcButton&gt;&lt;/OcTooltip&gt;
+                &lt;button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" data-tooltip="Delete" :aria-label="`Delete Contact ${c.id}`"&gt;&lt;OcWebicon name="mdi:delete-outline" /&gt;&lt;/button&gt;
+              &lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;p class="oc-data-table-empty" hidden&gt;No contacts found.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="oc-table-footer"&gt;
+        &lt;span data-oc-summary="Showing {from} to {to} of {total} entries"&gt;Showing 1 to 5 of 12 entries&lt;/span&gt;
+        &lt;label&gt;Rows per page &lt;select class="oc-select" data-oc-page-size="" aria-label="Rows per page"&gt;&lt;option&gt;5&lt;/option&gt;&lt;option&gt;10&lt;/option&gt;&lt;option&gt;25&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+        &lt;nav class="oc-data-table-pager" data-oc-pager="" aria-label="Pagination"&gt;&lt;/nav&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">{{-- In your controller: $columns and $rows (cells = what the table shows, values = what search and sort use) --}}
+<oc-code lang="blade">{{-- In your controller: $contacts = Contact::orderBy('name')-&gt;get(['id', 'name', 'email', 'status', 'balance']); --}}
 @php
-    $columns = [
-        ['key' =&gt; 'name', 'header' =&gt; 'Name', 'defaultSort' =&gt; 'ascending'],
-        ['key' =&gt; 'email', 'header' =&gt; 'E-mail', 'hideBelow' =&gt; 'lg'],
-        // 'badge': every status cell is a badge, the variant per text
-        ['key' =&gt; 'status', 'header' =&gt; 'Status', 'hideBelow' =&gt; 'sm', 'badge' =&gt; ['Active' =&gt; 'success', 'Pending' =&gt; 'warning', 'Archived' =&gt; 'secondary']],
-        ['key' =&gt; 'balance', 'header' =&gt; 'Balance', 'numeric' =&gt; true],
-    ];
-    $rows = collect([[420, 'Active'], [840, 'Active'], [1260, 'Pending'], [1680, 'Archived'], [2100, 'Active'], [310, 'Pending'], [975, 'Active'], [150, 'Archived'], [3240, 'Active'], [560, 'Active'], [1890, 'Pending'], [720, 'Active']])
-        -&gt;map(fn ($c, $i) =&gt; [
-            'key' =&gt; 'contact-'.($i + 1),
-            'status' =&gt; $c[1] === 'Archived' ? 'archived' : 'active',
-            'cells' =&gt; ['name' =&gt; 'Contact '.($i + 1), 'email' =&gt; 'info@contact'.($i + 1).'.example', 'status' =&gt; $c[1], 'balance' =&gt; number_format($c[0], 2)],
-            'values' =&gt; ['balance' =&gt; (string) $c[0]],
-        ])-&gt;all();
+    $tone = ['Active' =&gt; 'success', 'Pending' =&gt; 'warning', 'Archived' =&gt; 'secondary'];
 @endphp
-&lt;x-oc::data-table table-id="oc-block-contacts" title="Contacts" :columns="$columns" :rows="$rows" :page-size="5" live archive search-placeholder="Search contacts..."&gt;
-    &lt;x-slot:pageActions&gt;
-        &lt;x-oc::button size="sm" variant="outline"&gt;&lt;x-oc::webicon name="mdi:download-outline" /&gt;Export&lt;/x-oc::button&gt;
+{{-- The block (search, status pills, sort, selection, bulk and paging in data-table.js). The toolbar slot is left empty,
+     so the block keeps its search and the Active / Including archived / Archived only pills. --}}
+&lt;x-oc::block.data-table&gt;
+    &lt;x-slot:title&gt;Contacts&lt;/x-slot:title&gt;
+    &lt;x-slot:description&gt;All customers and suppliers.&lt;/x-slot:description&gt;
+    &lt;x-slot:actions&gt;
+        &lt;x-oc::button size="sm" variant="outline" data-oc-export=""&gt;&lt;x-oc::webicon name="mdi:download-outline" /&gt;Export&lt;/x-oc::button&gt;
         &lt;x-oc::button size="sm" href="/contacts/create"&gt;&lt;x-oc::webicon name="mdi:plus" /&gt;New contact&lt;/x-oc::button&gt;
-    &lt;/x-slot:pageActions&gt;
-&lt;/x-oc::data-table&gt;</oc-code>
+    &lt;/x-slot:actions&gt;
+    &lt;x-slot:table&gt;
+        &lt;table class="oc-table"&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th data-oc-col="select" class="w-2.5"&gt;&lt;input class="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label="Select all"&gt;&lt;/th&gt;
+                    &lt;th data-oc-col="name" aria-sort="ascending"&gt;&lt;button class="oc-table-sort" type="button"&gt;Name&lt;/button&gt;&lt;/th&gt;
+                    &lt;th data-oc-col="email" data-hide-below="lg"&gt;&lt;button class="oc-table-sort" type="button"&gt;E-mail&lt;/button&gt;&lt;/th&gt;
+                    &lt;th data-oc-col="status" data-hide-below="sm"&gt;&lt;button class="oc-table-sort" type="button"&gt;Status&lt;/button&gt;&lt;/th&gt;
+                    &lt;th data-oc-col="balance" data-numeric=""&gt;&lt;button class="oc-table-sort" type="button"&gt;Balance&lt;/button&gt;&lt;/th&gt;
+                    &lt;th data-oc-col="actions"&gt;&lt;span class="oc-visually-hidden"&gt;Actions&lt;/span&gt;&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @foreach ($contacts as $contact)
+                    &lt;tr data-oc-row="" data-oc-key="contact-{{ $contact-&gt;id }}" data-oc-status="{{ $contact-&gt;status === 'Archived' ? 'archived' : 'active' }}"&gt;
+                        &lt;td data-oc-col="select"&gt;&lt;input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select {{ $contact-&gt;name }}"&gt;&lt;/td&gt;
+                        &lt;td data-oc-col="name"&gt;{{ $contact-&gt;name }}&lt;/td&gt;
+                        &lt;td data-oc-col="email" data-hide-below="lg"&gt;{{ $contact-&gt;email }}&lt;/td&gt;
+                        &lt;td data-oc-col="status" data-hide-below="sm"&gt;&lt;x-oc::badge :variant="$tone[$contact-&gt;status]"&gt;{{ $contact-&gt;status }}&lt;/x-oc::badge&gt;&lt;/td&gt;
+                        &lt;td data-oc-col="balance" data-numeric=""&gt;{{ number_format($contact-&gt;balance, 2) }}&lt;/td&gt;
+                        &lt;td class="oc-table-actions" data-oc-col="actions"&gt;
+                            &lt;x-oc::tooltip text="Edit" as="a" class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm" href="/contacts/{{ $contact-&gt;id }}/edit" aria-label="Edit {{ $contact-&gt;name }}"&gt;&lt;x-oc::webicon name="mdi:pencil-outline" /&gt;&lt;/x-oc::tooltip&gt;
+                            &lt;x-oc::tooltip text="Delete" as="button" type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm" data-oc-row-action="delete" aria-label="Delete {{ $contact-&gt;name }}"&gt;&lt;x-oc::webicon name="mdi:delete-outline" /&gt;&lt;/x-oc::tooltip&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                @endforeach
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;p class="oc-data-table-empty" hidden&gt;No contacts found.&lt;/p&gt;
+    &lt;/x-slot:table&gt;
+&lt;/x-oc::block.data-table&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
 namespace App\Livewire;
 
+use App\Models\Contact;
 use Livewire\Component;
 
-// Client-side list (search, sort, paging in data-table.js) fed by the component.
+// Client-side list (search, status pills, sort, paging in data-table.js) fed by the component.
 // For server-side search and paging on a large table, extend Omniacss\Livewire\DataTable instead (see the Data table component).
 class ContactsTable extends Component
 {
-    /** @return list&lt;array&lt;string, mixed&gt;&gt; */
-    public function columns(): array
-    {
-        return [
-            ['key' =&gt; 'name', 'header' =&gt; 'Name', 'defaultSort' =&gt; 'ascending'],
-            ['key' =&gt; 'email', 'header' =&gt; 'E-mail', 'hideBelow' =&gt; 'lg'],
-            // 'badge': every status cell is a badge, the variant per text
-            ['key' =&gt; 'status', 'header' =&gt; 'Status', 'hideBelow' =&gt; 'sm', 'badge' =&gt; ['Active' =&gt; 'success', 'Pending' =&gt; 'warning', 'Archived' =&gt; 'secondary']],
-            ['key' =&gt; 'balance', 'header' =&gt; 'Balance', 'numeric' =&gt; true],
-        ];
-    }
-
-    /** @return list&lt;array&lt;string, mixed&gt;&gt; */
-    public function rows(): array
-    {
-        // Contact::orderBy('name')-&gt;get()-&gt;map(...)
-        return collect([[420, 'Active'], [840, 'Active'], [1260, 'Pending'], [1680, 'Archived'], [2100, 'Active'], [310, 'Pending'], [975, 'Active'], [150, 'Archived'], [3240, 'Active'], [560, 'Active'], [1890, 'Pending'], [720, 'Active']])
-            -&gt;map(fn ($c, $i) =&gt; [
-                'key' =&gt; 'contact-'.($i + 1),
-                'status' =&gt; $c[1] === 'Archived' ? 'archived' : 'active',
-                'cells' =&gt; ['name' =&gt; 'Contact '.($i + 1), 'email' =&gt; 'info@contact'.($i + 1).'.example', 'status' =&gt; $c[1], 'balance' =&gt; number_format($c[0], 2)],
-                'values' =&gt; ['balance' =&gt; (string) $c[0]],
-                'href' =&gt; url('/contacts/'.($i + 1).'/edit'),
-            ])-&gt;all();
-    }
-
     public function render()
     {
-        return view('livewire.contacts-table');
+        return view('livewire.contacts-table', [
+            'contacts' =&gt; Contact::orderBy('name')-&gt;get(['id', 'name', 'email', 'status', 'balance']),
+            'tone' =&gt; ['Active' =&gt; 'success', 'Pending' =&gt; 'warning', 'Archived' =&gt; 'secondary'],
+        ]);
     }
 }
 
 {{-- resources/views/livewire/contacts-table.blade.php --}}
 &lt;div&gt;
-    {{-- wire:ignore keeps the search, sort and page the user picked --}}
+    {{-- wire:ignore keeps the search, the status pill, the sort and the page the user picked --}}
     &lt;div wire:ignore&gt;
-        &lt;x-oc::data-table table-id="oc-block-contacts" title="Contacts" :columns="$this-&gt;columns()" :rows="$this-&gt;rows()" :page-size="5" live archive search-placeholder="Search contacts..."&gt;
-            &lt;x-slot:pageActions&gt;
-                &lt;x-oc::button size="sm" variant="outline"&gt;&lt;x-oc::webicon name="mdi:download-outline" /&gt;Export&lt;/x-oc::button&gt;
+        &lt;x-oc::block.data-table&gt;
+            &lt;x-slot:title&gt;Contacts&lt;/x-slot:title&gt;
+            &lt;x-slot:description&gt;All customers and suppliers.&lt;/x-slot:description&gt;
+            &lt;x-slot:actions&gt;
+                &lt;x-oc::button size="sm" variant="outline" data-oc-export=""&gt;&lt;x-oc::webicon name="mdi:download-outline" /&gt;Export&lt;/x-oc::button&gt;
                 &lt;x-oc::button size="sm" href="/contacts/create"&gt;&lt;x-oc::webicon name="mdi:plus" /&gt;New contact&lt;/x-oc::button&gt;
-            &lt;/x-slot:pageActions&gt;
-        &lt;/x-oc::data-table&gt;
+            &lt;/x-slot:actions&gt;
+            &lt;x-slot:table&gt;
+                &lt;table class="oc-table"&gt;
+                    &lt;thead&gt;
+                        &lt;tr&gt;
+                            &lt;th data-oc-col="select" class="w-2.5"&gt;&lt;input class="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label="Select all"&gt;&lt;/th&gt;
+                            &lt;th data-oc-col="name" aria-sort="ascending"&gt;&lt;button class="oc-table-sort" type="button"&gt;Name&lt;/button&gt;&lt;/th&gt;
+                            &lt;th data-oc-col="email" data-hide-below="lg"&gt;&lt;button class="oc-table-sort" type="button"&gt;E-mail&lt;/button&gt;&lt;/th&gt;
+                            &lt;th data-oc-col="status" data-hide-below="sm"&gt;&lt;button class="oc-table-sort" type="button"&gt;Status&lt;/button&gt;&lt;/th&gt;
+                            &lt;th data-oc-col="balance" data-numeric=""&gt;&lt;button class="oc-table-sort" type="button"&gt;Balance&lt;/button&gt;&lt;/th&gt;
+                            &lt;th data-oc-col="actions"&gt;&lt;span class="oc-visually-hidden"&gt;Actions&lt;/span&gt;&lt;/th&gt;
+                        &lt;/tr&gt;
+                    &lt;/thead&gt;
+                    &lt;tbody&gt;
+                        @foreach ($contacts as $contact)
+                            &lt;tr data-oc-row="" data-oc-key="contact-{{ $contact-&gt;id }}" data-oc-status="{{ $contact-&gt;status === 'Archived' ? 'archived' : 'active' }}"&gt;
+                                &lt;td data-oc-col="select"&gt;&lt;input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select {{ $contact-&gt;name }}"&gt;&lt;/td&gt;
+                                &lt;td data-oc-col="name"&gt;{{ $contact-&gt;name }}&lt;/td&gt;
+                                &lt;td data-oc-col="email" data-hide-below="lg"&gt;{{ $contact-&gt;email }}&lt;/td&gt;
+                                &lt;td data-oc-col="status" data-hide-below="sm"&gt;&lt;x-oc::badge :variant="$tone[$contact-&gt;status]"&gt;{{ $contact-&gt;status }}&lt;/x-oc::badge&gt;&lt;/td&gt;
+                                &lt;td data-oc-col="balance" data-numeric=""&gt;{{ number_format($contact-&gt;balance, 2) }}&lt;/td&gt;
+                                &lt;td class="oc-table-actions" data-oc-col="actions"&gt;
+                                    &lt;x-oc::tooltip text="Edit" as="a" class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm" href="/contacts/{{ $contact-&gt;id }}/edit" aria-label="Edit {{ $contact-&gt;name }}"&gt;&lt;x-oc::webicon name="mdi:pencil-outline" /&gt;&lt;/x-oc::tooltip&gt;
+                                    &lt;x-oc::tooltip text="Delete" as="button" type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm" data-oc-row-action="delete" aria-label="Delete {{ $contact-&gt;name }}"&gt;&lt;x-oc::webicon name="mdi:delete-outline" /&gt;&lt;/x-oc::tooltip&gt;
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                        @endforeach
+                    &lt;/tbody&gt;
+                &lt;/table&gt;
+                &lt;p class="oc-data-table-empty" hidden&gt;No contacts found.&lt;/p&gt;
+            &lt;/x-slot:table&gt;
+        &lt;/x-oc::block.data-table&gt;
     &lt;/div&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
