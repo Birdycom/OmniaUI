@@ -16,13 +16,11 @@ const props = withDefaults(defineProps<AuthOtpProps>(), {
   description: 'Enter the 6-digit code we sent to your authenticator app.',
   length: 6,
   submitLabel: 'Verify',
-  footer: 'Lost your device?',
-  footerLink: () => ({ label: 'Use a recovery code', href: '#' }),
 })
 const emit = defineEmits<{ submit: [event: SubmitEvent]; social: [index: number]; complete: [code: string] }>()
 const code = defineModel<string>('code', { default: '' })
 /** The brand panel of the snippet; the `panel` prop merges over it. */
-const defaultPanel: AuthBlockPanel = { tone: 'muted', quote: '\u201cTwo-step verification keeps our client data where it belongs.\u201d', quoteAuthor: 'Security team' }
+const defaultPanel: AuthBlockPanel = { tone: 'muted' }
 </script>
 
 <template>

@@ -46,7 +46,10 @@ describe("0.17.0 auth page blocks", () => {
     expect(root.querySelector(".oc-input-reveal input[name=password]")).not.toBeNull();
     expect(root.querySelector(".oc-block-authcard-row")).toBeNull();
     expect(root.querySelector(".oc-block-authcard-submit")!.textContent).toBe("Login");
-    expect(root.querySelector(".oc-block-authcard-foot")!.textContent).toContain("Sign up");
+    // 0.18.0: no demo footer ("Sign up" to "#") without the prop
+    expect(root.querySelector(".oc-block-authcard-foot")).toBeNull();
+    const { container: c2 } = render(<BlockLogin01 footer={<>Don&apos;t have an account? <a href="/register">Sign up</a></>} />);
+    expect(c2.querySelector(".oc-block-authcard-foot a")!.getAttribute("href")).toBe("/register");
   });
 
   it("login-01: onSubmit gets the values; title prop wins", () => {
@@ -60,19 +63,24 @@ describe("0.17.0 auth page blocks", () => {
   });
 
   it("login-02: split with quote panel, remember me and forgot link", () => {
-    const { container } = render(<BlockLogin02 />);
+    // 0.18.0: no demo quote, logo or forgot link without props
+    const { container: bare } = render(<BlockLogin02 />);
+    expect(bare.querySelector(".oc-block-authduo-panel--image")).not.toBeNull();
+    expect(bare.querySelector(".oc-block-authduo-quote, .oc-block-authduo-logo, .oc-block-authcard-row a, .oc-block-authcard-foot")).toBeNull();
+    const { container } = render(<BlockLogin02 panel={{ quote: "Quote 1", quoteAuthor: "Customer 1, operations lead", logo: "Company 1", logoHref: "/" }} forgot={{ label: "Forgot password?", href: "/forgot-password" }} />);
     const root = container.firstElementChild!;
     expect(root.className).toBe("oc-block-authduo");
     expect(root.querySelector(".oc-block-authduo-panel--image .oc-block-authduo-quote footer")!.textContent).toBe("Customer 1, operations lead");
+    expect(root.querySelector(".oc-block-authduo-logo")!.textContent).toContain("Company 1");
     expect(root.querySelector("form")!.className).toBe("oc-block-authcard oc-block-authcard--flat");
     expect(root.querySelector(".oc-block-authcard-logo")).toBeNull();
     expect(root.querySelector(".oc-block-authcard-row input[name=remember]")).not.toBeNull();
     expect(root.querySelector(".oc-block-authcard-row a")!.textContent).toBe("Forgot password?");
   });
 
-  it("login-02: reverse + social + photo panel keep the default quote (login-04 / otp-02 demo)", () => {
+  it("login-02: reverse + social + photo panel with a quote (login-04 / otp-02 demo)", () => {
     const { container } = render(
-      <BlockLogin02 reverse social={["Apple", "Google", "Meta"]} dividerLabel="Or continue with e-mail" panel={{ tone: "photo", photo: "/img/a.webp" }} />,
+      <BlockLogin02 reverse social={["Apple", "Google", "Meta"]} dividerLabel="Or continue with e-mail" panel={{ tone: "photo", photo: "/img/a.webp", quote: "Quote 1" }} />,
     );
     const root = container.firstElementChild!;
     expect(root.className).toBe("oc-block-authduo oc-block-authduo--reverse");
@@ -86,7 +94,9 @@ describe("0.17.0 auth page blocks", () => {
 
   it("login-03: muted page, social buttons, divider and legal line", () => {
     const onSocial = vi.fn();
-    const { container } = render(<BlockLogin03 onSocial={onSocial} />);
+    const { container: bare } = render(<BlockLogin03 />);
+    expect(bare.querySelector(".oc-block-authsocial, .oc-separator-text, .oc-block-authcard-legal, .oc-block-authcard-foot")).toBeNull();
+    const { container } = render(<BlockLogin03 onSocial={onSocial} social={["Apple", "Google"]} legal={<>By clicking continue, you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.</>} />);
     const root = container.firstElementChild!;
     expect(root.className).toBe("oc-block-authpage");
     const social = root.querySelector(".oc-block-authsocial")!;
@@ -119,7 +129,8 @@ describe("0.17.0 auth page blocks", () => {
   });
 
   it("signup-02: reversed split with a terms checkbox; nameLabel=false drops the name (signup-03 demo)", () => {
-    const { container } = render(<BlockSignup02 />);
+    expect(render(<BlockSignup02 />).container.querySelector("input[name=terms]")).toBeNull();
+    const { container } = render(<BlockSignup02 terms={<>I agree to the <a className="oc-link" href="/terms">terms</a></>} />);
     expect(container.firstElementChild!.className).toBe("oc-block-authduo oc-block-authduo--reverse");
     expect(container.querySelector("input[name=terms]")).not.toBeNull();
     expect(container.querySelectorAll(".oc-field")).toHaveLength(3);
@@ -131,7 +142,8 @@ describe("0.17.0 auth page blocks", () => {
 
   it("otp-01 / otp-02: code input with length, description and muted panel", () => {
     const onComplete = vi.fn();
-    const { container } = render(<BlockOtp01 length={4} onComplete={onComplete} />);
+    expect(render(<BlockOtp01 />).container.querySelector(".oc-field-description")).toBeNull();
+    const { container } = render(<BlockOtp01 length={4} onComplete={onComplete} description="Enter the 6-digit code we sent to name@company1.example." />);
     const input = container.querySelector("input.oc-otp")! as HTMLInputElement;
     expect(input.maxLength).toBe(4);
     expect(container.querySelector(".oc-field-description")!.textContent).toContain("name@company1.example");
@@ -149,7 +161,7 @@ describe("0.17.0 auth page blocks", () => {
     fireEvent.change(container.querySelector("input[name=email]")!, { target: { value: "info@company1.example" } });
     fireEvent.submit(container.querySelector("form")!);
     expect(onSubmit).toHaveBeenCalledWith({ email: "info@company1.example" });
-    const { container: r } = render(<BlockResetPassword />);
+    const { container: r } = render(<BlockResetPassword footer={<a href="/login">Back to sign in</a>} />);
     expect(r.querySelectorAll(".oc-input-reveal")).toHaveLength(2);
     expect(r.querySelector(".oc-block-authcard-hint")!.textContent).toContain("8 characters");
     expect(r.querySelector(".oc-block-authcard-foot a")!.textContent).toBe("Back to sign in");

@@ -50,7 +50,7 @@
 <oc-code lang="tsx">import { BlockSignup01 } from "@birdycom/omniaui-react";
 
 // Full name, e-mail, password and confirm field come with the block; onSubmit gets { name, email, password, confirm, terms }
-&lt;BlockSignup01 headingLevel={2}
+&lt;BlockSignup01 headingLevel={2} emailPlaceholder="name@company1.example" namePlaceholder="Contact 1"
   action="/register"
   footer={&lt;&gt;Already have an account? &lt;a href="/login"&gt;Sign in&lt;/a&gt;&lt;/&gt;}
   onSubmit={(values) =&gt; register(values)}
@@ -67,7 +67,7 @@ function submit(event: SubmitEvent) {
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcBlockSignup01 :heading-level="2" action="/register" :footer-link="{ label: 'Sign in', href: '/login' }" @submit="submit" /&gt;
+  &lt;OcBlockSignup01 :heading-level="2" email-placeholder="name@company1.example" name-placeholder="Contact 1" action="/register" footer="Already have an account?" :footer-link="{ label: 'Sign in', href: '/login' }" @submit="submit" /&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::block.signup-01 heading-level="2" :form="['action' =&gt; '/register']"&gt;
     &lt;x-slot:fields&gt;
@@ -174,9 +174,9 @@ class Register extends Component
 </div>
 <oc-code lang="tsx">import { BlockSignup02 } from "@birdycom/omniaui-react";
 
-&lt;BlockSignup02 headingLevel={2}
+&lt;BlockSignup02 headingLevel={2} emailPlaceholder="name@company1.example" namePlaceholder="Contact 1"
   action="/register"
-  panel={{ quote: "“Setup took ten minutes and the whole team was on board by lunch.”", quoteAuthor: "Customer 3, product manager" }}
+  panel={{ logo: "Company 1", logoHref: "/", quote: "“Setup took ten minutes and the whole team was on board by lunch.”", quoteAuthor: "Customer 3, product manager" }}
   terms={&lt;&gt;I agree to the &lt;a className="oc-link" href="/terms"&gt;terms&lt;/a&gt;&lt;/&gt;}
   footer={&lt;&gt;Already registered? &lt;a href="/login"&gt;Sign in&lt;/a&gt;&lt;/&gt;}
   onSubmit={(values) =&gt; register(values)}
@@ -193,10 +193,10 @@ function submit(event: SubmitEvent) {
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcBlockSignup02 :heading-level="2" action="/register"
-    :panel="{ quote: '“Setup took ten minutes and the whole team was on board by lunch.”', quoteAuthor: 'Customer 3, product manager' }"
+  &lt;OcBlockSignup02 :heading-level="2" email-placeholder="name@company1.example" name-placeholder="Contact 1" action="/register"
+    :panel="{ logo: 'Company 1', logoHref: '/', quote: '“Setup took ten minutes and the whole team was on board by lunch.”', quoteAuthor: 'Customer 3, product manager' }"
     terms="I agree to the" :terms-link="{ label: 'terms', href: '/terms' }"
-    :footer-link="{ label: 'Sign in', href: '/login' }"
+    footer="Already registered?" :footer-link="{ label: 'Sign in', href: '/login' }"
     @submit="submit" /&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::block.signup-02 heading-level="2" :form="['action' =&gt; '/register']"&gt;
@@ -322,6 +322,8 @@ class RegisterSplit extends Component
             <thead><tr><th class="w-perc-1/3">Class / attribute</th><th>Description</th></tr></thead>
             <tbody>
               <tr><td><code>.oc-block-authpage</code></td><td>Page wrapper that centers one card. Modifier: --plain (page background instead of muted)</td></tr>
+              <tr><td><code>.oc-block-authpage--full</code> <span class="oc-badge-version">v0.18.0</span></td><td>A real sign-in page: the full viewport height (100dvh) without the frame, so the background does not run on under the box. Also <code>.oc-block-authduo--full</code> and <code>.oc-block-authmin--full</code>. React and Vue: <code>fullPage</code>; Blade and Livewire: <code>:full-page="true"</code>.</td></tr>
+              <tr><td><code>noValidate</code>, password texts <span class="oc-badge-version">v0.18.0</span></td><td><code>noValidate</code> (Blade <code>:no-validate="true"</code>) puts <code>novalidate</code> on the form: the browser shows no messages of its own, your validation does. <code>showPasswordLabel</code>, <code>hidePasswordLabel</code> and <code>togglePasswordLabel</code> (Blade <code>show-label</code>, <code>hide-label</code>, <code>toggle-label</code>) set the password button; the field labels are props too. Without props a block shows no footer, legal line, links, quote, logo or placeholder: pass them yourself, as the code tabs above do.</td></tr>
               <tr><td><code>.oc-block-authcard</code></td><td>Card column. Modifiers: --flat (no card chrome), --wide</td></tr>
               <tr><td><code>.oc-block-authcard-logo</code></td><td>Icon tile above the title</td></tr>
               <tr><td><code>.oc-block-authcard-head / -title / -text</code></td><td>Centered heading block, title and description</td></tr>

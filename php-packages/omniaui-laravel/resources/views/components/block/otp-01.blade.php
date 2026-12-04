@@ -18,14 +18,17 @@
      Blade: <x-oc::block.otp-01> - attributes merge onto the root element.
      Blade slots (each falls back to the snippet content when empty): title, text, fields, footer, default.
      The default slot replaces the whole content; each named slot replaces one region (a plain string works too).
+     Props (0.18.0, optional): fullPage (fills the viewport without the frame), noValidate (novalidate on the form), the field
+       labels and placeholders, showLabel / hideLabel / toggleLabel (password button); footer, legal, links and quotes only
+       when you pass them (no demo content).
      Props (0.17.0, optional): form (array of attributes merged onto the <form>, e.g. ['wire:submit' => 'login']; it can override action / method; with it a non-GET form gets @csrf); heading-level (1 default; 2 renders the title as an h2 with the same look).
 --}}
-@props(['form' => null, 'headingLevel' => 1, 'title' => null, 'text' => null, 'fields' => null, 'footer' => null])
+@props(['form' => null, 'headingLevel' => 1, 'title' => null, 'text' => null, 'fields' => null, 'footer' => null, 'fullPage' => false, 'noValidate' => false, 'codeLabel' => 'Verification code', 'description' => null])
 @php
-    $ocForm = (new \Illuminate\View\ComponentAttributeBag(is_array($form) ? $form : []))->merge(['class' => 'oc-block-authcard', 'action' => '#', 'method' => 'post']);
+    $ocForm = (new \Illuminate\View\ComponentAttributeBag(is_array($form) ? $form : []))->merge(['class' => 'oc-block-authcard', 'action' => '#', 'method' => 'post'] + ($noValidate ? ['novalidate' => true] : []));
     $ocHeading = (int) $headingLevel === 2 ? 'h2' : 'h1';
 @endphp
-<div {{ $attributes->merge(['class' => 'oc-block-authpage oc-block-authpage--plain']) }}>
+<div {{ $attributes->merge(['class' => 'oc-block-authpage oc-block-authpage--plain'.($fullPage ? ' oc-block-authpage--full' : '')]) }}>
     @if (! $slot->isEmpty())
         {{ $slot }}
     @else
@@ -53,20 +56,16 @@
             {{ $fields }}
         @else
       <div class="oc-field">
-        <label class="oc-field-label" for="oc-otp01-code">Verification code</label>
+        <label class="oc-field-label" for="oc-otp01-code">{{ $codeLabel }}</label>
         <input class="oc-otp" id="oc-otp01-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6">
-        <p class="oc-field-description">Enter the 6-digit code we sent to name@company1.example.</p>
+        @if ($description)<p class="oc-field-description">{{ $description }}</p>@endif
       </div>
       <button class="oc-btn oc-block-authcard-submit" type="submit">Verify</button>
         @endif
     </div>
-    <p class="oc-block-authcard-foot">
-        @if (isset($footer) && trim((string) $footer) !== '')
-            {{ $footer }}
-        @else
-        Didn't receive the code? <a href="#">Resend</a>
-        @endif
-    </p>
+    @if (isset($footer) && trim((string) $footer) !== '')
+        <p class="oc-block-authcard-foot">{{ $footer }}</p>
+    @endif
   </form>
     @endif
 </div>

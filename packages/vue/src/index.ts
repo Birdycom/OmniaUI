@@ -724,6 +724,7 @@ export type { SidebarContext } from './composables/useSidebar'
 export { badgeStatuses } from './badgeStatus'
 export type { BadgeStatus, BadgeStatusTone } from './badgeStatus'
 export { encodeBarcode, guessFormat } from '../../ui/src/barcode.js'
+export { initAppShells } from '../../ui/src/app-shell.js'
 
 /** Every component and block by name, e.g. { OcButton, OcBlockHero, ... }. */
 export const components: Record<string, Component> = {

@@ -13,7 +13,7 @@ export interface AuthBlockPanel {
   tone?: "image" | "muted" | "photo";
   /** Photo url for tone "photo" (`--oc-authduo-photo`). */
   photo?: string;
-  /** Brand link content; default the layers icon + "Company 1". */
+  /** Brand link content (0.18.0: no default; without it and without `logoHref` the panel shows no brand link). */
   logo?: ReactNode;
   logoHref?: string;
   quote?: ReactNode;
@@ -53,6 +53,15 @@ export interface AuthBlockBaseProps extends Omit<HTMLAttributes<HTMLDivElement>,
   method?: string;
   /** Wider card (`.oc-block-authcard--wide`). */
   wide?: boolean;
+  /** 0.18.0: a real sign-in page: fills the viewport (100dvh) without the frame (`--full` on the root). */
+  fullPage?: boolean;
+  /** 0.18.0: `novalidate` on the form: the browser shows no messages of its own (required, type=email), your
+   *  validation does. */
+  noValidate?: boolean;
+  /** 0.18.0: texts of the show / hide button of the password fields (default "Show", "Hide", "Toggle password visibility"). */
+  showPasswordLabel?: string;
+  hidePasswordLabel?: string;
+  togglePasswordLabel?: string;
 }
 
 export const AUTH_LOGO_ICON = "mdi:layers-outline";
@@ -87,6 +96,11 @@ export const AuthBlockFrame = forwardRef<HTMLDivElement, FrameProps>(function Au
     action = "#",
     method = "post",
     wide,
+    fullPage,
+    noValidate,
+    showPasswordLabel: _show,
+    hidePasswordLabel: _hide,
+    togglePasswordLabel: _toggle,
     onFormSubmit,
     className,
     children,
@@ -110,6 +124,7 @@ export const AuthBlockFrame = forwardRef<HTMLDivElement, FrameProps>(function Au
       className={cx("oc-block-authcard", layout !== "card" && "oc-block-authcard--flat", wide && "oc-block-authcard--wide")}
       action={action}
       method={method}
+      noValidate={noValidate || undefined}
       onSubmit={onFormSubmit}
     >
       {tile != null && <span className="oc-block-authcard-logo">{webiconNode(tile)}</span>}
@@ -137,15 +152,17 @@ export const AuthBlockFrame = forwardRef<HTMLDivElement, FrameProps>(function Au
     const p = { ...defaultPanel, ...panel };
     const tone = p.tone ?? "image";
     return (
-      <div ref={ref} className={cx("oc-block-authduo", reverse && "oc-block-authduo--reverse", className)} {...rest}>
+      <div ref={ref} className={cx("oc-block-authduo", reverse && "oc-block-authduo--reverse", fullPage && "oc-block-authduo--full", className)} {...rest}>
         <div className="oc-block-authduo-grid">
           <aside
             className={cx("oc-block-authduo-panel", `oc-block-authduo-panel--${tone}`)}
             style={tone === "photo" && p.photo ? ({ "--oc-authduo-photo": `url('${p.photo}')` } as CSSProperties) : undefined}
           >
-            <a className="oc-block-authduo-logo" href={p.logoHref ?? "#"}>
-              {p.logo ?? <>{webiconNode(AUTH_LOGO_ICON)} Company 1</>}
-            </a>
+            {(p.logo != null || p.logoHref != null) && (
+              <a className="oc-block-authduo-logo" href={p.logoHref ?? "/"}>
+                {p.logo ?? webiconNode(AUTH_LOGO_ICON)}
+              </a>
+            )}
             {p.quote != null && (
               <blockquote className="oc-block-authduo-quote">
                 <p>{p.quote}</p>
@@ -159,10 +176,10 @@ export const AuthBlockFrame = forwardRef<HTMLDivElement, FrameProps>(function Au
     );
   }
   if (layout === "minimal") {
-    return <div ref={ref} className={cx("oc-block-authmin", className)} {...rest}>{form}</div>;
+    return <div ref={ref} className={cx("oc-block-authmin", fullPage && "oc-block-authmin--full", className)} {...rest}>{form}</div>;
   }
   return (
-    <div ref={ref} className={cx("oc-block-authpage", !muted && "oc-block-authpage--plain", className)} {...rest}>
+    <div ref={ref} className={cx("oc-block-authpage", !muted && "oc-block-authpage--plain", fullPage && "oc-block-authpage--full", className)} {...rest}>
       {form}
     </div>
   );

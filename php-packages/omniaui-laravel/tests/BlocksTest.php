@@ -147,8 +147,33 @@ class BlocksTest extends TestCase
         );
         $strip = fn (string $html): string => preg_replace('/\s+/', '', $icons($html));
 
-        $this->assertSame($strip($snippet), $strip(Blade::render("<x-oc::block.{$name} />")));
+        // app-shell 0.18.0: the component carries the close script (link / Escape) inline; the snippet loads oc-app-shell.js
+        $rendered = Blade::render(self::SNIPPET_CALLS[$name] ?? "<x-oc::block.{$name} />");
+        if ($name === 'app-shell') {
+            $rendered = preg_replace('/<script>.*?<\/script>/s', '', $rendered);
+        }
+        // 0.18.0: the password buttons carry their show / hide texts (props); entities compare decoded (quotes from props)
+        $rendered = str_replace(' data-show="Show" data-hide="Hide"', '', $rendered);
+        $decode = fn (string $html): string => html_entity_decode($html, ENT_QUOTES | ENT_HTML5);
+
+        $this->assertSame($decode($strip($snippet)), $decode($strip($rendered)));
     }
+
+    /**
+     * 0.18.0: the auth blocks show no demo content of their own (footer and legal lines, links to "#", placeholders, quotes,
+     * social buttons). The snippet is that block with the demo content passed in, so the comparison passes it the same way.
+     */
+    private const SNIPPET_CALLS = [
+        'login-01' => '<x-oc::block.login-01 email-placeholder="name@company1.example"><x-slot:footer>Don\'t have an account? <a href="#">Sign up</a></x-slot:footer></x-oc::block.login-01>',
+        'login-02' => '<x-oc::block.login-02 email-placeholder="name@company1.example" forgot-href="#" logo="Company 1" logo-href="#" quote="“This workspace saved me hours of admin every week.”" quote-author="Customer 1, operations lead"><x-slot:footer>No account yet? <a href="#">Create one</a></x-slot:footer></x-oc::block.login-02>',
+        'login-03' => '<x-oc::block.login-03 email-placeholder="name@company1.example"><x-slot:social><button class="oc-btn oc-btn--outline" type="button">Apple</button><button class="oc-btn oc-btn--outline" type="button">Google</button></x-slot:social><x-slot:footer>Don\'t have an account? <a href="#">Sign up</a></x-slot:footer><x-slot:legal>By clicking continue, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</x-slot:legal></x-oc::block.login-03>',
+        'signup-01' => '<x-oc::block.signup-01 email-placeholder="name@company1.example" name-placeholder="Contact 1"><x-slot:footer>Already have an account? <a href="#">Sign in</a></x-slot:footer></x-oc::block.signup-01>',
+        'signup-02' => '<x-oc::block.signup-02 email-placeholder="name@company1.example" name-placeholder="Contact 1" terms-href="#" logo="Company 1" logo-href="#" quote="“Setup took ten minutes and the whole team was on board by lunch.”" quote-author="Customer 3, product manager"><x-slot:footer>Already registered? <a href="#">Sign in</a></x-slot:footer></x-oc::block.signup-02>',
+        'otp-01' => '<x-oc::block.otp-01 description="Enter the 6-digit code we sent to name@company1.example."><x-slot:footer>Didn\'t receive the code? <a href="#">Resend</a></x-slot:footer></x-oc::block.otp-01>',
+        'otp-02' => '<x-oc::block.otp-02 description="Enter the 6-digit code we sent to your authenticator app." logo="Company 1" logo-href="#" quote="“Two-step verification keeps our client data where it belongs.”" quote-author="Security team"><x-slot:footer>Lost your device? <a href="#">Use a recovery code</a></x-slot:footer></x-oc::block.otp-02>',
+        'forgot-password' => '<x-oc::block.forgot-password email-placeholder="name@company1.example"><x-slot:footer><a href="#">Back to sign in</a></x-slot:footer></x-oc::block.forgot-password>',
+        'reset-password' => '<x-oc::block.reset-password><x-slot:footer><a href="#">Back to sign in</a></x-slot:footer></x-oc::block.reset-password>',
+    ];
 
     public static function snippetBlocks(): array
     {

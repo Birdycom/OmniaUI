@@ -17,14 +17,17 @@
      Blade: <x-oc::block.login-02> - attributes merge onto the root element.
      Blade slots (each falls back to the snippet content when empty): panel, title, text, fields, footer, default.
      The default slot replaces the whole content; each named slot replaces one region (a plain string works too).
+     Props (0.18.0, optional): fullPage (fills the viewport without the frame), noValidate (novalidate on the form), the field
+       labels and placeholders, showLabel / hideLabel / toggleLabel (password button); footer, legal, links and quotes only
+       when you pass them (no demo content).
      Props (0.17.0, optional): form (array of attributes merged onto the <form>, e.g. ['wire:submit' => 'login']; it can override action / method; with it a non-GET form gets @csrf); heading-level (1 default; 2 renders the title as an h2 with the same look).
 --}}
-@props(['form' => null, 'headingLevel' => 1, 'panel' => null, 'title' => null, 'text' => null, 'fields' => null, 'footer' => null])
+@props(['form' => null, 'headingLevel' => 1, 'panel' => null, 'title' => null, 'text' => null, 'fields' => null, 'footer' => null, 'fullPage' => false, 'noValidate' => false, 'emailLabel' => 'E-mail', 'passwordLabel' => 'Password', 'emailPlaceholder' => null, 'showLabel' => 'Show', 'hideLabel' => 'Hide', 'toggleLabel' => 'Toggle password visibility', 'rememberLabel' => 'Remember me', 'forgotHref' => null, 'forgotLabel' => 'Forgot password?', 'logo' => null, 'logoHref' => null, 'quote' => null, 'quoteAuthor' => null])
 @php
-    $ocForm = (new \Illuminate\View\ComponentAttributeBag(is_array($form) ? $form : []))->merge(['class' => 'oc-block-authcard oc-block-authcard--flat', 'action' => '#', 'method' => 'post']);
+    $ocForm = (new \Illuminate\View\ComponentAttributeBag(is_array($form) ? $form : []))->merge(['class' => 'oc-block-authcard oc-block-authcard--flat', 'action' => '#', 'method' => 'post'] + ($noValidate ? ['novalidate' => true] : []));
     $ocHeading = (int) $headingLevel === 2 ? 'h2' : 'h1';
 @endphp
-<div {{ $attributes->merge(['class' => 'oc-block-authduo']) }}>
+<div {{ $attributes->merge(['class' => 'oc-block-authduo'.($fullPage ? ' oc-block-authduo--full' : '')]) }}>
     @if (! $slot->isEmpty())
         {{ $slot }}
     @else
@@ -33,11 +36,8 @@
         {{ $panel }}
     @else
     <aside class="oc-block-authduo-panel oc-block-authduo-panel--image">
-      <a class="oc-block-authduo-logo" href="#"><svg data-icon="mdi:layers-outline" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 18.54l7.37-5.74L21 14.07l-9 7l-9-7l1.62-1.26zM12 16L3 9l9-7l9 7zm0-11.47L6.26 9L12 13.47L17.74 9z"/></svg> Company 1</a>
-      <blockquote class="oc-block-authduo-quote">
-        <p>&ldquo;This workspace saved me hours of admin every week.&rdquo;</p>
-        <footer>Customer 1, operations lead</footer>
-      </blockquote>
+      @if ($logo || $logoHref)<a class="oc-block-authduo-logo" href="{{ $logoHref ?? '/' }}"><svg data-icon="mdi:layers-outline" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 18.54l7.37-5.74L21 14.07l-9 7l-9-7l1.62-1.26zM12 16L3 9l9-7l9 7zm0-11.47L6.26 9L12 13.47L17.74 9z"/></svg> {{ $logo }}</a>@endif
+      @if ($quote)<blockquote class="oc-block-authduo-quote"><p>{{ $quote }}</p>@if ($quoteAuthor)<footer>{{ $quoteAuthor }}</footer>@endif</blockquote>@endif
     </aside>
     @endif
     <div class="oc-block-authduo-form">
@@ -64,30 +64,26 @@
                 {{ $fields }}
             @else
           <div class="oc-field">
-            <label class="oc-field-label" for="oc-login02-email">E-mail</label>
-            <input class="oc-input" id="oc-login02-email" name="email" type="email" autocomplete="username" required placeholder="name@company1.example">
+            <label class="oc-field-label" for="oc-login02-email">{{ $emailLabel }}</label>
+            <input class="oc-input" id="oc-login02-email" name="email" type="email" autocomplete="username" required @if ($emailPlaceholder) placeholder="{{ $emailPlaceholder }}"@endif>
           </div>
           <div class="oc-field">
-            <label class="oc-field-label" for="oc-login02-password">Password</label>
+            <label class="oc-field-label" for="oc-login02-password">{{ $passwordLabel }}</label>
             <div class="oc-input-reveal">
               <input class="oc-input" id="oc-login02-password" name="oc-login02-password" type="password" autocomplete="current-password" required>
-              <button class="oc-input-reveal-button" type="button" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+              <button class="oc-input-reveal-button" type="button" aria-pressed="false" aria-label="{{ $toggleLabel }}" data-show="{{ $showLabel }}" data-hide="{{ $hideLabel }}">{{ $showLabel }}</button>
             </div>
           </div>
           <div class="oc-block-authcard-row">
-            <label><input class="oc-checkbox" type="checkbox" name="remember"> Remember me</label>
-            <a class="oc-link" href="#">Forgot password?</a>
+            <label><input class="oc-checkbox" type="checkbox" name="remember"> {{ $rememberLabel }}</label>
+            @if ($forgotHref)<a class="oc-link" href="{{ $forgotHref }}">{{ $forgotLabel }}</a>@endif
           </div>
           <button class="oc-btn oc-block-authcard-submit" type="submit">Sign in</button>
             @endif
         </div>
-        <p class="oc-block-authcard-foot">
-            @if (isset($footer) && trim((string) $footer) !== '')
-                {{ $footer }}
-            @else
-            No account yet? <a href="#">Create one</a>
-            @endif
-        </p>
+        @if (isset($footer) && trim((string) $footer) !== '')
+            <p class="oc-block-authcard-foot">{{ $footer }}</p>
+        @endif
       </form>
     </div>
   </div>

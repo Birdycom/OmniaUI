@@ -9,12 +9,15 @@
        .oc-block-shell-content: Scrolling page content (the only scroll container)
        .oc-block-shell-menu-button: Shown below 48rem to open the sidebar sheet
      Slots: sidebar, header bar (see App header), breadcrumbs, content (default)
-     Blade: <x-oc::block.app-shell> - attributes merge onto the root element; props: height => null, toggleId => oc-shell-toggle.
+     Blade: <x-oc::block.app-shell> - attributes merge onto the root element; props: height => null, toggleId => oc-shell-toggle,
+       toggleLabel => Toggle sidebar (0.18.0: accessible name of the hidden checkbox; also the fallback header button).
+     0.18.0: below 48rem (or in a narrow shell) a link in the open sidebar and Escape close it: the script at the end
+       (the same code as @birdycom/omniaui/app-shell.js, once per page).
      Blade slots (each falls back to the snippet content when empty): sidebar, header, breadcrumbs, default.
 --}}
-@props(['height' => null, 'toggleId' => 'oc-shell-toggle', 'sidebar' => null, 'header' => null, 'breadcrumbs' => null])
+@props(['height' => null, 'toggleId' => 'oc-shell-toggle', 'toggleLabel' => 'Toggle sidebar', 'sidebar' => null, 'header' => null, 'breadcrumbs' => null])
 <div {{ $attributes->merge(['class' => 'oc-block-shell', 'style' => $height ? '--oc-block-shell-height: '.$height : null]) }}>
-  <input class="oc-block-shell-toggle" type="checkbox" id="{{ $toggleId }}" aria-label="Collapse sidebar">
+  <input class="oc-block-shell-toggle" type="checkbox" id="{{ $toggleId }}" aria-label="{{ $toggleLabel }}">
   @if (isset($sidebar) && trim((string) $sidebar) !== '')
       {{ $sidebar }}
   @else
@@ -63,7 +66,7 @@
         {{ $header }}
     @else
     <header class="oc-block-appbar">
-      <label class="oc-btn oc-btn--ghost oc-btn--icon oc-tooltip oc-tooltip--bottom" for="{{ $toggleId }}" data-tooltip="Toggle sidebar"><svg data-icon="mdi:menu" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span class="oc-visually-hidden">Toggle sidebar</span></label>
+      <label class="oc-btn oc-btn--ghost oc-btn--icon oc-tooltip oc-tooltip--bottom" for="{{ $toggleId }}" data-tooltip="{{ $toggleLabel }}"><svg data-icon="mdi:menu" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span class="oc-visually-hidden">{{ $toggleLabel }}</span></label>
       <nav class="oc-block-appbar-nav" aria-label="Module navigation">
         <ul class="oc-navmenu">
           <li><a class="oc-navmenu-link" href="#" aria-current="page">Contacts</a></li>
@@ -104,3 +107,62 @@
     </main>
   </div>
 </div>
+@once
+    <script>
+      (() => {
+      // <oc-app-shell-core>
+      const OC_SHELL_SMALL = "(max-width: 47.99rem)";
+      const OC_SHELL_NARROW_REM = 44;
+
+      /** True when the open sidebar of this shell lies over the page (small screen or narrow shell), not folded to icons. */
+      function ocShellIsOverlay(shell) {
+        if (typeof window.matchMedia === "function" && window.matchMedia(OC_SHELL_SMALL).matches) return true;
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+        return shell.getBoundingClientRect().width <= OC_SHELL_NARROW_REM * rem;
+      }
+
+      /** Uncheck the toggle (a change event keeps a Vue v-model or Livewire binding in step) and return the focus to it. */
+      function ocShellClose(toggle, focus) {
+        toggle.checked = false;
+        toggle.dispatchEvent(new Event("change", { bubbles: true }));
+        if (focus) toggle.focus({ preventScroll: true });
+      }
+
+      function ocShellOpenToggle(shell) {
+        const toggle = shell.querySelector(":scope > .oc-block-shell-toggle");
+        return toggle && toggle.checked && ocShellIsOverlay(shell) ? toggle : null;
+      }
+
+      /** An open popover or dialog (an older browser without :popover-open only checks dialogs). */
+      function ocShellLayerOpen() {
+        try {
+          return !!document.querySelector(":popover-open, dialog[open]");
+        } catch {
+          return !!document.querySelector("dialog[open]");
+        }
+      }
+
+      function ocShellListen() {
+        if (window.__ocAppShell) return;
+        window.__ocAppShell = true;
+        // A link in the overlay sidebar: close it (the visit itself goes on; a <summary> or button does not close it).
+        document.addEventListener("click", (event) => {
+          const link = event.target.closest?.(".oc-block-shell > .oc-sidebar a[href]");
+          const toggle = link && ocShellOpenToggle(link.closest(".oc-block-shell"));
+          if (toggle) ocShellClose(toggle, false);
+        });
+        // Escape closes the overlay sidebar, unless an open popover or dialog takes that Escape first.
+        document.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape" || event.defaultPrevented) return;
+          if (ocShellLayerOpen()) return;
+          for (const shell of document.querySelectorAll(".oc-block-shell")) {
+            const toggle = ocShellOpenToggle(shell);
+            if (toggle) { ocShellClose(toggle, true); event.preventDefault(); }
+          }
+        });
+      }
+      // </oc-app-shell-core>
+      ocShellListen();
+      })();
+    </script>
+@endonce

@@ -44,7 +44,10 @@ describe('0.17.0 auth page blocks', () => {
     expect(w.find('.oc-block-authcard-title').text()).toBe('Login to your account')
     expect(w.find('.oc-input-reveal input[name=password]').exists()).toBe(true)
     expect(w.find('.oc-block-authcard-row').exists()).toBe(false)
-    expect(w.find('.oc-block-authcard-foot').text()).toBe("Don't have an account? Sign up")
+    // 0.18.0: no demo footer ("Sign up" to "#") without the prop
+    expect(w.find('.oc-block-authcard-foot').exists()).toBe(false)
+    const w2 = mount(OcBlockLogin01, { props: { footer: "Don't have an account?", footerLink: { label: 'Sign up', href: '/register' } } })
+    expect(w2.find('.oc-block-authcard-foot').text()).toBe("Don't have an account? Sign up")
   })
 
   it('login-01: props win, submit is emitted, footer slot replaces the line', () => {
@@ -57,8 +60,11 @@ describe('0.17.0 auth page blocks', () => {
   })
 
   it('login-02: split with quote panel, remember me and forgot link', () => {
-    const w = mount(OcBlockLogin02)
+    const bare = mount(OcBlockLogin02)
+    expect(bare.find('.oc-block-authduo-quote').exists() || bare.find('.oc-block-authduo-logo').exists() || bare.find('.oc-block-authcard-row a').exists()).toBe(false)
+    const w = mount(OcBlockLogin02, { props: { panel: { quote: 'Quote 1', quoteAuthor: 'Customer 1, operations lead', logo: 'Company 1' }, forgot: { label: 'Forgot password?', href: '/forgot-password' } } })
     expect(w.classes()).toEqual(['oc-block-authduo'])
+    expect(w.find('.oc-block-authduo-logo').text()).toContain('Company 1')
     expect(w.find('.oc-block-authduo-panel--image .oc-block-authduo-quote footer').text()).toBe('Customer 1, operations lead')
     expect(w.find('form').classes()).toEqual(['oc-block-authcard', 'oc-block-authcard--flat'])
     expect(w.find('.oc-block-authcard-logo').exists()).toBe(false)
@@ -66,8 +72,8 @@ describe('0.17.0 auth page blocks', () => {
     expect(w.find('.oc-block-authcard-row a').text()).toBe('Forgot password?')
   })
 
-  it('login-02: reverse + social + photo panel keeps the default quote', async () => {
-    const w = mount(OcBlockLogin02, { props: { reverse: true, social: ['Apple', 'Google', 'Meta'], dividerLabel: 'Or continue with e-mail', panel: { tone: 'photo', photo: '/img/a.webp' } } })
+  it('login-02: reverse + social + photo panel with a quote', async () => {
+    const w = mount(OcBlockLogin02, { props: { reverse: true, social: ['Apple', 'Google', 'Meta'], dividerLabel: 'Or continue with e-mail', panel: { tone: 'photo', photo: '/img/a.webp', quote: 'Quote 1' } } })
     expect(w.classes()).toEqual(['oc-block-authduo', 'oc-block-authduo--reverse'])
     const aside = w.find('aside')
     expect(aside.classes()).toContain('oc-block-authduo-panel--photo')
@@ -79,7 +85,9 @@ describe('0.17.0 auth page blocks', () => {
   })
 
   it('login-03: muted page, social buttons, divider and legal line with links', () => {
-    const w = mount(OcBlockLogin03)
+    const bare = mount(OcBlockLogin03)
+    expect(bare.find('.oc-block-authsocial').exists() || bare.find('.oc-block-authcard-legal').exists()).toBe(false)
+    const w = mount(OcBlockLogin03, { props: { social: ['Apple', 'Google'], legal: 'By clicking continue, you agree to our', legalLinks: [{ label: 'Terms of Service', href: '/terms' }, { label: 'Privacy Policy', href: '/privacy' }] } })
     expect(w.classes()).toEqual(['oc-block-authpage'])
     expect(w.find('.oc-block-authsocial + .oc-separator-text').text()).toBe('Or continue with')
     expect(w.find('.oc-block-authcard-legal').text()).toBe('By clicking continue, you agree to our Terms of Service and Privacy Policy.')
@@ -99,7 +107,8 @@ describe('0.17.0 auth page blocks', () => {
     expect(s1.findAll('.oc-field')).toHaveLength(4)
     expect(s1.find('input[name=password_confirmation]').exists()).toBe(true)
     expect(s1.find('.oc-block-authcard-hint').text()).toBe('Must be at least 8 characters long.')
-    const s2 = mount(OcBlockSignup02)
+    expect(mount(OcBlockSignup02).find('input[name=terms]').exists()).toBe(false)
+    const s2 = mount(OcBlockSignup02, { props: { terms: 'I agree to the', termsLink: { label: 'terms', href: '/terms' } } })
     expect(s2.classes()).toEqual(['oc-block-authduo', 'oc-block-authduo--reverse'])
     expect(s2.find('input[name=terms]').exists()).toBe(true)
     expect(s2.find('label a.oc-link').text()).toBe('terms')
@@ -111,7 +120,8 @@ describe('0.17.0 auth page blocks', () => {
   })
 
   it('otp-01 / otp-02: code input, v-model:code and complete', async () => {
-    const w = mount(OcBlockOtp01, { props: { length: 4 } })
+    expect(mount(OcBlockOtp01).find('.oc-field-description').exists()).toBe(false)
+    const w = mount(OcBlockOtp01, { props: { length: 4, description: 'Enter the 6-digit code we sent to name@company1.example.' } })
     const input = w.find('input.oc-otp')
     expect(input.attributes('maxlength')).toBe('4')
     expect(w.find('.oc-field-description').text()).toContain('name@company1.example')
@@ -124,7 +134,8 @@ describe('0.17.0 auth page blocks', () => {
   })
 
   it('forgot and reset password; default slot replaces the fields', () => {
-    const f = mount(OcBlockForgotPassword)
+    expect(mount(OcBlockForgotPassword).find('.oc-block-authcard-foot').exists()).toBe(false)
+    const f = mount(OcBlockForgotPassword, { props: { footerLink: { label: 'Back to sign in', href: '/login' } } })
     expect(f.find('.oc-block-authcard-submit').text()).toBe('Send reset link')
     expect(f.find('.oc-block-authcard-foot').text()).toBe('Back to sign in')
     const r = mount(OcBlockResetPassword)

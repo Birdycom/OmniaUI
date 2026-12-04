@@ -16,14 +16,11 @@ const props = withDefaults(defineProps<AuthLoginProps>(), {
   text: 'Sign in to your workspace',
   password: true,
   rememberLabel: 'Remember me',
-  forgot: () => ({ label: 'Forgot password?', href: '#' }),
   submitLabel: 'Sign in',
-  footer: 'No account yet?',
-  footerLink: () => ({ label: 'Create one', href: '#' }),
 })
 const emit = defineEmits<{ submit: [event: SubmitEvent]; social: [index: number] }>()
 /** The brand panel of the snippet; the `panel` prop merges over it. */
-const defaultPanel: AuthBlockPanel = { tone: 'image', quote: '\u201cThis workspace saved me hours of admin every week.\u201d', quoteAuthor: 'Customer 1, operations lead' }
+const defaultPanel: AuthBlockPanel = { tone: 'image' }
 </script>
 
 <template>

@@ -71,8 +71,8 @@
 .oc-chart-line__path--dashed { stroke-dasharray: 5 4; }
 
 /* ---- Hover columns: one per x value; the column is the hit area, the dots and tip live inside ---- */
-/* The first and last hit columns reach half a column past the plot; clip them sideways (keeping room for the edge
-   dots) so a chart at full width never makes its parent scroll. */
+/* The first and last hit columns used to reach half a column past the plot (0.18.0: now they stop at its edge, see below);
+   the clip keeps room for the edge dots so a chart at full width never makes its parent scroll. */
 .oc-chart-line__cols { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; overflow-x: clip; overflow-clip-margin: 0.5rem; }
 .oc-chart-line__col {
   position: absolute;
@@ -83,11 +83,17 @@
   outline: 0;
   cursor: crosshair;
 }
+/* 0.18.0: the first and last column are half as wide and end at the plot edge, with their point (cursor line, dots,
+   tooltip anchor) on that edge. A full column reached half a column past the chart card (23px with weekly buckets) and
+   caught the pointer over a chart next to it, which then showed the tooltip of the wrong chart. */
+.oc-chart-line__col:first-child { --oc-chart-line-anchor: 0%; inline-size: calc(50% / (var(--n) - 1)); translate: 0 0; }
+.oc-chart-line__col:last-child { --oc-chart-line-anchor: 100%; inline-size: calc(50% / (var(--n) - 1)); translate: -100% 0; }
+.oc-chart-line__col:only-child { --oc-chart-line-anchor: 50%; inline-size: 100%; translate: 0 0; inset-inline-start: 0; }
 .oc-chart-line__col::before {
   content: "";
   position: absolute;
   inset-block: 0;
-  inset-inline-start: 50%;
+  inset-inline-start: var(--oc-chart-line-anchor, 50%);
   border-inline-start: 1px dashed var(--oc-chart-axis, var(--oc-muted-foreground));
   opacity: 0;
 }
@@ -97,7 +103,7 @@
   --oc-chart-color: var(--oc-chart-1);
   position: absolute;
   inset-block-end: var(--y);
-  inset-inline-start: 50%;
+  inset-inline-start: var(--oc-chart-line-anchor, 50%);
   inline-size: 0.6rem;
   block-size: 0.6rem;
   border: 2px solid var(--oc-card);
@@ -117,7 +123,7 @@
   position: absolute;
   z-index: 2;
   inset-block-start: 0.25rem;
-  inset-inline-start: 50%;
+  inset-inline-start: var(--oc-chart-line-anchor, 50%);
   display: grid;
   gap: 0.3rem;
   min-inline-size: 8.5rem;

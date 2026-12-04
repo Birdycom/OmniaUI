@@ -112,6 +112,8 @@ async function main() {
   await fs.copyFile(r("packages/ui/src/input-mask.js"), r("public/js/oc-input-mask.js"));
   await fs.copyFile(r("packages/ui/src/nav-overflow.js"), r("public/js/oc-nav-overflow.js"));
   await fs.copyFile(r("packages/ui/src/sidebar.js"), r("public/js/oc-sidebar.js"));
+  // 0.18.0: app shell block: a link in the overlay sidebar or Escape closes it.
+  await fs.copyFile(r("packages/ui/src/app-shell.js"), r("public/js/oc-app-shell.js"));
   // 0.18.0: sortable list (pointer drag + keyboard, [data-oc-sortable]).
   await fs.copyFile(r("packages/ui/src/sortable-list.js"), r("public/js/oc-sortable-list.js"));
   // 0.18.0: dropdown menu keyboard (WAI-ARIA menu button pattern on .oc-dropdown-menu).

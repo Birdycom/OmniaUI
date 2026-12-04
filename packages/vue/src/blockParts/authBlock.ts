@@ -13,7 +13,8 @@ export interface AuthBlockPanel {
   tone?: 'image' | 'muted' | 'photo'
   /** Photo url for tone "photo" (--oc-authduo-photo). */
   photo?: string
-  /** Brand name next to the logo icon (default "Company 1"); the `panel-logo` slot replaces icon + name. */
+  /** Brand name next to the logo icon (0.18.0: no default; without logo, logoHref or the `panel-logo` slot the panel shows no
+   *  brand link). The `panel-logo` slot replaces icon + name. */
   logo?: string
   logoHref?: string
   quote?: string
@@ -50,6 +51,14 @@ export interface AuthBlockBaseProps {
   action?: string
   method?: string
   wide?: boolean
+  /** 0.18.0: a real sign-in page: fills the viewport (100dvh) without the frame (`--full` on the root). */
+  fullPage?: boolean
+  /** 0.18.0: `novalidate` on the form: no browser messages of its own (required, type=email), your validation does. */
+  noValidate?: boolean
+  /** 0.18.0: texts of the show / hide button of the password fields (default "Show", "Hide", "Toggle password visibility"). */
+  showPasswordLabel?: string
+  hidePasswordLabel?: string
+  togglePasswordLabel?: string
 }
 
 export interface AuthLoginProps extends AuthBlockBaseProps {

@@ -6,6 +6,14 @@
    Map: rules taken from @birdycom/omniaui-blocks blocks.css, per section (parts/*.css are appended by the build).
    Colors: --oc-* theme tokens and Omnia palette tokens only. */
 
+/* 0.18.0: a centered Pro block (max width + auto side margins) fills its parent up to that max width, also as a child
+   of a grid or a flex column (auto margins alone size it to fit-content, so it did not shrink on a phone). */
+:where(.oc-block-masonry, .oc-block-services, .oc-block-services-head, .oc-block-watch) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
 /* From blocks.css - APPLICATION BLOCKS (v0.2.0) — composed sections for app UIs */
 
 .oc-block-kpi-icon svg { inline-size: 1.25em; block-size: 1.25em; }
@@ -33,6 +41,12 @@
 .oc-block-kpi-icon { font-size: 1.1rem; line-height: 1; color: var(--oc-muted-foreground); }
 
 .oc-block-kpi-value { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--oc-foreground); }
+/* 0.18.0: a big amount gets a smaller font in a narrow card instead of running past its edge; the last resort is an
+   ellipsis (the full value stays in the text). The card is a size container (it always sits in a grid cell). */
+.oc-block-kpi { container: oc-block-kpi / inline-size; min-inline-size: 0; contain-intrinsic-inline-size: auto 13rem; }
+.oc-block-kpi-value { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@container oc-block-kpi (max-width: 16rem) { .oc-block-kpi-value { font-size: 1.375rem; } }
+@container oc-block-kpi (max-width: 13rem) { .oc-block-kpi-value { font-size: 1.125rem; } }
 
 .oc-block-kpi-delta { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; font-weight: 600; color: var(--oc-muted-foreground); }
 

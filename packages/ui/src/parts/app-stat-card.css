@@ -37,8 +37,15 @@
 .oc-stat-card-icon svg { inline-size: 1.25rem; block-size: 1.25rem; }
 
 /* Text column: number on top, label below (ellipsis when too long). */
-.oc-stat-card-body { min-inline-size: 0; }
-.oc-stat-card-value { display: block; font-size: 1.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--oc-foreground); }
+/* 0.18.0: the body is a size container, so a big amount ("€ 1.234.568.098,33" in a 226px tile) gets a smaller font
+   instead of running past the tile edge; the last resort is an ellipsis (the full value stays in the text, so screen
+   readers and copy-paste get all of it). contain-intrinsic-inline-size keeps a sensible width when the card itself
+   sizes to its content (a flex row). */
+.oc-stat-card-body { flex: 1 1 auto; min-inline-size: 0; container: oc-stat-card / inline-size; contain-intrinsic-inline-size: auto 8rem; }
+.oc-stat-card-value { display: block; overflow: hidden; font-size: 1.5rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--oc-foreground); text-overflow: ellipsis; white-space: nowrap; }
+@container oc-stat-card (max-width: 16rem) { .oc-stat-card-value { font-size: 1.25rem; } }
+@container oc-stat-card (max-width: 13rem) { .oc-stat-card-value { font-size: 1.0625rem; } }
+@container oc-stat-card (max-width: 10rem) { .oc-stat-card-value { font-size: 0.9375rem; } }
 .oc-stat-card-label { display: block; margin-block-start: 0.25rem; overflow: hidden; font-size: 0.75rem; color: var(--oc-muted-foreground); text-overflow: ellipsis; white-space: nowrap; }
 
 /* Optional trend chip next to the value ("+12%"). */

@@ -1,8 +1,12 @@
-import { forwardRef, useId } from "react";
+import { forwardRef, useEffect, useId } from "react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "../utils";
 import type { BreadcrumbItemData } from "../components/Breadcrumb";
 import { webiconNode } from "../components/Webicon";
+import { initAppShells } from "../../../ui/src/app-shell.js";
+
+/** 0.18.0: closes the overlay sidebar of every app shell after a link or on Escape (also used by Pro dashboards). */
+export { initAppShells };
 
 export interface BlockAppShellProps extends HTMLAttributes<HTMLDivElement> {
   /** A `<Sidebar>`; rendered as the first grid child. */
@@ -15,15 +19,20 @@ export interface BlockAppShellProps extends HTMLAttributes<HTMLDivElement> {
   toggleId?: string;
   /** Shell height (`--oc-block-shell-height`, default 100dvh). */
   height?: string;
+  /** Accessible name of the hidden sidebar checkbox (default "Toggle sidebar"): it folds the sidebar on a wide screen and
+   *  opens it over the page on a small one. Use the same text as `BlockAppHeader`'s `toggleLabel`. */
+  toggleLabel?: string;
 }
 
 /** `.oc-block-shell`: sidebar, header bar, breadcrumb strip and the scrolling content. */
 export const BlockAppShell = forwardRef<HTMLDivElement, BlockAppShellProps>(function BlockAppShell(
-  { sidebar, header, breadcrumbs, toggleId, height, className, style, children, ...rest },
+  { sidebar, header, breadcrumbs, toggleId, height, toggleLabel = "Toggle sidebar", className, style, children, ...rest },
   ref,
 ) {
   const auto = useId();
   const id = toggleId ?? `oc-shell-toggle-${auto.replace(/:/g, "")}`;
+  // 0.18.0: below 48rem (or in a narrow shell) a link in the open sidebar and Escape close it (app-shell.js).
+  useEffect(() => { initAppShells(); }, []);
   return (
     <div
       ref={ref}
@@ -31,7 +40,7 @@ export const BlockAppShell = forwardRef<HTMLDivElement, BlockAppShellProps>(func
       style={height ? ({ "--oc-block-shell-height": height, ...style } as CSSProperties) : style}
       {...rest}
     >
-      <input className="oc-block-shell-toggle" type="checkbox" id={id} aria-label="Collapse sidebar" />
+      <input className="oc-block-shell-toggle" type="checkbox" id={id} aria-label={toggleLabel} />
       {sidebar}
       <div className="oc-block-shell-main">
         {header}

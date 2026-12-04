@@ -14,14 +14,9 @@ const props = withDefaults(defineProps<AuthLoginProps>(), {
   muted: true,
   title: 'Welcome back',
   text: 'Login with your Apple or Google account',
-  social: () => ['Apple', 'Google'],
   dividerLabel: 'Or continue with',
   password: true,
   submitLabel: 'Login',
-  footer: "Don't have an account?",
-  footerLink: () => ({ label: 'Sign up', href: '#' }),
-  legal: 'By clicking continue, you agree to our',
-  legalLinks: () => [{ label: 'Terms of Service', href: '#' }, { label: 'Privacy Policy', href: '#' }],
 })
 const emit = defineEmits<{ submit: [event: SubmitEvent]; social: [index: number] }>()
 </script>

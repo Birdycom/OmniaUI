@@ -170,6 +170,8 @@ lines.push("export { badgeStatuses } from './badgeStatus'")
 lines.push("export type { BadgeStatus, BadgeStatusTone } from './badgeStatus'")
 // Barcode encoder (0.17.1): which format a value is, and whether it encodes (fallback to Code 128).
 lines.push("export { encodeBarcode, guessFormat } from '../../ui/src/barcode.js'")
+// App shell (0.18.0): closes the overlay sidebar of every app shell after a link or on Escape (also for Pro dashboards).
+lines.push("export { initAppShells } from '../../ui/src/app-shell.js'")
 lines.push('')
 lines.push('/** Every component and block by name, e.g. { OcButton, OcBlockHero, ... }. */')
 lines.push('export const components: Record<string, Component> = {')

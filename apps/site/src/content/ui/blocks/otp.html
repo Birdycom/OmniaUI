@@ -52,7 +52,7 @@ function submit(event: SubmitEvent) {
 
 &lt;template&gt;
   &lt;OcBlockOtp01 :heading-level="2" action="/verify" description="Enter the 6-digit code we sent to name@company1.example."
-    :footer-link="{ label: 'Resend', href: '/verify/resend' }" @submit="submit" /&gt;
+    footer="Didn't receive the code?" :footer-link="{ label: 'Resend', href: '/verify/resend' }" @submit="submit" /&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::block.otp-01 heading-level="2" :form="['action' =&gt; '/verify']"&gt;
     &lt;x-slot:fields&gt;
@@ -139,7 +139,7 @@ class VerifyCode extends Component
 
 &lt;BlockOtp02 headingLevel={2}
   action="/two-factor-challenge"
-  panel={{ tone: "photo", photo: "/img/blocks/otp-split-photo.webp", quote: "“Two-step verification keeps our client data where it belongs.”", quoteAuthor: "Security team" }}
+  panel={{ tone: "photo", photo: "/img/blocks/otp-split-photo.webp", logo: "Company 1", logoHref: "/", quote: "“Two-step verification keeps our client data where it belongs.”", quoteAuthor: "Security team" }}
   defaultValue="482"
   footer={&lt;&gt;Lost your device? &lt;a href="/two-factor/recovery"&gt;Use a recovery code&lt;/a&gt;&lt;/&gt;}
   onComplete={(code) =&gt; verify(code)}
@@ -158,8 +158,8 @@ function submit(event: SubmitEvent) {
 
 &lt;template&gt;
   &lt;OcBlockOtp02 :heading-level="2" action="/two-factor-challenge"
-    :panel="{ tone: 'photo', photo: '/img/blocks/otp-split-photo.webp', quote: '“Two-step verification keeps our client data where it belongs.”', quoteAuthor: 'Security team' }"
-    :footer-link="{ label: 'Use a recovery code', href: '/two-factor/recovery' }"
+    :panel="{ tone: 'photo', photo: '/img/blocks/otp-split-photo.webp', logo: 'Company 1', logoHref: '/', quote: '“Two-step verification keeps our client data where it belongs.”', quoteAuthor: 'Security team' }"
+    footer="Lost your device?" :footer-link="{ label: 'Use a recovery code', href: '/two-factor/recovery' }"
     @submit="submit" /&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::block.otp-02 heading-level="2" :form="['action' =&gt; '/two-factor-challenge']"&gt;
@@ -255,6 +255,8 @@ class TwoFactorChallenge extends Component
             <thead><tr><th class="w-perc-1/3">Class / attribute</th><th>Description</th></tr></thead>
             <tbody>
               <tr><td><code>.oc-block-authpage</code></td><td>Page wrapper that centers one card. Modifier: --plain (page background instead of muted)</td></tr>
+              <tr><td><code>.oc-block-authpage--full</code> <span class="oc-badge-version">v0.18.0</span></td><td>A real sign-in page: the full viewport height (100dvh) without the frame, so the background does not run on under the box. Also <code>.oc-block-authduo--full</code> and <code>.oc-block-authmin--full</code>. React and Vue: <code>fullPage</code>; Blade and Livewire: <code>:full-page="true"</code>.</td></tr>
+              <tr><td><code>noValidate</code>, password texts <span class="oc-badge-version">v0.18.0</span></td><td><code>noValidate</code> (Blade <code>:no-validate="true"</code>) puts <code>novalidate</code> on the form: the browser shows no messages of its own, your validation does. <code>showPasswordLabel</code>, <code>hidePasswordLabel</code> and <code>togglePasswordLabel</code> (Blade <code>show-label</code>, <code>hide-label</code>, <code>toggle-label</code>) set the password button; the field labels are props too. Without props a block shows no footer, legal line, links, quote, logo or placeholder: pass them yourself, as the code tabs above do.</td></tr>
               <tr><td><code>.oc-block-authcard</code></td><td>Card column. Modifiers: --flat (no card chrome), --wide</td></tr>
               <tr><td><code>.oc-block-authcard-logo</code></td><td>Icon tile above the title</td></tr>
               <tr><td><code>.oc-block-authcard-head / -title / -text</code></td><td>Centered heading block, title and description</td></tr>

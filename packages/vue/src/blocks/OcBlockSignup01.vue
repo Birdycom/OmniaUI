@@ -18,8 +18,6 @@ const props = withDefaults(defineProps<AuthSignupProps>(), {
   confirmLabel: 'Confirm password',
   hint: 'Must be at least 8 characters long.',
   submitLabel: 'Create account',
-  footer: 'Already have an account?',
-  footerLink: () => ({ label: 'Sign in', href: '#' }),
 })
 const emit = defineEmits<{ submit: [event: SubmitEvent]; social: [index: number] }>()
 </script>
