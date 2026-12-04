@@ -13,11 +13,17 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.
 const CONTENT = "apps/site/src/content/ui";
 const PAGES = ["components", "blocks", "starter-kits"];
 
-/** The <style> in the page meta ("head"), as { selector: declarations } (the last rule wins, as in the browser). */
+/** The gallery card CSS (public/css/oc-docs-shell.css, block "Gallery cards"), as { selector: declarations } (the last
+ *  rule wins, as in the browser). Since 0.18.0 the pages carry no <style> of their own; the page must use the cards. */
 function cardCss(page) {
   const src = fs.readFileSync(path.join(ROOT, CONTENT, `${page}.html`), "utf8");
   const meta = JSON.parse(src.match(/^<!--oc-page (.*?)-->/)?.[1] || "{}");
-  const css = (meta.head || []).join("\n").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.ok(!(meta.head || []).some((h) => /<style/i.test(h)), `${page}: no <style> in the page (the card CSS is shared)`);
+  assert.match(src, /class="gx-card/, `${page}: uses the gallery cards`);
+  const shell = fs.readFileSync(path.join(ROOT, "public/css/oc-docs-shell.css"), "utf8");
+  const from = shell.indexOf("/* Gallery cards");
+  assert.ok(from >= 0, "oc-docs-shell.css has the Gallery cards block");
+  const css = shell.slice(from).replace(/\/\*[\s\S]*?\*\//g, "");
   const rules = new Map();
   for (const [, sel, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const decls = Object.fromEntries(body.split(";").map((d) => d.split(/:(.*)/s).map((x) => x.trim())).filter(([k, v]) => k && v));
