@@ -34,7 +34,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=b76315d43d"><link rel="stylesheet" href="/css/oc-components.css?v=0e77c8c930"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=58717af17e"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=956dd36b84"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=f8c8844b28"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=703ac3961a">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=b76315d43d"><link rel="stylesheet" href="/css/oc-components.css?v=cdb2abde7a"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=58717af17e"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=956dd36b84"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=f8c8844b28"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=703ac3961a">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -471,8 +471,13 @@
 11
 12
 13
-14</pre><pre class="code-preview"><code><span class="hl-comment">{{-- The whole snippet, with your own cards in the default slot: --}}</span>
-<span class="hl-tag">&lt;x-oc::block.type-picker</span><span class="hl-tag">&gt;</span>
+14
+15
+16
+17
+18
+19</pre><pre class="code-preview"><code><span class="hl-comment">{{-- The whole snippet, with your own cards in the default slot: --}}</span>
+<span class="hl-tag">&lt;x-oc::block.type-picker</span> <span class="hl-attr">:categories</span>=<span class="hl-string">"[['value' =&gt; 'content', 'label' =&gt; 'Content'], ['value' =&gt; 'question', 'label' =&gt; 'Questions'], ['value' =&gt; 'media', 'label' =&gt; 'Media']]"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;x-slot:title</span><span class="hl-tag">&gt;</span>Add a block<span class="hl-tag">&lt;/x-slot:title</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;x-slot:text</span><span class="hl-tag">&gt;</span>Pick what to add to <span class="hl-keyword">{{</span> <span class="hl-variable">$step</span>-&gt;name <span class="hl-keyword">}}</span>.<span class="hl-tag">&lt;/x-slot:text</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;legend</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-visually-hidden"</span><span class="hl-tag">&gt;</span>Block type<span class="hl-tag">&lt;/legend</span><span class="hl-tag">&gt;</span>
@@ -484,6 +489,11 @@
       <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-block-type-picker-hint"</span><span class="hl-tag">&gt;</span><span class="hl-keyword">{{</span> <span class="hl-variable">$type</span>-&gt;hint <span class="hl-keyword">}}</span><span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
     <span class="hl-tag">&lt;/label</span><span class="hl-tag">&gt;</span>
   <span class="hl-keyword">@endforeach</span>
+  <span class="hl-tag">&lt;p</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-block-type-picker-empty"</span> <span class="hl-attr">hidden</span><span class="hl-tag">&gt;</span>No block matches your search.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;x-slot:footer</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">variant</span>=<span class="hl-string">"outline"</span><span class="hl-tag">&gt;</span>Cancel<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">type</span>=<span class="hl-string">"submit"</span><span class="hl-tag">&gt;</span>Add block<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/x-slot:footer</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/x-oc::block.type-picker</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div><div class="oc-demo__code" data-code="5"><div class="oc-code-block" data-lang="livewire"><pre class="oc-code-block__gutter" aria-hidden="true">1
 2
 3
@@ -604,7 +614,7 @@
 
 <span class="hl-comment">{{-- resources/views/livewire/type-picker.blade.php --}}</span>
 <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;x-oc::block.type-picker</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;x-oc::block.type-picker</span> <span class="hl-attr">:categories</span>=<span class="hl-string">"[['value' =&gt; 'content', 'label' =&gt; 'Content'], ['value' =&gt; 'question', 'label' =&gt; 'Questions'], ['value' =&gt; 'media', 'label' =&gt; 'Media']]"</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;x-slot:title</span><span class="hl-tag">&gt;</span>Add a block<span class="hl-tag">&lt;/x-slot:title</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;x-slot:text</span><span class="hl-tag">&gt;</span>Pick what to add to Step 1 of Route 1. Click a card or use the arrow keys.<span class="hl-tag">&lt;/x-slot:text</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;legend</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-visually-hidden"</span><span class="hl-tag">&gt;</span>Block type<span class="hl-tag">&lt;/legend</span><span class="hl-tag">&gt;</span>
@@ -1277,7 +1287,7 @@
 66
 67</pre><pre class="code-preview"><code><span class="hl-tag">&lt;form</span> <span class="hl-attr">method</span>=<span class="hl-string">"post"</span> <span class="hl-attr">action</span>=<span class="hl-string">"/steps/1/blocks"</span><span class="hl-tag">&gt;</span>
     <span class="hl-keyword">@csrf</span>
-    <span class="hl-tag">&lt;x-oc::block.type-picker</span> <span class="hl-attr">class</span>=<span class="hl-string">"max-inline-size-88"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;x-oc::block.type-picker</span> <span class="hl-attr">class</span>=<span class="hl-string">"max-inline-size-88"</span> <span class="hl-attr">:categories</span>=<span class="hl-string">"[['value' =&gt; 'content', 'label' =&gt; 'Content'], ['value' =&gt; 'question', 'label' =&gt; 'Questions'], ['value' =&gt; 'media', 'label' =&gt; 'Media']]"</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;x-slot:title</span><span class="hl-tag">&gt;</span>Add a block<span class="hl-tag">&lt;/x-slot:title</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;x-slot:text</span><span class="hl-tag">&gt;</span>Pick what to add to Step 1 of Route 1. Click a card or use the arrow keys.<span class="hl-tag">&lt;/x-slot:text</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;legend</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-visually-hidden"</span><span class="hl-tag">&gt;</span>Block type<span class="hl-tag">&lt;/legend</span><span class="hl-tag">&gt;</span>
@@ -1461,7 +1471,7 @@
 
 <span class="hl-comment">{{-- resources/views/livewire/type-picker-panel.blade.php --}}</span>
 <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;x-oc::block.type-picker</span> <span class="hl-attr">class</span>=<span class="hl-string">"max-inline-size-88"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;x-oc::block.type-picker</span> <span class="hl-attr">class</span>=<span class="hl-string">"max-inline-size-88"</span> <span class="hl-attr">:categories</span>=<span class="hl-string">"[['value' =&gt; 'content', 'label' =&gt; 'Content'], ['value' =&gt; 'question', 'label' =&gt; 'Questions'], ['value' =&gt; 'media', 'label' =&gt; 'Media']]"</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;x-slot:title</span><span class="hl-tag">&gt;</span>Add a block<span class="hl-tag">&lt;/x-slot:title</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;x-slot:text</span><span class="hl-tag">&gt;</span>Pick what to add to Step 1 of Route 1. Click a card or use the arrow keys.<span class="hl-tag">&lt;/x-slot:text</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;legend</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-visually-hidden"</span><span class="hl-tag">&gt;</span>Block type<span class="hl-tag">&lt;/legend</span><span class="hl-tag">&gt;</span>

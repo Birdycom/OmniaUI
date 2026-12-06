@@ -34,7 +34,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=b76315d43d"><link rel="stylesheet" href="/css/oc-components.css?v=0e77c8c930"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=58717af17e"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=956dd36b84"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=f8c8844b28"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=703ac3961a">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=b76315d43d"><link rel="stylesheet" href="/css/oc-components.css?v=cdb2abde7a"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=58717af17e"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=956dd36b84"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=f8c8844b28"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=703ac3961a">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -883,12 +883,33 @@
 41
 42
 43
-44</pre><pre class="code-preview"><code><span class="hl-comment">{{-- In your controller: $contacts = Contact::orderBy('name')-&gt;get(['id', 'name', 'email', 'status', 'balance']); --}}</span>
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65</pre><pre class="code-preview"><code><span class="hl-comment">{{-- In your controller: $contacts = Contact::orderBy('name')-&gt;get(['id', 'name', 'email', 'status', 'balance']); --}}</span>
 <span class="hl-keyword">@php</span>
     <span class="hl-variable">$tone</span> = [<span class="hl-string">'Active'</span> =&gt; <span class="hl-string">'success'</span>, <span class="hl-string">'Pending'</span> =&gt; <span class="hl-string">'warning'</span>, <span class="hl-string">'Archived'</span> =&gt; <span class="hl-string">'secondary'</span>];
 <span class="hl-keyword">@endphp</span>
-<span class="hl-comment">{{-- The block (search, status pills, sort, selection, bulk and paging in data-table.js). The toolbar slot is left empty,
-     so the block keeps its search and the Active / Including archived / Archived only pills. --}}</span>
+<span class="hl-comment">{{-- The block (search, status pills, sort, selection, bulk and paging in data-table.js). Every region is a slot:
+     toolbar (search + status pills), bulk (selection bar), table and footer (count, rows per page, pages). --}}</span>
 <span class="hl-tag">&lt;x-oc::block.data-table</span><span class="hl-tag">&gt;</span>
     <span class="hl-tag">&lt;x-slot:title</span><span class="hl-tag">&gt;</span>Contacts<span class="hl-tag">&lt;/x-slot:title</span><span class="hl-tag">&gt;</span>
     <span class="hl-tag">&lt;x-slot:description</span><span class="hl-tag">&gt;</span>All customers and suppliers.<span class="hl-tag">&lt;/x-slot:description</span><span class="hl-tag">&gt;</span>
@@ -896,6 +917,22 @@
         <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">size</span>=<span class="hl-string">"sm"</span> <span class="hl-attr">variant</span>=<span class="hl-string">"outline"</span> <span class="hl-attr">data-oc-export</span>=<span class="hl-string">""</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;x-oc::webicon</span> <span class="hl-attr">name</span>=<span class="hl-string">"mdi:download-outline"</span> <span class="hl-tag">/&gt;</span>Export<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">size</span>=<span class="hl-string">"sm"</span> <span class="hl-attr">href</span>=<span class="hl-string">"/contacts/create"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;x-oc::webicon</span> <span class="hl-attr">name</span>=<span class="hl-string">"mdi:plus"</span> <span class="hl-tag">/&gt;</span>New contact<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
     <span class="hl-tag">&lt;/x-slot:actions</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;x-slot:toolbar</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;input</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-input oc-data-table-search"</span> <span class="hl-attr">type</span>=<span class="hl-string">"search"</span> <span class="hl-attr">placeholder</span>=<span class="hl-string">"Search contacts..."</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Search contacts"</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-filter-pills"</span> <span class="hl-attr">role</span>=<span class="hl-string">"group"</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Status filter"</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;button</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-filter-pill"</span> <span class="hl-attr">type</span>=<span class="hl-string">"button"</span> <span class="hl-attr">data-oc-filter</span>=<span class="hl-string">"active"</span> <span class="hl-attr">aria-current</span>=<span class="hl-string">"true"</span><span class="hl-tag">&gt;</span>Active<span class="hl-tag">&lt;/button</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;button</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-filter-pill"</span> <span class="hl-attr">type</span>=<span class="hl-string">"button"</span> <span class="hl-attr">data-oc-filter</span>=<span class="hl-string">"all"</span><span class="hl-tag">&gt;</span>Including archived<span class="hl-tag">&lt;/button</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;button</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-filter-pill"</span> <span class="hl-attr">type</span>=<span class="hl-string">"button"</span> <span class="hl-attr">data-oc-filter</span>=<span class="hl-string">"archived"</span><span class="hl-tag">&gt;</span>Archived only<span class="hl-tag">&lt;/button</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/x-slot:toolbar</span><span class="hl-tag">&gt;</span>
+    <span class="hl-comment">{{-- the selection bar: data-table.js shows it while rows are selected --}}</span>
+    <span class="hl-tag">&lt;x-slot:bulk</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-block-datatable-bulk oc-data-table-bulk"</span> <span class="hl-attr">hidden</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;span</span> <span class="hl-attr">data-oc-selected-count</span>=<span class="hl-string">""</span><span class="hl-tag">&gt;</span>0 selected<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">size</span>=<span class="hl-string">"sm"</span> <span class="hl-attr">variant</span>=<span class="hl-string">"outline"</span> <span class="hl-attr">data-oc-bulk</span>=<span class="hl-string">"export"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;x-oc::webicon</span> <span class="hl-attr">name</span>=<span class="hl-string">"mdi:download-outline"</span> <span class="hl-tag">/&gt;</span>Export<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">size</span>=<span class="hl-string">"sm"</span> <span class="hl-attr">variant</span>=<span class="hl-string">"destructive"</span> <span class="hl-attr">data-oc-bulk</span>=<span class="hl-string">"delete"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;x-oc::webicon</span> <span class="hl-attr">name</span>=<span class="hl-string">"mdi:trash-can-outline"</span> <span class="hl-tag">/&gt;</span>Delete<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/x-slot:bulk</span><span class="hl-tag">&gt;</span>
     <span class="hl-tag">&lt;x-slot:table</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;table</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-table"</span><span class="hl-tag">&gt;</span>
             <span class="hl-tag">&lt;thead</span><span class="hl-tag">&gt;</span>
@@ -926,6 +963,11 @@
         <span class="hl-tag">&lt;/table</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;p</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-data-table-empty"</span> <span class="hl-attr">hidden</span><span class="hl-tag">&gt;</span>No contacts found.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
     <span class="hl-tag">&lt;/x-slot:table</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;x-slot:footer</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;span</span> <span class="hl-attr">data-oc-summary</span>=<span class="hl-string">"Showing {from} to {to} of {total} entries"</span><span class="hl-tag">&gt;</span>Showing 1 to 5 of 10 entries<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;label</span><span class="hl-tag">&gt;</span>Rows per page <span class="hl-tag">&lt;select</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-select"</span> <span class="hl-attr">data-oc-page-size</span>=<span class="hl-string">""</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Rows per page"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;option</span><span class="hl-tag">&gt;</span>5<span class="hl-tag">&lt;/option</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;option</span><span class="hl-tag">&gt;</span>10<span class="hl-tag">&lt;/option</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;option</span><span class="hl-tag">&gt;</span>25<span class="hl-tag">&lt;/option</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/select</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/label</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;nav</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-data-table-pager"</span> <span class="hl-attr">data-oc-pager</span>=<span class="hl-string">""</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Pagination"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/nav</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/x-slot:footer</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/x-oc::block.data-table</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div><div class="oc-demo__code" data-code="5"><div class="oc-code-block" data-lang="livewire"><pre class="oc-code-block__gutter" aria-hidden="true">1
 2
 3
@@ -989,7 +1031,28 @@
 61
 62
 63
-64</pre><pre class="code-preview"><code><span class="hl-keyword">&lt;?php</span>
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85</pre><pre class="code-preview"><code><span class="hl-keyword">&lt;?php</span>
 
 <span class="hl-keyword">namespace</span> App\Livewire;
 
@@ -1020,6 +1083,22 @@
                 <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">size</span>=<span class="hl-string">"sm"</span> <span class="hl-attr">variant</span>=<span class="hl-string">"outline"</span> <span class="hl-attr">data-oc-export</span>=<span class="hl-string">""</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;x-oc::webicon</span> <span class="hl-attr">name</span>=<span class="hl-string">"mdi:download-outline"</span> <span class="hl-tag">/&gt;</span>Export<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
                 <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">size</span>=<span class="hl-string">"sm"</span> <span class="hl-attr">href</span>=<span class="hl-string">"/contacts/create"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;x-oc::webicon</span> <span class="hl-attr">name</span>=<span class="hl-string">"mdi:plus"</span> <span class="hl-tag">/&gt;</span>New contact<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
             <span class="hl-tag">&lt;/x-slot:actions</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;x-slot:toolbar</span><span class="hl-tag">&gt;</span>
+                <span class="hl-tag">&lt;input</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-input oc-data-table-search"</span> <span class="hl-attr">type</span>=<span class="hl-string">"search"</span> <span class="hl-attr">placeholder</span>=<span class="hl-string">"Search contacts..."</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Search contacts"</span><span class="hl-tag">&gt;</span>
+                <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-filter-pills"</span> <span class="hl-attr">role</span>=<span class="hl-string">"group"</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Status filter"</span><span class="hl-tag">&gt;</span>
+                    <span class="hl-tag">&lt;button</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-filter-pill"</span> <span class="hl-attr">type</span>=<span class="hl-string">"button"</span> <span class="hl-attr">data-oc-filter</span>=<span class="hl-string">"active"</span> <span class="hl-attr">aria-current</span>=<span class="hl-string">"true"</span><span class="hl-tag">&gt;</span>Active<span class="hl-tag">&lt;/button</span><span class="hl-tag">&gt;</span>
+                    <span class="hl-tag">&lt;button</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-filter-pill"</span> <span class="hl-attr">type</span>=<span class="hl-string">"button"</span> <span class="hl-attr">data-oc-filter</span>=<span class="hl-string">"all"</span><span class="hl-tag">&gt;</span>Including archived<span class="hl-tag">&lt;/button</span><span class="hl-tag">&gt;</span>
+                    <span class="hl-tag">&lt;button</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-filter-pill"</span> <span class="hl-attr">type</span>=<span class="hl-string">"button"</span> <span class="hl-attr">data-oc-filter</span>=<span class="hl-string">"archived"</span><span class="hl-tag">&gt;</span>Archived only<span class="hl-tag">&lt;/button</span><span class="hl-tag">&gt;</span>
+                <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;/x-slot:toolbar</span><span class="hl-tag">&gt;</span>
+            <span class="hl-comment">{{-- the selection bar: data-table.js shows it while rows are selected --}}</span>
+            <span class="hl-tag">&lt;x-slot:bulk</span><span class="hl-tag">&gt;</span>
+                <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-block-datatable-bulk oc-data-table-bulk"</span> <span class="hl-attr">hidden</span><span class="hl-tag">&gt;</span>
+                    <span class="hl-tag">&lt;span</span> <span class="hl-attr">data-oc-selected-count</span>=<span class="hl-string">""</span><span class="hl-tag">&gt;</span>0 selected<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+                    <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">size</span>=<span class="hl-string">"sm"</span> <span class="hl-attr">variant</span>=<span class="hl-string">"outline"</span> <span class="hl-attr">data-oc-bulk</span>=<span class="hl-string">"export"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;x-oc::webicon</span> <span class="hl-attr">name</span>=<span class="hl-string">"mdi:download-outline"</span> <span class="hl-tag">/&gt;</span>Export<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+                    <span class="hl-tag">&lt;x-oc::button</span> <span class="hl-attr">size</span>=<span class="hl-string">"sm"</span> <span class="hl-attr">variant</span>=<span class="hl-string">"destructive"</span> <span class="hl-attr">data-oc-bulk</span>=<span class="hl-string">"delete"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;x-oc::webicon</span> <span class="hl-attr">name</span>=<span class="hl-string">"mdi:trash-can-outline"</span> <span class="hl-tag">/&gt;</span>Delete<span class="hl-tag">&lt;/x-oc::button</span><span class="hl-tag">&gt;</span>
+                <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;/x-slot:bulk</span><span class="hl-tag">&gt;</span>
             <span class="hl-tag">&lt;x-slot:table</span><span class="hl-tag">&gt;</span>
                 <span class="hl-tag">&lt;table</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-table"</span><span class="hl-tag">&gt;</span>
                     <span class="hl-tag">&lt;thead</span><span class="hl-tag">&gt;</span>
@@ -1050,6 +1129,11 @@
                 <span class="hl-tag">&lt;/table</span><span class="hl-tag">&gt;</span>
                 <span class="hl-tag">&lt;p</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-data-table-empty"</span> <span class="hl-attr">hidden</span><span class="hl-tag">&gt;</span>No contacts found.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
             <span class="hl-tag">&lt;/x-slot:table</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;x-slot:footer</span><span class="hl-tag">&gt;</span>
+                <span class="hl-tag">&lt;span</span> <span class="hl-attr">data-oc-summary</span>=<span class="hl-string">"Showing {from} to {to} of {total} entries"</span><span class="hl-tag">&gt;</span>Showing 1 to 5 of 10 entries<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+                <span class="hl-tag">&lt;label</span><span class="hl-tag">&gt;</span>Rows per page <span class="hl-tag">&lt;select</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-select"</span> <span class="hl-attr">data-oc-page-size</span>=<span class="hl-string">""</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Rows per page"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;option</span><span class="hl-tag">&gt;</span>5<span class="hl-tag">&lt;/option</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;option</span><span class="hl-tag">&gt;</span>10<span class="hl-tag">&lt;/option</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;option</span><span class="hl-tag">&gt;</span>25<span class="hl-tag">&lt;/option</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/select</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/label</span><span class="hl-tag">&gt;</span>
+                <span class="hl-tag">&lt;nav</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-data-table-pager"</span> <span class="hl-attr">data-oc-pager</span>=<span class="hl-string">""</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Pagination"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/nav</span><span class="hl-tag">&gt;</span>
+            <span class="hl-tag">&lt;/x-slot:footer</span><span class="hl-tag">&gt;</span>
         <span class="hl-tag">&lt;/x-oc::block.data-table</span><span class="hl-tag">&gt;</span>
     <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>

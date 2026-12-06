@@ -116,7 +116,11 @@ class V0170D3Test extends TestCase
 
     public function test_app_header_overflow_and_search(): void
     {
-        $html = $this->render('<x-oc::block.app-header :overflow="true" more-label="More" module="blue"><x-slot:search><input class="oc-input" type="search" aria-label="Search"></x-slot:search></x-oc::block.app-header>');
+        // 0.18.0: no demo links without props; nav-items builds the list (and the More item with overflow)
+        $html = $this->render(<<<'BLADE'
+            <x-oc::block.app-header :overflow="true" more-label="More" module="blue" :nav-items="[['label' => 'Contacts', 'href' => '/contacts', 'current' => true], ['label' => 'Companies', 'href' => '/companies']]"><x-slot:search><input class="oc-input" type="search" aria-label="Search"></x-slot:search><x-slot:actions>U1</x-slot:actions></x-oc::block.app-header>
+            BLADE);
+        $this->assertStringContainsString('<li><a class="oc-navmenu-link" href="/contacts" aria-current="page">Contacts</a></li>', $html);
         $this->assertElement($html, 'header', 'oc-block-appbar', ['data-module' => 'blue']);
         $this->assertElement($html, 'nav', 'oc-block-appbar-nav', ['data-oc-nav-overflow' => null, 'data-more-label' => 'More', 'aria-label' => 'Module navigation']);
         $this->assertElement($html, 'button', 'oc-navmenu-link oc-block-appbar-more', ['aria-haspopup' => 'menu']);
@@ -125,13 +129,19 @@ class V0170D3Test extends TestCase
         $this->assertMatchesRegularExpression('#</nav> <div class="oc-block-appbar-search"><input class="oc-input" type="search" aria-label="Search"></div> <div class="oc-block-appbar-actions">#', $html);
     }
 
+    /** 0.18.0: without props or slots the bar is empty (no demo toggle, links, avatar or user menu), like React. */
     public function test_app_header_default_unchanged(): void
     {
         $html = $this->render('<x-oc::block.app-header />');
-        $this->assertStringContainsString('<nav class="oc-block-appbar-nav" aria-label="Module navigation">', $html);
-        $this->assertStringNotContainsString('data-oc-nav-more', $html);
-        $this->assertStringNotContainsString('oc-block-appbar-search', $html);
-        $this->assertStringNotContainsString('data-module', $html);
-        $this->assertStringContainsString('for="oc-appbar-toggle"', $html);
+        $this->assertSame('<header class="oc-block-appbar"> </header>', $html);
+
+        $nav = $this->render(<<<'BLADE'
+            <x-oc::block.app-header toggle-for="oc-appbar-toggle" :nav-items="[['label' => 'Contacts', 'href' => '/contacts']]" />
+            BLADE);
+        $this->assertStringContainsString('<nav class="oc-block-appbar-nav" aria-label="Module navigation">', $nav);
+        $this->assertStringNotContainsString('data-oc-nav-more', $nav);
+        $this->assertStringNotContainsString('oc-block-appbar-search', $nav);
+        $this->assertStringNotContainsString('data-module', $nav);
+        $this->assertStringContainsString('for="oc-appbar-toggle"', $nav);
     }
 }

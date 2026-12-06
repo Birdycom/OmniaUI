@@ -582,6 +582,46 @@ function add() {
 &lt;x-oc::block.content-blocks&gt;
   &lt;x-slot:title&gt;{{ $step-&gt;name }}&lt;/x-slot:title&gt;
   &lt;x-slot:meta&gt;{{ $route-&gt;name }} · step {{ $step-&gt;position }} of {{ $route-&gt;steps_count }}&lt;/x-slot:meta&gt;
+  &lt;x-slot:nav&gt;
+      &lt;x-oc::button variant="ghost" size="sm" icon aria-label="Previous step"&gt;&lt;x-oc::webicon name="mdi:chevron-left" /&gt;&lt;/x-oc::button&gt;
+      &lt;x-oc::button variant="ghost" size="sm" icon aria-label="Next step"&gt;&lt;x-oc::webicon name="mdi:chevron-right" /&gt;&lt;/x-oc::button&gt;
+  &lt;/x-slot:nav&gt;
+  &lt;x-slot:actions&gt;
+      &lt;x-oc::button variant="outline" size="sm"&gt;&lt;x-oc::webicon name="mdi:eye-outline" /&gt; Preview&lt;/x-oc::button&gt;
+      &lt;x-oc::button size="sm"&gt;Save&lt;/x-oc::button&gt;
+  &lt;/x-slot:actions&gt;
+  {{-- the add row, its menu (data-add) and one template per type: the script adds a copy of the template --}}
+  &lt;x-slot:add&gt;
+      @php($types = [
+          'text' =&gt; ['label' =&gt; 'Text', 'icon' =&gt; 'mdi:text', 'color' =&gt; null, 'body' =&gt; '&lt;textarea class="oc-input" rows="3" aria-label="Text" placeholder="Write something for the reader"&gt;&lt;/textarea&gt;'],
+          'note' =&gt; ['label' =&gt; 'Note', 'icon' =&gt; 'mdi:alert-circle-outline', 'color' =&gt; 'var(--color-darkorange-95)', 'body' =&gt; '&lt;textarea class="oc-input" rows="2" aria-label="Note text" placeholder="Something the reader must not miss"&gt;&lt;/textarea&gt;'],
+          'link' =&gt; ['label' =&gt; 'Link', 'icon' =&gt; 'mdi:link-variant', 'color' =&gt; 'var(--color-indigo-60)', 'body' =&gt; '&lt;div class="oc-block-content-blocks-row"&gt;&lt;input class="oc-input" aria-label="Button text" placeholder="Button text"&gt;&lt;input class="oc-input" type="url" aria-label="Web address" placeholder="https://"&gt;&lt;/div&gt;'],
+      ])
+      &lt;div class="oc-block-content-blocks-foot"&gt;
+          &lt;button class="oc-block-content-blocks-add" type="button" popovertarget="oc-cblocks-addmenu"&gt;&lt;x-oc::webicon name="mdi:plus" /&gt; Add block&lt;/button&gt;
+          &lt;div class="oc-dropdown-menu" id="oc-cblocks-addmenu" popover&gt;
+              @foreach ($types as $type =&gt; $t)
+                  &lt;button class="oc-dropdown-item" type="button" data-add="{{ $type }}" popovertarget="oc-cblocks-addmenu" popovertargetaction="hide"&gt;&lt;span class="oc-dropdown-icon" aria-hidden="true"&gt;&lt;x-oc::webicon :name="$t['icon']" /&gt;&lt;/span&gt;{{ $t['label'] }}&lt;/button&gt;
+              @endforeach
+          &lt;/div&gt;
+      &lt;/div&gt;
+      @foreach ($types as $type =&gt; $t)
+          &lt;template class="oc-block-content-blocks-template" data-type="{{ $type }}"&gt;
+              &lt;li class="oc-block-content-blocks-item"&gt;
+                  &lt;button class="oc-sortable-row-grip" type="button" aria-label="Move {{ $t['label'] }}" aria-pressed="false"&gt;&lt;/button&gt;
+                  &lt;details class="oc-block-content-blocks-card" open&gt;
+                      &lt;summary class="oc-block-content-blocks-head"&gt;&lt;span class="oc-block-content-blocks-type" @if ($t['color']) style="--oc-block-type-color: {{ $t['color'] }}" @endif&gt;&lt;x-oc::webicon :name="$t['icon']" /&gt;{{ $t['label'] }}&lt;/span&gt;&lt;span class="oc-block-content-blocks-peek"&gt;Empty&lt;/span&gt;&lt;/summary&gt;
+                      &lt;div class="oc-block-content-blocks-body"&gt;{!! $t['body'] !!}&lt;/div&gt;
+                  &lt;/details&gt;
+                  &lt;div class="oc-block-content-blocks-tools"&gt;
+                      &lt;x-oc::button variant="ghost" size="sm" icon data-action="up" aria-label="Move {{ $t['label'] }} up"&gt;&lt;x-oc::webicon name="mdi:arrow-up" /&gt;&lt;/x-oc::button&gt;
+                      &lt;x-oc::button variant="ghost" size="sm" icon data-action="down" aria-label="Move {{ $t['label'] }} down"&gt;&lt;x-oc::webicon name="mdi:arrow-down" /&gt;&lt;/x-oc::button&gt;
+                      &lt;x-oc::button variant="ghost" size="sm" icon data-action="remove" aria-label="Remove {{ $t['label'] }}"&gt;&lt;x-oc::webicon name="mdi:trash-can-outline" /&gt;&lt;/x-oc::button&gt;
+                  &lt;/div&gt;
+              &lt;/li&gt;
+          &lt;/template&gt;
+      @endforeach
+  &lt;/x-slot:add&gt;
   @foreach ($step-&gt;blocks as $block)
     &lt;li class="oc-block-content-blocks-item" data-id="{{ $block-&gt;id }}"&gt;
       &lt;button class="oc-sortable-row-grip" type="button" aria-label="Move {{ $block-&gt;label }}" aria-pressed="false"&gt;&lt;/button&gt;
@@ -637,7 +677,43 @@ class StepBlocks extends Component
     &lt;x-oc::block.content-blocks&gt;
         &lt;x-slot:title&gt;Step 3 · Old gate&lt;/x-slot:title&gt;
         &lt;x-slot:meta&gt;Route 1 · step 3 of 8 · {{ count($blocks) }} blocks&lt;/x-slot:meta&gt;
+        &lt;x-slot:nav&gt;
+            &lt;x-oc::button variant="ghost" size="sm" icon aria-label="Previous step"&gt;&lt;x-oc::webicon name="mdi:chevron-left" /&gt;&lt;/x-oc::button&gt;
+            &lt;x-oc::button variant="ghost" size="sm" icon aria-label="Next step"&gt;&lt;x-oc::webicon name="mdi:chevron-right" /&gt;&lt;/x-oc::button&gt;
+        &lt;/x-slot:nav&gt;
         &lt;x-slot:actions&gt;&lt;x-oc::button size="sm" wire:click="save"&gt;Save&lt;/x-oc::button&gt;&lt;/x-slot:actions&gt;
+        {{-- the add row, its menu (data-add) and one template per type: the script adds a copy of the template --}}
+        &lt;x-slot:add&gt;
+            @php($types = [
+                'text' =&gt; ['label' =&gt; 'Text', 'icon' =&gt; 'mdi:text', 'color' =&gt; null, 'body' =&gt; '&lt;textarea class="oc-input" rows="3" aria-label="Text" placeholder="Write something for the reader"&gt;&lt;/textarea&gt;'],
+                'note' =&gt; ['label' =&gt; 'Note', 'icon' =&gt; 'mdi:alert-circle-outline', 'color' =&gt; 'var(--color-darkorange-95)', 'body' =&gt; '&lt;textarea class="oc-input" rows="2" aria-label="Note text" placeholder="Something the reader must not miss"&gt;&lt;/textarea&gt;'],
+                'link' =&gt; ['label' =&gt; 'Link', 'icon' =&gt; 'mdi:link-variant', 'color' =&gt; 'var(--color-indigo-60)', 'body' =&gt; '&lt;div class="oc-block-content-blocks-row"&gt;&lt;input class="oc-input" aria-label="Button text" placeholder="Button text"&gt;&lt;input class="oc-input" type="url" aria-label="Web address" placeholder="https://"&gt;&lt;/div&gt;'],
+            ])
+            &lt;div class="oc-block-content-blocks-foot"&gt;
+                &lt;button class="oc-block-content-blocks-add" type="button" popovertarget="oc-cblocks-addmenu"&gt;&lt;x-oc::webicon name="mdi:plus" /&gt; Add block&lt;/button&gt;
+                &lt;div class="oc-dropdown-menu" id="oc-cblocks-addmenu" popover&gt;
+                    @foreach ($types as $type =&gt; $t)
+                        &lt;button class="oc-dropdown-item" type="button" data-add="{{ $type }}" popovertarget="oc-cblocks-addmenu" popovertargetaction="hide"&gt;&lt;span class="oc-dropdown-icon" aria-hidden="true"&gt;&lt;x-oc::webicon :name="$t['icon']" /&gt;&lt;/span&gt;{{ $t['label'] }}&lt;/button&gt;
+                    @endforeach
+                &lt;/div&gt;
+            &lt;/div&gt;
+            @foreach ($types as $type =&gt; $t)
+                &lt;template class="oc-block-content-blocks-template" data-type="{{ $type }}"&gt;
+                    &lt;li class="oc-block-content-blocks-item"&gt;
+                        &lt;button class="oc-sortable-row-grip" type="button" aria-label="Move {{ $t['label'] }}" aria-pressed="false"&gt;&lt;/button&gt;
+                        &lt;details class="oc-block-content-blocks-card" open&gt;
+                            &lt;summary class="oc-block-content-blocks-head"&gt;&lt;span class="oc-block-content-blocks-type" @if ($t['color']) style="--oc-block-type-color: {{ $t['color'] }}" @endif&gt;&lt;x-oc::webicon :name="$t['icon']" /&gt;{{ $t['label'] }}&lt;/span&gt;&lt;span class="oc-block-content-blocks-peek"&gt;Empty&lt;/span&gt;&lt;/summary&gt;
+                            &lt;div class="oc-block-content-blocks-body"&gt;{!! $t['body'] !!}&lt;/div&gt;
+                        &lt;/details&gt;
+                        &lt;div class="oc-block-content-blocks-tools"&gt;
+                            &lt;x-oc::button variant="ghost" size="sm" icon data-action="up" aria-label="Move {{ $t['label'] }} up"&gt;&lt;x-oc::webicon name="mdi:arrow-up" /&gt;&lt;/x-oc::button&gt;
+                            &lt;x-oc::button variant="ghost" size="sm" icon data-action="down" aria-label="Move {{ $t['label'] }} down"&gt;&lt;x-oc::webicon name="mdi:arrow-down" /&gt;&lt;/x-oc::button&gt;
+                            &lt;x-oc::button variant="ghost" size="sm" icon data-action="remove" aria-label="Remove {{ $t['label'] }}"&gt;&lt;x-oc::webicon name="mdi:trash-can-outline" /&gt;&lt;/x-oc::button&gt;
+                        &lt;/div&gt;
+                    &lt;/li&gt;
+                &lt;/template&gt;
+            @endforeach
+        &lt;/x-slot:add&gt;
         @foreach ($blocks as $i =&gt; $block)
             &lt;li class="oc-block-content-blocks-item" data-id="{{ $block['id'] }}" wire:key="{{ $block['id'] }}"&gt;
                 &lt;span class="oc-sortable-row-grip" aria-hidden="true"&gt;&lt;/span&gt;
@@ -831,7 +907,7 @@ function addBlock(type: string, index: number) {
   &lt;/OcBlockContentBlocks&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- the slot holds your own &lt;li&gt; cards; the snippet script moves and removes them (data-action) and fires "oc-content-blocks-change" --}}
-&lt;x-oc::block.content-blocks aria-labelledby="oc-cblocks-pin-title"&gt;
+&lt;x-oc::block.content-blocks title-id="oc-cblocks-pin-title"&gt;
     &lt;x-slot:title&gt;Step 3 · Old gate&lt;/x-slot:title&gt;
     &lt;x-slot:meta&gt;4 blocks · 2 problems&lt;/x-slot:meta&gt;
     &lt;li class="oc-block-content-blocks-item" data-id="p1"&gt;
@@ -892,7 +968,7 @@ class ContentBlocksFixedPlacesAndProblems extends Component
 {{-- resources/views/livewire/content-blocks-fixed-places-and-problems.blade.php --}}
 &lt;div&gt;
     {{-- the slot holds your own &lt;li&gt; cards; the snippet script moves and removes them (data-action) and fires "oc-content-blocks-change" --}}
-    &lt;x-oc::block.content-blocks aria-labelledby="oc-cblocks-pin-title"&gt;
+    &lt;x-oc::block.content-blocks title-id="oc-cblocks-pin-title"&gt;
         &lt;x-slot:title&gt;Step 3 · Old gate&lt;/x-slot:title&gt;
         &lt;x-slot:meta&gt;4 blocks · 2 problems&lt;/x-slot:meta&gt;
         &lt;li class="oc-block-content-blocks-item" data-id="p1"&gt;

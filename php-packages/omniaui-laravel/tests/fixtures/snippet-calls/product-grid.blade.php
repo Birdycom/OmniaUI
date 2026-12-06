@@ -1,0 +1,36 @@
+<x-oc::block.product-grid>
+  <div class="oc-container">
+    <p class="oc-eyebrow">Software</p>
+    <h2 class="oc-display oc-display--md">Products, custom work and tools. All our own work.</h2>
+    <div class="oc-card-grid oc-card-grid--subgrid">
+      <a class="oc-product-card oc-accent--green" href="#">
+        <div class="oc-product-card__top"><span class="oc-icon-tile" aria-hidden="true">&#9670;</span><span class="oc-pill">Own product</span></div>
+        <h3 class="oc-product-card__name">Product 1</h3>
+        <p class="oc-product-card__tagline">Modular ERP for small businesses</p>
+        <p class="oc-product-card__summary">CRM, sales, invoicing, bookkeeping and stock in one web application.</p>
+        <span class="oc-product-card__more">Discover Product 1</span>
+      </a>
+      <a class="oc-product-card oc-accent--orange" href="#">
+        <div class="oc-product-card__top"><span class="oc-icon-tile" aria-hidden="true">&#9874;</span><span class="oc-pill">Custom work</span></div>
+        <h3 class="oc-product-card__name">Product 2</h3>
+        <p class="oc-product-card__tagline">Custom platform for interior builders</p>
+        <p class="oc-product-card__summary">Work orders, projects, quotes, stock, planning and HR in one app.</p>
+        <span class="oc-product-card__more">Discover Product 2</span>
+      </a>
+      <a class="oc-product-card oc-accent--violet" href="#">
+        <div class="oc-product-card__top"><span class="oc-icon-tile" aria-hidden="true">&#9673;</span><span class="oc-pill">Framework</span></div>
+        <h3 class="oc-product-card__name">OmniaCSS</h3>
+        <p class="oc-product-card__tagline">The design system behind our apps</p>
+        <p class="oc-product-card__summary">Utility-first CSS with ready components, blocks and more than 10,000 icons.</p>
+        <span class="oc-product-card__more">Discover OmniaCSS</span>
+      </a>
+      <a class="oc-product-card oc-accent--cyan" href="#">
+        <div class="oc-product-card__top"><span class="oc-icon-tile" aria-hidden="true">&#9638;</span><span class="oc-pill">Tool</span></div>
+        <h3 class="oc-product-card__name">Product 3</h3>
+        <p class="oc-product-card__tagline">Never lose your tabs again</p>
+        <p class="oc-product-card__summary">A Windows tool that brings back browser windows with all their tabs.</p>
+        <span class="oc-product-card__more">Discover Product 3</span>
+      </a>
+    </div>
+  </div>
+</x-oc::block.product-grid>

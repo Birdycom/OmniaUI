@@ -57,19 +57,24 @@ describe("Message", () => {
     expect(onAction).toHaveBeenCalledWith("reply");
   });
 
-  it("MessageList renders the demo with dividers and groups thumbnails", () => {
-    const { container } = render(<MessageList />);
-    expect(container.firstChild).toHaveAttribute("role", "log");
-    expect(container.querySelectorAll("article.oc-message")).toHaveLength(3);
+  it("MessageList renders dividers and groups thumbnails; without items it is empty (0.18.0)", () => {
+    const empty = render(<MessageList />).container;
+    expect(empty.firstChild).toHaveAttribute("role", "log");
+    expect(empty.firstChild).toHaveAttribute("aria-label", "Conversation");
+    expect(empty.querySelector(".oc-message-list")!.children).toHaveLength(0);
+    const { container } = render(<MessageList items={[{ divider: "Today" }, { sender: "Customer 1", avatar: "C1", text: "Hi" }, { direction: "out", avatar: "C6", text: "Hello" }, { divider: "Closed", system: true }]} />);
+    expect(container.querySelectorAll("article.oc-message")).toHaveLength(2);
     expect(container.querySelector(".oc-message-divider--system")).toHaveAttribute("role", "note");
     const thumbs = render(<Message avatar="C4" attachments={[{ kind: "thumb", alt: "A", art: 4 }, { kind: "thumb", alt: "B" }]} />).container;
     expect(thumbs.querySelectorAll(".oc-message__attachments > .oc-attachment-list > span.oc-attachment-thumb")).toHaveLength(2);
   });
 });
 
+const THREAD_MESSAGES = [{ divider: "Today" }, { direction: "out" as const, avatar: "C6", text: "Calacatta matt, 20 mm." }];
+
 describe("MessageThread", () => {
   it("renders header, menu, composer and overlay", () => {
-    const { container } = render(<MessageThread id="t" busy />);
+    const { container } = render(<MessageThread id="t" busy title="Kitchen worktop" menu={[{ name: "unread", label: "Mark as unread" }]} />);
     const thread = container.querySelector("section")!;
     expect(thread).toHaveClass("oc-message-thread");
     expect(thread).toHaveAttribute("aria-labelledby", "t-title");
@@ -83,7 +88,7 @@ describe("MessageThread", () => {
 
   it("sends with the callback and appends an outgoing bubble", async () => {
     const onSend = vi.fn();
-    const { container } = render(<MessageThread id="t" onSend={onSend} />);
+    const { container } = render(<MessageThread id="t" onSend={onSend} messages={THREAD_MESSAGES} />);
     const field = container.querySelector("textarea")!;
     field.value = "Fine by me";
     await submit(container.querySelector("form")!);
@@ -93,6 +98,19 @@ describe("MessageThread", () => {
     expect(last.querySelector(".oc-message__avatar")).toHaveTextContent("C6");
     expect(last.querySelector(".oc-message__status")).toHaveTextContent("Sent");
     expect(field.value).toBe("");
+  });
+
+  it("0.18.0: without props no demo content; the composer, hint and busy texts stay", () => {
+    const { container } = render(<MessageThread id="t" />);
+    const thread = container.querySelector("section")!;
+    expect(thread).toHaveAttribute("aria-label", "Conversation");
+    expect(thread).not.toHaveAttribute("aria-labelledby");
+    expect(container.querySelector(".oc-message-thread__header")).toBeNull();
+    expect(container.querySelector("article, .oc-message-divider, .oc-dropdown-menu, .oc-badge, .oc-avatar")).toBeNull();
+    expect(container.textContent).not.toMatch(/Customer \d|Project 1|Urgent|Kitchen/);
+    expect(container.querySelector("textarea")).toHaveAttribute("placeholder", "Type your reply…");
+    expect(container.querySelector(".oc-chat-composer__hint")).toHaveTextContent("Ctrl + Enter to send");
+    expect(container.querySelector(".oc-message-thread__busy strong")).toHaveTextContent("Sending message…");
   });
 
   it("shows a note instead of the composer", () => {

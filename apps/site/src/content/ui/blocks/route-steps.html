@@ -585,7 +585,13 @@ function removeStep(id: string) {
         'meta' =&gt; [$step-&gt;type, $step-&gt;points.' points'],
         'status' =&gt; $step-&gt;status,
         'statusTone' =&gt; $step-&gt;ready ? 'success' : 'warning',
-    ])-&gt;all()" /&gt;</oc-code>
+    ])-&gt;all()"&gt;
+    &lt;x-slot:footer&gt;
+        &lt;x-oc::button variant="outline" size="sm" href="/routes/{{ $route-&gt;id }}/steps/create"&gt;&lt;x-oc::webicon name="mdi:plus" /&gt; Add step&lt;/x-oc::button&gt;
+        &lt;x-oc::button variant="ghost" size="sm" href="/routes/{{ $route-&gt;id }}/steps/create?kind=photo"&gt;&lt;x-oc::webicon name="mdi:camera-outline" /&gt; Add photo task&lt;/x-oc::button&gt;
+    &lt;/x-slot:footer&gt;
+&lt;/x-oc::block.route-steps&gt;
+</oc-code>
 <oc-code lang="livewire">&lt;?php
 
 namespace App\Livewire;
@@ -607,9 +613,9 @@ class RouteSteps extends Component
         $this-&gt;current = $id;
     }
 
-    public function add(): void
+    public function add(string $kind = 'step'): void
     {
-        $this-&gt;steps[] = ['id' =&gt; 's'.(count($this-&gt;steps) + 10), 'name' =&gt; 'New step', 'kind' =&gt; 'step', 'meta' =&gt; ['Text only'], 'status' =&gt; 'No question', 'statusTone' =&gt; 'warning'];
+        $this-&gt;steps[] = ['id' =&gt; 's'.(count($this-&gt;steps) + 10), 'name' =&gt; $kind === 'photo' ? 'New photo task' : 'New step', 'kind' =&gt; $kind, 'meta' =&gt; ['Text only'], 'status' =&gt; 'No question', 'statusTone' =&gt; 'warning'];
     }
 
     /** The steps with a wire:click on the main button of each row. */
@@ -627,9 +633,10 @@ class RouteSteps extends Component
 {{-- resources/views/livewire/route-steps.blade.php --}}
 &lt;div&gt;
     &lt;x-oc::block.route-steps title="Steps of Route 1" :count="count($steps).' steps'" :steps="$this-&gt;rows()" :selected="$current"
-        :kinds="[['value' =&gt; 'step', 'label' =&gt; 'Steps'], ['value' =&gt; 'intro finish', 'label' =&gt; 'Start and finish']]"&gt;
+        :kinds="[['value' =&gt; 'step', 'label' =&gt; 'Steps'], ['value' =&gt; 'photo', 'label' =&gt; 'Photo tasks'], ['value' =&gt; 'intro finish', 'label' =&gt; 'Start and finish']]"&gt;
         &lt;x-slot:footer&gt;
-            &lt;x-oc::button variant="outline" size="sm" wire:click="add"&gt;Add step&lt;/x-oc::button&gt;
+            &lt;x-oc::button variant="outline" size="sm" wire:click="add"&gt;&lt;x-oc::webicon name="mdi:plus" /&gt; Add step&lt;/x-oc::button&gt;
+            &lt;x-oc::button variant="ghost" size="sm" wire:click="add('photo')"&gt;&lt;x-oc::webicon name="mdi:camera-outline" /&gt; Add photo task&lt;/x-oc::button&gt;
         &lt;/x-slot:footer&gt;
     &lt;/x-oc::block.route-steps&gt;
 &lt;/div&gt;</oc-code>

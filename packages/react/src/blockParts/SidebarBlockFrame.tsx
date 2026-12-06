@@ -1,6 +1,8 @@
 // File: packages/react/src/blockParts/SidebarBlockFrame.tsx | Map: data types -> menu item (link / sub list / collapsible) -> group (label / details) -> SidebarBlockFrame (aside + main bar + body)
 // Shared markup of the sidebar page blocks (BlockSidebar01..05). Lives outside src/blocks so the index/manifest
 // generator does not list it as a block.
+// 0.18.0: no demo content without props: brand, groups, user and breadcrumbs only when passed; the main column stays empty
+// without children (the snippet keeps its demo menu and placeholder blocks).
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../utils";
@@ -66,33 +68,9 @@ export interface SidebarBlockProps extends HTMLAttributes<HTMLDivElement> {
   floating?: boolean;
   /** aria-label of the aside. */
   navLabel?: string;
-  /** Main column content; default the placeholder blocks of the snippet. */
+  /** Main column content (empty without it). */
   children?: ReactNode;
 }
-
-export const SIDEBAR_BRAND: SidebarBlockBrand = { title: "Documentation", sub: "v1.0.0", icon: "mdi:layers-outline", href: "#" };
-export const SIDEBAR_USER: SidebarBlockUser = { name: "User 1", email: "user1@company1.example", initials: "U1" };
-export const SIDEBAR_CRUMBS: BreadcrumbItemData[] = [{ label: "Building", href: "#", icon: "mdi:home-outline" }, { label: "Overview" }];
-
-/** The groups of sidebar-01 and sidebar-04. */
-export const SIDEBAR_BASE_GROUPS: SidebarBlockGroup[] = [
-  {
-    label: "Getting started",
-    items: [
-      { label: "Introduction", icon: "mdi:book-open-variant-outline", current: true },
-      { label: "Installation", icon: "mdi:code-tags" },
-      { label: "Configuration", icon: "mdi:cog-outline" },
-    ],
-  },
-  {
-    label: "Building",
-    items: [
-      { label: "Components", icon: "mdi:layers-outline", badge: "24" },
-      { label: "Blocks", icon: "mdi:file-document-outline" },
-      { label: "Charts", icon: "mdi:chart-bar" },
-    ],
-  },
-];
 
 const initialsOf = (name: ReactNode) =>
   typeof name === "string" ? name.split(/\s+/).map((w) => w[0] ?? "").join("").slice(0, 2).toUpperCase() : null;
@@ -151,11 +129,11 @@ export const SidebarBlockFrame = forwardRef<HTMLDivElement, SidebarBlockProps & 
   const merged: SidebarBlockProps = { ...defaults };
   for (const [k, v] of Object.entries(props)) if (v !== undefined) (merged as Record<string, unknown>)[k] = v;
   const {
-    brand = SIDEBAR_BRAND,
+    brand,
     groups = [],
     user = false,
     footer,
-    breadcrumbs = SIDEBAR_CRUMBS,
+    breadcrumbs = [],
     collapsibleGroups,
     submenu = "list",
     floating,
@@ -175,6 +153,7 @@ export const SidebarBlockFrame = forwardRef<HTMLDivElement, SidebarBlockProps & 
             </a>
           </div>
         )}
+        {groups.length > 0 && (
         <div className="oc-sidebar-content">
           {groups.map((g, i) =>
             collapsibleGroups ? (
@@ -190,6 +169,7 @@ export const SidebarBlockFrame = forwardRef<HTMLDivElement, SidebarBlockProps & 
             ),
           )}
         </div>
+        )}
         {(footer != null || user) && (
           <div className="oc-sidebar-footer">
             {footer ?? (user && (
@@ -204,7 +184,7 @@ export const SidebarBlockFrame = forwardRef<HTMLDivElement, SidebarBlockProps & 
       <div className="oc-block-sb-main">
         <header className="oc-block-sb-bar">
           <span className="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" aria-hidden="true">{webiconNode("mdi:dock-left")}</span>
-          <span className="oc-block-sb-sep" />
+          {breadcrumbs.length > 0 && <span className="oc-block-sb-sep" />}
           {breadcrumbs.length > 0 && (
             <nav aria-label="Breadcrumb">
               <ol className="oc-breadcrumb oc-breadcrumb--chevron">
@@ -220,12 +200,7 @@ export const SidebarBlockFrame = forwardRef<HTMLDivElement, SidebarBlockProps & 
           )}
         </header>
         <div className="oc-block-sb-body">
-          {children ?? (
-            <>
-              <div className="oc-block-sb-ph" /><div className="oc-block-sb-ph" /><div className="oc-block-sb-ph" />
-              <div className="oc-block-sb-ph oc-block-sb-ph--wide" />
-            </>
-          )}
+          {children}
         </div>
       </div>
     </div>

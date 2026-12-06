@@ -229,6 +229,12 @@ const MANUAL = new Set(external ? external.MANUAL ?? [] : [
   "auth-split", "hero-orbit",
   // 0.17.0: app-header is written by hand (overflow More menu, search slot, module); its CONFIG above is kept for reference.
   "app-header",
+  // 0.18.0 (demo clean-up): without props or slots these blocks show no demo content (no snippet fallback), as React and Vue.
+  // They are written by hand now; their CONFIG above is kept for reference only.
+  "app-shell", "login-01", "login-02", "login-03", "signup-01", "signup-02", "otp-01", "otp-02", "forgot-password", "reset-password",
+  "auth", "sidebar-01", "sidebar-02", "sidebar-03", "sidebar-04", "sidebar-05",
+  "content-blocks", "cta", "data-table", "faq", "features", "footer", "form-page", "hero", "hero-split", "module-header", "page-hero",
+  "pricing", "process", "profile-header", "spotlight", "stats", "stats-counter", "team-list", "two-factor",
 ]);
 
 const VOID = new Set(["input", "br", "img", "hr", "meta", "link", "source", "wbr", "col", "area", "base", "embed", "track", "param"]);

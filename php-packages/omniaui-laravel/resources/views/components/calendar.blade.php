@@ -3,11 +3,22 @@
      OmniaUI calendar (0.17.0): a month to pick a day or a range from. Rendered on the server; picking, the arrow keys and
      the summary come from /js/oc-calendar.js (npx omniaui copy-js calendar). Props: month ('2026-10', default: of the value
      or today), value ('2026-10-20', single), start / end (range), mode (single|range), min, max, today, name (a hidden input
-     with the choice for a form), nav (true: previous / next month as links with ?month=), locale (default app()->getLocale()). --}}
-@props(['month' => null, 'value' => null, 'start' => null, 'end' => null, 'mode' => 'single', 'min' => null, 'max' => null, 'today' => null, 'name' => null, 'nav' => true, 'locale' => null])
+     with the choice for a form), nav (true: previous / next month as links with ?month=; 'prev' or 'next' shows only that
+     link), locale (default app()->getLocale()).
+     0.18.0: without a month prop the month comes from ?month= in the URL (only a valid "2026-10"; anything else is ignored),
+     so the previous / next links work. prevMonth / nextMonth (optional, "2026-10") override the month a link goes to (two
+     calendars side by side that move together). --}}
+@props(['month' => null, 'value' => null, 'start' => null, 'end' => null, 'mode' => 'single', 'min' => null, 'max' => null, 'today' => null, 'name' => null, 'nav' => true, 'locale' => null, 'prevMonth' => null, 'nextMonth' => null])
 @php
+    $ocYm = fn ($v) => is_string($v) && preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $v) === 1;
     $today = $today ?? now()->format('Y-m-d');
-    $month = $month ?? substr((string) ($mode === 'range' ? ($start ?? $today) : ($value ?? $today)), 0, 7);
+    if (! $ocYm($month)) {
+        $ocQuery = request()->query('month');
+        $month = $ocYm($ocQuery) ? $ocQuery : substr((string) ($mode === 'range' ? ($start ?? $today) : ($value ?? $today)), 0, 7);
+    }
+    if (! $ocYm($month)) {
+        $month = substr($today, 0, 7);
+    }
     $first = \Carbon\CarbonImmutable::createFromFormat('Y-m-d', $month.'-01')->setTime(12, 0);
     $locale = $locale ?? app()->getLocale();
     $gridStart = $first->subDays(($first->dayOfWeekIso + 6) % 7);
@@ -22,16 +33,16 @@
         return [false, $iso > $start && $iso < $end ? ['oc-calendar-day--range-middle'] : []];
     };
     $tab = $sel && str_starts_with($sel, $month) ? $sel : (str_starts_with($today, $month) ? $today : $month.'-01');
-    $prev = $first->subMonth()->format('Y-m');
-    $next = $first->addMonth()->format('Y-m');
+    $prev = $ocYm($prevMonth) ? $prevMonth : $first->subMonth()->format('Y-m');
+    $next = $ocYm($nextMonth) ? $nextMonth : $first->addMonth()->format('Y-m');
 @endphp
 <div {{ $attributes->class(['oc-calendar'])->merge(['role' => 'group', 'aria-label' => $title, 'data-oc-calendar' => $mode === 'range' ? 'range' : '']) }}>
     <div class="oc-calendar-header">
-        @if ($nav)
+        @if ($nav && $nav !== 'next')
             <a class="oc-calendar-nav" href="{{ request()->fullUrlWithQuery(['month' => $prev]) }}" aria-label="Previous month"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
         @endif
         <h3 class="oc-calendar-title" aria-live="polite">{{ ucfirst($title) }}</h3>
-        @if ($nav)
+        @if ($nav && $nav !== 'prev')
             <a class="oc-calendar-nav" href="{{ request()->fullUrlWithQuery(['month' => $next]) }}" aria-label="Next month"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
         @endif
     </div>

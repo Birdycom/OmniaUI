@@ -18,8 +18,9 @@ class V0180AuthShellTest extends TestCase
         $this->assertStringContainsString('class="oc-block-shell-toggle" type="checkbox" id="oc-shell-toggle" aria-label="Toggle sidebar"', $html);
         $this->assertStringNotContainsString('Collapse sidebar', $html);
 
-        $own = $this->render('<x-oc::block.app-shell toggle-label="Menu" />');
-        $this->assertStringContainsString('aria-label="Menu"', $own);
+        // 0.18.0: no demo header; the toggle in your own header takes the same label (app-header toggle-label)
+        $own = $this->render('<x-oc::block.app-shell toggle-label="Menu"><x-slot:header><x-oc::block.app-header toggle-for="oc-shell-toggle" toggle-label="Menu" /></x-slot:header></x-oc::block.app-shell>');
+        $this->assertStringContainsString('type="checkbox" id="oc-shell-toggle" aria-label="Menu"', $own);
         $this->assertStringContainsString('data-tooltip="Menu"', $own);
         $this->assertStringContainsString('<span class="oc-visually-hidden">Menu</span>', $own);
     }
@@ -34,7 +35,7 @@ class V0180AuthShellTest extends TestCase
 
     public function test_app_header_toggle_label(): void
     {
-        $html = $this->render('<x-oc::block.app-header toggle-label="Menu" />');
+        $html = $this->render('<x-oc::block.app-header toggle-for="oc-shell-toggle" toggle-label="Menu" />');
         $this->assertStringContainsString('data-tooltip="Menu"', $html);
         $this->assertStringNotContainsString(' title=', $html);
     }

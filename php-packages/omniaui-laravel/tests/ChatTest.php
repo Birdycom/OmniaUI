@@ -58,9 +58,15 @@ class ChatTest extends TestCase
         $this->assertElement($html, 'button', 'oc-message__action', ['aria-label' => 'Reply']);
     }
 
-    public function test_message_list_demo_has_dividers_and_attachment_kinds(): void
+    public function test_message_list_items_have_dividers_and_attachment_kinds(): void
     {
-        $html = $this->render('<x-oc::message.list />');
+        // 0.18.0: no demo conversation without items; the log label is generic
+        $empty = $this->render('<x-oc::message.list />');
+        $this->assertSame('<div class="oc-message-list" role="log" aria-label="Conversation"> </div>', $empty);
+
+        $html = $this->render(<<<'BLADE'
+            <x-oc::message.list label="Conversation with Customer 1" :items="[['divider' => 'Tuesday 14 October'], ['sender' => 'Customer 1', 'avatar' => 'C1', 'text' => 'Hello', 'id' => 'oc-message-demo-question'], ['divider' => 'Customer 1 marked this question as answered', 'system' => true]]" />
+            BLADE);
         $this->assertElement($html, 'div', 'oc-message-list', ['role' => 'log', 'aria-label' => 'Conversation with Customer 1']);
         $this->assertStringContainsString('<div class="oc-message-divider oc-message-divider--system" role="note"><span>Customer 1 marked this question as answered</span></div>', $html);
         $this->assertStringContainsString('id="oc-message-demo-question"', $html);
@@ -71,7 +77,9 @@ class ChatTest extends TestCase
 
     public function test_message_thread_renders_header_composer_overlay_and_script_once(): void
     {
-        $html = $this->render('<x-oc::message-thread id="t" busy /><x-oc::message-thread id="u" note="Closed" busy-title="" :menu="[]" :status="[]" />');
+        $html = $this->render(<<<'BLADE'
+            <x-oc::message-thread id="t" busy title="Kitchen worktop" :participants="[['initials' => 'C1', 'name' => 'Customer 1']]" :menu="[['label' => 'Mark as unread']]" /><x-oc::message-thread id="u" note="Closed" busy-title="" />
+            BLADE);
 
         $this->assertElement($html, 'section', 'oc-message-thread', ['aria-labelledby' => 't-title', 'aria-busy' => 'true']);
         $this->assertStringContainsString('popovertarget="t-menu" aria-label="Conversation actions"', $html);
@@ -80,6 +88,20 @@ class ChatTest extends TestCase
         $this->assertStringContainsString('<p class="oc-message-thread__note">Closed</p>', $html);
         $this->assertSame(1, substr_count($html, 'oc-message-thread__busy'));
         $this->assertSame(1, substr_count($html, '<script>'));
+        // 0.18.0: u has no title, meta, people, status or menu: no header, the section is labelled "Conversation"
+        $this->assertStringContainsString('<section aria-label="Conversation" class="oc-message-thread"> <div class="oc-message-thread__scroll"', $html);
+        $this->assertSame(1, substr_count($html, 'oc-message-thread__header'));
+    }
+
+    public function test_message_thread_without_props_shows_no_demo_content(): void
+    {
+        $html = $this->render('<x-oc::message-thread id="t" />');
+
+        $this->assertDoesNotMatchRegularExpression('/Customer \d|Project 1|Urgent|Kitchen|oc-message--|oc-message-divider|oc-dropdown-menu|oc-avatar/', preg_replace('/<script>.*<\/script>/s', '', $html));
+        $this->assertStringContainsString('<div class="oc-message-list"> </div>', $html);
+        $this->assertStringContainsString('placeholder="Type your reply…"', $html);
+        $this->assertStringContainsString('<span class="oc-chat-composer__hint">Ctrl + Enter to send</span>', $html);
+        $this->assertStringContainsString('<strong>Sending message…</strong>', $html);
     }
 
     public function test_prose_renders_the_demo_and_size_modifier(): void

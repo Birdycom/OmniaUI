@@ -15,13 +15,14 @@
        .oc-block-authmin: Minimal centered column without a card
        .oc-separator-text: Divider with centered text (separator component)
        .oc-otp: Code input drawn as cells (component); set --oc-otp-length and maxlength
-     Blade: <x-oc::block.otp-01> - attributes merge onto the root element.
-     Blade slots (each falls back to the snippet content when empty): title, text, fields, footer, default.
-     The default slot replaces the whole content; each named slot replaces one region (a plain string works too).
+     Blade: <x-oc::block.otp-01> - attributes merge onto the root element. Written by hand (MANUAL in tools/build-blocks.mjs).
+     Blade slots (a plain string works too): title, text, fields, footer, default.
+     The default slot replaces the whole content; each named slot replaces one region. Without them the block shows only the
+       generic texts (title, labels, button): no demo content.
      Props (0.18.0, optional): fullPage (fills the viewport without the frame), noValidate (novalidate on the form), the field
        labels and placeholders, showLabel / hideLabel / toggleLabel (password button); footer, legal, links and quotes only
        when you pass them (no demo content).
-     Props (0.17.0, optional): form (array of attributes merged onto the <form>, e.g. ['wire:submit' => 'login']; it can override action / method; with it a non-GET form gets @csrf); heading-level (1 default; 2 renders the title as an h2 with the same look).
+     Props (0.17.0, optional): form (array of attributes merged onto the <form>, e.g. ['wire:submit' => 'login']; it can override action / method; a non-GET form gets @csrf (0.18.0: also without form)); heading-level (1 default; 2 renders the title as an h2 with the same look).
 --}}
 @props(['form' => null, 'headingLevel' => 1, 'title' => null, 'text' => null, 'fields' => null, 'footer' => null, 'fullPage' => false, 'noValidate' => false, 'codeLabel' => 'Verification code', 'description' => null])
 @php
@@ -33,7 +34,7 @@
         {{ $slot }}
     @else
   <form {{ $ocForm }}>
-      @if (is_array($form) && strtolower((string) $ocForm->get('method', 'get')) !== 'get') @csrf @endif
+      @if (strtolower((string) $ocForm->get('method', 'get')) !== 'get') @csrf @endif
     <span class="oc-block-authcard-logo"><svg data-icon="mdi:shield-outline" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 11c0 5.55-3.84 10.74-9 12c-5.16-1.26-9-6.45-9-12V5l9-4l9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21"/></svg></span>
     <div class="oc-block-authcard-head">
       <{{ $ocHeading }} class="oc-block-authcard-title">

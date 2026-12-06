@@ -148,16 +148,40 @@ describe('0.17.0 auth page blocks', () => {
   })
 })
 
+const SB_BRAND = { title: 'Documentation', sub: 'v1.0.0', icon: 'mdi:layers-outline' }
+const SB_GROUPS = [
+  { label: 'Getting started', items: [{ label: 'Introduction', icon: 'mdi:book-open-variant-outline', current: true }, { label: 'Installation', icon: 'mdi:code-tags' }] },
+  { label: 'Building', items: [{ label: 'Components', icon: 'mdi:layers-outline', badge: '24' }, { label: 'Blocks', icon: 'mdi:file-document-outline' }] },
+  { label: 'Reference', open: false, items: [{ label: 'Charts', icon: 'mdi:chart-bar' }] },
+]
+const SB_NESTED = [
+  { label: 'Platform', items: [
+    { label: 'Dashboard', icon: 'mdi:home-outline', open: true, items: [{ label: 'Overview' }, { label: 'Analytics' }, { label: 'Reports' }] },
+    { label: 'Projects', icon: 'mdi:folder-outline', items: [{ label: 'Active' }, { label: 'Archived' }] },
+    { label: 'Team', icon: 'mdi:account-outline', items: [{ label: 'Members' }] },
+  ] },
+]
+
 describe('0.17.0 sidebar blocks', () => {
+  it('0.18.0: without props no demo content (brand, menu, user, breadcrumb, placeholders)', () => {
+    for (const Block of [OcBlockSidebar01, OcBlockSidebar02, OcBlockSidebar03, OcBlockSidebar04, OcBlockSidebar05]) {
+      const w = mount(Block)
+      expect(w.find('aside.oc-sidebar').exists()).toBe(true)
+      expect(w.find('.oc-sidebar-header, .oc-sidebar-content, .oc-sidebar-footer, nav, .oc-block-sb-sep, .oc-block-sb-ph').exists()).toBe(false)
+      expect(w.find('.oc-block-sb-body').element.childElementCount).toBe(0)
+      expect(w.text()).toBe('')
+    }
+  })
+
   it('sidebar-01: brand, labelled groups, badge, current page and user footer', () => {
-    const w = mount(OcBlockSidebar01)
+    const w = mount(OcBlockSidebar01, { props: { brand: SB_BRAND, groups: SB_GROUPS, user: { name: 'User 1', email: 'user1@company1.example', initials: 'U1' }, breadcrumbs: [{ label: 'Building', href: '/docs', icon: 'mdi:home-outline' }, { label: 'Overview' }] } })
     expect(w.classes()).toEqual(['oc-block-sb'])
     expect(w.find('.oc-sidebar-header strong').text()).toBe('Documentation')
-    expect(w.findAll('.oc-sidebar-group')).toHaveLength(2)
+    expect(w.findAll('.oc-sidebar-group')).toHaveLength(3)
     expect(w.find('[aria-current=page] .oc-sidebar-menu-label').text()).toBe('Introduction')
     expect(w.find('.oc-sidebar-menu-badge').text()).toBe('24')
     expect(w.find('.oc-sidebar-footer .oc-user-name').text()).toBe('User 1')
-    expect(w.findAll('.oc-block-sb-ph')).toHaveLength(4)
+    expect(w.find('.oc-block-sb-sep').exists()).toBe(true)
     expect(w.find('.oc-breadcrumb-item[aria-current=page]').text()).toBe('Overview')
   })
 
@@ -173,7 +197,7 @@ describe('0.17.0 sidebar blocks', () => {
   })
 
   it('sidebar-02: groups fold with details', () => {
-    const w = mount(OcBlockSidebar02)
+    const w = mount(OcBlockSidebar02, { props: { groups: SB_GROUPS } })
     const groups = w.findAll('details.oc-block-sb-group')
     expect(groups).toHaveLength(3)
     expect((groups[0].element as HTMLDetailsElement).open).toBe(true)
@@ -183,10 +207,10 @@ describe('0.17.0 sidebar blocks', () => {
   })
 
   it('sidebar-03 visible submenus, sidebar-05 collapsible submenus, sidebar-04 floating', () => {
-    const w3 = mount(OcBlockSidebar03)
-    expect(w3.findAll('.oc-sidebar-menu-sub')).toHaveLength(2)
+    const w3 = mount(OcBlockSidebar03, { props: { groups: SB_NESTED } })
+    expect(w3.findAll('.oc-sidebar-menu-sub')).toHaveLength(3)
     expect(w3.find('details').exists()).toBe(false)
-    const w5 = mount(OcBlockSidebar05)
+    const w5 = mount(OcBlockSidebar05, { props: { groups: SB_NESTED } })
     const items = w5.findAll('details.oc-sidebar-collapsible')
     expect(items).toHaveLength(3)
     expect((items[0].element as HTMLDetailsElement).open).toBe(true)

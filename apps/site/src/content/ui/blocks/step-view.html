@@ -128,7 +128,18 @@ const emit = defineEmits&lt;{ send: [answer: number | undefined] }&gt;()
     &lt;/template&gt;
   &lt;/OcBlockStepView&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::block.step-view&gt;
+<oc-code lang="blade">{{-- $step: your step model (title, text and content blocks); every other part is passed as a prop or slot --}}
+&lt;x-oc::block.step-view place="Market street 1" task="Find the year carved above the door."
+  :question="[
+    'kicker' =&gt; 'Question · 20 points',
+    'text' =&gt; 'In which year was the town hall built?',
+    'options' =&gt; ['1890', '1910', '1930', '1950'],
+    'hint' =&gt; 'One try: your first answer counts.',
+  ]"&gt;
+  &lt;x-slot:back&gt;&lt;x-oc::button variant="ghost" size="sm" href="/route"&gt;&lt;x-oc::webicon name="mdi:arrow-left" /&gt; All steps&lt;/x-oc::button&gt;&lt;/x-slot:back&gt;
+  &lt;x-slot:distance&gt;&lt;x-oc::badge variant="outline"&gt;12 m away&lt;/x-oc::badge&gt;&lt;/x-slot:distance&gt;
+  &lt;x-slot:picture&gt;&lt;svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Town hall seen from the square"&gt;&lt;rect width="320" height="180" class="oc-block-art-sky"/&gt;&lt;circle cx="262" cy="42" r="18" class="oc-block-art-sun"/&gt;&lt;rect x="92" y="62" width="136" height="96" class="oc-block-art-wall"/&gt;&lt;path d="M84 66 160 24l76 42z" class="oc-block-art-roof"/&gt;&lt;rect x="150" y="34" width="20" height="30" class="oc-block-art-roof"/&gt;&lt;rect x="110" y="84" width="18" height="24" class="oc-block-art-sky"/&gt;&lt;rect x="151" y="84" width="18" height="24" class="oc-block-art-sky"/&gt;&lt;rect x="192" y="84" width="18" height="24" class="oc-block-art-sky"/&gt;&lt;rect x="146" y="120" width="28" height="38" class="oc-block-art-roof"/&gt;&lt;rect y="158" width="320" height="22" class="oc-block-art-land"/&gt;&lt;/svg&gt;&lt;/x-slot:picture&gt;
+  &lt;x-slot:badges&gt;&lt;x-oc::badge variant="info"&gt;Step 3&lt;/x-oc::badge&gt;&lt;x-oc::badge variant="outline"&gt;20 points&lt;/x-oc::badge&gt;&lt;/x-slot:badges&gt;
   &lt;x-slot:title&gt;{{ $step-&gt;name }}&lt;/x-slot:title&gt;
   &lt;p&gt;{{ $step-&gt;text }}&lt;/p&gt;
   &lt;x-slot:blocks&gt;
@@ -171,8 +182,11 @@ class StepScreen extends Component
 
 {{-- resources/views/livewire/step-screen.blade.php --}}
 &lt;div&gt;
-    {{-- the block keeps its own top row, picture, place and task; title, text, blocks and question come from here --}}
-    &lt;x-oc::block.step-view&gt;
+    &lt;x-oc::block.step-view place="Market street 1" task="Find the year carved above the door."&gt;
+        &lt;x-slot:back&gt;&lt;x-oc::button variant="ghost" size="sm" href="/route" wire:navigate&gt;&lt;x-oc::webicon name="mdi:arrow-left" /&gt; All steps&lt;/x-oc::button&gt;&lt;/x-slot:back&gt;
+        &lt;x-slot:distance&gt;&lt;x-oc::badge variant="outline"&gt;12 m away&lt;/x-oc::badge&gt;&lt;/x-slot:distance&gt;
+        &lt;x-slot:picture&gt;&lt;svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Town hall seen from the square"&gt;&lt;rect width="320" height="180" class="oc-block-art-sky"/&gt;&lt;circle cx="262" cy="42" r="18" class="oc-block-art-sun"/&gt;&lt;rect x="92" y="62" width="136" height="96" class="oc-block-art-wall"/&gt;&lt;path d="M84 66 160 24l76 42z" class="oc-block-art-roof"/&gt;&lt;rect x="150" y="34" width="20" height="30" class="oc-block-art-roof"/&gt;&lt;rect x="110" y="84" width="18" height="24" class="oc-block-art-sky"/&gt;&lt;rect x="151" y="84" width="18" height="24" class="oc-block-art-sky"/&gt;&lt;rect x="192" y="84" width="18" height="24" class="oc-block-art-sky"/&gt;&lt;rect x="146" y="120" width="28" height="38" class="oc-block-art-roof"/&gt;&lt;rect y="158" width="320" height="22" class="oc-block-art-land"/&gt;&lt;/svg&gt;&lt;/x-slot:picture&gt;
+        &lt;x-slot:badges&gt;&lt;x-oc::badge variant="info"&gt;Step 3&lt;/x-oc::badge&gt;&lt;x-oc::badge variant="outline"&gt;20 points&lt;/x-oc::badge&gt;&lt;/x-slot:badges&gt;
         &lt;x-slot:title&gt;{{ $title }}&lt;/x-slot:title&gt;
         &lt;p&gt;The town hall stands on the north side of the square. Look at the stone above the main door.&lt;/p&gt;
         &lt;x-slot:blocks&gt;

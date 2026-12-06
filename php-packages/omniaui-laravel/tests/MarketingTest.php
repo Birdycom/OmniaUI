@@ -90,7 +90,7 @@ class MarketingTest extends TestCase
             'about-timeline' => ['about-timeline', 'oc-block-about oc-accent--blue'],
             'contact-grid' => ['contact-grid', 'oc-block-contact'],
             'hero-orbit' => ['hero-orbit', 'oc-block-orbit oc-section-pad'],
-            'profile-header' => ['profile-header', 'oc-block-profile oc-accent--violet'],
+            'profile-header' => ['profile-header', 'oc-block-profile'],
             'portfolio-grid' => ['portfolio-grid', 'oc-block-portfolio oc-section-pad'],
         ];
     }

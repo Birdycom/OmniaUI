@@ -4,8 +4,9 @@ import { cx } from "../utils";
 import { PasswordInput } from "../components/PasswordInput";
 
 export interface BlockAuthSplitProps extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "onSubmit"> {
-  /** Brand link content (icon + name). */
+  /** Brand link content (icon + name). 0.18.0: the panel shows a brand link only with it. */
   logo?: ReactNode;
+  /** Target of the brand link (default "/"). */
   logoHref?: string;
   quote?: ReactNode;
   quoteAuthor?: ReactNode;
@@ -14,8 +15,11 @@ export interface BlockAuthSplitProps extends Omit<HTMLAttributes<HTMLDivElement>
   headingLevel?: 1 | 2;
   subtitle?: ReactNode;
   submitLabel?: ReactNode;
+  /** 0.18.0: the forgot-password link is only shown with an href. */
   forgotHref?: string;
   forgotLabel?: ReactNode;
+  /** 0.18.0: placeholder of the e-mail field (none by default). */
+  emailPlaceholder?: string;
   rememberLabel?: ReactNode;
   onSubmit?: (values: { email: string; password: string; remember: boolean }) => void;
   /** 0.17.0: photo URL for the brand panel (`.oc-block-authsplit-brand--photo`, under a dark layer). */
@@ -28,16 +32,17 @@ export interface BlockAuthSplitProps extends Omit<HTMLAttributes<HTMLDivElement>
 export const BlockAuthSplit = forwardRef<HTMLDivElement, BlockAuthSplitProps>(function BlockAuthSplit(
   {
     logo,
-    logoHref = "#",
+    logoHref = "/",
     quote,
     quoteAuthor,
     title = "Welcome back",
     headingLevel = 1,
     subtitle,
     submitLabel = "Sign in",
-    forgotHref = "#",
+    forgotHref,
     forgotLabel = "Forgot password?",
     rememberLabel = "Remember me",
+    emailPlaceholder,
     onSubmit,
     photo,
     formProps,
@@ -76,7 +81,7 @@ export const BlockAuthSplit = forwardRef<HTMLDivElement, BlockAuthSplitProps>(fu
           <div className="oc-block-authsplit-fields">
             <div className="oc-field">
               <label className="oc-field-label" htmlFor={`${id}-email`}>E-mail</label>
-              <input className="oc-input" id={`${id}-email`} name="email" type="email" autoComplete="username" placeholder="name@company1.example" required />
+              <input className="oc-input" id={`${id}-email`} name="email" type="email" autoComplete="username" placeholder={emailPlaceholder} required />
             </div>
             <div className="oc-field">
               <label className="oc-field-label" htmlFor={`${id}-password`}>Password</label>
@@ -84,7 +89,7 @@ export const BlockAuthSplit = forwardRef<HTMLDivElement, BlockAuthSplitProps>(fu
             </div>
             <div className="oc-block-authsplit-row">
               <label><input className="oc-checkbox" type="checkbox" name="remember" /> {rememberLabel}</label>
-              <a className="oc-link" href={forgotHref}>{forgotLabel}</a>
+              {forgotHref != null && <a className="oc-link" href={forgotHref}>{forgotLabel}</a>}
             </div>
             <button className="oc-btn w-full" type="submit">{submitLabel}</button>
           </div>

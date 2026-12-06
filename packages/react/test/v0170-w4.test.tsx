@@ -175,18 +175,46 @@ describe("0.17.0 auth page blocks", () => {
   });
 });
 
+const SB_BRAND = { title: "Documentation", sub: "v1.0.0", icon: "mdi:layers-outline" };
+const SB_GROUPS = [
+  { label: "Getting started", items: [{ label: "Introduction", icon: "mdi:book-open-variant-outline", current: true }, { label: "Installation", icon: "mdi:code-tags" }] },
+  { label: "Building", items: [{ label: "Components", icon: "mdi:layers-outline", badge: "24" }, { label: "Blocks", icon: "mdi:file-document-outline" }] },
+  { label: "Reference", open: false, items: [{ label: "Charts", icon: "mdi:chart-bar" }] },
+];
+const SB_NESTED = [
+  { label: "Platform", items: [
+    { label: "Dashboard", icon: "mdi:home-outline", open: true, items: [{ label: "Overview" }, { label: "Analytics" }, { label: "Reports" }] },
+    { label: "Projects", icon: "mdi:folder-outline", items: [{ label: "Active" }, { label: "Archived" }] },
+    { label: "Team", icon: "mdi:account-outline", items: [{ label: "Members" }] },
+  ] },
+];
+
 describe("0.17.0 sidebar blocks", () => {
+  it("0.18.0: without props no demo content (brand, menu, user, breadcrumb, placeholders)", () => {
+    for (const Block of [BlockSidebar01, BlockSidebar02, BlockSidebar03, BlockSidebar04, BlockSidebar05]) {
+      const { container } = render(<Block />);
+      const root = container.firstElementChild!;
+      expect(root.querySelector("aside.oc-sidebar")).not.toBeNull();
+      expect(root.querySelector(".oc-sidebar-header, .oc-sidebar-content, .oc-sidebar-footer, nav, .oc-block-sb-sep, .oc-block-sb-ph")).toBeNull();
+      expect(root.querySelector(".oc-block-sb-body")!.childElementCount).toBe(0);
+      expect(root.textContent).toBe("");
+    }
+  });
+
   it("sidebar-01: brand, labelled groups, badge, current page and user footer", () => {
-    const { container } = render(<BlockSidebar01 />);
+    const { container } = render(
+      <BlockSidebar01 brand={SB_BRAND} groups={SB_GROUPS} user={{ name: "User 1", email: "user1@company1.example", initials: "U1" }}
+        breadcrumbs={[{ label: "Building", href: "/docs", icon: "mdi:home-outline" }, { label: "Overview" }]} />,
+    );
     const root = container.firstElementChild!;
     expect(root.className).toBe("oc-block-sb");
     expect(root.querySelector(".oc-sidebar-header strong")!.textContent).toBe("Documentation");
-    expect(root.querySelectorAll(".oc-sidebar-group")).toHaveLength(2);
+    expect(root.querySelectorAll(".oc-sidebar-group")).toHaveLength(3);
     expect(root.querySelector(".oc-sidebar-group-label")!.textContent).toBe("Getting started");
     expect(root.querySelector("[aria-current=page] .oc-sidebar-menu-label")!.textContent).toBe("Introduction");
     expect(root.querySelector(".oc-sidebar-menu-badge")!.textContent).toBe("24");
     expect(root.querySelector(".oc-sidebar-footer .oc-user-name")!.textContent).toBe("User 1");
-    expect(root.querySelectorAll(".oc-block-sb-ph")).toHaveLength(4);
+    expect(root.querySelector(".oc-block-sb-sep")).not.toBeNull();
     expect(root.querySelector(".oc-breadcrumb-item[aria-current=page]")!.textContent).toBe("Overview");
   });
 
@@ -208,7 +236,7 @@ describe("0.17.0 sidebar blocks", () => {
   });
 
   it("sidebar-02: groups fold with details; open defaults to true", () => {
-    const { container } = render(<BlockSidebar02 />);
+    const { container } = render(<BlockSidebar02 groups={SB_GROUPS} />);
     const groups = container.querySelectorAll("details.oc-block-sb-group");
     expect(groups).toHaveLength(3);
     expect((groups[0] as HTMLDetailsElement).open).toBe(true);
@@ -218,10 +246,10 @@ describe("0.17.0 sidebar blocks", () => {
   });
 
   it("sidebar-03: visible submenus; sidebar-05: collapsible submenus", () => {
-    const { container } = render(<BlockSidebar03 />);
-    expect(container.querySelectorAll(".oc-sidebar-menu-sub")).toHaveLength(2);
+    const { container } = render(<BlockSidebar03 groups={SB_NESTED} />);
+    expect(container.querySelectorAll(".oc-sidebar-menu-sub")).toHaveLength(3);
     expect(container.querySelector("details")).toBeNull();
-    const { container: c5 } = render(<BlockSidebar05 />);
+    const { container: c5 } = render(<BlockSidebar05 groups={SB_NESTED} />);
     const items = c5.querySelectorAll("details.oc-sidebar-collapsible");
     expect(items).toHaveLength(3);
     expect((items[0] as HTMLDetailsElement).open).toBe(true);

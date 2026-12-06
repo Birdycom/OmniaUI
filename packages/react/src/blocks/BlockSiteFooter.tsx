@@ -74,7 +74,9 @@ export const BlockSiteFooter = forwardRef<HTMLElement, BlockSiteFooterProps>(fun
   const mailId = `oc-ft-mail-${useId().replace(/[^\w-]/g, "")}`;
   const brandLink = brandMark
     ? <BrandMark href={brandHref} size="sm" {...brandMark} />
-    : <a className="oc-site-header__brand" href={brandHref}>{brand}</a>;
+    : brand != null && brand !== "" && brand !== false
+      ? <a className="oc-site-header__brand" href={brandHref}>{brand}</a>
+      : null; // 0.18.0: no empty logo link without brand
   const socialList = social && social.length > 0 && (
     <ul className="oc-site-footer__social" aria-label={socialLabel}>
       {social.map((s, i) => (

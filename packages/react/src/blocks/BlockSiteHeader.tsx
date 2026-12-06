@@ -46,7 +46,8 @@ export const BlockSiteHeader = forwardRef<HTMLElement, BlockSiteHeaderProps>(fun
   return (
     <header ref={ref} className={cx("oc-site-header", variant && `oc-site-header--${variant}`, container && "oc-site-header--container", className)} {...rest}>
       <div className="oc-container oc-site-header__inner">
-        {brandMark ? <BrandMark href={brandHref} {...brandMark} /> : <a className="oc-site-header__brand" href={brandHref}>{brand}</a>}
+        {/* 0.18.0: no empty logo link without brand */}
+        {brandMark ? <BrandMark href={brandHref} {...brandMark} /> : brand != null && brand !== "" && brand !== false && <a className="oc-site-header__brand" href={brandHref}>{brand}</a>}
         <button className="oc-site-header__toggle" type="button" aria-label={menuLabel} popoverTarget={navId}>{menuIcon != null ? webiconNode(menuIcon) : "☰"}</button>
         <nav className="oc-site-header__nav" id={navId} aria-label={navLabel} {...attrs({ popover: "" })}>
           {links.map((l, i) => (

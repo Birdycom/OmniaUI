@@ -65,6 +65,8 @@ describe('compound OcTabs', () => {
 
   it('links ids, marks the active tab and panel, v-model updates on click', async () => {
     const w = mount(Host, { attachTo: document.body })
+    // 0.18.0: aria-controls follows the mounted panels (set right after the panels mount)
+    await nextTick()
     const tabs = w.findAll('[role="tab"]')
     expect(tabs[0].attributes('aria-selected')).toBe('true')
     expect(tabs[0].attributes('id')).toBe('t1-tab-a')

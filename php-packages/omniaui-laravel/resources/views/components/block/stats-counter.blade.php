@@ -1,22 +1,22 @@
 {{-- OmniaUI block: stats-counter — Key figures that count up when they scroll into view (CSS only). Needs @birdycom/omniaui-blocks + @birdycom/omniaui CSS.
-     Blade: <x-oc::block.stats-counter> - attributes merge onto the root element.
-     Blade slots (each falls back to the snippet content when empty): default.
+     Blade: <x-oc::block.stats-counter> - attributes merge onto the root element. Written by hand (MANUAL in tools/build-blocks.mjs).
+     0.18.0: the props follow React; without them the block is empty (no demo counters).
+     Props (optional): stats (or items: [['to' => 640, 'suffix' => '+', 'label' => …]]; the counter counts up to `to` when it
+       scrolls into view). Blade slot: default (replaces the counters).
 --}}
+@props(['stats' => null, 'items' => null])
+@php
+    $ocStats = is_array($stats) ? $stats : (is_array($items) ? $items : []);
+@endphp
 <div {{ $attributes->merge(['class' => 'oc-block-stats']) }}>
-    @if (! $slot->isEmpty())
-        {{ $slot }}
-    @else
+  @if (! $slot->isEmpty())
+  {{ $slot }}
+  @else
+  @foreach ($ocStats as $ocStat)
   <div class="oc-block-stat">
-    <strong class="oc-block-stat-value oc-counter oc-counter--on-view" style="--oc-counter-to: 640; --oc-counter-suffix: '+'"></strong>
-    <span class="oc-block-stat-label">Utility families</span>
+    <strong class="oc-block-stat-value oc-counter oc-counter--on-view" style="--oc-counter-to: {{ (float) ($ocStat['to'] ?? 0) }}@if (isset($ocStat['suffix']) && $ocStat['suffix'] !== ''); --oc-counter-suffix: '{{ str_replace(["'", '\\'], '', (string) $ocStat['suffix']) }}'@endif"></strong>
+    <span class="oc-block-stat-label">{{ $ocStat['label'] ?? '' }}</span>
   </div>
-  <div class="oc-block-stat">
-    <strong class="oc-block-stat-value oc-counter oc-counter--on-view" style="--oc-counter-to: 98; --oc-counter-suffix: '%'"></strong>
-    <span class="oc-block-stat-label">Smaller CSS on demand</span>
-  </div>
-  <div class="oc-block-stat">
-    <strong class="oc-block-stat-value oc-counter oc-counter--on-view" style="--oc-counter-to: 0"></strong>
-    <span class="oc-block-stat-label">Lines of JavaScript needed</span>
-  </div>
-    @endif
+  @endforeach
+  @endif
 </div>

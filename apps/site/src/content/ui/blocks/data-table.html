@@ -317,8 +317,8 @@ onMounted(() =&gt; { if (root.value) bindDataTable(root.value) })
 @php
     $tone = ['Active' =&gt; 'success', 'Pending' =&gt; 'warning', 'Archived' =&gt; 'secondary'];
 @endphp
-{{-- The block (search, status pills, sort, selection, bulk and paging in data-table.js). The toolbar slot is left empty,
-     so the block keeps its search and the Active / Including archived / Archived only pills. --}}
+{{-- The block (search, status pills, sort, selection, bulk and paging in data-table.js). Every region is a slot:
+     toolbar (search + status pills), bulk (selection bar), table and footer (count, rows per page, pages). --}}
 &lt;x-oc::block.data-table&gt;
     &lt;x-slot:title&gt;Contacts&lt;/x-slot:title&gt;
     &lt;x-slot:description&gt;All customers and suppliers.&lt;/x-slot:description&gt;
@@ -326,6 +326,22 @@ onMounted(() =&gt; { if (root.value) bindDataTable(root.value) })
         &lt;x-oc::button size="sm" variant="outline" data-oc-export=""&gt;&lt;x-oc::webicon name="mdi:download-outline" /&gt;Export&lt;/x-oc::button&gt;
         &lt;x-oc::button size="sm" href="/contacts/create"&gt;&lt;x-oc::webicon name="mdi:plus" /&gt;New contact&lt;/x-oc::button&gt;
     &lt;/x-slot:actions&gt;
+    &lt;x-slot:toolbar&gt;
+        &lt;input class="oc-input oc-data-table-search" type="search" placeholder="Search contacts..." aria-label="Search contacts"&gt;
+        &lt;div class="oc-filter-pills" role="group" aria-label="Status filter"&gt;
+            &lt;button class="oc-filter-pill" type="button" data-oc-filter="active" aria-current="true"&gt;Active&lt;/button&gt;
+            &lt;button class="oc-filter-pill" type="button" data-oc-filter="all"&gt;Including archived&lt;/button&gt;
+            &lt;button class="oc-filter-pill" type="button" data-oc-filter="archived"&gt;Archived only&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/x-slot:toolbar&gt;
+    {{-- the selection bar: data-table.js shows it while rows are selected --}}
+    &lt;x-slot:bulk&gt;
+        &lt;div class="oc-block-datatable-bulk oc-data-table-bulk" hidden&gt;
+            &lt;span data-oc-selected-count=""&gt;0 selected&lt;/span&gt;
+            &lt;x-oc::button size="sm" variant="outline" data-oc-bulk="export"&gt;&lt;x-oc::webicon name="mdi:download-outline" /&gt;Export&lt;/x-oc::button&gt;
+            &lt;x-oc::button size="sm" variant="destructive" data-oc-bulk="delete"&gt;&lt;x-oc::webicon name="mdi:trash-can-outline" /&gt;Delete&lt;/x-oc::button&gt;
+        &lt;/div&gt;
+    &lt;/x-slot:bulk&gt;
     &lt;x-slot:table&gt;
         &lt;table class="oc-table"&gt;
             &lt;thead&gt;
@@ -356,6 +372,11 @@ onMounted(() =&gt; { if (root.value) bindDataTable(root.value) })
         &lt;/table&gt;
         &lt;p class="oc-data-table-empty" hidden&gt;No contacts found.&lt;/p&gt;
     &lt;/x-slot:table&gt;
+    &lt;x-slot:footer&gt;
+        &lt;span data-oc-summary="Showing {from} to {to} of {total} entries"&gt;Showing 1 to 5 of 10 entries&lt;/span&gt;
+        &lt;label&gt;Rows per page &lt;select class="oc-select" data-oc-page-size="" aria-label="Rows per page"&gt;&lt;option&gt;5&lt;/option&gt;&lt;option&gt;10&lt;/option&gt;&lt;option&gt;25&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+        &lt;nav class="oc-data-table-pager" data-oc-pager="" aria-label="Pagination"&gt;&lt;/nav&gt;
+    &lt;/x-slot:footer&gt;
 &lt;/x-oc::block.data-table&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
@@ -388,6 +409,22 @@ class ContactsTable extends Component
                 &lt;x-oc::button size="sm" variant="outline" data-oc-export=""&gt;&lt;x-oc::webicon name="mdi:download-outline" /&gt;Export&lt;/x-oc::button&gt;
                 &lt;x-oc::button size="sm" href="/contacts/create"&gt;&lt;x-oc::webicon name="mdi:plus" /&gt;New contact&lt;/x-oc::button&gt;
             &lt;/x-slot:actions&gt;
+            &lt;x-slot:toolbar&gt;
+                &lt;input class="oc-input oc-data-table-search" type="search" placeholder="Search contacts..." aria-label="Search contacts"&gt;
+                &lt;div class="oc-filter-pills" role="group" aria-label="Status filter"&gt;
+                    &lt;button class="oc-filter-pill" type="button" data-oc-filter="active" aria-current="true"&gt;Active&lt;/button&gt;
+                    &lt;button class="oc-filter-pill" type="button" data-oc-filter="all"&gt;Including archived&lt;/button&gt;
+                    &lt;button class="oc-filter-pill" type="button" data-oc-filter="archived"&gt;Archived only&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/x-slot:toolbar&gt;
+            {{-- the selection bar: data-table.js shows it while rows are selected --}}
+            &lt;x-slot:bulk&gt;
+                &lt;div class="oc-block-datatable-bulk oc-data-table-bulk" hidden&gt;
+                    &lt;span data-oc-selected-count=""&gt;0 selected&lt;/span&gt;
+                    &lt;x-oc::button size="sm" variant="outline" data-oc-bulk="export"&gt;&lt;x-oc::webicon name="mdi:download-outline" /&gt;Export&lt;/x-oc::button&gt;
+                    &lt;x-oc::button size="sm" variant="destructive" data-oc-bulk="delete"&gt;&lt;x-oc::webicon name="mdi:trash-can-outline" /&gt;Delete&lt;/x-oc::button&gt;
+                &lt;/div&gt;
+            &lt;/x-slot:bulk&gt;
             &lt;x-slot:table&gt;
                 &lt;table class="oc-table"&gt;
                     &lt;thead&gt;
@@ -418,6 +455,11 @@ class ContactsTable extends Component
                 &lt;/table&gt;
                 &lt;p class="oc-data-table-empty" hidden&gt;No contacts found.&lt;/p&gt;
             &lt;/x-slot:table&gt;
+            &lt;x-slot:footer&gt;
+                &lt;span data-oc-summary="Showing {from} to {to} of {total} entries"&gt;Showing 1 to 5 of 10 entries&lt;/span&gt;
+                &lt;label&gt;Rows per page &lt;select class="oc-select" data-oc-page-size="" aria-label="Rows per page"&gt;&lt;option&gt;5&lt;/option&gt;&lt;option&gt;10&lt;/option&gt;&lt;option&gt;25&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+                &lt;nav class="oc-data-table-pager" data-oc-pager="" aria-label="Pagination"&gt;&lt;/nav&gt;
+            &lt;/x-slot:footer&gt;
         &lt;/x-oc::block.data-table&gt;
     &lt;/div&gt;
 &lt;/div&gt;</oc-code>

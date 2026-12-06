@@ -14,13 +14,14 @@
        .oc-block-authduo-logo / -quote: Panel logo and quote
        .oc-block-authmin: Minimal centered column without a card
        .oc-separator-text: Divider with centered text (separator component)
-     Blade: <x-oc::block.login-01> - attributes merge onto the root element.
-     Blade slots (each falls back to the snippet content when empty): title, text, fields, footer, default.
-     The default slot replaces the whole content; each named slot replaces one region (a plain string works too).
+     Blade: <x-oc::block.login-01> - attributes merge onto the root element. Written by hand (MANUAL in tools/build-blocks.mjs).
+     Blade slots (a plain string works too): title, text, fields, footer, default.
+     The default slot replaces the whole content; each named slot replaces one region. Without them the block shows only the
+       generic texts (title, labels, button): no demo content.
      Props (0.18.0, optional): fullPage (fills the viewport without the frame), noValidate (novalidate on the form), the field
        labels and placeholders, showLabel / hideLabel / toggleLabel (password button); footer, legal, links and quotes only
        when you pass them (no demo content).
-     Props (0.17.0, optional): form (array of attributes merged onto the <form>, e.g. ['wire:submit' => 'login']; it can override action / method; with it a non-GET form gets @csrf); heading-level (1 default; 2 renders the title as an h2 with the same look).
+     Props (0.17.0, optional): form (array of attributes merged onto the <form>, e.g. ['wire:submit' => 'login']; it can override action / method; a non-GET form gets @csrf (0.18.0: also without form)); heading-level (1 default; 2 renders the title as an h2 with the same look).
 --}}
 @props(['form' => null, 'headingLevel' => 1, 'title' => null, 'text' => null, 'fields' => null, 'footer' => null, 'fullPage' => false, 'noValidate' => false, 'emailLabel' => 'E-mail', 'passwordLabel' => 'Password', 'emailPlaceholder' => null, 'showLabel' => 'Show', 'hideLabel' => 'Hide', 'toggleLabel' => 'Toggle password visibility'])
 @php
@@ -32,7 +33,7 @@
         {{ $slot }}
     @else
   <form {{ $ocForm }}>
-      @if (is_array($form) && strtolower((string) $ocForm->get('method', 'get')) !== 'get') @csrf @endif
+      @if (strtolower((string) $ocForm->get('method', 'get')) !== 'get') @csrf @endif
     <span class="oc-block-authcard-logo"><svg data-icon="mdi:layers-outline" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 18.54l7.37-5.74L21 14.07l-9 7l-9-7l1.62-1.26zM12 16L3 9l9-7l9 7zm0-11.47L6.26 9L12 13.47L17.74 9z"/></svg></span>
     <div class="oc-block-authcard-head">
       <{{ $ocHeading }} class="oc-block-authcard-title">

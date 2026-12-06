@@ -1,48 +1,37 @@
 {{-- OmniaUI block: footer — Multi-column site footer. Needs @birdycom/omniaui-blocks + @birdycom/omniaui CSS.
-     Blade: <x-oc::block.footer> - attributes merge onto the root element.
-     Blade slots (each falls back to the snippet content when empty): default.
+     Blade: <x-oc::block.footer> - attributes merge onto the root element. Written by hand (MANUAL in tools/build-blocks.mjs).
+     0.18.0: the props follow React; without them the block is empty (no demo columns, links or copyright line).
+     Props (optional): columns ([['title' => …, 'links' => [['label' => …, 'href' => …]]]]), copyright, credit.
+     Blade slots (a plain string works too): copyright, credit, default (replaces the whole content).
 --}}
+@props(['columns' => null, 'copyright' => null, 'credit' => null])
+@php
+    $ocFilled = fn ($v) => isset($v) && ! is_array($v) && trim((string) $v) !== '';
+    $ocColumns = is_array($columns) ? $columns : [];
+@endphp
 <div {{ $attributes->merge(['class' => 'oc-block-footer']) }}>
-    @if (! $slot->isEmpty())
-        {{ $slot }}
-    @else
+  @if (! $slot->isEmpty())
+  {{ $slot }}
+  @else
+  @if ($ocColumns !== [])
   <div class="oc-block-footer-grid">
+    @foreach ($ocColumns as $ocColumn)
     <div class="oc-block-footer-col">
-      <h4>Product</h4>
+      <h4>{{ $ocColumn['title'] ?? '' }}</h4>
       <ul>
-        <li><a href="#">Features</a></li>
-        <li><a href="#">Pricing</a></li>
-        <li><a href="#">Changelog</a></li>
+        @foreach ($ocColumn['links'] ?? [] as $ocLink)
+        <li><a href="{{ $ocLink['href'] ?? '#' }}">{{ $ocLink['label'] }}</a></li>
+        @endforeach
       </ul>
     </div>
-    <div class="oc-block-footer-col">
-      <h4>Docs</h4>
-      <ul>
-        <li><a href="#">Getting started</a></li>
-        <li><a href="#">Components</a></li>
-        <li><a href="#">Blocks</a></li>
-      </ul>
-    </div>
-    <div class="oc-block-footer-col">
-      <h4>Community</h4>
-      <ul>
-        <li><a href="#">GitHub</a></li>
-        <li><a href="#">Discord</a></li>
-        <li><a href="#">Twitter</a></li>
-      </ul>
-    </div>
-    <div class="oc-block-footer-col">
-      <h4>Legal</h4>
-      <ul>
-        <li><a href="#">Privacy</a></li>
-        <li><a href="#">Terms</a></li>
-        <li><a href="#">License</a></li>
-      </ul>
-    </div>
+    @endforeach
   </div>
+  @endif
+  @if ($ocFilled($copyright) || $ocFilled($credit))
   <div class="oc-block-footer-bottom">
-    <span>&copy; 2026 Company 1. All rights reserved.</span>
-    <span>Built with OmniaCSS</span>
+    @if ($ocFilled($copyright))<span>{{ $copyright }}</span>@endif
+    @if ($ocFilled($credit))<span>{{ $credit }}</span>@endif
   </div>
-    @endif
+  @endif
+  @endif
 </div>

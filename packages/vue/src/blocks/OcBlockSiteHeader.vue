@@ -54,7 +54,8 @@ const navId = useUid('oc-site-nav')
         :size="brandMark.size ?? 'md'"
         :aria-label="brandMark.label"
       ><template #icon><slot name="brand-icon" /></template></OcBrandMark>
-      <a v-else class="oc-site-header__brand" :href="homeHref"><slot name="brand" /></a>
+      <!-- 0.18.0: no empty logo link without a brand slot -->
+      <a v-else-if="$slots.brand" class="oc-site-header__brand" :href="homeHref"><slot name="brand" /></a>
       <button class="oc-site-header__toggle" type="button" :popovertarget="navId" :aria-label="menuLabel"><OcWebicon v-if="menuIcon" :name="menuIcon" bare fallback="iconify" /><template v-else>&#9776;</template></button>
       <nav :id="navId" class="oc-site-header__nav" popover :aria-label="navLabel">
         <slot name="nav">

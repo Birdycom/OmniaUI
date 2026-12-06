@@ -3,17 +3,17 @@
 /**
  * @internal Shared renderer of the sidebar page blocks (OcBlockSidebar01..05). Not listed as a block: it lives outside src/blocks.
  * Slots: header (replaces the brand row), footer (replaces the user row), bar (extra content after the breadcrumb),
- * default (main column; default the placeholder blocks of the snippet).
+ * default (main column; empty without it). 0.18.0: no demo content without props.
  */
 import OcWebicon from '../components/OcWebicon.vue'
-import { initialsOf, SIDEBAR_BRAND, SIDEBAR_CRUMBS } from './sidebarBlock'
+import { initialsOf } from './sidebarBlock'
 import type { SidebarBlockProps } from './sidebarBlock'
 
 withDefaults(defineProps<SidebarBlockProps>(), {
-  brand: () => SIDEBAR_BRAND,
+  brand: null,
   groups: () => [],
   user: null,
-  breadcrumbs: () => SIDEBAR_CRUMBS,
+  breadcrumbs: () => [],
   submenu: 'list',
   navLabel: 'Main navigation',
 })
@@ -30,7 +30,7 @@ withDefaults(defineProps<SidebarBlockProps>(), {
           </a>
         </slot>
       </div>
-      <div class="oc-sidebar-content">
+      <div v-if="groups.length" class="oc-sidebar-content">
         <template v-for="(g, gi) in groups" :key="gi">
           <component :is="collapsibleGroups ? 'details' : 'div'" :class="collapsibleGroups ? 'oc-block-sb-group' : 'oc-sidebar-group'" :open="collapsibleGroups ? g.open ?? true : undefined">
             <summary v-if="collapsibleGroups">{{ g.label }}</summary>
@@ -68,7 +68,7 @@ withDefaults(defineProps<SidebarBlockProps>(), {
     <div class="oc-block-sb-main">
       <header class="oc-block-sb-bar">
         <span class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" aria-hidden="true"><OcWebicon name="mdi:dock-left" bare fallback="iconify" /></span>
-        <span class="oc-block-sb-sep"></span>
+        <span v-if="breadcrumbs.length" class="oc-block-sb-sep"></span>
         <nav v-if="breadcrumbs.length" aria-label="Breadcrumb">
           <ol class="oc-breadcrumb oc-breadcrumb--chevron">
             <li v-for="(c, ci) in breadcrumbs" :key="ci" class="oc-breadcrumb-item" :aria-current="c.href && ci < breadcrumbs.length - 1 ? undefined : 'page'">
@@ -80,10 +80,7 @@ withDefaults(defineProps<SidebarBlockProps>(), {
         <slot name="bar" />
       </header>
       <div class="oc-block-sb-body">
-        <slot>
-          <div class="oc-block-sb-ph"></div><div class="oc-block-sb-ph"></div><div class="oc-block-sb-ph"></div>
-          <div class="oc-block-sb-ph oc-block-sb-ph--wide"></div>
-        </slot>
+        <slot />
       </div>
     </div>
   </div>

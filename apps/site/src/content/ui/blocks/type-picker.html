@@ -243,7 +243,7 @@ const options = [
   &lt;/OcBlockTypePicker&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- The whole snippet, with your own cards in the default slot: --}}
-&lt;x-oc::block.type-picker&gt;
+&lt;x-oc::block.type-picker :categories="[['value' =&gt; 'content', 'label' =&gt; 'Content'], ['value' =&gt; 'question', 'label' =&gt; 'Questions'], ['value' =&gt; 'media', 'label' =&gt; 'Media']]"&gt;
   &lt;x-slot:title&gt;Add a block&lt;/x-slot:title&gt;
   &lt;x-slot:text&gt;Pick what to add to {{ $step-&gt;name }}.&lt;/x-slot:text&gt;
   &lt;legend class="oc-visually-hidden"&gt;Block type&lt;/legend&gt;
@@ -255,6 +255,11 @@ const options = [
       &lt;span class="oc-block-type-picker-hint"&gt;{{ $type-&gt;hint }}&lt;/span&gt;
     &lt;/label&gt;
   @endforeach
+  &lt;p class="oc-block-type-picker-empty" hidden&gt;No block matches your search.&lt;/p&gt;
+  &lt;x-slot:footer&gt;
+    &lt;x-oc::button variant="outline"&gt;Cancel&lt;/x-oc::button&gt;
+    &lt;x-oc::button type="submit"&gt;Add block&lt;/x-oc::button&gt;
+  &lt;/x-slot:footer&gt;
 &lt;/x-oc::block.type-picker&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
@@ -284,7 +289,7 @@ class TypePicker extends Component
 
 {{-- resources/views/livewire/type-picker.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::block.type-picker&gt;
+    &lt;x-oc::block.type-picker :categories="[['value' =&gt; 'content', 'label' =&gt; 'Content'], ['value' =&gt; 'question', 'label' =&gt; 'Questions'], ['value' =&gt; 'media', 'label' =&gt; 'Media']]"&gt;
         &lt;x-slot:title&gt;Add a block&lt;/x-slot:title&gt;
         &lt;x-slot:text&gt;Pick what to add to Step 1 of Route 1. Click a card or use the arrow keys.&lt;/x-slot:text&gt;
         &lt;legend class="oc-visually-hidden"&gt;Block type&lt;/legend&gt;
@@ -673,7 +678,7 @@ const emit = defineEmits&lt;{ add: [type: string]; cancel: [] }&gt;()
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;form method="post" action="/steps/1/blocks"&gt;
     @csrf
-    &lt;x-oc::block.type-picker class="max-inline-size-88"&gt;
+    &lt;x-oc::block.type-picker class="max-inline-size-88" :categories="[['value' =&gt; 'content', 'label' =&gt; 'Content'], ['value' =&gt; 'question', 'label' =&gt; 'Questions'], ['value' =&gt; 'media', 'label' =&gt; 'Media']]"&gt;
         &lt;x-slot:title&gt;Add a block&lt;/x-slot:title&gt;
         &lt;x-slot:text&gt;Pick what to add to Step 1 of Route 1. Click a card or use the arrow keys.&lt;/x-slot:text&gt;
         &lt;legend class="oc-visually-hidden"&gt;Block type&lt;/legend&gt;
@@ -766,7 +771,7 @@ class TypePickerPanel extends Component
 
 {{-- resources/views/livewire/type-picker-panel.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::block.type-picker class="max-inline-size-88"&gt;
+    &lt;x-oc::block.type-picker class="max-inline-size-88" :categories="[['value' =&gt; 'content', 'label' =&gt; 'Content'], ['value' =&gt; 'question', 'label' =&gt; 'Questions'], ['value' =&gt; 'media', 'label' =&gt; 'Media']]"&gt;
         &lt;x-slot:title&gt;Add a block&lt;/x-slot:title&gt;
         &lt;x-slot:text&gt;Pick what to add to Step 1 of Route 1. Click a card or use the arrow keys.&lt;/x-slot:text&gt;
         &lt;legend class="oc-visually-hidden"&gt;Block type&lt;/legend&gt;

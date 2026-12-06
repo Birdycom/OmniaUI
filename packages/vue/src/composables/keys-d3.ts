@@ -11,6 +11,10 @@ export interface TabsContext {
   /** Base of the tab and panel ids. */
   base: string
   variant: Ref<'pill' | 'vertical' | undefined>
+  /** 0.18.0: true when an OcTabsContent with this value is mounted (and always before the tabs mount: server render). */
+  hasPanel?: (value: string) => boolean
+  /** Called by OcTabsContent on mount; returns the unregister function. */
+  register?: (value: string) => () => void
 }
 export const tabsKey: InjectionKey<TabsContext> = Symbol('oc-tabs')
 

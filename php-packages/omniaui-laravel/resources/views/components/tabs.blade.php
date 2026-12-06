@@ -7,10 +7,19 @@
      Compound (0.17.0): leave out tabs and put <x-oc::tabs.list> with <x-oc::tabs.trigger value="..."> and one
      <x-oc::tabs.content value="..."> per tab in the slot; active = the selected value. Class-toggle tabs (oc-tabs.js for
      clicks and arrow keys). Livewire: model="tab" (or wire:model="tab") makes every trigger $set that property; pass
-     :active="$tab" so the server render shows the same tab. module = data-module on the root. --}}
+     :active="$tab" so the server render shows the same tab. module = data-module on the root.
+     0.18.0 (compound): a trigger only keeps aria-controls when its <x-oc::tabs.content> is in the slot. Buttons mode keeps
+     aria-controls="{name}-{n}" always: oc-tabs.js finds the panels by it, also when they live outside the slot. --}}
 @props(['name', 'tabs' => [], 'active' => 0, 'variant' => null, 'mode' => 'radio', 'label' => null, 'model' => null, 'module' => null])
 @if (empty($tabs) && str_contains((string) $slot, 'oc-tab-list'))
-<div {{ $attributes->whereDoesntStartWith('wire:model')->class(['oc-tabs'])->merge(['data-module' => $module]) }}>{{ $slot }}</div>
+@php
+    // 0.18.0: a trigger keeps aria-controls only when its panel (<x-oc::tabs.content>) is in the slot.
+    $ocBody = (string) $slot;
+    preg_match_all('/\sid="([^"]+)"/', $ocBody, $ocIds);
+    $ocIds = array_flip($ocIds[1]);
+    $ocBody = preg_replace_callback('/<button\b[^>]*\brole="tab"[^>]*>/', fn ($m) => preg_replace_callback('/ aria-controls="([^"]*)"/', fn ($a) => isset($ocIds[$a[1]]) ? $a[0] : '', $m[0]), $ocBody);
+@endphp
+<div {{ $attributes->whereDoesntStartWith('wire:model')->class(['oc-tabs'])->merge(['data-module' => $module]) }}>{!! $ocBody !!}</div>
 @else
 @php
     $items = array_map(fn ($tab) => is_array($tab) ? $tab : ['label' => $tab], array_values($tabs));

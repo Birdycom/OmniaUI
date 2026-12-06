@@ -5,82 +5,41 @@
        -tabs, -tab: links (aria-current="page" marks the active one) or, for tabs on the page itself, labels with a
        radio; then -panels holds one -panel per tab (same order) and the checked tab shows its panel (CSS only).
        -grid / -thumb: the cards in the demo panels.
-     Blade: <x-oc::block.profile-header> - attributes merge onto the root element; props: nameId => oc-profile-name.
-     Blade slots (each falls back to the snippet content when empty): avatar, name, meta, bio, actions, tabs, default.
+     Blade: <x-oc::block.profile-header> - attributes merge onto the root element. Written by hand (MANUAL in tools/build-blocks.mjs). Props: nameId => oc-profile-name.
+     Blade slots (a plain string works too): avatar, name, meta, bio, actions, tabs, default.
      Props (0.17.0, optional): heading-level (1 default; 2 renders the title as an h2 with the same look).
+     0.18.0: each region only when you pass it (no demo avatar, name, bio, tabs or panels; aria-labelledby only with a name);
+       the demo accent left the root: pass class="oc-accent--violet" for it.
 --}}
 @props(['nameId' => 'oc-profile-name', 'headingLevel' => 1, 'avatar' => null, 'name' => null, 'meta' => null, 'bio' => null, 'actions' => null, 'tabs' => null])
 @php
     $ocHeading = (int) $headingLevel === 2 ? 'h2' : 'h1';
 @endphp
-<section {{ $attributes->merge(['class' => 'oc-block-profile oc-accent--violet', 'aria-labelledby' => $nameId]) }}>
+<section {{ $attributes->merge(['class' => 'oc-block-profile', 'aria-labelledby' => isset($name) && trim((string) $name) !== '' ? $nameId : null]) }}>
   <div class="oc-block-profile-banner" aria-hidden="true"></div>
   <div class="oc-block-profile-bar">
-    <span class="oc-avatar oc-block-profile-avatar" aria-hidden="true">
-        @if (isset($avatar) && trim((string) $avatar) !== '')
-            {{ $avatar }}
-        @else
-        C1
-        @endif
-    </span>
+    @if (isset($avatar) && trim((string) $avatar) !== '')
+    <span class="oc-avatar oc-block-profile-avatar" aria-hidden="true">{{ $avatar }}</span>
+    @endif
     <div class="oc-block-profile-info">
-      <{{ $ocHeading }} class="oc-block-profile-name" id="{{ $nameId }}">
-          @if (isset($name) && trim((string) $name) !== '')
-              {{ $name }}
-          @else
-          Company 1
-          @endif
-      </{{ $ocHeading }}>
-      <p class="oc-block-profile-meta">
-          @if (isset($meta) && trim((string) $meta) !== '')
-              {{ $meta }}
-          @else
-          @@company1 &middot; 12.4K followers &middot; 86 videos
-          @endif
-      </p>
-      <p class="oc-block-profile-bio">
-          @if (isset($bio) && trim((string) $bio) !== '')
-              {{ $bio }}
-          @else
-          Short tutorials about web design, CSS and building small business apps.
-          @endif
-      </p>
-    </div>
-    <div class="oc-block-profile-actions">
-        @if (isset($actions) && trim((string) $actions) !== '')
-            {{ $actions }}
-        @else
-      <button class="oc-btn" type="button">Follow</button>
-      <button class="oc-btn oc-btn--outline" type="button">Share</button>
-        @endif
-    </div>
-  </div>
-  <div class="oc-block-profile-tabs" role="radiogroup" aria-label="Profile sections">
-      @if (isset($tabs) && trim((string) $tabs) !== '')
-          {{ $tabs }}
-      @else
-    <label class="oc-block-profile-tab"><input type="radio" name="oc-profile-tab" checked>Home</label>
-    <label class="oc-block-profile-tab"><input type="radio" name="oc-profile-tab">Videos</label>
-    <label class="oc-block-profile-tab"><input type="radio" name="oc-profile-tab">Playlists</label>
-    <label class="oc-block-profile-tab"><input type="radio" name="oc-profile-tab">About</label>
+      @if (isset($name) && trim((string) $name) !== '')
+      <{{ $ocHeading }} class="oc-block-profile-name" id="{{ $nameId }}">{{ $name }}</{{ $ocHeading }}>
       @endif
-  </div>
-  <div class="oc-block-profile-panels">
-      @if (! $slot->isEmpty())
-          {{ $slot }}
-      @else
-    <div class="oc-block-profile-panel">
-      <ul class="oc-block-profile-grid"><li><span class="oc-block-profile-thumb"></span><strong>Video 1</strong><small>Container queries in 8 minutes</small></li><li><span class="oc-block-profile-thumb"></span><strong>Video 2</strong><small>Colors in OKLCH</small></li><li><span class="oc-block-profile-thumb"></span><strong>Video 3</strong><small>A form without JavaScript</small></li></ul>
-    </div>
-    <div class="oc-block-profile-panel">
-      <ul class="oc-block-profile-grid"><li><span class="oc-block-profile-thumb"></span><strong>Video 4</strong><small>Scroll snap carousel</small></li><li><span class="oc-block-profile-thumb"></span><strong>Video 5</strong><small>Anchor positioning</small></li><li><span class="oc-block-profile-thumb"></span><strong>Video 6</strong><small>Dark mode with light-dark()</small></li><li><span class="oc-block-profile-thumb"></span><strong>Video 7</strong><small>Dialogs and popovers</small></li></ul>
-    </div>
-    <div class="oc-block-profile-panel">
-      <ul class="oc-block-profile-grid"><li><span class="oc-block-profile-thumb"></span><strong>Playlist 1</strong><small>Modern CSS · 12 videos</small></li><li><span class="oc-block-profile-thumb"></span><strong>Playlist 2</strong><small>Small business apps · 8 videos</small></li></ul>
-    </div>
-    <div class="oc-block-profile-panel">
-      <p class="oc-block-profile-bio oc-block-profile-bio--flush">Company 1 makes short tutorials about web design and CSS. New videos every Tuesday. Contact: info@company1.example.</p>
-    </div>
+      @if (isset($meta) && trim((string) $meta) !== '')
+      <p class="oc-block-profile-meta">{{ $meta }}</p>
       @endif
+      @if (isset($bio) && trim((string) $bio) !== '')
+      <p class="oc-block-profile-bio">{{ $bio }}</p>
+      @endif
+    </div>
+    @if (isset($actions) && trim((string) $actions) !== '')
+    <div class="oc-block-profile-actions">{{ $actions }}</div>
+    @endif
   </div>
+  @if (isset($tabs) && trim((string) $tabs) !== '')
+  <div class="oc-block-profile-tabs" role="radiogroup" aria-label="Profile sections">{{ $tabs }}</div>
+  @endif
+  @if (! $slot->isEmpty())
+  <div class="oc-block-profile-panels">{{ $slot }}</div>
+  @endif
 </section>

@@ -73,7 +73,8 @@ class V0180FixcTest extends TestCase
         $shell = $this->render('<x-oc::block.app-shell />');
         $this->assertStringNotContainsString('title="Toggle sidebar"', $shell);
 
-        $table = $this->render('<x-oc::block.data-table />');
+        // 0.18.0: the block has no demo table of its own; the snippet table goes in through its slots
+        $table = $this->render(file_get_contents(__DIR__.'/fixtures/snippet-calls/data-table.blade.php'));
         $this->assertStringNotContainsString('title="Edit"', $table);
         $this->assertStringNotContainsString('title="Delete"', $table);
         $this->assertStringContainsString('data-tooltip="Edit"', $table);

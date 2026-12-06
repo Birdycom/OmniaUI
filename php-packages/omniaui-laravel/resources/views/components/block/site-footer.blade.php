@@ -1,7 +1,7 @@
 {{-- OmniaUI block: site-footer — Brand column, three link columns and a bottom bar. Needs @birdycom/omniaui.
      Blade: <x-oc::block.site-footer> - attributes merge onto the root element.
-     Blade slots (each falls back to the snippet content when empty): default (the whole inside of the footer).
-     Props (all optional; with none of them and an empty slot the snippet content is shown):
+     Blade slots (a plain string works too): default (the whole inside of the footer), brand, brand-icon.
+     Props (all optional):
        variant (center|dark), brand (slot or string: content of the brand link), brand-href ('/'), brand-mark (array: name, accent,
        tagline, label = aria-label; small .oc-brand-mark as the logo link, slot brand-icon for its svg), about,
        columns (array of ['title', 'links' => [['label', 'href']], 'lines' => address lines [['label', 'href'?]], 'more' => [['title', 'links']]]),
@@ -9,13 +9,12 @@
        social-label ('Social media'), newsletter (['action', 'method' = post, 'label', 'placeholder', 'name', 'button', 'id',
        'attributes' (extra on the form, e.g. wire:submit), 'inputAttributes' (extra on the e-mail field, e.g. wire:model)]),
        copyright, legal ([['label', 'href']]), build, credit.
-     Hand-written (MANUAL in tools/build-blocks.mjs): keep the default output equal to packages/blocks/blocks/site-footer.html.
+     Written by hand (MANUAL in tools/build-blocks.mjs). 0.18.0: no demo content without props or slots (no demo brand, columns,
+       address or copyright line); like React, only the regions that are given render.
 --}}
 @props(['variant' => null, 'brand' => null, 'brandHref' => '/', 'brandMark' => null, 'brandIcon' => null, 'about' => null, 'columns' => null, 'contact' => null, 'row' => null, 'social' => null, 'socialLabel' => 'Social media', 'newsletter' => null, 'copyright' => null, 'legal' => null, 'build' => null, 'credit' => null])
 @php
     $filled = fn ($v) => isset($v) && trim((string) $v) !== '';
-    $built = $columns !== null || $contact !== null || $row !== null || $social !== null || $newsletter !== null || $legal !== null
-        || $brandMark !== null || $filled($brand) || $filled($about) || $filled($copyright) || $filled($credit) || $filled($build);
     $center = $variant === 'center';
     $hasLegal = ! empty($legal) || $filled($build);
     $mailId = is_array($newsletter) ? ($newsletter['id'] ?? 'oc-ft-mail') : null;
@@ -25,7 +24,7 @@
 <footer {{ $attributes->merge(['class' => 'oc-site-footer'.($variant ? ' oc-site-footer--'.$variant : '')]) }}>
     @if (! $slot->isEmpty())
         {{ $slot }}
-    @elseif ($built)
+    @else
   <div class="oc-container">
     @if ($center)
     <div class="oc-site-footer__about">
@@ -35,7 +34,7 @@
             <x-slot:icon>{{ $brandIcon }}</x-slot:icon>
             @endif
         </x-oc::brand-mark>
-        @else
+        @elseif ($filled($brand))
         <a class="oc-site-header__brand" href="{{ $brandHref }}">{{ $brand }}</a>
         @endif
         @if ($filled($about))
@@ -57,7 +56,7 @@
             <x-slot:icon>{{ $brandIcon }}</x-slot:icon>
             @endif
         </x-oc::brand-mark>
-        @else
+        @elseif ($filled($brand))
         <a class="oc-site-header__brand" href="{{ $brandHref }}">{{ $brand }}</a>
         @endif
         @if ($filled($about))
@@ -109,43 +108,6 @@
       @endif
     </div>
     @endif
-  </div>
-    @else
-  <div class="oc-container">
-    <div class="oc-site-footer__grid">
-      <div class="oc-site-footer__about">
-        <a class="oc-site-header__brand" href="/"><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9670;</span>Company 1</a>
-        <p>Web apps, sites and tools for small companies, built and maintained in-house.</p>
-      </div>
-      <div>
-        <h2 class="oc-site-footer__title">Software</h2>
-        <ul class="oc-site-footer__list">
-          <li><a href="#">ERP</a></li>
-          <li><a href="#">CSS framework</a></li>
-          <li><a href="#">Desktop tools</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="oc-site-footer__title">Company</h2>
-        <ul class="oc-site-footer__list">
-          <li><a href="#">Work</a></li>
-          <li><a href="#">Services</a></li>
-          <li><a href="#">About</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="oc-site-footer__title">Contact</h2>
-        <address class="oc-site-footer__list">
-          <a href="mailto:info@company1.example">info@company1.example</a>
-          <span>Street 1</span>
-          <span>1000 City 1</span>
-        </address>
-      </div>
-    </div>
-    <div class="oc-site-footer__bottom">
-      <span>&copy; 2026 Company 1. All rights reserved.</span>
-      <span>Built with OmniaCSS</span>
-    </div>
   </div>
     @endif
 </footer>

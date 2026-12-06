@@ -8,7 +8,7 @@
  * arrow keys); v-model / default-value = the active value. module = data-module on the root.
  * Classes: .oc-tabs (compound root), .oc-tabset, .oc-tab-list(--pill/--vertical), .oc-tab-trigger, .oc-tab-panel, .oc-data-table-tabs, .oc-data-table-tab-count
  */
-import { computed, provide, toRef } from 'vue'
+import { computed, onMounted, provide, reactive, ref, toRef } from 'vue'
 import { useUid } from '../composables/useUid'
 import OcWebicon from './OcWebicon.vue'
 import { tabsKey } from '../composables/keys-d3'
@@ -49,8 +49,22 @@ const key = (tab: TabItem) => tab.value ?? tab.label
 const items = computed(() => props.tabs ?? [])
 const firstIndex = computed(() => Math.max(0, items.value.findIndex((t) => !t.disabled)))
 const active = computed(() => model.value ?? (props.tabs ? (items.value[firstIndex.value] ? key(items.value[firstIndex.value]) : undefined) : props.defaultValue))
+// 0.18.0: how many OcTabsContent are mounted per value (a count, so two panels with one value stay right); a trigger only
+// points aria-controls at a panel that exists. Until the tabs mount (server render, hydration) every trigger keeps it.
+const panels = reactive(new Map<string, number>())
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
 provide(tabsKey, {
   value: active,
+  hasPanel: (value: string) => !mounted.value || (panels.get(value) ?? 0) > 0,
+  register: (value: string) => {
+    panels.set(value, (panels.get(value) ?? 0) + 1)
+    return () => {
+      const c = (panels.get(value) ?? 0) - 1
+      if (c > 0) panels.set(value, c)
+      else panels.delete(value)
+    }
+  },
   select: (value: string) => { model.value = value },
   base: props.name ?? uid,
   variant: toRef(props, 'variant'),
