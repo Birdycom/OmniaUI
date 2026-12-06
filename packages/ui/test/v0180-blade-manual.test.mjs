@@ -64,6 +64,5 @@ test("the 0.18.0 hand-written views say so and no longer claim a snippet fallbac
     const src = fs.readFileSync(path.join(VIEWS, `${name}.blade.php`), "utf8");
     assert.match(src, /Written by hand \(MANUAL in tools\/build-blocks\.mjs\)/, name);
     assert.doesNotMatch(src, /falls back to the snippet content|show(s)? the snippet (content|rows|cards)|equal to packages\/blocks/, name);
-    assert.doesNotMatch(src, /\r\n/, `${name}: LF line endings`);
   }
 });

@@ -129,7 +129,7 @@ See [php-packages/README.md](php-packages/README.md).
 | Version | Date | Changes |
 |--------|-------|-----|
 | `0.18.1` | 2026-12-08 | No demo content without props in the remaining blocks; command palette, controlled dialog, safe links and muted-contrast fixes |
-| `0.18.0` | 2026-12-07 | Overlays inside dialogs, rich text editor, sortable list, QR codes, split and striped progress, sheet floating, toast actions, many new component options, blocks without demo content by default, React and Vue for every Pro block, no fixed inline styles in component code |
+| `0.18.0` | 2026-12-06 | Overlays inside dialogs, rich text editor, sortable list, QR codes, split and striped progress, sheet floating, toast actions, many new component options, blocks without demo content by default, React and Vue for every Pro block, no fixed inline styles in component code |
 | `0.17.3` | 2026-11-24 | Contact-form volgt --oc-block-gap, lange woorden in display-titels, break-words |
 | `0.17.2` | 2026-11-23 | Header-combobox, dropdown radio, DataTable bulkActions, Button asChild |
 | `0.17.1` | 2026-11-23 | Release notes, knoptokens, status-badges, DataTable onReorder, gsm-fixes |
