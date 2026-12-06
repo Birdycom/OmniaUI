@@ -1,17 +1,13 @@
-{{-- File: resources/views/components/attachment/list.blade.php | Map: props + demo files -> ul (li > chip) or div of chips
-     Wrapping row of file chips. Props: items (array of <x-oc::attachment> props; demo files when empty), stack (one per line),
-     as (ul|div), label. Slot: default replaces the items. --}}
+{{-- File: resources/views/components/attachment/list.blade.php | Map: props -> ul (li > chip) or div of chips (nothing without files)
+     Wrapping row of file chips. Props: items (array of <x-oc::attachment> props), stack (one per line), as (ul|div), label.
+     Slot: default replaces the items. 0.18.1: no demo files; nothing renders without items or slot. --}}
 @props([
-    'items' => [
-        ['name' => 'Quote kitchen Project 1 v2.pdf', 'size' => '1.2 MB', 'href' => '#quote.pdf'],
-        ['name' => 'Measurements ground floor.xlsx', 'size' => '86 KB', 'href' => '#measurements.xlsx'],
-        ['name' => 'Contract addendum.docx', 'size' => '240 KB', 'href' => '#contract.docx'],
-        ['name' => 'Plans architect.zip', 'size' => '14.8 MB', 'href' => '#plans.zip'],
-    ],
+    'items' => [],
     'stack' => false,
     'as' => 'ul',
     'label' => 'Files in this message',
 ])
+@if (! $slot->isEmpty() || ! empty($items))
 <{{ $as }} {{ $attributes->class(['oc-attachment-list', 'oc-attachment-list--stack' => $stack])->merge(['aria-label' => $label]) }}>
     @if ($slot->isEmpty())
         @foreach ($items as $file)
@@ -23,3 +19,4 @@
         {{ $slot }}
     @endif
 </{{ $as }}>
+@endif

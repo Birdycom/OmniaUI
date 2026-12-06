@@ -3,15 +3,17 @@
      href (an <a>, else a <button type="button">), icon (webicon name), tone (primary|success|warning|destructive|muted: the
      icon in a tinted square), description (muted second line), hint (muted text on the right, "Ctrl B"), checked (true|false:
      a check item, role menuitemcheckbox), radio (with checked: role menuitemradio), destructive (red), disabled
-     (aria-disabled, and disabled on a button). Slot: the label. Other attributes (wire:click, role, data-*) go to the item. --}}
+     (aria-disabled, and disabled on a button). Slot: the label. Other attributes (wire:click, role, data-*) go to the item.
+     0.18.1: an href that Href::safe drops makes the item the <button type="button"> (no href="#"). --}}
 @props(['href' => null, 'icon' => null, 'tone' => null, 'description' => null, 'hint' => null, 'checked' => null,
     'radio' => false, 'destructive' => false, 'disabled' => false])
 @php
+    $href = \Omniacss\Laravel\Href::safe($href);
     $tag = $href !== null ? 'a' : 'button';
     $check = $checked !== null;
     $extra = array_filter([
         // 0.18.0: a javascript:, vbscript: or data: href is dropped
-        'href' => $tag === 'a' ? (\Omniacss\Laravel\Href::safe($href) ?? '#') : null,
+        'href' => $tag === 'a' ? $href : null,
         'type' => $tag === 'button' ? 'button' : null,
         // 0.18.0: every item has a menu role (menuitem, or menuitemcheckbox / menuitemradio); a role attribute of your own wins
         'role' => $check ? ($radio ? 'menuitemradio' : 'menuitemcheckbox') : 'menuitem',

@@ -1,15 +1,24 @@
-/* File: packages/ui/src/parts/app-data-table-rich.css | Map: control height -> header (sort icons, columns) -> type tabs -> filter row -> name, truncate and count cells -> card fields */
+/* File: packages/ui/src/parts/app-data-table-rich.css | Map: control height (0.18.1: --oc-control-sm) -> header (sort icons, columns) -> type tabs -> filter row -> name, truncate and count cells -> card fields */
 /* The rich relations list on top of app-data-table.css: tabs that filter a column, filter selects with an icon,
    rich cells and the label/value lines of the card view. Behaviour: data-oc-col-filter in src/data-table.js. */
 
-/* Every control is 2rem high: search, filter selects, trash pills, icon buttons, rows per page and the pager. */
-.oc-data-table :is(.oc-data-table-toolbar, .oc-data-table-filters, .oc-data-table-footer) :is(.oc-input, .oc-select) { block-size: 2rem; padding-block: 0; font-size: 0.8125rem; }
-.oc-data-table .oc-data-table-page { min-block-size: 2rem; }
-.oc-data-table :is(.oc-data-table-toolbar, .oc-data-table-filters, thead) .oc-btn--icon { --oc-btn-square: 2rem; }
+/* Every control is --oc-control-sm high: search, filter selects, trash pills, icon buttons, rows per page and the pager.
+   0.18.1: from the shared control scale (was a fixed 2rem, which is 32px with a box-sizing reset and 34px without),
+   so a small segmented control or a small button next to the search lines up; the column button in the header keeps 2rem. */
+.oc-data-table :is(.oc-data-table-toolbar, .oc-data-table-filters, .oc-data-table-footer) :is(.oc-input, .oc-select) {
+  box-sizing: border-box;
+  line-height: var(--oc-control-line);
+  padding-block: calc((var(--oc-control-sm) - var(--oc-control-line) - 2px) / 2);
+  font-size: 0.8125rem;
+}
+.oc-data-table .oc-data-table-page { box-sizing: border-box; min-block-size: var(--oc-control-sm); }
+.oc-data-table :is(.oc-data-table-toolbar, .oc-data-table-filters) .oc-btn--icon { --oc-btn-square: var(--oc-control-sm); }
+.oc-data-table thead .oc-btn--icon { --oc-btn-square: 2rem; }
 .oc-data-table-toolbar .oc-filter-pill {
   display: inline-flex;
   align-items: center;
-  block-size: 2rem;
+  box-sizing: border-box;
+  min-block-size: var(--oc-control-sm);
   padding-inline: 0.625rem;
   border-radius: calc(var(--oc-radius) - 2px);
 }
@@ -63,7 +72,7 @@
   font-size: 0.6875rem;
   line-height: 1.125rem;
   text-align: center;
-  color: var(--oc-muted-foreground);
+  color: var(--oc-on-muted-foreground);
   background: var(--oc-muted);
   border-radius: 999px;
 }

@@ -4,9 +4,12 @@
             href (link of the action; default the current page), button (the action is a <button type="button"> instead of a link),
             action-attributes (extra attributes for the action, e.g. ['wire:click' => 'install'] or ['onclick' => '…']),
             tone (warning|info|success), floating (fixed bottom end), hidden (start hidden; your script removes it when a new build is found).
-     Slot: default = long text (falls back to "New version ({version}) available - reload the page"). --}}
+     Slot: default = long text (falls back to "New version ({version}) available - reload the page").
+     0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
+       attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
+--}}
 @props(['version' => null, 'short' => 'New version', 'action' => 'Reload', 'href' => '', 'button' => false, 'actionAttributes' => [], 'tone' => 'warning', 'floating' => false, 'hidden' => false])
-@php($actionAttrs = new \Illuminate\View\ComponentAttributeBag((array) $actionAttributes))
+@php($actionAttrs = \Omniacss\Laravel\Attrs::bag($actionAttributes))
 <div {{ $attributes->class([
     'oc-version-banner',
     'oc-version-banner--'.$tone => in_array($tone, ['info', 'success'], true),

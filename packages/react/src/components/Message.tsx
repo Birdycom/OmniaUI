@@ -2,9 +2,10 @@
 // Map: types + icons -> MessageAttachments -> Message (avatar, bubble: sender, quote, text, attachments, meta; actions)
 //      -> MessageDivider -> MessageList (demo conversation)
 // Same markup as packages/ui/snippets/message.html. No JavaScript: grouping (--continued) and hover actions are CSS.
+// 0.18.1: the quote href goes through safeHref like Href::safe in Blade; a quote without a safe href is a <span> with the same class.
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { Attachment, AttachmentImage, AttachmentThumb } from "./Attachment";
 import type { AttachmentFile } from "./Attachment";
 
@@ -86,7 +87,9 @@ export const Message = forwardRef<HTMLElement, MessageProps>(function Message(
       <span className="oc-avatar oc-message__avatar">{avatar}</span>
       <div className="oc-message__bubble">
         {sender != null && !continued && <p className="oc-message__sender">{sender}</p>}
-        {quote && <a className="oc-message__quote" href={quote.href}><strong>{quote.sender}</strong><span>{quote.text}</span></a>}
+        {quote && (safeHref(quote.href)
+          ? <a className="oc-message__quote" href={safeHref(quote.href)}><strong>{quote.sender}</strong><span>{quote.text}</span></a>
+          : <span className="oc-message__quote"><strong>{quote.sender}</strong><span>{quote.text}</span></span>)}
         {(text != null || children != null) && <div className="oc-message__text">{typeof text === "string" ? <p>{text}</p> : text}{children}</div>}
         {attachments?.length ? <MessageAttachments items={attachments} /> : null}
         {(time != null || status) && (

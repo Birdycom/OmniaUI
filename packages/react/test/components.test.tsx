@@ -215,7 +215,7 @@ describe("wrapper logic", () => {
     );
     const options = () => screen.getAllByRole("option", { hidden: true });
     expect(options()[0]).toHaveAttribute("aria-selected", "true");
-    const input = screen.getByRole("searchbox");
+    const input = screen.getByRole("combobox"); // 0.18.1: the input is the combobox (ARIA 1.2)
     fireEvent.change(input, { target: { value: "contact" } });
     expect(screen.getByText("Open contacts")).not.toHaveAttribute("hidden");
     expect(screen.getByText("New invoice", { exact: false })).toHaveAttribute("hidden");

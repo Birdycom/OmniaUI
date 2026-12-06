@@ -21,6 +21,8 @@
        feedback slot (0.17.0): the feedback once there is a result (an <x-oc::alert>); wins over question['feedback'].
      0.18.0: no demo content without props or slots (no demo step, picture, blocks or question); aria-labelledby only with a
        title. Written by hand (MANUAL in tools/build-blocks.mjs).
+     0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
+       attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
 --}}
 @props([
     'title' => null, 'blocks' => null, 'question' => null, 'back' => null, 'distance' => null, 'picture' => null, 'number' => null,
@@ -28,7 +30,7 @@
 ])
 @php
     $filled = fn ($v) => $v !== null && $v !== false && trim((string) $v) !== '';
-    $bag = fn ($a) => new \Illuminate\View\ComponentAttributeBag(is_array($a) ? $a : []);
+    $bag = fn ($a) => \Omniacss\Laravel\Attrs::bag($a);
 @endphp
 <article {{ $attributes->merge(['class' => 'oc-block-step-view', 'aria-labelledby' => $filled($title) ? $titleId : null]) }}>
   @if ($filled($back) || $filled($distance))

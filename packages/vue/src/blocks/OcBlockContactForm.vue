@@ -1,5 +1,7 @@
 <!-- File: packages/vue/src/blocks/OcBlockContactForm.vue | Map: props -> panel (result | title, intro, alert, form: honeypot, fields, actions) -> cards -->
+<!-- 0.18.1: action and the card line hrefs go through safeHref like Href::safe in Blade; an unsafe action leaves the attribute out, a line without a safe href is the plain line. -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Contact form in a panel next to a column of contact cards. Server errors come in as `errors` (field name -> text,
  * `form` = message above the form); `sent` shows the result, `busy` sets aria-busy and disables the button.
@@ -84,7 +86,7 @@ const alertText = computed(() => props.errors.form ?? (Object.keys(props.errors)
           <h2 v-if="title" class="oc-block-contact-form-title">{{ title }}</h2>
           <p v-if="intro" class="oc-block-contact-form-intro">{{ intro }}</p>
           <p v-if="alertText" class="oc-alert oc-alert--danger" role="alert">{{ alertText }}</p>
-          <form class="oc-form oc-form--filled" :action="action" :method="method" novalidate :aria-busy="busy || undefined" @submit="emit('submit', $event)">
+          <form class="oc-form oc-form--filled" :action="safeHref(action)" :method="method" novalidate :aria-busy="busy || undefined" @submit="emit('submit', $event)">
             <div class="oc-honeypot" aria-hidden="true">
               <label :for="fid('website')">Leave this field empty</label>
               <input :id="fid('website')" type="text" name="website" tabindex="-1" autocomplete="off" />
@@ -137,7 +139,7 @@ const alertText = computed(() => props.errors.form ?? (Object.keys(props.errors)
           </span>
           <h3 class="oc-block-contact-title">{{ card.title }}</h3>
           <template v-for="(line, j) in card.lines" :key="j">
-            <a v-if="line.href" class="oc-block-contact-line" :href="line.href">{{ line.text }}</a>
+            <a v-if="safeHref(line.href)" class="oc-block-contact-line" :href="safeHref(line.href)">{{ line.text }}</a>
             <p v-else class="oc-block-contact-line">{{ line.text }}</p>
           </template>
         </article>

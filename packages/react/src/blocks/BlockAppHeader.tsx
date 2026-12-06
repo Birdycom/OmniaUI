@@ -1,8 +1,11 @@
+// File: packages/react/src/blocks/BlockAppHeader.tsx
+// 0.18.1: nav hrefs go through safeHref like Href::safe in Blade; a missing or unsafe href gives a span (nav) or a button
+// (More menu), never "#".
 "use client";
 
 import { forwardRef, useId, useLayoutEffect, useRef, useState } from "react";
 import type { HTMLAttributes, ReactNode, RefObject } from "react";
-import { attrs, cx } from "../utils";
+import { attrs, cx, safeHref } from "../utils";
 import { Icon } from "../components/Icon";
 import { Navmenu, NavmenuItem, NavmenuLink } from "../components/Navmenu";
 
@@ -125,7 +128,9 @@ export const BlockAppHeader = forwardRef<HTMLElement, BlockAppHeaderProps>(funct
               </button>
               <div className="oc-dropdown-menu" id={menuId} role="menu" {...attrs({ popover: "" })}>
                 {hidden.map((item, i) => (
-                  <a key={i} className="oc-dropdown-item" role="menuitem" href={item.href} aria-current={item.current ? "page" : undefined}>{item.label}</a>
+                  safeHref(item.href) != null
+                    ? <a key={i} className="oc-dropdown-item" role="menuitem" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}>{item.label}</a>
+                    : <button key={i} className="oc-dropdown-item" role="menuitem" type="button" aria-current={item.current ? "page" : undefined}>{item.label}</button>
                 ))}
               </div>
             </li>

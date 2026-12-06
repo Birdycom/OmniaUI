@@ -3,7 +3,7 @@
 /**
  * Landing hero: eyebrow, display title with a gradient word, lead, buttons and a code window with floating icon tiles.
  * `title` + `highlight` (gradient word) + `titleEnd`, or the `title` slot. Slots: lead, actions, visual (replaces the code window).
- * `tiles`: floating tiles ({ glyph, accent, class, style }; default positions .oc-block-hero-tile--1..3), `[]` for none. `codeDark`: dark code window.
+ * `tiles`: floating tiles ({ glyph, accent, class, style }; snippet positions .oc-block-hero-tile--1..3); none without the prop (0.18.1). `codeDark`: dark code window.
  * Classes: .oc-section-pad, .oc-container, .oc-split, .oc-eyebrow, .oc-display, .oc-text-gradient, .oc-lead, .oc-code-window (--dark)
  */
 import type { StyleValue } from 'vue'
@@ -32,11 +32,8 @@ withDefaults(
   }>(),
   {
     headingLevel: 1,
-    tiles: () => [
-      { glyph: '◆', accent: 'green', class: 'oc-block-hero-tile--1' },
-      { glyph: '◉', accent: 'violet', class: 'oc-block-hero-tile--2' },
-      { glyph: '▲', accent: 'orange', class: 'oc-block-hero-tile--3' },
-    ],
+    // 0.18.1: no demo tiles without the prop.
+    tiles: () => [],
     codeDark: false,
   },
 )

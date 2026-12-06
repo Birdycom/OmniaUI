@@ -20,8 +20,12 @@ beforeAll(() => {
 })
 
 describe('OcDocViewer', () => {
-  it('renders the demo cards with dialogs wired by command / commandfor', () => {
-    const w = mount(OcDocViewer, { props: { idPrefix: 'dv' }, attrs: { class: 'mt-2' } })
+  it('renders the cards with dialogs wired by command / commandfor (0.18.1: passed in, no demo cards)', () => {
+    const items = [
+      { label: 'Brochure 2026', meta: 'PDF · 2.4 MB', alt: 'First page of Brochure 2026', art: 2, download: '#brochure.pdf' },
+      { label: 'Site visit', meta: '1:42', type: 'video' as const, alt: 'Video still: site visit', art: 5 },
+    ]
+    const w = mount(OcDocViewer, { props: { idPrefix: 'dv', items }, attrs: { class: 'mt-2' } })
     expect(w.find('.oc-doc-viewer-grid').classes()).toContain('mt-2')
     const expand = w.find('.oc-doc-viewer__expand')
     expect(expand.attributes('command')).toBe('show-modal')
@@ -46,7 +50,8 @@ describe('OcCookieConsent', () => {
   afterEach(() => localStorage.clear())
 
   it('renders the popover with categories and emits the stored choice', async () => {
-    const w = mount(OcCookieConsent, { props: { bar: true }, attachTo: document.body })
+    const categories = [{ name: 'necessary', label: 'Necessary', required: true }, { name: 'statistics', label: 'Statistics' }, { name: 'marketing', label: 'Marketing' }]
+    const w = mount(OcCookieConsent, { props: { bar: true, categories }, attachTo: document.body })
     const box = w.find('aside')
     expect(box.classes()).toEqual(['oc-cookie-consent', 'oc-cookie-consent--bar'])
     expect(box.attributes('popover')).toBe('manual')

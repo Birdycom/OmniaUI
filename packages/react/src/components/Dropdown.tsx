@@ -1,6 +1,8 @@
+// File: packages/react/src/components/Dropdown.tsx
+// 0.18.1: DropdownItem writes its href through safeHref like Href::safe in Blade; an unsafe href makes the item the button.
 import { Children, cloneElement, createContext, forwardRef, isValidElement, useContext, useEffect, useId, useRef } from "react";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, MouseEvent, ReactElement, ReactNode } from "react";
-import { attrs, cx } from "../utils";
+import { attrs, cx, safeHref } from "../utils";
 import { mergeIntoChild } from "../asChild";
 import { useControllable, useMergedRef } from "../hooks";
 import { installMenus } from "../../../ui/src/menu.js";
@@ -188,10 +190,14 @@ export function DropdownItem({ className, checked, hint, icon, keepOpen, descrip
     }
   }
   const content = body(children);
-  if (props.href !== undefined) {
-    return <a className={cls} {...extra} {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)} onClick={onClick}>{content}</a>;
+  // 0.18.1: the href goes through safeHref like Href::safe in Blade; an unsafe href makes the item the button.
+  const link = safeHref(props.href);
+  if (link) {
+    return <a className={cls} {...extra} {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)} href={link} onClick={onClick}>{content}</a>;
   }
-  return <button type="button" className={cls} {...extra} {...(props as ButtonHTMLAttributes<HTMLButtonElement>)} onClick={onClick}>{content}</button>;
+  const buttonProps: Record<string, unknown> = { ...(props as Record<string, unknown>) };
+  delete buttonProps.href;
+  return <button type="button" className={cls} {...extra} {...(buttonProps as ButtonHTMLAttributes<HTMLButtonElement>)} onClick={onClick}>{content}</button>;
 }
 
 interface RadioContext { value: string | undefined; select: (value: string) => void }

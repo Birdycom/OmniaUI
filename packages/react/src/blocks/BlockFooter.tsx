@@ -33,7 +33,7 @@ export const BlockFooter = forwardRef<HTMLDivElement, BlockFooterProps>(function
             <h4>{col.title}</h4>
             <ul>
               {(col.links ?? []).map((l, j) => (
-                <li key={j}><a href={safeHref(l.href) ?? "#"}>{l.label}</a></li>
+                <li key={j}>{safeHref(l.href) != null ? <a href={safeHref(l.href)}>{l.label}</a> : <span>{l.label}</span>}</li>
               ))}
             </ul>
           </div>

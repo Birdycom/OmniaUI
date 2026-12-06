@@ -18,6 +18,8 @@
      Blade slots (they win over the props; a plain string works too): title, meta, next, default (the li rows).
      0.18.0: no demo content without props or slots (no demo route, score, bar, next step or steps); a part only renders when it
        is given; aria-labelledby only with a title. Written by hand (MANUAL in tools/build-blocks.mjs).
+     0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
+       attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
 --}}
 @props([
     'title' => null, 'meta' => null, 'next' => null, 'score' => null, 'scoreLabel' => 'points', 'done' => null, 'total' => null,
@@ -27,7 +29,7 @@
     $hasBar = $done !== null && $total !== null;
     $pct = $hasBar && (int) $total > 0 ? (int) round(min((int) $done, (int) $total) / (int) $total * 100) : 0;
     $isIcon = fn ($m) => is_string($m) && str_contains($m, ':');
-    $bag = fn ($a) => new \Illuminate\View\ComponentAttributeBag(is_array($a) ? $a : []);
+    $bag = fn ($a) => \Omniacss\Laravel\Attrs::bag($a);
 @endphp
 <section {{ $attributes->merge(['class' => 'oc-block-route-progress', 'aria-labelledby' => isset($title) && trim((string) $title) !== '' ? $titleId : null]) }}>
   <div class="oc-block-route-progress-head">

@@ -1,9 +1,10 @@
 // File: packages/react/src/components/MediaRow.tsx
 // Map: MediaRowList (ul / ol, numbered) -> MediaRow (MediaThumb -> title link + meta -> menu button + popover)
 // Same markup as packages/ui/snippets/media-row.html.
+// 0.18.1: href goes through safeHref like Href::safe in Blade; without a safe href the title is a <span>.
 import { forwardRef, useId } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { attrs, cx } from "../utils";
+import { attrs, cx, safeHref } from "../utils";
 import { MediaThumb } from "./MediaThumb";
 import type { MediaThumbProps } from "./MediaThumb";
 
@@ -39,7 +40,7 @@ export const MediaRow = forwardRef<HTMLLIElement, MediaRowProps>(function MediaR
     <li ref={ref} className={cx("oc-media-row", className)} aria-current={current ? "true" : undefined} {...rest}>
       <MediaThumb {...thumb} />
       <div className="oc-media-row__text">
-        <h3 className="oc-media-row__title"><a href={href}>{title}</a></h3>
+        <h3 className="oc-media-row__title">{safeHref(href) ? <a href={safeHref(href)}>{title}</a> : <span>{title}</span>}</h3>
         {meta != null && <p className="oc-media-row__meta">{meta}</p>}
       </div>
       {menu != null && (

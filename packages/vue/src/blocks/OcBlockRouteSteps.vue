@@ -4,6 +4,7 @@
  * Ordered steps of a route or course in an editor; the numbers are a CSS counter, so they follow the order.
  * Emits `select` (id), `move` (id, toIndex), `duplicate` (id), `remove` (id). Slots: thumb (scoped: { step }), footer.
  * Classes: .oc-block-route-steps, -head, -title, -count, -tools, -search, -kinds, -list, -item, -main, -thumb (--num), -text, -name, -meta, -status, -menu, -empty, -foot
+ * 0.18.1: steps is optional; without it (or with null) the list is empty with "No steps yet." (no crash).
  */
 import { computed, ref } from 'vue'
 import { useUid } from '../composables/useUid'
@@ -30,11 +31,15 @@ export interface RouteStepsKind {
 }
 const props = withDefaults(
   defineProps<{
-    title: string; count?: string; steps: RouteStep[]; selected?: string; search?: boolean; kinds?: RouteStepsKind[]; actions?: boolean; searchLabel?: string; emptyText?: string
+    title: string; count?: string; steps?: RouteStep[] | null; selected?: string; search?: boolean; kinds?: RouteStepsKind[]; actions?: boolean; searchLabel?: string
+    /** Shown when steps exist but the search or the kind chips hide them all. */
+    emptyText?: string
+    /** 0.18.1: shown when there are no steps at all (default "No steps yet."). */
+    noItemsText?: string
     /** The order cannot change now: no grips, no dragging, no move items; a lock line in the head. */
     locked?: boolean; lockedLabel?: string
   }>(),
-  { search: true, kinds: () => [], actions: true, searchLabel: 'Search steps', emptyText: 'No step matches your search.', lockedLabel: 'Order locked' },
+  { steps: () => [], search: true, kinds: () => [], actions: true, searchLabel: 'Search steps', emptyText: 'No step matches your search.', noItemsText: 'No steps yet.', lockedLabel: 'Order locked' },
 )
 const emit = defineEmits<{ select: [id: string]; move: [id: string, toIndex: number]; duplicate: [id: string]; remove: [id: string] }>()
 const titleId = useUid('oc-rsteps')
@@ -51,13 +56,15 @@ const visible = (s: RouteStep) => {
   const q = query.value.trim().toLowerCase()
   return (kind.value === 'all' || kind.value.split(' ').includes(s.kind ?? '')) && (!q || `${s.name} ${(s.meta ?? []).join(' ')}`.toLowerCase().includes(q))
 }
-const shown = computed(() => props.steps.filter(visible).length)
+// 0.18.1: without steps (or with null) an empty list with "No steps yet.", no crash
+const items = computed<RouteStep[]>(() => (Array.isArray(props.steps) ? props.steps : []))
+const shown = computed(() => items.value.filter(visible).length)
 
 function move(id: string, to: number) {
-  const from = props.steps.findIndex((x) => x.id === id)
-  if (from < 0 || to < 0 || to >= props.steps.length || to === from) return
+  const from = items.value.findIndex((x) => x.id === id)
+  if (from < 0 || to < 0 || to >= items.value.length || to === from) return
   emit('move', id, to)
-  status.value = `${props.steps[from].name}: position ${to + 1} of ${props.steps.length}`
+  status.value = `${items.value[from].name}: position ${to + 1} of ${items.value.length}`
 }
 function onGripKey(e: KeyboardEvent, s: RouteStep, i: number) {
   if (picked.value !== s.id) return
@@ -85,8 +92,8 @@ function onDrop(e: DragEvent) {
   drag.value = null
   if (!d?.over || d.over === d.id) return
   e.preventDefault()
-  const from = props.steps.findIndex((x) => x.id === d.id)
-  let to = props.steps.findIndex((x) => x.id === d.over) + (d.after ? 1 : 0)
+  const from = items.value.findIndex((x) => x.id === d.id)
+  let to = items.value.findIndex((x) => x.id === d.over) + (d.after ? 1 : 0)
   if (to > from) to--
   move(d.id, to)
 }
@@ -119,7 +126,7 @@ function hideMenu(e: MouseEvent) {
     </div>
     <ol ref="list" class="oc-block-route-steps-list" aria-label="Steps in route order" @drop="onDrop">
       <li
-        v-for="(s, i) in steps" :key="s.id" :data-id="s.id" :data-kind="s.kind"
+        v-for="(s, i) in items" :key="s.id" :data-id="s.id" :data-kind="s.kind"
         :class="['oc-block-route-steps-item', !visible(s) && 'is-filtered', rowClass(s.id)]" :draggable="!locked && grabbed === s.id"
         @dragstart="(e: DragEvent) => { e.dataTransfer?.setData('text/plain', s.id); drag = { id: s.id } }"
         @dragover="(e: DragEvent) => onDragOver(e, s)" @dragend="grabbed = null; drag = null" @pointerup="() => { if (!drag) grabbed = null }"
@@ -144,7 +151,7 @@ function hideMenu(e: MouseEvent) {
           <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-block-route-steps-menu" type="button" :popovertarget="`${titleId}-menu-${i}`" :aria-label="`Actions for ${s.name}`"><OcWebicon name="mdi:dots-vertical" bare fallback="iconify" /></button>
           <div :id="`${titleId}-menu-${i}`" class="oc-dropdown-menu" popover>
             <button v-if="!locked" class="oc-dropdown-item" type="button" :disabled="i === 0" @click="(e) => { hideMenu(e); move(s.id, i - 1) }"><span class="oc-dropdown-icon" aria-hidden="true"><OcWebicon name="mdi:arrow-up" bare fallback="iconify" /></span>Move up</button>
-            <button v-if="!locked" class="oc-dropdown-item" type="button" :disabled="i === steps.length - 1" @click="(e) => { hideMenu(e); move(s.id, i + 1) }"><span class="oc-dropdown-icon" aria-hidden="true"><OcWebicon name="mdi:arrow-down" bare fallback="iconify" /></span>Move down</button>
+            <button v-if="!locked" class="oc-dropdown-item" type="button" :disabled="i === items.length - 1" @click="(e) => { hideMenu(e); move(s.id, i + 1) }"><span class="oc-dropdown-icon" aria-hidden="true"><OcWebicon name="mdi:arrow-down" bare fallback="iconify" /></span>Move down</button>
             <button class="oc-dropdown-item" type="button" @click="(e) => { hideMenu(e); emit('duplicate', s.id) }"><span class="oc-dropdown-icon" aria-hidden="true"><OcWebicon name="mdi:content-copy" bare fallback="iconify" /></span>Duplicate</button>
             <div class="oc-dropdown-separator"></div>
             <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" @click="(e) => { hideMenu(e); emit('remove', s.id) }"><span class="oc-dropdown-icon" aria-hidden="true"><OcWebicon name="mdi:trash-can-outline" bare fallback="iconify" /></span>Delete</button>
@@ -152,7 +159,7 @@ function hideMenu(e: MouseEvent) {
         </template>
       </li>
     </ol>
-    <p v-if="!shown" class="oc-block-route-steps-empty">{{ emptyText }}</p>
+    <p v-if="!shown" class="oc-block-route-steps-empty">{{ items.length ? emptyText : noItemsText }}</p>
     <div v-if="$slots.footer" class="oc-block-route-steps-foot"><slot name="footer" /></div>
     <p class="oc-block-route-steps-status-line oc-visually-hidden" aria-live="polite">{{ status }}</p>
   </section>

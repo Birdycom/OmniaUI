@@ -286,7 +286,8 @@ BLADE);
         $this->assertStringNotContainsString('7 steps', $steps);
         $this->assertStringNotContainsString('class="oc-block-route-steps-item"', $steps);
         $this->assertStringNotContainsString('oc-block-route-steps-lock', $steps);
-        $this->assertMatchesRegularExpression('#<p class="oc-block-route-steps-empty"\s*>No step matches your search.</p>#', $steps);
+        // 0.18.1: without steps the empty line is the neutral no-items text (not the search message)
+        $this->assertMatchesRegularExpression('#<p class="oc-block-route-steps-empty" data-none-text="No steps yet." data-empty-text="No step matches your search.">No steps yet.</p>#', $steps);
         $picker = $this->render('<x-oc::block.type-picker />');
         $this->assertStringNotContainsString('Code to scan', $picker);
         $this->assertStringNotContainsString('oc-block-type-picker-foot', $picker);

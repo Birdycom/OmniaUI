@@ -1,7 +1,8 @@
 // File: packages/react/src/blocks/BlockProductGrid.tsx | Map: types -> BlockProductGrid (eyebrow, title -> grid of accent product cards)
+// 0.18.1: href goes through safeHref like Href::safe in Blade; a card without a safe href is a <div> with the same class.
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { webiconNode } from "../components/Webicon";
 
 export interface Product {
@@ -37,8 +38,11 @@ export const BlockProductGrid = forwardRef<HTMLElement, BlockProductGridProps>(f
         {eyebrow != null && <p className="oc-eyebrow">{eyebrow}</p>}
         <h2 className="oc-display oc-display--md">{title}</h2>
         <div className="oc-card-grid oc-card-grid--subgrid">
-          {products.map((p, i) => (
-            <a className={cx("oc-product-card", p.accent && `oc-accent--${p.accent}`)} href={p.href} key={i}>
+          {products.map((p, i) => {
+            const href = safeHref(p.href);
+            const Card = (href ? "a" : "div") as "a";
+            return (
+            <Card className={cx("oc-product-card", p.accent && `oc-accent--${p.accent}`)} href={href} key={i}>
               <div className="oc-product-card__top">
                 {p.icon != null && <span className="oc-icon-tile" aria-hidden="true">{webiconNode(p.icon)}</span>}
                 {p.pill != null && <span className="oc-pill">{p.pill}</span>}
@@ -47,8 +51,9 @@ export const BlockProductGrid = forwardRef<HTMLElement, BlockProductGridProps>(f
               {p.tagline != null && <p className="oc-product-card__tagline">{p.tagline}</p>}
               {p.summary != null && <p className="oc-product-card__summary">{p.summary}</p>}
               {p.more != null && <span className="oc-product-card__more">{p.more}</span>}
-            </a>
-          ))}
+            </Card>
+            );
+          })}
         </div>
       </div>
     </section>

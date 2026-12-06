@@ -1,4 +1,6 @@
+<!-- 0.18.1: logoHref, photo and the form action (also in formAttrs) go through safeHref like Href::safe in Blade (no javascript:, vbscript: or data:); without a safe logo link the logo is a <span> with the same class. -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 import { computed } from 'vue'
 /**
  * Sign-in with a brand panel (logo, quote) next to the form. Emits `submit` (the native submit event).
@@ -24,14 +26,21 @@ const props = withDefaults(
   }>(),
   { submitLabel: 'Sign in', action: '#', method: 'post', logoHref: '/', headingLevel: 1 },
 )
-const brandStyle = computed(() => (props.photo ? `--oc-authsplit-photo: url("${props.photo}")` : undefined))
+// Like Blade: quotes, brackets and backslashes are escaped so the photo URL cannot leave url("…").
+const photoUrl = computed(() => safeHref(props.photo)?.replace(/[\r\n]/g, '').replace(/["'()\\]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase()))
+const brandStyle = computed(() => (photoUrl.value ? `--oc-authsplit-photo: url("${photoUrl.value}")` : undefined))
+const safeFormAttrs = computed(() => {
+  const attrs: Record<string, unknown> = { ...(props.formAttrs ?? {}) }
+  if ('action' in attrs) attrs.action = safeHref(attrs.action)
+  return attrs
+})
 defineEmits<{ submit: [event: SubmitEvent] }>()
 </script>
 
 <template>
   <div class="oc-block-authsplit">
-    <aside :class="['oc-block-authsplit-brand', photo && 'oc-block-authsplit-brand--photo']" :style="brandStyle">
-      <a v-if="$slots.logo" class="oc-block-authsplit-logo" :href="logoHref"><slot name="logo" /></a>
+    <aside :class="['oc-block-authsplit-brand', photoUrl && 'oc-block-authsplit-brand--photo']" :style="brandStyle">
+      <component :is="safeHref(logoHref) ? 'a' : 'span'" v-if="$slots.logo" class="oc-block-authsplit-logo" :href="safeHref(logoHref)"><slot name="logo" /></component>
       <blockquote v-if="quote || $slots.quote" class="oc-block-authsplit-quote">
         <slot name="quote">
           <p>{{ quote }}</p>
@@ -40,7 +49,7 @@ defineEmits<{ submit: [event: SubmitEvent] }>()
       </blockquote>
     </aside>
     <div class="oc-block-authsplit-form">
-      <form class="oc-block-authsplit-card" :action="action" :method="method" v-bind="formAttrs" @submit="$emit('submit', $event)">
+      <form class="oc-block-authsplit-card" :action="safeHref(action)" :method="method" v-bind="safeFormAttrs" @submit="$emit('submit', $event)">
         <component :is="headingLevel === 2 ? 'h2' : 'h1'" v-if="title" class="oc-block-authsplit-title">{{ title }}</component>
         <p v-if="subtitle" class="oc-block-authsplit-subtitle">{{ subtitle }}</p>
         <div class="oc-block-authsplit-fields">

@@ -1,12 +1,13 @@
 // File: packages/react/src/components/CookieConsent.tsx
-// Map: types + demo categories -> storage helpers -> CookieConsent (reopen button, popover: title, text, categories, actions) -> effect
+// Map: types -> storage helpers -> CookieConsent (reopen button, popover: title, text, categories, actions) -> effect
 // Same markup as packages/ui/snippets/cookie-consent.html on popover="manual". The effect does what the snippet script does:
 // show the banner when no choice is stored, save the choice in localStorage and fire "oc-consent" on document.
+// 0.18.1: policyHref goes through safeHref; a javascript:, vbscript: or data: href counts as none (no paragraph).
 "use client";
 
 import { forwardRef, useEffect, useRef } from "react";
 import type { HTMLAttributes, MouseEvent, ReactNode } from "react";
-import { attrs, callAll, cx } from "../utils";
+import { attrs, callAll, cx, safeHref } from "../utils";
 import { useMergedRef } from "../hooks";
 
 export interface CookieCategory {
@@ -22,15 +23,24 @@ export interface CookieCategory {
 export type ConsentChoice = { necessary: boolean; date: string } & Record<string, boolean | string>;
 
 export interface CookieConsentProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
+  /**
+   * 0.18.1: no demo categories. Without categories there is nothing to accept on top of the necessary cookies: no "Customize"
+   * panel and one button (`okLabel`, stores only the necessary cookies) instead of "Only necessary" / "Save choice" / "Accept all".
+   */
   categories?: CookieCategory[];
   title?: ReactNode;
-  /** Replaces the whole text paragraph (put your policy link in it). */
+  /** The text paragraph (put your policy link in it). No paragraph without `text` or `policyHref`. */
   text?: ReactNode;
+  /** Policy link; shown as its own paragraph (`policyLabel`) when there is no `text`. */
   policyHref?: string;
+  /** Text of that policy link (default "Read the cookie policy"). */
+  policyLabel?: ReactNode;
   customizeLabel?: ReactNode;
   necessaryLabel?: ReactNode;
   selectedLabel?: ReactNode;
   allLabel?: ReactNode;
+  /** 0.18.1: text of the single button without categories (default "OK"; stores only the necessary cookies). */
+  okLabel?: ReactNode;
   /** Text of the "Cookie settings" button that opens the banner again; null hides it. */
   openLabel?: ReactNode;
   /** Full-width bar at the bottom (`--bar`). */
@@ -42,12 +52,6 @@ export interface CookieConsentProps extends Omit<HTMLAttributes<HTMLElement>, "t
   onConsent?: (choice: ConsentChoice) => void;
 }
 
-const DEMO: CookieCategory[] = [
-  { name: "necessary", label: "Necessary", text: "Session, security and your cookie choice. Always on.", required: true },
-  { name: "statistics", label: "Statistics", text: "Anonymous visit counts." },
-  { name: "marketing", label: "Marketing", text: "Embedded videos and ads that track you." },
-];
-
 const read = (key: string): ConsentChoice | null => {
   try { return JSON.parse(localStorage.getItem(key) ?? "null"); } catch { return null; }
 };
@@ -55,8 +59,8 @@ const read = (key: string): ConsentChoice | null => {
 /** `aside.oc-cookie-consent[popover=manual]` plus an optional `[data-oc-consent-open]` button. */
 export const CookieConsent = forwardRef<HTMLElement, CookieConsentProps>(function CookieConsent(
   {
-    categories = DEMO, title = "We use cookies", text, policyHref = "#cookie-policy", customizeLabel = "Customize",
-    necessaryLabel = "Only necessary", selectedLabel = "Save choice", allLabel = "Accept all", openLabel = "Cookie settings",
+    categories = [], title = "We use cookies", text, policyHref, policyLabel = "Read the cookie policy", customizeLabel = "Customize",
+    necessaryLabel = "Only necessary", selectedLabel = "Save choice", allLabel = "Accept all", okLabel = "OK", openLabel = "Cookie settings",
     bar, manual, storageKey = "oc-consent", onConsent, id = "oc-cookie-consent", className, onClick, ...rest
   },
   forwardedRef,
@@ -110,26 +114,36 @@ export const CookieConsent = forwardRef<HTMLElement, CookieConsentProps>(functio
         {...rest}
       >
         <h2 className="oc-cookie-consent__title" id={`${id}-title`}><span aria-hidden="true">&#127850;</span> {title}</h2>
-        <p className="oc-cookie-consent__text">
-          {text ?? <>Necessary cookies keep the site working. With your permission we also measure visits to improve the site. Read the <a href={policyHref}>cookie policy</a>.</>}
-        </p>
-        <details className="oc-cookie-consent__prefs">
-          <summary>{customizeLabel}</summary>
-          {categories.map((c) => (
-            <div key={c.name} className="oc-cookie-consent__category">
-              <span className="oc-cookie-consent__category-name">{c.label}</span>
-              {c.text != null && <span className="oc-cookie-consent__category-text">{c.text}</span>}
-              <label className="oc-switch">
-                <input type="checkbox" role="switch" name={c.name} defaultChecked={c.required} disabled={c.required} aria-label={`${c.label} cookies`} />
-                <span className="oc-switch-track" />
-              </label>
-            </div>
-          ))}
-        </details>
+        {text != null ? (
+          <p className="oc-cookie-consent__text">{text}</p>
+        ) : safeHref(policyHref) ? (
+          <p className="oc-cookie-consent__text"><a href={safeHref(policyHref)}>{policyLabel}</a></p>
+        ) : null}
+        {categories.length > 0 && (
+          <details className="oc-cookie-consent__prefs">
+            <summary>{customizeLabel}</summary>
+            {categories.map((c) => (
+              <div key={c.name} className="oc-cookie-consent__category">
+                <span className="oc-cookie-consent__category-name">{c.label}</span>
+                {c.text != null && <span className="oc-cookie-consent__category-text">{c.text}</span>}
+                <label className="oc-switch">
+                  <input type="checkbox" role="switch" name={c.name} defaultChecked={c.required} disabled={c.required} aria-label={`${c.label} cookies`} />
+                  <span className="oc-switch-track" />
+                </label>
+              </div>
+            ))}
+          </details>
+        )}
         <div className="oc-cookie-consent__actions">
-          <button type="button" className="oc-btn oc-btn--outline" data-oc-consent="necessary">{necessaryLabel}</button>
-          <button type="button" className="oc-btn oc-btn--secondary" data-oc-consent="selected">{selectedLabel}</button>
-          <button type="button" className="oc-btn" data-oc-consent="all">{allLabel}</button>
+          {categories.length > 0 ? (
+            <>
+              <button type="button" className="oc-btn oc-btn--outline" data-oc-consent="necessary">{necessaryLabel}</button>
+              <button type="button" className="oc-btn oc-btn--secondary" data-oc-consent="selected">{selectedLabel}</button>
+              <button type="button" className="oc-btn" data-oc-consent="all">{allLabel}</button>
+            </>
+          ) : (
+            <button type="button" className="oc-btn" data-oc-consent="necessary">{okLabel}</button>
+          )}
         </div>
       </aside>
     </>

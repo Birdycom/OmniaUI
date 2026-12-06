@@ -4,7 +4,7 @@
 import chartLineSnippet from "../../ui/snippets/chart-line.html?raw";
 import { act, fireEvent, render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { Attachment, AttachmentImage, AttachmentList, AttachmentThumb, ChartLine, Message, MessageList, MessageThread, Prose, niceMax } from "../src";
+import { Attachment, AttachmentImage, AttachmentList, AttachmentThumb, ChartLine, Message, MessageList, MessageThread, Prose, ProseLead, niceMax } from "../src";
 
 const submit = (form: HTMLFormElement) => act(async () => { form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); });
 
@@ -32,7 +32,13 @@ describe("Attachment", () => {
   });
 
   it("renders the list, image preview and thumbnail", () => {
-    const { container } = render(<><AttachmentList stack /><AttachmentImage href="#s" alt="Sample" art={6} caption="s.jpg" /><AttachmentThumb alt="Shot" removeLabel="Remove shot.png" /></>);
+    const files = [
+      { name: "Quote 1.pdf", size: "1.2 MB", href: "#quote.pdf" },
+      { name: "Measurements.xlsx", size: "86 KB", href: "#measurements.xlsx" },
+      { name: "Contract.docx", size: "240 KB", href: "#contract.docx" },
+      { name: "Plans.zip", size: "14.8 MB", href: "#plans.zip" },
+    ];
+    const { container } = render(<><AttachmentList stack items={files} /><AttachmentImage href="#s" alt="Sample" art={6} caption="s.jpg" /><AttachmentThumb alt="Shot" removeLabel="Remove shot.png" /></>);
     expect(container.querySelector("ul.oc-attachment-list")).toHaveClass("oc-attachment-list--stack");
     expect(container.querySelectorAll("ul li a.oc-attachment")).toHaveLength(4);
     expect(container.querySelector(".oc-attachment-image .oc-media-art--6")).toHaveAttribute("aria-label", "Sample");
@@ -122,8 +128,8 @@ describe("MessageThread", () => {
 });
 
 describe("Prose and ChartLine", () => {
-  it("Prose renders the demo article and size modifiers", () => {
-    const { container } = render(<Prose size="lg" />);
+  it("Prose renders its text and size modifiers (0.18.1: no demo article)", () => {
+    const { container } = render(<Prose size="lg"><ProseLead>Intro</ProseLead></Prose>);
     expect(container.firstChild).toHaveClass("oc-prose", "oc-prose--lg");
     expect(container.querySelector(".oc-prose-lead")).not.toBeNull();
     expect(render(<Prose as="div" full><p>Own</p></Prose>).container.innerHTML).toBe('<div class="oc-prose oc-prose--full"><p>Own</p></div>');

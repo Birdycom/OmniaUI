@@ -1,7 +1,8 @@
 // File: packages/react/src/blocks/BlockContactGrid.tsx | Map: types -> BlockContactGrid (head -> grid of cards (mark, title, lines))
+// 0.18.1: line hrefs go through safeHref like Href::safe in Blade; a line without a safe href is the plain line.
 import { forwardRef, useId } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { webiconNode } from "../components/Webicon";
 
 export interface ContactGridLine {
@@ -57,8 +58,8 @@ export const BlockContactGrid = forwardRef<HTMLElement, BlockContactGridProps>(f
               )}
               <Title className="oc-block-contact-title">{card.title}</Title>
               {card.lines.map((line, j) =>
-                line.href ? (
-                  <a className="oc-block-contact-line" href={line.href} key={j}>{line.text}</a>
+                safeHref(line.href) ? (
+                  <a className="oc-block-contact-line" href={safeHref(line.href)} key={j}>{line.text}</a>
                 ) : (
                   <Line className="oc-block-contact-line" key={j}>{line.text}</Line>
                 ),

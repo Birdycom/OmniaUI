@@ -13,7 +13,7 @@ use Omniacss\Laravel\Console\PublishComponentsCommand;
 
 class OmniacssServiceProvider extends ServiceProvider
 {
-    public const VERSION = '0.18.0';
+    public const VERSION = '0.18.1';
 
     public function register(): void
     {
@@ -26,6 +26,12 @@ class OmniacssServiceProvider extends ServiceProvider
 
         // <x-oc::button>, <x-oc::block.app-shell>, <x-oc::accordion.item> ...
         Blade::anonymousComponentPath(self::componentsPath(), $prefix);
+
+        // 0.18.1: the page-unique ids of Ids::next() (command palette without an id) count from 1 again for every request,
+        // also in a long-running worker (Octane)
+        $events = $this->app['events'];
+        $events->listen(\Illuminate\Foundation\Http\Events\RequestHandled::class, fn () => Ids::flush());
+        $events->listen('Laravel\Octane\Events\RequestReceived', fn () => Ids::flush());
 
         // @omniacss  or  @omniacss('cdn')
         Blade::directive('omniacss', fn (string $expression): string => "<?php echo \\Omniacss\\Laravel\\Assets::render({$expression}); ?>");

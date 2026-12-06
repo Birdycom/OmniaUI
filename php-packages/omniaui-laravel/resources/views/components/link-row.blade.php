@@ -10,7 +10,9 @@
 ]) }}>
 @if (is_array($links))
     @foreach ($links as $link)
-        <li><a href="{{ \Omniacss\Laravel\Href::safe($link['href']) ?? '#' }}" @if (preg_match('#^https?://#', $link['href'])) rel="noopener" @endif>{{ $link['label'] }}</a></li>
+        @php($ocHref = \Omniacss\Laravel\Href::safe($link['href'] ?? null))
+        {{-- 0.18.1: a missing or unsafe href gives plain text, never href="#". --}}
+        <li>@if ($ocHref !== null)<a href="{{ $ocHref }}" @if (preg_match('#^https?://#', $ocHref)) rel="noopener" @endif>{{ $link['label'] ?? '' }}</a>@else<span>{{ $link['label'] ?? '' }}</span>@endif</li>
     @endforeach
 @else
     {{ $slot }}

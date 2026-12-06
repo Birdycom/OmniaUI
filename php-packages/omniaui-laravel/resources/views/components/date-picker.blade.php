@@ -6,9 +6,18 @@
      links in the calendar, default true), id. Attributes go to the trigger button. --}}
 @props(['value' => null, 'placeholder' => 'Pick a date', 'name' => null, 'min' => null, 'max' => null, 'today' => null, 'locale' => null, 'nav' => true, 'id' => null])
 @php
+    // 0.18.1: a value that is not a real "Y-m-d" is no value, and a locale Carbon cannot use falls back to English (as in
+    // <x-oc::calendar>), so neither breaks the page
+    $value = is_string($value) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $value, $ocM) === 1 && checkdate((int) $ocM[2], (int) $ocM[3], (int) $ocM[1]) ? $value : null;
     $locale = $locale ?? app()->getLocale();
+    $locale = is_string($locale) && preg_match('/^[A-Za-z]{2,8}([_-][A-Za-z0-9]{1,8}){0,3}$/', $locale) === 1 ? $locale : 'en';
     $popId = $id ? $id.'-calendar' : 'oc-date-picker-'.substr(md5(uniqid('', true)), 0, 6);
-    $text = $value ? \Carbon\CarbonImmutable::createFromFormat('Y-m-d', $value)->locale($locale)->isoFormat('D MMMM YYYY') : $placeholder;
+    try {
+        $text = $value ? \Carbon\CarbonImmutable::createFromFormat('!Y-m-d', $value)->locale($locale)->isoFormat('D MMMM YYYY') : $placeholder;
+    } catch (\Throwable) {
+        $locale = 'en';
+        $text = \Carbon\CarbonImmutable::createFromFormat('!Y-m-d', $value)->locale('en')->isoFormat('D MMMM YYYY');
+    }
 @endphp
 <button {{ $attributes->class(['oc-btn', 'oc-btn--outline', 'oc-date-picker-trigger'])->merge(['id' => $id, 'type' => 'button', 'popovertarget' => $popId, 'aria-haspopup' => 'dialog']) }} @if (! $value) data-empty @endif>
     <span>{{ $text }}</span> <x-oc::webicon name="mdi:calendar" size="sm" />
@@ -26,8 +35,12 @@
             const trigger = document.querySelector('.oc-date-picker-trigger[popovertarget="' + pop.id + '"]');
             const label = trigger && trigger.querySelector("span");
             if (label) {
-                const lang = trigger.closest("[lang]")?.getAttribute("lang") || undefined;
-                label.textContent = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(date + "T12:00:00"));
+                // 0.18.1: a lang Intl cannot use ("xx_", "de@calendar=hebrew") falls back to English; "nl_BE" works as "nl-BE"
+                const lang = (trigger.closest("[lang]")?.getAttribute("lang") || "").replace(/_/g, "-") || undefined;
+                const opts = { day: "numeric", month: "long", year: "numeric" };
+                let fmt;
+                try { fmt = new Intl.DateTimeFormat(lang, opts); } catch { fmt = new Intl.DateTimeFormat("en", opts); }
+                label.textContent = fmt.format(new Date(date + "T12:00:00"));
                 trigger.removeAttribute("data-empty");
             }
             try { pop.hidePopover(); } catch { /* already closed */ }

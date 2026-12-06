@@ -1,6 +1,9 @@
+// File: packages/react/src/blocks/BlockAuthSplit.tsx
+// 0.18.1: logoHref, forgotHref, photo and the form action go through safeHref like Href::safe in Blade (no javascript:,
+//         vbscript: or data:); without a safe logo link the logo is a <span> with the same class.
 import { forwardRef, useId } from "react";
 import type { CSSProperties, FormEvent, FormHTMLAttributes, HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { PasswordInput } from "../components/PasswordInput";
 
 export interface BlockAuthSplitProps extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "onSubmit"> {
@@ -62,11 +65,16 @@ export const BlockAuthSplit = forwardRef<HTMLDivElement, BlockAuthSplitProps>(fu
       remember: data.get("remember") != null,
     });
   };
+  const logoLink = safeHref(logoHref);
+  const forgotLink = safeHref(forgotHref);
+  // Like Blade: quotes, brackets and backslashes are escaped so the photo URL cannot leave url("…").
+  const photoUrl = safeHref(photo)?.replace(/[\r\n]/g, "").replace(/["'()\\]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+  const form = formProps && "action" in formProps ? { ...formProps, action: typeof formProps.action === "function" ? formProps.action : safeHref(formProps.action) } : formProps;
   return (
     <div ref={ref} className={cx("oc-block-authsplit", className)} {...rest}>
-      <aside className={cx("oc-block-authsplit-brand", photo && "oc-block-authsplit-brand--photo")}
-        style={photo ? ({ "--oc-authsplit-photo": `url("${photo}")` } as CSSProperties) : undefined}>
-        {logo != null && <a className="oc-block-authsplit-logo" href={logoHref}>{logo}</a>}
+      <aside className={cx("oc-block-authsplit-brand", photoUrl && "oc-block-authsplit-brand--photo")}
+        style={photoUrl ? ({ "--oc-authsplit-photo": `url("${photoUrl}")` } as CSSProperties) : undefined}>
+        {logo != null && (logoLink ? <a className="oc-block-authsplit-logo" href={logoLink}>{logo}</a> : <span className="oc-block-authsplit-logo">{logo}</span>)}
         {quote != null && (
           <blockquote className="oc-block-authsplit-quote">
             <p>{quote}</p>
@@ -75,7 +83,7 @@ export const BlockAuthSplit = forwardRef<HTMLDivElement, BlockAuthSplitProps>(fu
         )}
       </aside>
       <div className="oc-block-authsplit-form">
-        <form {...formProps} className="oc-block-authsplit-card" onSubmit={submit}>
+        <form {...form} className="oc-block-authsplit-card" onSubmit={submit}>
           <Heading className="oc-block-authsplit-title">{title}</Heading>
           {subtitle != null && <p className="oc-block-authsplit-subtitle">{subtitle}</p>}
           <div className="oc-block-authsplit-fields">
@@ -89,7 +97,7 @@ export const BlockAuthSplit = forwardRef<HTMLDivElement, BlockAuthSplitProps>(fu
             </div>
             <div className="oc-block-authsplit-row">
               <label><input className="oc-checkbox" type="checkbox" name="remember" /> {rememberLabel}</label>
-              {forgotHref != null && <a className="oc-link" href={forgotHref}>{forgotLabel}</a>}
+              {forgotLink != null && <a className="oc-link" href={forgotLink}>{forgotLabel}</a>}
             </div>
             <button className="oc-btn w-full" type="submit">{submitLabel}</button>
           </div>

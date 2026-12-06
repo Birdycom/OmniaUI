@@ -4,6 +4,8 @@
 export function pageItems(current: number, last: number): Array<number | "…">;
 export function compareValues(a: string, b: string, numeric: boolean): number;
 export function toCsv(headers: string[], rows: string[][]): string;
+/** 0.18.1: the row link the table may open; null for an empty value or a javascript:, vbscript: or data: URL. */
+export function safeRowHref(href: unknown): string | null;
 export function rowPasses(status: string | undefined, filter: string, text: string, query: string): boolean;
 export function bindDataTable(root: HTMLElement): void;
 export function initDataTables(scope?: ParentNode): void;

@@ -1,5 +1,6 @@
 // File: packages/react/src/blocks/BlockTypePicker.tsx | Map: types -> BlockTypePicker (head -> tools: search + category chips -> radio cards
 //      or action buttons (click adds, drag, reason when not available, arrow keys move the focus) -> empty -> foot)
+// 0.18.1: options is optional (default none: the block shows noItemsText instead of crashing).
 import { forwardRef, useId, useState } from "react";
 import type { DragEvent, HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import { cx } from "../utils";
@@ -27,7 +28,8 @@ export interface TypePickerCategory {
 export interface BlockTypePickerProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "onChange" | "defaultValue"> {
   title?: ReactNode;
   text?: ReactNode;
-  options: TypePickerOption[];
+  /** The cards (0.18.1: optional, default none). */
+  options?: TypePickerOption[];
   /** Category chips; an "All" chip comes first (label: `allLabel`). Leave empty for no chips. */
   categories?: TypePickerCategory[];
   /** Picked value (controlled) or the first pick (uncontrolled). */
@@ -40,7 +42,10 @@ export interface BlockTypePickerProps extends Omit<HTMLAttributes<HTMLElement>, 
   allLabel?: ReactNode;
   categoryLabel?: string;
   typeLabel?: string;
+  /** Shown when cards exist but the search or the category chips hide them all. */
   emptyText?: ReactNode;
+  /** 0.18.1: shown when there are no cards at all (default "No block types yet."). */
+  noItemsText?: ReactNode;
   /** Buttons at the bottom (Cancel / Add). */
   footer?: ReactNode;
   /** Name of the radio group (generated when empty). */
@@ -73,9 +78,9 @@ const icon = (name: string) => <Webicon name={name} bare fallback="iconify" />;
 /** `.oc-block-type-picker`: gallery of content types with a small preview each, picked like radios (click or arrow keys). */
 export const BlockTypePicker = forwardRef<HTMLElement, BlockTypePickerProps>(function BlockTypePicker(
   {
-    title = "Add a block", text, options, categories = [], value, defaultValue, onValueChange, search = true,
+    title = "Add a block", text, options = [], categories = [], value, defaultValue, onValueChange, search = true,
     searchLabel = "Search blocks", allLabel = "All", categoryLabel = "Category", typeLabel = "Block type",
-    emptyText = "No block matches your search.", footer, name, mode = "pick", onPick, draggable, onItemDragStart, itemProps, className, ...rest
+    emptyText = "No block matches your search.", noItemsText = "No block types yet.", footer, name, mode = "pick", onPick, draggable, onItemDragStart, itemProps, className, ...rest
   },
   ref,
 ) {
@@ -89,6 +94,7 @@ export const BlockTypePicker = forwardRef<HTMLElement, BlockTypePickerProps>(fun
   const q = query.trim().toLowerCase();
   const shown = options.filter((o) => (cat === "all" || o.category === cat) && (!q || `${textOf(o.label)} ${textOf(o.hint)}`.toLowerCase().includes(q)));
   const pick = (v: string) => { setOwn(v); onValueChange?.(v); };
+  const empty = <p className="oc-block-type-picker-empty">{options.length ? emptyText : noItemsText}</p>;
   return (
     <section ref={ref} className={cx("oc-block-type-picker", mode === "action" && "oc-block-type-picker--action", className)} aria-labelledby={titleId} {...rest}>
       <div className="oc-block-type-picker-head">
@@ -140,7 +146,7 @@ export const BlockTypePicker = forwardRef<HTMLElement, BlockTypePickerProps>(fun
               </button>
             );
           })}
-          {shown.length === 0 && <p className="oc-block-type-picker-empty">{emptyText}</p>}
+          {shown.length === 0 && empty}
         </div>
       ) : (
       <fieldset className="oc-block-type-picker-grid">
@@ -153,7 +159,7 @@ export const BlockTypePicker = forwardRef<HTMLElement, BlockTypePickerProps>(fun
             {o.hint != null && <span className="oc-block-type-picker-hint">{o.hint}</span>}
           </label>
         ))}
-        {shown.length === 0 && <p className="oc-block-type-picker-empty">{emptyText}</p>}
+        {shown.length === 0 && empty}
       </fieldset>
       )}
       {footer != null && <div className="oc-block-type-picker-foot">{footer}</div>}

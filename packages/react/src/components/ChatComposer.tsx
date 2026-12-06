@@ -1,11 +1,12 @@
 // File: packages/react/src/components/ChatComposer.tsx
 // Map: props -> ChatComposer (form -> label + textarea -> bar: tools, hint, send) -> submit / Enter handling
 // Same markup as packages/ui/snippets/chat-composer.html. React adds onSend and (optional) Enter to send.
+// 0.18.1: the form action goes through safeHref like Href::safe in Blade (an unsafe action leaves the attribute out).
 "use client";
 
 import { forwardRef, useId } from "react";
 import type { FormHTMLAttributes, KeyboardEvent, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { useControllable } from "../hooks";
 
 /** The event type React gives to a form's onSubmit (differs between React 18 and 19 typings). */
@@ -50,7 +51,7 @@ export const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(funct
     }
   };
   return (
-    <form ref={ref} className={cx("oc-chat-composer", inline && "oc-chat-composer--inline", className)} onSubmit={submit} {...rest}>
+    <form ref={ref} className={cx("oc-chat-composer", inline && "oc-chat-composer--inline", className)} onSubmit={submit} {...rest} action={typeof rest.action === "function" ? rest.action : safeHref(rest.action)}>
       <label className="oc-visually-hidden" htmlFor={id}>{label}</label>
       <textarea
         className="oc-chat-composer__input"

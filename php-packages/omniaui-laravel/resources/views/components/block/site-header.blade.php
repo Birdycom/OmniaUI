@@ -7,6 +7,8 @@
        (.oc-site-header__actions, right of the menu; only printed when given), brand-icon (svg/img of the brand mark).
      Written by hand (MANUAL in tools/build-blocks.mjs). 0.18.0: no demo content without props or slots (no demo logo or links);
        the nav stays (empty) so the menu button keeps its target; the logo link only with brand or brand-mark.
+     0.18.1: brand-href goes through Href::safe (no javascript:, vbscript: or data: link); without a safe href the brand is a <span>
+       with the same class (brand-mark does the same).
 --}}
 @props(['brand' => null, 'nav' => null, 'actions' => null, 'brandIcon' => null, 'brandHref' => '/', 'brandMark' => null, 'navId' => 'site-nav', 'menuLabel' => 'Menu', 'navLabel' => 'Main', 'menuIcon' => null, 'variant' => null, 'progress' => false])
 <header {{ $attributes->merge(['class' => 'oc-site-header'.($variant ? ' oc-site-header--'.$variant : '')]) }}>
@@ -17,10 +19,17 @@
         <x-slot:icon>{{ $brandIcon }}</x-slot:icon>
         @endif
     </x-oc::brand-mark>
-    @elseif (isset($brand) && trim((string) $brand) !== '')
-    <a class="oc-site-header__brand" href="{{ $brandHref }}">
+    @elseif ((is_scalar($brand) || $brand instanceof \Stringable) && trim((string) $brand) !== '')
+    @php($ocBrandHref = \Omniacss\Laravel\Href::safe($brandHref))
+    @if ($ocBrandHref !== null)
+    <a class="oc-site-header__brand" href="{{ $ocBrandHref }}">
         {{ $brand }}
     </a>
+    @else
+    <span class="oc-site-header__brand">
+        {{ $brand }}
+    </span>
+    @endif
     @endif
     <button class="oc-site-header__toggle" popovertarget="{{ $navId }}" aria-label="{{ $menuLabel }}">@if ($menuIcon)<x-oc::webicon :name="$menuIcon" bare fallback="iconify" />@else&#9776;@endif</button>
     <nav class="oc-site-header__nav" id="{{ $navId }}" popover aria-label="{{ $navLabel }}">

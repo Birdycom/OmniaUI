@@ -135,7 +135,8 @@ describe('marketing blocks', () => {
   })
 
   it('OcBlockHeroOrbit spreads the marks over the ring', () => {
-    const w = mount(OcBlockHeroOrbit, { props: { title: 'Hero' } })
+    // 0.18.1: no demo marks by default; six marks are passed in
+    const w = mount(OcBlockHeroOrbit, { props: { title: 'Hero', marks: [{ glyph: '◆', accent: 'green' }, { glyph: '◉', accent: 'violet' }, { glyph: '▲', accent: 'orange' }, { glyph: '★', accent: 'cyan' }, { glyph: '♥', accent: 'red' }, { glyph: '☀', accent: 'yellow' }] } })
     const marks = w.findAll('.oc-block-orbit-mark')
     expect(marks).toHaveLength(6)
     expect(marks[1].attributes('style')).toContain('--oc-orbit-angle: 60deg')

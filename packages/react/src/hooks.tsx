@@ -46,18 +46,25 @@ export function useDialog(ref: RefObject<HTMLDialogElement | null>, { open, defa
   const [isOpen, setOpen] = useControllable<boolean>(open, defaultOpen ?? false, onOpenChange);
   const openRef = useRef(isOpen);
   openRef.current = isOpen;
+  // 0.18.1: a native close (Escape, backdrop) of a controlled dialog whose parent keeps open=true left the dialog closed
+  // while the prop said open (isOpen did not change, so the effect never ran again). After a native close the effect runs
+  // once more and opens it again when the prop still says open.
+  const [closes, setCloses] = useState(0);
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     if (isOpen && !dialog.open) dialog.showModal?.();
     else if (!isOpen && dialog.open) dialog.close?.();
-  }, [isOpen, ref]);
+  }, [isOpen, ref, closes]);
 
   const onClose = useCallback(
     (e: SyntheticEvent<HTMLDialogElement>) => {
       e.stopPropagation();
-      if (openRef.current) setOpen(false);
+      if (openRef.current) {
+        setOpen(false);
+        setCloses((n) => n + 1);
+      }
     },
     [setOpen],
   );

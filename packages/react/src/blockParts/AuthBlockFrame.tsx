@@ -1,9 +1,11 @@
 // File: packages/react/src/blockParts/AuthBlockFrame.tsx | Map: types -> AuthBlockFrame (page / split / minimal -> form: logo tile, head, social, fields, foot, legal)
 // Shared frame of the auth page blocks (login, signup, otp, forgot / reset password). Not a block of its own: it lives
 // outside src/blocks so the index/manifest generator does not list it.
+// 0.18.1: the form action, logoHref and photo go through safeHref like Href::safe in Blade (no javascript:, vbscript: or
+//         data:); an unsafe action leaves the attribute out, an unsafe logo link gives a <span> with the same class.
 import type { CSSProperties, FormEventHandler, HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { webiconNode } from "../components/Webicon";
 
 export type AuthBlockLayout = "card" | "split" | "minimal";
@@ -122,7 +124,7 @@ export const AuthBlockFrame = forwardRef<HTMLDivElement, FrameProps>(function Au
   const form = (
     <form
       className={cx("oc-block-authcard", layout !== "card" && "oc-block-authcard--flat", wide && "oc-block-authcard--wide")}
-      action={action}
+      action={safeHref(action)}
       method={method}
       noValidate={noValidate || undefined}
       onSubmit={onFormSubmit}
@@ -151,17 +153,19 @@ export const AuthBlockFrame = forwardRef<HTMLDivElement, FrameProps>(function Au
   if (layout === "split") {
     const p = { ...defaultPanel, ...panel };
     const tone = p.tone ?? "image";
+    // Like Blade: quotes, brackets and backslashes are escaped so the photo URL cannot leave url('…').
+    const photoUrl = safeHref(p.photo)?.replace(/[\r\n]/g, "").replace(/["'()\\]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
     return (
       <div ref={ref} className={cx("oc-block-authduo", reverse && "oc-block-authduo--reverse", fullPage && "oc-block-authduo--full", className)} {...rest}>
         <div className="oc-block-authduo-grid">
           <aside
             className={cx("oc-block-authduo-panel", `oc-block-authduo-panel--${tone}`)}
-            style={tone === "photo" && p.photo ? ({ "--oc-authduo-photo": `url('${p.photo}')` } as CSSProperties) : undefined}
+            style={tone === "photo" && photoUrl ? ({ "--oc-authduo-photo": `url('${photoUrl}')` } as CSSProperties) : undefined}
           >
             {(p.logo != null || p.logoHref != null) && (
-              <a className="oc-block-authduo-logo" href={p.logoHref ?? "/"}>
-                {p.logo ?? webiconNode(AUTH_LOGO_ICON)}
-              </a>
+              safeHref(p.logoHref ?? "/")
+                ? <a className="oc-block-authduo-logo" href={safeHref(p.logoHref ?? "/")}>{p.logo ?? webiconNode(AUTH_LOGO_ICON)}</a>
+                : <span className="oc-block-authduo-logo">{p.logo ?? webiconNode(AUTH_LOGO_ICON)}</span>
             )}
             {p.quote != null && (
               <blockquote className="oc-block-authduo-quote">

@@ -12,7 +12,7 @@ Wrappers for React, Vue and Laravel (Blade + Livewire) use exactly the same mark
 [![(Packagist) Laravel](https://img.shields.io/github/actions/workflow/status/Birdycom/OmniaUI/split-php.yml?label=%28Packagist%29%20Laravel&logo=github)](https://github.com/Birdycom/OmniaUI/actions/workflows/split-php.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-**Version:** `0.18.0` — the same value in `package.json`, every `@birdycom/omniaui*` package and OmniaCSS (`MAJOR.MINOR.PATCH`).
+**Version:** `0.18.1` — the same value in `package.json`, every `@birdycom/omniaui*` package and OmniaCSS (`MAJOR.MINOR.PATCH`).
 
 **Site:** https://omniaui.eu · **CSS docs:** https://omniacss.eu/docs/index.html · **CSS framework:** [OmniaCSS](https://github.com/Birdycom/OmniaCSS)
 
@@ -128,6 +128,7 @@ See [php-packages/README.md](php-packages/README.md).
 
 | Version | Date | Changes |
 |--------|-------|-----|
+| `0.18.1` | 2026-12-08 | No demo content without props in the remaining blocks; command palette, controlled dialog, safe links and muted-contrast fixes |
 | `0.18.0` | 2026-12-07 | Overlays inside dialogs, rich text editor, sortable list, QR codes, split and striped progress, sheet floating, toast actions, many new component options, blocks without demo content by default, React and Vue for every Pro block, no fixed inline styles in component code |
 | `0.17.3` | 2026-11-24 | Contact-form volgt --oc-block-gap, lange woorden in display-titels, break-words |
 | `0.17.2` | 2026-11-23 | Header-combobox, dropdown radio, DataTable bulkActions, Button asChild |

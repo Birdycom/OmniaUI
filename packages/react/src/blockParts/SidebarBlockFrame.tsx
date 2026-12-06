@@ -1,11 +1,13 @@
 // File: packages/react/src/blockParts/SidebarBlockFrame.tsx | Map: data types -> menu item (link / sub list / collapsible) -> group (label / details) -> SidebarBlockFrame (aside + main bar + body)
 // Shared markup of the sidebar page blocks (BlockSidebar01..05). Lives outside src/blocks so the index/manifest
 // generator does not list it as a block.
+// 0.18.1: every href goes through safeHref like Href::safe in Blade (no href "#" fallback any more): without a safe href an
+//         item is a <button type="button">, the brand a <span> and a crumb plain text, all with the same class.
 // 0.18.0: no demo content without props: brand, groups, user and breadcrumbs only when passed; the main column stays empty
 // without children (the snippet keeps its demo menu and placeholder blocks).
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { Webicon, webiconNode } from "../components/Webicon";
 import type { BreadcrumbItemData } from "../components/Breadcrumb";
 
@@ -93,7 +95,9 @@ function SubList({ items }: { items: SidebarBlockSubItem[] }) {
   return (
     <ul className="oc-sidebar-menu-sub">
       {items.map((s, i) => (
-        <li key={i}><a className="oc-sidebar-menu-button" href={s.href ?? "#"} aria-current={s.current ? "page" : undefined}>{s.label}</a></li>
+        <li key={i}>{safeHref(s.href)
+          ? <a className="oc-sidebar-menu-button" href={safeHref(s.href)} aria-current={s.current ? "page" : undefined}>{s.label}</a>
+          : <button type="button" className="oc-sidebar-menu-button" aria-current={s.current ? "page" : undefined}>{s.label}</button>}</li>
       ))}
     </ul>
   );
@@ -112,7 +116,9 @@ function Menu({ items, submenu }: { items: SidebarBlockItem[]; submenu: "list" |
           </li>
         ) : (
           <li key={i}>
-            <a className="oc-sidebar-menu-button" href={item.href ?? "#"} aria-current={item.current ? "page" : undefined}><ItemButton item={item} /></a>
+            {safeHref(item.href)
+              ? <a className="oc-sidebar-menu-button" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}><ItemButton item={item} /></a>
+              : <button type="button" className="oc-sidebar-menu-button" aria-current={item.current ? "page" : undefined}><ItemButton item={item} /></button>}
             {item.items && <SubList items={item.items} />}
           </li>
         ),
@@ -147,10 +153,15 @@ export const SidebarBlockFrame = forwardRef<HTMLDivElement, SidebarBlockProps & 
       <aside className={cx("oc-sidebar", floating && "oc-sidebar--floating")} aria-label={navLabel}>
         {brand && (
           <div className="oc-sidebar-header">
-            <a className="oc-sidebar-menu-button oc-sidebar-menu-button--lg" href={brand.href ?? "#"}>
-              <span className="oc-block-sb-tile">{webiconNode(brand.icon ?? "mdi:layers-outline")}</span>
-              <span className="oc-sidebar-menu-label"><strong>{brand.title}</strong>{brand.sub != null && <span className="oc-block-sb-sub">{brand.sub}</span>}</span>
-            </a>
+            {(() => {
+              const Brand = (safeHref(brand.href) ? "a" : "span") as "a";
+              return (
+                <Brand className="oc-sidebar-menu-button oc-sidebar-menu-button--lg" href={safeHref(brand.href)}>
+                  <span className="oc-block-sb-tile">{webiconNode(brand.icon ?? "mdi:layers-outline")}</span>
+                  <span className="oc-sidebar-menu-label"><strong>{brand.title}</strong>{brand.sub != null && <span className="oc-block-sb-sub">{brand.sub}</span>}</span>
+                </Brand>
+              );
+            })()}
           </div>
         )}
         {groups.length > 0 && (
@@ -189,8 +200,8 @@ export const SidebarBlockFrame = forwardRef<HTMLDivElement, SidebarBlockProps & 
             <nav aria-label="Breadcrumb">
               <ol className="oc-breadcrumb oc-breadcrumb--chevron">
                 {breadcrumbs.map((c, i) =>
-                  c.href && i < breadcrumbs.length - 1 ? (
-                    <li key={i} className="oc-breadcrumb-item"><a href={c.href}>{c.icon != null && webiconNode(c.icon)}{c.label}</a></li>
+                  safeHref(c.href) && i < breadcrumbs.length - 1 ? (
+                    <li key={i} className="oc-breadcrumb-item"><a href={safeHref(c.href)}>{c.icon != null && webiconNode(c.icon)}{c.label}</a></li>
                   ) : (
                     <li key={i} className="oc-breadcrumb-item" aria-current="page">{c.icon != null && webiconNode(c.icon)}{c.label}</li>
                   ),

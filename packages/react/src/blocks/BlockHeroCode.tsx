@@ -12,12 +12,8 @@ export interface HeroTile {
   style?: CSSProperties;
 }
 
-// 0.18.0: the default positions are the snippet's classes (.oc-block-hero-tile--1..3), no inline style.
-const DEFAULT_TILES: HeroTile[] = [
-  { glyph: "◆", accent: "green", className: "oc-block-hero-tile--1" },
-  { glyph: "◉", accent: "violet", className: "oc-block-hero-tile--2" },
-  { glyph: "▲", accent: "orange", className: "oc-block-hero-tile--3" },
-];
+// 0.18.1: no demo tiles without the prop (give className oc-block-hero-tile--1..3 for the snippet positions).
+const DEFAULT_TILES: HeroTile[] = [];
 
 export interface BlockHeroCodeProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   eyebrow?: ReactNode;

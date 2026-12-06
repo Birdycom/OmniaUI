@@ -1,7 +1,7 @@
 // Same markup as packages/ui/snippets/stock.html.
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, hasText, plainText } from "../utils";
 
 export interface StockProps extends HTMLAttributes<HTMLSpanElement> {
   level?: "ok" | "low" | "out" | "order";
@@ -22,7 +22,8 @@ export const Stock = forwardRef<HTMLSpanElement, StockProps>(function Stock(
   return (
     <span ref={ref} className={cx("oc-stock", badge && "oc-stock--badge", className)} data-level={level === "ok" ? undefined : level} {...rest}>
       {children ?? STOCK_TEXT[level]}
-      {note != null && <span className="oc-stock__note"> · {note}</span>}
+      {/* 0.18.1: a NaN / Infinity note shows nothing, 1e20 is capped (like Money::plain in Blade) */}
+      {hasText(note) && <span className="oc-stock__note"> · {plainText(note)}</span>}
     </span>
   );
 });

@@ -1,4 +1,5 @@
 // File: packages/react/src/components/Topbar.tsx | Map: optional strip -> header.oc-topbar (variant, center, plain, fixed) -> brand (logo + name) -> checkbox toggle + burger -> nav (navmenu links) -> actions
+// 0.18.1: brandHref goes through safeHref like Href::safe in Blade; without a safe brandHref the brand is a span, never "#".
 import { Fragment, forwardRef, useId } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { cx, safeHref } from "../utils";
@@ -46,16 +47,24 @@ export const Topbar = forwardRef<HTMLElement, TopbarProps>(function Topbar(
   ref,
 ) {
   const toggleId = `oc-topbar-${useId().replace(/[^\w-]/g, "")}`;
+  const brandContent = (
+    <>
+      {logo != null && <span className="oc-topbar-logo" aria-hidden="true">{typeof logo === "string" && logo.includes(":") ? <Webicon name={logo} bare fallback="iconify" /> : logo}</span>}
+      {brand}
+    </>
+  );
   const bar = (
     <header
       ref={ref}
       className={cx("oc-topbar", collapsible && "oc-topbar--collapsible", variant && `oc-topbar--${variant}`, center && "oc-topbar--center", plain && "oc-topbar--plain", fixed && "oc-topbar--fixed", className)}
       {...rest}
     >
-      <a className="oc-topbar-brand" href={brandHref}>
-        {logo != null && <span className="oc-topbar-logo" aria-hidden="true">{typeof logo === "string" && logo.includes(":") ? <Webicon name={logo} bare fallback="iconify" /> : logo}</span>}
-        {brand}
-      </a>
+      {/* 0.18.1: without a safe brandHref the brand is text (span), like Blade; never href="#". */}
+      {safeHref(brandHref) != null ? (
+        <a className="oc-topbar-brand" href={safeHref(brandHref)}>{brandContent}</a>
+      ) : (
+        <span className="oc-topbar-brand">{brandContent}</span>
+      )}
       {collapsible && (
         <>
           <input type="checkbox" id={toggleId} className="oc-topbar-toggle" aria-label={menuLabel} />

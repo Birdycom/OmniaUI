@@ -35,11 +35,14 @@ const base = useUid('oc-navmenu')
             <div v-if="item.heading" class="oc-dropdown-label">{{ item.heading }}</div>
             <template v-for="(child, j) in item.children" :key="j">
               <div v-if="child.group" class="oc-dropdown-label">{{ child.group }}</div>
-              <a v-else class="oc-dropdown-item" :href="safeHref(child.href)">{{ child.label }}</a>
+              <a v-else-if="safeHref(child.href)" class="oc-dropdown-item" :href="safeHref(child.href)">{{ child.label }}</a>
+              <button v-else class="oc-dropdown-item" type="button">{{ child.label }}</button>
             </template>
           </div>
         </template>
-        <a v-else class="oc-navmenu-link" :href="safeHref(item.href) ?? '#'" :aria-current="item.current ? 'page' : undefined">{{ item.label }}</a>
+        <!-- 0.18.1: a missing or unsafe href gives a span, as in the Blade navmenu; never "#". -->
+        <a v-else-if="safeHref(item.href)" class="oc-navmenu-link" :href="safeHref(item.href)" :aria-current="item.current ? 'page' : undefined">{{ item.label }}</a>
+        <span v-else class="oc-navmenu-link" :aria-current="item.current ? 'page' : undefined">{{ item.label }}</span>
       </li>
     </slot>
   </ul>

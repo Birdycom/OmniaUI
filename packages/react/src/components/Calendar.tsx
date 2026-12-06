@@ -3,13 +3,15 @@
 //      (weekdays, days with state: today, outside, selected, range, disabled) -> pick -> arrow keys (also into the next
 //      or previous month)
 // The CSS calendar (.oc-calendar, packages/ui/snippets/calendar.html) as a component (0.17.0).
+// 0.18.1: value, range, today, month, min and max only count as a real "2026-10-20" / "2026-10" (anything else is
+//         ignored, today falls back to the real today); locale "nl_BE" works as "nl-BE", a bad locale falls back to English.
 "use client";
 
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 import type { HTMLAttributes, KeyboardEvent } from "react";
 import { cx } from "../utils";
 import { useControllable } from "../hooks";
-import { dayState, monthGrid, shiftDate, shiftMonth } from "../../../ui/src/calendar.js";
+import { dateFormat, dayState, isIsoDate, isIsoMonth, monthGrid, shiftDate, shiftMonth } from "../../../ui/src/calendar.js";
 
 export interface CalendarRange { start?: string; end?: string }
 
@@ -50,20 +52,28 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
   { mode = "single", value, defaultValue, onChange, range, defaultRange, onRangeChange, month, defaultMonth, onMonthChange, min, max, isDisabled, today, locale, weekStart = 1, labels, className, ...rest },
   ref,
 ) {
-  const now = today ?? isoToday();
-  const [day, setDay] = useControllable<string | undefined>(value, defaultValue, onChange as (v: string | undefined) => void);
-  const [span, setSpan] = useControllable<CalendarRange>(range, defaultRange ?? {}, onRangeChange);
+  const now = isIsoDate(today) ? today : isoToday();
+  const [rawDay, setDay] = useControllable<string | undefined>(value, defaultValue, onChange as (v: string | undefined) => void);
+  const [rawSpan, setSpan] = useControllable<CalendarRange>(range, defaultRange ?? {}, onRangeChange);
+  const day = isIsoDate(rawDay) ? rawDay : undefined;
+  const span: CalendarRange = rawSpan && typeof rawSpan === "object"
+    ? { start: isIsoDate(rawSpan.start) ? rawSpan.start : undefined, end: isIsoDate(rawSpan.end) ? rawSpan.end : undefined }
+    : {};
+  if (!span.start) span.end = undefined;
+  const lo = isIsoDate(min) ? min : undefined;
+  const hi = isIsoDate(max) ? max : undefined;
   const startMonth = (mode === "range" ? span.start : day)?.slice(0, 7) ?? now.slice(0, 7);
-  const [shown, setShown] = useControllable<string>(month, defaultMonth ?? startMonth, onMonthChange);
+  const [rawShown, setShown] = useControllable<string>(month, isIsoMonth(defaultMonth) ? defaultMonth : startMonth, onMonthChange);
+  const shown = isIsoMonth(rawShown) ? rawShown : startMonth;
   const [focusDate, setFocusDate] = useState<string | null>(null);
   const gridRef = useRef<HTMLTableElement>(null);
 
   const weeks = useMemo(() => monthGrid(shown, weekStart), [shown, weekStart]);
-  const fmtTitle = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
-  const fmtDay = new Intl.DateTimeFormat(locale, { weekday: "short" });
-  const fmtDayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
+  const fmtTitle = dateFormat(locale, { month: "long", year: "numeric" });
+  const fmtDay = dateFormat(locale, { weekday: "short" });
+  const fmtDayLong = dateFormat(locale, { weekday: "long" });
   const title = fmtTitle.format(new Date(`${shown}-01T12:00:00`));
-  const off = (iso: string) => (min != null && iso < min) || (max != null && iso > max) || !!isDisabled?.(iso);
+  const off = (iso: string) => (lo != null && iso < lo) || (hi != null && iso > hi) || !!isDisabled?.(iso);
 
   useEffect(() => {
     if (!focusDate) return;

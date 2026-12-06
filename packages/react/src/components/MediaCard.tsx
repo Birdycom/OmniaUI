@@ -1,9 +1,10 @@
 // File: packages/react/src/components/MediaCard.tsx
 // Map: props -> MediaCard (MediaThumb -> body: avatar, title link + meta, menu button -> popover menu)
 // Same markup as packages/ui/snippets/media-card.html.
+// 0.18.1: href goes through safeHref like Href::safe in Blade; without a safe href the title is a <span>.
 import { forwardRef, useId } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { attrs, cx } from "../utils";
+import { attrs, cx, safeHref } from "../utils";
 import { MediaThumb } from "./MediaThumb";
 import type { MediaThumbProps } from "./MediaThumb";
 
@@ -34,7 +35,7 @@ export const MediaCard = forwardRef<HTMLElement, MediaCardProps>(function MediaC
       <div className="oc-media-card__body">
         {avatar != null && <span className="oc-media-card__avatar" aria-hidden="true">{avatar}</span>}
         <div className="oc-media-card__text">
-          <h3 className="oc-media-card__title"><a href={href}>{title}</a></h3>
+          <h3 className="oc-media-card__title">{safeHref(href) ? <a href={safeHref(href)}>{title}</a> : <span>{title}</span>}</h3>
           {meta != null && <p className="oc-media-card__meta">{meta}</p>}
         </div>
         {menu != null && (

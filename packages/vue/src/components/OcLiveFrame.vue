@@ -1,5 +1,7 @@
 <!-- File: packages/vue/src/components/OcLiveFrame.vue | Map: props (src, title, width, height, static, inert, device) -> div.oc-live-frame -> iframe and/or slot -->
+<!-- 0.18.1: src goes through safeHref like Href::safe in Blade; an unsafe src (javascript:, vbscript:, data:) renders no iframe. -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * A live page at a virtual size (default 1280x720), scaled down to the frame width in pure CSS. Without src the slot
  * goes in (an <img>, <video> or .oc-live-frame__content); with src the slot comes after the iframe (a watermark on top). Classes: .oc-live-frame, --static, --phone, --tv, --laptop,
@@ -26,9 +28,9 @@ const h = computed(() => props.height ?? (props.device === 'phone' ? 844 : props
     :style="{ '--oc-live-w': w, '--oc-live-h': h }"
   >
     <iframe
-      v-if="src"
+      v-if="safeHref(src)"
       ref="frame"
-      :src="src"
+      :src="safeHref(src)"
       :title="title"
       loading="lazy"
       scrolling="no"

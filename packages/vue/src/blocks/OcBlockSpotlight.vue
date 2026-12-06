@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Highlighted flagship product: badge, big title with icon tile, tagline, copy, button and a module list.
- * Slots: cta (default: a gradient link from `ctaLabel` / `ctaHref`). Classes: .oc-spotlight(__title/__tagline/__modules),
+ * Slots: cta (default: a gradient link from `ctaLabel` / `ctaHref`; 0.18.1: a missing or unsafe href gives a button). Classes: .oc-spotlight(__title/__tagline/__modules),
  * .oc-accent--<name>, .oc-pill--accent, .oc-status-dot, .oc-icon-tile(--lg/--sm), .oc-lead
  */
 export interface SpotlightModule {
@@ -33,7 +34,9 @@ defineProps<{
           <p v-if="tagline" class="oc-spotlight__tagline">{{ tagline }}</p>
           <p v-if="lead" class="oc-lead">{{ lead }}</p>
           <slot name="cta">
-            <a v-if="ctaLabel" class="oc-btn oc-btn--gradient oc-btn--lg" :href="ctaHref ?? '#'">{{ ctaLabel }}</a>
+            <!-- 0.18.1: the CTA href goes through safeHref; without a safe href the CTA is a button (as in Blade), never "#". -->
+            <a v-if="ctaLabel && safeHref(ctaHref)" class="oc-btn oc-btn--gradient oc-btn--lg" :href="safeHref(ctaHref)">{{ ctaLabel }}</a>
+            <button v-else-if="ctaLabel" class="oc-btn oc-btn--gradient oc-btn--lg" type="button">{{ ctaLabel }}</button>
           </slot>
         </div>
         <ul v-if="modules?.length" class="oc-spotlight__modules">

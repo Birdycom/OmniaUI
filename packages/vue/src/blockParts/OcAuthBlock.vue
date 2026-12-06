@@ -1,5 +1,7 @@
 <!-- File: packages/vue/src/blockParts/OcAuthBlock.vue | Map: props (kind + frame + fields) -> page / split / minimal root -> form: logo tile, head, social, fields per kind, hint, submit, foot, legal -->
+<!-- 0.18.1: the form action, logoHref, photo and every link go through safeHref like Href::safe in Blade (no javascript:, vbscript: or data:); an unsafe action leaves the attribute out, an unsafe logo link gives a <span> with the same class, other links without a safe href are their plain label. -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * @internal Shared renderer of the auth page blocks (OcBlockLogin01..03, OcBlockSignup01..02, OcBlockOtp01..02,
  * OcBlockForgotPassword, OcBlockResetPassword). Not listed as a block: it lives outside src/blocks.
@@ -35,7 +37,9 @@ const otp = ref(code.value)
 const tile = computed(() => (props.icon === null ? null : props.icon ?? (props.layout === 'split' ? null : AUTH_ICONS[props.kind])))
 const p = computed<AuthBlockPanel>(() => ({ ...props.defaultPanel, ...props.panel }))
 const tone = computed(() => p.value.tone ?? 'image')
-const panelStyle = computed(() => (tone.value === 'photo' && p.value.photo ? { '--oc-authduo-photo': `url('${p.value.photo}')` } : undefined))
+// Like Blade: quotes, brackets and backslashes are escaped so the photo URL cannot leave url('…').
+const photoUrl = computed(() => safeHref(p.value.photo)?.replace(/[\r\n]/g, '').replace(/["'()\\]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase()))
+const panelStyle = computed(() => (tone.value === 'photo' && photoUrl.value ? { '--oc-authduo-photo': `url('${photoUrl.value}')` } : undefined))
 const rootClass = computed(() =>
   props.layout === 'split'
     ? ['oc-block-authduo', props.reverse && 'oc-block-authduo--reverse', props.fullPage && 'oc-block-authduo--full']
@@ -66,7 +70,7 @@ const onCode = (v: string) => {
     <Wrap :cls="layout === 'split' ? 'oc-block-authduo-grid' : undefined">
       <aside v-if="layout === 'split'" :class="['oc-block-authduo-panel', `oc-block-authduo-panel--${tone}`]" :style="panelStyle">
         <slot name="panel">
-          <a v-if="p.logo || p.logoHref || $slots['panel-logo']" class="oc-block-authduo-logo" :href="p.logoHref ?? '/'"><slot name="panel-logo"><OcWebicon name="mdi:layers-outline" bare fallback="iconify" /> {{ p.logo }}</slot></a>
+          <component :is="safeHref(p.logoHref ?? '/') ? 'a' : 'span'" v-if="p.logo || p.logoHref || $slots['panel-logo']" class="oc-block-authduo-logo" :href="safeHref(p.logoHref ?? '/')"><slot name="panel-logo"><OcWebicon name="mdi:layers-outline" bare fallback="iconify" /> {{ p.logo }}</slot></component>
           <blockquote v-if="p.quote" class="oc-block-authduo-quote">
             <p>{{ p.quote }}</p>
             <footer v-if="p.quoteAuthor">{{ p.quoteAuthor }}</footer>
@@ -74,7 +78,7 @@ const onCode = (v: string) => {
         </slot>
       </aside>
       <Wrap :cls="layout === 'split' ? 'oc-block-authduo-form' : undefined">
-        <form :class="formClass" :action="action" :method="method" :novalidate="noValidate || undefined" @submit="emit('submit', $event as SubmitEvent)">
+        <form :class="formClass" :action="safeHref(action)" :method="method" :novalidate="noValidate || undefined" @submit="emit('submit', $event as SubmitEvent)">
           <span v-if="tile" class="oc-block-authcard-logo"><OcWebicon :name="tile" bare fallback="iconify" /></span>
           <div v-if="title || text" class="oc-block-authcard-head">
             <component :is="headingLevel === 2 ? 'h2' : 'h1'" v-if="title" class="oc-block-authcard-title">{{ title }}</component>
@@ -104,9 +108,9 @@ const onCode = (v: string) => {
               </div>
               <div v-if="kind === 'login' && (rememberLabel || forgot)" class="oc-block-authcard-row">
                 <label v-if="rememberLabel"><input class="oc-checkbox" type="checkbox" name="remember" /> {{ rememberLabel }}</label>
-                <a v-if="forgot" class="oc-link" :href="forgot.href">{{ forgot.label }}</a>
+                <a v-if="forgot && safeHref(forgot.href)" class="oc-link" :href="safeHref(forgot.href)">{{ forgot.label }}</a>
               </div>
-              <label v-if="kind === 'signup' && terms"><input class="oc-checkbox" type="checkbox" name="terms" required /> {{ terms }}<template v-if="termsLink">{{ ' ' }}<a class="oc-link" :href="termsLink.href">{{ termsLink.label }}</a></template></label>
+              <label v-if="kind === 'signup' && terms"><input class="oc-checkbox" type="checkbox" name="terms" required /> {{ terms }}<template v-if="termsLink">{{ ' ' }}<a v-if="safeHref(termsLink.href)" class="oc-link" :href="safeHref(termsLink.href)">{{ termsLink.label }}</a><span v-else>{{ termsLink.label }}</span></template></label>
               <div v-if="kind === 'otp'" class="oc-field">
                 <label class="oc-field-label" :for="`${id}-code`">{{ codeLabel }}</label>
                 <OcOtpInput :id="`${id}-code`" name="code" :length="length" :model-value="otp" @update:model-value="onCode" @complete="emit('complete', $event)" />
@@ -120,8 +124,8 @@ const onCode = (v: string) => {
             <div v-if="dividerLabel" class="oc-separator-text">{{ dividerLabel }}</div>
             <div class="oc-block-authsocial"><button v-for="(s, i) in social" :key="i" class="oc-btn oc-btn--outline" type="button" @click="emit('social', i)">{{ s }}</button></div>
           </template>
-          <p v-if="$slots.footer || footer || footerLink" class="oc-block-authcard-foot"><slot name="footer">{{ footer }}{{ footer && footerLink ? ' ' : '' }}<a v-if="footerLink" :href="footerLink.href">{{ footerLink.label }}</a></slot></p>
-          <p v-if="$slots.legal || legal" class="oc-block-authcard-legal"><slot name="legal">{{ legal }}<template v-for="(l, i) in legalLinks ?? []" :key="i">{{ i === 0 ? ' ' : ' and ' }}<a :href="l.href">{{ l.label }}</a></template><template v-if="legalLinks?.length">.</template></slot></p>
+          <p v-if="$slots.footer || footer || footerLink" class="oc-block-authcard-foot"><slot name="footer">{{ footer }}{{ footer && footerLink ? ' ' : '' }}<template v-if="footerLink"><a v-if="safeHref(footerLink.href)" :href="safeHref(footerLink.href)">{{ footerLink.label }}</a><span v-else>{{ footerLink.label }}</span></template></slot></p>
+          <p v-if="$slots.legal || legal" class="oc-block-authcard-legal"><slot name="legal">{{ legal }}<template v-for="(l, i) in legalLinks ?? []" :key="i">{{ i === 0 ? ' ' : ' and ' }}<a v-if="safeHref(l.href)" :href="safeHref(l.href)">{{ l.label }}</a><span v-else>{{ l.label }}</span></template><template v-if="legalLinks?.length">.</template></slot></p>
         </form>
       </Wrap>
     </Wrap>

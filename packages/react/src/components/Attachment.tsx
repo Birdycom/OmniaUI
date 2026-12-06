@@ -1,9 +1,11 @@
 // File: packages/react/src/components/Attachment.tsx
-// Map: types + type / extension helpers -> Attachment (file chip) -> AttachmentImage -> AttachmentThumb -> AttachmentList (demo files)
+// Map: types + type / extension helpers -> Attachment (file chip) -> AttachmentImage -> AttachmentThumb -> AttachmentList (nothing without files)
 // Same markup as packages/ui/snippets/attachment.html. No JavaScript: onRemove is yours, the upload progress is a custom property.
+// 0.18.1: href, image and src go through safeHref like Href::safe in Blade (no javascript:, vbscript: or data:); without a safe
+//         href the chip is the <div> and the image preview a <span> with the same class.
 import { forwardRef } from "react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export type AttachmentType = "pdf" | "doc" | "sheet" | "zip" | "image";
 
@@ -48,6 +50,8 @@ export const Attachment = forwardRef<HTMLElement, AttachmentProps>(function Atta
   ref,
 ) {
   const meta = attachmentMeta({ name, type, ext });
+  const link = safeHref(href);
+  const preview = safeHref(image);
   const uploading = state === "uploading";
   const props = {
     className: cx("oc-attachment", meta.type && `oc-attachment--${meta.type}`, state && `oc-attachment--${state}`, className),
@@ -56,7 +60,7 @@ export const Attachment = forwardRef<HTMLElement, AttachmentProps>(function Atta
   };
   const inner = (
     <>
-      <span className="oc-attachment__icon" aria-hidden="true">{image ? <img src={image} alt="" /> : meta.ext}</span>
+      <span className="oc-attachment__icon" aria-hidden="true">{preview ? <img src={preview} alt="" /> : meta.ext}</span>
       <span className="oc-attachment__body">
         <span className="oc-attachment__name">{name}</span>
         {uploading ? <span className="oc-attachment__size" role="status">{size ?? `Uploading… ${progress}%`}</span> : size != null && <span className="oc-attachment__size">{size}</span>}
@@ -66,8 +70,8 @@ export const Attachment = forwardRef<HTMLElement, AttachmentProps>(function Atta
       )}
     </>
   );
-  return href && !removable
-    ? <a ref={ref as React.Ref<HTMLAnchorElement>} href={href} download {...props}>{inner}</a>
+  return link && !removable
+    ? <a ref={ref as React.Ref<HTMLAnchorElement>} href={link} download {...props}>{inner}</a>
     : <div ref={ref as React.Ref<HTMLDivElement>} {...props}>{inner}</div>;
 });
 
@@ -85,12 +89,17 @@ const art = (n?: number) => cx("oc-media-art", n != null && `oc-media-art--${n}`
 
 /** `a.oc-attachment-image`: 4:3 image preview inside a message. */
 export function AttachmentImage({ href, src, alt, art: n, caption, className, ...rest }: AttachmentImageProps) {
-  return (
-    <a className={cx("oc-attachment-image", className)} href={href} {...rest}>
-      {src ? <img src={src} alt={alt} /> : <span className={art(n)} role="img" aria-label={alt} />}
+  const link = safeHref(href);
+  const image = safeHref(src);
+  const inner = (
+    <>
+      {image ? <img src={image} alt={alt} /> : <span className={art(n)} role="img" aria-label={alt} />}
       {caption != null && <span className="oc-attachment-image__caption">{caption}</span>}
-    </a>
+    </>
   );
+  return link
+    ? <a className={cx("oc-attachment-image", className)} href={link} {...rest}>{inner}</a>
+    : <span className={cx("oc-attachment-image", className)} {...rest}>{inner}</span>;
 }
 
 export interface AttachmentThumbProps extends HTMLAttributes<HTMLElement> {
@@ -123,15 +132,9 @@ export interface AttachmentListProps extends HTMLAttributes<HTMLElement> {
   onRemove?: (file: AttachmentFile, index: number) => void;
 }
 
-const DEMO: AttachmentFile[] = [
-  { name: "Quote kitchen Project 1 v2.pdf", size: "1.2 MB", href: "#quote.pdf" },
-  { name: "Measurements ground floor.xlsx", size: "86 KB", href: "#measurements.xlsx" },
-  { name: "Contract addendum.docx", size: "240 KB", href: "#contract.docx" },
-  { name: "Plans architect.zip", size: "14.8 MB", href: "#plans.zip" },
-];
-
-/** `.oc-attachment-list`: wrapping row of chips. */
-export function AttachmentList({ items = DEMO, stack, as: Tag = "ul", onRemove, className, children, "aria-label": label = "Files in this message", ...rest }: AttachmentListProps) {
+/** `.oc-attachment-list`: wrapping row of chips. 0.18.1: no demo files; renders nothing without items or children. */
+export function AttachmentList({ items = [], stack, as: Tag = "ul", onRemove, className, children, "aria-label": label = "Files in this message", ...rest }: AttachmentListProps) {
+  if (children == null && items.length === 0) return null;
   const chips = children ?? items.map((f, i) => {
     const chip = <Attachment key={i} {...f} onRemove={() => onRemove?.(f, i)} />;
     return Tag === "ul" ? <li key={i}>{chip}</li> : chip;

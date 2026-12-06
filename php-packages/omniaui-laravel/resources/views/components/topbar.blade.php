@@ -10,7 +10,9 @@
 <div class="oc-topbar-strip">{{ $strip }}</div>
 @endif
 <header {{ $attributes->class(['oc-topbar', 'oc-topbar--collapsible' => $collapsible, 'oc-topbar--'.$variant => (bool) $variant, 'oc-topbar--center' => $center, 'oc-topbar--plain' => $plain, 'oc-topbar--fixed' => $fixed]) }}>
-  <a class="oc-topbar-brand" href="{{ \Omniacss\Laravel\Href::safe($brandHref) ?? '#' }}">@if ($logo)<span class="oc-topbar-logo" aria-hidden="true"><x-oc::webicon :name="$logo" bare fallback="iconify" /></span>@endif{{ $brand }}</a>
+  @php($ocBrandHref = \Omniacss\Laravel\Href::safe($brandHref))
+  {{-- 0.18.1: without a safe brand-href the brand is text (span), never href="#"; the same for a link without a safe href. --}}
+  <?php if ($ocBrandHref !== null): ?><a class="oc-topbar-brand" href="{{ $ocBrandHref }}"><?php else: ?><span class="oc-topbar-brand"><?php endif; ?>@if ($logo)<span class="oc-topbar-logo" aria-hidden="true"><x-oc::webicon :name="$logo" bare fallback="iconify" /></span>@endif{{ $brand }}<?php if ($ocBrandHref !== null): ?></a><?php else: ?></span><?php endif; ?>
   @if ($collapsible)
   <input type="checkbox" id="{{ $toggleId }}" class="oc-topbar-toggle" aria-label="{{ $menuLabel }}">
   <label class="oc-topbar-burger" for="{{ $toggleId }}" aria-hidden="true">&#9776;</label>
@@ -21,7 +23,8 @@
     @else
     <ul class="oc-navmenu oc-navmenu--site">
       @foreach ($links as $link)
-      <li><a class="oc-navmenu-link" href="{{ \Omniacss\Laravel\Href::safe($link['href'] ?? null) ?? '#' }}" @if (! empty($link['current'])) aria-current="page" @endif @if (! empty($link['icon'])) aria-label="{{ $link['label'] ?? '' }}" @endif>@if (! empty($link['icon']))<x-oc::webicon :name="$link['icon']" class="oc-navmenu-icon" bare fallback="iconify" />@else{{ $link['label'] ?? '' }}@endif</a></li>
+      @php($ocHref = \Omniacss\Laravel\Href::safe($link['href'] ?? null))
+      <li><?php if ($ocHref !== null): ?><a class="oc-navmenu-link" href="{{ $ocHref }}"<?php else: ?><span class="oc-navmenu-link"<?php endif; ?> @if (! empty($link['current'])) aria-current="page" @endif @if (! empty($link['icon'])) aria-label="{{ $link['label'] ?? '' }}" @if ($ocHref === null) role="img" @endif @endif>@if (! empty($link['icon']))<x-oc::webicon :name="$link['icon']" class="oc-navmenu-icon" bare fallback="iconify" />@else{{ $link['label'] ?? '' }}@endif<?php if ($ocHref !== null): ?></a><?php else: ?></span><?php endif; ?></li>
       @endforeach
     </ul>
     @endif

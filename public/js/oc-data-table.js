@@ -12,6 +12,7 @@
 // calls updateDataTable(root, state) or bindDataTable(root) again. aria-busy="true" on the root = loading (no empty text).
 // Selection is kept by key over pages: oc-datatable-selection { keys } on every change.
 // Column chooser: checkboxes [data-oc-visible-col="key"] fire oc-datatable-columns { visible } (the app renders the columns).
+// 0.18.1: a row link (data-oc-href) opens only when safeRowHref allows it (no javascript:, vbscript: or data: URL).
 
 /** Page numbers with ellipses, a window around the current page (current and last are 1-based). */
 export function pageItems(current, last) {
@@ -25,6 +26,39 @@ export function pageItems(current, last) {
   if (range.length && range[range.length - 1] < last - 1) out.push("…");
   if (last > 1) out.push(last);
   return out;
+}
+
+/**
+ * 0.18.1: the row link (data-oc-href) the table may open: null for an empty value or a javascript:, vbscript: or data: URL
+ * (also with spaces, control characters, Unicode whitespace or entities, with or without ";", in front), or a value that is
+ * no text or finite number. Same rule as Href::safe in Blade and safeHref in React, Vue and Pro (shared cases:
+ * test/fixtures/href-cases.json); this script has no imports, so the rule is written out here.
+ */
+export function safeRowHref(href) {
+  if (typeof href === "number" ? !Number.isFinite(href) : typeof href !== "string") return null;
+  const value = String(href).replace(/^[\p{Z}\p{Cc}\p{Cf}]+|[\p{Z}\p{Cc}\p{Cf}]+$/gu, "");
+  if (!value) return null;
+  // A hex entity without ";" is read greedy ("&#x6Aa" = U+06AA, as a browser does) and with at most two digits
+  // ("&#x6Aavascript:" = "javascript:"); an ambiguous spelling is refused either way. Entities are decoded again until
+  // nothing changes ("&#38;#38;#106;"); control, format and all Unicode whitespace characters are dropped (strictest reading).
+  const entities = [/&#(?:x([0-9a-f]+)|(\d+));?/gi, /&#(?:x(0*[0-9a-f]{1,2})|(\d+));?/gi];
+  const char = (code) =>
+    Number.isInteger(code) && code > 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff) ? String.fromCodePoint(code) : "";
+  for (const entity of entities) {
+    let decoded = value;
+    let stable = false;
+    for (let round = 0; round < 64 && !stable; round++) {
+      const before = decoded;
+      decoded = decoded
+        .replace(entity, (_, h, d) => char(h ? parseInt(h, 16) : Number(d)))
+        .replace(/&amp;/gi, "&")
+        .replace(/&colon;/gi, ":")
+        .replace(/&(?:tab|newline|nbsp);/gi, "");
+      stable = decoded === before;
+    }
+    if (!stable || /^(javascript|vbscript|data):/i.test(decoded.replace(/[\p{Z}\p{Cc}\p{Cf}\p{Cs}]+/gu, ""))) return null;
+  }
+  return value;
 }
 
 /** Sort two cell values. Numeric columns accept 5,15 and 5.15. */
@@ -620,9 +654,12 @@ export function bindDataTable(root) {
     // Row click opens data-oc-href, except when the click is on a control inside the row.
     if (event.target.closest("a, button, input, select, textarea, label")) return;
     const row = event.target.closest("[data-oc-row]");
-    if (!row || !root.contains(row) || !row.dataset.ocHref) return;
-    if (event.metaKey || event.ctrlKey) window.open(row.dataset.ocHref, "_blank", "noopener");
-    else window.location.href = row.dataset.ocHref;
+    if (!row || !root.contains(row)) return;
+    // 0.18.1: a script link in data-oc-href (javascript:, vbscript:, data:) never opens.
+    const href = safeRowHref(row.dataset.ocHref);
+    if (!href) return;
+    if (event.metaKey || event.ctrlKey) window.open(href, "_blank", "noopener");
+    else window.location.href = href;
   });
 
   // OmniaUI Pro (data-table-pro.js) changes the rows (drag) and asks the table to show them again.

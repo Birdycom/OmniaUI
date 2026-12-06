@@ -5,7 +5,12 @@
      for previews), actions (array of ['name' => …, 'label' => …, 'icon' => reply|delete, 'destructive' => ?, 'wire' => Livewire call
      ("reply(5)", becomes wire:click), 'attributes' => extra attributes for the button (['x-on:click' => …], ['wire:click.prevent' => …])]),
      label (aria-label), id.
-     Slot: default = text markup. No JavaScript. --}}
+     Slot: default = text markup. No JavaScript.
+     0.18.1: the quote href and the attachment hrefs go through Href::safe (no javascript:, vbscript: or data:); a quote without a
+     safe href is a <span> with the same class (no empty href), a non-scalar sender or text is empty text.
+     0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
+       attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
+--}}
 @props(['direction' => 'in', 'sender' => null, 'avatar' => null, 'time' => null, 'datetime' => null, 'status' => null, 'statusLabel' => null, 'statusIcon' => false,
     'continued' => false, 'quote' => null, 'text' => null, 'html' => null, 'attachments' => [], 'actions' => [], 'label' => null, 'id' => null])
 @php
@@ -23,8 +28,14 @@
         @if ($sender && ! $continued)
             <p class="oc-message__sender">{{ $sender }}</p>
         @endif
-        @if ($quote)
-            <a class="oc-message__quote" href="{{ $quote['href'] ?? '' }}"><strong>{{ $quote['sender'] }}</strong><span>{{ $quote['text'] }}</span></a>
+        @if (is_array($quote) && $quote !== [])
+            @php($ocQuoteHref = \Omniacss\Laravel\Href::safe($quote['href'] ?? null))
+            @php($ocQuoteInner = '<strong>'.e(is_scalar($quote['sender'] ?? null) ? $quote['sender'] : '').'</strong><span>'.e(is_scalar($quote['text'] ?? null) ? $quote['text'] : '').'</span>')
+            @if ($ocQuoteHref !== null)
+            <a class="oc-message__quote" href="{{ $ocQuoteHref }}">{!! $ocQuoteInner !!}</a>
+            @else
+            <span class="oc-message__quote">{!! $ocQuoteInner !!}</span>
+            @endif
         @endif
         @if ($html)
             <div class="oc-message__text">{!! $html !!}</div>
@@ -59,7 +70,7 @@
     @if ($actions)
         <div class="oc-message__actions">
             @foreach ($actions as $a)
-                <button {{ (new \Illuminate\View\ComponentAttributeBag((array) ($a['attributes'] ?? [])))->class(['oc-message__action', 'oc-message__action--destructive' => $a['destructive'] ?? false])->merge(array_filter(['type' => 'button', 'aria-label' => $a['label'], 'wire:click' => $a['wire'] ?? null])) }}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ $icons[$a['icon'] ?? $a['name']] ?? $icons['reply'] }}"/></svg></button>
+                <button {{ \Omniacss\Laravel\Attrs::bag($a['attributes'] ?? [])->class(['oc-message__action', 'oc-message__action--destructive' => $a['destructive'] ?? false])->merge(array_filter(['type' => 'button', 'aria-label' => $a['label'], 'wire:click' => $a['wire'] ?? null])) }}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ $icons[$a['icon'] ?? $a['name']] ?? $icons['reply'] }}"/></svg></button>
             @endforeach
         </div>
     @endif

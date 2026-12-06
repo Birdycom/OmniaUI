@@ -2,11 +2,14 @@
      logo (square, contain-fit), src (current image), accept, maxKb (refuse larger files in the browser).
      A server error for the field (@error) shows as .oc-avatar-picker__error.
      0.17.0: wire:model (any wire:model.* modifier) goes to the file input, so a Livewire component with WithFileUploads
-     receives the file; input-attributes (array) adds more attributes to the input (e.g. ['x-ref' => 'file', 'required' => true]). --}}
+     receives the file; input-attributes (array) adds more attributes to the input (e.g. ['x-ref' => 'file', 'required' => true]).
+     0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
+       attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
+--}}
 @props(['initials' => '', 'name' => 'avatar', 'id' => null, 'label' => 'Profile picture', 'hint' => null, 'logo' => false, 'src' => null, 'accept' => 'image/*', 'maxKb' => null, 'inputAttributes' => []])
 @php
     $id = $id ?? 'oc-avatar-'.$name;
-    $input = new \Illuminate\View\ComponentAttributeBag(array_merge($attributes->whereStartsWith('wire:model')->getAttributes(), (array) $inputAttributes));
+    $input = new \Illuminate\View\ComponentAttributeBag(array_merge($attributes->whereStartsWith('wire:model')->getAttributes(), \Omniacss\Laravel\Attrs::clean($inputAttributes)));
 @endphp
 <div {{ $attributes->whereDoesntStartWith('wire:model')->class(['oc-avatar-picker', 'oc-avatar-picker--square oc-avatar-picker--logo' => $logo, 'is-invalid' => isset($errors) && $errors->has($name)]) }} @if($maxKb) data-oc-max-kb="{{ $maxKb }}" @endif>
     <label class="oc-avatar-picker__preview oc-tooltip" for="{{ $id }}" data-tooltip="Choose an image">

@@ -9,31 +9,44 @@
      Props (optional): members ([['name' => …, 'email' => …, 'initials' => …, 'role' => …, 'roleVariant' => 'secondary',
        'menu' => [['label' => …, 'href' => …] | ['label' => …] (a button) | ['separator' => true]], 'menuLabel' => …,
        'menuId' => …]]). Blade slot: default (replaces the rows).
+     0.18.1: menu hrefs go through Href::safe (no javascript:, vbscript: or data:); an item without a safe href is the button.
+       A non-array member or menu item is skipped and a non-scalar value (array, object) shows as empty text (no exception).
 --}}
 @props(['members' => null])
 @php
-    $ocInitials = fn ($m) => $m['initials'] ?? strtoupper(substr(implode('', array_map(fn ($w) => substr($w, 0, 1), preg_split('/\s+/', trim((string) ($m['name'] ?? ''))))), 0, 2));
+    $ocText = fn ($v) => is_scalar($v) || $v instanceof \Stringable ? (string) $v : '';
+    $ocInitials = function ($m) use ($ocText) {
+        $given = $ocText($m['initials'] ?? '');
+        if ($given !== '') {
+            return $given;
+        }
+
+        return strtoupper(substr(implode('', array_map(fn ($w) => substr($w, 0, 1), preg_split('/\s+/', trim($ocText($m['name'] ?? ''))))), 0, 2));
+    };
 @endphp
 <div {{ $attributes->merge(['class' => 'oc-block-team']) }}>
   @if (! $slot->isEmpty())
   {{ $slot }}
   @else
   @foreach (is_array($members) ? $members : [] as $ocMember)
-  @php($ocMenuId = $ocMember['menuId'] ?? 'oc-team-menu-'.$loop->index)
+  @continue (! is_array($ocMember))
+  @php($ocMenuId = $ocText($ocMember['menuId'] ?? '') !== '' ? $ocText($ocMember['menuId']) : 'oc-team-menu-'.$loop->index)
+  @php($ocMenu = is_array($ocMember['menu'] ?? null) ? array_filter($ocMember['menu'], 'is_array') : [])
+  @php($ocVariant = $ocText($ocMember['roleVariant'] ?? ''))
   <div class="oc-block-team-row">
-    <div class="oc-user"><span class="oc-avatar">{{ $ocInitials($ocMember) }}</span><span class="oc-user-text"><span class="oc-user-name">{{ $ocMember['name'] ?? '' }}</span>@if (isset($ocMember['email']))<span class="oc-user-email">{{ $ocMember['email'] }}</span>@endif</span></div>
+    <div class="oc-user"><span class="oc-avatar">{{ $ocInitials($ocMember) }}</span><span class="oc-user-text"><span class="oc-user-name">{{ $ocText($ocMember['name'] ?? '') }}</span>@if ($ocText($ocMember['email'] ?? '') !== '')<span class="oc-user-email">{{ $ocText($ocMember['email']) }}</span>@endif</span></div>
     <div class="oc-block-team-meta">
-      @if (isset($ocMember['role']))<span class="oc-badge{{ ! empty($ocMember['roleVariant']) ? ' oc-badge--'.$ocMember['roleVariant'] : '' }}">{{ $ocMember['role'] }}</span>@endif
-      @if (! empty($ocMember['menu']))
-      <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" popovertarget="{{ $ocMenuId }}" aria-label="{{ $ocMember['menuLabel'] ?? 'Member actions' }}">&hellip;</button>
+      @if ($ocText($ocMember['role'] ?? '') !== '')<span class="oc-badge{{ $ocVariant !== '' ? ' oc-badge--'.$ocVariant : '' }}">{{ $ocText($ocMember['role']) }}</span>@endif
+      @if ($ocMenu !== [])
+      <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" popovertarget="{{ $ocMenuId }}" aria-label="{{ $ocText($ocMember['menuLabel'] ?? '') !== '' ? $ocText($ocMember['menuLabel']) : 'Member actions' }}">&hellip;</button>
       <div class="oc-dropdown-menu" id="{{ $ocMenuId }}" popover>
-        @foreach ($ocMember['menu'] as $ocItem)
+        @foreach ($ocMenu as $ocItem)
         @if (! empty($ocItem['separator']))
         <div class="oc-dropdown-separator"></div>
-        @elseif (isset($ocItem['href']))
-        <a class="oc-dropdown-item" href="{{ $ocItem['href'] }}">{{ $ocItem['label'] }}</a>
+        @elseif (($ocItemHref = \Omniacss\Laravel\Href::safe($ocItem['href'] ?? null)) !== null)
+        <a class="oc-dropdown-item" href="{{ $ocItemHref }}">{{ $ocText($ocItem['label'] ?? '') }}</a>
         @else
-        <button class="oc-dropdown-item" type="button">{{ $ocItem['label'] }}</button>
+        <button class="oc-dropdown-item" type="button">{{ $ocText($ocItem['label'] ?? '') }}</button>
         @endif
         @endforeach
       </div>

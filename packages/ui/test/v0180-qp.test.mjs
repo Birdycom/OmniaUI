@@ -297,14 +297,19 @@ test("combobox.js: an icon-only trigger gets data-typing while a query is typed,
   assert.ok(root.hasAttribute("data-typing"));
   doc.querySelector('[data-value="nl"]').click();
   assert.ok(!root.hasAttribute("data-typing"));
-  // the chosen label sits invisibly in the field: focus and click select it, so typing replaces it
+  // the chosen label sits invisibly in the field: 0.18.1 focus and click put the caret at its end (no visible
+  // selection over the icon) and the first key replaces it
   assert.equal(input.value, "Nederlands");
   input.blur();
   input.focus();
-  assert.equal([input.selectionStart, input.selectionEnd].join(), "0,10");
+  assert.equal([input.selectionStart, input.selectionEnd].join(), "10,10");
   input.setSelectionRange(3, 3);
   input.click();
-  assert.equal([input.selectionStart, input.selectionEnd].join(), "0,10");
+  assert.equal([input.selectionStart, input.selectionEnd].join(), "10,10");
+  input.value = "NederlandsE";
+  input.dispatchEvent(new win.Event("input", { bubbles: true }));
+  assert.equal(input.value, "E", "the first key replaces the hidden label");
+  assert.ok(root.hasAttribute("data-typing"));
   // while typing, a click keeps the caret where it is
   input.value = "En";
   input.dispatchEvent(new win.Event("input", { bubbles: true }));

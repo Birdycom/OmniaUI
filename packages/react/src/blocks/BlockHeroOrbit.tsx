@@ -11,14 +11,8 @@ export interface HeroOrbitMark {
   angle?: number;
 }
 
-const DEFAULT_MARKS: HeroOrbitMark[] = [
-  { glyph: "◆", accent: "green" },
-  { glyph: "◉", accent: "violet" },
-  { glyph: "▲", accent: "orange" },
-  { glyph: "★", accent: "cyan" },
-  { glyph: "♥", accent: "red" },
-  { glyph: "☀", accent: "yellow" },
-];
+// 0.18.1: no demo marks; the ring stays empty without marks.
+const DEFAULT_MARKS: HeroOrbitMark[] = [];
 
 export interface BlockHeroOrbitProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   eyebrow?: ReactNode;

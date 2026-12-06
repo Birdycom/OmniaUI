@@ -6,7 +6,10 @@
      0.18.0: formats (dial => grouping, one # per digit, or a list of group sizes): the value is shown in the grouping of the
      selected dial (defaults: BE ### ## ## ##, NL/FR # ## ## ## ##, DE ### #### ####; others: 3, then pairs).
      0.18.0: with oc-form-extras.js the number is grouped while typing and again as soon as another country is picked
-     (your formats travel along in data-oc-formats). --}}
+     (your formats travel along in data-oc-formats).
+     0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
+       attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
+--}}
 @props([
     'name' => 'phone',
     'dialName' => 'phone_dial',
@@ -59,7 +62,7 @@
     }
 @endphp
 <div @class(['oc-phone-input', 'oc-phone-input--sm' => $size === 'sm', 'oc-phone-input--error' => $error]) @if (count((array) $formats)) data-oc-formats="{{ json_encode((array) $formats) }}" @endif>
-    <select {{ (new \Illuminate\View\ComponentAttributeBag((array) $dialAttributes))->class(['oc-phone-input-dial'])->merge(array_filter(['name' => $dialName, 'aria-label' => $dialLabel, 'wire:model' => $dialModel])) }}>
+    <select {{ \Omniacss\Laravel\Attrs::bag($dialAttributes)->class(['oc-phone-input-dial'])->merge(array_filter(['name' => $dialName, 'aria-label' => $dialLabel, 'wire:model' => $dialModel])) }}>
         @foreach ($countries as $code => $label)
             <option value="{{ $code }}" @selected((string) $dial === (string) $code)>{{ $label }}</option>
         @endforeach

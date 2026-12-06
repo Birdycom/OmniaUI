@@ -1,9 +1,10 @@
 {{-- File: resources/views/components/chat-composer.blade.php | Map: props -> form -> label + textarea -> bar (tools slot, hint, send)
      OmniaUI chat composer. Props: action, method (default post), name (field name, default message), id, placeholder, label,
-     hint, inline, disabled. Slot: tools (.oc-chat-composer__tool buttons). 0.18.0: a non-GET form gets @csrf itself. --}}
+     hint, inline, disabled. Slot: tools (.oc-chat-composer__tool buttons). 0.18.0: a non-GET form gets @csrf itself.
+     0.18.1: action goes through Href::safe (no javascript:, vbscript: or data:); an unsafe action leaves the attribute out. --}}
 @props(['action' => '#', 'method' => 'post', 'name' => 'message', 'id' => null, 'placeholder' => 'Write a message…', 'label' => 'Message', 'hint' => null, 'inline' => false, 'disabled' => false])
 @php($id = $id ?: 'oc-chat-'.substr(md5(uniqid('', true)), 0, 6))
-<form {{ $attributes->class(['oc-chat-composer', 'oc-chat-composer--inline' => $inline])->merge(['action' => $action, 'method' => $method]) }}>
+<form {{ $attributes->class(['oc-chat-composer', 'oc-chat-composer--inline' => $inline])->merge(array_filter(['action' => \Omniacss\Laravel\Href::safe($action), 'method' => $method], fn ($v) => $v !== null)) }}>
     @if (strtolower((string) $method) !== 'get')
     @csrf
     @endif

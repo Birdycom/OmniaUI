@@ -1,13 +1,14 @@
 // File: packages/react/src/components/DataTable.tsx
 // Map: icons -> column, row, tab and filter types -> name cell helper -> server state (page, sort, search, trash, columns,
 //      selection) -> shell markup (skeleton rows while loading) -> bind the list-table script on mount, query events -> callbacks
+// 0.18.1: a row link (row.href) goes through safeHref; a javascript:, vbscript: or data: link gives no data-oc-href.
 "use client";
 
 import { useEffect, useId, useRef } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { bindDataTable, setDataTableSelection } from "../../../ui/src/data-table.js";
 import { useControllable } from "../hooks";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { Icon } from "./Icon";
 import { webiconNode } from "./Webicon";
 
@@ -591,7 +592,7 @@ export function DataTable({
                 </tr>
               ))}
               {!loading && rows.map((row) => (
-                <tr key={row.key} data-oc-row="" data-oc-key={row.key} data-oc-status={row.status || "active"} data-oc-href={row.href}>
+                <tr key={row.key} data-oc-row="" data-oc-key={row.key} data-oc-status={row.status || "active"} data-oc-href={safeHref(row.href)}>
                   {selectable && (
                     <td data-oc-col="select"><input className="oc-checkbox" type="checkbox" data-oc-select="" aria-label={fill(L.select, label(row))} /></td>
                   )}

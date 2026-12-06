@@ -1,10 +1,12 @@
 // File: packages/react/src/components/DocViewer.tsx
-// Map: types + demo items -> media (iframe / video / img / placeholder art) -> DocViewer (grid of cards -> one <dialog> per card)
+// Map: types -> media (iframe / video / img / placeholder art) -> DocViewer (grid of cards -> one <dialog> per card)
 // Same markup as packages/ui/snippets/doc-viewer.html. No JavaScript: the buttons open the full-screen dialog with
 // invoker commands (command="show-modal" commandfor), closedby="any" closes it on Esc or a click on the backdrop.
+// 0.18.1: src and download go through safeHref like Href::safe in Blade (no javascript:, vbscript: or data: in the frame,
+//         the video, the image or the download link); an unsafe src shows the placeholder art.
 import { forwardRef, useId } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { attrs, cx } from "../utils";
+import { attrs, cx, safeHref } from "../utils";
 
 export interface DocViewerItem {
   /** Name in the bar and the dialog title; also used in the aria-labels. */
@@ -30,6 +32,7 @@ export interface DocViewerItem {
 }
 
 export interface DocViewerProps extends HTMLAttributes<HTMLDivElement> {
+  /** The documents; nothing renders without them (0.18.1). */
   items?: DocViewerItem[];
   /** Text of the frame button (default "Click for full screen"). */
   openText?: ReactNode;
@@ -38,27 +41,25 @@ export interface DocViewerProps extends HTMLAttributes<HTMLDivElement> {
   idPrefix?: string;
 }
 
-const DEMO: DocViewerItem[] = [
-  { label: "Brochure 2026", meta: "PDF · 2.4 MB", alt: "First page of Brochure 2026", art: 2, download: "#brochure.pdf" },
-  { label: "Site visit", meta: "1:42", type: "video", alt: "Video still: site visit", art: 5 },
-];
-
 const media = (doc: DocViewerItem, alt: string) => {
   const type = doc.type ?? "pdf";
-  if (!doc.src) return <div className={cx("oc-media-art", doc.art != null && `oc-media-art--${doc.art}`)} role="img" aria-label={alt} />;
-  if (type === "video") return <video src={doc.src} controls preload="metadata" aria-label={alt} />;
-  if (type === "image") return <img src={doc.src} alt={alt} />;
-  return <iframe src={`${doc.src}#toolbar=0&view=FitH`} title={alt} loading="lazy" />;
+  const src = safeHref(doc.src);
+  if (!src) return <div className={cx("oc-media-art", doc.art != null && `oc-media-art--${doc.art}`)} role="img" aria-label={alt} />;
+  if (type === "video") return <video src={src} controls preload="metadata" aria-label={alt} />;
+  if (type === "image") return <img src={src} alt={alt} />;
+  return <iframe src={`${src}#toolbar=0&view=FitH`} title={alt} loading="lazy" />;
 };
 
 /** `.oc-doc-viewer-grid` of `figure.oc-doc-viewer` cards, each with its `dialog.oc-doc-viewer-dialog`. */
 export const DocViewer = forwardRef<HTMLDivElement, DocViewerProps>(function DocViewer(
-  { items = DEMO, openText = "Click for full screen", downloadText = "Download", idPrefix, className, ...rest },
+  { items = [], openText = "Click for full screen", downloadText = "Download", idPrefix, className, ...rest },
   ref,
 ) {
   const auto = useId().replace(/[^\w-]/g, "");
   const base = idPrefix ?? `oc-doc-viewer-${auto}`;
   const idOf = (doc: DocViewerItem, i: number) => doc.id ?? `${base}-${i + 1}`;
+  // 0.18.1: no demo documents; nothing renders without items.
+  if (items.length === 0) return null;
 
   const cards = items.map((doc, i) => {
     const id = idOf(doc, i);
@@ -84,14 +85,15 @@ export const DocViewer = forwardRef<HTMLDivElement, DocViewerProps>(function Doc
   const dialogs = items.map((doc, i) => {
     if (doc.fullscreen === false) return null;
     const id = idOf(doc, i);
+    const download = safeHref(doc.download);
     const close = <button type="button" className="oc-doc-viewer-dialog__close" {...attrs({ command: "close", commandfor: id })} aria-label="Close">&#10005;</button>;
     return (
       <dialog key={i} className={cx("oc-doc-viewer-dialog", doc.type === "video" && "oc-doc-viewer-dialog--video")} id={id} {...attrs({ closedby: "any" })} aria-labelledby={`${id}-title`}>
         <div className="oc-doc-viewer-dialog__bar">
           <h2 className="oc-doc-viewer-dialog__title" id={`${id}-title`}>{doc.label}</h2>
-          {doc.download ? (
+          {download ? (
             <div className="oc-doc-viewer-dialog__actions">
-              <a className="oc-btn oc-btn--outline oc-btn--sm" href={doc.download} download>{downloadText}</a>
+              <a className="oc-btn oc-btn--outline oc-btn--sm" href={download} download>{downloadText}</a>
               {close}
             </div>
           ) : close}

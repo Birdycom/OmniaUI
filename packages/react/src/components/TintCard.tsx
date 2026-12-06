@@ -1,7 +1,9 @@
+// File: packages/react/src/components/TintCard.tsx
 // Same markup as packages/ui/snippets/tint-card.html.
+// 0.18.1: href and titleHref go through safeHref like Href::safe in Blade; without a safe href the card is the <article>.
 import { forwardRef } from "react";
 import type { AnchorHTMLAttributes, ReactNode, Ref } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { Webicon } from "./Webicon";
 
 export type TintCardTone = "primary" | "success" | "warning" | "destructive" | "info" | "muted";
@@ -33,9 +35,11 @@ const webicon = (icon: ReactNode, className?: string) =>
 /** Link card tinted in one color, with a large drifting webicon in the corner (`.oc-tint-card`); children = the text.
  *  With `href` the card is an `<a>`, without it an `<article>`. */
 export const TintCard = forwardRef<HTMLElement, TintCardProps>(function TintCard(
-  { title, icon, tone, meta, size, headingLevel = 3, noArrow, fill, titleHref, href, className, children, ...rest },
+  { title, icon, tone, meta, size, headingLevel = 3, noArrow, fill, titleHref: rawTitleHref, href: rawHref, className, children, ...rest },
   ref,
 ) {
+  const href = safeHref(rawHref);
+  const titleHref = safeHref(rawTitleHref);
   const H = `h${headingLevel}` as "h3";
   const classes = cx("oc-tint-card", tone && tone !== "primary" && `oc-tint-card--${tone}`, size === "lg" && "oc-tint-card--lg", fill && "oc-tint-card--fill", className);
   const body = (

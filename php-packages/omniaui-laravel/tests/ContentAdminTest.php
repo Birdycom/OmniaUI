@@ -11,7 +11,8 @@ class ContentAdminTest extends TestCase
 {
     public function test_doc_viewer_renders_cards_and_dialogs_wired_with_invoker_commands(): void
     {
-        $html = $this->render('<x-oc::doc-viewer id="dv" class="mt-2" />');
+        // 0.18.1: no demo documents; the cards are passed in
+        $html = $this->render('<x-oc::doc-viewer id="dv" class="mt-2" :items="$items" />', ['items' => [['label' => 'Brochure 2026', 'meta' => 'PDF · 2.4 MB', 'alt' => 'First page of Brochure 2026', 'art' => 2, 'download' => '#brochure.pdf'], ['label' => 'Site visit', 'meta' => '1:42', 'type' => 'video', 'alt' => 'Video still: site visit', 'art' => 5]]]);
 
         $this->assertElement($html, 'div', 'oc-doc-viewer-grid mt-2');
         $this->assertElement($html, 'figure', 'oc-doc-viewer oc-doc-viewer--video');
@@ -35,7 +36,8 @@ class ContentAdminTest extends TestCase
 
     public function test_cookie_consent_renders_popover_categories_and_script_once(): void
     {
-        $html = $this->render('<x-oc::cookie-consent bar manual /><x-oc::cookie-consent id="second" open-label="" />');
+        // 0.18.1: no demo categories or text; they are passed in
+        $html = $this->render('<x-oc::cookie-consent bar manual :categories="$cats" policy-href="#cookie-policy">Read the <a href="#cookie-policy">cookie policy</a>.</x-oc::cookie-consent><x-oc::cookie-consent id="second" open-label="" />', ['cats' => [['name' => 'necessary', 'label' => 'Necessary', 'required' => true], ['name' => 'statistics', 'label' => 'Statistics'], ['name' => 'marketing', 'label' => 'Marketing']]]);
 
         $this->assertElement($html, 'aside', 'oc-cookie-consent oc-cookie-consent--bar', ['id' => 'oc-cookie-consent', 'popover' => 'manual', 'data-oc-consent-manual' => null]);
         $this->assertStringContainsString('<button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-consent-open>Cookie settings</button>', $html);

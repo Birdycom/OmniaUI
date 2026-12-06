@@ -1,7 +1,9 @@
 // File: packages/react/src/blocks/BlockSiteHeader.tsx | Map: header (variant, container) -> brand link | brand mark -> menu button -> nav (links, cta) -> actions -> reading progress
+// 0.18.1: brandHref and the link hrefs go through safeHref like Href::safe in Blade; without a safe brand href the brand is a
+//         <span> with the same class, a nav link without a safe href keeps its <a> without href (not a link, same look).
 import { forwardRef, useId } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { attrs, cx } from "../utils";
+import { attrs, cx, safeHref } from "../utils";
 import { BrandMark } from "../components/BrandMark";
 import type { BrandMarkProps } from "../components/BrandMark";
 import { webiconNode } from "../components/Webicon";
@@ -47,11 +49,11 @@ export const BlockSiteHeader = forwardRef<HTMLElement, BlockSiteHeaderProps>(fun
     <header ref={ref} className={cx("oc-site-header", variant && `oc-site-header--${variant}`, container && "oc-site-header--container", className)} {...rest}>
       <div className="oc-container oc-site-header__inner">
         {/* 0.18.0: no empty logo link without brand */}
-        {brandMark ? <BrandMark href={brandHref} {...brandMark} /> : brand != null && brand !== "" && brand !== false && <a className="oc-site-header__brand" href={brandHref}>{brand}</a>}
+        {brandMark ? <BrandMark href={brandHref} {...brandMark} /> : brand != null && brand !== "" && brand !== false && (safeHref(brandHref) ? <a className="oc-site-header__brand" href={safeHref(brandHref)}>{brand}</a> : <span className="oc-site-header__brand">{brand}</span>)}
         <button className="oc-site-header__toggle" type="button" aria-label={menuLabel} popoverTarget={navId}>{menuIcon != null ? webiconNode(menuIcon) : "☰"}</button>
         <nav className="oc-site-header__nav" id={navId} aria-label={navLabel} {...attrs({ popover: "" })}>
           {links.map((l, i) => (
-            <a key={i} href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a>
+            <a key={i} href={safeHref(l.href)} aria-current={l.current ? "page" : undefined}>{l.label}</a>
           ))}
           {cta}
         </nav>

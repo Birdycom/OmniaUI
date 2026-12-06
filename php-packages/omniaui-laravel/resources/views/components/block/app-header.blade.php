@@ -35,7 +35,9 @@
   <nav class="oc-block-appbar-nav" aria-label="{{ $navLabel }}"@if ($overflow) data-oc-nav-overflow data-more-label="{{ $moreLabel }}"@endif>
     <ul class="oc-navmenu">
       @foreach ($navItems as $ocItem)
-      <li><a class="oc-navmenu-link" href="{{ \Omniacss\Laravel\Href::safe($ocItem['href'] ?? null) ?? '#' }}"@if (! empty($ocItem['current'])) aria-current="page"@endif>{{ $ocItem['label'] ?? '' }}</a></li>
+      @php($ocHref = \Omniacss\Laravel\Href::safe($ocItem['href'] ?? null))
+      {{-- 0.18.1: a missing or unsafe href gives a span, never href="#" (as in the navmenu). --}}
+      <li>@if ($ocHref !== null)<a class="oc-navmenu-link" href="{{ $ocHref }}"@if (! empty($ocItem['current'])) aria-current="page"@endif>{{ $ocItem['label'] ?? '' }}</a>@else<span class="oc-navmenu-link"@if (! empty($ocItem['current'])) aria-current="page"@endif>{{ $ocItem['label'] ?? '' }}</span>@endif</li>
       @endforeach
       @if ($overflow)
       <li data-oc-nav-more data-oc-hidden aria-hidden="true"><button class="oc-navmenu-link oc-block-appbar-more" type="button" popovertarget="{{ $moreId }}" aria-haspopup="menu" tabindex="-1"><svg data-icon="mdi:dots-horizontal" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 12a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2"/></svg>{{ $moreLabel }}</button><div class="oc-dropdown-menu" id="{{ $moreId }}" role="menu" popover></div></li>

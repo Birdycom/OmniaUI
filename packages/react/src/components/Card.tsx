@@ -1,6 +1,8 @@
+// File: packages/react/src/components/Card.tsx
+// 0.18.1: CardLink writes its href through safeHref (no javascript:, vbscript: or data: link).
 import { forwardRef } from "react";
 import type { AnchorHTMLAttributes, CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 type Tag = "div" | "h3" | "p";
 
@@ -84,8 +86,8 @@ export const CardAction = part<HTMLDivElement>("div", "oc-card-action", "CardAct
 export const CardText = part<HTMLParagraphElement>("p", "oc-card-text", "CardText");
 
 /** `a.oc-card-link`: a small link in the primary color (in the footer: "Manage members"). */
-export const CardLink = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTMLAnchorElement>>(function CardLink({ className, ...rest }, ref) {
-  return <a ref={ref} className={cx("oc-card-link", className)} {...rest} />;
+export const CardLink = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTMLAnchorElement>>(function CardLink({ className, href, ...rest }, ref) {
+  return <a ref={ref} className={cx("oc-card-link", className)} href={safeHref(href)} {...rest} />;
 });
 
 export interface CardGridProps extends HTMLAttributes<HTMLDivElement> {

@@ -4,6 +4,8 @@
      Props (same names as BlockShowcase in React): eyebrow, title, projects, card-min (default 20rem, as in the snippet: .oc-card-grid--min-20; another value sets --oc-card-min).
        projects: list of ['href', 'accent', 'background' (CSS background), 'image', 'imageAlt', 'pill' (or 'tag'), 'name', 'summary', 'more'].
        0.18.0: no demo content without props or slots; eyebrow, title and projects only render when given.
+       0.18.1: href and image go through Href::safe (no javascript:, vbscript: or data:); a card without a safe href is a <span>
+       with the same classes, a non-array project is skipped.
      Blade slots: title (HTML title, e.g. with a .oc-text-gradient word), default (replaces the whole inside of the section).
 --}}
 @props(['eyebrow' => null, 'title' => null, 'projects' => null, 'cardMin' => '20rem'])
@@ -27,8 +29,11 @@
     @endif
       @if (is_array($projects))
       @foreach ($projects as $project)
-      <a @class(['oc-product-card', 'oc-accent--'.($project['accent'] ?? '') => ! empty($project['accent']), 'p-0 overflow-hidden']) href="{{ $project['href'] ?? '#' }}">
-        <span class="oc-browser-frame m-1"><span class="oc-browser-frame__bar"><i></i><i></i><i></i></span><span class="oc-browser-frame__body{{ ! empty($project['background']) ? ' oc-browser-frame__body--bg' : '' }}"@if (! empty($project['background'])) style="--oc-browser-frame-bg: {{ $project['background'] }}"@endif>@if (! empty($project['image']))<img src="{{ $project['image'] }}" alt="{{ $project['imageAlt'] ?? '' }}">@endif</span></span>
+      @continue (! is_array($project))
+      @php($ocHref = \Omniacss\Laravel\Href::safe($project['href'] ?? null))
+      @php($ocImage = \Omniacss\Laravel\Href::safe($project['image'] ?? null))
+      <{{ $ocHref !== null ? 'a' : 'span' }} @class(['oc-product-card', 'oc-accent--'.($project['accent'] ?? '') => ! empty($project['accent']) && is_scalar($project['accent']), 'p-0 overflow-hidden'])@if ($ocHref !== null) href="{{ $ocHref }}"@endif>
+        <span class="oc-browser-frame m-1"><span class="oc-browser-frame__bar"><i></i><i></i><i></i></span><span class="oc-browser-frame__body{{ ! empty($project['background']) ? ' oc-browser-frame__body--bg' : '' }}"@if (! empty($project['background'])) style="--oc-browser-frame-bg: {{ $project['background'] }}"@endif>@if ($ocImage !== null)<img src="{{ $ocImage }}" alt="{{ $project['imageAlt'] ?? '' }}">@endif</span></span>
         <span class="grid gap-0.5 p-1.5 pt-0">
           @if (! empty($project['pill'] ?? $project['tag'] ?? null))
           <span class="oc-pill oc-pill--accent justify-self-start">{{ $project['pill'] ?? $project['tag'] }}</span>
@@ -41,7 +46,7 @@
           <span class="oc-product-card__more">{{ $project['more'] }}</span>
           @endif
         </span>
-      </a>
+      </{{ $ocHref !== null ? 'a' : 'span' }}>
       @endforeach
       @endif
     </div>

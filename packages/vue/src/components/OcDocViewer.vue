@@ -1,4 +1,5 @@
-<!-- File: packages/vue/src/components/OcDocViewer.vue | Map: props + demo items -> grid of cards (bar, frame) -> one full-screen <dialog> per card -->
+<!-- File: packages/vue/src/components/OcDocViewer.vue | Map: props -> grid of cards (bar, frame) -> one full-screen <dialog> per card -->
+<!-- 0.18.1: src and download go through safeHref like Href::safe in Blade (no javascript:, vbscript: or data: in the frame, the video, the image or the download link); an unsafe src shows the placeholder art. -->
 <script setup lang="ts">
 /**
  * PDF, video or image cards with a full-screen view (same markup as snippets/doc-viewer.html). No JavaScript:
@@ -7,7 +8,9 @@
  * Classes: .oc-doc-viewer-grid, .oc-doc-viewer(--video/--image) __bar __label __meta __expand __frame __open;
  * .oc-doc-viewer-dialog(--video) __bar __title __actions __close __body
  */
+import { computed } from 'vue'
 import { useUid } from '../composables/useUid'
+import { safeHref } from '../href'
 
 export interface DocViewerItem {
   label: string
@@ -24,10 +27,8 @@ export interface DocViewerItem {
 const props = withDefaults(
   defineProps<{ items?: DocViewerItem[]; openText?: string; downloadText?: string; idPrefix?: string }>(),
   {
-    items: () => [
-      { label: 'Brochure 2026', meta: 'PDF · 2.4 MB', alt: 'First page of Brochure 2026', art: 2, download: '#brochure.pdf' },
-      { label: 'Site visit', meta: '1:42', type: 'video', alt: 'Video still: site visit', art: 5 },
-    ],
+    // 0.18.1: no demo documents; nothing renders without items.
+    items: () => [],
     openText: 'Click for full screen',
     downloadText: 'Download',
   },
@@ -38,12 +39,13 @@ const idOf = (doc: DocViewerItem, i: number) => doc.id ?? `${props.idPrefix ?? a
 const full = (doc: DocViewerItem) => doc.fullscreen !== false
 const inFrame = (doc: DocViewerItem) => full(doc) && (doc.open ?? (doc.type === 'video' ? 'frame' : 'bar')) === 'frame'
 const art = (doc: DocViewerItem) => ['oc-media-art', doc.art != null && `oc-media-art--${doc.art}`]
+const docs = computed(() => props.items.map((doc) => ({ ...doc, src: safeHref(doc.src), download: safeHref(doc.download) })))
 const dialogAlt = (doc: DocViewerItem) => (doc.type === 'video' ? `${doc.label} video` : doc.label)
 </script>
 
 <template>
-  <div class="oc-doc-viewer-grid" v-bind="$attrs">
-    <figure v-for="(doc, i) in items" :key="i" :class="['oc-doc-viewer', doc.type === 'video' && 'oc-doc-viewer--video', doc.type === 'image' && 'oc-doc-viewer--image']">
+  <div v-if="docs.length" class="oc-doc-viewer-grid" v-bind="$attrs">
+    <figure v-for="(doc, i) in docs" :key="i" :class="['oc-doc-viewer', doc.type === 'video' && 'oc-doc-viewer--video', doc.type === 'image' && 'oc-doc-viewer--image']">
       <figcaption class="oc-doc-viewer__bar">
         <span class="oc-doc-viewer__label">{{ doc.label }}</span>
         <span v-if="doc.meta" class="oc-doc-viewer__meta">{{ doc.meta }}</span>
@@ -58,7 +60,7 @@ const dialogAlt = (doc: DocViewerItem) => (doc.type === 'video' ? `${doc.label} 
       </div>
     </figure>
   </div>
-  <template v-for="(doc, i) in items" :key="i">
+  <template v-for="(doc, i) in docs" :key="i">
     <dialog v-if="full(doc)" :id="idOf(doc, i)" :class="['oc-doc-viewer-dialog', doc.type === 'video' && 'oc-doc-viewer-dialog--video']" closedby="any" :aria-labelledby="`${idOf(doc, i)}-title`">
       <div class="oc-doc-viewer-dialog__bar">
         <h2 :id="`${idOf(doc, i)}-title`" class="oc-doc-viewer-dialog__title">{{ doc.label }}</h2>

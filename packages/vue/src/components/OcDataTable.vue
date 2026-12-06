@@ -1,4 +1,5 @@
-<!-- File: packages/vue/src/components/OcDataTable.vue | Map: props -> server state (page, sort, search, trash, columns, selection) -> markup (tabs, toolbar, filters, table with skeleton rows, footer) -> bind the list-table script, query events -> emits -->
+<!-- File: packages/vue/src/components/OcDataTable.vue | Map: props -> server state (page, sort, search, trash, columns, selection) -> markup (tabs, toolbar, filters, table with skeleton rows, footer) -> bind the list-table script, query events -> emits
+     0.18.1: a row link (row.href) goes through safeHref; a javascript:, vbscript: or data: link gives no data-oc-href. -->
 <script setup lang="ts">
 /**
  * List table for business apps. Same markup as packages/ui/snippets/data-table.html.
@@ -22,6 +23,7 @@
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { bindDataTable, setDataTableSelection } from '../../../ui/src/data-table.js'
 import OcWebicon from './OcWebicon.vue'
+import { safeHref } from '../href'
 
 export interface DataTableColumn {
   key: string
@@ -383,7 +385,7 @@ watch(() => props.selectedKeys, (keys) => { if (keys && root.value) setDataTable
               <td v-for="col in shown" :key="col.key" :data-numeric="col.numeric ? '' : undefined" :data-hide-below="col.hideBelow"><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
               <td data-oc-col="actions"></td>
             </tr>
-            <tr v-for="row in (loading ? [] : rows)" :key="row.key" data-oc-row :data-oc-key="row.key" :data-oc-status="row.status || 'active'" :data-oc-href="row.href">
+            <tr v-for="row in (loading ? [] : rows)" :key="row.key" data-oc-row :data-oc-key="row.key" :data-oc-status="row.status || 'active'" :data-oc-href="safeHref(row.href)">
               <td v-if="selectable" data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select :aria-label="fill(L.select, label(row))"></td>
               <td v-if="draggable" data-oc-col="order" class="oc-sortable-row-grip-cell"><button class="oc-sortable-row-grip" type="button" :aria-label="fill(L.move, label(row))"></button></td>
               <td v-for="col in shown" :key="col.key" :data-oc-col="col.key" :data-numeric="col.numeric ? '' : undefined" :data-hide-below="col.hideBelow" :data-oc-value="row.values?.[col.key]">

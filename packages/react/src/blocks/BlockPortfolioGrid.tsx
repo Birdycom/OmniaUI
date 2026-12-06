@@ -1,7 +1,9 @@
 // File: packages/react/src/blocks/BlockPortfolioGrid.tsx | Map: types -> BlockPortfolioGrid (head (title, lead, link) -> grid of ProjectCard)
+// 0.18.1: linkHref goes through safeHref like Href::safe in Blade (an unsafe one gives a <span class="oc-link-arrow">); the
+//         project cards are ProjectCard, which checks href and image itself.
 import { forwardRef, isValidElement, useId } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { ProjectCard } from "../components/ProjectCard";
 import { LinkArrow } from "../components/LinkArrow";
 import type { LinkArrowProps } from "../components/LinkArrow";
@@ -43,7 +45,11 @@ export const BlockPortfolioGrid = forwardRef<HTMLElement, BlockPortfolioGridProp
             <h2 className="oc-display oc-display--md" id={titleId}>{title}</h2>
             {lead != null && <p className="oc-block-portfolio-lead">{lead}</p>}
           </div>
-          {linkHref != null && link != null && !isValidElement(link) ? <LinkArrow href={linkHref} tone={linkTone}>{link}</LinkArrow> : link}
+          {linkHref != null && link != null && !isValidElement(link)
+            ? (safeHref(linkHref)
+              ? <LinkArrow href={safeHref(linkHref)} tone={linkTone}>{link}</LinkArrow>
+              : <span className={cx("oc-link-arrow", (linkTone === "accent" || linkTone === "muted") && `oc-link-arrow--${linkTone}`)}>{link}</span>)
+            : link}
         </div>
         <div className="oc-block-portfolio-grid">
           {projects.map(({ accent, className: cardClass, ...card }, i) => (

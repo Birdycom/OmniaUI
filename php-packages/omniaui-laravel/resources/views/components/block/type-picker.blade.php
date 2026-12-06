@@ -23,11 +23,15 @@
      0.18.0: no demo content without props or slots (no demo title, help line, categories, cards or buttons); like React the
        search field stays and the empty line shows when there are no cards; aria-labelledby only with a title.
        Written by hand (MANUAL in tools/build-blocks.mjs).
+     0.18.1: without cards the empty line shows no-items-text ("No block types yet."); empty-text ("No block matches your
+       search.") only shows when cards exist and the search or the category chips hide them all.
+     0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
+       attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
 --}}
 @props([
     'title' => null, 'text' => null, 'footer' => null, 'options' => null, 'categories' => null, 'value' => null, 'name' => null,
     'search' => null, 'searchLabel' => 'Search blocks', 'allLabel' => 'All', 'categoryLabel' => 'Category', 'typeLabel' => 'Block type',
-    'emptyText' => 'No block matches your search.', 'mode' => 'pick', 'draggable' => false, 'titleId' => 'oc-picker-title',
+    'emptyText' => 'No block matches your search.', 'noItemsText' => 'No block types yet.', 'mode' => 'pick', 'draggable' => false, 'titleId' => 'oc-picker-title',
 ])
 @php
     $action = $mode === 'action';
@@ -36,7 +40,7 @@
     $cats = is_array($categories) ? $categories : [];
     $group = $name ?? $titleId.'-type';
     $picked = $value ?? ($cards ? (collect($options)->first(fn ($o) => empty($o['disabled']))['value'] ?? null) : null);
-    $bag = fn ($a) => new \Illuminate\View\ComponentAttributeBag(is_array($a) ? $a : []);
+    $bag = fn ($a) => \Omniacss\Laravel\Attrs::bag($a);
 @endphp
 <section {{ $attributes->merge(['class' => 'oc-block-type-picker'.($action ? ' oc-block-type-picker--action' : ''), 'aria-labelledby' => isset($title) && trim((string) $title) !== '' ? $titleId : null]) }}>
   <div class="oc-block-type-picker-head">
@@ -85,7 +89,11 @@
       @if ($reason !== null)<span class="oc-block-type-picker-reason" id="{{ $reasonId }}">{{ $reason }}</span>@endif
     </button>
           @endforeach
-    <p class="oc-block-type-picker-empty" @if ($cards && count($options) > 0) hidden @endif>{{ $emptyText }}</p>
+    @if ($cards && count($options) > 0)
+    <p class="oc-block-type-picker-empty" hidden>{{ $emptyText }}</p>
+    @else
+    <p class="oc-block-type-picker-empty">{{ $noItemsText }}</p>
+    @endif
       @endif
   </div>
   @else
@@ -102,7 +110,11 @@
       @isset($o['hint'])<span class="oc-block-type-picker-hint">{{ $o['hint'] }}</span>@endisset
     </label>
           @endforeach
-    <p class="oc-block-type-picker-empty" @if ($cards && count($options) > 0) hidden @endif>{{ $emptyText }}</p>
+    @if ($cards && count($options) > 0)
+    <p class="oc-block-type-picker-empty" hidden>{{ $emptyText }}</p>
+    @else
+    <p class="oc-block-type-picker-empty">{{ $noItemsText }}</p>
+    @endif
       @endif
   </fieldset>
   @endif

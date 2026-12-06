@@ -3,7 +3,10 @@
      Props: title, plan (pill), used + max + usage (label) for the meter, premium, compact, dismissible, label (aria-label),
             dismiss (Livewire method run by the X, wire:click; shows the X), dismiss-attributes (extra attributes for the X, e.g.
             ['x-on:click' => '$el.closest(\'aside\').remove()']; shows the X), dismiss-label (default "Dismiss").
-     Slots: icon, default (text), actions. --}}
+     Slots: icon, default (text), actions.
+     0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
+       attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
+--}}
 @props(['title', 'plan' => null, 'used' => null, 'max' => null, 'usage' => null, 'premium' => false, 'compact' => false, 'dismissible' => false, 'label' => 'Plan limits', 'icon' => null, 'actions' => null,
     'dismiss' => null, 'dismissAttributes' => [], 'dismissLabel' => 'Dismiss'])
 <aside {{ $attributes->class(['oc-upgrade-banner', 'oc-upgrade-banner--premium' => $premium, 'oc-upgrade-banner--compact' => $compact])->merge(['aria-label' => $label]) }}>
@@ -28,6 +31,6 @@
         <div class="oc-upgrade-banner-actions">{{ $actions }}</div>
     @endif
     @if ($dismissible || $dismiss || $dismissAttributes)
-        <button {{ (new \Illuminate\View\ComponentAttributeBag((array) $dismissAttributes))->class(['oc-upgrade-banner-dismiss'])->merge(array_filter(['type' => 'button', 'aria-label' => $dismissLabel, 'wire:click' => $dismiss])) }}>&times;</button>
+        <button {{ \Omniacss\Laravel\Attrs::bag($dismissAttributes)->class(['oc-upgrade-banner-dismiss'])->merge(array_filter(['type' => 'button', 'aria-label' => $dismissLabel, 'wire:click' => $dismiss])) }}>&times;</button>
     @endif
 </aside>

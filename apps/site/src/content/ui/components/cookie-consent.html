@@ -128,24 +128,50 @@
   });
 })();
 &lt;/script&gt;</oc-code>
-<oc-code lang="tsx">{/* manual: only opens from its "Cookie settings" button (leave it out to show the banner until a choice is stored) */}
+<oc-code lang="tsx">const categories = [
+  { name: "necessary", label: "Necessary", text: "Session, security and your cookie choice. Always on.", required: true },
+  { name: "statistics", label: "Statistics", text: "Anonymous visit counts." },
+  { name: "marketing", label: "Marketing", text: "Embedded videos and ads that track you." },
+];
+
+{/* manual: only opens from its "Cookie settings" button (leave it out to show the banner until a choice is stored) */}
 &lt;CookieConsent
   manual
   openLabel="Open the cookie banner"
-  policyHref="/cookie-policy"
+  categories={categories}
+  text={&lt;&gt;Necessary cookies keep the site working. With your permission we also measure visits to improve the site. Read the &lt;a href="/cookie-policy"&gt;cookie policy&lt;/a&gt;.&lt;/&gt;}
   onConsent={(choice) =&gt; {
     if (choice.statistics) loadStatistics();
   }}
 /&gt;</oc-code>
-<oc-code lang="vue">&lt;!-- manual: only opens from its "Cookie settings" button (leave it out to show the banner until a choice is stored) --&gt;
-&lt;OcCookieConsent
-  manual
-  open-label="Open the cookie banner"
-  policy-href="/cookie-policy"
-  @consent="(choice) =&gt; choice.statistics &amp;&amp; loadStatistics()"
-/&gt;</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+const categories = [
+  { name: 'necessary', label: 'Necessary', text: 'Session, security and your cookie choice. Always on.', required: true },
+  { name: 'statistics', label: 'Statistics', text: 'Anonymous visit counts.' },
+  { name: 'marketing', label: 'Marketing', text: 'Embedded videos and ads that track you.' },
+]
+const loadStatistics = () =&gt; { /* your own loader */ }
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- manual: only opens from its "Cookie settings" button (leave it out to show the banner until a choice is stored) --&gt;
+  &lt;OcCookieConsent
+    manual
+    open-label="Open the cookie banner"
+    :categories="categories"
+    @consent="(choice) =&gt; choice.statistics &amp;&amp; loadStatistics()"
+  &gt;
+    &lt;template #text&gt;Necessary cookies keep the site working. With your permission we also measure visits to improve the site. Read the &lt;a href="/cookie-policy"&gt;cookie policy&lt;/a&gt;.&lt;/template&gt;
+  &lt;/OcCookieConsent&gt;
+&lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- manual: only opens from its "Cookie settings" button (leave it out to show the banner until a choice is stored) --}}
-&lt;x-oc::cookie-consent manual open-label="Open the cookie banner" policy-href="/cookie-policy" /&gt;</oc-code>
+&lt;x-oc::cookie-consent manual open-label="Open the cookie banner" :categories="[
+    ['name' =&gt; 'necessary', 'label' =&gt; 'Necessary', 'text' =&gt; 'Session, security and your cookie choice. Always on.', 'required' =&gt; true],
+    ['name' =&gt; 'statistics', 'label' =&gt; 'Statistics', 'text' =&gt; 'Anonymous visit counts.'],
+    ['name' =&gt; 'marketing', 'label' =&gt; 'Marketing', 'text' =&gt; 'Embedded videos and ads that track you.'],
+]"&gt;
+    Necessary cookies keep the site working. With your permission we also measure visits to improve the site. Read the &lt;a href="/cookie-policy"&gt;cookie policy&lt;/a&gt;.
+&lt;/x-oc::cookie-consent&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
 namespace App\Livewire;
@@ -156,6 +182,13 @@ class CookieChoice extends Component
 {
     /** @var array&lt;string, bool|string&gt; */
     public array $choice = [];
+
+    /** The switches under "Customize"; the name is the key in the stored choice. */
+    public array $categories = [
+        ['name' =&gt; 'necessary', 'label' =&gt; 'Necessary', 'text' =&gt; 'Session, security and your cookie choice. Always on.', 'required' =&gt; true],
+        ['name' =&gt; 'statistics', 'label' =&gt; 'Statistics', 'text' =&gt; 'Anonymous visit counts.'],
+        ['name' =&gt; 'marketing', 'label' =&gt; 'Marketing', 'text' =&gt; 'Embedded videos and ads that track you.'],
+    ];
 
     /** The banner stores the choice in the browser and fires "oc-consent"; keep a copy on the server. */
     public function store(array $choice): void
@@ -173,7 +206,9 @@ class CookieChoice extends Component
 {{-- resources/views/livewire/cookie-choice.blade.php --}}
 &lt;div x-data x-on:oc-consent.document="$wire.store($event.detail)"&gt;
     &lt;div wire:ignore&gt;
-        &lt;x-oc::cookie-consent manual open-label="Open the cookie banner" policy-href="/cookie-policy" /&gt;
+        &lt;x-oc::cookie-consent manual open-label="Open the cookie banner" :categories="$categories"&gt;
+            Necessary cookies keep the site working. With your permission we also measure visits to improve the site. Read the &lt;a href="/cookie-policy"&gt;cookie policy&lt;/a&gt;.
+        &lt;/x-oc::cookie-consent&gt;
     &lt;/div&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>

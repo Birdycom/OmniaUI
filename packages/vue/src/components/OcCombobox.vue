@@ -1,5 +1,7 @@
 <!-- File: packages/vue/src/components/OcCombobox.vue | Map: props + v-model -> rows (clear, options, custom) -> filter or server search (debounce) -> portal position -> keyboard -> template (.oc-combobox, optional icons, catalog extras) -->
+<!-- 0.18.1: manageHref goes through safeHref like Href::safe in Blade (an unsafe link becomes "#" and only emits manage). -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Combobox: an input with a filtered listbox. v-model = chosen value. Typing filters, arrow keys move the active option,
  * Enter or a click chooses, Escape closes. `icon` per option (a webicon name such as "mdi:github" or "flag:nl-4x3")
@@ -267,14 +269,27 @@ function choose(r?: Row) {
   }
   close()
 }
-/** icon-only: the chosen label is invisible in the field; select it so the first key replaces it (0.18.0) */
+/**
+ * icon-only: the chosen label is invisible in the field. 0.18.1: the caret goes to its end (no select(): the selection
+ * showed the label as grey text over the icon); the first key replaces the label (onInput).
+ */
 function onFocusInput(e: Event) {
-  if (iconOnlyOn.value && text.value == null) (e.currentTarget as HTMLInputElement).select()
+  if (iconOnlyOn.value && text.value == null) {
+    const input = e.currentTarget as HTMLInputElement
+    const n = input.value.length
+    try { input.setSelectionRange(n, n) } catch { /* not a text field */ }
+  }
   // 0.18.0: a click always opens; focus only after a Tab (a dialog that focuses the field on open leaves it closed)
   if (e.type === 'click' || focusFromTab()) open.value = true
 }
 function onInput(e: Event) {
-  const v = (e.target as HTMLInputElement).value
+  let v = (e.target as HTMLInputElement).value
+  // 0.18.1: the first key in an icon-only trigger replaces the invisible chosen label
+  const hidden = iconOnlyOn.value && text.value == null ? (chosen.value?.label ?? '') : ''
+  if (hidden) {
+    v = v.startsWith(hidden) ? v.slice(hidden.length) : v.length < hidden.length ? '' : v
+    ;(e.target as HTMLInputElement).value = v
+  }
   text.value = v
   open.value = true
   if (remote.value) {
@@ -302,7 +317,7 @@ function onKey(e: KeyboardEvent) {
   else if (e.key === 'Escape' && open.value) { e.preventDefault(); close() }
 }
 function onManageClick(e: MouseEvent) {
-  if (props.manageHref == null) e.preventDefault()
+  if (safeHref(props.manageHref) == null) e.preventDefault()
   props.onManage?.()
   close()
 }
@@ -374,7 +389,7 @@ const portalAttrs = computed(() => (usePortal.value ? { style: byCss.value ? und
           <li v-else-if="!shown.length && !showCustom" class="oc-combobox-empty" role="presentation">{{ emptyText }}</li>
         </ul>
         <div class="oc-combobox-footer">
-          <a :href="manageHref ?? '#'" tabindex="-1" @click="onManageClick">{{ manageLabel }}</a>
+          <a :href="safeHref(manageHref) ?? '#'" tabindex="-1" @click="onManageClick">{{ manageLabel }}</a>
         </div>
       </div>
       <ul v-else ref="popup" :id="listId" :class="listClass" role="listbox" :aria-label="label" :aria-busy="loading || undefined" v-bind="portalAttrs" @mousedown.prevent>

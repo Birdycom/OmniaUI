@@ -16,11 +16,14 @@
      Blade slots (a plain string works too): sidebar, header, breadcrumbs, default.
      0.18.0: sidebar, header and breadcrumbs (a slot, or an array: [['label' => …, 'href' => …, 'icon' => 'mdi:…']]) only when you
        pass them; main holds the default slot: no demo menu, app bar or page.
+     0.18.1: breadcrumb hrefs go through Href::safe (no javascript:, vbscript: or data:); a crumb without a safe href is plain
+       text (aria-current="page" only on the last one), a non-array crumb is skipped and a non-scalar label is empty text.
 --}}
 @props(['height' => null, 'toggleId' => 'oc-shell-toggle', 'toggleLabel' => 'Toggle sidebar', 'sidebar' => null, 'header' => null, 'breadcrumbs' => null])
 @php
     $ocFilled = fn ($v) => isset($v) && ! is_array($v) && trim((string) $v) !== '';
-    $ocCrumbs = is_array($breadcrumbs) ? $breadcrumbs : [];
+    $ocCrumbs = is_array($breadcrumbs) ? array_values(array_filter($breadcrumbs, 'is_array')) : [];
+    $ocText = fn ($v) => is_scalar($v) || $v instanceof \Stringable ? $v : '';
 @endphp
 <div {{ $attributes->merge(['class' => 'oc-block-shell', 'style' => $height ? '--oc-block-shell-height: '.$height : null]) }}>
   <input class="oc-block-shell-toggle" type="checkbox" id="{{ $toggleId }}" aria-label="{{ $toggleLabel }}">
@@ -38,10 +41,14 @@
       <nav aria-label="Breadcrumb">
         <ol class="oc-breadcrumb oc-breadcrumb--chevron">
           @foreach ($ocCrumbs as $ocCrumb)
-          @if (! empty($ocCrumb['href']) && ! $loop->last)
-          <li class="oc-breadcrumb-item"><a href="{{ $ocCrumb['href'] }}">@if (! empty($ocCrumb['icon']))<x-oc::webicon :name="$ocCrumb['icon']" bare fallback="iconify" />@endif{{ $ocCrumb['label'] }}</a></li>
+          @php($ocCrumbHref = $loop->last ? null : \Omniacss\Laravel\Href::safe($ocCrumb['href'] ?? null))
+          @php($ocCrumbIcon = is_string($ocCrumb['icon'] ?? null) && $ocCrumb['icon'] !== '' ? $ocCrumb['icon'] : null)
+          @if ($ocCrumbHref !== null)
+          <li class="oc-breadcrumb-item"><a href="{{ $ocCrumbHref }}">@if ($ocCrumbIcon)<x-oc::webicon :name="$ocCrumbIcon" bare fallback="iconify" />@endif{{ $ocText($ocCrumb['label'] ?? '') }}</a></li>
+          @elseif ($loop->last)
+          <li class="oc-breadcrumb-item" aria-current="page">@if ($ocCrumbIcon)<x-oc::webicon :name="$ocCrumbIcon" bare fallback="iconify" />@endif{{ $ocText($ocCrumb['label'] ?? '') }}</li>
           @else
-          <li class="oc-breadcrumb-item" aria-current="page">@if (! empty($ocCrumb['icon']))<x-oc::webicon :name="$ocCrumb['icon']" bare fallback="iconify" />@endif{{ $ocCrumb['label'] }}</li>
+          <li class="oc-breadcrumb-item">@if ($ocCrumbIcon)<x-oc::webicon :name="$ocCrumbIcon" bare fallback="iconify" />@endif{{ $ocText($ocCrumb['label'] ?? '') }}</li>
           @endif
           @endforeach
         </ol>

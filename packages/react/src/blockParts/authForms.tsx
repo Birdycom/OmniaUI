@@ -1,10 +1,12 @@
 // File: packages/react/src/blockParts/authForms.tsx | Map: value types -> props per form (login, signup, otp, forgot, reset) -> form bodies on AuthBlockFrame
+// 0.18.1: the forgot-password link goes through safeHref like Href::safe in Blade (no link without a safe href).
 // The auth page blocks (BlockLogin01..03, BlockSignup01..02, BlockOtp01..02, BlockForgotPassword, BlockResetPassword)
 // are these forms with the defaults of their snippet (packages/blocks/blocks/<name>.html).
 import { forwardRef, useId } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { PasswordInput } from "../components/PasswordInput";
 import { OtpInput } from "../components/OtpInput";
+import { safeHref } from "../utils";
 import { AuthBlockFrame, formValue } from "./AuthBlockFrame";
 import type { AuthBlockBaseProps, AuthBlockPanel } from "./AuthBlockFrame";
 
@@ -85,7 +87,7 @@ export const LoginForm = forwardRef<HTMLDivElement, BlockLoginProps & { defaults
           {(rememberLabel !== false || forgot !== false) && (
             <div className="oc-block-authcard-row">
               {rememberLabel !== false && <label><input className="oc-checkbox" type="checkbox" name="remember" /> {rememberLabel}</label>}
-              {forgot !== false && <a className="oc-link" href={forgot.href}>{forgot.label}</a>}
+              {forgot !== false && safeHref(forgot.href) && <a className="oc-link" href={safeHref(forgot.href)}>{forgot.label}</a>}
             </div>
           )}
         </>

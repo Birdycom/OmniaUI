@@ -20,7 +20,9 @@ export const Rating = forwardRef<HTMLSpanElement, RatingProps>(function Rating(
   { value, max = 5, size = "md", label, className, style, ...rest },
   ref,
 ) {
-  const score = Math.max(0, Math.min(max, value));
+  // 0.18.1: NaN, Infinity or no number as the value is 0 stars; a max that is no finite number of 1 or more is 5 (at most 100).
+  max = typeof max === "number" && Number.isFinite(max) && max >= 1 ? Math.min(max, 100) : 5;
+  const score = typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.min(max, value)) : 0;
   // 0.18.0: 3 to 10 stars is a class (.oc-rating--max-7); another number stays data (--oc-rating-max).
   const maxClass = max !== 5 && Number.isInteger(max) && max >= 3 && max <= 10;
   return (

@@ -24,7 +24,8 @@
      0.17.2: bulk-actions (list of ['key', 'label', 'icon' => webicon name, 'tone' => outline|primary|destructive|ghost,
      'disabled', 'hidden']: the key of a built-in button (export, duplicate, archive, restore, delete, clear) replaces it,
      hidden leaves it out, other keys come before "clear"; a click fires oc-datatable-bulk with that key), and a column's
-     width / minWidth (min-width) ("12rem", "20%") on its th. --}}
+     width / minWidth (min-width) ("12rem", "20%") on its th.
+     0.18.1: a row href goes through Href::safe (data-table.js opens it on a row click; a javascript: href would run). --}}
 @props([
     'title' => 'List',
     'tableId' => 'oc-data-table',
@@ -266,7 +267,7 @@
                         </tr>
                     @endfor
                     @foreach ($loading ? [] : $rows as $row)
-                        <tr data-oc-row data-oc-key="{{ $row['key'] }}" data-oc-status="{{ $row['status'] ?? 'active' }}" @if(!empty($row['href'])) data-oc-href="{{ $row['href'] }}" @endif>
+                        <tr data-oc-row data-oc-key="{{ $row['key'] }}" data-oc-status="{{ $row['status'] ?? 'active' }}" @if(($ocRowHref = \Omniacss\Laravel\Href::safe($row['href'] ?? null)) !== null) data-oc-href="{{ $ocRowHref }}" @endif>
                             @if ($selectable)
                                 <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select aria-label="{{ $fill($L['select'], $label($row)) }}"></td>
                             @endif

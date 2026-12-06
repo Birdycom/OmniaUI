@@ -11,7 +11,9 @@
         <span>{{ $slot }}</span>
         <ul class="oc-footerbar-links" @if ($linksLabel) aria-label="{{ $linksLabel }}" @endif>
             @foreach ($list as $link)
-                <li><a href="{{ \Omniacss\Laravel\Href::safe($link['href']) ?? '#' }}">{{ $link['label'] }}</a></li>
+                @php($ocHref = \Omniacss\Laravel\Href::safe($link['href'] ?? null))
+                {{-- 0.18.1: a missing or unsafe href gives plain text, never href="#". --}}
+                <li>@if ($ocHref !== null)<a href="{{ $ocHref }}">{{ $link['label'] ?? '' }}</a>@else<span>{{ $link['label'] ?? '' }}</span>@endif</li>
             @endforeach
         </ul>
     @else

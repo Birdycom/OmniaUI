@@ -1,9 +1,10 @@
 // File: packages/react/src/components/StackCard.tsx
 // Map: props -> StackCard (deck: MediaThumb cover + count badge -> title link + meta)
 // Same markup as packages/ui/snippets/stack-card.html.
+// 0.18.1: href goes through safeHref like Href::safe in Blade; without a safe href the title is a <span>.
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { MediaThumb } from "./MediaThumb";
 import type { MediaThumbProps } from "./MediaThumb";
 
@@ -32,7 +33,7 @@ export const StackCard = forwardRef<HTMLElement, StackCardProps>(function StackC
         {count != null && <span className="oc-stack-card__count">{count}</span>}
       </div>
       <div>
-        <h3 className="oc-stack-card__title"><a href={href}>{title}</a></h3>
+        <h3 className="oc-stack-card__title">{safeHref(href) ? <a href={safeHref(href)}>{title}</a> : <span>{title}</span>}</h3>
         {meta != null && <p className="oc-stack-card__meta">{meta}</p>}
       </div>
     </article>

@@ -22,10 +22,12 @@
        labels and placeholders, showLabel / hideLabel / toggleLabel (password button); footer, legal, links and quotes only
        when you pass them (no demo content).
      Props (0.17.0, optional): form (array of attributes merged onto the <form>, e.g. ['wire:submit' => 'login']; it can override action / method; a non-GET form gets @csrf (0.18.0: also without form)); heading-level (1 default; 2 renders the title as an h2 with the same look).
+     0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
+       attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
 --}}
 @props(['form' => null, 'headingLevel' => 1, 'title' => null, 'text' => null, 'fields' => null, 'footer' => null, 'fullPage' => false, 'noValidate' => false, 'emailLabel' => 'E-mail', 'emailPlaceholder' => null])
 @php
-    $ocForm = (new \Illuminate\View\ComponentAttributeBag(is_array($form) ? $form : []))->merge(['class' => 'oc-block-authcard', 'action' => '#', 'method' => 'post'] + ($noValidate ? ['novalidate' => true] : []));
+    $ocForm = \Omniacss\Laravel\Attrs::bag($form)->merge(['class' => 'oc-block-authcard', 'action' => '#', 'method' => 'post'] + ($noValidate ? ['novalidate' => true] : []));
     $ocHeading = (int) $headingLevel === 2 ? 'h2' : 'h1';
 @endphp
 <div {{ $attributes->merge(['class' => 'oc-block-authpage oc-block-authpage--plain'.($fullPage ? ' oc-block-authpage--full' : '')]) }}>

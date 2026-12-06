@@ -1,4 +1,5 @@
 <!-- File: packages/vue/src/components/OcAttachment.vue | Map: type / extension helpers -> props -> a[download] or div chip (icon, name, size, remove) -->
+<!-- 0.18.1: href and image go through safeHref like Href::safe in Blade (no javascript:, vbscript: or data:); without a safe href the chip is the <div>. -->
 <script lang="ts">
 export type AttachmentType = 'pdf' | 'doc' | 'sheet' | 'zip' | 'image'
 export interface AttachmentFile {
@@ -26,6 +27,7 @@ export const attachmentMeta = (f: AttachmentFile) => ({
 </script>
 
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * File chip (same markup as snippets/attachment.html): icon tile by type, name, size, upload / error state and remove button.
  * With href (and not removable) it is an <a download>. Emits: remove. Classes: .oc-attachment(--pdf/--doc/--sheet/--zip/--image,
@@ -37,18 +39,20 @@ const props = withDefaults(defineProps<AttachmentFile>(), { progress: 0 })
 const emit = defineEmits<{ remove: [] }>()
 const meta = computed(() => attachmentMeta(props))
 const uploading = computed(() => props.state === 'uploading')
-const link = computed(() => !!props.href && !props.removable)
+const safeLink = computed(() => safeHref(props.href))
+const preview = computed(() => safeHref(props.image))
+const link = computed(() => !!safeLink.value && !props.removable)
 </script>
 
 <template>
   <component
     :is="link ? 'a' : 'div'"
     :class="['oc-attachment', meta.type && `oc-attachment--${meta.type}`, state && `oc-attachment--${state}`]"
-    :href="link ? href : undefined"
+    :href="link ? safeLink : undefined"
     :download="link ? '' : undefined"
     :style="uploading ? `--oc-attachment-progress:${progress}%` : undefined"
   >
-    <span class="oc-attachment__icon" aria-hidden="true"><img v-if="image" :src="image" alt="" /><template v-else>{{ meta.ext }}</template></span>
+    <span class="oc-attachment__icon" aria-hidden="true"><img v-if="preview" :src="preview" alt="" /><template v-else>{{ meta.ext }}</template></span>
     <span class="oc-attachment__body">
       <span class="oc-attachment__name">{{ name }}</span>
       <span v-if="uploading" class="oc-attachment__size" role="status">{{ size ?? `Uploading… ${progress}%` }}</span>

@@ -1,37 +1,38 @@
 {{-- File: resources/views/components/cookie-consent.blade.php | Map: props -> reopen button -> popover (title, text, categories, actions) -> one-time script
      OmniaUI cookie banner on popover="manual". Props: id, categories (array of ['name' => …, 'label' => …, 'text' => ?,
-     'required' => ?]), title, policyHref, customizeLabel, necessaryLabel, selectedLabel, allLabel, openLabel (empty string hides the
-     "Cookie settings" button), bar, manual. Slot: default replaces the text. The script shows the banner when no choice is
-     stored, saves { necessary, <categories>, date } in localStorage under "oc-consent" and fires "oc-consent" on document. --}}
+     'required' => ?]), title, policyHref + policyLabel (own paragraph with the policy link when the slot is empty), customizeLabel,
+     necessaryLabel, selectedLabel, allLabel, okLabel (0.18.1: the single button without categories, default "OK"), openLabel (empty string hides the "Cookie settings" button), bar, manual.
+     Slot: default = the text paragraph. 0.18.1: no demo categories or text; without categories there is no "Customize" panel
+     and one "OK" button (stores only the necessary cookies) instead of the three choice buttons, without slot or policyHref no paragraph. The script shows the banner when no choice is
+     stored, saves { necessary, <categories>, date } in localStorage under "oc-consent" and fires "oc-consent" on document.
+     0.18.1: policyHref goes through Href::safe(); a javascript:, vbscript: or data: href (or an array) counts as none. --}}
 @props([
     'id' => 'oc-cookie-consent',
-    'categories' => [
-        ['name' => 'necessary', 'label' => 'Necessary', 'text' => 'Session, security and your cookie choice. Always on.', 'required' => true],
-        ['name' => 'statistics', 'label' => 'Statistics', 'text' => 'Anonymous visit counts.'],
-        ['name' => 'marketing', 'label' => 'Marketing', 'text' => 'Embedded videos and ads that track you.'],
-    ],
+    'categories' => [],
     'title' => 'We use cookies',
-    'policyHref' => '#cookie-policy',
+    'policyHref' => null,
+    'policyLabel' => 'Read the cookie policy',
     'customizeLabel' => 'Customize',
     'necessaryLabel' => 'Only necessary',
     'selectedLabel' => 'Save choice',
     'allLabel' => 'Accept all',
+    'okLabel' => 'OK',
     'openLabel' => 'Cookie settings',
     'bar' => false,
     'manual' => false,
 ])
+@php($ocPolicyHref = is_scalar($policyHref) ? \Omniacss\Laravel\Href::safe($policyHref) : null)
 @if ($openLabel)
     <button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-consent-open>{{ $openLabel }}</button>
 @endif
 <aside {{ $attributes->class(['oc-cookie-consent', 'oc-cookie-consent--bar' => $bar])->merge(['id' => $id, 'popover' => 'manual', 'aria-labelledby' => $id.'-title', 'data-oc-consent-manual' => $manual ? '' : null]) }}>
     <h2 class="oc-cookie-consent__title" id="{{ $id }}-title"><span aria-hidden="true">&#127850;</span> {{ $title }}</h2>
-    <p class="oc-cookie-consent__text">
-        @if ($slot->isEmpty())
-            Necessary cookies keep the site working. With your permission we also measure visits to improve the site. Read the <a href="{{ $policyHref }}">cookie policy</a>.
-        @else
-            {{ $slot }}
-        @endif
-    </p>
+    @if (! $slot->isEmpty())
+        <p class="oc-cookie-consent__text">{{ $slot }}</p>
+    @elseif ($ocPolicyHref)
+        <p class="oc-cookie-consent__text"><a href="{{ $ocPolicyHref }}">{{ $policyLabel }}</a></p>
+    @endif
+    @if (! empty($categories))
     <details class="oc-cookie-consent__prefs">
         <summary>{{ $customizeLabel }}</summary>
         @foreach ($categories as $c)
@@ -44,10 +45,15 @@
             </div>
         @endforeach
     </details>
+    @endif
     <div class="oc-cookie-consent__actions">
+        @if (! empty($categories))
         <button type="button" class="oc-btn oc-btn--outline" data-oc-consent="necessary">{{ $necessaryLabel }}</button>
         <button type="button" class="oc-btn oc-btn--secondary" data-oc-consent="selected">{{ $selectedLabel }}</button>
         <button type="button" class="oc-btn" data-oc-consent="all">{{ $allLabel }}</button>
+        @else
+        <button type="button" class="oc-btn" data-oc-consent="necessary">{{ $okLabel }}</button>
+        @endif
     </div>
 </aside>
 @once
