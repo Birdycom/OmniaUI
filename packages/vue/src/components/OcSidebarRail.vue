@@ -8,5 +8,5 @@ const ctx = useSidebarOptional()
 </script>
 
 <template>
-  <button type="button" tabindex="-1" class="oc-sidebar-rail" :aria-label="label" :title="label" data-oc-sidebar-rail @click="ctx?.toggle()"></button>
+  <button type="button" tabindex="-1" class="oc-sidebar-rail oc-tooltip" :aria-label="label" :data-tooltip="label" data-oc-sidebar-rail @click="ctx?.toggle()"></button>
 </template>

@@ -9,7 +9,9 @@
 .oc-glass--liquid,
 .oc-glass-bar,
 .oc-site-header--glass .oc-site-header__inner {
-  --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.1), oklch(100% 0 0deg / 0.05));
+  /* Tint under the text (2/12): dense enough that small text keeps 4.5:1 over a bright, colourful backdrop;
+     a dark tint in dark mode, since light text on a lit-up colour shape did not read. */
+  --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.5), oklch(18% 0.02 260deg / 0.55));
   --oc-liquid-edge: light-dark(oklch(100% 0 0deg / 0.55), oklch(100% 0 0deg / 0.22));
   --oc-liquid-blur: 5px;
   position: relative;
@@ -59,7 +61,7 @@
    large text: in light mode the bar takes a denser white tint and a stronger blur, so icons and labels stay readable
    over a busy photo (the dark tint is unchanged: light text on a darkened photo already reads well). */
 .oc-glass-bar {
-  --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.5), oklch(100% 0 0deg / 0.05));
+  --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.62), oklch(18% 0.02 260deg / 0.58));
   --oc-liquid-blur: 10px;
   display: inline-flex;
   align-items: center;
@@ -104,6 +106,14 @@
 .oc-glass-bar--round { padding: 0.35rem; border-radius: 999px; }
 .oc-glass-bar--round .oc-glass-bar__item { min-inline-size: 0; padding: 0.6rem; }
 .oc-glass-bar__sep { align-self: stretch; inline-size: 1px; margin: 0.4rem 0.15rem; background: var(--oc-liquid-edge); }
+/* Never wider than its parent: on a phone the items give up their minimum width and some padding, so four labelled items
+   or a row of tools fit in about 18rem. */
+.oc-glass-bar { max-inline-size: 100%; }
+@media (max-width: 30rem) {
+  .oc-glass-bar { gap: 0; }
+  .oc-glass-bar__item { flex: 0 1 auto; min-inline-size: 0; padding-inline: 0.55rem; }
+  :is(.oc-glass-bar--icons, .oc-glass-bar--round) .oc-glass-bar__item { padding: 0.45rem; }
+}
 
 /* Less transparency asked for, or no backdrop-filter: a solid bar that still reads as one. */
 @media (prefers-reduced-transparency: reduce) {
@@ -130,3 +140,12 @@
 @media (prefers-reduced-motion: reduce) {
   .oc-glass-bar__item { transition: none; }
 }
+
+/* 0.18.0 modifiers (no style attribute needed): a rounder panel (20px / 22px). Doubled on purpose: it has to win from
+   .oc-glass.oc-glass--liquid. */
+.oc-glass--radius-20.oc-glass--radius-20 { border-radius: 20px; }
+.oc-glass--radius-22.oc-glass--radius-22 { border-radius: 22px; }
+
+/* 0.18.0 modifiers, round 3. */
+/* A larger icon (2rem) in a glass bar item (doubled: it wins from .oc-glass-bar__item > :is(svg, iconify-icon)). */
+.oc-glass-icon--2.oc-glass-icon--2 { font-size: 2rem; }

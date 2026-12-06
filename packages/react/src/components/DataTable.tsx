@@ -4,9 +4,10 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { bindDataTable, setDataTableSelection } from "../../../ui/src/data-table.js";
 import { useControllable } from "../hooks";
+import { cx } from "../utils";
 import { Icon } from "./Icon";
 import { webiconNode } from "./Webicon";
 
@@ -276,7 +277,7 @@ export function DataTableName({ name, initials, avatar, badge, sub }: DataTableN
 }
 
 const defaultActions = (row: DataTableRow, edit = DATA_TABLE_EN.edit) => (
-  <button className="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm" type="button" aria-label={fill(edit, row.values?.name ?? row.key)} title={fill(edit, "").trim()}>
+  <button className="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label={fill(edit, row.values?.name ?? row.key)} data-tooltip={fill(edit, "").trim()}>
     <Icon d={MDI.pencil_outline} />
   </button>
 );
@@ -465,7 +466,7 @@ export function DataTable({
       <div className="oc-data-table-toolbar">
         <div className="oc-data-table-heading">
           <span className="oc-data-table-title">{title}</span>
-          <button className="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm" type="button" popoverTarget={`${tableId}-menu`} aria-label={L.listActions} title={L.listActions}>
+          <button className="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" popoverTarget={`${tableId}-menu`} aria-label={L.listActions} data-tooltip={L.listActions}>
             <Icon d={MDI.tune_variant} />
           </button>
           <div className="oc-dropdown-menu" id={`${tableId}-menu`} popover="auto">
@@ -559,7 +560,7 @@ export function DataTable({
                 {selectable && <th data-oc-col="select"><input className="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label={L.selectAll} /></th>}
                 {draggable && <th data-oc-col="order"><span className="oc-visually-hidden">{L.order}</span></th>}
                 {shown.map((col) => (
-                  <th key={col.key} data-oc-col={col.key} data-oc-sort={col.numeric ? "numeric" : "text"} data-numeric={col.numeric ? "" : undefined} data-hide-below={col.hideBelow} aria-sort={ariaSort(col)} style={col.width || col.minWidth ? { width: col.width, minWidth: col.minWidth } : undefined}>
+                  <th key={col.key} data-oc-col={col.key} data-oc-sort={col.numeric ? "numeric" : "text"} data-numeric={col.numeric ? "" : undefined} data-hide-below={col.hideBelow} aria-sort={ariaSort(col)} className={col.width || col.minWidth ? cx(col.width && "oc-table-col--width", col.minWidth && "oc-table-col--min") : undefined} style={col.width || col.minWidth ? ({ "--oc-col-width": col.width, "--oc-col-min": col.minWidth } as CSSProperties) : undefined}>
                     <span className="oc-data-table-th">
                       {col.sortable === false ? col.header : <button className="oc-table-sort" type="button">{col.header}</button>}
                       {resizable && <span className="oc-data-table-resize" role="separator" aria-orientation="vertical" aria-label={fill(L.resize, col.header)} />}
@@ -570,7 +571,7 @@ export function DataTable({
                   <span className="oc-data-table-th">
                     {L.actions}
                     {(columnMenu || picker) && (
-                      <button className="oc-btn oc-btn--plain oc-data-table-columns-btn" type="button" popoverTarget={picker ? `${tableId}-colpick` : `${tableId}-columns`} aria-label={L.columns} title={L.columns}>
+                      <button className="oc-btn oc-btn--plain oc-data-table-columns-btn oc-tooltip" type="button" popoverTarget={picker ? `${tableId}-colpick` : `${tableId}-columns`} aria-label={L.columns} data-tooltip={L.columns}>
                         <Icon d={MDI.view_column_outline} />
                       </button>
                     )}
@@ -604,12 +605,12 @@ export function DataTable({
                     return (
                       <td key={col.key} data-oc-col={col.key} data-numeric={col.numeric ? "" : undefined} data-hide-below={col.hideBelow} data-oc-value={row.values?.[col.key]}>
                         {col.truncate && typeof cell === "string"
-                          ? <span className="oc-data-table-truncate" style={{ ["--oc-data-table-truncate" as string]: col.truncate }} title={cell}>{cell}</span>
+                          ? <span className="oc-data-table-truncate oc-tooltip" style={{ ["--oc-data-table-truncate" as string]: col.truncate }} data-tooltip={cell}>{cell}</span>
                           : cell}
                       </td>
                     );
                   })}
-                  <td data-oc-col="actions"><div style={{ display: "flex", gap: "0.375rem", justifyContent: "flex-end" }}>{rowActions ? rowActions(row) : defaultActions(row, L.edit)}</div></td>
+                  <td data-oc-col="actions"><div className="flex gap-0.3 justify-flex-end">{rowActions ? rowActions(row) : defaultActions(row, L.edit)}</div></td>
                 </tr>
               ))}
             </tbody>

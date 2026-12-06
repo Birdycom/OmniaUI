@@ -1,38 +1,17 @@
 {{-- OmniaUI block: features — Feature grid with icons. Needs @birdycom/omniaui-blocks + @birdycom/omniaui CSS.
-     Blade: <x-oc::block.features> - attributes merge onto the root element.
-     Blade slots (each falls back to the snippet content when empty): title, text, default.
+     Blade: <x-oc::block.features> - attributes merge onto the root element. Written by hand (MANUAL in tools/build-blocks.mjs).
+     Blade slots (a plain string works too): title, text, default.
+     0.18.0: each region only when you pass it (the card grid only with the default slot): no demo content.
 --}}
 @props(['title' => null, 'text' => null])
 <div {{ $attributes->merge(['class' => 'oc-block-features']) }}>
-  <h2>
-      @if (isset($title) && trim((string) $title) !== '')
-          {{ $title }}
-      @else
-      What we do
-      @endif
-  </h2>
-  <p>
-      @if (isset($text) && trim((string) $text) !== '')
-          {{ $text }}
-      @else
-      Four services from one team, with one contact person.
-      @endif
-  </p>
-  <div class="oc-block-features-grid">
-      @if (! $slot->isEmpty())
-          {{ $slot }}
-      @else
-    <div class="oc-block-feature-card">
-      <div class="oc-block-feature-icon"><x-oc::webicon name="mdi:application-cog-outline" bare fallback="iconify" /></div>
-      <h3>Business apps</h3>
-      <p>Software built around how your company works.</p>
-    </div>
-    <div class="oc-block-feature-card">
-      <div class="oc-block-feature-icon"><x-oc::webicon name="mdi:web" bare fallback="iconify" /></div>
-      <h3>Websites</h3>
-      <p>Fast sites that you edit yourself, without a developer.</p>
-    </div>
-    <!-- ... more cards ... -->
-      @endif
-  </div>
+  @if (isset($title) && trim((string) $title) !== '')
+  <h2>{{ $title }}</h2>
+  @endif
+  @if (isset($text) && trim((string) $text) !== '')
+  <p>{{ $text }}</p>
+  @endif
+  @if (! $slot->isEmpty())
+  <div class="oc-block-features-grid">{{ $slot }}</div>
+  @endif
 </div>

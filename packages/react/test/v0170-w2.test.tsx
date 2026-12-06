@@ -202,7 +202,7 @@ describe("0.17.0 W2 table compact footer span", () => {
 describe("0.17.0 W2 color select", () => {
   it("disabled option with a title", () => {
     const { container } = render(<ColorSelect options={[{ value: "p", label: "Purple", color: "var(--color-purple-50)", disabled: true, title: "Purple, in use" }]} />);
-    expect(container.querySelector("label")!.getAttribute("title")).toBe("Purple, in use");
+    expect(container.querySelector("label")!.getAttribute("data-tooltip")).toBe("Purple, in use");
     expect(container.querySelector("input")!.disabled).toBe(true);
   });
 });

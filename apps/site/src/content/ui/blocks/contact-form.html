@@ -279,7 +279,7 @@ class ContactPage extends Component
           <p class="oc-section-content__desc">The server renders the errors without JavaScript the same way: <code>aria-invalid="true"</code> and <code>aria-describedby</code> on the field, <code>&lt;p class="oc-field-error" id="err-&lt;name&gt;"&gt;</code> under it and the alert above the form.</p>
           <oc-demo title="Contact form - errors" size="tall">
 <section class="oc-block-contact-form" aria-label="Contact">
-  <div class="oc-block-contact-form-layout" style="--oc-contact-form-cols: 1fr">
+  <div class="oc-block-contact-form-layout oc-block-contact-form-layout--stack">
     <div class="oc-panel">
       <h2 class="oc-block-contact-form-title">Send us a message</h2>
       <p class="oc-alert oc-alert--danger" role="alert">Please check the fields in red.</p>
@@ -312,7 +312,7 @@ class ContactPage extends Component
 // After a failed post: the server's field errors (and the values that were sent) go back into the block
 &lt;BlockContactForm
   action="/contact"
-  style={{ "--oc-contact-form-cols": "1fr" } as CSSProperties}
+  className="oc-block-contact-form--stack"
   values={{ name: "Customer 1", email: "customer1@" }}
   errors={{ email: "Fill in a valid e-mail address.", message: "Write a short message." }}
   errorText="Please check the fields in red."
@@ -320,14 +320,14 @@ class ContactPage extends Component
 <oc-code lang="vue">&lt;!-- After a failed post: the server's field errors (and the values that were sent) go back into the block --&gt;
 &lt;OcBlockContactForm
   action="/contact"
-  style="--oc-contact-form-cols: 1fr"
+  class="oc-block-contact-form--stack"
   :values="{ name: 'Customer 1', email: 'customer1@' }"
   :errors="{ email: 'Fill in a valid e-mail address.', message: 'Write a short message.' }"
   error-text="Please check the fields in red."
 /&gt;</oc-code>
 <oc-code lang="blade">{{-- After a failed post Laravel fills $errors and old(): the block shows the alert, the red fields and the values --}}
 {{-- $request-&gt;validate(['email' =&gt; 'required|email', 'message' =&gt; 'required'], ['email.email' =&gt; 'Fill in a valid e-mail address.', 'message.required' =&gt; 'Write a short message.']) --}}
-&lt;x-oc::block.contact-form :action="route('contact.send')" style="--oc-contact-form-cols: 1fr" error-text="Please check the fields in red." /&gt;</oc-code>
+&lt;x-oc::block.contact-form :action="route('contact.send')" class="oc-block-contact-form--stack" error-text="Please check the fields in red." /&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
 namespace App\Livewire;
@@ -361,7 +361,7 @@ class ContactShort extends Component
 
 {{-- resources/views/livewire/contact-short.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::block.contact-form style="--oc-contact-form-cols: 1fr" :sent="$sent" error-text="Please check the fields in red."
+    &lt;x-oc::block.contact-form class="oc-block-contact-form--stack" :sent="$sent" error-text="Please check the fields in red."
         x-data x-on:submit.prevent="$wire.send()"&gt;
         &lt;x-slot:fields&gt;
             &lt;div class="oc-field-group oc-field-group--row"&gt;

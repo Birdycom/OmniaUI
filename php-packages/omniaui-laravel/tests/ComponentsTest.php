@@ -137,7 +137,7 @@ class ComponentsTest extends TestCase
 
         $this->assertStringContainsString('role="progressbar"', $html);
         $this->assertStringContainsString('aria-valuenow="60"', $html);
-        $this->assertStringContainsString('oc-progress-bar oc-progress-bar--success" style="width: 60%"', $html);
+        $this->assertStringContainsString('oc-progress-bar oc-progress-bar--success" style="--oc-progress-value: 60%"', $html);
     }
 
     public function test_accordion_and_item_share_a_group(): void
@@ -192,8 +192,9 @@ class ComponentsTest extends TestCase
 
         $this->assertStringContainsString('popovertarget="menu"', $html);
         $this->assertElement($html, 'div', 'oc-dropdown-menu', ['id' => 'menu', 'popover' => null]);
-        $this->assertStringContainsString('<a class="oc-dropdown-item" href="/p">Profile</a>', $html);
-        $this->assertStringContainsString('<div class="oc-dropdown-separator"></div>', $html);
+        // 0.18.0: the menu pattern roles (menu, menuitem, separator)
+        $this->assertStringContainsString('<a class="oc-dropdown-item" role="menuitem" href="/p">Profile</a>', $html);
+        $this->assertStringContainsString('<div class="oc-dropdown-separator" role="separator"></div>', $html);
     }
 
     /** Every component renders without errors and without hard-coded colors. */

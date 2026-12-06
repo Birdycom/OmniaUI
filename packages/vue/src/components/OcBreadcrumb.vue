@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Breadcrumb. Pass `items` (the last one is the current page) or use the default slot: plain .oc-breadcrumb-item markup
  * or the compound parts (0.17.1: OcBreadcrumbList, OcBreadcrumbItem, OcBreadcrumbLink, OcBreadcrumbPage,
@@ -52,7 +53,7 @@ const last = computed(() => props.items.length - 1)
     <slot>
       <template v-for="row in rows" :key="row.i">
         <span v-if="row.hidden" class="oc-breadcrumb-item"><OcBreadcrumbEllipsis :items="row.hidden" :label="ellipsisLabel" /></span>
-        <a v-else-if="row.item!.href && row.i < last" class="oc-breadcrumb-item" :href="row.item!.href"
+        <a v-else-if="row.item!.href && row.i < last" class="oc-breadcrumb-item" :href="safeHref(row.item!.href)"
           ><OcWebicon v-if="row.item!.icon" :name="row.item!.icon" bare fallback="iconify" />{{ row.item!.label }}</a
         >
         <span v-else class="oc-breadcrumb-item" :aria-current="row.i === last ? 'page' : undefined"

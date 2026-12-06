@@ -6,9 +6,16 @@
      mode="toggle" (0.17.0): the class-toggle version, .oc-dropdown + .is-open, the menu stays in the page. open: start open
      (with Livewire: your property). trigger-attributes: extra attributes on the trigger button (['wire:click' => 'toggle']).
      script (default true): a small script (once per page) toggles .is-open on a click and closes it on an item click, an
-     outside click or Esc; false when your own code (Livewire, Alpine) keeps the state. --}}
+     outside click or Esc; false when your own code (Livewire, Alpine) keeps the state.
+     side (top|right|bottom|left) and align (start|center|end) (0.18.0): where the menu opens (data-side / data-align;
+     default bottom start, it flips when there is no room). A trigger slot is your own element: give it
+     popovertarget="{id}" (pass the same id), there is nothing to merge.
+     0.18.0: the WAI-ARIA menu button pattern: role="menu" on the menu, role="menuitem" on the items, aria-haspopup="menu" on
+     the trigger. Load /js/oc-menu.js (npx omniaui copy-js menu) for the keyboard: the first item gets the focus on open,
+     arrows (round), Home / End and a letter move between the items, ArrowRight / ArrowLeft open and leave a sub-menu,
+     Escape closes and focuses the trigger, Tab closes. --}}
 @props(['label' => 'Options', 'variant' => 'outline', 'id' => null, 'items' => [], 'mode' => 'popover', 'open' => false,
-    'triggerAttributes' => [], 'script' => true])
+    'triggerAttributes' => [], 'script' => true, 'side' => null, 'align' => null])
 @php($id = $id ?: 'oc-menu-'.substr(md5(uniqid('', true)), 0, 6))
 @php($toggle = $mode === 'toggle')
 @if ($toggle)
@@ -17,18 +24,18 @@
 @if (isset($trigger) && trim((string) $trigger) !== '')
     {{ $trigger }}
 @elseif ($toggle)
-    <button {{ (new \Illuminate\View\ComponentAttributeBag((array) $triggerAttributes))->class(['oc-btn', 'oc-btn--'.$variant])->merge(['type' => 'button', 'aria-expanded' => $open ? 'true' : 'false', 'aria-controls' => $id]) }}>{{ $label }}</button>
+    <button {{ (new \Illuminate\View\ComponentAttributeBag((array) $triggerAttributes))->class(['oc-btn', 'oc-btn--'.$variant])->merge(['type' => 'button', 'aria-expanded' => $open ? 'true' : 'false', 'aria-controls' => $id, 'aria-haspopup' => 'menu']) }}>{{ $label }}</button>
 @else
-    <button class="oc-btn oc-btn--{{ $variant }}" type="button" popovertarget="{{ $id }}">{{ $label }}</button>
+    <button class="oc-btn oc-btn--{{ $variant }}" type="button" popovertarget="{{ $id }}" aria-haspopup="menu">{{ $label }}</button>
 @endif
-<div {{ $attributes->class(['oc-dropdown-menu'])->merge(['id' => $id]) }} @unless ($toggle) popover @endunless>
+<div {{ $attributes->class(['oc-dropdown-menu'])->merge(['id' => $id, 'role' => 'menu', 'data-side' => $side || $align ? ($side ?: 'bottom') : null, 'data-align' => $side || $align ? ($align ?: 'start') : null]) }} @unless ($toggle) popover @endunless>
     @foreach ($items as $item)
         @if (! empty($item['group']))
             <div class="oc-dropdown-label">{{ $item['group'] }}</div>
         @elseif (! empty($item['separator']))
-            <div class="oc-dropdown-separator"></div>
+            <div class="oc-dropdown-separator" role="separator"></div>
         @else
-            <a class="oc-dropdown-item" href="{{ $item['href'] ?? '#' }}">@if (! empty($item['icon']))<span @class(['oc-dropdown-icon', 'oc-dropdown-icon--'.($item['tone'] ?? '') => ! empty($item['tone'])]) aria-hidden="true"><x-oc::webicon :name="$item['icon']" bare fallback="iconify" /></span>@endif<?php if (! empty($item['description'])): ?><span class="oc-dropdown-text"><span>{{ $item['label'] ?? '' }}</span><span class="oc-dropdown-desc">{{ $item['description'] }}</span></span><?php else: ?>{{ $item['label'] ?? '' }}<?php endif; ?></a>
+            <a class="oc-dropdown-item" role="menuitem" href="{{ \Omniacss\Laravel\Href::safe($item['href'] ?? null) ?? '#' }}">@if (! empty($item['icon']))<span @class(['oc-dropdown-icon', 'oc-dropdown-icon--'.($item['tone'] ?? '') => ! empty($item['tone'])]) aria-hidden="true"><x-oc::webicon :name="$item['icon']" bare fallback="iconify" /></span>@endif<?php if (! empty($item['description'])): ?><span class="oc-dropdown-text"><span>{{ $item['label'] ?? '' }}</span><span class="oc-dropdown-desc">{{ $item['description'] }}</span></span><?php else: ?>{{ $item['label'] ?? '' }}<?php endif; ?></a>
         @endif
     @endforeach
     {{ $slot }}

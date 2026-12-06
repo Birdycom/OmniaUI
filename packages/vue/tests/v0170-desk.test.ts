@@ -75,8 +75,8 @@ describe('0.17.0 back link with a fallback', () => {
 describe('0.17.0 badge icon and title', () => {
   it('draws a webicon before the text with the title as tooltip', () => {
     const w = mount(OcBadge, { props: { variant: 'success', icon: 'mdi:check', title: 'Paid on 1 March' }, slots: { default: 'Paid' } })
-    expect(w.classes()).toEqual(['oc-badge', 'oc-badge--success'])
-    expect(w.attributes('title')).toBe('Paid on 1 March')
+    expect(w.classes()).toEqual(['oc-badge', 'oc-badge--success', 'oc-tooltip'])
+    expect(w.attributes('data-tooltip')).toBe('Paid on 1 March')
     expect(w.attributes('role')).toBeUndefined()
     expect(w.find('svg').attributes('data-webicon')).toBe('mdi:check')
     expect(w.text()).toBe('Paid')

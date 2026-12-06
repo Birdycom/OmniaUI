@@ -61,7 +61,8 @@
 /* Tones. */
 .oc-ribbon--success { --oc-ribbon-bg: var(--oc-success); --oc-ribbon-fg: var(--oc-success-foreground); }
 .oc-ribbon--warning { --oc-ribbon-bg: var(--oc-warning); --oc-ribbon-fg: var(--oc-warning-foreground); }
-.oc-ribbon--destructive { --oc-ribbon-bg: var(--oc-destructive); --oc-ribbon-fg: var(--oc-destructive-foreground); }
+/* Destructive: at most OKLCH L 0.52 behind the white label, 4.5:1 also in dark mode (the dark token is lighter). */
+.oc-ribbon--destructive { --oc-ribbon-bg: oklch(from var(--oc-destructive) min(l, 0.52) c h); --oc-ribbon-fg: var(--oc-destructive-foreground); }
 .oc-ribbon--muted { --oc-ribbon-bg: var(--oc-muted); --oc-ribbon-fg: var(--oc-muted-foreground); }
 
 /* Sizes: a smaller band for a product card, a larger one for a document or a hero image. */
@@ -74,3 +75,9 @@
 @media (forced-colors: active) {
   .oc-ribbon { forced-color-adjust: none; color: Canvas; background: CanvasText; }
 }
+
+/* 0.18.0 modifiers (no style attribute needed): a slate-blue ribbon with white text. */
+.oc-ribbon--slateblue { --oc-ribbon-bg: var(--color-slateblue-70); --oc-ribbon-fg: var(--color-white-50); }
+/* 0.18.0 modifiers, round 3 (no style attribute needed): after the base rules, so they win. */
+/* Ribbon in the accent gradient of its section (.oc-accent--*), the primary color without one. */
+.oc-ribbon--accent { --oc-ribbon-bg: linear-gradient(90deg,var(--oc-accent-from,var(--oc-primary)),var(--oc-accent-to,var(--oc-primary))); }

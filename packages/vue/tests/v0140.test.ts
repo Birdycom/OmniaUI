@@ -48,7 +48,7 @@ describe('v0.14.0 components', () => {
     expect(on.attributes('role')).toBe('menuitemcheckbox')
     expect(on.attributes('aria-checked')).toBe('true')
     expect(on.find('.oc-dropdown-hint').text()).toBe('Ctrl+T')
-    expect(quit.attributes('role')).toBeUndefined()
+    expect(quit.attributes('role')).toBe('menuitem') // 0.18.0: every item has a menu role
     expect(quit.find('.oc-dropdown-check').exists()).toBe(false)
   })
 

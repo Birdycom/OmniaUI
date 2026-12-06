@@ -79,7 +79,8 @@ describe("0.16.0 route steps", () => {
   it("numbered steps get the --num thumb, others an icon; status badge and aria-current", () => {
     const { container } = render(<BlockRouteSteps title="Steps" steps={steps} selected="s2" />);
     expect(container.querySelectorAll(".oc-block-route-steps-thumb--num")).toHaveLength(2);
-    expect(container.querySelector(".oc-block-route-steps-thumb iconify-icon")!.getAttribute("icon")).toBe("mdi:play-circle-outline");
+    // 0.18.0: mdi:play-circle-outline is a built-in webicon, so it is inline SVG now
+    expect(container.querySelector('.oc-block-route-steps-thumb svg[data-webicon="mdi:play-circle-outline"]')).not.toBeNull();
     expect(container.querySelector(".oc-badge--warning")!.textContent).toBe("No question");
     expect(container.querySelector('[aria-current="true"] .oc-block-route-steps-name')!.textContent).toBe("Old gate");
     expect(container.querySelector(".oc-block-route-steps-menu")).toBeNull();
@@ -108,7 +109,7 @@ describe("0.16.0 route progress", () => {
       <BlockRouteProgress title="Route 1" score={40} done={3} total={6} next={{ title: "Walk to step 3", meta: "240 m", onClick: onNext, tone: "finish" }}
         steps={[{ name: "Old gate", state: "done", value: "+20" }, { name: "Market square", state: "wrong" }, { name: "Town hall", state: "current" }, { name: "Finish", state: "locked", marker: "mdi:flag-checkered", markerLabel: "Finish" }]} />,
     );
-    expect(container.querySelector<HTMLElement>(".oc-progress-bar")!.style.width).toBe("50%");
+    expect(container.querySelector<HTMLElement>(".oc-progress-bar")!.style.getPropertyValue("--oc-progress-value")).toBe("50%");
     expect(container.querySelector(".oc-progress")!.getAttribute("aria-valuemax")).toBe("6");
     expect(container.querySelector(".oc-block-route-progress-next--finish")).not.toBeNull();
     fireEvent.click(container.querySelector(".oc-block-route-progress-next")!);

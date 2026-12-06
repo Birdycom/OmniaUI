@@ -61,24 +61,24 @@ class SitePreviewFrame extends Component
           <p class="oc-section-content__desc">Set the virtual size with <code>--oc-live-w</code> and <code>--oc-live-h</code>; the frame takes that ratio. <code>--static</code> lets clicks and scrolling pass by, for a preview that is not meant to be used.</p>
           <oc-demo title="Live frame - 1680x1050 and a tablet, static">
 <div class="flex flex-wrap gap-1 w-full">
-  <div class="oc-live-frame oc-live-frame--static rounded-lg" style="--oc-live-w: 1680; --oc-live-h: 1050; flex: 1.6 1 0; min-inline-size: 10rem">
+  <div class="oc-live-frame oc-live-frame--static rounded-lg oc-live-frame--grow-1.6 min-inline-size-40" style="--oc-live-w: 1680; --oc-live-h: 1050">
     <iframe src="/samples/company-1.html" title="Company 1, wide screen" loading="lazy" scrolling="no" tabindex="-1"></iframe>
   </div>
-  <div class="oc-live-frame oc-live-frame--static rounded-lg" style="--oc-live-w: 768; --oc-live-h: 1024; flex: 0.75 1 0; min-inline-size: 10rem">
+  <div class="oc-live-frame oc-live-frame--static rounded-lg oc-live-frame--grow-0.75 min-inline-size-40" style="--oc-live-w: 768; --oc-live-h: 1024">
     <iframe src="/samples/company-1.html" title="Company 1, tablet" loading="lazy" scrolling="no" tabindex="-1"></iframe>
   </div>
 </div>
 <oc-code lang="tsx">&lt;div className="flex flex-wrap gap-1 w-full"&gt;
-  &lt;LiveFrame static width={1680} height={1050} className="rounded-lg" style={{ flex: "1.6 1 0", minInlineSize: "10rem" }} src="/samples/company-1.html" title="Company 1, wide screen" /&gt;
-  &lt;LiveFrame static width={768} height={1024} className="rounded-lg" style={{ flex: "0.75 1 0", minInlineSize: "10rem" }} src="/samples/company-1.html" title="Company 1, tablet" /&gt;
+  &lt;LiveFrame static width={1680} height={1050} className="rounded-lg flex-1.6 min-inline-size-40" src="/samples/company-1.html" title="Company 1, wide screen" /&gt;
+  &lt;LiveFrame static width={768} height={1024} className="rounded-lg flex-0.75 min-inline-size-40" src="/samples/company-1.html" title="Company 1, tablet" /&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="vue">&lt;div class="flex flex-wrap gap-1 w-full"&gt;
-  &lt;OcLiveFrame static :width="1680" :height="1050" class="rounded-lg" style="flex: 1.6 1 0; min-inline-size: 10rem" src="/samples/company-1.html" title="Company 1, wide screen" /&gt;
-  &lt;OcLiveFrame static :width="768" :height="1024" class="rounded-lg" style="flex: 0.75 1 0; min-inline-size: 10rem" src="/samples/company-1.html" title="Company 1, tablet" /&gt;
+  &lt;OcLiveFrame static :width="1680" :height="1050" class="rounded-lg flex-1.6 min-inline-size-40" src="/samples/company-1.html" title="Company 1, wide screen" /&gt;
+  &lt;OcLiveFrame static :width="768" :height="1024" class="rounded-lg flex-0.75 min-inline-size-40" src="/samples/company-1.html" title="Company 1, tablet" /&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="blade">&lt;div class="flex flex-wrap gap-1 w-full"&gt;
-    &lt;x-oc::live-frame static :width="1680" :height="1050" class="rounded-lg" style="flex: 1.6 1 0; min-inline-size: 10rem" src="/samples/company-1.html" title="Company 1, wide screen" /&gt;
-    &lt;x-oc::live-frame static :width="768" :height="1024" class="rounded-lg" style="flex: 0.75 1 0; min-inline-size: 10rem" src="/samples/company-1.html" title="Company 1, tablet" /&gt;
+    &lt;x-oc::live-frame static :width="1680" :height="1050" class="rounded-lg flex-1.6 min-inline-size-40" src="/samples/company-1.html" title="Company 1, wide screen" /&gt;
+    &lt;x-oc::live-frame static :width="768" :height="1024" class="rounded-lg flex-0.75 min-inline-size-40" src="/samples/company-1.html" title="Company 1, tablet" /&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
@@ -90,10 +90,11 @@ class ScreenSizes extends Component
 {
     public string $page = '/samples/company-1.html';
 
-    /** @var list&lt;array{width: int, height: int, title: string}&gt; */
+    /** flex-grow = width / height (1680 / 1050 = 1.6): every frame in the row gets the same height.
+     *  @var list&lt;array{width: int, height: int, grow: string, title: string}&gt; */
     public array $sizes = [
-        ['width' =&gt; 1680, 'height' =&gt; 1050, 'title' =&gt; 'Company 1, wide screen'],
-        ['width' =&gt; 768, 'height' =&gt; 1024, 'title' =&gt; 'Company 1, tablet'],
+        ['width' =&gt; 1680, 'height' =&gt; 1050, 'grow' =&gt; 'flex-1.6', 'title' =&gt; 'Company 1, wide screen'],
+        ['width' =&gt; 768, 'height' =&gt; 1024, 'grow' =&gt; 'flex-0.75', 'title' =&gt; 'Company 1, tablet'],
     ];
 
     public function render()
@@ -105,8 +106,7 @@ class ScreenSizes extends Component
 {{-- resources/views/livewire/screen-sizes.blade.php --}}
 &lt;div class="flex flex-wrap gap-1 w-full"&gt;
     @foreach ($sizes as $size)
-        {{-- flex-grow = width / height: every frame in the row gets the same height --}}
-        &lt;x-oc::live-frame static :width="$size['width']" :height="$size['height']" class="rounded-lg" style="flex: {{ $size['width'] / $size['height'] }} 1 0; min-inline-size: 10rem" :src="$page" :title="$size['title']" /&gt;
+        &lt;x-oc::live-frame static :width="$size['width']" :height="$size['height']" :class="'rounded-lg min-inline-size-40 '.$size['grow']" :src="$page" :title="$size['title']" /&gt;
     @endforeach
 &lt;/div&gt;</oc-code>
           </oc-demo>
@@ -114,28 +114,28 @@ class ScreenSizes extends Component
           <h3 class="oc-section-content__title mt-2" id="device">On a phone and a television, only to look at <span class="oc-badge-version">v0.16.0</span></h3>
           <p class="oc-section-content__desc"><code>--phone</code> and <code>--tv</code> put a dark bezel with round corners around the page; the phone is 390 x 844 and at most 17rem wide (<code>--oc-live-phone-max</code>). The <code>inert</code> attribute on the iframe makes it a preview only: no clicks, no keyboard focus, and screen readers skip it, so the figure caption names it. Try it: press <kbd>Tab</kbd> through this demo, the focus never enters the two pages.</p>
           <oc-demo title="Live frame - phone and tv, inert">
-<div class="flex flex-wrap gap-2 w-full" style="align-items: flex-end">
-  <figure class="m-0 grid gap-1" style="flex: 0 0 13rem">
+<div class="flex flex-wrap gap-2 w-full align-items-flex-end">
+  <figure class="m-0 grid gap-1 nogrow noshrink basis-13">
     <div class="oc-live-frame oc-live-frame--phone" style="--oc-live-w: 390; --oc-live-h: 844">
       <iframe src="/samples/company-1.html" title="Company 1 on a phone" loading="lazy" scrolling="no" tabindex="-1" inert aria-hidden="true"></iframe>
     </div>
     <figcaption>Phone, 390 x 844</figcaption>
   </figure>
-  <figure class="m-0 grid gap-1" style="flex: 1 1 18rem">
+  <figure class="m-0 grid gap-1 grow shrink basis-18">
     <div class="oc-live-frame oc-live-frame--tv" style="--oc-live-w: 1280; --oc-live-h: 720">
       <iframe src="/samples/company-1.html" title="Company 1 on a television" loading="lazy" scrolling="no" tabindex="-1" inert aria-hidden="true"></iframe>
     </div>
     <figcaption>Television, 1280 x 720</figcaption>
   </figure>
 </div>
-<oc-code lang="html">&lt;div class="flex flex-wrap gap-2 w-full" style="align-items: flex-end"&gt;
-  &lt;figure class="m-0 grid gap-1" style="flex: 0 0 13rem"&gt;
+<oc-code lang="html">&lt;div class="flex flex-wrap gap-2 w-full align-items-flex-end"&gt;
+  &lt;figure class="m-0 grid gap-1 nogrow noshrink basis-13"&gt;
     &lt;div class="oc-live-frame oc-live-frame--phone" style="--oc-live-w: 390; --oc-live-h: 844"&gt;
       &lt;iframe src="/samples/company-1.html" title="Company 1 on a phone" loading="lazy" scrolling="no" tabindex="-1" inert aria-hidden="true"&gt;&lt;/iframe&gt;
     &lt;/div&gt;
     &lt;figcaption&gt;Phone, 390 x 844&lt;/figcaption&gt;
   &lt;/figure&gt;
-  &lt;figure class="m-0 grid gap-1" style="flex: 1 1 18rem"&gt;
+  &lt;figure class="m-0 grid gap-1 grow shrink basis-18"&gt;
     &lt;div class="oc-live-frame oc-live-frame--tv" style="--oc-live-w: 1280; --oc-live-h: 720"&gt;
       &lt;iframe src="/samples/company-1.html" title="Company 1 on a television" loading="lazy" scrolling="no" tabindex="-1" inert aria-hidden="true"&gt;&lt;/iframe&gt;
     &lt;/div&gt;
@@ -170,12 +170,12 @@ class DevicePreview extends Component
 }
 
 {{-- resources/views/livewire/device-preview.blade.php --}}
-&lt;div class="flex flex-wrap gap-2 w-full" style="align-items: flex-end"&gt;
-    &lt;figure class="m-0 grid gap-1" style="flex: 0 0 13rem"&gt;
+&lt;div class="flex flex-wrap gap-2 w-full align-items-flex-end"&gt;
+    &lt;figure class="m-0 grid gap-1 nogrow noshrink basis-13"&gt;
         &lt;x-oc::live-frame device="phone" inert :src="$page" title="Company 1 on a phone" /&gt;
         &lt;figcaption&gt;Phone, 390 x 844&lt;/figcaption&gt;
     &lt;/figure&gt;
-    &lt;figure class="m-0 grid gap-1" style="flex: 1 1 18rem"&gt;
+    &lt;figure class="m-0 grid gap-1 grow shrink basis-18"&gt;
         &lt;x-oc::live-frame device="tv" inert :src="$page" title="Company 1 on a television" /&gt;
         &lt;figcaption&gt;Television, 1280 x 720&lt;/figcaption&gt;
     &lt;/figure&gt;
@@ -185,13 +185,13 @@ class DevicePreview extends Component
           <h3 class="oc-section-content__title mt-2" id="laptop">On a laptop <span class="oc-badge-version">v0.16.1</span></h3>
           <p class="oc-section-content__desc"><code>--laptop</code> puts a thin bezel around the page and a base under it, a little wider than the screen, with the notch to open the lid. The page is 1440 x 900 by default in the wrappers. The frame leaves room for the base on both sides and below, so it never sticks out of its column; drag the preview to phone width to check. Colors: <code>--oc-live-bezel</code> and <code>--oc-live-base</code>.</p>
           <oc-demo title="Live frame - laptop">
-<figure class="m-0 grid gap-1 w-full" style="max-inline-size: 40rem; margin-inline: auto">
+<figure class="m-0 grid gap-1 w-full m-inline-auto max-inline-size-160">
   <div class="oc-live-frame oc-live-frame--laptop" style="--oc-live-w: 1440; --oc-live-h: 900">
     <iframe src="/samples/company-1.html" title="Company 1 on a laptop" loading="lazy" scrolling="no" tabindex="-1" inert aria-hidden="true"></iframe>
   </div>
   <figcaption class="text-center">Laptop, 1440 x 900</figcaption>
 </figure>
-<oc-code lang="html">&lt;figure class="m-0 grid gap-1 w-full" style="max-inline-size: 40rem; margin-inline: auto"&gt;
+<oc-code lang="html">&lt;figure class="m-0 grid gap-1 w-full m-inline-auto max-inline-size-160"&gt;
   &lt;div class="oc-live-frame oc-live-frame--laptop" style="--oc-live-w: 1440; --oc-live-h: 900"&gt;
     &lt;iframe src="/samples/company-1.html" title="Company 1 on a laptop" loading="lazy" scrolling="no" tabindex="-1" inert aria-hidden="true"&gt;&lt;/iframe&gt;
   &lt;/div&gt;
@@ -217,7 +217,7 @@ class LaptopPreview extends Component
 }
 
 {{-- resources/views/livewire/laptop-preview.blade.php --}}
-&lt;figure class="m-0 grid gap-1 w-full" style="max-inline-size: 40rem; margin-inline: auto"&gt;
+&lt;figure class="m-0 grid gap-1 w-full m-inline-auto max-inline-size-160"&gt;
     &lt;x-oc::live-frame device="laptop" inert :src="$page" title="Company 1 on a laptop" /&gt;
     &lt;figcaption class="text-center"&gt;Laptop, 1440 x 900&lt;/figcaption&gt;
 &lt;/figure&gt;</oc-code>

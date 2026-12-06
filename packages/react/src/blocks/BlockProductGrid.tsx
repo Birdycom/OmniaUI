@@ -36,7 +36,7 @@ export const BlockProductGrid = forwardRef<HTMLElement, BlockProductGridProps>(f
       <div className="oc-container">
         {eyebrow != null && <p className="oc-eyebrow">{eyebrow}</p>}
         <h2 className="oc-display oc-display--md">{title}</h2>
-        <div className="oc-card-grid">
+        <div className="oc-card-grid oc-card-grid--subgrid">
           {products.map((p, i) => (
             <a className={cx("oc-product-card", p.accent && `oc-accent--${p.accent}`)} href={p.href} key={i}>
               <div className="oc-product-card__top">

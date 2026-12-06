@@ -12,10 +12,10 @@
   --oc-liquid-blur: 2px;
 }
 :is(.oc-glass, .oc-glass-bar).oc-glass--frost {
-  --oc-glass-sheet: light-dark(oklch(100% 0 0deg / 0.42), oklch(from var(--oc-background) l c h / 0.5));
+  --oc-glass-sheet: light-dark(oklch(100% 0 0deg / 0.7), oklch(from var(--oc-background) l c h / 0.75));
   --oc-glass-blur: 24px;
   --oc-glass-lens-blur: 12px;
-  --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.38), oklch(100% 0 0deg / 0.12));
+  --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.72), oklch(18% 0.02 260deg / 0.72));
   --oc-liquid-blur: 18px;
 }
 /* Frosted glass has a fine grain (5 % grey noise) over the tint; clear glass has none. */
@@ -41,6 +41,8 @@
 }
 
 /* Light content: white icons and labels for glass over a dark or very colourful backdrop. */
+/* The bar itself takes a dark tint then: white labels on a white tint did not read (1.8:1). */
+.oc-glass-bar.oc-glass-bar--light { --oc-liquid-tint: oklch(18% 0.02 260deg / 0.5); }
 .oc-glass-bar.oc-glass-bar--light .oc-glass-bar__item {
   color: oklch(100% 0 0deg / 0.92);
   text-shadow: 0 1px 2px oklch(0% 0 0deg / 0.25);
@@ -80,3 +82,7 @@
     linear-gradient(light-dark(var(--color-deepskyblue-60), var(--color-midnightblue-60)), light-dark(var(--color-lightskyblue-20), var(--color-darkslateblue-50)) 75%);
   animation: none;
 }
+
+/* 0.18.0 modifiers, round 3. */
+/* Stage with the large radius (a stage that holds a sheet or a dialog); doubled so it also wins after --landscape. */
+.oc-glass-stage--rounded.oc-glass-stage--rounded { border-radius: var(--oc-radius-lg, 0.75rem); }

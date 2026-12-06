@@ -133,6 +133,39 @@ img.oc-combobox-option-image {
 }
 .oc-combobox-list--portal[data-open=""] { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0s; }
 .oc-combobox-list--portal[data-open="false"] { visibility: hidden; opacity: 0; }
+/* 0.18.0: where the browser has popovers the list stays inside .oc-combobox as popover="manual" and is shown in the top
+   layer: above a modal dialog (whose outside is inert) and not cut off or moved by a transformed sheet or drawer. Undo the
+   UA popover box (centred with margin: auto, inset: 0, Canvas colours); top/left/width come from the script or wrapper. */
+.oc-combobox-list.oc-combobox-list--portal[popover] {
+  margin: 0;
+  inset: auto;
+  overflow-x: hidden;
+}
+/* 0.18.0: the place as data, measured by the script or wrapper (--oc-portal-top / -left / -width); after the inset: auto
+   above so it wins. A plain inline top / left / width keeps working. */
+.oc-combobox-list.oc-combobox-list--portal,
+.oc-combobox-list.oc-combobox-list--portal[popover] { top: var(--oc-portal-top, auto); left: var(--oc-portal-left, auto); width: var(--oc-portal-width, auto); }
+
+/* 0.18.0: CSS anchor positioning. Where the browser has the whole set (anchor-scope, position-area,
+   position-try-fallbacks, anchor-size; the script tests the same list) CSS places the top-layer list: under the field,
+   at least 12rem wide, at most the viewport minus 16px, flipped to the other side or above when there is no room. It
+   follows the field while a sheet slides in or the page scrolls, without a script; the script then sets no style on the
+   list. Each .oc-combobox scopes the anchor name, so many comboboxes on one page each anchor to their own field. Older
+   browsers keep the measured place above. */
+@supports (anchor-scope: --a) and (position-area: block-end) and (position-try-fallbacks: flip-block) and (width: anchor-size(width)) {
+  .oc-combobox { anchor-scope: --oc-combobox; }
+  .oc-combobox .oc-combobox-input { anchor-name: --oc-combobox; }
+  .oc-combobox-list.oc-combobox-list--portal[popover] {
+    position-anchor: --oc-combobox;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+    inset: auto;
+    margin: 0;
+    margin-block-start: 4px;
+    inline-size: max(anchor-size(width), 12rem);
+    max-inline-size: calc(100vw - 16px);
+  }
+}
 
 /* Ghost trigger (0.17.2, .oc-combobox--ghost): for a header bar. No border, no shadow, no margin; muted text that gets
    fuller on hover and focus, with a light background (tinted with the module colour when there is one). The focus ring
@@ -218,6 +251,48 @@ img.oc-combobox-option-image {
 }
 .oc-combobox.oc-combobox--icon-only:is(:hover, :focus-within) > .oc-combobox-icon { color: var(--oc-foreground); }
 .oc-combobox--icon-only > .oc-combobox-icon > :is(svg, iconify-icon, img) { inline-size: 1.125rem; block-size: 1.125rem; }
+/* 0.18.0: while you type in an icon-only trigger (data-typing, set by combobox.js and the wrappers), the field opens
+   towards the start over its neighbours (no layout shift) and shows the query and the caret; it closes again when you
+   choose or leave the field. */
+.oc-combobox.oc-combobox--icon-only[data-typing] { position: relative; min-block-size: 2.25rem; }
+.oc-combobox.oc-combobox--icon-only[data-typing] > .oc-combobox-input,
+.oc-combobox.oc-combobox--icon-only[data-typing]:has(> .oc-combobox-icon:not(:empty)) > .oc-combobox-input {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: 2;
+  inline-size: 12rem;
+  max-inline-size: calc(100vw - 2rem);
+  padding-inline: 0.625rem;
+  color: var(--oc-foreground);
+  caret-color: auto;
+  text-overflow: ellipsis;
+  background: var(--oc-background);
+}
+.oc-combobox.oc-combobox--icon-only[data-typing] > .oc-combobox-icon { visibility: hidden; }
+/* 0.18.0: the open field stays on screen. Anchored to its trigger it opens towards the start and flips towards the end
+   when the start has no room (a language code near the left edge of a phone, long input or not). Browsers without
+   anchor-scope get [data-typing-end] from combobox.js and the wrappers instead (same flip, measured once). */
+.oc-combobox.oc-combobox--icon-only[data-typing][data-typing-end] > .oc-combobox-input,
+.oc-combobox.oc-combobox--icon-only[data-typing][data-typing-end]:has(> .oc-combobox-icon:not(:empty)) > .oc-combobox-input {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+}
+@supports (anchor-scope: all) and (position-try-fallbacks: flip-inline) {
+  .oc-combobox.oc-combobox--icon-only[data-typing] { anchor-name: --oc-combobox-typing; anchor-scope: --oc-combobox-typing; }
+  .oc-combobox.oc-combobox--icon-only[data-typing] > .oc-combobox-input,
+  .oc-combobox.oc-combobox--icon-only[data-typing]:has(> .oc-combobox-icon:not(:empty)) > .oc-combobox-input,
+  .oc-combobox.oc-combobox--icon-only[data-typing][data-typing-end] > .oc-combobox-input,
+  .oc-combobox.oc-combobox--icon-only[data-typing][data-typing-end]:has(> .oc-combobox-icon:not(:empty)) > .oc-combobox-input {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    position-anchor: --oc-combobox-typing;
+    position-area: center span-inline-start;
+    position-try-fallbacks: flip-inline;
+    max-inline-size: calc(100vw - 1rem);
+  }
+}
 .oc-combobox-code {
   font-size: 0.75rem;
   font-weight: 600;

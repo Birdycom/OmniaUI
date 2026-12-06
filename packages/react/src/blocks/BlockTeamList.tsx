@@ -25,7 +25,7 @@ export interface BlockTeamListProps extends HTMLAttributes<HTMLDivElement> {
 
 /** `.oc-block-team`: member rows with avatar, role badge and a row action menu. */
 export const BlockTeamList = forwardRef<HTMLDivElement, BlockTeamListProps>(function BlockTeamList(
-  { members, className, ...rest },
+  { members = [], className, ...rest },
   ref,
 ) {
   return (

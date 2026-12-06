@@ -1,43 +1,40 @@
-{{-- File: resources/views/components/message-thread.blade.php | Map: props + demo -> section (header: back slot, heading, people, badge, menu)
+{{-- File: resources/views/components/message-thread.blade.php | Map: props -> section (header: back slot, heading, people, badge, menu)
      -> scroll (<x-oc::message.list>) -> footer (composer slot / form / note) -> busy overlay -> one-time script
      OmniaUI message thread. Props: id (required), title, project (bold part of the meta line), meta, participants (array of
      ['initials' => …, 'name' => ?]), status (['label' => …, 'variant' => ?]; empty array hides it), menu (array of ['label' => …,
      'destructive' => ?] or ['separator' => true]; empty array hides it), messages (items of <x-oc::message.list>), scrollLabel, live,
      busy, busyTitle (empty = no overlay), busyText, note (text instead of a composer), action, method (post adds @csrf), placeholder,
      composerLabel, inline, tools (attach, emoji), hint, plain. Slots: default (replaces the messages), back, composer.
+     0.18.0: no demo content without props: no messages, title, meta, participants, status or menu (the section is then labelled
+     "Conversation" and the header is left out when it would be empty); the composer, busy and hint texts stay.
      The script appends a typed message as an outgoing bubble and sends with Ctrl/Cmd + Enter (skipped when the submit event was
      already handled with preventDefault, and inside the chat-inbox block, which has its own script). --}}
 @props([
-    'id', 'title' => 'Kitchen worktop: which finish?', 'project' => 'Project 1', 'meta' => 'Customer 1 → Customer 6 · 14 Oct 2026',
-    'participants' => [['initials' => 'C1', 'name' => 'Customer 1'], ['initials' => 'C6', 'name' => 'Customer 6']],
-    'status' => ['label' => 'Urgent', 'variant' => 'destructive'],
-    'menu' => [['label' => 'Mark as unread'], ['label' => 'Move to archive'], ['separator' => true], ['label' => 'Delete conversation', 'destructive' => true]],
-    'messages' => [
-        ['divider' => 'Tuesday 14 October'],
-        ['sender' => 'Customer 1', 'avatar' => 'C1', 'time' => '09:12', 'datetime' => '2026-10-14T09:12', 'text' => 'The supplier dropped off two worktop samples at the workshop. Photo attached.',
-            'attachments' => [['kind' => 'image', 'href' => '#samples.jpg', 'alt' => 'Two worktop samples on the workbench', 'art' => 6, 'caption' => 'samples.jpg · 2.1 MB']]],
-        ['sender' => 'Customer 1', 'avatar' => 'C1', 'time' => '09:13', 'datetime' => '2026-10-14T09:13', 'continued' => true,
-            'html' => '<p>Which one should we order: <strong>Calacatta matt</strong> or <strong>Nero Marquina polished</strong>? The cutting slot is Friday.</p>'],
-        ['direction' => 'out', 'avatar' => 'C6', 'time' => '09:20', 'datetime' => '2026-10-14T09:20', 'status' => 'read', 'text' => "Calacatta matt, 20 mm. I'll send the updated quote to the client today.",
-            'attachments' => [['name' => 'Quote kitchen Project 1 v2.pdf', 'size' => '1.2 MB', 'href' => '#quote.pdf']], 'actions' => [['name' => 'delete', 'label' => 'Delete this message', 'destructive' => true]]],
-        ['divider' => 'Today'],
-        ['sender' => 'Customer 1', 'avatar' => 'C1', 'time' => '10:02', 'datetime' => '2026-10-24T10:02', 'text' => 'Client signed. Can you confirm the edge profile before 16:00?'],
-    ],
+    'id', 'title' => null, 'project' => null, 'meta' => null, 'participants' => [], 'status' => [], 'menu' => [], 'messages' => [],
     'scrollLabel' => 'Messages', 'live' => true, 'busy' => false, 'busyTitle' => 'Sending message…', 'busyText' => 'Please wait, do not close this conversation.',
     'note' => null, 'action' => '#', 'method' => null, 'placeholder' => 'Type your reply…', 'composerLabel' => 'Reply', 'inline' => false,
     'tools' => ['attach', 'emoji'], 'hint' => 'Ctrl + Enter to send', 'plain' => false,
 ])
-<section {{ $attributes->class(['oc-message-thread', 'oc-message-thread--plain' => $plain])->merge(['aria-labelledby' => $id.'-title', 'aria-busy' => $busy ? 'true' : null]) }}>
+@php
+    $ocHasTitle = isset($title) && trim((string) $title) !== '';
+    $ocHasBack = isset($back) && trim((string) $back) !== '';
+@endphp
+<section {{ $attributes->class(['oc-message-thread', 'oc-message-thread--plain' => $plain])->merge(['aria-labelledby' => $ocHasTitle ? $id.'-title' : null, 'aria-label' => $ocHasTitle ? null : 'Conversation', 'aria-busy' => $busy ? 'true' : null]) }}>
+    @if ($ocHasBack || $ocHasTitle || $project || $meta || $participants || $status || $menu)
     <header class="oc-message-thread__header">
         {{ $back ?? '' }}
+        @if ($ocHasTitle || $project || $meta)
         <div class="oc-message-thread__heading">
-            <h3 class="oc-message-thread__title" id="{{ $id }}-title">{{ $title }}</h3>
+            @if ($ocHasTitle)
+                <h3 class="oc-message-thread__title" id="{{ $id }}-title">{{ $title }}</h3>
+            @endif
             @if ($project || $meta)
                 <p class="oc-message-thread__meta">@if ($project)<strong>{{ $project }}</strong>@endif{{ $project && $meta ? ' · ' : '' }}{{ $meta }}</p>
             @endif
         </div>
+        @endif
         @if ($participants)
-            <div class="oc-avatar-group oc-message-thread__people" aria-label="{{ count($participants) }} participants">@foreach ($participants as $p)<span class="oc-avatar"{!! empty($p['name']) ? '' : ' title="'.e($p['name']).'"' !!}>{{ $p['initials'] }}</span>@endforeach</div>
+            <div class="oc-avatar-group oc-message-thread__people" aria-label="{{ count($participants) }} participants">@foreach ($participants as $p)<span class="oc-avatar oc-tooltip"{!! empty($p['name']) ? '' : ' data-tooltip="'.e($p['name']).'"' !!}>{{ $p['initials'] }}</span>@endforeach</div>
         @endif
         @if ($status || $menu)
             <div class="oc-message-thread__actions">
@@ -59,6 +56,7 @@
             </div>
         @endif
     </header>
+    @endif
     <div class="oc-message-thread__scroll" tabindex="0" role="log" aria-label="{{ $scrollLabel }}"{!! $live ? ' aria-live="polite"' : '' !!}>
         @if ($slot->isEmpty())
             <x-oc::message.list :items="$messages" :log="false" />

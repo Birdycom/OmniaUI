@@ -15,17 +15,21 @@
        .oc-block-authmin: Minimal centered column without a card
        .oc-separator-text: Divider with centered text (separator component)
        .oc-otp: Code input drawn as cells (component); set --oc-otp-length and maxlength
-     Blade: <x-oc::block.otp-02> - attributes merge onto the root element.
-     Blade slots (each falls back to the snippet content when empty): panel, title, text, fields, footer, default.
-     The default slot replaces the whole content; each named slot replaces one region (a plain string works too).
-     Props (0.17.0, optional): form (array of attributes merged onto the <form>, e.g. ['wire:submit' => 'login']; it can override action / method; with it a non-GET form gets @csrf); heading-level (1 default; 2 renders the title as an h2 with the same look).
+     Blade: <x-oc::block.otp-02> - attributes merge onto the root element. Written by hand (MANUAL in tools/build-blocks.mjs).
+     Blade slots (a plain string works too): panel, title, text, fields, footer, default.
+     The default slot replaces the whole content; each named slot replaces one region. Without them the block shows only the
+       generic texts (title, labels, button): no demo content.
+     Props (0.18.0, optional): fullPage (fills the viewport without the frame), noValidate (novalidate on the form), the field
+       labels and placeholders, showLabel / hideLabel / toggleLabel (password button); footer, legal, links and quotes only
+       when you pass them (no demo content).
+     Props (0.17.0, optional): form (array of attributes merged onto the <form>, e.g. ['wire:submit' => 'login']; it can override action / method; a non-GET form gets @csrf (0.18.0: also without form)); heading-level (1 default; 2 renders the title as an h2 with the same look).
 --}}
-@props(['form' => null, 'headingLevel' => 1, 'panel' => null, 'title' => null, 'text' => null, 'fields' => null, 'footer' => null])
+@props(['form' => null, 'headingLevel' => 1, 'panel' => null, 'title' => null, 'text' => null, 'fields' => null, 'footer' => null, 'fullPage' => false, 'noValidate' => false, 'codeLabel' => 'Verification code', 'description' => null, 'logo' => null, 'logoHref' => null, 'quote' => null, 'quoteAuthor' => null])
 @php
-    $ocForm = (new \Illuminate\View\ComponentAttributeBag(is_array($form) ? $form : []))->merge(['class' => 'oc-block-authcard oc-block-authcard--flat', 'action' => '#', 'method' => 'post']);
+    $ocForm = (new \Illuminate\View\ComponentAttributeBag(is_array($form) ? $form : []))->merge(['class' => 'oc-block-authcard oc-block-authcard--flat', 'action' => '#', 'method' => 'post'] + ($noValidate ? ['novalidate' => true] : []));
     $ocHeading = (int) $headingLevel === 2 ? 'h2' : 'h1';
 @endphp
-<div {{ $attributes->merge(['class' => 'oc-block-authduo']) }}>
+<div {{ $attributes->merge(['class' => 'oc-block-authduo'.($fullPage ? ' oc-block-authduo--full' : '')]) }}>
     @if (! $slot->isEmpty())
         {{ $slot }}
     @else
@@ -34,16 +38,13 @@
         {{ $panel }}
     @else
     <aside class="oc-block-authduo-panel oc-block-authduo-panel--muted">
-      <a class="oc-block-authduo-logo" href="#"><svg data-icon="mdi:layers-outline" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 18.54l7.37-5.74L21 14.07l-9 7l-9-7l1.62-1.26zM12 16L3 9l9-7l9 7zm0-11.47L6.26 9L12 13.47L17.74 9z"/></svg> Company 1</a>
-      <blockquote class="oc-block-authduo-quote">
-        <p>&ldquo;Two-step verification keeps our client data where it belongs.&rdquo;</p>
-        <footer>Security team</footer>
-      </blockquote>
+      @if ($logo || $logoHref)<a class="oc-block-authduo-logo" href="{{ $logoHref ?? '/' }}"><svg data-icon="mdi:layers-outline" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 18.54l7.37-5.74L21 14.07l-9 7l-9-7l1.62-1.26zM12 16L3 9l9-7l9 7zm0-11.47L6.26 9L12 13.47L17.74 9z"/></svg> {{ $logo }}</a>@endif
+      @if ($quote)<blockquote class="oc-block-authduo-quote"><p>{{ $quote }}</p>@if ($quoteAuthor)<footer>{{ $quoteAuthor }}</footer>@endif</blockquote>@endif
     </aside>
     @endif
     <div class="oc-block-authduo-form">
       <form {{ $ocForm }}>
-          @if (is_array($form) && strtolower((string) $ocForm->get('method', 'get')) !== 'get') @csrf @endif
+          @if (strtolower((string) $ocForm->get('method', 'get')) !== 'get') @csrf @endif
         <div class="oc-block-authcard-head">
           <{{ $ocHeading }} class="oc-block-authcard-title">
               @if (isset($title) && trim((string) $title) !== '')
@@ -65,20 +66,16 @@
                 {{ $fields }}
             @else
           <div class="oc-field">
-            <label class="oc-field-label" for="oc-otp02-code">Verification code</label>
+            <label class="oc-field-label" for="oc-otp02-code">{{ $codeLabel }}</label>
             <input class="oc-otp" id="oc-otp02-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6" value="482">
-            <p class="oc-field-description">Enter the 6-digit code we sent to your authenticator app.</p>
+            @if ($description)<p class="oc-field-description">{{ $description }}</p>@endif
           </div>
           <button class="oc-btn oc-block-authcard-submit" type="submit">Verify</button>
             @endif
         </div>
-        <p class="oc-block-authcard-foot">
-            @if (isset($footer) && trim((string) $footer) !== '')
-                {{ $footer }}
-            @else
-            Lost your device? <a href="#">Use a recovery code</a>
-            @endif
-        </p>
+        @if (isset($footer) && trim((string) $footer) !== '')
+            <p class="oc-block-authcard-foot">{{ $footer }}</p>
+        @endif
       </form>
     </div>
   </div>

@@ -21,11 +21,13 @@ export const Rating = forwardRef<HTMLSpanElement, RatingProps>(function Rating(
   ref,
 ) {
   const score = Math.max(0, Math.min(max, value));
+  // 0.18.0: 3 to 10 stars is a class (.oc-rating--max-7); another number stays data (--oc-rating-max).
+  const maxClass = max !== 5 && Number.isInteger(max) && max >= 3 && max <= 10;
   return (
     <span
       ref={ref}
-      className={cx("oc-rating", size !== "md" && `oc-rating--${size}`, className)}
-      style={{ ...style, ["--oc-rating" as string]: String(score), ...(max !== 5 ? { ["--oc-rating-max" as string]: String(max) } : {}) } as CSSProperties}
+      className={cx("oc-rating", size !== "md" && `oc-rating--${size}`, maxClass && `oc-rating--max-${max}`, className)}
+      style={{ ...style, ["--oc-rating" as string]: String(score), ...(max !== 5 && !maxClass ? { ["--oc-rating-max" as string]: String(max) } : {}) } as CSSProperties}
       role="img"
       aria-label={label ?? `${score} out of ${max}`}
       {...rest}

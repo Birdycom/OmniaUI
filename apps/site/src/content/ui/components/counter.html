@@ -52,33 +52,33 @@ class Counter extends Component
           <p class="oc-section-content__desc"><code>--oc-counter-prefix</code> and <code>--oc-counter-suffix</code> add text around the number (as CSS strings); <code>--oc-counter-from</code> and <code>--oc-counter-duration</code> change the start and the speed.</p>
           <oc-demo title="Counter - prefix and suffix">
 <div class="oc-eg">
-  <div class="oc-eg__panels" style="--eg-min: 15rem">
+  <div class="oc-eg__panels oc-eg__panels--min-15">
     <div class="oc-eg__panel">
       <code class="oc-eg__name">--oc-counter-suffix: '%'</code>
       <div class="oc-eg__note">Text after the number, as a CSS string.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="background:var(--oc-card);display:flex;align-items:center;justify-content:center;padding:1rem;--eg-h:6rem">
+      <div class="oc-eg__stage oc-eg__stage--plain p-1 flex justify-center align-items-center oc-eg__stage--card oc-eg__stage--h-6">
         <strong class="oc-counter font-2" style="--oc-counter-to: 98; --oc-counter-suffix: '%'"></strong>
       </div>
     </div>
     <div class="oc-eg__panel">
       <code class="oc-eg__name">--oc-counter-prefix: '€ '</code>
       <div class="oc-eg__note">Text before the number: a currency sign.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="background:var(--oc-card);display:flex;align-items:center;justify-content:center;padding:1rem;--eg-h:6rem">
+      <div class="oc-eg__stage oc-eg__stage--plain p-1 flex justify-center align-items-center oc-eg__stage--card oc-eg__stage--h-6">
         <strong class="oc-counter font-2" style="--oc-counter-to: 4800; --oc-counter-prefix: '€ '"></strong>
       </div>
     </div>
     <div class="oc-eg__panel">
       <code class="oc-eg__name">--oc-counter-from: 10</code>
       <div class="oc-eg__note">Counts down from 10 to 0, over 3 seconds (<code>--oc-counter-duration</code>).</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="background:var(--oc-card);display:flex;align-items:center;justify-content:center;padding:1rem;--eg-h:6rem">
-        <strong class="oc-counter font-2" style="--oc-counter-from: 10; --oc-counter-to: 0; --oc-counter-duration: 3s"></strong>
+      <div class="oc-eg__stage oc-eg__stage--plain p-1 flex justify-center align-items-center oc-eg__stage--card oc-eg__stage--h-6">
+        <strong class="oc-counter font-2 oc-counter--duration-3" style="--oc-counter-from: 10; --oc-counter-to: 0"></strong>
       </div>
     </div>
   </div>
 </div>
 <oc-code lang="html">&lt;strong class="oc-counter font-2" style="--oc-counter-to: 98; --oc-counter-suffix: '%'"&gt;&lt;/strong&gt;
 &lt;strong class="oc-counter font-2" style="--oc-counter-to: 4800; --oc-counter-prefix: '€ '"&gt;&lt;/strong&gt;
-&lt;strong class="oc-counter font-2" style="--oc-counter-from: 10; --oc-counter-to: 0; --oc-counter-duration: 3s"&gt;&lt;/strong&gt;</oc-code>
+&lt;strong class="oc-counter font-2 oc-counter--duration-3" style="--oc-counter-from: 10; --oc-counter-to: 0"&gt;&lt;/strong&gt;</oc-code>
 <oc-code lang="tsx">import type { CSSProperties } from "react";
 import { Counter } from "@birdycom/omniaui-react";
 
@@ -88,7 +88,7 @@ export function Example() {
       &lt;Counter to={98} suffix="%" onView={false} className="font-2" /&gt;
       {/* no prefix prop: set the custom property yourself */}
       &lt;Counter to={4800} onView={false} className="font-2" style={{ "--oc-counter-prefix": "'€ '" } as CSSProperties} /&gt;
-      &lt;Counter to={0} onView={false} className="font-2" style={{ "--oc-counter-from": 10, "--oc-counter-duration": "3s" } as CSSProperties} /&gt;
+      &lt;Counter to={0} onView={false} className="font-2 oc-counter--duration-3" style={{ "--oc-counter-from": 10 } as CSSProperties} /&gt;
     &lt;/&gt;
   );
 }</oc-code>
@@ -100,12 +100,12 @@ import { OcCounter } from "@birdycom/omniaui-vue";
   &lt;OcCounter :to="98" suffix="%" :on-view="false" class="font-2" /&gt;
   &lt;!-- no prefix prop: set the custom property yourself --&gt;
   &lt;OcCounter :to="4800" :on-view="false" class="font-2" style="--oc-counter-prefix: '€ '" /&gt;
-  &lt;OcCounter :to="0" :on-view="false" class="font-2" style="--oc-counter-from: 10; --oc-counter-duration: 3s" /&gt;
+  &lt;OcCounter :to="0" :on-view="false" class="font-2 oc-counter--duration-3" style="--oc-counter-from: 10" /&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::counter :to="98" suffix="%" :on-view="false" class="font-2" /&gt;
 {{-- no prefix prop: set the custom property yourself --}}
 &lt;x-oc::counter :to="4800" :on-view="false" class="font-2" style="--oc-counter-prefix: '€ '" /&gt;
-&lt;x-oc::counter :to="0" :on-view="false" class="font-2" style="--oc-counter-from: 10; --oc-counter-duration: 3s" /&gt;</oc-code>
+&lt;x-oc::counter :to="0" :on-view="false" class="font-2 oc-counter--duration-3" style="--oc-counter-from: 10" /&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
 namespace App\Livewire;
@@ -125,7 +125,7 @@ class CounterPrefixAndSuffix extends Component
     &lt;x-oc::counter :to="98" suffix="%" :on-view="false" class="font-2" /&gt;
     {{-- no prefix prop: set the custom property yourself --}}
     &lt;x-oc::counter :to="4800" :on-view="false" class="font-2" style="--oc-counter-prefix: '€ '" /&gt;
-    &lt;x-oc::counter :to="0" :on-view="false" class="font-2" style="--oc-counter-from: 10; --oc-counter-duration: 3s" /&gt;
+    &lt;x-oc::counter :to="0" :on-view="false" class="font-2 oc-counter--duration-3" style="--oc-counter-from: 10" /&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
 

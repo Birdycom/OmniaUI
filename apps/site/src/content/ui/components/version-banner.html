@@ -12,9 +12,9 @@
         <p class="oc-section-header__desc">Plain HTML and CSS; each example shows its markup in the HTML tab.</p></div>
         <div class="oc-section-content"><h3 class="oc-section-content__title">In the app header <span class="oc-badge-version">v0.17.0</span></h3><p class="oc-section-content__desc">Place it at the end of the header or breadcrumb row. Below 40rem the long text is replaced by the short one. It has <code>role="status"</code>, so screen readers announce it when it appears. Snippet: <code>packages/ui/snippets/version-banner.html</code>.</p>
           <oc-demo title="Version banner">
-<div style="display:flex;align-items:center;gap:1rem;width:100%;padding:.5rem .75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius)">
+<div class="round-theme border border-solid border-border gap-1 pv-0.5 ph-0.7 flex w-full align-items-center">
   <strong>Projects</strong>
-  <span style="margin-inline-start:auto"></span>
+  <span class="m-inline-start-auto"></span>
   <div class="oc-version-banner" role="status">
     <span class="oc-version-banner-dot" aria-hidden="true"></span>
     <span class="oc-version-banner-text">New version (v0.6.0) available - reload the page</span>
@@ -26,9 +26,9 @@
 
 export function Example() {
   return (
-    &lt;div style={{ display: "flex", alignItems: "center", gap: "1rem", width: "100%", padding: ".5rem .75rem", border: "1px solid var(--oc-border)", borderRadius: "var(--oc-radius)" }}&gt;
+    &lt;div className="round-theme border border-solid border-border gap-1 pv-0.5 ph-0.7 flex w-full align-items-center"&gt;
       &lt;strong&gt;Projects&lt;/strong&gt;
-      &lt;span style={{ marginInlineStart: "auto" }} /&gt;
+      &lt;span className="m-inline-start-auto" /&gt;
       {/* renders nothing while version is empty: set it when your build check finds a new one */}
       &lt;VersionBanner version="v0.6.0" /&gt;
     &lt;/div&gt;
@@ -39,16 +39,16 @@ import { OcVersionBanner } from "@birdycom/omniaui-vue";
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style="display:flex;align-items:center;gap:1rem;width:100%;padding:.5rem .75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius)"&gt;
+  &lt;div class="round-theme border border-solid border-border gap-1 pv-0.5 ph-0.7 flex w-full align-items-center"&gt;
     &lt;strong&gt;Projects&lt;/strong&gt;
-    &lt;span style="margin-inline-start:auto"&gt;&lt;/span&gt;
+    &lt;span class="m-inline-start-auto"&gt;&lt;/span&gt;
     &lt;!-- renders nothing while version is empty: set it when your build check finds a new one --&gt;
     &lt;OcVersionBanner version="v0.6.0" /&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;div style="display:flex;align-items:center;gap:1rem;width:100%;padding:.5rem .75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius)"&gt;
+<oc-code lang="blade">&lt;div class="round-theme border border-solid border-border gap-1 pv-0.5 ph-0.7 flex w-full align-items-center"&gt;
     &lt;strong&gt;Projects&lt;/strong&gt;
-    &lt;span style="margin-inline-start:auto"&gt;&lt;/span&gt;
+    &lt;span class="m-inline-start-auto"&gt;&lt;/span&gt;
     &lt;x-oc::version-banner version="v0.6.0" /&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
@@ -67,9 +67,9 @@ class VersionBanner extends Component
 
 {{-- resources/views/livewire/version-banner.blade.php --}}
 &lt;div&gt;
-    &lt;div style="display:flex;align-items:center;gap:1rem;width:100%;padding:.5rem .75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius)"&gt;
+    &lt;div class="round-theme border border-solid border-border gap-1 pv-0.5 ph-0.7 flex w-full align-items-center"&gt;
         &lt;strong&gt;Projects&lt;/strong&gt;
-        &lt;span style="margin-inline-start:auto"&gt;&lt;/span&gt;
+        &lt;span class="m-inline-start-auto"&gt;&lt;/span&gt;
         &lt;x-oc::version-banner version="v0.6.0" /&gt;
     &lt;/div&gt;
 &lt;/div&gt;</oc-code>
@@ -79,25 +79,33 @@ class VersionBanner extends Component
           <p class="desc">Default is the warning tone. <code>--info</code> uses the primary color, <code>--success</code> the success color. <code>--floating</code> pins the chip to the bottom end of the window instead.</p>
           <oc-demo title="Tones">
 <div class="oc-eg">
-  <div class="oc-eg__panels" style="--eg-min: 18rem">
+  <div class="oc-eg__panels oc-eg__panels--min-18">
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-version-banner--info</code>
       <div class="oc-eg__note">Primary color: a new version is ready to install.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap;padding:1rem">
+      <div class="oc-eg__stage oc-eg__stage--plain p-1 gap-0.7 flex flex-wrap justify-center align-items-center">
         <div class="oc-version-banner oc-version-banner--info" role="status"><span class="oc-version-banner-dot" aria-hidden="true"></span><span class="oc-version-banner-text">Update ready</span><button class="oc-version-banner-action" type="button">Install</button></div>
       </div>
     </div>
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-version-banner--success</code>
       <div class="oc-eg__note">Success color: the update is done; link to what changed.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap;padding:1rem">
+      <div class="oc-eg__stage oc-eg__stage--plain p-1 gap-0.7 flex flex-wrap justify-center align-items-center">
         <div class="oc-version-banner oc-version-banner--success" role="status"><span class="oc-version-banner-dot" aria-hidden="true"></span><span class="oc-version-banner-text">Updated to v0.6.0</span><button class="oc-version-banner-action" type="button">What's new</button></div>
       </div>
     </div>
   </div>
 </div>
-<oc-code lang="html">&lt;div class="oc-version-banner oc-version-banner--info" role="status"&gt;&lt;span class="oc-version-banner-dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="oc-version-banner-text"&gt;Update ready&lt;/span&gt;&lt;button class="oc-version-banner-action" type="button"&gt;Install&lt;/button&gt;&lt;/div&gt;
-&lt;div class="oc-version-banner oc-version-banner--success" role="status"&gt;&lt;span class="oc-version-banner-dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="oc-version-banner-text"&gt;Updated to v0.6.0&lt;/span&gt;&lt;a class="oc-version-banner-action" href="/changelog"&gt;What's new&lt;/a&gt;&lt;/div&gt;</oc-code>
+<oc-code lang="html">&lt;div class="oc-version-banner oc-version-banner--info" role="status"&gt;
+  &lt;span class="oc-version-banner-dot" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="oc-version-banner-text"&gt;Update ready&lt;/span&gt;
+  &lt;button class="oc-version-banner-action" type="button"&gt;Install&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="oc-version-banner oc-version-banner--success" role="status"&gt;
+  &lt;span class="oc-version-banner-dot" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="oc-version-banner-text"&gt;Updated to v0.6.0&lt;/span&gt;
+  &lt;button class="oc-version-banner-action" type="button"&gt;What's new&lt;/button&gt;
+&lt;/div&gt;</oc-code>
 <oc-code lang="tsx">import { VersionBanner } from "@birdycom/omniaui-react";
 
 export function Example() {
@@ -155,7 +163,7 @@ class VersionBannerTones extends Component
     @if (! $installed)
         &lt;x-oc::version-banner :version="$version" tone="info" short="" :action="'Install'" button :action-attributes="['wire:click' =&gt; 'install']"&gt;Update ready&lt;/x-oc::version-banner&gt;
     @else
-        &lt;x-oc::version-banner :version="$version" tone="success" short="" action="What's new" href="/changelog"&gt;Updated to {{ $version }}&lt;/x-oc::version-banner&gt;
+        &lt;x-oc::version-banner :version="$version" tone="success" short="" action="What's new" href="/changelog"&gt;Updated to v0.6.0&lt;/x-oc::version-banner&gt;
     @endif
 &lt;/div&gt;</oc-code>
 </oc-demo>

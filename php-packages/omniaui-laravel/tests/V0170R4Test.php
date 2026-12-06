@@ -55,7 +55,8 @@ class V0170R4Test extends TestCase
 
     public function test_data_table_block_hides_email_and_status(): void
     {
-        $html = $this->render('<x-oc::block.data-table />');
+        // 0.18.0: the block has no demo table of its own; the snippet table goes in through its slots
+        $html = $this->render(file_get_contents(__DIR__.'/fixtures/snippet-calls/data-table.blade.php'));
 
         $this->assertMatchesRegularExpression('/<th data-oc-col="email" data-hide-below="lg"/', $html);
         $this->assertMatchesRegularExpression('/<th data-oc-col="status" data-hide-below="sm"/', $html);

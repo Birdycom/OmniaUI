@@ -13,7 +13,7 @@
         </div>
         <div class="oc-section-content">
           <oc-demo title="Scan log">
-<div class="oc-terminal-log" style="max-inline-size:40rem">
+<div class="oc-terminal-log max-inline-size-160">
   <div class="oc-terminal-log__bar">
     <i></i><i></i><i></i>
     <span class="oc-terminal-log__title">scan — example.com</span>
@@ -46,7 +46,7 @@ export function Example() {
       lines={lines}
       prompt="waiting for next host"
       aria-label="Scan output"
-      style={{ maxInlineSize: "40rem" }}
+      className="max-inline-size-160"
     /&gt;
   );
 }</oc-code>
@@ -69,10 +69,10 @@ const lines = [
     :lines="[...lines]"
     prompt="waiting for next host"
     label="Scan output"
-    style="max-inline-size:40rem"
+    class="max-inline-size-160"
   /&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::terminal-log title="scan — example.com" status="Live" prompt="waiting for next host" label="Scan output" style="max-inline-size:40rem" :lines="[
+<oc-code lang="blade">&lt;x-oc::terminal-log title="scan — example.com" status="Live" prompt="waiting for next host" label="Scan output" class="max-inline-size-160" :lines="[
     ['time' =&gt; '09:41:02', 'level' =&gt; 'info', 'message' =&gt; 'Starting scan of https://example.com'],
     ['time' =&gt; '09:41:02', 'level' =&gt; 'debug', 'message' =&gt; 'Resolved 3 hosts, 14 paths queued'],
     ['time' =&gt; '09:41:04', 'level' =&gt; 'success', 'message' =&gt; 'TLS certificate valid for 82 days'],
@@ -95,7 +95,7 @@ class TerminalLogScanLog extends Component
 
 {{-- resources/views/livewire/terminal-log-scan-log.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::terminal-log title="scan — example.com" status="Live" prompt="waiting for next host" label="Scan output" style="max-inline-size:40rem" :lines="[
+    &lt;x-oc::terminal-log title="scan — example.com" status="Live" prompt="waiting for next host" label="Scan output" class="max-inline-size-160" :lines="[
         ['time' =&gt; '09:41:02', 'level' =&gt; 'info', 'message' =&gt; 'Starting scan of https://example.com'],
         ['time' =&gt; '09:41:02', 'level' =&gt; 'debug', 'message' =&gt; 'Resolved 3 hosts, 14 paths queued'],
         ['time' =&gt; '09:41:04', 'level' =&gt; 'success', 'message' =&gt; 'TLS certificate valid for 82 days'],
@@ -106,7 +106,7 @@ class TerminalLogScanLog extends Component
           </oc-demo>
         <h3 id="build" class="oc-section-content__title mt-2">Without time stamps, fixed height</h3><p class="oc-section-content__desc">Leave out the <code>&lt;time&gt;</code>: the line drops to two columns by itself (<code>:has()</code>). <code>--oc-terminal-log-height</code> limits the height; the body scrolls.</p>
           <oc-demo title="Build output">
-<div class="oc-terminal-log" style="max-inline-size:32rem;--oc-terminal-log-height:9rem">
+<div class="oc-terminal-log max-inline-size-lg oc-terminal-log--h-9">
   <div class="oc-terminal-log__bar"><i></i><i></i><i></i><span class="oc-terminal-log__title">npm run build</span></div>
   <div class="oc-terminal-log__body" role="log" aria-label="Build output" tabindex="0">
     <p class="oc-terminal-log__line oc-terminal-log__line--info"><span class="oc-terminal-log__level">info</span><span class="oc-terminal-log__msg">Building 43 parts…</span></p>
@@ -128,7 +128,7 @@ const lines: TerminalLogLine[] = [
 ];
 
 export function Example() {
-  return &lt;TerminalLog title="npm run build" lines={lines} prompt height="9rem" aria-label="Build output" style={{ maxInlineSize: "32rem" }} /&gt;;
+  return &lt;TerminalLog title="npm run build" lines={lines} prompt height="9rem" aria-label="Build output" className="max-inline-size-lg" /&gt;;
 }</oc-code>
 <oc-code lang="vue">&lt;script setup lang="ts"&gt;
 import { OcTerminalLog } from "@birdycom/omniaui-vue";
@@ -143,9 +143,9 @@ const lines = [
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcTerminalLog title="npm run build" :lines="[...lines]" prompt height="9rem" label="Build output" style="max-inline-size:32rem" /&gt;
+  &lt;OcTerminalLog title="npm run build" :lines="[...lines]" prompt height="9rem" label="Build output" class="max-inline-size-lg" /&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::terminal-log title="npm run build" :prompt="true" height="9rem" label="Build output" style="max-inline-size:32rem" :lines="[
+<oc-code lang="blade">&lt;x-oc::terminal-log title="npm run build" :prompt="true" height="9rem" label="Build output" class="max-inline-size-lg" :lines="[
     ['level' =&gt; 'info', 'message' =&gt; 'Building 43 parts…'],
     ['level' =&gt; 'success', 'message' =&gt; 'dist/components.css (212 kB)'],
     ['level' =&gt; 'success', 'message' =&gt; 'dist/components.min.css (148 kB)'],
@@ -168,7 +168,7 @@ class TerminalLogBuildOutput extends Component
 
 {{-- resources/views/livewire/terminal-log-build-output.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::terminal-log title="npm run build" :prompt="true" height="9rem" label="Build output" style="max-inline-size:32rem" :lines="[
+    &lt;x-oc::terminal-log title="npm run build" :prompt="true" height="9rem" label="Build output" class="max-inline-size-lg" :lines="[
         ['level' =&gt; 'info', 'message' =&gt; 'Building 43 parts…'],
         ['level' =&gt; 'success', 'message' =&gt; 'dist/components.css (212 kB)'],
         ['level' =&gt; 'success', 'message' =&gt; 'dist/components.min.css (148 kB)'],

@@ -22,10 +22,8 @@ const props = withDefaults(defineProps<AuthBlockAllProps & { defaultPanel?: Auth
   action: '#',
   method: 'post',
   emailLabel: 'E-mail',
-  emailPlaceholder: 'name@company1.example',
   passwordLabel: 'Password',
   password: true,
-  namePlaceholder: 'Contact 1',
   codeLabel: 'Verification code',
   length: 6,
 })
@@ -40,12 +38,20 @@ const tone = computed(() => p.value.tone ?? 'image')
 const panelStyle = computed(() => (tone.value === 'photo' && p.value.photo ? { '--oc-authduo-photo': `url('${p.value.photo}')` } : undefined))
 const rootClass = computed(() =>
   props.layout === 'split'
-    ? ['oc-block-authduo', props.reverse && 'oc-block-authduo--reverse']
+    ? ['oc-block-authduo', props.reverse && 'oc-block-authduo--reverse', props.fullPage && 'oc-block-authduo--full']
     : props.layout === 'minimal'
-      ? 'oc-block-authmin'
-      : ['oc-block-authpage', !props.muted && 'oc-block-authpage--plain'],
+      ? ['oc-block-authmin', props.fullPage && 'oc-block-authmin--full']
+      : ['oc-block-authpage', !props.muted && 'oc-block-authpage--plain', props.fullPage && 'oc-block-authpage--full'],
 )
 const formClass = computed(() => ['oc-block-authcard', props.layout !== 'card' && 'oc-block-authcard--flat', props.wide && 'oc-block-authcard--wide'])
+/** 0.18.0: show / hide texts of the password fields (undefined keeps the OcPasswordInput defaults). */
+const pwTexts = computed(() => {
+  const t: Record<string, string> = {}
+  if (props.showPasswordLabel != null) t.showLabel = props.showPasswordLabel
+  if (props.hidePasswordLabel != null) t.hideLabel = props.hidePasswordLabel
+  if (props.togglePasswordLabel != null) t.toggleLabel = props.togglePasswordLabel
+  return t
+})
 const hasSocial = computed(() => (props.social?.length ?? 0) > 0)
 /** A div with class `cls`, or only its children when `cls` is empty (the card / minimal layouts have no grid). */
 const Wrap: FunctionalComponent<{ cls?: string }> = (wp, { slots }) => (wp.cls ? h('div', { class: wp.cls }, slots.default?.()) : slots.default?.())
@@ -60,7 +66,7 @@ const onCode = (v: string) => {
     <Wrap :cls="layout === 'split' ? 'oc-block-authduo-grid' : undefined">
       <aside v-if="layout === 'split'" :class="['oc-block-authduo-panel', `oc-block-authduo-panel--${tone}`]" :style="panelStyle">
         <slot name="panel">
-          <a class="oc-block-authduo-logo" :href="p.logoHref ?? '#'"><slot name="panel-logo"><OcWebicon name="mdi:layers-outline" bare fallback="iconify" /> {{ p.logo ?? 'Company 1' }}</slot></a>
+          <a v-if="p.logo || p.logoHref || $slots['panel-logo']" class="oc-block-authduo-logo" :href="p.logoHref ?? '/'"><slot name="panel-logo"><OcWebicon name="mdi:layers-outline" bare fallback="iconify" /> {{ p.logo }}</slot></a>
           <blockquote v-if="p.quote" class="oc-block-authduo-quote">
             <p>{{ p.quote }}</p>
             <footer v-if="p.quoteAuthor">{{ p.quoteAuthor }}</footer>
@@ -68,7 +74,7 @@ const onCode = (v: string) => {
         </slot>
       </aside>
       <Wrap :cls="layout === 'split' ? 'oc-block-authduo-form' : undefined">
-        <form :class="formClass" :action="action" :method="method" @submit="emit('submit', $event as SubmitEvent)">
+        <form :class="formClass" :action="action" :method="method" :novalidate="noValidate || undefined" @submit="emit('submit', $event as SubmitEvent)">
           <span v-if="tile" class="oc-block-authcard-logo"><OcWebicon :name="tile" bare fallback="iconify" /></span>
           <div v-if="title || text" class="oc-block-authcard-head">
             <component :is="headingLevel === 2 ? 'h2' : 'h1'" v-if="title" class="oc-block-authcard-title">{{ title }}</component>
@@ -90,11 +96,11 @@ const onCode = (v: string) => {
               </div>
               <div v-if="(kind === 'login' && password) || kind === 'signup' || kind === 'reset'" class="oc-field">
                 <label class="oc-field-label" :for="`${id}-password`">{{ passwordLabel }}</label>
-                <OcPasswordInput :id="`${id}-password`" name="password" :autocomplete="kind === 'login' ? 'current-password' : 'new-password'" required />
+                <OcPasswordInput v-bind="pwTexts" :id="`${id}-password`" name="password" :autocomplete="kind === 'login' ? 'current-password' : 'new-password'" required />
               </div>
               <div v-if="(kind === 'signup' || kind === 'reset') && confirmLabel" class="oc-field">
                 <label class="oc-field-label" :for="`${id}-confirm`">{{ confirmLabel }}</label>
-                <OcPasswordInput :id="`${id}-confirm`" name="password_confirmation" autocomplete="new-password" required />
+                <OcPasswordInput v-bind="pwTexts" :id="`${id}-confirm`" name="password_confirmation" autocomplete="new-password" required />
               </div>
               <div v-if="kind === 'login' && (rememberLabel || forgot)" class="oc-block-authcard-row">
                 <label v-if="rememberLabel"><input class="oc-checkbox" type="checkbox" name="remember" /> {{ rememberLabel }}</label>

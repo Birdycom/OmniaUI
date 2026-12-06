@@ -16,7 +16,7 @@
   <label class="oc-field-label" for="oc-color-demo">Brand color</label>
   <div class="oc-color-field">
     <input type="color" id="oc-color-demo" value="#3366cc" aria-label="Pick a color" oninput="this.nextElementSibling.value = this.value">
-    <input class="oc-input" type="text" value="#3366cc" aria-label="Color value" pattern="#[0-9a-fA-F]{6}" onchange="if (this.checkValidity()) this.previousElementSibling.value = this.value">
+    <input class="oc-input" type="text" value="#3366cc" aria-label="Color value" pattern="#[0-9a-fA-F]{6}" onchange="if (this.value && this.checkValidity()) this.previousElementSibling.value = this.value">
   </div>
 </div>
 <oc-code lang="tsx">import { ColorField, FormField } from "@birdycom/omniaui-react";
@@ -76,16 +76,16 @@ class ColorField extends Component
           <h3 class="oc-section-content__title mt-2" id="contrast">Contrast check for a customer's color <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">When a customer picks a brand color, show at once whether it works. <code>contrastAgainst</code> lists the page backgrounds; the field checks text on the color (light or dark text, whichever reads best, at least 4.5:1) and the color on each background (at least 3:1, so a button or a link stands out). A word says the result, the color only repeats it. The yellow is fine for text but disappears on the light page. The same math is exported: <code>contrastRatio(a, b)</code> and <code>pickOnColor(color)</code> (React, Vue); colors may be theme tokens such as <code>var(--oc-background)</code>.</p>
           <oc-demo title="Color field - contrast check">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem;inline-size:100%">
+<div class="gap-1.5 grid inline-size-full grid-cols-fit-64">
 <div class="oc-field">
   <label class="oc-field-label" for="oc-color-c1">Brand color</label>
   <div class="oc-color-field">
     <input type="color" value="#2f80ed" aria-label="Pick a color">
     <input class="oc-input" type="text" id="oc-color-c1" value="#2f80ed" aria-label="Color value">
     <ul class="oc-color-field-report" aria-live="polite">
-      <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="background: #2f80ed; color: #0b1020">Aa</span><span>Text on this color</span><span class="oc-color-field-ratio">4.9:1 · OK</span></li>
-      <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="background: #ffffff"><i style="background: #2f80ed"></i></span><span>On the light page</span><span class="oc-color-field-ratio">3.9:1 · OK</span></li>
-      <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="background: #0b1020"><i style="background: #2f80ed"></i></span><span>On the dark page</span><span class="oc-color-field-ratio">4.9:1 · OK</span></li>
+      <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #2f80ed; --oc-color-field-fg: #0b1020">Aa</span><span>Text on this color</span><span class="oc-color-field-ratio">4.9:1 · OK</span></li>
+      <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #ffffff"><i style="--oc-color-field-dot: #2f80ed"></i></span><span>On the light page</span><span class="oc-color-field-ratio">3.9:1 · OK</span></li>
+      <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #0b1020"><i style="--oc-color-field-dot: #2f80ed"></i></span><span>On the dark page</span><span class="oc-color-field-ratio">4.9:1 · OK</span></li>
     </ul>
   </div>
 </div>
@@ -95,23 +95,23 @@ class ColorField extends Component
     <input type="color" value="#f2c94c" aria-label="Pick a color">
     <input class="oc-input" type="text" id="oc-color-c2" value="#f2c94c" aria-label="Color value">
     <ul class="oc-color-field-report" aria-live="polite">
-      <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="background: #f2c94c; color: #0b1020">Aa</span><span>Text on this color</span><span class="oc-color-field-ratio">11.9:1 · OK</span></li>
-      <li class="oc-color-field-check" data-ok="false"><span class="oc-color-field-sample" aria-hidden="true" style="background: #ffffff"><i style="background: #f2c94c"></i></span><span>On the light page</span><span class="oc-color-field-ratio">1.6:1 · Too low</span></li>
-      <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="background: #0b1020"><i style="background: #f2c94c"></i></span><span>On the dark page</span><span class="oc-color-field-ratio">11.9:1 · OK</span></li>
+      <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #f2c94c; --oc-color-field-fg: #0b1020">Aa</span><span>Text on this color</span><span class="oc-color-field-ratio">11.9:1 · OK</span></li>
+      <li class="oc-color-field-check" data-ok="false"><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #ffffff"><i style="--oc-color-field-dot: #f2c94c"></i></span><span>On the light page</span><span class="oc-color-field-ratio">1.6:1 · Too low</span></li>
+      <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #0b1020"><i style="--oc-color-field-dot: #f2c94c"></i></span><span>On the dark page</span><span class="oc-color-field-ratio">11.9:1 · OK</span></li>
     </ul>
   </div>
 </div>
 </div>
-<oc-code lang="html">&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem;inline-size:100%"&gt;
+<oc-code lang="html">&lt;div class="gap-1.5 grid inline-size-full grid-cols-fit-64"&gt;
 &lt;div class="oc-field"&gt;
   &lt;label class="oc-field-label" for="oc-color-c1"&gt;Brand color&lt;/label&gt;
   &lt;div class="oc-color-field"&gt;
     &lt;input type="color" value="#2f80ed" aria-label="Pick a color"&gt;
     &lt;input class="oc-input" type="text" id="oc-color-c1" value="#2f80ed" aria-label="Color value"&gt;
     &lt;ul class="oc-color-field-report" aria-live="polite"&gt;
-      &lt;li class="oc-color-field-check" data-ok="true"&gt;&lt;span class="oc-color-field-sample" aria-hidden="true" style="background: #2f80ed; color: #0b1020"&gt;Aa&lt;/span&gt;&lt;span&gt;Text on this color&lt;/span&gt;&lt;span class="oc-color-field-ratio"&gt;4.9:1 · OK&lt;/span&gt;&lt;/li&gt;
-      &lt;li class="oc-color-field-check" data-ok="true"&gt;&lt;span class="oc-color-field-sample" aria-hidden="true" style="background: #ffffff"&gt;&lt;i style="background: #2f80ed"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;On the light page&lt;/span&gt;&lt;span class="oc-color-field-ratio"&gt;3.9:1 · OK&lt;/span&gt;&lt;/li&gt;
-      &lt;li class="oc-color-field-check" data-ok="true"&gt;&lt;span class="oc-color-field-sample" aria-hidden="true" style="background: #0b1020"&gt;&lt;i style="background: #2f80ed"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;On the dark page&lt;/span&gt;&lt;span class="oc-color-field-ratio"&gt;4.9:1 · OK&lt;/span&gt;&lt;/li&gt;
+      &lt;li class="oc-color-field-check" data-ok="true"&gt;&lt;span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #2f80ed; --oc-color-field-fg: #0b1020"&gt;Aa&lt;/span&gt;&lt;span&gt;Text on this color&lt;/span&gt;&lt;span class="oc-color-field-ratio"&gt;4.9:1 · OK&lt;/span&gt;&lt;/li&gt;
+      &lt;li class="oc-color-field-check" data-ok="true"&gt;&lt;span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #ffffff"&gt;&lt;i style="--oc-color-field-dot: #2f80ed"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;On the light page&lt;/span&gt;&lt;span class="oc-color-field-ratio"&gt;3.9:1 · OK&lt;/span&gt;&lt;/li&gt;
+      &lt;li class="oc-color-field-check" data-ok="true"&gt;&lt;span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #0b1020"&gt;&lt;i style="--oc-color-field-dot: #2f80ed"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;On the dark page&lt;/span&gt;&lt;span class="oc-color-field-ratio"&gt;4.9:1 · OK&lt;/span&gt;&lt;/li&gt;
     &lt;/ul&gt;
   &lt;/div&gt;
 &lt;/div&gt;
@@ -121,9 +121,9 @@ class ColorField extends Component
     &lt;input type="color" value="#f2c94c" aria-label="Pick a color"&gt;
     &lt;input class="oc-input" type="text" id="oc-color-c2" value="#f2c94c" aria-label="Color value"&gt;
     &lt;ul class="oc-color-field-report" aria-live="polite"&gt;
-      &lt;li class="oc-color-field-check" data-ok="true"&gt;&lt;span class="oc-color-field-sample" aria-hidden="true" style="background: #f2c94c; color: #0b1020"&gt;Aa&lt;/span&gt;&lt;span&gt;Text on this color&lt;/span&gt;&lt;span class="oc-color-field-ratio"&gt;11.9:1 · OK&lt;/span&gt;&lt;/li&gt;
-      &lt;li class="oc-color-field-check" data-ok="false"&gt;&lt;span class="oc-color-field-sample" aria-hidden="true" style="background: #ffffff"&gt;&lt;i style="background: #f2c94c"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;On the light page&lt;/span&gt;&lt;span class="oc-color-field-ratio"&gt;1.6:1 · Too low&lt;/span&gt;&lt;/li&gt;
-      &lt;li class="oc-color-field-check" data-ok="true"&gt;&lt;span class="oc-color-field-sample" aria-hidden="true" style="background: #0b1020"&gt;&lt;i style="background: #f2c94c"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;On the dark page&lt;/span&gt;&lt;span class="oc-color-field-ratio"&gt;11.9:1 · OK&lt;/span&gt;&lt;/li&gt;
+      &lt;li class="oc-color-field-check" data-ok="true"&gt;&lt;span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #f2c94c; --oc-color-field-fg: #0b1020"&gt;Aa&lt;/span&gt;&lt;span&gt;Text on this color&lt;/span&gt;&lt;span class="oc-color-field-ratio"&gt;11.9:1 · OK&lt;/span&gt;&lt;/li&gt;
+      &lt;li class="oc-color-field-check" data-ok="false"&gt;&lt;span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #ffffff"&gt;&lt;i style="--oc-color-field-dot: #f2c94c"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;On the light page&lt;/span&gt;&lt;span class="oc-color-field-ratio"&gt;1.6:1 · Too low&lt;/span&gt;&lt;/li&gt;
+      &lt;li class="oc-color-field-check" data-ok="true"&gt;&lt;span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #0b1020"&gt;&lt;i style="--oc-color-field-dot: #f2c94c"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;On the dark page&lt;/span&gt;&lt;span class="oc-color-field-ratio"&gt;11.9:1 · OK&lt;/span&gt;&lt;/li&gt;
     &lt;/ul&gt;
   &lt;/div&gt;
 &lt;/div&gt;
@@ -142,7 +142,7 @@ const ink = pickOnColor(brand); // "#ffffff" or "#0b1020"</oc-code>
 <oc-code lang="blade">{{-- contrast-against: the color on each background (at least 3:1), plus text on the color (at least 4.5:1).
      The server measures the first value; the script of the component measures again while the customer picks. --}}
 @php($pages = [['name' =&gt; 'the light page', 'color' =&gt; '#ffffff'], ['name' =&gt; 'the dark page', 'color' =&gt; '#0b1020']])
-&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem;inline-size:100%"&gt;
+&lt;div class="gap-1.5 grid inline-size-full grid-cols-fit-64"&gt;
     &lt;x-oc::color-field label="Brand color" id="oc-color-c1" name="brand" value="#2f80ed" :contrast-against="$pages" /&gt;
     &lt;x-oc::color-field label="Brand color" id="oc-color-c2" name="brand_alt" value="#f2c94c" :contrast-against="$pages" /&gt;
 &lt;/div&gt;</oc-code>
@@ -174,7 +174,7 @@ class ColorFieldContrastCheck extends Component
 }
 
 {{-- resources/views/livewire/color-field-contrast-check.blade.php --}}
-&lt;form wire:submit="save" style="display:grid;gap:1rem;max-inline-size:20rem"&gt;
+&lt;form wire:submit="save" class="gap-1 grid max-inline-size-xs"&gt;
     {{-- wire:model.blur: the server measures the contrast again when the field loses focus --}}
     &lt;x-oc::color-field label="Brand color" id="brand" name="brand" :value="$brand" :contrast-against="$pages" wire:model.blur="brand" /&gt;
     &lt;x-oc::button type="submit"&gt;Save&lt;/x-oc::button&gt;

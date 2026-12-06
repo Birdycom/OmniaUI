@@ -1,7 +1,10 @@
 {{-- OmniaCSS popover. Props: id, title, text, size (sm|lg), trigger (button label), variant (trigger button variant).
      Slots: default = panel content, trigger (replaces the button).
      Compound (0.17.0): put <x-oc::popover.trigger> and <x-oc::popover.content> in the slot (give the root an id); model =
-     a Livewire boolean property for the open state (Alpine $wire.entangle on the panel). --}}
+     a Livewire boolean property for the open state (Alpine $wire.entangle on the panel).
+     0.18.0: in a sheet, drawer or dialog that still slides or scales in, load /js/oc-popover.js (npx omniaui copy-js popover)
+     so the panel opens once its trigger stands still, at its place (Firefox otherwise shows it where the trigger was).
+     Without the script it opens at once, as before. --}}
 @props(['id' => null, 'title' => null, 'text' => null, 'size' => null, 'trigger' => 'Open', 'variant' => 'outline', 'model' => null])
 @if (str_contains((string) $slot, 'data-oc-popover-part'))
 {{ $slot }}

@@ -1,8 +1,10 @@
 // File: packages/react/src/components/MessageThread.tsx
-// Map: types + demo -> MessageThread (state: messages, sending) -> header (back, heading, people, badge, menu) -> scroll (MessageList)
+// Map: types -> MessageThread (state: messages, sending) -> header (back, heading, people, badge, menu) -> scroll (MessageList)
 //      -> footer (composer form / note / own composer) -> busy overlay
 // Same markup as packages/ui/snippets/message-thread.html. Like the snippet script, a sent text is appended as an outgoing bubble
 // (after onSend resolves; aria-busy shows the overlay meanwhile) and Ctrl/Cmd + Enter sends.
+// 0.18.0: no demo content without props: no messages, title, meta, participants, status or menu (the section is then
+// labelled "Conversation"); the composer, busy and hint texts stay.
 "use client";
 
 import { forwardRef, useEffect, useId, useState } from "react";
@@ -57,29 +59,13 @@ export interface MessageThreadProps extends Omit<HTMLAttributes<HTMLElement>, "t
   plain?: boolean;
 }
 
-const MENU: ThreadMenuItem[] = [
-  { name: "unread", label: "Mark as unread" }, { name: "archive", label: "Move to archive" }, { separator: true },
-  { name: "delete", label: "Delete conversation", destructive: true },
-];
-const DEMO: MessageListItem[] = [
-  { divider: "Tuesday 14 October" },
-  { sender: "Customer 1", avatar: "C1", time: "09:12", datetime: "2026-10-14T09:12", text: "The supplier dropped off two worktop samples at the workshop. Photo attached.",
-    attachments: [{ kind: "image", href: "#samples.jpg", alt: "Two worktop samples on the workbench", art: 6, caption: "samples.jpg · 2.1 MB" }] },
-  { sender: "Customer 1", avatar: "C1", time: "09:13", datetime: "2026-10-14T09:13", continued: true,
-    text: <p>Which one should we order: <strong>Calacatta matt</strong> or <strong>Nero Marquina polished</strong>? The cutting slot is Friday.</p> },
-  { direction: "out", avatar: "C6", time: "09:20", datetime: "2026-10-14T09:20", status: "read", text: "Calacatta matt, 20 mm. I'll send the updated quote to the client today.",
-    attachments: [{ name: "Quote kitchen Project 1 v2.pdf", size: "1.2 MB", href: "#quote.pdf" }], actions: [{ name: "delete", label: "Delete this message", destructive: true }] },
-  { divider: "Today" },
-  { sender: "Customer 1", avatar: "C1", time: "10:02", datetime: "2026-10-24T10:02", text: "Client signed. Can you confirm the edge profile before 16:00?" },
-];
+const NO_MESSAGES: MessageListItem[] = [];
 const isOut = (m?: MessageListItem): m is MessageData => !!m && !("divider" in m) && m.direction === "out";
 
 /** `section.oc-message-thread`: header, scrolling messages (newest at the bottom), composer and sending overlay. */
 export const MessageThread = forwardRef<HTMLElement, MessageThreadProps>(function MessageThread(
   {
-    title = "Kitchen worktop: which finish?", project = "Project 1", meta = "Customer 1 → Customer 6 · 14 Oct 2026",
-    participants = [{ initials: "C1", name: "Customer 1" }, { initials: "C6", name: "Customer 6" }], status = { label: "Urgent", variant: "destructive" },
-    menu = MENU, onMenu, messages = DEMO, scrollLabel = "Messages", live = true, busy, busyTitle = "Sending message…",
+    title, project, meta, participants = [], status, menu, onMenu, messages = NO_MESSAGES, scrollLabel = "Messages", live = true, busy, busyTitle = "Sending message…",
     busyText = "Please wait, do not close this conversation.", composer, note, placeholder = "Type your reply…", composerLabel = "Reply", inline,
     tools = ["attach", "emoji"], onTool, hint = "Ctrl + Enter to send", onSend, manual, me, back, plain, id, className, ...rest
   },
@@ -113,17 +99,21 @@ export const MessageThread = forwardRef<HTMLElement, MessageThreadProps>(functio
     e.currentTarget.requestSubmit();
   };
 
+  const hasHeader = back != null || title != null || project != null || meta != null || participants.length > 0 || !!status || !!menu;
   return (
-    <section ref={ref} className={cx("oc-message-thread", plain && "oc-message-thread--plain", className)} aria-labelledby={`${base}-title`} aria-busy={busy || sending || undefined} {...rest}>
+    <section ref={ref} className={cx("oc-message-thread", plain && "oc-message-thread--plain", className)} aria-labelledby={title != null ? `${base}-title` : undefined} aria-label={title == null ? "Conversation" : undefined} aria-busy={busy || sending || undefined} {...rest}>
+      {hasHeader && (
       <header className="oc-message-thread__header">
         {back}
-        <div className="oc-message-thread__heading">
-          <h3 className="oc-message-thread__title" id={`${base}-title`}>{title}</h3>
-          {(project != null || meta != null) && <p className="oc-message-thread__meta">{project != null && <strong>{project}</strong>}{project != null && meta != null && " · "}{meta}</p>}
-        </div>
+        {(title != null || project != null || meta != null) && (
+          <div className="oc-message-thread__heading">
+            {title != null && <h3 className="oc-message-thread__title" id={`${base}-title`}>{title}</h3>}
+            {(project != null || meta != null) && <p className="oc-message-thread__meta">{project != null && <strong>{project}</strong>}{project != null && meta != null && " · "}{meta}</p>}
+          </div>
+        )}
         {participants.length > 0 && (
           <div className="oc-avatar-group oc-message-thread__people" aria-label={`${participants.length} participants`}>
-            {participants.map((p, i) => <span key={i} className="oc-avatar" title={p.name}>{p.initials}</span>)}
+            {participants.map((p, i) => <span key={i} className="oc-avatar oc-tooltip" data-tooltip={p.name}>{p.initials}</span>)}
           </div>
         )}
         {(status || menu) && (
@@ -144,6 +134,7 @@ export const MessageThread = forwardRef<HTMLElement, MessageThreadProps>(functio
           </div>
         )}
       </header>
+      )}
       <div className="oc-message-thread__scroll" tabIndex={0} role="log" aria-label={scrollLabel} aria-live={live ? "polite" : undefined}>
         <MessageList items={list} log={false} />
       </div>

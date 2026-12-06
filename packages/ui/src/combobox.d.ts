@@ -19,6 +19,12 @@ export interface ComboboxRoot extends HTMLElement {
   ocSetOptions?: (items: ComboboxItem[], query?: string) => void;
 }
 
+/** 0.18.0: true when CSS anchor positioning can place the top-layer list (anchor-scope, position-area,
+ *  position-try-fallbacks, anchor-size); then the script sets no style on it. */
+export function anchoredList(win?: { CSS?: { supports(condition: string): boolean } }): boolean;
+/** 0.18.0: calls `done` once nothing around `anchor` moves (a sheet, drawer or dialog animating in): at once when nothing
+ *  runs, else when those animations have finished (at most `max` ms, default 1000). Returns a function that cancels it. */
+export function whenSettled(anchor: Element | null | undefined, done: () => void, max?: number): () => void;
 /** Text label of an option (without its icon, image, emoji or description). */
 export function optionLabel(option: Element): string;
 /** data-value of an option, else its label. */

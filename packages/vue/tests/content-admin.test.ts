@@ -78,7 +78,7 @@ describe('OcBusyOverlay', () => {
     expect(dialog.attributes('open')).toBeDefined()
     expect(w.find('.oc-spinner').attributes('role')).toBe('status')
     await w.setProps({ progress: 40 })
-    expect((w.find('.oc-progress-bar').element as HTMLElement).style.width).toBe('40%')
+    expect((w.find('.oc-progress-bar').element as HTMLElement).style.getPropertyValue('--oc-progress-value')).toBe('40%')
     w.unmount()
   })
 })

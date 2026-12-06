@@ -21,9 +21,14 @@
             const menu = area && document.getElementById(area.dataset.ocContextMenu);
             if (!menu) return;
             e.preventDefault();
-            menu.style.setProperty("--oc-context-x", Math.min(e.clientX, innerWidth - 220) + "px");
-            menu.style.setProperty("--oc-context-y", Math.min(e.clientY, innerHeight - 220) + "px");
-            const show = () => { try { menu.showPopover(); } catch { /* already open */ } };
+            const x = e.clientX, y = e.clientY;
+            const show = () => {
+                try { menu.showPopover(); } catch { /* already open */ }
+                // Measured once open: inside the screen, left of / above the pointer when it does not fit (any menu size).
+                const w = menu.offsetWidth, h = menu.offsetHeight;
+                menu.style.setProperty("--oc-context-x", (x + w > innerWidth - 8 ? Math.max(8, x - w) : x) + "px");
+                menu.style.setProperty("--oc-context-y", (y + h > innerHeight - 8 ? Math.max(8, y - h) : y) + "px");
+            };
             // Firefox fires contextmenu while the right button is still down: open after the release.
             if (e.buttons) addEventListener("pointerup", () => setTimeout(show), { once: true });
             else show();

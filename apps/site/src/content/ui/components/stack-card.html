@@ -13,7 +13,7 @@
         </div>
         <div class="oc-section-content">
           <oc-demo title="Stack card">
-<article class="oc-stack-card" style="max-inline-size:20rem">
+<article class="oc-stack-card max-inline-size-xs">
   <div class="oc-stack-card__deck">
     <div class="oc-media-thumb"><div class="oc-media-art oc-media-art--4"></div></div>
     <span class="oc-stack-card__count"><span aria-hidden="true">☰</span> 12 videos</span>
@@ -28,7 +28,7 @@
 export function Example() {
   return (
     &lt;StackCard
-      style={{ maxInlineSize: "20rem" }}
+      className="max-inline-size-xs"
       href="/playlists/cabin-build"
       title="Cabin build, start to finish"
       meta="North Studio · Updated yesterday"
@@ -42,11 +42,11 @@ import { OcStackCard } from '@birdycom/omniaui-vue'
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcStackCard style="max-inline-size:20rem" href="/playlists/cabin-build" title="Cabin build, start to finish" meta="North Studio · Updated yesterday" :thumb="{ art: 4 }"&gt;
+  &lt;OcStackCard class="max-inline-size-xs" href="/playlists/cabin-build" title="Cabin build, start to finish" meta="North Studio · Updated yesterday" :thumb="{ art: 4 }"&gt;
     &lt;template #count&gt;&lt;span aria-hidden="true"&gt;☰&lt;/span&gt; 12 videos&lt;/template&gt;
   &lt;/OcStackCard&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::stack-card style="max-inline-size:20rem" href="/playlists/cabin-build" title="Cabin build, start to finish" meta="North Studio · Updated yesterday" :thumb="['art' =&gt; 4]"&gt;
+<oc-code lang="blade">&lt;x-oc::stack-card class="max-inline-size-xs" href="/playlists/cabin-build" title="Cabin build, start to finish" meta="North Studio · Updated yesterday" :thumb="['art' =&gt; 4]"&gt;
     &lt;x-slot:count&gt;&lt;span aria-hidden="true"&gt;☰&lt;/span&gt; 12 videos&lt;/x-slot:count&gt;
 &lt;/x-oc::stack-card&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
@@ -65,14 +65,14 @@ class PlaylistCard extends Component
 
 {{-- resources/views/livewire/playlist-card.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::stack-card style="max-inline-size:20rem" href="/playlists/cabin-build" title="Cabin build, start to finish" meta="North Studio · Updated yesterday" :thumb="['art' =&gt; 4]"&gt;
+    &lt;x-oc::stack-card class="max-inline-size-xs" href="/playlists/cabin-build" title="Cabin build, start to finish" meta="North Studio · Updated yesterday" :thumb="['art' =&gt; 4]"&gt;
         &lt;x-slot:count&gt;&lt;span aria-hidden="true"&gt;☰&lt;/span&gt; 12 videos&lt;/x-slot:count&gt;
     &lt;/x-oc::stack-card&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
         <h3 id="panel" class="oc-section-content__title mt-2">Side panel count</h3><p class="oc-section-content__desc"><code>.oc-stack-card--panel</code> turns the badge into a blurred side panel, a common look for course and playlist grids.</p>
           <oc-demo title="Panel variant">
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1.5rem;inline-size:100%">
+<div class="gap-1.5 grid inline-size-full grid-cols-fill-52">
   <article class="oc-stack-card oc-stack-card--panel">
     <div class="oc-stack-card__deck">
       <div class="oc-media-thumb"><div class="oc-media-art"></div></div>
@@ -97,7 +97,7 @@ const items = [
 
 export function Example() {
   return (
-    &lt;div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(13rem,1fr))", gap: "1.5rem", inlineSize: "100%" }}&gt;
+    &lt;div className="gap-1.5 grid inline-size-full grid-cols-fill-52"&gt;
       {items.map((it) =&gt; (
         &lt;StackCard key={it.href} panel href={it.href} title={it.title} meta={it.meta} count={&lt;&gt;&lt;strong&gt;{it.count}&lt;/strong&gt; {it.unit}&lt;/&gt;} thumb={it.thumb} /&gt;
       ))}
@@ -114,13 +114,13 @@ const items = [
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1.5rem;inline-size:100%"&gt;
+  &lt;div class="gap-1.5 grid inline-size-full grid-cols-fill-52"&gt;
     &lt;OcStackCard v-for="it in items" :key="it.href" panel :href="it.href" :title="it.title" :meta="it.meta" :thumb="it.thumb"&gt;
       &lt;template #count&gt;&lt;strong&gt;{{ it.count }}&lt;/strong&gt; {{ it.unit }}&lt;/template&gt;
     &lt;/OcStackCard&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1.5rem;inline-size:100%"&gt;
+<oc-code lang="blade">&lt;div class="gap-1.5 grid inline-size-full grid-cols-fill-52"&gt;
     &lt;x-oc::stack-card panel href="/courses/watercolour" title="Watercolour basics" meta="Course · 2 h 10 min" :thumb="[]"&gt;
         &lt;x-slot:count&gt;&lt;strong&gt;8&lt;/strong&gt; lessons&lt;/x-slot:count&gt;
     &lt;/x-oc::stack-card&gt;
@@ -143,7 +143,7 @@ class CourseCards extends Component
 }
 
 {{-- resources/views/livewire/course-cards.blade.php --}}
-&lt;div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1.5rem;inline-size:100%"&gt;
+&lt;div class="gap-1.5 grid inline-size-full grid-cols-fill-52"&gt;
     &lt;x-oc::stack-card panel href="/courses/watercolour" title="Watercolour basics" meta="Course · 2 h 10 min" :thumb="[]"&gt;
         &lt;x-slot:count&gt;&lt;strong&gt;8&lt;/strong&gt; lessons&lt;/x-slot:count&gt;
     &lt;/x-oc::stack-card&gt;

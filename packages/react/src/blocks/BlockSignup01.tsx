@@ -18,7 +18,6 @@ export const BlockSignup01 = forwardRef<HTMLDivElement, BlockSignup01Props>(func
         confirmLabel: "Confirm password",
         hint: "Must be at least 8 characters long.",
         submitLabel: "Create account",
-        footer: <>Already have an account? <a href="#">Sign in</a></>,
       }}
       {...props}
     />

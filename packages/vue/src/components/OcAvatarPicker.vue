@@ -18,7 +18,7 @@ onMounted(() => {
 
 <template>
   <div ref="root" :class="['oc-avatar-picker', logo && 'oc-avatar-picker--square oc-avatar-picker--logo']" :data-oc-max-kb="maxKb">
-    <label class="oc-avatar-picker__preview" :for="id" title="Choose an image">
+    <label class="oc-avatar-picker__preview oc-tooltip" :for="id" data-tooltip="Choose an image">
       <span data-oc-initials>{{ initials }}</span>
       <input :id="id" class="oc-avatar-picker__file" type="file" :accept="accept" :name="name">
     </label>

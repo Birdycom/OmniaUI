@@ -65,8 +65,10 @@
   appearance: none;
   display: block;
   inline-size: 100%;
-  block-size: var(--oc-slider-thumb);
-  margin: 0;
+  /* 0.18.0: 4px of room around the thumb (the negative margin keeps the layout), so its focus ring is not clipped by
+     the input box: a range input paints nothing outside itself. */
+  block-size: calc(var(--oc-slider-thumb) + 8px);
+  margin: -4px 0;
   padding: 0;
   background: transparent;
   cursor: pointer;
@@ -107,11 +109,13 @@
   box-shadow: 0 1px 3px oklch(from var(--color-black-60) l c h / 0.25);
 }
 .oc-slider:hover::-webkit-slider-thumb { scale: 1.08; }
-.oc-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px oklch(from var(--oc-ring) l c h / 0.28); }
-.oc-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px oklch(from var(--oc-ring) l c h / 0.28); }
+/* 0.18.0: a solid ring with a page-colored gap (the half-transparent halo disappeared on a tinted panel, mostly on the
+   upright slider). Both rings fit in the 4px of room around the thumb. */
+.oc-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--oc-background), 0 0 0 4px var(--oc-ring); }
+.oc-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--oc-background), 0 0 0 4px var(--oc-ring); }
 .oc-slider:disabled { opacity: 0.5; cursor: not-allowed; }
 /* In a vertical writing mode the inline axis is vertical: inline-size is the height of the slider. */
-.oc-slider--vertical { writing-mode: vertical-lr; direction: rtl; inline-size: 10rem; block-size: var(--oc-slider-thumb); }
+.oc-slider--vertical { writing-mode: vertical-lr; direction: rtl; inline-size: 10rem; block-size: calc(var(--oc-slider-thumb) + 8px); margin: 0 -4px; }
 /* Scale under a stepped slider: one mark per step (or per labelled value), centered under the thumb positions.
    The padding keeps the first and last mark under the thumb center at min and max. */
 .oc-slider-scale {
@@ -220,7 +224,7 @@ a.oc-item:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px
 .oc-item-media--image { inline-size: 2.5rem; block-size: 2.5rem; overflow: hidden; border-radius: calc(var(--oc-radius) - 2px); }
 .oc-item-media--image > img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 .oc-item-content { display: flex; flex: 1 1 14rem; flex-direction: column; gap: 0.125rem; min-inline-size: 0; }
-.oc-item-title { margin: 0; font-weight: 500; line-height: 1.35; color: var(--oc-foreground); }
+.oc-item-title { text-wrap: balance; margin: 0; font-weight: 500; line-height: 1.35; color: var(--oc-foreground); }
 .oc-item-description { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--oc-muted-foreground); text-wrap: balance; }
 .oc-item-actions { display: flex; flex: none; align-items: center; gap: 0.5rem; }
 /* Small rows (links with a chevron) keep media, text and the trailing icon on one line in a narrow column. */
@@ -231,7 +235,7 @@ a.oc-item:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px
 .oc-item-group > .oc-item-separator { block-size: 1px; margin: 0; background: var(--oc-border); border: 0; }
 
 /* ===================================================================
-   ASPECT RATIO — box that keeps a ratio; child img/video/iframe fills it. Custom: style="--oc-aspect: 5 / 2"
+   ASPECT RATIO — box that keeps a ratio; child img/video/iframe fills it. Presets: .oc-aspect--square / --photo / --portrait / --wide / --5-2; another ratio: --oc-aspect in a class of your own
    =================================================================== */
 .oc-aspect {
   --oc-aspect: 16 / 9;
@@ -294,7 +298,7 @@ a.oc-item:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px
   transition-delay: 0.35s, 0.35s, 0.35s;
 }
 /* flipping at screen edges only for the popover engine (fresh layout on open); the hover fallback keeps its side */
-.oc-hover-card-content:popover-open { position-try-fallbacks: flip-block, flip-inline; }
+.oc-hover-card-content:popover-open { position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
 .oc-hover-card--top > .oc-hover-card-content { inset-block-start: auto; inset-block-end: anchor(top); margin: 0 0 0.5rem; }
 .oc-hover-card--top > .oc-hover-card-content::before { inset-block: 100% auto; }
 .oc-hover-card-content--sm { inline-size: 14rem; padding: 0.75rem; }
@@ -621,6 +625,8 @@ a.oc-item:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px
 }
 .oc-combobox:focus-within::after,
 .oc-combobox[data-open]:not([data-open="false"])::after { rotate: 225deg; translate: 0 3px; }
+/* Focused but closed (0.18.0: a dialog focused the field, or Escape): the chevron points down again. */
+.oc-combobox[data-open="false"]::after { rotate: 45deg; translate: none; }
 .oc-combobox-list {
   position: absolute;
   inset-inline: 0;
@@ -810,6 +816,10 @@ dialog.oc-drawer[open] .oc-drawer-content {
 .oc-calendar-nav:hover { background: var(--oc-accent); }
 .oc-calendar-nav:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px; }
 .oc-calendar-grid { border-collapse: collapse; table-layout: fixed; }
+/* Phone: slightly smaller days and padding, so a month fits a 360px screen inside a card. */
+@media (max-width: 24rem) {
+  .oc-calendar { --oc-calendar-cell: 2.1rem; padding: 0.6rem; }
+}
 .oc-calendar-grid th,
 .oc-calendar-grid td { padding: 0; text-align: center; }
 .oc-calendar-weekday { inline-size: var(--oc-calendar-cell); padding-block-end: 0.25rem; font-size: 0.75rem; font-weight: 500; color: var(--oc-muted-foreground); }
@@ -855,10 +865,12 @@ input.oc-input[type="date"],
 input.oc-input[type="time"],
 input.oc-input[type="datetime-local"],
 input.oc-input[type="month"] { inline-size: auto; min-inline-size: 11rem; }
+/* Chromium pads the date fields 1px top and bottom: without it a date, time or month field is as high as a text field. */
+input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"])::-webkit-datetime-edit-fields-wrapper { padding-block: 0; }
 
 /* ===================================================================
    CHART TOKENS — categorical series colors from the Omnia palette (light-dark). Use as fill/stroke/background.
-   Helpers: .oc-chart-legend · .oc-chart-swatch · .oc-chart-bars (+ --oc-bar) · .oc-chart-pie (conic-gradient from inline stops)
+   Helpers: .oc-chart-legend · .oc-chart-swatch · .oc-chart-bars (+ --oc-bar) · .oc-chart-pie (conic-gradient from --oc-pie-stops)
    Series: nth-child auto-assigns --oc-chart-color 1..5 on .oc-chart-bars > *, .oc-chart-legend > *.
    =================================================================== */
 :root {
@@ -907,7 +919,8 @@ input.oc-input[type="month"] { inline-size: auto; min-inline-size: 11rem; }
 .oc-chart-bars > :nth-child(5n + 3) { --oc-chart-color: var(--oc-chart-3); }
 .oc-chart-bars > :nth-child(5n + 4) { --oc-chart-color: var(--oc-chart-4); }
 .oc-chart-bars > :nth-child(5n + 5) { --oc-chart-color: var(--oc-chart-5); }
-.oc-chart-pie { --oc-pie-size: 9rem; inline-size: var(--oc-pie-size); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--oc-chart-1) 0 40%, var(--oc-chart-2) 0 65%, var(--oc-chart-3) 0 82%, var(--oc-chart-4) 0 100%); }
+/* Pie: stops from --oc-pie-stops (or an inline background); without them an empty muted disc, never sample slices */
+.oc-chart-pie { --oc-pie-size: 9rem; inline-size: var(--oc-pie-size); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--oc-pie-stops, var(--oc-muted) 0 100%)); }
 .oc-chart-pie--donut { mask: radial-gradient(circle, transparent 0 52%, var(--color-black-60) 53%); }
 
 /* ===================================================================
@@ -987,6 +1000,16 @@ input.oc-input[type="month"] { inline-size: auto; min-inline-size: 11rem; }
 }
 .oc-scroll-area:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
 .oc-scroll-area--x { max-block-size: none; overflow-y: hidden; white-space: nowrap; }
+/* 0.18.0: bare - only the scrolling and the themed scrollbar (and the focus ring); no padding, frame or height cap.
+   Size it with your layout (flex: 1 with min-block-size: 0, a block-size). Before --shadows so the two still combine. */
+.oc-scroll-area--bare {
+  max-block-size: none;
+  padding: 0;
+  font-size: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
 /* shadows at the edges that still have content to scroll to (pure CSS, no JavaScript) */
 .oc-scroll-area--shadows {
   --oc-scroll-shadow: oklch(from var(--oc-foreground) l c h / 0.18);
@@ -1002,3 +1025,25 @@ input.oc-input[type="month"] { inline-size: auto; min-inline-size: 11rem; }
 .oc-separator-text::before,
 .oc-separator-text::after { content: ""; flex: 1; block-size: 1px; background: var(--oc-border); }
 .oc-separator--strong { background: var(--oc-border-strong); }
+
+/* 0.18.0 modifiers (no style attribute needed). */
+/* Item without padding (a row that holds its own padded content). After .oc-item--sm on purpose. */
+.oc-item--flush { padding: 0; }
+/* Combobox over the full width of its column (the default is min(100%, 18rem)). */
+.oc-combobox--full { inline-size: 100%; }
+/* Chart legend with room above it (0.75rem), under a chart without a gap of its own. */
+.oc-chart-legend--mt-0\.75 { margin-top: 0.75rem; }
+/* Scroll area: a fixed maximum height (11rem) and the padding of a bare area in parts. */
+.oc-scroll-area--max-11 { max-block-size: 11rem; }
+.oc-scroll-area--py-0\.5 { padding-block: 0.5rem; }
+.oc-scroll-area--px-0\.75 { padding-inline: 0.75rem; }
+
+/* 0.18.0 modifiers, round 3. */
+/* Aspect box of 5:2 (a banner) and placeholder tones with white text on top (examples without a picture). */
+.oc-aspect--5-2 { --oc-aspect: 5 / 2; }
+.oc-aspect--teal { background: var(--color-teal-70); }
+.oc-aspect--chocolate { background: var(--color-chocolate-80); }
+.oc-aspect--slateblue { background: var(--color-slateblue-70); }
+.oc-aspect--forestgreen { background: var(--color-forestgreen-60); }
+.oc-aspect--crimson { background: var(--color-crimson-70); }
+.oc-aspect--royalblue { background: var(--color-royalblue-70); }

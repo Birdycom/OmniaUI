@@ -1,4 +1,5 @@
-// File: packages/vue/src/blockParts/sidebarBlock.ts | Map: data types -> props -> snippet data (brand, user, breadcrumbs, groups of sidebar-01..05)
+// File: packages/vue/src/blockParts/sidebarBlock.ts | Map: data types -> props -> initials helper
+// 0.18.0: no demo data any more (brand, groups, user and breadcrumbs only when passed).
 // Shared by the sidebar page blocks (OcBlockSidebar01..05). Lives outside src/blocks so the index generator does not list it.
 
 export interface SidebarBlockSubItem {
@@ -67,79 +68,6 @@ export interface SidebarBlockProps {
   /** aria-label of the aside. */
   navLabel?: string
 }
-
-export const SIDEBAR_BRAND: SidebarBlockBrand = { title: 'Documentation', sub: 'v1.0.0', icon: 'mdi:layers-outline', href: '#' }
-export const SIDEBAR_USER: SidebarBlockUser = { name: 'User 1', email: 'user1@company1.example', initials: 'U1' }
-export const SIDEBAR_CRUMBS: SidebarBlockCrumb[] = [{ label: 'Building', href: '#', icon: 'mdi:home-outline' }, { label: 'Overview' }]
-
-/** The groups of sidebar-01 and sidebar-04. */
-export const SIDEBAR_BASE_GROUPS: SidebarBlockGroup[] = [
-  {
-    label: 'Getting started',
-    items: [
-      { label: 'Introduction', icon: 'mdi:book-open-variant-outline', current: true },
-      { label: 'Installation', icon: 'mdi:code-tags' },
-      { label: 'Configuration', icon: 'mdi:cog-outline' },
-    ],
-  },
-  {
-    label: 'Building',
-    items: [
-      { label: 'Components', icon: 'mdi:layers-outline', badge: '24' },
-      { label: 'Blocks', icon: 'mdi:file-document-outline' },
-      { label: 'Charts', icon: 'mdi:chart-bar' },
-    ],
-  },
-]
-
-/** sidebar-02: three folding groups, the last one closed. */
-export const SIDEBAR_02_GROUPS: SidebarBlockGroup[] = [
-  {
-    label: 'Getting started',
-    items: [
-      { label: 'Introduction', icon: 'mdi:book-open-variant-outline', current: true },
-      { label: 'Installation', icon: 'mdi:code-tags' },
-    ],
-  },
-  {
-    label: 'Building',
-    items: [
-      { label: 'Components', icon: 'mdi:layers-outline' },
-      { label: 'Blocks', icon: 'mdi:file-document-outline' },
-    ],
-  },
-  {
-    label: 'Reference',
-    open: false,
-    items: [
-      { label: 'Configuration', icon: 'mdi:cog-outline' },
-      { label: 'Charts', icon: 'mdi:chart-bar' },
-    ],
-  },
-]
-
-/** sidebar-03: items with visible submenus. */
-export const SIDEBAR_03_GROUPS: SidebarBlockGroup[] = [
-  {
-    label: 'Getting started',
-    items: [
-      { label: 'Introduction', icon: 'mdi:book-open-variant-outline', current: true, items: [{ label: 'Overview' }, { label: 'Quick start' }, { label: 'Tokens' }] },
-      { label: 'Components', icon: 'mdi:layers-outline', items: [{ label: 'Buttons' }, { label: 'Forms' }, { label: 'Navigation' }] },
-    ],
-  },
-]
-
-/** sidebar-05: items that fold a submenu. */
-export const SIDEBAR_05_GROUPS: SidebarBlockGroup[] = [
-  {
-    label: 'Platform',
-    items: [
-      { label: 'Dashboard', icon: 'mdi:home-outline', open: true, items: [{ label: 'Overview' }, { label: 'Analytics' }, { label: 'Reports' }] },
-      { label: 'Projects', icon: 'mdi:folder-outline', items: [{ label: 'Active' }, { label: 'Archived' }] },
-      { label: 'Team', icon: 'mdi:account-outline', items: [{ label: 'Members' }, { label: 'Roles' }, { label: 'Invitations' }] },
-    ],
-  },
-]
 
 export const initialsOf = (name: string) =>
   name

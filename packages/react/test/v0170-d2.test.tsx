@@ -153,8 +153,12 @@ describe("0.17.0 combobox catalog mode", () => {
     expect(list.getAttribute("data-open")).toBe("false");
     const input = screen.getByRole("combobox");
     fireEvent.focus(input);
+    // 0.18.0: focus alone (a dialog that focuses the field) keeps it closed; the click of the user opens it
+    fireEvent.click(input);
     expect(list.getAttribute("data-open")).toBe("");
-    expect((list as HTMLElement).style.position).toBe("fixed");
+    // 0.18.0: the place as data; .oc-combobox-list--portal makes it fixed
+    expect((list as HTMLElement).style.getPropertyValue("--oc-portal-top")).toMatch(/px$/);
+    expect((list as HTMLElement).style.position).toBe("");
     const option = screen.getByText("Company 1").closest("li")!;
     // A press in the list does not take the focus from the field.
     expect(fireEvent.mouseDown(option)).toBe(false);

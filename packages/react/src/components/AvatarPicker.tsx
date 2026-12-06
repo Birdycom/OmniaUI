@@ -51,7 +51,7 @@ export const AvatarPicker = forwardRef<HTMLDivElement, AvatarPickerProps>(functi
       data-oc-max-kb={maxKb}
       {...rest}
     >
-      <label className="oc-avatar-picker__preview" htmlFor={id} title="Choose an image">
+      <label className="oc-avatar-picker__preview oc-tooltip" htmlFor={id} data-tooltip="Choose an image">
         <span data-oc-initials="">{initials}</span>
         <input className="oc-avatar-picker__file" id={id} type="file" accept={accept} name={name} {...inputProps} />
       </label>

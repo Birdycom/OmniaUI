@@ -1,0 +1,623 @@
+<!--oc-page {"title": "OmniaUI - Rich text", "category": "Forms", "description": "A small rich text editor for mail texts and signatures: bold, italic, underline, lists, links, images, undo. Pastes from Outlook and Word, sanitizes everything that comes in.", "nav": "Rich text", "since": "0.18.0", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": ["<script src=\"/js/vendor/purify.min.js\"></script>", "<script src=\"/js/vendor/squire.js\"></script>", "<script type=\"module\" src=\"/js/oc-rich-text.js\"></script>", "<script src=\"/js/vendor/iconify-icon.min.js\"></script>"]}-->
+<!-- File: apps/site/src/content/ui/components/rich-text.html | Map: hero -> demos (mail text, signature with a logo, in a dialog) -> install -> images -> pasting from Outlook and Word -> security -> keyboard -> reference -> browser support -> source -->
+<section class="oc-hero" id="overview">
+        <h1 class="oc-hero-title">Rich text</h1>
+        <p class="oc-hero-text">A small editor for mail texts, templates and signatures: bold, italic, underline, bulleted and numbered lists, links, images, clear formatting, undo and redo. Text pasted from Outlook or Word keeps its tables, colours and fonts; everything that comes in is sanitized. Template tokens such as <code>{customer}</code> stay plain text. <a href="../components.html">All components</a>.</p>
+      </section><section class="oc-docs-section" id="demo">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Demo</h2>
+          <span class="oc-section-header__badge-file oc-badge-source-file">snippets/rich-text.html</span>
+          <p class="oc-section-header__desc">Markup and CSS, with <code>rich-text.js</code> for the behaviour. The editing engine (<a href="https://github.com/neilj/Squire" target="_blank" rel="noopener">squire-rte</a>, MIT) and the sanitizer (<a href="https://github.com/cure53/DOMPurify" target="_blank" rel="noopener">DOMPurify</a>) are installed by your app and passed in, so they are only in the bundles that use them. The markup is also the snippet <code>packages/ui/snippets/rich-text.html</code>.</p>
+        </div>
+        <div class="oc-section-content">
+          <h3 class="oc-section-content__title" id="mail-text">Mail text <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc">Select text and use the toolbar or the shortcuts (Ctrl+B, Ctrl+I, Ctrl+U, Ctrl+K for a link). The tokens between braces are plain text that your app fills in. The HTML goes to the form in a hidden input (<code>name</code>) and to <code>onChange</code> / <code>v-model</code> / the Livewire property.</p>
+          <oc-demo title="Rich text - mail text">
+<div class="inline-size-full max-inline-size-160">
+<div class="oc-rich-text" id="rt-mail" data-oc-rich-text data-placeholder="Write your message">
+  <div class="oc-rich-text__toolbar" role="toolbar" aria-label="Formatting" aria-controls="rt-mail-content">
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bold" aria-pressed="false" aria-label="Bold" data-tooltip="Bold (Ctrl+B)"><iconify-icon icon="mdi:format-bold" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="italic" aria-pressed="false" aria-label="Italic" data-tooltip="Italic (Ctrl+I)"><iconify-icon icon="mdi:format-italic" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="underline" aria-pressed="false" aria-label="Underline" data-tooltip="Underline (Ctrl+U)"><iconify-icon icon="mdi:format-underline" aria-hidden="true"></iconify-icon></button></div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bulletList" aria-pressed="false" aria-label="Bulleted list" data-tooltip="Bulleted list"><iconify-icon icon="mdi:format-list-bulleted" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="numberedList" aria-pressed="false" aria-label="Numbered list" data-tooltip="Numbered list"><iconify-icon icon="mdi:format-list-numbered" aria-hidden="true"></iconify-icon></button></div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="link" aria-pressed="false" aria-label="Link" data-tooltip="Link (Ctrl+K)" popovertarget="rt-mail-link"><iconify-icon icon="mdi:link-variant" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="image" aria-label="Image" data-tooltip="Image"><iconify-icon icon="mdi:image-outline" aria-hidden="true"></iconify-icon></button></div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="clear" aria-label="Clear formatting" data-tooltip="Clear formatting"><iconify-icon icon="mdi:format-clear" aria-hidden="true"></iconify-icon></button></div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="undo" aria-label="Undo" data-tooltip="Undo (Ctrl+Z)"><iconify-icon icon="mdi:undo" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="redo" aria-label="Redo" data-tooltip="Redo (Ctrl+Y)"><iconify-icon icon="mdi:redo" aria-hidden="true"></iconify-icon></button></div>
+  </div>
+  <div class="oc-rich-text__content" id="rt-mail-content" aria-label="Mail text" data-placeholder="Write your message"></div>
+  <div class="oc-popover oc-rich-text__link" id="rt-mail-link" popover>
+    <label class="oc-field-label" for="rt-mail-link-url">Link address</label>
+    <input class="oc-input" id="rt-mail-link-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" aria-describedby="rt-mail-link-error">
+    <p class="oc-field-error oc-rich-text__link-error" id="rt-mail-link-error"></p>
+    <div class="oc-rich-text__link-actions"><button type="button" class="oc-btn oc-btn--sm" data-oc-rt-link="apply">Apply</button><button type="button" class="oc-btn oc-btn--ghost oc-btn--sm" data-oc-rt-link="remove">Remove link</button></div>
+  </div>
+  <input type="file" class="oc-rich-text__file" accept="image/png,image/jpeg,image/gif,image/webp" hidden tabindex="-1" aria-hidden="true">
+  <input type="hidden" class="oc-rich-text__value" name="body" value="&lt;div&gt;Dear {customer},&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Your order &lt;b&gt;{order_number}&lt;/b&gt; is ready. Pick it up at the shop, or we deliver it on &lt;u&gt;{delivery_date}&lt;/u&gt;.&lt;/div&gt;&lt;ul&gt;&lt;li&gt;Opening hours: Monday to Friday, 9:00 to 17:00&lt;/li&gt;&lt;li&gt;Questions? Mail &lt;a href=&quot;mailto:info@company1.example&quot;&gt;info@company1.example&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;Kind regards,&lt;/div&gt;&lt;div&gt;Company 1&lt;/div&gt;">
+  <p class="oc-rich-text__notice" id="rt-mail-notice" role="status" aria-live="polite"></p>
+</div>
+</div>
+<oc-code lang="html">&lt;!-- once: npm install squire-rte dompurify, then npx omniaui copy-js squire purify rich-text --&gt;
+&lt;script type="module" src="/js/oc-squire.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="/js/oc-purify.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="/js/oc-rich-text.js"&gt;&lt;/script&gt;
+
+&lt;form method="post" action="/templates/1"&gt;
+  &lt;!-- the script draws the toolbar when the markup has none; the full markup is the snippet rich-text.html --&gt;
+  &lt;div class="inline-size-full max-inline-size-160"&gt;
+    &lt;div class="oc-rich-text" id="rt-mail" data-oc-rich-text="" data-placeholder="Write your message"&gt;
+      &lt;div class="oc-rich-text__toolbar" role="toolbar" aria-label="Formatting" aria-controls="rt-mail-content"&gt;
+        &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;
+          &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bold" aria-pressed="false" aria-label="Bold" data-tooltip="Bold (Ctrl+B)"&gt;
+            &lt;iconify-icon icon="mdi:format-bold" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+          &lt;/button&gt;
+          &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="italic" aria-pressed="false" aria-label="Italic" data-tooltip="Italic (Ctrl+I)"&gt;
+            &lt;iconify-icon icon="mdi:format-italic" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+          &lt;/button&gt;
+          &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="underline" aria-pressed="false" aria-label="Underline" data-tooltip="Underline (Ctrl+U)"&gt;
+            &lt;iconify-icon icon="mdi:format-underline" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;
+          &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bulletList" aria-pressed="false" aria-label="Bulleted list" data-tooltip="Bulleted list"&gt;
+            &lt;iconify-icon icon="mdi:format-list-bulleted" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+          &lt;/button&gt;
+          &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="numberedList" aria-pressed="false" aria-label="Numbered list" data-tooltip="Numbered list"&gt;
+            &lt;iconify-icon icon="mdi:format-list-numbered" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;
+          &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="link" aria-pressed="false" aria-label="Link" data-tooltip="Link (Ctrl+K)" popovertarget="rt-mail-link"&gt;
+            &lt;iconify-icon icon="mdi:link-variant" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+          &lt;/button&gt;
+          &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="image" aria-label="Image" data-tooltip="Image"&gt;
+            &lt;iconify-icon icon="mdi:image-outline" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;
+          &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="clear" aria-label="Clear formatting" data-tooltip="Clear formatting"&gt;
+            &lt;iconify-icon icon="mdi:format-clear" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;
+          &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="undo" aria-label="Undo" data-tooltip="Undo (Ctrl+Z)"&gt;
+            &lt;iconify-icon icon="mdi:undo" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+          &lt;/button&gt;
+          &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="redo" aria-label="Redo" data-tooltip="Redo (Ctrl+Y)"&gt;
+            &lt;iconify-icon icon="mdi:redo" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="oc-rich-text__content" id="rt-mail-content" aria-label="Mail text" data-placeholder="Write your message"&gt;&lt;/div&gt;
+      &lt;div class="oc-popover oc-rich-text__link" id="rt-mail-link" popover=""&gt;
+        &lt;label class="oc-field-label" for="rt-mail-link-url"&gt;Link address&lt;/label&gt;
+        &lt;input class="oc-input" id="rt-mail-link-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" aria-describedby="rt-mail-link-error"&gt;
+        &lt;p class="oc-field-error oc-rich-text__link-error" id="rt-mail-link-error"&gt;&lt;/p&gt;
+        &lt;div class="oc-rich-text__link-actions"&gt;
+          &lt;button type="button" class="oc-btn oc-btn--sm" data-oc-rt-link="apply"&gt;Apply&lt;/button&gt;
+          &lt;button type="button" class="oc-btn oc-btn--ghost oc-btn--sm" data-oc-rt-link="remove"&gt;Remove link&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;input type="file" class="oc-rich-text__file" accept="image/png,image/jpeg,image/gif,image/webp" hidden tabindex="-1" aria-hidden="true"&gt;
+      &lt;input type="hidden" class="oc-rich-text__value" name="body" value="&lt;div&gt;Dear {customer},&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Your order &lt;b&gt;{order_number}&lt;/b&gt; is ready. Pick it up at the shop, or we deliver it on &lt;u&gt;{delivery_date}&lt;/u&gt;.&lt;/div&gt;&lt;ul&gt;&lt;li&gt;Opening hours: Monday to Friday, 9:00 to 17:00&lt;/li&gt;&lt;li&gt;Questions? Mail &lt;a href=&amp;quot;mailto:info@company1.example&amp;quot;&gt;info@company1.example&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;Kind regards,&lt;/div&gt;&lt;div&gt;Company 1&lt;/div&gt;"&gt;
+      &lt;p class="oc-rich-text__notice" id="rt-mail-notice" role="status" aria-live="polite"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type="submit" class="oc-btn"&gt;Save template&lt;/button&gt;
+&lt;/form&gt;
+&lt;script&gt;
+  document.addEventListener("oc-rich-text-change", (e) =&gt; console.log(e.detail.html));
+&lt;/script&gt;</oc-code>
+<oc-code lang="tsx">import { useState } from "react";
+import Squire from "squire-rte";
+import DOMPurify from "dompurify";
+import { RichText, Button } from "@birdycom/omniaui-react";
+
+export function MailText() {
+  const [body, setBody] = useState(
+    '&lt;div&gt;Dear {customer},&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Your order &lt;b&gt;{order_number}&lt;/b&gt; is ready. Pick it up at the shop, or we deliver it on &lt;u&gt;{delivery_date}&lt;/u&gt;.&lt;/div&gt;&lt;ul&gt;&lt;li&gt;Opening hours: Monday to Friday, 9:00 to 17:00&lt;/li&gt;&lt;li&gt;Questions? Mail &lt;a href="mailto:info@company1.example"&gt;info@company1.example&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;Kind regards,&lt;/div&gt;&lt;div&gt;Company 1&lt;/div&gt;'
+  );
+
+  return (
+    &lt;div className="inline-size-full max-inline-size-160"&gt;
+      &lt;form method="post" action="/templates/1"&gt;
+        &lt;RichText
+          engine={Squire}
+          sanitize={DOMPurify}
+          value={body}
+          onChange={setBody}
+          name="body"
+          label="Mail text"
+          placeholder="Write your message"
+        /&gt;
+        &lt;Button type="submit"&gt;Save template&lt;/Button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from "vue";
+import Squire from "squire-rte";
+import DOMPurify from "dompurify";
+import { OcRichText, OcButton } from "@birdycom/omniaui-vue";
+
+const body = ref(
+  '&lt;div&gt;Dear {customer},&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Your order &lt;b&gt;{order_number}&lt;/b&gt; is ready. Pick it up at the shop, or we deliver it on &lt;u&gt;{delivery_date}&lt;/u&gt;.&lt;/div&gt;&lt;ul&gt;&lt;li&gt;Opening hours: Monday to Friday, 9:00 to 17:00&lt;/li&gt;&lt;li&gt;Questions? Mail &lt;a href="mailto:info@company1.example"&gt;info@company1.example&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;Kind regards,&lt;/div&gt;&lt;div&gt;Company 1&lt;/div&gt;'
+);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="inline-size-full max-inline-size-160"&gt;
+    &lt;form method="post" action="/templates/1"&gt;
+      &lt;OcRichText
+        v-model="body"
+        :engine="Squire"
+        :sanitize="DOMPurify"
+        name="body"
+        label="Mail text"
+        placeholder="Write your message"
+      /&gt;
+      &lt;OcButton type="submit"&gt;Save template&lt;/OcButton&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">{{-- once in the layout (npm install squire-rte dompurify; npx omniaui copy-js squire purify rich-text):
+&lt;script type="module" src="/js/oc-squire.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="/js/oc-purify.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="/js/oc-rich-text.js"&gt;&lt;/script&gt; --}}
+@php
+    $template = '&lt;div&gt;Dear {customer},&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Your order &lt;b&gt;{order_number}&lt;/b&gt; is ready. Pick it up at the shop, or we deliver it on &lt;u&gt;{delivery_date}&lt;/u&gt;.&lt;/div&gt;&lt;ul&gt;&lt;li&gt;Opening hours: Monday to Friday, 9:00 to 17:00&lt;/li&gt;&lt;li&gt;Questions? Mail &lt;a href="mailto:info@company1.example"&gt;info@company1.example&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;Kind regards,&lt;/div&gt;&lt;div&gt;Company 1&lt;/div&gt;';
+@endphp
+&lt;form method="post" action="/templates/1"&gt;
+    @csrf
+    &lt;x-oc::rich-text name="body" label="Mail text" placeholder="Write your message"
+        :value="old('body', $template)" /&gt;
+    &lt;button type="submit" class="oc-btn"&gt;Save template&lt;/button&gt;
+&lt;/form&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class MailTemplate extends Component
+{
+    public string $body = '&lt;div&gt;Dear {customer},&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Your order &lt;b&gt;{order_number}&lt;/b&gt; is ready. Pick it up at the shop, or we deliver it on &lt;u&gt;{delivery_date}&lt;/u&gt;.&lt;/div&gt;&lt;ul&gt;&lt;li&gt;Opening hours: Monday to Friday, 9:00 to 17:00&lt;/li&gt;&lt;li&gt;Questions? Mail &lt;a href="mailto:info@company1.example"&gt;info@company1.example&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;Kind regards,&lt;/div&gt;&lt;div&gt;Company 1&lt;/div&gt;';
+
+    public function save(): void
+    {
+        // Sanitize $this-&gt;body on the server (an HTML purifier) before you store or send it.
+    }
+
+    public function render()
+    {
+        return view('livewire.mail-template');
+    }
+}
+
+{{-- resources/views/livewire/mail-template.blade.php --}}
+&lt;div&gt;
+    &lt;x-oc::wire.rich-text model="body" label="Mail text" placeholder="Write your message" /&gt;
+    &lt;button type="button" class="oc-btn" wire:click="save"&gt;Save template&lt;/button&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
+
+          <h3 class="oc-section-content__title" id="signature">Signature with a logo <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc"><code>paper</code> gives the text a light canvas in both themes, as the message looks in a mail program, so pasted dark text stays readable. The image button uploads through <code>onImageUpload</code> (React), <code>image-upload</code> (Vue) or <code>upload-url</code> (Blade, Livewire); without a hook an image becomes a <code>data:</code> URI of at most 256 KB. The demo embeds its logo as a PNG; the code uses a URL.</p>
+          <oc-demo title="Rich text - signature">
+<div class="inline-size-full max-inline-size-160">
+<div class="oc-rich-text oc-rich-text--paper oc-rich-text--min-h-7" id="rt-signature" data-oc-rich-text>
+  <div class="oc-rich-text__toolbar" role="toolbar" aria-label="Formatting" aria-controls="rt-signature-content">
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bold" aria-pressed="false" aria-label="Bold" data-tooltip="Bold (Ctrl+B)"><iconify-icon icon="mdi:format-bold" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="italic" aria-pressed="false" aria-label="Italic" data-tooltip="Italic (Ctrl+I)"><iconify-icon icon="mdi:format-italic" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="underline" aria-pressed="false" aria-label="Underline" data-tooltip="Underline (Ctrl+U)"><iconify-icon icon="mdi:format-underline" aria-hidden="true"></iconify-icon></button></div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bulletList" aria-pressed="false" aria-label="Bulleted list" data-tooltip="Bulleted list"><iconify-icon icon="mdi:format-list-bulleted" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="numberedList" aria-pressed="false" aria-label="Numbered list" data-tooltip="Numbered list"><iconify-icon icon="mdi:format-list-numbered" aria-hidden="true"></iconify-icon></button></div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="link" aria-pressed="false" aria-label="Link" data-tooltip="Link (Ctrl+K)" popovertarget="rt-signature-link"><iconify-icon icon="mdi:link-variant" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="image" aria-label="Image" data-tooltip="Image"><iconify-icon icon="mdi:image-outline" aria-hidden="true"></iconify-icon></button></div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="clear" aria-label="Clear formatting" data-tooltip="Clear formatting"><iconify-icon icon="mdi:format-clear" aria-hidden="true"></iconify-icon></button></div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="undo" aria-label="Undo" data-tooltip="Undo (Ctrl+Z)"><iconify-icon icon="mdi:undo" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="redo" aria-label="Redo" data-tooltip="Redo (Ctrl+Y)"><iconify-icon icon="mdi:redo" aria-hidden="true"></iconify-icon></button></div>
+  </div>
+  <div class="oc-rich-text__content" id="rt-signature-content" aria-label="Signature"></div>
+  <div class="oc-popover oc-rich-text__link" id="rt-signature-link" popover>
+    <label class="oc-field-label" for="rt-signature-link-url">Link address</label>
+    <input class="oc-input" id="rt-signature-link-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" aria-describedby="rt-signature-link-error">
+    <p class="oc-field-error oc-rich-text__link-error" id="rt-signature-link-error"></p>
+    <div class="oc-rich-text__link-actions"><button type="button" class="oc-btn oc-btn--sm" data-oc-rt-link="apply">Apply</button><button type="button" class="oc-btn oc-btn--ghost oc-btn--sm" data-oc-rt-link="remove">Remove link</button></div>
+  </div>
+  <input type="file" class="oc-rich-text__file" accept="image/png,image/jpeg,image/gif,image/webp" hidden tabindex="-1" aria-hidden="true">
+  <input type="hidden" class="oc-rich-text__value" name="signature" value="&lt;table style=&quot;border-collapse: collapse&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;padding: 0 12px 0 0; vertical-align: middle&quot;&gt;&lt;img src=&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOoAAAA0CAYAAACEoKQRAAAQAElEQVR4nOydC3wU1bnAvzOzyZIgIRFIIMkmhFsUAbVKAalioVZFyIOHqddevYRetV5FLQpJqOVH6qMhqKnX5y0+qqDXKsolCQSUh1gr8mgqvngqIdkNSFCSIDHZ7M6cft/sbjK72SSbTVhmw/nzG2b2zJmzZ2bPd77vfN85EwkEAoHhkUAgEBgeIagCQRggBFUgCANMECSWjMIcYFIGHk7ALRlCgw23XcDVMmvZ4ldAIDhHYNBN3AL6MIROODvChgK7RAis4FygW4KakrX8Kc75PWAgGGNPV5fk3gsCQR9GDjSjEYXUzcTYUdcNajiwaQMIBH2UgARVM3eB/RGMy8SBF1xTderglj0gEPRBAvP6usakxiYc6igQBEmXgurSpmfdcRQIye66CgR9jq41qisEEx6EU10Fgm4QSBx1AoQP4VRXgSBgAhHUcDB7PYRTXQWCgBFTCAWCMEAIqkAQBgQ917evM27cnyNqhzVMBYnnAPCr0VM1FFxxZycH/hXu35WYaUV1ycJ9eMxBIPCD1o4S61cBg5voMwe21W7+IevE6oLT3Smn1wT1vKhIuHX6ZZA1+SJIHRYL0eZIYAxAUTnUnfoBtn9eDS+XVcA/DxwNuMxXlsyBn//k37TjQ9bv4Jr5L0EIYEkZhVOPs7pnGbBR7iT9eZM7fRTnyvyUrGVrJYc0/0h57jcgEPhwPLEhE+UgE3pIr5i+100cCeuL50L+rT+D0Wnx0L+fS0gJWWIwOLY/ZKIAryrIhkW3TA6ozFtvuAzGjw65b4hZMpctkJj0bpuQdorMOZujmPhHqZmFl4FA0Aa2pSIUUv4CHkdBD+mxoN70i4uh6O7rIS0xrlU4O2JAtBnuyBoPubdc3Wm+qeNGwPzsK7T8oSQ5Y/lsfL6PQPctjREql4tHZC8bCIJznuTs4qiUzKIiPHwHtzjoBXokqCMtg+CuOVfAoIHRAV9jjjTBzdddAtOuGOn3PGnS4vumw7BBAyCUpGQsG4O931Pg3fspOKhYq6r8x/E1sZHW0jymcHkI53AbnjvhVQDjkx12djMIzlmGZBecl5xR9F/M3nIInRaLoBeHlj0qaF76OG08qsdW2wBvbv4cyrcf0MaVM68eDXfMHA9jRiS0atzzY6JhxpWjYOOOQ63XTRqbAvfdNAkmjLGASQ65M5pxxu7EfaIurQlTF1lL85/DY17jTjxatvBb3L00bPrjm00mZzleOtp9SkZHQTb+WK9111Eg6Bv0s0c9g+6MuT4+jRbcIqGHBC2oIxLPh6suTQVJZ+/uO3IC5j9eqgmoh7V/2wubd38FKxbPgisvSdWElbZLRw7Vyjh89KSW75E7r9U0tAcV1Rajf91e2t59ktOLUUAd07wSOZTG18StsHbg0T1WvrDKkrX8IeD8YfQCl0uMr2uOtO/oUEiz35JT7YenqcDuBtcMKs/N0sN6D+/02Wrz8B2w+peK76XosMrAsXBpW9V4nq00/zEcT+OAn9FihPG4ReGj+l4F+KvKTA8fLXnASnkTs56wSNy5BM/Ndn9nE267sZQl2Al9CD73lzKzcBxXpU3QZrK9ipbEPPd35WM5V+EFZO404X4LMOkRW8miXdDBcyIzEFpaZgFnd2P3e7H7WoLuk+q4EQ+ePFqad6DdffuvS05iZtGF2CvmYfOYjmkJuDlx+xItomI1MnK1bfX9dI9AQ5EWOyvHOv/UfX0LtqosW2nuRn91xXv8d7zH16BtVdkGbo6Y4ykvCN5iHNZxBiuhhwStusaPToIhcf1bPzecbobn39npJaQeTje1aB7f2rrT8HXNSfjrps9g6QtbWoXUF3uLEzZsPwiNzS0QCiTZfhHuUnRJLUxSX6yo+I2js+usJblvYsO5AIXmt9Ulizd3JKSps4ousjRX7kEhXYcfb4A2IQX38c0ofH+32CvfHz6zcDh0BZfi0FHxOjaqrfiJBvyauU5CgI3ydhTMfySnF01IzVw2Q+bOTylN951RrmvYFnKcQdcvD4i0ZC5/1v1dN+gEjTqGdMbVjywZy5dTGML3QrQ6Upnd8TGaK6+TsOiuJUgYhuN2Jx58gXW5P8C6/J7yY8554BJSghTOpdiZvYrfV+LxFRxend+AT6VEfz0DPsPv90wpMOFzzQD90k/G1wcjpNRhYl3utZrTfoXhvXroBYIW1JGWwWCOaFPI39Y3apqzI+jc+HnPwdS7XoTcZzbC+xWH/eYjgS9+4yPY1ElZvY3K2eXgbZ7UKLK0H3oBEhhFgW34640NIPtkRZW2dOVBRs1BjZrGw37XE2NDiWcSfIAdw1ro2JlhQu2SZ5nx2BjonBuxsd8BHa9dlrFBLziRVP8g6ASAxmsmk/JnPLwUuoYa0tKk9MeugK7rUgCdW4LXOu1sgecDU+Ry7CBqW89ymJKW+Wi870WpA/pb8D4m6ZKszMm7+zKC71F7FimykmYry33an3UULEELakx/s9dY8pvvTmuaM1ia7A7YisI796G34fk1OyGUSJz5eraq7U5ogB6SMOsxEpgVJDieNNSc+7FBTCPnFG10rKW1EYgHOdLVa8NtVAaaZ9FY8KM+efoBNWh0hklcGoG9u4lzPl3faLV6mfi10DkR7ryvK8yUQg41Ko/K1eVBS5Qv0Aua2R59Fe6mtt031KKWmUL1oDpLwNO9BAhYDJOUrmJ3Ee6KP6fKymCsiySBSp3sQX0mLHdWYsbjg7WKNTZSj7+r7WvgAgdEtOsIVaZMBL1VxdmH1Y32augGWJ97bCV5+TX//7vvoJcxzBTC9AdWQg4KaXcmRPQW2At6mW2oaRRmburxbKNIVckGL43C9ypO0zRrSf67ZFbTRseURudaswXgQVaBP2Iry3uJyiDzjKnqy+Aa8+nZoZqU26rKFlVS724ry8exGXvPKwfnXWs8Dm8PqYmd5xn3UnkR/XgOPrhtbZlYjCSpvwK3Vk2oGbiFcX453gu9GeRLHKv9AbXMB1QPqnNVaX65b11Ym2Ous7qsjLfF/tYtDLyqdPEnuFsKrjGvhziT6oihgyPbCprR3H1ddz4S6/VL0Ju/7c1eBev9JmwrcIJB6DVBZVIIvD5hBJl+nEuzvRJRE5ATyjevlobndEnUYDI1R4x/vuWS5NXInVLEKdzVeX8f3+rTu3McU+6D7uF3vE7jPyzsRe+sfHzKjEItDED5q8vyv8SO6EHUNGOtZXnP+ZSLHaH6OXSPRhSyl33rgiqewgendEnnYdfbavJLXCYTrU07MpjsciC6SOlvTqHOUVezfSZwhtas64Kgvb52h1PzzHq8vgnoWKJphD0xf40C9sAyt0f1qOeJ+sEcj6XoTeo6HFvu6PACle/CwSc5HjzxrlFccZADyOYnd4NJchzXJzj6nW6W7NHfMp3zFU3NCt8L0XpwdvPGOhyvowbdj15Z6hzcQsGw8XM6rvOXnxxOx4c1DJckTo4l9LDCz6B7NCkmqZ3DTpGk45IK9dDBeBwtgCPofFuPh/PdSWlMcozDvRZ1U2VpEj4Tiyc/1m1rZemDx8FABC2oX9tOQjMO5KL7uazGoYMHwOypY2Bl+Sd+819+YSI8uWAGRMgy7Nxrhfd2HsJY60EwAji+2su8HYEpZhPQGPH7zq4jb67qhHewN/4Cf9xSLGMrao9jWpHUo6vYs7dxEjVTh3a9FKHaVKdE2s8jqLGyqpJX0wZBgiEjB/QcFbWLX6cI3Q8KKrnuPQLipckoS9KsP45kqvxrNH3n1EJ9GtPGs0HTroMiqH4qmNROrqNg33rmcoqR01DGX2gm7svQ7JUxPUtnCTdKnK8GgxG0oH5y8BicPPUDCqrL50Hze//j+h/Dx59X+w3RzJ1xOaQMjdU08Oz4MfDTi1Oh/rQdtn9WBWcbFDDSGNQYPWOUJOZk5KXtVEi4yq9GLYihHXYR/sw0HrWi6Telev3iw9BNnC7XXJ9ZdkhmO4ZKivGpUmgo4NfSnikkRdnJZYZahE3UEtzmr8TtZhTiVicYdiKfRkRBd03yM07QDePTQ8egYv9R6qpaGZU6BP7y+znaPF2aAkim8I0/HwvlxXO1GUr6yRF7K48bQkgJ9GLSD6P38JHDIcdfbNADaopBaFrm6NPoR5Ya7ZrWJHMMd/oY2vmofRI7rINDHQbeplunGjiEoEfZFOvvhPt+ztcl1bvvG5i95b8B2gmpDYXiNWwFOdgYfoT730GIwM6zDjtk/UQHzfwlsxd0Zi/FXV3xV2PRoymEf1lXoZm0lgSXViU5JK1Jk+47m3hPsdINHxvD7CX8jGGox82sTa67Ayo0J4+3tZb9liy3HL6du2YEeVDIu0heRvrQIjfVm53RlZiW5j4fh4JNPXeF30pIbAJ+S6tAYNn72EmH37FeiIlXFc0z3M4JhYKahLsYXUqtbOeNrtCIMhf0XlQO96JD6XnQPcvkjKKhoZh51oqkloEq0V9ViHPVjeeg8LZOVKdwEcVdwYD0yNSiUArFPOtPNwd8DY0mSEhpPrCB4BiPe9k7rgdR6Hn5H0tG0ZrkrGUXk3BiGkvOLPxRSsvhN1HoaJWNXlvsVmV1k+cDzVLCWOGH3t8Cd9FsHd8v19LwnC7JS+jPMjiek37jG9d1eaTZr0H3DPCZ7CTNFRFhJ0ukvy47jvXV3aAXUjKNGYyEEKJGmCkEpnPosXT87xe6LLvccVfD0eMx0Wsb98DCpzZA5dE6LzPYH80tTli1YY82M8loUDwOhYOWJukdJzJq1pmMs88s9konal2VgXSI1qCCt5DSNLNC30C3YoIXsWl+0ZbCRssm50ZL1rLryaymjY4pDbxjiFsjzGCcP9HB+BSM666mToo+pWU+mgB25wrQnDCt1Emyqs1plTAgAN7PMZYzKZcmgIC7s2PNjv8D13TKkKHFm5nXlELqUFq1voE6x3b0ivOCPLgz7n8Vlq36AMeetdosIw+kQWl64bq/74e5f3gblr6wGYyKtTT/T9j4csE1yTtQFOyflqK3t8z3RM2aPBuOMxd4zwZio1BTb6xNqm+hjY69F6nzvU6nfLuBxkkkcPSDXkudFHVW6Pj6Bhv1Lfo8eI+F1WsX/5M+YGiD7tfLhEQL98ZIRT3u6eyoA/T9Iixj0PApBf3gDIIeaIo/V/o5Ve2OtxqSXlsvR/FTmpRPW2+w5v0vtS3EcBLWpIzCPYyxZwN4y8MJHJjfYyvJfQs6WD1Ck/UtGYXpnLGVAZS3SXZK/2ktX2ik17ocQQsiz71W158zDMef7E8JRwc+aWt7BhxjOk9ITpo76/ay+qBNgWRsKV5xM02UcKeN4QP6k1OtEs4QVd83Wi0Doj9GKyHN59R68lWAQRFvIWwPrylbvDWhJu4SbJz0rhsyQVtjd1oDA9iOsddbm81NI2gFDXTxcjNr2eLdNvOIsSioNP/1DX154Frm9gads5rTbjDiu5fkCMd2yeT8CR4+A676as8Bd6Vo0l5pLcvN9Z0tRNYEN0dOxQdDfwGQM4lsdAAAAY9JREFUxn0eU5hCXk8wk/NCfHZP4nhJNzSANFVSpsOZZFuBkzNYBa51oh5o+Rs5Ew37kroufW5oqoTVG/Zo0jgIgsbPGtCvUUgnV6158Bj0EZIzl09jruVvnhVTnylcvsb9UgBDEohGDXpmzFkgnOoqOAuQA49i5KBf1sj4OiMLKRGIoO6C8CGc6ioIER4HFS2UOJFc9wB4vb6Tn1IVeR0YnK4FlatlEC6EU10FIUOJifpfGsL1s0fRmxcKQf8CO842DD0W8w8wOF0KKjpCXoHwMClt7roKBN6w1nfT+YChMEXO6+qVO0YgMK8vV5eA0QmHOgrODpxZWdtKKPI+f4Xj1IfMjuZJ/tYHG5GAPaQpWcuf4pzfAwYEY55PV5fk3gsCQR8l4OVHDQc2bYgddR0tZJ4IBkIIqeBcoFvrBElYB15wTRVKBwW/Y+DsYkNz9z5raX4hCAR9nKAnB1gyCnOAaS+EopdJh+qvOZFTaxd5d4XjSHAuIWbxCARhgJjrKxCEAUJQBYIwQAiqQBAG/AsAAP//calE4QAAAAZJREFUAwBNZczMZJ30nAAAAABJRU5ErkJggg==&quot; alt=&quot;Company 1&quot; width=&quot;117&quot; height=&quot;26&quot;&gt;&lt;/td&gt;&lt;td style=&quot;padding: 0 0 0 12px; border-left: 2px solid #1d4e89; font-family: Arial, sans-serif; font-size: 13px; color: #333333&quot;&gt;&lt;div&gt;&lt;b style=&quot;color: #1d4e89&quot;&gt;Customer 1&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Sales, Company 1&lt;/div&gt;&lt;div&gt;&lt;a href=&quot;tel:+3220000000&quot;&gt;+32 2 000 00 00&lt;/a&gt; &amp;middot; &lt;a href=&quot;mailto:info@company1.example&quot;&gt;info@company1.example&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;a href=&quot;https://company1.example&quot;&gt;company1.example&lt;/a&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;">
+  <p class="oc-rich-text__notice" id="rt-signature-notice" role="status" aria-live="polite"></p>
+</div>
+</div>
+<oc-code lang="html">&lt;!-- once: npm install squire-rte dompurify, then npx omniaui copy-js squire purify rich-text --&gt;
+&lt;script type="module" src="/js/oc-squire.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="/js/oc-purify.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="/js/oc-rich-text.js"&gt;&lt;/script&gt;
+
+&lt;div class="inline-size-full max-inline-size-160"&gt;
+&lt;div class="oc-rich-text oc-rich-text--paper oc-rich-text--min-h-7" id="rt-signature" data-oc-rich-text data-name="signature" data-oc-upload-url="/signature-images"&gt;
+  &lt;div class="oc-rich-text__toolbar" role="toolbar" aria-label="Formatting" aria-controls="rt-signature-content"&gt;
+    &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;&lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bold" aria-pressed="false" aria-label="Bold" data-tooltip="Bold (Ctrl+B)"&gt;&lt;iconify-icon icon="mdi:format-bold" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/button&gt;&lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="italic" aria-pressed="false" aria-label="Italic" data-tooltip="Italic (Ctrl+I)"&gt;&lt;iconify-icon icon="mdi:format-italic" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/button&gt;&lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="underline" aria-pressed="false" aria-label="Underline" data-tooltip="Underline (Ctrl+U)"&gt;&lt;iconify-icon icon="mdi:format-underline" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;&lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bulletList" aria-pressed="false" aria-label="Bulleted list" data-tooltip="Bulleted list"&gt;&lt;iconify-icon icon="mdi:format-list-bulleted" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/button&gt;&lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="numberedList" aria-pressed="false" aria-label="Numbered list" data-tooltip="Numbered list"&gt;&lt;iconify-icon icon="mdi:format-list-numbered" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;&lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="link" aria-pressed="false" aria-label="Link" data-tooltip="Link (Ctrl+K)" popovertarget="rt-signature-link"&gt;&lt;iconify-icon icon="mdi:link-variant" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/button&gt;&lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="image" aria-label="Image" data-tooltip="Image"&gt;&lt;iconify-icon icon="mdi:image-outline" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;&lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="clear" aria-label="Clear formatting" data-tooltip="Clear formatting"&gt;&lt;iconify-icon icon="mdi:format-clear" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;&lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="undo" aria-label="Undo" data-tooltip="Undo (Ctrl+Z)"&gt;&lt;iconify-icon icon="mdi:undo" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/button&gt;&lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="redo" aria-label="Redo" data-tooltip="Redo (Ctrl+Y)"&gt;&lt;iconify-icon icon="mdi:redo" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-rich-text__content" id="rt-signature-content" aria-label="Signature"&gt;&lt;/div&gt;
+  &lt;div class="oc-popover oc-rich-text__link" id="rt-signature-link" popover&gt;
+    &lt;label class="oc-field-label" for="rt-signature-link-url"&gt;Link address&lt;/label&gt;
+    &lt;input class="oc-input" id="rt-signature-link-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" aria-describedby="rt-signature-link-error"&gt;
+    &lt;p class="oc-field-error oc-rich-text__link-error" id="rt-signature-link-error"&gt;&lt;/p&gt;
+    &lt;div class="oc-rich-text__link-actions"&gt;&lt;button type="button" class="oc-btn oc-btn--sm" data-oc-rt-link="apply"&gt;Apply&lt;/button&gt;&lt;button type="button" class="oc-btn oc-btn--ghost oc-btn--sm" data-oc-rt-link="remove"&gt;Remove link&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;input type="file" class="oc-rich-text__file" accept="image/png,image/jpeg,image/gif,image/webp" hidden tabindex="-1" aria-hidden="true"&gt;
+  &lt;input type="hidden" class="oc-rich-text__value" name="signature" value="&amp;lt;table style=&amp;quot;border-collapse: collapse&amp;quot;&amp;gt;&amp;lt;tbody&amp;gt;&amp;lt;tr&amp;gt;&amp;lt;td style=&amp;quot;padding: 0 12px 0 0; vertical-align: middle&amp;quot;&amp;gt;&amp;lt;img src=&amp;quot;data:image/png;base64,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&amp;quot; alt=&amp;quot;Company 1&amp;quot; width=&amp;quot;117&amp;quot; height=&amp;quot;26&amp;quot;&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;td style=&amp;quot;padding: 0 0 0 12px; border-left: 2px solid #1d4e89; font-family: Arial, sans-serif; font-size: 13px; color: #333333&amp;quot;&amp;gt;&amp;lt;div&amp;gt;&amp;lt;b style=&amp;quot;color: #1d4e89&amp;quot;&amp;gt;Customer 1&amp;lt;/b&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;Sales, Company 1&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;&amp;lt;a href=&amp;quot;tel:+3220000000&amp;quot;&amp;gt;+32 2 000 00 00&amp;lt;/a&amp;gt; &amp;amp;middot; &amp;lt;a href=&amp;quot;mailto:info@company1.example&amp;quot;&amp;gt;info@company1.example&amp;lt;/a&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;&amp;lt;a href=&amp;quot;https://company1.example&amp;quot;&amp;gt;company1.example&amp;lt;/a&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;&amp;lt;/tbody&amp;gt;&amp;lt;/table&amp;gt;"&gt;
+  &lt;p class="oc-rich-text__notice" id="rt-signature-notice" role="status" aria-live="polite"&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;</oc-code>
+<oc-code lang="tsx">import { useState } from "react";
+import Squire from "squire-rte";
+import DOMPurify from "dompurify";
+import { RichText } from "@birdycom/omniaui-react";
+
+const SIGNATURE = '&lt;table style="border-collapse: collapse"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="padding: 0 12px 0 0; vertical-align: middle"&gt;&lt;img src="https://company1.example/logo.png" alt="Company 1" width="117" height="26"&gt;&lt;/td&gt;&lt;td style="padding: 0 0 0 12px; border-left: 2px solid #1d4e89; font-family: Arial, sans-serif; font-size: 13px; color: #333333"&gt;&lt;div&gt;&lt;b style="color: #1d4e89"&gt;Customer 1&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Sales, Company 1&lt;/div&gt;&lt;div&gt;&lt;a href="tel:+3220000000"&gt;+32 2 000 00 00&lt;/a&gt; &amp;middot; &lt;a href="mailto:info@company1.example"&gt;info@company1.example&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;a href="https://company1.example"&gt;company1.example&lt;/a&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;';
+
+/** Upload the image to your server and return its https URL (else it becomes a data: URI up to 256 KB). */
+async function uploadImage(file: File): Promise&lt;string&gt; {
+  const body = new FormData();
+  body.append("file", file);
+  const res = await fetch("/signature-images", { method: "POST", body });
+  return (await res.json()).url;
+}
+
+export function SignatureEditor() {
+  const [signature, setSignature] = useState(SIGNATURE);
+  return (
+    &lt;RichText paper engine={Squire} sanitize={DOMPurify} value={signature} onChange={setSignature} onImageUpload={uploadImage} label="Signature" minHeight="7rem" /&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from "vue";
+import Squire from "squire-rte";
+import DOMPurify from "dompurify";
+import { OcRichText } from "@birdycom/omniaui-vue";
+
+const signature = ref('&lt;table style="border-collapse: collapse"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="padding: 0 12px 0 0; vertical-align: middle"&gt;&lt;img src="https://company1.example/logo.png" alt="Company 1" width="117" height="26"&gt;&lt;/td&gt;&lt;td style="padding: 0 0 0 12px; border-left: 2px solid #1d4e89; font-family: Arial, sans-serif; font-size: 13px; color: #333333"&gt;&lt;div&gt;&lt;b style="color: #1d4e89"&gt;Customer 1&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Sales, Company 1&lt;/div&gt;&lt;div&gt;&lt;a href="tel:+3220000000"&gt;+32 2 000 00 00&lt;/a&gt; &amp;middot; &lt;a href="mailto:info@company1.example"&gt;info@company1.example&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;a href="https://company1.example"&gt;company1.example&lt;/a&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;');
+
+async function uploadImage(file: File): Promise&lt;string&gt; {
+  const body = new FormData();
+  body.append("file", file);
+  const res = await fetch("/signature-images", { method: "POST", body });
+  return (await res.json()).url;
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcRichText v-model="signature" paper :engine="Squire" :sanitize="DOMPurify" :image-upload="uploadImage" label="Signature" min-height="7rem" /&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">{{-- upload-url gets the image as "file" (with the CSRF token) and answers JSON { "url": "https://..." } --}}
+@php($signature = '&lt;table style="border-collapse: collapse"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="padding: 0 12px 0 0; vertical-align: middle"&gt;&lt;img src="https://company1.example/logo.png" alt="Company 1" width="117" height="26"&gt;&lt;/td&gt;&lt;td style="padding: 0 0 0 12px; border-left: 2px solid #1d4e89; font-family: Arial, sans-serif; font-size: 13px; color: #333333"&gt;&lt;div&gt;&lt;b style="color: #1d4e89"&gt;Customer 1&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Sales, Company 1&lt;/div&gt;&lt;div&gt;&lt;a href="tel:+3220000000"&gt;+32 2 000 00 00&lt;/a&gt; &amp;middot; &lt;a href="mailto:info@company1.example"&gt;info@company1.example&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;a href="https://company1.example"&gt;company1.example&lt;/a&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;')
+&lt;form method="post" action="/profile/signature"&gt;
+    @csrf
+    &lt;x-oc::rich-text paper name="signature" label="Signature" min-height="7rem" upload-url="/signature-images"
+        :value="old('signature', $signature)" /&gt;
+    &lt;button type="submit" class="oc-btn"&gt;Save signature&lt;/button&gt;
+&lt;/form&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class SignatureEditor extends Component
+{
+    public string $signature = '&lt;table style="border-collapse: collapse"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="padding: 0 12px 0 0; vertical-align: middle"&gt;&lt;img src="https://company1.example/logo.png" alt="Company 1" width="117" height="26"&gt;&lt;/td&gt;&lt;td style="padding: 0 0 0 12px; border-left: 2px solid #1d4e89; font-family: Arial, sans-serif; font-size: 13px; color: #333333"&gt;&lt;div&gt;&lt;b style="color: #1d4e89"&gt;Customer 1&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Sales, Company 1&lt;/div&gt;&lt;div&gt;&lt;a href="tel:+3220000000"&gt;+32 2 000 00 00&lt;/a&gt; &amp;middot; &lt;a href="mailto:info@company1.example"&gt;info@company1.example&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;a href="https://company1.example"&gt;company1.example&lt;/a&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;';
+
+    public function save(): void
+    {
+        // Sanitize $this-&gt;signature on the server before you store it.
+    }
+
+    public function render()
+    {
+        return view('livewire.signature-editor');
+    }
+}
+
+{{-- resources/views/livewire/signature-editor.blade.php --}}
+&lt;div&gt;
+    &lt;x-oc::wire.rich-text model="signature" paper label="Signature" min-height="7rem" upload-url="/signature-images" /&gt;
+    &lt;button type="button" class="oc-btn" wire:click="save"&gt;Save signature&lt;/button&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
+
+          <h3 class="oc-section-content__title" id="dialog">In a dialog <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc">The link field is a popover in the top layer, so it opens above a modal dialog, a sheet or a drawer.</p>
+          <oc-demo title="Rich text - in a dialog">
+<button class="oc-btn oc-btn--outline" command="show-modal" commandfor="rt-reply-dialog">Write a reply</button>
+<dialog class="oc-modal" id="rt-reply-dialog" closedby="any" aria-labelledby="rt-reply-dialog-title">
+  <div class="oc-modal-content">
+    <div class="oc-modal-header"><h2 class="oc-modal-title" id="rt-reply-dialog-title">Reply to Customer 1</h2></div>
+    <div class="oc-modal-body">
+<div class="oc-rich-text" id="rt-reply" data-oc-rich-text data-placeholder="Write your reply">
+  <div class="oc-rich-text__toolbar" role="toolbar" aria-label="Formatting" aria-controls="rt-reply-content">
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bold" aria-pressed="false" aria-label="Bold" data-tooltip="Bold (Ctrl+B)"><iconify-icon icon="mdi:format-bold" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="italic" aria-pressed="false" aria-label="Italic" data-tooltip="Italic (Ctrl+I)"><iconify-icon icon="mdi:format-italic" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="underline" aria-pressed="false" aria-label="Underline" data-tooltip="Underline (Ctrl+U)"><iconify-icon icon="mdi:format-underline" aria-hidden="true"></iconify-icon></button></div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bulletList" aria-pressed="false" aria-label="Bulleted list" data-tooltip="Bulleted list"><iconify-icon icon="mdi:format-list-bulleted" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="numberedList" aria-pressed="false" aria-label="Numbered list" data-tooltip="Numbered list"><iconify-icon icon="mdi:format-list-numbered" aria-hidden="true"></iconify-icon></button></div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="link" aria-pressed="false" aria-label="Link" data-tooltip="Link (Ctrl+K)" popovertarget="rt-reply-link"><iconify-icon icon="mdi:link-variant" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="image" aria-label="Image" data-tooltip="Image"><iconify-icon icon="mdi:image-outline" aria-hidden="true"></iconify-icon></button></div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="clear" aria-label="Clear formatting" data-tooltip="Clear formatting"><iconify-icon icon="mdi:format-clear" aria-hidden="true"></iconify-icon></button></div>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="undo" aria-label="Undo" data-tooltip="Undo (Ctrl+Z)"><iconify-icon icon="mdi:undo" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="redo" aria-label="Redo" data-tooltip="Redo (Ctrl+Y)"><iconify-icon icon="mdi:redo" aria-hidden="true"></iconify-icon></button></div>
+  </div>
+  <div class="oc-rich-text__content" id="rt-reply-content" aria-label="Reply" autofocus data-placeholder="Write your reply"></div>
+  <div class="oc-popover oc-rich-text__link" id="rt-reply-link" popover>
+    <label class="oc-field-label" for="rt-reply-link-url">Link address</label>
+    <input class="oc-input" id="rt-reply-link-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" aria-describedby="rt-reply-link-error">
+    <p class="oc-field-error oc-rich-text__link-error" id="rt-reply-link-error"></p>
+    <div class="oc-rich-text__link-actions"><button type="button" class="oc-btn oc-btn--sm" data-oc-rt-link="apply">Apply</button><button type="button" class="oc-btn oc-btn--ghost oc-btn--sm" data-oc-rt-link="remove">Remove link</button></div>
+  </div>
+  <input type="file" class="oc-rich-text__file" accept="image/png,image/jpeg,image/gif,image/webp" hidden tabindex="-1" aria-hidden="true">
+  <input type="hidden" class="oc-rich-text__value" value="">
+  <p class="oc-rich-text__notice" id="rt-reply-notice" role="status" aria-live="polite"></p>
+</div>
+    </div>
+    <div class="oc-modal-footer">
+      <button class="oc-btn oc-btn--outline" command="close" commandfor="rt-reply-dialog">Cancel</button>
+      <button class="oc-btn" command="close" commandfor="rt-reply-dialog">Send</button>
+    </div>
+  </div>
+</dialog>
+<oc-code lang="html">&lt;button class="oc-btn oc-btn--outline" command="show-modal" commandfor="rt-reply-dialog"&gt;Write a reply&lt;/button&gt;
+&lt;dialog class="oc-modal" id="rt-reply-dialog" closedby="any" aria-labelledby="rt-reply-dialog-title"&gt;
+  &lt;div class="oc-modal-content"&gt;
+    &lt;div class="oc-modal-header"&gt;
+      &lt;h2 class="oc-modal-title" id="rt-reply-dialog-title"&gt;Reply to Customer 1&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;div class="oc-modal-body"&gt;
+      &lt;div class="oc-rich-text" id="rt-reply" data-oc-rich-text="" data-placeholder="Write your reply"&gt;
+        &lt;div class="oc-rich-text__toolbar" role="toolbar" aria-label="Formatting" aria-controls="rt-reply-content"&gt;
+          &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;
+            &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bold" aria-pressed="false" aria-label="Bold" data-tooltip="Bold (Ctrl+B)"&gt;
+              &lt;iconify-icon icon="mdi:format-bold" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+            &lt;/button&gt;
+            &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="italic" aria-pressed="false" aria-label="Italic" data-tooltip="Italic (Ctrl+I)"&gt;
+              &lt;iconify-icon icon="mdi:format-italic" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+            &lt;/button&gt;
+            &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="underline" aria-pressed="false" aria-label="Underline" data-tooltip="Underline (Ctrl+U)"&gt;
+              &lt;iconify-icon icon="mdi:format-underline" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;
+            &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bulletList" aria-pressed="false" aria-label="Bulleted list" data-tooltip="Bulleted list"&gt;
+              &lt;iconify-icon icon="mdi:format-list-bulleted" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+            &lt;/button&gt;
+            &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="numberedList" aria-pressed="false" aria-label="Numbered list" data-tooltip="Numbered list"&gt;
+              &lt;iconify-icon icon="mdi:format-list-numbered" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;
+            &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="link" aria-pressed="false" aria-label="Link" data-tooltip="Link (Ctrl+K)" popovertarget="rt-reply-link"&gt;
+              &lt;iconify-icon icon="mdi:link-variant" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+            &lt;/button&gt;
+            &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="image" aria-label="Image" data-tooltip="Image"&gt;
+              &lt;iconify-icon icon="mdi:image-outline" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;
+            &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="clear" aria-label="Clear formatting" data-tooltip="Clear formatting"&gt;
+              &lt;iconify-icon icon="mdi:format-clear" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div class="oc-toggle-group oc-toggle-group--spaced" role="group"&gt;
+            &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="undo" aria-label="Undo" data-tooltip="Undo (Ctrl+Z)"&gt;
+              &lt;iconify-icon icon="mdi:undo" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+            &lt;/button&gt;
+            &lt;button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="redo" aria-label="Redo" data-tooltip="Redo (Ctrl+Y)"&gt;
+              &lt;iconify-icon icon="mdi:redo" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="oc-rich-text__content" id="rt-reply-content" aria-label="Reply" autofocus="" data-placeholder="Write your reply"&gt;&lt;/div&gt;
+        &lt;div class="oc-popover oc-rich-text__link" id="rt-reply-link" popover=""&gt;
+          &lt;label class="oc-field-label" for="rt-reply-link-url"&gt;Link address&lt;/label&gt;
+          &lt;input class="oc-input" id="rt-reply-link-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" aria-describedby="rt-reply-link-error"&gt;
+          &lt;p class="oc-field-error oc-rich-text__link-error" id="rt-reply-link-error"&gt;&lt;/p&gt;
+          &lt;div class="oc-rich-text__link-actions"&gt;
+            &lt;button type="button" class="oc-btn oc-btn--sm" data-oc-rt-link="apply"&gt;Apply&lt;/button&gt;
+            &lt;button type="button" class="oc-btn oc-btn--ghost oc-btn--sm" data-oc-rt-link="remove"&gt;Remove link&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;input type="file" class="oc-rich-text__file" accept="image/png,image/jpeg,image/gif,image/webp" hidden tabindex="-1" aria-hidden="true"&gt;
+        &lt;input type="hidden" class="oc-rich-text__value" value=""&gt;
+        &lt;p class="oc-rich-text__notice" id="rt-reply-notice" role="status" aria-live="polite"&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="oc-modal-footer"&gt;
+      &lt;button class="oc-btn oc-btn--outline" command="close" commandfor="rt-reply-dialog"&gt;Cancel&lt;/button&gt;
+      &lt;button class="oc-btn" command="close" commandfor="rt-reply-dialog"&gt;Send&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</oc-code>
+<oc-code lang="tsx">import { useState } from "react";
+import Squire from "squire-rte";
+import DOMPurify from "dompurify";
+import { Button, Modal, ModalClose, RichText } from "@birdycom/omniaui-react";
+
+export function ReplyDialog() {
+  const [open, setOpen] = useState(false);
+  const [reply, setReply] = useState("");
+  return (
+    &lt;&gt;
+      &lt;Button variant="outline" onClick={() =&gt; setOpen(true)}&gt;Write a reply&lt;/Button&gt;
+      &lt;Modal open={open} onOpenChange={setOpen} title="Reply to Customer 1" footer={&lt;&gt;
+        &lt;ModalClose variant="outline"&gt;Cancel&lt;/ModalClose&gt;
+        &lt;Button onClick={() =&gt; setOpen(false)}&gt;Send&lt;/Button&gt;
+      &lt;/&gt;}&gt;
+        &lt;div className="oc-modal-body"&gt;
+          &lt;RichText engine={Squire} sanitize={DOMPurify} value={reply} onChange={setReply} label="Reply" placeholder="Write your reply" /&gt;
+        &lt;/div&gt;
+      &lt;/Modal&gt;
+    &lt;/&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from "vue";
+import Squire from "squire-rte";
+import DOMPurify from "dompurify";
+import { OcButton, OcModal, OcRichText } from "@birdycom/omniaui-vue";
+
+const open = ref(false);
+const reply = ref("");
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcButton variant="outline" @click="open = true"&gt;Write a reply&lt;/OcButton&gt;
+  &lt;OcModal v-model:open="open" title="Reply to Customer 1"&gt;
+    &lt;OcRichText v-model="reply" :engine="Squire" :sanitize="DOMPurify" label="Reply" placeholder="Write your reply" /&gt;
+    &lt;template #footer="{ close }"&gt;
+      &lt;OcButton variant="outline" @click="close"&gt;Cancel&lt;/OcButton&gt;
+      &lt;OcButton @click="close"&gt;Send&lt;/OcButton&gt;
+    &lt;/template&gt;
+  &lt;/OcModal&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::modal id="reply-dialog" title="Reply to Customer 1"&gt;
+    &lt;x-slot:trigger&gt;&lt;x-oc::button variant="outline" command="show-modal" commandfor="reply-dialog"&gt;Write a reply&lt;/x-oc::button&gt;&lt;/x-slot:trigger&gt;
+    &lt;x-oc::rich-text name="reply" label="Reply" placeholder="Write your reply" /&gt;
+    &lt;x-slot:footer&gt;
+        &lt;x-oc::button variant="outline" command="close" commandfor="reply-dialog"&gt;Cancel&lt;/x-oc::button&gt;
+        &lt;x-oc::button command="close" commandfor="reply-dialog"&gt;Send&lt;/x-oc::button&gt;
+    &lt;/x-slot:footer&gt;
+&lt;/x-oc::modal&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+use Omniacss\Livewire\WithOcModal;
+
+class ReplyDialog extends Component
+{
+    use WithOcModal;
+
+    public string $reply = '';
+
+    public function send(): void
+    {
+        // Sanitize $this-&gt;reply on the server, then send it.
+        $this-&gt;reply = '';
+        $this-&gt;closeOcModal('reply');
+    }
+
+    public function render()
+    {
+        return view('livewire.reply-dialog');
+    }
+}
+
+{{-- resources/views/livewire/reply-dialog.blade.php --}}
+&lt;div&gt;
+    &lt;x-oc::button variant="outline" wire:click="openOcModal('reply')"&gt;Write a reply&lt;/x-oc::button&gt;
+    &lt;x-oc::wire.modal name="reply" title="Reply to Customer 1"&gt;
+        &lt;x-oc::wire.rich-text model="reply" label="Reply" placeholder="Write your reply" /&gt;
+        &lt;x-slot:footer&gt;
+            &lt;x-oc::button variant="outline" x-on:click="open = false"&gt;Cancel&lt;/x-oc::button&gt;
+            &lt;x-oc::button wire:click="send"&gt;Send&lt;/x-oc::button&gt;
+        &lt;/x-slot:footer&gt;
+    &lt;/x-oc::wire.modal&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
+        </div>
+      </section><section class="oc-docs-section" id="install">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Install</h2>
+          <p class="oc-section-header__desc">Two packages next to OmniaUI, both optional peers: only apps with a rich text field need them.</p>
+        </div>
+        <div class="oc-section-content">
+          <oc-code lang="bash">npm install squire-rte dompurify</oc-code>
+          <ul class="oc-docs-list">
+            <li><strong>React and Vue:</strong> import them where you use the editor and pass them: <code>engine={Squire} sanitize={DOMPurify}</code>.</li>
+            <li><strong>Plain HTML, Blade, Livewire:</strong> <code>npx omniaui copy-js squire purify rich-text</code> copies <code>oc-squire.js</code>, <code>oc-purify.js</code> and <code>oc-rich-text.js</code> to <code>public/js</code>; load the three in that order. The script starts every <code>[data-oc-rich-text]</code> on the page with <code>window.Squire</code> and <code>window.DOMPurify</code>.</li>
+            <li><strong>Your own script:</strong> <code>import { bindRichText } from "@birdycom/omniaui/rich-text.js"</code> and <code>bindRichText(el, { engine: Squire, sanitize: DOMPurify, onChange })</code>; it returns an API with <code>getHTML</code>, <code>setHTML</code>, <code>setValue</code>, <code>focus</code>, <code>exec</code> and <code>destroy</code>.</li>
+            <li>Without an engine or a sanitizer the editor does not start: it shows why in its status line and logs an error. It never falls back to an unfiltered editable field.</li>
+          </ul>
+        </div>
+      </section><section class="oc-docs-section" id="pasting">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Pasting from Outlook and Word</h2>
+          <p class="oc-section-header__desc">Office HTML is cleaned before it lands in the text.</p>
+        </div>
+        <div class="oc-section-content">
+          <ul class="oc-docs-list">
+            <li>Kept: tables (widths, padding, borders, background colours), text colours, fonts and sizes, bold, italic, underline, links and images that are <code>https</code> or embedded PNG, JPEG, GIF or WebP.</li>
+            <li>Removed: conditional comments, <code>o:</code>, <code>v:</code> and <code>w:</code> tags, <code>class="Mso..."</code>, <code>mso-*</code> styles and the style sheet Word sends along.</li>
+            <li>Word list paragraphs (<code>MsoListParagraph</code>, <code>mso-list: l1 level2</code>) become real bulleted or numbered lists, nested by level.</li>
+            <li>Images that point to a file on the computer (<code>file:///</code>) or to a mail attachment (<code>cid:</code>) cannot be shown on another device: they are left out and the status line says so. Add them again with the image button.</li>
+          </ul>
+        </div>
+      </section><section class="oc-docs-section" id="security">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Security</h2>
+          <p class="oc-section-header__desc">The value you pass in, a paste and a drop all go through DOMPurify and then through an allowlist of the editor.</p>
+        </div>
+        <div class="oc-section-content">
+          <ul class="oc-docs-list">
+            <li>Links: only <code>https:</code>, <code>http:</code>, <code>mailto:</code> and <code>tel:</code> (or a whole template token such as <code>{unsubscribe_url}</code>); every link gets <code>rel="noopener noreferrer"</code>.</li>
+            <li>Images: <code>https:</code>/<code>http:</code> or <code>data:image/png|jpeg|gif|webp</code>; no SVG.</li>
+            <li>No <code>on*</code> attributes, scripts, frames, forms or embedded objects; styles keep text, colour, size, spacing and border properties only (no <code>position</code>, no <code>url()</code>).</li>
+            <li><strong>Sanitize on the server as well.</strong> A browser check can be skipped by anyone who posts to your endpoint: clean the HTML again on the server (for example with an HTML purifier) before you store it or send it as a mail.</li>
+          </ul>
+        </div>
+      </section><section class="oc-docs-section" id="keyboard">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Keyboard</h2>
+        </div>
+        <div class="oc-section-content">
+          <table class="oc-table-ref">
+            <thead><tr><th class="w-perc-1/3">Keys</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><code>Ctrl+B</code> / <code>Ctrl+I</code> / <code>Ctrl+U</code></td><td>Bold, italic, underline (Cmd on a Mac).</td></tr>
+              <tr><td><code>Ctrl+K</code></td><td>Opens the link field; Enter applies, Escape closes and goes back to the text.</td></tr>
+              <tr><td><code>Ctrl+Z</code> / <code>Ctrl+Y</code></td><td>Undo, redo.</td></tr>
+              <tr><td><code>Ctrl+Shift+8</code> / <code>Ctrl+Shift+9</code></td><td>Bulleted list, numbered list. Tab and Shift+Tab in a list change the level.</td></tr>
+              <tr><td><code>Shift+Tab</code> from the text</td><td>To the toolbar: one tab stop, the arrow keys, Home and End move between the buttons, Escape goes back to the text.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section><section class="oc-docs-section" id="reference">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Reference</h2>
+          <p class="oc-section-header__desc">Styles in <code>packages/ui/src/parts/forms-rich-text.css</code>, behaviour in <code>packages/ui/src/rich-text.js</code>. The toolbar reuses <a href="toggle.html">Toggle group</a> and <a href="tooltip.html">Tooltip</a>, the link field is a <a href="popover.html">Popover</a>.</p>
+        </div>
+        <div class="oc-section-content">
+          <table class="oc-table-ref">
+            <thead><tr><th class="w-perc-1/3">Class / attribute</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>.oc-rich-text[data-oc-rich-text]</code></td><td>The frame, with the look and focus ring of <code>.oc-input</code>. <code>data-placeholder</code>, <code>data-name</code>, <code>data-oc-upload-url</code>, <code>data-oc-max-image-size</code>, <code>data-oc-min-height</code>, <code>data-oc-disabled</code>, <code>data-oc-readonly</code>.</td></tr>
+              <tr><td><code>.oc-rich-text--paper</code></td><td>A light canvas in both themes. Prop <code>paper</code>.</td></tr>
+              <tr><td><code>.oc-rich-text--error</code> / <code>[aria-invalid]</code></td><td>Red border. Prop <code>invalid</code>.</td></tr>
+              <tr><td><code>.oc-rich-text__toolbar[role=toolbar]</code></td><td>Groups of <code>.oc-toggle</code> buttons with <code>data-oc-rt</code> (<code>bold</code>, <code>italic</code>, <code>underline</code>, <code>bulletList</code>, <code>numberedList</code>, <code>link</code>, <code>image</code>, <code>clear</code>, <code>undo</code>, <code>redo</code>) and <code>aria-pressed</code>. Prop <code>toolbar</code>: the commands in order, <code>"|"</code> starts a group.</td></tr>
+              <tr><td><code>.oc-rich-text__content</code></td><td>The text (<code>role="textbox"</code>). <code>--oc-rich-text-min-height</code> (10rem, prop <code>minHeight</code>) and <code>--oc-rich-text-max-height</code>.</td></tr>
+              <tr><td><code>.oc-rich-text__link[popover]</code></td><td>The link field with Apply and Remove link.</td></tr>
+              <tr><td><code>input.oc-rich-text__value</code></td><td>The HTML for a plain form post (prop <code>name</code>); Blade reads the start value from it.</td></tr>
+              <tr><td><code>.oc-rich-text__notice</code></td><td>Status line: local images left out, an image that is too large, an upload that failed.</td></tr>
+              <tr><td>Events on the root</td><td><code>oc-rich-text-change</code> <code>{ html }</code>, <code>oc-rich-text-notice</code> <code>{ type, message }</code>, <code>oc-rich-text-ready</code> <code>{ api }</code>, <code>oc-rich-text-error</code>.</td></tr>
+              <tr><td><code>labels</code></td><td>All texts (English by default): <code>bold</code>, <code>italic</code>, ..., <code>linkUrl</code>, <code>linkApply</code>, <code>linkRemove</code>, <code>linkInvalid</code>, <code>imageTooLarge</code>, <code>localImages</code>, <code>missing</code>.</td></tr>
+            </tbody>
+          </table>
+          <p class="oc-section-content__desc mt-2">Wrappers: React <code>&lt;RichText engine sanitize value onChange onImageUpload paper /&gt;</code> (with <code>apiRef</code> for the API), Vue <code>&lt;OcRichText v-model :engine :sanitize :image-upload paper /&gt;</code>, Blade <code>&lt;x-oc::rich-text name value upload-url paper /&gt;</code> (no Alpine needed), Livewire <code>&lt;x-oc::wire.rich-text model="body" /&gt;</code> (<code>wire:ignore</code> + <code>$wire.entangle</code>). A controlled value is not written into the editor while it has focus; it is applied when the focus leaves.</p>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="support">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Browser support</h2>
+          <p class="oc-section-header__desc">Editable content, the clipboard events and popovers work in all current browsers. The engine supports the current Chrome, Edge, Firefox and Safari.</p>
+        </div>
+        <div class="oc-section-content"><oc-compat features="api.HTMLElement.contentEditable api.ClipboardEvent api.FileReader html.global_attributes.popover"></oc-compat></div>
+      </section>
+
+      <section class="oc-docs-section" id="source">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Source &amp; further reading</h2>
+          <p class="oc-section-header__desc">CSS: <code>packages/ui/src/parts/forms-rich-text.css</code>. Script: <code>packages/ui/src/rich-text.js</code>. Wrappers: React <code>RichText</code>, Vue <code>OcRichText</code>, Blade <code>&lt;x-oc::rich-text&gt;</code>, Livewire <code>&lt;x-oc::wire.rich-text&gt;</code>.</p>
+        </div>
+        <div class="oc-section-content">
+          <ul class="oc-docs-list">
+            <li><a href="https://github.com/neilj/Squire" target="_blank" rel="noopener">Squire (squire-rte), MIT</a></li>
+            <li><a href="https://github.com/cure53/DOMPurify" target="_blank" rel="noopener">DOMPurify</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/contenteditable" target="_blank" rel="noopener">MDN: contenteditable</a></li>
+          </ul>
+        </div>
+      </section>

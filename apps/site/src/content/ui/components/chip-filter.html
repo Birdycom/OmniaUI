@@ -104,7 +104,7 @@ class TypeFilter extends Component
           <h3 class="oc-section-content__title mt-2">One choice, small, scrolling <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">Radios give a single choice (arrow keys move between chips). <code>--sm</code> makes them compact; <code>--scroll</code> keeps them on one line that scrolls sideways on small screens. Click a chip or use the arrow keys: only one stays on. The row is narrower than the chips, so scroll it sideways to reach Scheduled.</p>
           <oc-demo title="Chip filter - single, small, scroll">
-<div class="oc-chip-filter oc-chip-filter--sm oc-chip-filter--scroll" role="radiogroup" aria-label="Scan mode" style="max-inline-size:20rem">
+<div class="oc-chip-filter oc-chip-filter--sm oc-chip-filter--scroll max-inline-size-xs" role="radiogroup" aria-label="Scan mode">
   <label class="oc-chip-filter-item"><input type="radio" name="mode" value="quick" checked> Quick</label>
   <label class="oc-chip-filter-item"><input type="radio" name="mode" value="full"> Full scan</label>
   <label class="oc-chip-filter-item"><input type="radio" name="mode" value="deep"> Deep scan</label>
@@ -133,7 +133,7 @@ export function Example() {
       options={options}
       value={mode}
       onChange={setMode}
-      style={{ maxInlineSize: "20rem" }}
+      className="max-inline-size-xs"
     /&gt;
   );
 }</oc-code>
@@ -152,7 +152,7 @@ const mode = ref('quick')
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcChipFilter v-model="mode" size="sm" scroll name="mode" label="Scan mode" :options="options" style="max-inline-size:20rem" /&gt;
+  &lt;OcChipFilter v-model="mode" size="sm" scroll name="mode" label="Scan mode" :options="options" class="max-inline-size-xs" /&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::chip-filter
     name="mode"
@@ -161,7 +161,7 @@ const mode = ref('quick')
     scroll
     :options="['quick' =&gt; 'Quick', 'full' =&gt; 'Full scan', 'deep' =&gt; 'Deep scan', 'custom' =&gt; 'Custom rules', 'scheduled' =&gt; 'Scheduled']"
     :value="request('mode', 'quick')"
-    style="max-inline-size:20rem"
+    class="max-inline-size-xs"
 /&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
@@ -185,7 +185,7 @@ class ScanMode extends Component
 &lt;div&gt;
     {{-- attributes go to the group: the change of a radio bubbles up and sets $mode --}}
     &lt;x-oc::chip-filter name="mode" label="Scan mode" size="sm" scroll :options="$modes" :value="$mode"
-        wire:change="$set('mode', $event.target.value)" style="max-inline-size:20rem" /&gt;
+        wire:change="$set('mode', $event.target.value)" class="max-inline-size-xs" /&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
         </div>

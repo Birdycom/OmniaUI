@@ -13,7 +13,8 @@ class V0170R3CTest extends TestCase
     public function test_heading_level_defaults_to_h1(): void
     {
         foreach (['hero', 'hero-split', 'hero-code', 'module-header', 'profile-header', 'auth-split', 'login-01', 'signup-02', 'otp-01', 'forgot-password', 'reset-password'] as $block) {
-            $html = $this->render("<x-oc::block.{$block} />");
+            // 0.18.0: the blocks have no demo title, so the heading needs one
+            $html = $this->render("<x-oc::block.{$block} ".self::headingProp($block).' />');
             $this->assertStringContainsString('<h1', $html, $block);
         }
     }
@@ -21,7 +22,7 @@ class V0170R3CTest extends TestCase
     public function test_heading_level_2_renders_h2_with_the_same_class(): void
     {
         $cases = [
-            'hero' => '<h2> Quotes, invoices and stock in one app </h2>',
+            'hero' => '<h2>T</h2>',
             'hero-split' => '<h2>',
             'hero-code' => '<h2 class="oc-display">',
             'module-header' => '<h2 class="oc-block-modulehead-title">',
@@ -38,22 +39,34 @@ class V0170R3CTest extends TestCase
             'reset-password' => '<h2 class="oc-block-authcard-title">',
         ];
         foreach ($cases as $block => $expected) {
-            $html = $this->render("<x-oc::block.{$block} heading-level=\"2\" />");
+            $html = $this->render("<x-oc::block.{$block} heading-level=\"2\" ".self::headingProp($block).' />');
             $this->assertStringContainsString($expected, $html, $block);
             $this->assertStringNotContainsString('<h1', $html, $block);
         }
     }
 
+    /** 0.18.0: the title (profile-header: the name) of the blocks without a default heading. */
+    private static function headingProp(string $block): string
+    {
+        return match ($block) {
+            'profile-header' => 'name="N"',
+            'hero', 'hero-split', 'hero-code', 'module-header' => 'title="T"',
+            default => '',
+        };
+    }
+
     public function test_profile_header_name_id_sets_heading_id_and_aria_labelledby(): void
     {
-        $html = $this->render('<x-oc::block.profile-header name-id="oc-profile-compact-name" heading-level="2" />');
+        $html = $this->render('<x-oc::block.profile-header name-id="oc-profile-compact-name" heading-level="2" name="Customer 1" />');
         $this->assertStringContainsString('aria-labelledby="oc-profile-compact-name"', $html);
         $this->assertStringContainsString('<h2 class="oc-block-profile-name" id="oc-profile-compact-name">', $html);
         $this->assertStringNotContainsString('oc-profile-name"', $html);
 
-        $default = $this->render('<x-oc::block.profile-header />');
+        $default = $this->render('<x-oc::block.profile-header name="Customer 1" />');
         $this->assertStringContainsString('aria-labelledby="oc-profile-name"', $default);
         $this->assertStringContainsString('id="oc-profile-name"', $default);
+        // 0.18.0: without a name there is no heading, so no aria-labelledby either
+        $this->assertStringNotContainsString('aria-labelledby', $this->render('<x-oc::block.profile-header />'));
     }
 
     public function test_auth_block_form_prop_merges_onto_the_form_and_adds_csrf(): void
@@ -115,10 +128,12 @@ class V0170R3CTest extends TestCase
 
     public function test_app_header_toggle_for_and_app_shell_toggle_id(): void
     {
-        $this->assertStringContainsString('for="oc-appbar-toggle"', $this->render('<x-oc::block.app-header />'));
+        // 0.18.0: the toggle only renders with toggle-for (no demo default)
+        $this->assertStringNotContainsString('<label', $this->render('<x-oc::block.app-header />'));
+        $this->assertStringContainsString('for="oc-appbar-toggle"', $this->render('<x-oc::block.app-header toggle-for="oc-appbar-toggle" />'));
         $this->assertStringContainsString('for="oc-shell-toggle"', $this->render('<x-oc::block.app-header toggle-for="oc-shell-toggle" />'));
 
-        $shell = $this->render('<x-oc::block.app-shell toggle-id="main-toggle" />');
+        $shell = $this->render('<x-oc::block.app-shell toggle-id="main-toggle"><x-slot:header><x-oc::block.app-header toggle-for="main-toggle" /></x-slot:header></x-oc::block.app-shell>');
         $this->assertStringContainsString('id="main-toggle"', $shell);
         $this->assertStringContainsString('for="main-toggle"', $shell);
         $this->assertStringNotContainsString('oc-shell-toggle"', $shell);

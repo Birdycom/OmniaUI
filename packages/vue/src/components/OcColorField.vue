@@ -48,7 +48,7 @@ watch([model, () => props.contrastAgainst, () => props.contrast], measure, { dee
     <input v-model="model" class="oc-input" type="text" :aria-label="valueLabel" />
     <ul v-if="checks.length" class="oc-color-field-report" aria-live="polite">
       <li v-for="c in checks" :key="c.key" class="oc-color-field-check" :data-ok="c.ok ? 'true' : 'false'">
-        <span class="oc-color-field-sample" aria-hidden="true" :style="{ background: c.bg, color: c.fg }"><i v-if="c.dot" :style="{ background: c.dot }"></i><template v-else>Aa</template></span>
+        <span class="oc-color-field-sample" aria-hidden="true" :style="{ '--oc-color-field-bg': c.bg, '--oc-color-field-fg': c.fg }"><i v-if="c.dot" :style="{ '--oc-color-field-dot': c.dot }"></i><template v-else>Aa</template></span>
         <span>{{ c.label }}</span>
         <span class="oc-color-field-ratio">{{ c.ratio.toFixed(1) }}:1 · {{ c.ok ? L().ok : L().low }}</span>
       </li>

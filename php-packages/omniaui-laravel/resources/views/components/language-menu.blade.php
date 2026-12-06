@@ -34,7 +34,7 @@
 @foreach ($options as $optionValue => $option)
     @php($tag = ! empty($option['href']) ? 'a' : 'button')
     @php($flag = $flagOf($optionValue, $option))
-    <{{ $tag }} class="oc-dropdown-item" lang="{{ $optionValue }}" @if ($tag === 'a') href="{{ $option['href'] }}" hreflang="{{ $optionValue }}" @else type="button" value="{{ $optionValue }}" @endif @if ((string) $optionValue === (string) $value) aria-current="true" @endif>
+    <{{ $tag }} class="oc-dropdown-item" lang="{{ $optionValue }}" @if ($tag === 'a') href="{{ \Omniacss\Laravel\Href::safe($option['href']) ?? '#' }}" hreflang="{{ $optionValue }}" @else type="button" value="{{ $optionValue }}" @endif @if ((string) $optionValue === (string) $value) aria-current="true" @endif>
         @if ($flag)<span class="oc-language-flag" aria-hidden="true"><x-oc::webicon :name="$flag" bare fallback="iconify" /></span>@endif
         <span>{{ $option['label'] ?? $optionValue }}</span>
         <span class="oc-language-menu-code" aria-hidden="true">{{ $code($optionValue, $option) }}</span>

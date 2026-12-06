@@ -56,8 +56,8 @@ export function leftSidebar(section, route) {
         }).join("")}</ul>`;
       }
       // "New" (brought by the newest release), "Updated" (it added to the page) and "Pro" badges from scripts/build-nav.mjs.
-      const badges = (item.new ? `<span class="oc-sidebar-menu-badge ocd-nav-new" title="New in v${esc(item.new)}">New</span>` : "")
-        + (item.updated ? `<span class="oc-sidebar-menu-badge ocd-nav-updated" title="Updated in v${esc(item.updated)}">Updated</span>` : "")
+      const badges = (item.new ? `<span class="oc-sidebar-menu-badge ocd-nav-new oc-tooltip" data-tooltip="New in v${esc(item.new)}">New</span>` : "")
+        + (item.updated ? `<span class="oc-sidebar-menu-badge ocd-nav-updated oc-tooltip" data-tooltip="Updated in v${esc(item.updated)}">Updated</span>` : "")
         + (item.pro ? `<span class="oc-sidebar-menu-badge ocd-nav-pro">${esc(proLabel(item.pro === true ? "all" : item.pro))}</span>` : "");
       return `<li><a${active.includes("class=") ? "" : ' class="oc-sidebar-menu-button"'} href="${esc(href)}"${active}>${esc(item.label)}${badges}</a>${children}</li>`;
     }).join("");

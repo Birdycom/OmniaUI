@@ -10,6 +10,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { transform } from "lightningcss";
+import { stripSourceMap } from "../packages/ui/bin/lib/copy-js.mjs";
 
 const root = process.cwd();
 const r = (...p) => path.join(root, ...p);
@@ -111,6 +112,22 @@ async function main() {
   await fs.copyFile(r("packages/ui/src/input-mask.js"), r("public/js/oc-input-mask.js"));
   await fs.copyFile(r("packages/ui/src/nav-overflow.js"), r("public/js/oc-nav-overflow.js"));
   await fs.copyFile(r("packages/ui/src/sidebar.js"), r("public/js/oc-sidebar.js"));
+  // 0.18.0: app shell block: a link in the overlay sidebar or Escape closes it.
+  await fs.copyFile(r("packages/ui/src/app-shell.js"), r("public/js/oc-app-shell.js"));
+  // 0.18.0: sortable list (pointer drag + keyboard, [data-oc-sortable]).
+  await fs.copyFile(r("packages/ui/src/sortable-list.js"), r("public/js/oc-sortable-list.js"));
+  // 0.18.0: dropdown menu keyboard (WAI-ARIA menu button pattern on .oc-dropdown-menu).
+  await fs.copyFile(r("packages/ui/src/menu.js"), r("public/js/oc-menu.js"));
+  // 0.18.0: a popover (popovertarget, Livewire model) opened while a sheet or dialog still moves in waits until it stands still.
+  await fs.copyFile(r("packages/ui/src/popover.js"), r("public/js/oc-popover.js"));
+  // 0.18.0: rich text editor ([data-oc-rich-text]). Its engine (squire-rte, MIT) and sanitizer (DOMPurify) are optional peers an app
+  // installs itself; the docs demo loads local copies from the root devDependencies (no CDN).
+  await fs.copyFile(r("packages/ui/src/rich-text.js"), r("public/js/oc-rich-text.js"));
+  await fs.mkdir(r("public/js/vendor"), { recursive: true });
+  // 0.18.0: without their .map files, so without the sourceMappingURL comment (no 404 in the devtools)
+  for (const [from, to] of [["node_modules/squire-rte/dist/squire.js", "public/js/vendor/squire.js"], ["node_modules/dompurify/dist/purify.min.js", "public/js/vendor/purify.min.js"]]) {
+    await fs.writeFile(r(to), stripSourceMap(await fs.readFile(r(from), "utf8")));
+  }
   console.log(`[packages] public/css: oc-components.css (${uiParts.length} parts), oc-code-syntax.css, oc-blocks.css`);
 }
 

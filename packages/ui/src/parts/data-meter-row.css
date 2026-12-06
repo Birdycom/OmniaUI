@@ -1,8 +1,8 @@
 /* File: packages/ui/src/parts/data-meter-row.css | Map: row grid -> label and value -> bar and fill (or a fill element) -> levels -> reset line -> sub-line -> list (compact, dense) */
 /* Usage meter row: a label, the usage as text, a bar and when it resets. The fill comes from
    --oc-meter (0–100%); data-level="warn" or "critical" changes the color.
-   A live meter can also carry its own fill element (<span class="oc-meter-row__fill" style="inline-size: 42%">):
-   patch its inline width in place; the bar then draws no fill of its own. */
+   A live meter can also carry its own fill element (<span class="oc-meter-row__fill" style="--oc-meter-fill: 42%">):
+   patch that value in place; the bar then draws no fill of its own. */
 
 .oc-meter-row {
   display: grid;
@@ -98,3 +98,6 @@
   .oc-meter-row__subbar::before,
   .oc-meter-row__fill { transition: none; }
 }
+
+/* 0.18.0 modifiers (no style attribute needed): the fill of a live meter as data (style="--oc-meter-fill: 42%"); the old inline width keeps working. */
+.oc-meter-row__fill { inline-size: var(--oc-meter-fill, auto); }

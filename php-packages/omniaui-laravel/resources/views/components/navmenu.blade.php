@@ -14,12 +14,12 @@
                             @if (! empty($child['group']))
                                 <div class="oc-dropdown-label">{{ $child['group'] }}</div>
                             @else
-                                <a class="oc-dropdown-item" href="{{ $child['href'] ?? '#' }}">{{ $child['label'] ?? '' }}</a>
+                                <a class="oc-dropdown-item" href="{{ \Omniacss\Laravel\Href::safe($child['href'] ?? null) ?? '#' }}">{{ $child['label'] ?? '' }}</a>
                             @endif
                         @endforeach
                     </div>
                 @else
-                    <a class="oc-navmenu-link" href="{{ $item['href'] ?? '#' }}" @if (! empty($item['current'])) aria-current="page" @endif>{{ $item['label'] }}</a>
+                    <a class="oc-navmenu-link" href="{{ \Omniacss\Laravel\Href::safe($item['href'] ?? null) ?? '#' }}" @if (! empty($item['current'])) aria-current="page" @endif>{{ $item['label'] }}</a>
                 @endif
             </li>
         @endforeach

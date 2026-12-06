@@ -49,9 +49,9 @@ export const BlockPricing = forwardRef<HTMLDivElement, BlockPricingProps>(functi
                 {plan.features.map((f, j) => <li key={j}>{f}</li>)}
               </ul>
               {plan.href ? (
-                <ButtonLink variant={variant} href={plan.href} style={{ width: "100%" }}>{plan.action}</ButtonLink>
+                <ButtonLink variant={variant} href={plan.href} className="w-full">{plan.action}</ButtonLink>
               ) : (
-                <Button variant={variant} style={{ width: "100%" }} onClick={plan.onAction}>{plan.action}</Button>
+                <Button variant={variant} className="w-full" onClick={plan.onAction}>{plan.action}</Button>
               )}
             </div>
           );

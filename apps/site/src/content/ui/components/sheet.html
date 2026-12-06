@@ -121,7 +121,7 @@ class TableDesign extends Component
           <h3 class="oc-section-content__title mt-2" id="sides">Sides</h3>
           <p class="oc-section-content__desc">Open each one: the panel slides in from its edge and slides back out when it closes (Esc, the cross, Done or a click on the backdrop), while the backdrop fades. <code>--left</code>, <code>--top</code> and <code>--bottom</code> pick the edge; the default is the right.</p>
           <oc-demo title="Sheet - sides">
-<div style="display:flex;flex-wrap:wrap;gap:.75rem">
+<div class="gap-0.7 flex flex-wrap">
 <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-left">From the left</button>
 <dialog class="oc-sheet oc-sheet--left" id="oc-sheet-left" closedby="any" aria-labelledby="oc-sheet-left-title">
   <div class="oc-sheet-content">
@@ -130,7 +130,7 @@ class TableDesign extends Component
       <h2 class="oc-sheet-title" id="oc-sheet-left-title">Menu</h2>
       <p class="oc-sheet-description">A navigation panel on the start side.</p>
     </div>
-    <div class="oc-sheet-body"><p style="margin:0">Customer 1 · info@company1.example</p></div>
+    <div class="oc-sheet-body"><p class="m-0">Customer 1 · info@company1.example</p></div>
     <div class="oc-sheet-footer">
       <button class="oc-btn" type="button" command="close" commandfor="oc-sheet-left">Done</button>
     </div>
@@ -144,7 +144,7 @@ class TableDesign extends Component
       <h2 class="oc-sheet-title" id="oc-sheet-top-title">Search</h2>
       <p class="oc-sheet-description">A panel that drops down from the top.</p>
     </div>
-    <div class="oc-sheet-body"><p style="margin:0">Customer 1 · info@company1.example</p></div>
+    <div class="oc-sheet-body"><p class="m-0">Customer 1 · info@company1.example</p></div>
     <div class="oc-sheet-footer">
       <button class="oc-btn" type="button" command="close" commandfor="oc-sheet-top">Done</button>
     </div>
@@ -158,7 +158,7 @@ class TableDesign extends Component
       <h2 class="oc-sheet-title" id="oc-sheet-bottom-title">Share</h2>
       <p class="oc-sheet-description">A bottom sheet, as on a phone.</p>
     </div>
-    <div class="oc-sheet-body"><p style="margin:0">Customer 1 · info@company1.example</p></div>
+    <div class="oc-sheet-body"><p class="m-0">Customer 1 · info@company1.example</p></div>
     <div class="oc-sheet-footer">
       <button class="oc-btn" type="button" command="close" commandfor="oc-sheet-bottom">Done</button>
     </div>
@@ -170,7 +170,7 @@ class TableDesign extends Component
 &lt;Button variant="outline" onClick={() =&gt; setSide("bottom")}&gt;From the bottom&lt;/Button&gt;
 
 &lt;Sheet side="left" open={side === "left"} onOpenChange={(o) =&gt; setSide(o ? "left" : null)} title="Menu" description="A navigation panel on the start side." footer={&lt;ModalClose&gt;Done&lt;/ModalClose&gt;}&gt;
-  &lt;p style={{ margin: 0 }}&gt;Customer 1 · info@company1.example&lt;/p&gt;
+  &lt;p className="m-0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
 &lt;/Sheet&gt;
 &lt;Sheet side="top" open={side === "top"} onOpenChange={(o) =&gt; setSide(o ? "top" : null)} title="Search" description="A panel that drops down from the top." footer={&lt;ModalClose&gt;Done&lt;/ModalClose&gt;}&gt;…&lt;/Sheet&gt;
 &lt;Sheet side="bottom" open={side === "bottom"} onOpenChange={(o) =&gt; setSide(o ? "bottom" : null)} title="Share" description="A bottom sheet, as on a phone." footer={&lt;ModalClose&gt;Done&lt;/ModalClose&gt;}&gt;…&lt;/Sheet&gt;</oc-code>
@@ -179,14 +179,14 @@ class TableDesign extends Component
 &lt;OcButton variant="outline" @click="bottom = true"&gt;From the bottom&lt;/OcButton&gt;
 
 &lt;OcSheet v-model:open="left" side="left" title="Menu" description="A navigation panel on the start side."&gt;
-  &lt;p style="margin: 0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
+  &lt;p class="m-0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
   &lt;template #footer="{ close }"&gt;&lt;OcButton @click="close"&gt;Done&lt;/OcButton&gt;&lt;/template&gt;
 &lt;/OcSheet&gt;
 &lt;OcSheet v-model:open="top" side="top" title="Search" description="A panel that drops down from the top."&gt;…&lt;/OcSheet&gt;
 &lt;OcSheet v-model:open="bottom" side="bottom" title="Share" description="A bottom sheet, as on a phone."&gt;…&lt;/OcSheet&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::sheet id="sheet-left" side="left" title="Menu" description="A navigation panel on the start side."&gt;
     &lt;x-slot:trigger&gt;&lt;button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="sheet-left"&gt;From the left&lt;/button&gt;&lt;/x-slot:trigger&gt;
-    &lt;p style="margin:0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
+    &lt;p class="m-0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
     &lt;x-slot:footer&gt;&lt;button class="oc-btn" type="button" command="close" commandfor="sheet-left"&gt;Done&lt;/button&gt;&lt;/x-slot:footer&gt;
 &lt;/x-oc::sheet&gt;
 &lt;x-oc::sheet id="sheet-top" side="top" title="Search" description="A panel that drops down from the top."&gt;…&lt;/x-oc::sheet&gt;
@@ -209,28 +209,54 @@ class SheetSides extends Component
 }
 
 {{-- resources/views/livewire/sheet-sides.blade.php --}}
-&lt;div style="display:flex;flex-wrap:wrap;gap:.75rem"&gt;
+&lt;div class="gap-0.7 flex flex-wrap"&gt;
     &lt;button class="oc-btn oc-btn--outline" type="button" wire:click="openOcModal('left')"&gt;From the left&lt;/button&gt;
     &lt;button class="oc-btn oc-btn--outline" type="button" wire:click="openOcModal('top')"&gt;From the top&lt;/button&gt;
     &lt;button class="oc-btn oc-btn--outline" type="button" wire:click="openOcModal('bottom')"&gt;From the bottom&lt;/button&gt;
 
     &lt;x-oc::wire.sheet name="left" side="left" title="Menu" description="A navigation panel on the start side."&gt;
-        &lt;p style="margin:0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
+        &lt;p class="m-0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
         &lt;x-slot:footer&gt;&lt;button class="oc-btn" type="button" x-on:click="open = false"&gt;Done&lt;/button&gt;&lt;/x-slot:footer&gt;
     &lt;/x-oc::wire.sheet&gt;
     &lt;x-oc::wire.sheet name="top" side="top" title="Search" description="A panel that drops down from the top."&gt;
-        &lt;p style="margin:0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
+        &lt;p class="m-0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
     &lt;/x-oc::wire.sheet&gt;
     &lt;x-oc::wire.sheet name="bottom" side="bottom" title="Share" description="A bottom sheet, as on a phone."&gt;
-        &lt;p style="margin:0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
+        &lt;p class="m-0"&gt;Customer 1 · info@company1.example&lt;/p&gt;
     &lt;/x-oc::wire.sheet&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
 
           <h3 class="oc-section-content__title mt-2" id="glass">Glass, inset and a footer panel <span class="oc-badge-version">v0.16.0</span></h3>
-          <p class="oc-section-content__desc">For a menu over a live view (a map, a game, a dashboard). <code>--glass</code>: the panel lets the page show through, blurred, and the scrim behind it is light and not blurred, so the rest of the page stays visible. Without <code>backdrop-filter</code> the panel is nearly opaque, and with "reduce transparency" switched on in the system it is opaque. <code>--inset</code>: on a phone a strip of the page stays free beside the panel, so you still see where you are and can tap there to close. <code>.oc-sheet-footer--panel</code>: the footer holds content (a brand line, a version) on its own background and stays at the bottom while the body scrolls. The sections inside are <a href="collapsible.html#plain">plain collapsibles</a>. Open it, then try the width buttons of the demo and close it with a click beside the panel.</p>
+          <p class="oc-section-content__desc">For a menu over a live view (a map, a game, a dashboard). <code>--glass</code>: the panel lets the page show through, blurred, and the scrim behind it is light and not blurred, so the rest of the page stays visible. Without <code>backdrop-filter</code> the panel is nearly opaque, and with "reduce transparency" switched on in the system it is opaque. <code>--inset</code>: on a phone a strip of the page stays free beside the panel, so you still see where you are and can tap there to close. <code>.oc-sheet-footer--panel</code>: the footer holds content (a brand line, a version) on its own background and stays at the bottom while the body scrolls. The sections inside are <a href="collapsible.html#plain">plain collapsibles</a>. The preview shows the panel standing open over a busy view (the <a href="glass.html">glass stage</a>), so you see the page blur through it; the button opens the real sheet over this page. Try the width buttons of the demo and close it with a click beside the panel.</p>
           <oc-demo title="Sheet - glass, inset, footer panel">
-<button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-glass">Open the glass menu</button>
+<div class="gap-1 grid inline-size-full">
+<button class="oc-btn oc-btn--outline justify-self-start" type="button" command="show-modal" commandfor="oc-sheet-glass">Open the glass menu</button>
+<div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88">
+  <dialog class="oc-sheet oc-sheet--left oc-sheet--glass inset-y-0 absolute left-0 end-auto oc-sheet--inset-18" open aria-labelledby="oc-sheet-glass-preview-title">
+    <div class="oc-sheet-content">
+      <div class="oc-sheet-header">
+        <h2 class="oc-sheet-title" id="oc-sheet-glass-preview-title">Menu</h2>
+        <p class="oc-sheet-description">Team 1, round 2 of 5</p>
+      </div>
+      <div class="oc-sheet-body">
+        <details class="oc-collapsible oc-collapsible--plain" open>
+          <summary><span class="oc-collapsible-title">Settings</span></summary>
+          <div class="oc-collapsible-content">Language, sound and the size of the text.</div>
+        </details>
+        <details class="oc-collapsible oc-collapsible--plain">
+          <summary><span class="oc-collapsible-title">Help</span></summary>
+          <div class="oc-collapsible-content">Call the organiser at any time.</div>
+        </details>
+      </div>
+      <div class="oc-sheet-footer oc-sheet-footer--panel">
+        <strong>Company 1</strong>
+        <div class="oc-sheet-description">App 1 2.4.0</div>
+      </div>
+    </div>
+  </dialog>
+</div>
+</div>
 
 <dialog class="oc-sheet oc-sheet--left oc-sheet--glass oc-sheet--inset" id="oc-sheet-glass" closedby="any" aria-labelledby="oc-sheet-glass-title">
   <div class="oc-sheet-content">
@@ -259,8 +285,33 @@ class SheetSides extends Component
     </div>
   </div>
 </dialog>
-<oc-code lang="html">&lt;button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-glass"&gt;Open the glass menu&lt;/button&gt;
-
+<oc-code lang="html">&lt;div class="gap-1 grid inline-size-full"&gt;
+  &lt;button class="oc-btn oc-btn--outline justify-self-start" type="button" command="show-modal" commandfor="oc-sheet-glass"&gt;Open the glass menu&lt;/button&gt;
+  &lt;div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88"&gt;
+    &lt;dialog class="oc-sheet oc-sheet--left oc-sheet--glass inset-y-0 absolute left-0 end-auto oc-sheet--inset-18" open aria-labelledby="oc-sheet-glass-preview-title"&gt;
+      &lt;div class="oc-sheet-content"&gt;
+        &lt;div class="oc-sheet-header"&gt;
+          &lt;h2 class="oc-sheet-title" id="oc-sheet-glass-preview-title"&gt;Menu&lt;/h2&gt;
+          &lt;p class="oc-sheet-description"&gt;Team 1, round 2 of 5&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="oc-sheet-body"&gt;
+          &lt;details class="oc-collapsible oc-collapsible--plain" open&gt;
+            &lt;summary&gt;&lt;span class="oc-collapsible-title"&gt;Settings&lt;/span&gt;&lt;/summary&gt;
+            &lt;div class="oc-collapsible-content"&gt;Language, sound and the size of the text.&lt;/div&gt;
+          &lt;/details&gt;
+          &lt;details class="oc-collapsible oc-collapsible--plain"&gt;
+            &lt;summary&gt;&lt;span class="oc-collapsible-title"&gt;Help&lt;/span&gt;&lt;/summary&gt;
+            &lt;div class="oc-collapsible-content"&gt;Call the organiser at any time.&lt;/div&gt;
+          &lt;/details&gt;
+        &lt;/div&gt;
+        &lt;div class="oc-sheet-footer oc-sheet-footer--panel"&gt;
+          &lt;strong&gt;Company 1&lt;/strong&gt;
+          &lt;div class="oc-sheet-description"&gt;App 1 2.4.0&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/dialog&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 &lt;dialog class="oc-sheet oc-sheet--left oc-sheet--glass oc-sheet--inset" id="oc-sheet-glass" closedby="any" aria-labelledby="oc-sheet-glass-title"&gt;
   &lt;div class="oc-sheet-content"&gt;
     &lt;button class="oc-sheet-close oc-close--round" type="button" command="close" commandfor="oc-sheet-glass" aria-label="Close"&gt;&amp;times;&lt;/button&gt;
@@ -288,24 +339,164 @@ class SheetSides extends Component
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;</oc-code>
-<oc-code lang="tsx">&lt;Sheet open={open} onOpenChange={setOpen} side="left" glass inset footerPanel closeRound title="Menu" description="Team 1, round 2 of 5"
-  footer={&lt;&gt;&lt;strong&gt;Company 1&lt;/strong&gt;&lt;div className="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;&lt;/&gt;}&gt;
-  &lt;Collapsible plain defaultOpen title="Settings"&gt;Language, sound and the size of the text.&lt;/Collapsible&gt;
-  &lt;Collapsible plain title="Help"&gt;Call the organiser at any time, or send a message from this menu.&lt;/Collapsible&gt;
-  &lt;Collapsible plain title="About this game"&gt;Five rounds in the old town, about two hours on foot.&lt;/Collapsible&gt;
-&lt;/Sheet&gt;</oc-code>
-<oc-code lang="vue">&lt;OcSheet v-model:open="open" side="left" glass inset footer-panel close-round title="Menu" description="Team 1, round 2 of 5"&gt;
-  &lt;OcCollapsible plain :open="true" title="Settings"&gt;Language, sound and the size of the text.&lt;/OcCollapsible&gt;
-  &lt;OcCollapsible plain title="Help"&gt;Call the organiser at any time, or send a message from this menu.&lt;/OcCollapsible&gt;
-  &lt;OcCollapsible plain title="About this game"&gt;Five rounds in the old town, about two hours on foot.&lt;/OcCollapsible&gt;
-  &lt;template #footer&gt;&lt;strong&gt;Company 1&lt;/strong&gt;&lt;div class="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;&lt;/template&gt;
-&lt;/OcSheet&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::sheet id="menu" side="left" glass inset footer-panel close-round title="Menu" description="Team 1, round 2 of 5"&gt;
-    &lt;x-slot:trigger&gt;&lt;button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="menu"&gt;Open the glass menu&lt;/button&gt;&lt;/x-slot:trigger&gt;
+<oc-code lang="tsx">import { useState } from "react";
+import { Sheet, Collapsible, Button } from "@birdycom/omniaui-react";
+
+export function SheetGlassInsetFooterPanelDemo() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;div className="gap-1 grid inline-size-full"&gt;
+        &lt;Button variant="outline" className="justify-self-start" command="show-modal" commandfor="oc-sheet-glass"&gt;
+          Open the glass menu
+        &lt;/Button&gt;
+        &lt;div className="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88"&gt;
+          &lt;Sheet
+            open
+            side="left"
+            glass
+            inset
+            footerPanel
+            title="Menu"
+            description="Team 1, round 2 of 5"
+            className="inset-y-0 absolute left-0 end-auto oc-sheet--inset-18"
+            aria-labelledby="oc-sheet-glass-preview-title"
+            footer={
+              &lt;&gt;
+                &lt;strong&gt;Company 1&lt;/strong&gt;
+                &lt;div className="oc-sheet-description"&gt;App 1 2.4.0&lt;/div&gt;
+              &lt;/&gt;
+            }
+          &gt;
+            &lt;Collapsible plain defaultOpen title="Settings"&gt;
+              Language, sound and the size of the text.
+            &lt;/Collapsible&gt;
+            &lt;Collapsible plain title="Help"&gt;
+              Call the organiser at any time.
+            &lt;/Collapsible&gt;
+          &lt;/Sheet&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;Sheet
+        open={open}
+        onOpenChange={setOpen}
+        side="left"
+        glass
+        inset
+        footerPanel
+        closeRound
+        title="Menu"
+        description="Team 1, round 2 of 5"
+        id="oc-sheet-glass"
+        aria-labelledby="oc-sheet-glass-title"
+        footer={
+          &lt;&gt;
+            &lt;strong&gt;Company 1&lt;/strong&gt;
+            &lt;div className="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;
+          &lt;/&gt;
+        }
+      &gt;
+        &lt;Collapsible plain defaultOpen title="Settings"&gt;
+          Language, sound and the size of the text.
+        &lt;/Collapsible&gt;
+        &lt;Collapsible plain title="Help"&gt;
+          Call the organiser at any time, or send a message from this menu.
+        &lt;/Collapsible&gt;
+        &lt;Collapsible plain title="About this game"&gt;
+          Five rounds in the old town, about two hours on foot.
+        &lt;/Collapsible&gt;
+      &lt;/Sheet&gt;
+    &lt;/&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from 'vue'
+import { OcSheet, OcCollapsible, OcButton } from '@birdycom/omniaui-vue'
+
+const open = ref(false)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="gap-1 grid inline-size-full"&gt;
+    &lt;OcButton variant="outline" class="justify-self-start" command="show-modal" commandfor="oc-sheet-glass"&gt;
+      Open the glass menu
+    &lt;/OcButton&gt;
+    &lt;div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88"&gt;
+      &lt;OcSheet
+        :open="true"
+        side="left"
+        glass
+        inset
+        footer-panel
+        title="Menu"
+        description="Team 1, round 2 of 5"
+        class="inset-y-0 absolute left-0 end-auto oc-sheet--inset-18"
+        aria-labelledby="oc-sheet-glass-preview-title"
+      &gt;
+        &lt;OcCollapsible plain :open="true" title="Settings"&gt;
+          Language, sound and the size of the text.
+        &lt;/OcCollapsible&gt;
+        &lt;OcCollapsible plain title="Help"&gt;
+          Call the organiser at any time.
+        &lt;/OcCollapsible&gt;
+        &lt;template #footer&gt;
+          &lt;strong&gt;Company 1&lt;/strong&gt;
+          &lt;div class="oc-sheet-description"&gt;App 1 2.4.0&lt;/div&gt;
+        &lt;/template&gt;
+      &lt;/OcSheet&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;OcSheet
+    v-model:open="open"
+    side="left"
+    glass
+    inset
+    footer-panel
+    close-round
+    title="Menu"
+    description="Team 1, round 2 of 5"
+    id="oc-sheet-glass"
+    aria-labelledby="oc-sheet-glass-title"
+  &gt;
+    &lt;OcCollapsible plain :open="true" title="Settings"&gt;
+      Language, sound and the size of the text.
+    &lt;/OcCollapsible&gt;
+    &lt;OcCollapsible plain title="Help"&gt;
+      Call the organiser at any time, or send a message from this menu.
+    &lt;/OcCollapsible&gt;
+    &lt;OcCollapsible plain title="About this game"&gt;
+      Five rounds in the old town, about two hours on foot.
+    &lt;/OcCollapsible&gt;
+    &lt;template #footer&gt;
+      &lt;strong&gt;Company 1&lt;/strong&gt;
+      &lt;div class="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;
+    &lt;/template&gt;
+  &lt;/OcSheet&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;div class="gap-1 grid inline-size-full"&gt;
+    &lt;x-oc::button variant="outline" class="justify-self-start" type="button" command="show-modal" commandfor="oc-sheet-glass"&gt;
+        Open the glass menu
+    &lt;/x-oc::button&gt;
+    &lt;div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88"&gt;
+        &lt;x-oc::sheet id="oc-sheet-glass-preview" side="left" glass inset footer-panel title="Menu" description="Team 1, round 2 of 5" class="inset-y-0 absolute left-0 end-auto oc-sheet--inset-18" aria-labelledby="oc-sheet-glass-preview-title"&gt;
+            &lt;x-oc::collapsible plain open title="Settings"&gt;Language, sound and the size of the text.&lt;/x-oc::collapsible&gt;
+            &lt;x-oc::collapsible plain title="Help"&gt;Call the organiser at any time.&lt;/x-oc::collapsible&gt;
+            &lt;x-slot:footer&gt;
+                &lt;strong&gt;Company 1&lt;/strong&gt;
+                &lt;div class="oc-sheet-description"&gt;App 1 2.4.0&lt;/div&gt;
+            &lt;/x-slot:footer&gt;
+        &lt;/x-oc::sheet&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;x-oc::sheet id="oc-sheet-glass" side="left" glass inset footer-panel close-round title="Menu" description="Team 1, round 2 of 5" aria-labelledby="oc-sheet-glass-title"&gt;
     &lt;x-oc::collapsible plain open title="Settings"&gt;Language, sound and the size of the text.&lt;/x-oc::collapsible&gt;
     &lt;x-oc::collapsible plain title="Help"&gt;Call the organiser at any time, or send a message from this menu.&lt;/x-oc::collapsible&gt;
     &lt;x-oc::collapsible plain title="About this game"&gt;Five rounds in the old town, about two hours on foot.&lt;/x-oc::collapsible&gt;
-    &lt;x-slot:footer&gt;&lt;strong&gt;Company 1&lt;/strong&gt;&lt;div class="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;&lt;/x-slot:footer&gt;
+    &lt;x-slot:footer&gt;
+        &lt;strong&gt;Company 1&lt;/strong&gt;
+        &lt;div class="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;
+    &lt;/x-slot:footer&gt;
 &lt;/x-oc::sheet&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
@@ -325,13 +516,165 @@ class GameMenu extends Component
 }
 
 {{-- resources/views/livewire/game-menu.blade.php --}}
+&lt;div class="gap-1 grid inline-size-full"&gt;
+    &lt;x-oc::button variant="outline" class="justify-self-start" type="button" wire:click="openOcModal('menu')"&gt;
+        Open the glass menu
+    &lt;/x-oc::button&gt;
+    &lt;div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88"&gt;
+        &lt;x-oc::sheet id="oc-sheet-glass-preview" side="left" glass inset footer-panel title="Menu" description="Team 1, round 2 of 5" class="inset-y-0 absolute left-0 end-auto oc-sheet--inset-18" aria-labelledby="oc-sheet-glass-preview-title"&gt;
+            &lt;x-oc::collapsible plain open title="Settings"&gt;Language, sound and the size of the text.&lt;/x-oc::collapsible&gt;
+            &lt;x-oc::collapsible plain title="Help"&gt;Call the organiser at any time.&lt;/x-oc::collapsible&gt;
+            &lt;x-slot:footer&gt;
+                &lt;strong&gt;Company 1&lt;/strong&gt;
+                &lt;div class="oc-sheet-description"&gt;App 1 2.4.0&lt;/div&gt;
+            &lt;/x-slot:footer&gt;
+        &lt;/x-oc::sheet&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;x-oc::wire.sheet name="menu" side="left" class="oc-sheet--glass oc-sheet--inset" title="Menu" description="Team 1, round 2 of 5"&gt;
+    &lt;x-oc::collapsible plain open title="Settings"&gt;Language, sound and the size of the text.&lt;/x-oc::collapsible&gt;
+    &lt;x-oc::collapsible plain title="Help"&gt;Call the organiser at any time, or send a message from this menu.&lt;/x-oc::collapsible&gt;
+    &lt;x-oc::collapsible plain title="About this game"&gt;Five rounds in the old town, about two hours on foot.&lt;/x-oc::collapsible&gt;
+    &lt;x-slot:footer&gt;
+        &lt;strong&gt;Company 1&lt;/strong&gt;
+        &lt;div class="oc-sheet-description"&gt;App 1 2.4.0 · © 2026 Company 1&lt;/div&gt;
+    &lt;/x-slot:footer&gt;
+&lt;/x-oc::wire.sheet&gt;</oc-code>
+          </oc-demo>
+
+          <h3 class="oc-section-content__title mt-2" id="floating">Floating, rounded and a centered bottom sheet <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc"><code>floating</code> (<code>.oc-sheet--floating</code>): the panel floats free of the edge, with a margin on every side (<code>--oc-sheet-margin</code>, 0.75rem), all corners rounded (<code>--oc-radius-xl</code>) and a border all around. That is not <code>inset</code>, which keeps a strip of the page free on a phone. <code>rounded</code> (<code>.oc-sheet--rounded</code>) only rounds the corners that face the page. A bottom sheet is no longer as wide as a tablet or desktop screen: from 48rem it is centered with <code>--oc-sheet-max</code> (40rem); phones keep the full width.</p>
+          <oc-demo title="Sheet - floating and centered bottom sheet">
+<div class="gap-0.5 flex flex-wrap">
+  <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-float">Open the floating panel</button>
+  <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-share">Open the bottom sheet</button>
+</div>
+
+<dialog class="oc-sheet oc-sheet--floating" id="oc-sheet-float" closedby="any" aria-labelledby="oc-sheet-float-title">
+  <div class="oc-sheet-content">
+    <button class="oc-sheet-close" type="button" command="close" commandfor="oc-sheet-float" aria-label="Close">&times;</button>
+    <div class="oc-sheet-header">
+      <h2 class="oc-sheet-title" id="oc-sheet-float-title">Team 1</h2>
+      <p class="oc-sheet-description">Round 2 of 5, 3 players</p>
+    </div>
+    <div class="oc-sheet-body">
+      <p>The panel floats free of the edge: a margin on every side, all corners rounded.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="oc-sheet oc-sheet--bottom oc-sheet--rounded" id="oc-sheet-share" closedby="any" aria-labelledby="oc-sheet-share-title">
+  <div class="oc-sheet-content">
+    <button class="oc-sheet-close" type="button" command="close" commandfor="oc-sheet-share" aria-label="Close">&times;</button>
+    <div class="oc-sheet-header">
+      <h2 class="oc-sheet-title" id="oc-sheet-share-title">Share</h2>
+      <p class="oc-sheet-description">On a wide screen the sheet is centered (max. 40rem).</p>
+    </div>
+    <div class="oc-sheet-body">
+      <p>Send the link to Customer 1 or copy it.</p>
+    </div>
+  </div>
+</dialog>
+<oc-code lang="html">&lt;div class="gap-0.5 flex flex-wrap"&gt;
+  &lt;button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-float"&gt;Open the floating panel&lt;/button&gt;
+  &lt;button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-share"&gt;Open the bottom sheet&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;dialog class="oc-sheet oc-sheet--floating" id="oc-sheet-float" closedby="any" aria-labelledby="oc-sheet-float-title"&gt;
+  &lt;div class="oc-sheet-content"&gt;
+    &lt;button class="oc-sheet-close" type="button" command="close" commandfor="oc-sheet-float" aria-label="Close"&gt;&amp;times;&lt;/button&gt;
+    &lt;div class="oc-sheet-header"&gt;
+      &lt;h2 class="oc-sheet-title" id="oc-sheet-float-title"&gt;Team 1&lt;/h2&gt;
+      &lt;p class="oc-sheet-description"&gt;Round 2 of 5, 3 players&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="oc-sheet-body"&gt;
+      &lt;p&gt;The panel floats free of the edge: a margin on every side, all corners rounded.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+
+&lt;dialog class="oc-sheet oc-sheet--bottom oc-sheet--rounded" id="oc-sheet-share" closedby="any" aria-labelledby="oc-sheet-share-title"&gt;
+  &lt;div class="oc-sheet-content"&gt;
+    &lt;button class="oc-sheet-close" type="button" command="close" commandfor="oc-sheet-share" aria-label="Close"&gt;&amp;times;&lt;/button&gt;
+    &lt;div class="oc-sheet-header"&gt;
+      &lt;h2 class="oc-sheet-title" id="oc-sheet-share-title"&gt;Share&lt;/h2&gt;
+      &lt;p class="oc-sheet-description"&gt;On a wide screen the sheet is centered (max. 40rem).&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="oc-sheet-body"&gt;
+      &lt;p&gt;Send the link to Customer 1 or copy it.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</oc-code>
+<oc-code lang="tsx">import { useState } from "react";
+import { Button, Sheet } from "@birdycom/omniaui-react";
+
+export function TeamPanels() {
+  const [team, setTeam] = useState(false);
+  const [share, setShare] = useState(false);
+  return (
+    &lt;&gt;
+      &lt;Button variant="outline" onClick={() =&gt; setTeam(true)}&gt;Open the floating panel&lt;/Button&gt;
+      &lt;Button variant="outline" onClick={() =&gt; setShare(true)}&gt;Open the bottom sheet&lt;/Button&gt;
+      &lt;Sheet open={team} onOpenChange={setTeam} floating title="Team 1" description="Round 2 of 5, 3 players"&gt;
+        &lt;p&gt;The panel floats free of the edge: a margin on every side, all corners rounded.&lt;/p&gt;
+      &lt;/Sheet&gt;
+      &lt;Sheet open={share} onOpenChange={setShare} side="bottom" rounded title="Share" description="On a wide screen the sheet is centered (max. 40rem)."&gt;
+        &lt;p&gt;Send the link to Customer 1 or copy it.&lt;/p&gt;
+      &lt;/Sheet&gt;
+    &lt;/&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from "vue";
+import { OcButton, OcSheet } from "@birdycom/omniaui-vue";
+
+const team = ref(false);
+const share = ref(false);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcButton variant="outline" @click="team = true"&gt;Open the floating panel&lt;/OcButton&gt;
+  &lt;OcButton variant="outline" @click="share = true"&gt;Open the bottom sheet&lt;/OcButton&gt;
+  &lt;OcSheet v-model:open="team" floating title="Team 1" description="Round 2 of 5, 3 players"&gt;
+    &lt;p&gt;The panel floats free of the edge: a margin on every side, all corners rounded.&lt;/p&gt;
+  &lt;/OcSheet&gt;
+  &lt;OcSheet v-model:open="share" side="bottom" rounded title="Share" description="On a wide screen the sheet is centered (max. 40rem)."&gt;
+    &lt;p&gt;Send the link to Customer 1 or copy it.&lt;/p&gt;
+  &lt;/OcSheet&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::sheet id="team" floating title="Team 1" description="Round 2 of 5, 3 players"&gt;
+    &lt;x-slot:trigger&gt;&lt;button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="team"&gt;Open the floating panel&lt;/button&gt;&lt;/x-slot:trigger&gt;
+    &lt;p&gt;The panel floats free of the edge: a margin on every side, all corners rounded.&lt;/p&gt;
+&lt;/x-oc::sheet&gt;
+&lt;x-oc::sheet id="share" side="bottom" rounded title="Share" description="On a wide screen the sheet is centered (max. 40rem)."&gt;
+    &lt;x-slot:trigger&gt;&lt;button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="share"&gt;Open the bottom sheet&lt;/button&gt;&lt;/x-slot:trigger&gt;
+    &lt;p&gt;Send the link to Customer 1 or copy it.&lt;/p&gt;
+&lt;/x-oc::sheet&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+use Omniacss\Livewire\WithOcModal;
+
+class TeamPanel extends Component
+{
+    use WithOcModal;
+
+    public string $team = 'Team 1';
+
+    public function render()
+    {
+        return view('livewire.team-panel');
+    }
+}
+
+{{-- resources/views/livewire/team-panel.blade.php --}}
 &lt;div&gt;
-    &lt;button class="oc-btn oc-btn--outline" type="button" wire:click="openOcModal('menu')"&gt;Open the glass menu&lt;/button&gt;
-    {{-- glass and inset are classes on the dialog, the footer panel a class on the footer --}}
-    &lt;x-oc::wire.sheet name="menu" side="left" class="oc-sheet--glass oc-sheet--inset" title="Menu" description="Team 1, round 2 of 5"&gt;
-        &lt;x-oc::collapsible plain open title="Settings"&gt;Language, sound and the size of the text.&lt;/x-oc::collapsible&gt;
-        &lt;x-oc::collapsible plain title="Help"&gt;Call the organiser at any time, or send a message from this menu.&lt;/x-oc::collapsible&gt;
-        &lt;x-oc::collapsible plain title="About this game"&gt;Five rounds in the old town, about two hours on foot.&lt;/x-oc::collapsible&gt;
+    &lt;button class="oc-btn oc-btn--outline" type="button" wire:click="openOcModal('team')"&gt;Open the floating panel&lt;/button&gt;
+    {{-- floating and rounded are classes on the dialog --}}
+    &lt;x-oc::wire.sheet name="team" class="oc-sheet--floating" :title="$team" description="Round 2 of 5, 3 players"&gt;
+        &lt;p&gt;The panel floats free of the edge: a margin on every side, all corners rounded.&lt;/p&gt;
     &lt;/x-oc::wire.sheet&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
@@ -356,10 +699,14 @@ class GameMenu extends Component
               <tr><td><code>--oc-close-size</code> / <code>--oc-close-icon</code></td><td>Size of the close button (2rem) and of the cross (1.125rem). <code>.oc-close--round</code> makes the button a circle.</td></tr>
               <tr><td><code>dialog.oc-sheet--glass</code></td><td>See-through panel (blurred) and a light scrim without blur. Tokens: <code>--oc-sheet-bg</code> (panel), <code>--oc-sheet-blur</code> (16px), <code>--oc-sheet-scrim</code>. Opaque with <code>prefers-reduced-transparency</code> and where <code>backdrop-filter</code> is missing.</td></tr>
               <tr><td><code>dialog.oc-sheet--inset</code></td><td>On a narrow screen a strip of the page stays free beside the panel (<code>--oc-sheet-gap</code>, 3.25rem); a tap there closes the sheet (<code>closedby="any"</code>).</td></tr>
+              <tr><td><code>dialog.oc-sheet--floating</code></td><td>0.18.0: the panel floats free of the edge: margin on every side (<code>--oc-sheet-margin</code>, 0.75rem), all corners rounded (<code>--oc-sheet-radius</code>, default <code>--oc-radius-xl</code>), a border all around. A top or bottom sheet is centered with <code>--oc-sheet-max</code>. Prop <code>floating</code>.</td></tr>
+              <tr><td><code>dialog.oc-sheet--rounded</code></td><td>0.18.0: the corners that face the page are rounded (<code>--oc-sheet-radius</code>). Prop <code>rounded</code>.</td></tr>
+              <tr><td><code>--oc-sheet-max</code></td><td>0.18.0: from 48rem wide a bottom sheet is centered with this maximum width (40rem); phones keep the full width.</td></tr>
               <tr><td><code>.oc-sheet-footer--panel</code></td><td>The footer holds a block of content on its own background (<code>--oc-sheet-footer-bg</code>) and keeps clear of a phone's home bar.</td></tr>
               <tr><td><code>--oc-sheet-bg</code> / <code>--oc-sheet-scrim</code></td><td>Panel color and scrim of every sheet (defaults: the page background, a dark scrim).</td></tr>
               <tr><td>React <code>glass</code>, <code>inset</code>, <code>footerPanel</code></td><td>Vue <code>glass</code>, <code>inset</code>, <code>footer-panel</code>; Blade the same attributes on <code>&lt;x-oc::sheet&gt;</code>.</td></tr>
               <tr><td>React <code>closeRound</code>, <code>closeClassName</code></td><td>The round close button (<code>.oc-close--round</code>) and an own class on it. Vue / Blade: <code>close-round</code>, <code>close-class</code>. See the <a href="modal.html#close-round">modal</a> for the other dialogs.</td></tr>
+              <tr><td>Overlays inside</td><td>0.18.0: a combobox list (<code>portal</code>), dropdown, popover and tooltip inside an open sheet stay clickable: the combobox list is a manual popover in the top layer instead of a list in the inert <code>document.body</code>, and the open panel has <code>translate: none</code> so fixed children are placed against the viewport. See <a href="combobox.html#in-dialog">combobox in a dialog</a>.</td></tr>
               <tr><td><code>--oc-sheet-duration</code></td><td>Length of the slide and the backdrop fade (0.3s). With reduced motion the sheet opens and closes without animation.</td></tr>
             </tbody>
           </table>

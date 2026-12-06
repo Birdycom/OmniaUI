@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useState } from "react";
-import type { HTMLAttributes } from "react";
+import type { CSSProperties, HTMLAttributes } from "react";
 import { cx } from "../utils";
 import { useControllable } from "../hooks";
 import { contrastRatio, pickOnColor } from "../color";
@@ -85,7 +85,7 @@ export const ColorField = forwardRef<HTMLDivElement, ColorFieldProps>(function C
         <ul className="oc-color-field-report" aria-live="polite">
           {checks.map((c) => (
             <li key={c.key} className="oc-color-field-check" data-ok={c.ok ? "true" : "false"}>
-              <span className="oc-color-field-sample" aria-hidden="true" style={{ background: c.bg, color: c.fg }}>{c.dot ? <i style={{ background: c.dot }} /> : "Aa"}</span>
+              <span className="oc-color-field-sample" aria-hidden="true" style={{ "--oc-color-field-bg": c.bg, "--oc-color-field-fg": c.fg } as CSSProperties}>{c.dot ? <i style={{ "--oc-color-field-dot": c.dot } as CSSProperties} /> : "Aa"}</span>
               <span>{c.label}</span>
               <span className="oc-color-field-ratio">{c.ratio.toFixed(1)}:1 · {c.ok ? L.ok : L.low}</span>
             </li>

@@ -48,10 +48,13 @@ describe('OcMessage', () => {
     expect(w.emitted('action')?.[0]).toEqual(['reply'])
   })
 
-  it('OcMessageList renders the demo with dividers; thumbnails share one list', () => {
-    const w = mount(OcMessageList)
-    expect(w.attributes('role')).toBe('log')
-    expect(w.findAll('article.oc-message')).toHaveLength(3)
+  it('OcMessageList renders dividers; empty without items (0.18.0); thumbnails share one list', () => {
+    const empty = mount(OcMessageList)
+    expect(empty.attributes('role')).toBe('log')
+    expect(empty.attributes('aria-label')).toBe('Conversation')
+    expect(empty.element.children).toHaveLength(0)
+    const w = mount(OcMessageList, { props: { items: [{ divider: 'Today' }, { sender: 'Customer 1', avatar: 'C1', html: '<ul><li>A</li></ul>' }, { direction: 'out', avatar: 'C6', text: 'B' }, { divider: 'Closed', system: true }] } })
+    expect(w.findAll('article.oc-message')).toHaveLength(2)
     expect(w.find('.oc-message-divider--system').attributes('role')).toBe('note')
     expect(w.find('.oc-message__text ul').exists()).toBe(true)
     const t = mount(OcMessage, { props: { avatar: 'C4', attachments: [{ kind: 'thumb', alt: 'A', art: 4 }, { kind: 'thumb', alt: 'B' }] } })
@@ -61,7 +64,7 @@ describe('OcMessage', () => {
 
 describe('OcMessageThread', () => {
   it('renders header, menu, composer and overlay', () => {
-    const w = mount(OcMessageThread, { props: { id: 't', busy: true } })
+    const w = mount(OcMessageThread, { props: { id: 't', busy: true, title: 'Kitchen worktop', menu: [{ name: 'unread', label: 'Mark as unread' }] } })
     expect(w.attributes('aria-labelledby')).toBe('t-title')
     expect(w.attributes('aria-busy')).toBe('true')
     expect(w.find('.oc-message-thread__icon-btn').attributes('popovertarget')).toBe('t-menu')
@@ -72,7 +75,7 @@ describe('OcMessageThread', () => {
 
   it('calls @send and appends an outgoing bubble', async () => {
     const onSend = vi.fn()
-    const w = mount(OcMessageThread, { props: { id: 't', onSend } })
+    const w = mount(OcMessageThread, { props: { id: 't', onSend, messages: [{ divider: 'Today' }, { direction: 'out', avatar: 'C6', text: 'Calacatta matt, 20 mm.' }] } })
     const field = w.find('textarea').element as HTMLTextAreaElement
     field.value = 'Fine by me'
     await w.find('form').trigger('submit')
@@ -83,6 +86,18 @@ describe('OcMessageThread', () => {
     expect(last.find('.oc-message__avatar').text()).toBe('C6')
     expect(last.find('.oc-message__status').text()).toBe('Sent')
     expect(field.value).toBe('')
+  })
+
+  it('0.18.0: without props no demo content; the composer, hint and busy texts stay', () => {
+    const w = mount(OcMessageThread, { props: { id: 't' } })
+    expect(w.attributes('aria-label')).toBe('Conversation')
+    expect(w.attributes('aria-labelledby')).toBeUndefined()
+    expect(w.find('.oc-message-thread__header').exists()).toBe(false)
+    expect(w.find('article, .oc-message-divider, .oc-dropdown-menu, .oc-badge, .oc-avatar').exists()).toBe(false)
+    expect(w.text()).not.toMatch(/Customer \d|Project 1|Urgent|Kitchen/)
+    expect(w.find('textarea').attributes('placeholder')).toBe('Type your reply…')
+    expect(w.find('.oc-chat-composer__hint').text()).toBe('Ctrl + Enter to send')
+    expect(w.find('.oc-message-thread__busy strong').text()).toBe('Sending message…')
   })
 })
 
@@ -97,7 +112,11 @@ describe('OcProse and OcChartLine', () => {
   it('OcChartLine computes the same paths, dots and axis as the snippet', () => {
     const snippet = chartLineSnippet
     const expected = [...snippet.matchAll(/class="oc-chart-line__path" d="([^"]+)"/g)].map((m) => m[1])
-    const w = mount(OcChartLine)
+    const w = mount(OcChartLine, { props: {
+      title: 'Visitors', sub: 'January – June 2026', label: 'Visitors per month',
+      series: [{ name: 'Desktop', values: [186, 305, 237, 73, 209, 214] }, { name: 'Mobile', values: [80, 200, 120, 190, 130, 140] }],
+      labels: ['January', 'February', 'March', 'April', 'May', 'June'], xLabels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+    } })
     expect(w.findAll('.oc-chart-line__path').map((p) => p.attributes('d'))).toEqual(expected)
     expect(w.findAll('.oc-chart-line__y li').map((li) => li.text())).toEqual(['320', '240', '160', '80', '0'])
     expect(w.findAll('.oc-chart-line__x li').map((li) => li.text())[0]).toBe('Jan')

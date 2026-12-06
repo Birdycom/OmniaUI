@@ -41,7 +41,7 @@ const DOTS = 'M16 12a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 
 <template>
   <header class="oc-block-appbar" :data-module="module">
     <slot name="toggle">
-      <label v-if="toggleFor" class="oc-btn oc-btn--ghost oc-btn--icon" :for="toggleFor" :title="toggleLabel">
+      <label v-if="toggleFor" class="oc-btn oc-btn--ghost oc-btn--icon oc-tooltip oc-tooltip--bottom" :for="toggleFor" :data-tooltip="toggleLabel">
         <svg data-icon="mdi:menu" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
         <span class="oc-visually-hidden">{{ toggleLabel }}</span>
       </label>

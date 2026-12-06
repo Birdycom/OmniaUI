@@ -65,6 +65,8 @@ describe('compound OcTabs', () => {
 
   it('links ids, marks the active tab and panel, v-model updates on click', async () => {
     const w = mount(Host, { attachTo: document.body })
+    // 0.18.0: aria-controls follows the mounted panels (set right after the panels mount)
+    await nextTick()
     const tabs = w.findAll('[role="tab"]')
     expect(tabs[0].attributes('aria-selected')).toBe('true')
     expect(tabs[0].attributes('id')).toBe('t1-tab-a')
@@ -180,17 +182,26 @@ describe('compound OcPopover', () => {
     w.unmount()
   })
 
-  it('OcPopoverAnchor names the anchor; the old API still renders its own button', async () => {
+  it('OcPopoverAnchor is the source of the open (0.18.0: no anchor name in a style); the old API still renders its own button', async () => {
+    const sources: (Element | undefined)[] = []
+    // a browser with anchor positioning: CSS places the panel, nothing is written on it
+    vi.stubGlobal('CSS', { supports: () => true, escape: (v: string) => v })
+    ;(HTMLElement.prototype as unknown as Record<string, unknown>).showPopover = function (this: HTMLElement, o?: { source?: Element }) { sources.push(o?.source); this.dataset.testOpen = '1' }
     const w = mount(defineComponent({
-      setup: () => () => h(OcPopover, { id: 'pp2' }, () => [
+      setup: () => () => h(OcPopover, { id: 'pp2', defaultOpen: true }, () => [
         h(OcPopoverAnchor, null, () => h('span', 'Row 1')),
         h(OcPopoverTrigger, null, () => 'More'),
         h(OcPopoverContent, null, () => 'Body'),
       ]),
     }), { attachTo: document.body })
     await nextTick()
+    await nextTick()
     const anchor = w.find('[data-oc-popover-anchor]').element as HTMLElement
-    expect(anchor.style.getPropertyValue('anchor-name') || (anchor.style as unknown as Record<string, string>).anchorName).toBe('--pp2')
+    const panel = w.find('.oc-popover').element as HTMLElement
+    expect(anchor.getAttribute('style')).toBeNull()
+    expect(panel.getAttribute('style')).toBeNull()
+    expect(sources).toEqual([anchor])
+    vi.unstubAllGlobals()
     w.unmount()
     const old = mount(OcPopover, { props: { label: 'Old', title: 'T' }, slots: { default: 'Old body' } })
     expect(old.find('button.oc-btn--outline').text()).toBe('Old')

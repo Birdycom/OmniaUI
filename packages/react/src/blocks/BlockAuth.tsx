@@ -9,15 +9,17 @@ export interface BlockAuthProps extends Omit<HTMLAttributes<HTMLDivElement>, "ti
   /** Label of the secondary (social) button; omit to hide it together with the divider. */
   socialLabel?: ReactNode;
   dividerLabel?: ReactNode;
-  /** Text under the card, e.g. `Don't have an account? <a href="#">Sign up</a>`. */
+  /** Text under the card, e.g. `Don't have an account? <a href="/register">Sign up</a>`. */
   footer?: ReactNode;
+  /** 0.18.0: placeholder of the e-mail field (none by default). */
+  emailPlaceholder?: string;
   onSubmit?: (values: { email: string; password: string }) => void;
   onSocial?: () => void;
 }
 
 /** `.oc-block-auth`: sign-in card with e-mail, password and an optional social button. */
 export const BlockAuth = forwardRef<HTMLDivElement, BlockAuthProps>(function BlockAuth(
-  { title = "Sign in", subtitle, submitLabel = "Sign in", socialLabel, dividerLabel = "or continue with", footer, onSubmit, onSocial, className, ...rest },
+  { title = "Sign in", subtitle, submitLabel = "Sign in", socialLabel, dividerLabel = "or continue with", footer, emailPlaceholder, onSubmit, onSocial, className, ...rest },
   ref,
 ) {
   const id = useId().replace(/:/g, "");
@@ -33,17 +35,17 @@ export const BlockAuth = forwardRef<HTMLDivElement, BlockAuthProps>(function Blo
         {subtitle != null && <p className="oc-block-subtitle">{subtitle}</p>}
         <div className="oc-form-group">
           <label className="oc-label" htmlFor={`${id}-email`}>Email</label>
-          <input className="oc-input" id={`${id}-email`} name="email" type="email" placeholder="name@company1.example" />
+          <input className="oc-input" id={`${id}-email`} name="email" type="email" placeholder={emailPlaceholder} />
         </div>
         <div className="oc-form-group">
           <label className="oc-label" htmlFor={`${id}-password`}>Password</label>
           <input className="oc-input" id={`${id}-password`} name="password" type="password" />
         </div>
-        <button className="oc-btn" type="submit" style={{ width: "100%" }}>{submitLabel}</button>
+        <button className="oc-btn w-full" type="submit">{submitLabel}</button>
         {socialLabel != null && (
           <>
             <div className="oc-block-auth-divider">{dividerLabel}</div>
-            <button className="oc-btn oc-btn--outline" type="button" style={{ width: "100%" }} onClick={onSocial}>{socialLabel}</button>
+            <button className="oc-btn oc-btn--outline w-full" type="button" onClick={onSocial}>{socialLabel}</button>
           </>
         )}
       </form>

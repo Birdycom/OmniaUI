@@ -5,7 +5,7 @@
 
 import { forwardRef, useEffect, useRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { useMergedRef } from "../hooks";
 import { initToc } from "../../../ui/src/toc.js";
 
@@ -45,7 +45,7 @@ function TocList({ items }: { items: TocItem[] }) {
     <ul className="oc-toc-list">
       {items.map((item, i) => (
         <li key={i} className={item.sub ? "oc-toc-item--sub" : undefined}>
-          <a className="oc-toc-link" href={item.href} aria-current={item.current ? "true" : undefined}>{item.label}</a>
+          <a className="oc-toc-link" href={safeHref(item.href)} aria-current={item.current ? "true" : undefined}>{item.label}</a>
         </li>
       ))}
     </ul>

@@ -37,7 +37,7 @@ export const BlockWizardDialog = forwardRef<HTMLDialogElement, BlockWizardDialog
     open,
     defaultOpen,
     onOpenChange,
-    steps,
+    steps = [],
     step,
     defaultStep = 0,
     onStepChange,

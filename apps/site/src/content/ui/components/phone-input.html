@@ -1,4 +1,4 @@
-<!--oc-page {"title": "OmniaUI - Phone input", "category": "Forms", "description": "Country dial code select joined to a phone number field, with an error state and a small size; the code and the number post as two fields.", "nav": "Phone input", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": []}-->
+<!--oc-page {"title": "OmniaUI - Phone input", "category": "Forms", "description": "Country dial code select joined to a phone number field, with an error state and a small size; the code and the number post as two fields.", "nav": "Phone input", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": ["<script type=\"module\" src=\"/js/oc-form-extras.js\"></script>"]}-->
 <!-- File: apps/site/src/content/ui/components/phone-input.html | Map: hero -> demo (default, invalid + small) -> reference -> frameworks -> browser support -> source footer -->
 <section class="oc-hero" id="overview">
         <h1 class="oc-hero-title">Phone input</h1>
@@ -15,7 +15,7 @@
         <div class="oc-section-content">
           <p class="oc-section-content__desc">Pick a country code and type the number. The code and the number are one control with one frame.</p>
           <oc-demo title="Phone input">
-<div class="oc-field" style="max-inline-size:22rem">
+<div class="oc-field max-inline-size-88">
   <label class="oc-field-label" for="oc-phone-demo">Mobile number</label>
   <div class="oc-phone-input">
     <select class="oc-phone-input-dial" name="phone_dial" aria-label="Country code">
@@ -30,7 +30,7 @@
 </div>
 <oc-code lang="tsx">const [phone, setPhone] = useState("");
 
-&lt;FormField label="Mobile number" description="Digits only; spaces are fine." style={{ maxInlineSize: "22rem" }}&gt;
+&lt;FormField label="Mobile number" description="Digits only; spaces are fine." className="max-inline-size-88"&gt;
   &lt;PhoneInput name="phone" value={phone} onChange={setPhone} defaultDial="+32" placeholder="470 12 34 56" pattern="[0-9 ]{8,14}" /&gt;
 &lt;/FormField&gt;</oc-code>
 <oc-code lang="vue">&lt;script setup lang="ts"&gt;
@@ -41,11 +41,11 @@ const phone = ref('')
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcFormField label="Mobile number" description="Digits only; spaces are fine." style="max-inline-size:22rem" v-slot="f"&gt;
+  &lt;OcFormField label="Mobile number" description="Digits only; spaces are fine." class="max-inline-size-88" v-slot="f"&gt;
     &lt;OcPhoneInput :id="f.id" v-model="phone" name="phone" default-dial="+32" placeholder="470 12 34 56" pattern="[0-9 ]{8,14}" :aria-describedby="f.describedBy" /&gt;
   &lt;/OcFormField&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::form-field label="Mobile number" for="phone" name="phone" description="Digits only; spaces are fine." style="max-inline-size:22rem"&gt;
+<oc-code lang="blade">&lt;x-oc::form-field label="Mobile number" for="phone" name="phone" description="Digits only; spaces are fine." class="max-inline-size-88"&gt;
     &lt;x-oc::phone-input id="phone" name="phone" dial-name="phone_dial" :dial="old('phone_dial', '+32')" :value="old('phone')" placeholder="470 12 34 56" pattern="[0-9 ]{8,14}" /&gt;
 &lt;/x-oc::form-field&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
@@ -78,7 +78,7 @@ class MobileNumber extends Component
 {{-- resources/views/livewire/mobile-number.blade.php --}}
 &lt;form wire:submit="save"&gt;
     {{-- dial-model binds the country code (wire:model on the select); wire:model binds the number --}}
-    &lt;x-oc::form-field label="Mobile number" for="phone" name="phone" description="Digits only; spaces are fine." style="max-inline-size:22rem"&gt;
+    &lt;x-oc::form-field label="Mobile number" for="phone" name="phone" description="Digits only; spaces are fine." class="max-inline-size-88"&gt;
         &lt;x-oc::phone-input id="phone" dial-model="dial" wire:model.blur="phone" :error="$errors-&gt;has('phone')" placeholder="470 12 34 56" /&gt;
     &lt;/x-oc::form-field&gt;
 &lt;/form&gt;</oc-code>
@@ -88,11 +88,11 @@ class MobileNumber extends Component
           <p class="oc-section-content__desc">Set <code>aria-invalid="true"</code> on the number (server error), or let <code>:user-invalid</code> mark a wrong pattern after typing. <code>--sm</code> makes it compact.</p>
           <oc-demo title="Phone input - states">
 <div class="oc-eg">
-  <div class="oc-eg__panels" style="--eg-min: 18rem">
+  <div class="oc-eg__panels oc-eg__panels--min-18">
     <div class="oc-eg__panel">
       <code class="oc-eg__name">[aria-invalid="true"]</code>
       <div class="oc-eg__note">A number the server refused: red frame and an error under it.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="display:grid;align-content:center;padding:1rem 1.25rem"><div class="oc-field" style="max-inline-size:22rem">
+      <div class="oc-eg__stage oc-eg__stage--plain pv-1 ph-1.2 grid align-center"><div class="oc-field max-inline-size-88">
   <label class="oc-field-label" for="oc-phone-error">Phone</label>
   <div class="oc-phone-input">
     <select class="oc-phone-input-dial" aria-label="Country code"><option>NL +31</option></select>
@@ -104,14 +104,14 @@ class MobileNumber extends Component
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-phone-input--sm</code>
       <div class="oc-eg__note">Compact, for a table row or a filter bar.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="display:grid;align-content:center;padding:1rem 1.25rem"><div class="oc-phone-input oc-phone-input--sm" style="max-inline-size:16rem">
+      <div class="oc-eg__stage oc-eg__stage--plain pv-1 ph-1.2 grid align-center"><div class="oc-phone-input oc-phone-input--sm max-inline-size-64">
   <select class="oc-phone-input-dial" aria-label="Country code"><option>BE +32</option></select>
   <input class="oc-phone-input-number" type="tel" placeholder="470 12 34 56" aria-label="Phone (small)">
 </div></div>
     </div>
   </div>
 </div>
-<oc-code lang="html">&lt;div class="oc-field" style="max-inline-size:22rem"&gt;
+<oc-code lang="html">&lt;div class="oc-field max-inline-size-88"&gt;
   &lt;label class="oc-field-label" for="oc-phone-error"&gt;Phone&lt;/label&gt;
   &lt;div class="oc-phone-input"&gt;
     &lt;select class="oc-phone-input-dial" aria-label="Country code"&gt;&lt;option&gt;NL +31&lt;/option&gt;&lt;/select&gt;
@@ -119,22 +119,22 @@ class MobileNumber extends Component
   &lt;/div&gt;
   &lt;p class="oc-field-error" id="oc-phone-error-msg"&gt;This number is too short.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class="oc-phone-input oc-phone-input--sm" style="max-inline-size:16rem"&gt;
+&lt;div class="oc-phone-input oc-phone-input--sm max-inline-size-64"&gt;
   &lt;select class="oc-phone-input-dial" aria-label="Country code"&gt;&lt;option&gt;BE +32&lt;/option&gt;&lt;/select&gt;
   &lt;input class="oc-phone-input-number" type="tel" placeholder="470 12 34 56" aria-label="Phone (small)"&gt;
 &lt;/div&gt;</oc-code>
-<oc-code lang="tsx">&lt;FormField label="Phone" error="This number is too short." style={{ maxInlineSize: "22rem" }}&gt;
+<oc-code lang="tsx">&lt;FormField label="Phone" error="This number is too short." className="max-inline-size-88"&gt;
   &lt;PhoneInput defaultValue="+3112" defaultDial="+31" countries={[{ dial: "+31", label: "NL +31" }]} error /&gt;
 &lt;/FormField&gt;
-&lt;PhoneInput size="sm" style={{ maxInlineSize: "16rem" }} countries={[{ dial: "+32", label: "BE +32" }]} placeholder="470 12 34 56" aria-label="Phone (small)" /&gt;</oc-code>
-<oc-code lang="vue">&lt;OcFormField label="Phone" error="This number is too short." style="max-inline-size:22rem" v-slot="f"&gt;
+&lt;PhoneInput size="sm" className="max-inline-size-64" countries={[{ dial: "+32", label: "BE +32" }]} placeholder="470 12 34 56" aria-label="Phone (small)" /&gt;</oc-code>
+<oc-code lang="vue">&lt;OcFormField label="Phone" error="This number is too short." class="max-inline-size-88" v-slot="f"&gt;
   &lt;OcPhoneInput :id="f.id" model-value="+3112" :countries="[{ dial: '+31', label: 'NL +31' }]" error :aria-describedby="f.describedBy" /&gt;
 &lt;/OcFormField&gt;
-&lt;OcPhoneInput size="sm" style="max-inline-size:16rem" :countries="[{ dial: '+32', label: 'BE +32' }]" placeholder="470 12 34 56" aria-label="Phone (small)" /&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::form-field label="Phone" for="phone-error" error="This number is too short." style="max-inline-size:22rem"&gt;
+&lt;OcPhoneInput size="sm" class="max-inline-size-64" :countries="[{ dial: '+32', label: 'BE +32' }]" placeholder="470 12 34 56" aria-label="Phone (small)" /&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::form-field label="Phone" for="phone-error" error="This number is too short." class="max-inline-size-88"&gt;
     &lt;x-oc::phone-input id="phone-error" dial="+31" :countries="['+31' =&gt; 'NL +31']" value="12" error aria-describedby="phone-error-error" /&gt;
 &lt;/x-oc::form-field&gt;
-&lt;div style="max-inline-size:16rem"&gt;
+&lt;div class="max-inline-size-64"&gt;
     &lt;x-oc::phone-input size="sm" :countries="['+32' =&gt; 'BE +32']" placeholder="470 12 34 56" aria-label="Phone (small)" /&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
@@ -175,12 +175,147 @@ class PhoneCheck extends Component
 
 {{-- resources/views/livewire/phone-check.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::form-field label="Phone" for="phone" name="phone" style="max-inline-size:22rem"&gt;
+    &lt;x-oc::form-field label="Phone" for="phone" name="phone" class="max-inline-size-88"&gt;
         &lt;x-oc::phone-input id="phone" dial="+31" :countries="['+31' =&gt; 'NL +31']" wire:model.blur="phone" :error="$errors-&gt;has('phone')" /&gt;
     &lt;/x-oc::form-field&gt;
-    &lt;div style="max-inline-size:16rem"&gt;
+    &lt;div class="max-inline-size-64"&gt;
         &lt;x-oc::phone-input size="sm" :countries="['+32' =&gt; 'BE +32']" placeholder="470 12 34 56" aria-label="Phone (small)" /&gt;
     &lt;/div&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
+          <h3 class="oc-section-content__title mt-2" id="grouping">Grouping per country <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc">The wrappers group the national digits the way each country writes them: BE <code>470 12 34 56</code>, NL and FR <code>6 12 34 56 78</code>, DE <code>151 2345 6789</code>. A country of your own takes <code>format</code> (one <code>#</code> per digit) or <code>groups</code> (<code>[3, 2, 2, 2]</code>); without either it is a group of 3, then pairs. React exports <code>PHONE_COUNTRIES</code>, <code>formatPhoneNational(digits, country)</code> and <code>splitPhone</code>. Blade: <code>:formats="['+352' =&gt; '### ### ###']"</code> formats the value of the selected dial. Pick another country and the number is grouped again straight away (try NL in the first field): the wrappers do it themselves, plain HTML and Blade with <code>oc-form-extras.js</code>, which also groups while you type and keeps the caret behind the same digit.</p>
+          <oc-demo title="Phone input - grouping per country">
+<div class="gap-1 grid max-inline-size-lg grid-cols-fit-56">
+  <div class="oc-field">
+    <label class="oc-field-label" for="oc-phone-be">Mobile number</label>
+    <div class="oc-phone-input">
+      <select class="oc-phone-input-dial" name="oc-phone-be_dial" aria-label="Country code">
+      <option value="+32" selected>BE +32</option>
+      <option value="+31">NL +31</option>
+      <option value="+33">FR +33</option>
+      <option value="+49">DE +49</option>
+      </select>
+      <input class="oc-phone-input-number" id="oc-phone-be" name="oc-phone-be" type="tel" inputmode="tel" autocomplete="tel-national" value="470 12 34 56">
+    </div>
+  </div>
+  <div class="oc-field">
+    <label class="oc-field-label" for="oc-phone-nl">Mobile number</label>
+    <div class="oc-phone-input">
+      <select class="oc-phone-input-dial" name="oc-phone-nl_dial" aria-label="Country code">
+      <option value="+32">BE +32</option>
+      <option value="+31" selected>NL +31</option>
+      <option value="+33">FR +33</option>
+      <option value="+49">DE +49</option>
+      </select>
+      <input class="oc-phone-input-number" id="oc-phone-nl" name="oc-phone-nl" type="tel" inputmode="tel" autocomplete="tel-national" value="6 12 34 56 78">
+    </div>
+  </div>
+</div>
+<oc-code lang="html">&lt;div class="gap-1 grid max-inline-size-lg grid-cols-fit-56"&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;label class="oc-field-label" for="oc-phone-be"&gt;Mobile number&lt;/label&gt;
+    &lt;div class="oc-phone-input"&gt;
+      &lt;select class="oc-phone-input-dial" name="oc-phone-be_dial" aria-label="Country code"&gt;
+      &lt;option value="+32" selected&gt;BE +32&lt;/option&gt;
+      &lt;option value="+31"&gt;NL +31&lt;/option&gt;
+      &lt;option value="+33"&gt;FR +33&lt;/option&gt;
+      &lt;option value="+49"&gt;DE +49&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;input class="oc-phone-input-number" id="oc-phone-be" name="oc-phone-be" type="tel" inputmode="tel" autocomplete="tel-national" value="470 12 34 56"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-field"&gt;
+    &lt;label class="oc-field-label" for="oc-phone-nl"&gt;Mobile number&lt;/label&gt;
+    &lt;div class="oc-phone-input"&gt;
+      &lt;select class="oc-phone-input-dial" name="oc-phone-nl_dial" aria-label="Country code"&gt;
+      &lt;option value="+32"&gt;BE +32&lt;/option&gt;
+      &lt;option value="+31" selected&gt;NL +31&lt;/option&gt;
+      &lt;option value="+33"&gt;FR +33&lt;/option&gt;
+      &lt;option value="+49"&gt;DE +49&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;input class="oc-phone-input-number" id="oc-phone-nl" name="oc-phone-nl" type="tel" inputmode="tel" autocomplete="tel-national" value="6 12 34 56 78"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script type="module" src="/js/oc-form-extras.js"&gt;&lt;/script&gt;</oc-code>
+<oc-code lang="tsx">import { FormField, PHONE_COUNTRIES, PhoneInput } from "@birdycom/omniaui-react";
+import { useState } from "react";
+
+// The four default countries plus one of your own.
+const countries = [...PHONE_COUNTRIES, { dial: "+352", label: "LU +352", format: "### ### ###" }];
+
+export function Example() {
+  const [be, setBe] = useState("+32470123456");
+  const [nl, setNl] = useState("+31612345678");
+
+  return (
+    &lt;div className="gap-1 grid max-inline-size-lg grid-cols-fit-56"&gt;
+      &lt;FormField label="Mobile number"&gt;
+        &lt;PhoneInput id="oc-phone-be" countries={countries} value={be} onChange={setBe} /&gt;
+      &lt;/FormField&gt;
+      &lt;FormField label="Mobile number"&gt;
+        &lt;PhoneInput id="oc-phone-nl" countries={countries} value={nl} onChange={setNl} /&gt;
+      &lt;/FormField&gt;
+    &lt;/div&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcFormField, OcPhoneInput } from "@birdycom/omniaui-vue";
+import { ref } from "vue";
+
+const be = ref("+32470123456");
+const nl = ref("+31612345678");
+const countries = [
+  { dial: "+32", label: "BE +32", format: "### ## ## ##" },
+  { dial: "+31", label: "NL +31", format: "# ## ## ## ##" },
+  { dial: "+352", label: "LU +352", groups: [3, 3, 3] },
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="gap-1 grid max-inline-size-lg grid-cols-fit-56"&gt;
+    &lt;OcFormField label="Mobile number" for="oc-phone-be"&gt;
+      &lt;OcPhoneInput id="oc-phone-be" v-model="be" :countries="countries" /&gt;
+    &lt;/OcFormField&gt;
+    &lt;OcFormField label="Mobile number" for="oc-phone-nl"&gt;
+      &lt;OcPhoneInput id="oc-phone-nl" v-model="nl" :countries="countries" /&gt;
+    &lt;/OcFormField&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;div class="gap-1 grid max-inline-size-lg grid-cols-fit-56"&gt;
+    &lt;x-oc::form-field label="Mobile number" for="oc-phone-be" name="phone_be"&gt;
+        &lt;x-oc::phone-input id="oc-phone-be" name="phone_be" dial-name="phone_be_dial" dial="+32" value="470123456" /&gt;
+    &lt;/x-oc::form-field&gt;
+    &lt;x-oc::form-field label="Mobile number" for="oc-phone-nl" name="phone_nl"&gt;
+        &lt;x-oc::phone-input id="oc-phone-nl" name="phone_nl" dial-name="phone_nl_dial" dial="+31" value="612345678" /&gt;
+    &lt;/x-oc::form-field&gt;
+&lt;/div&gt;
+&lt;script type="module" src="/js/oc-form-extras.js"&gt;&lt;/script&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class PhoneInputGrouping extends Component
+{
+    public string $dial = '+31';
+
+    public string $phone = '612345678';
+
+
+    public function render()
+    {
+        return view('livewire.phone-input-grouping');
+    }
+}
+
+{{-- resources/views/livewire/phone-input-grouping.blade.php --}}
+&lt;div&gt;
+    &lt;x-oc::form-field label="Mobile number" for="oc-phone-nl" name="phone"&gt;
+        &lt;x-oc::phone-input id="oc-phone-nl" dial-model="dial" :dial="$dial" :value="$phone" :formats="['+352' =&gt; '### ### ###']" wire:model.blur="phone" /&gt;
+    &lt;/x-oc::form-field&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
         </div>
@@ -199,6 +334,7 @@ class PhoneCheck extends Component
               <tr><td><code>.oc-phone-input-dial</code></td><td>Native select with the dial codes</td></tr>
               <tr><td><code>.oc-phone-input-number</code></td><td>The national number (<code>type="tel"</code>, <code>autocomplete="tel-national"</code>)</td></tr>
               <tr><td><code>aria-invalid="true"</code> / <code>:user-invalid</code></td><td>Red frame on the whole control</td></tr>
+              <tr><td><code>format</code> / <code>groups</code> </td><td>Per country in the wrappers: how the national digits are grouped (<code>"### ## ## ##"</code> or <code>[3, 2, 2, 2]</code>). Blade: <code>formats</code> (dial =&gt; pattern or sizes) for the shown value.</td></tr>
             </tbody>
           </table>
         </div>

@@ -10,12 +10,16 @@ namespace Omniacss\Laravel\Tests;
 
 class V0170W4Test extends TestCase
 {
+    /** 0.18.0: without props the header keeps its frame, menu button and (empty) nav, but no demo logo or links. */
     public function test_site_header_defaults_stay_the_snippet(): void
     {
         $html = $this->render('<x-oc::block.site-header />');
         $this->assertStringContainsString('<header class="oc-site-header">', $html);
         $this->assertStringContainsString('<button class="oc-site-header__toggle" popovertarget="site-nav" aria-label="Menu">&#9776;</button>', $html);
-        $this->assertStringContainsString('Start a project', $html);
+        // 0.18.0: no empty logo link without brand
+        $this->assertStringNotContainsString('oc-site-header__brand', $html);
+        $this->assertStringNotContainsString('Start a project', $html);
+        $this->assertStringNotContainsString('Company', $html);
         $this->assertStringNotContainsString('oc-site-header__actions', $html);
         $this->assertStringNotContainsString('oc-site-header__progress', $html);
     }
@@ -45,8 +49,11 @@ class V0170W4Test extends TestCase
 
     public function test_site_footer_defaults_and_default_slot_stay(): void
     {
+        // 0.18.0: no demo brand, columns, address or bottom line without props
         $html = $this->render('<x-oc::block.site-footer />');
-        $this->assertStringContainsString('Built with OmniaCSS', $html);
+        $this->assertStringNotContainsString('Built with OmniaCSS', $html);
+        $this->assertStringNotContainsString('Company 1', $html);
+        $this->assertStringNotContainsString('oc-site-footer__bottom', $html);
         $this->assertStringContainsString('<footer class="oc-site-footer">', $html);
         $own = $this->render('<x-oc::block.site-footer variant="dark"><p>Mine</p></x-oc::block.site-footer>');
         $this->assertStringContainsString('<footer class="oc-site-footer oc-site-footer--dark"> <p>Mine</p> </footer>', $own);
@@ -90,7 +97,7 @@ BLADE);
         $this->assertStringContainsString('name="_token"', $html);
         $this->assertElement($html, 'label', 'oc-visually-hidden', ['for' => 'ft-mail'], 'E-mail');
         $this->assertElement($html, 'input', 'oc-input', ['id' => 'ft-mail', 'type' => 'email', 'name' => 'email', 'placeholder' => 'info@company1.example']);
-        $this->assertStringContainsString('<div style="margin-block-start:1.25rem"><ul class="oc-site-footer__social"', $html);
+        $this->assertStringContainsString('<div class="oc-site-footer__social-wrap"><ul class="oc-site-footer__social"', $html);
     }
 
     public function test_site_footer_newsletter_takes_form_and_input_attributes(): void
@@ -133,7 +140,7 @@ BLADE);
         $this->assertStringContainsString('<b>80</b><span>points</span>', $html);
         $this->assertStringContainsString('<span>5 of 6 steps done</span><span>83%</span>', $html);
         $this->assertStringContainsString('aria-valuenow="5" aria-valuemin="0" aria-valuemax="6"', $html);
-        $this->assertStringContainsString('style="width: 83%"', $html);
+        $this->assertStringContainsString('style="--oc-progress-value: 83%"', $html);
         $this->assertElement($html, 'button', 'oc-block-route-progress-next oc-block-route-progress-next--finish', ['wire:click' => 'finish', 'type' => 'button']);
         $this->assertElement($html, 'span', 'oc-block-route-progress-next-meta', [], '350 m');
         $this->assertElement($html, 'ol', 'oc-block-route-progress-list', ['aria-label' => 'Route steps']);
@@ -164,7 +171,9 @@ BLADE);
 
         $this->assertElement($html, 'figure', 'oc-block-step-view-picture oc-block-step-view-picture--empty', ['data-number' => '3']);
         $this->assertStringNotContainsString('viewBox="0 0 320 180"', $html); // no picture (icons are inline SVG webicons)
-        $this->assertElement($html, 'figcaption', 'oc-block-step-view-badges');
+        // 0.18.0: no demo badges, top row or text without their slots
+        $this->assertStringNotContainsString('figcaption', $html);
+        $this->assertStringNotContainsString('oc-block-step-view-top', $html);
         $this->assertStringNotContainsString('oc-block-step-view-blocks', $html);
         $this->assertStringContainsString('Find the year.', $html);
         $this->assertElement($html, 'p', 'oc-block-step-view-ask', ['id' => 'sv-ask'], 'Which year?');
@@ -264,15 +273,23 @@ BLADE);
         $this->assertStringNotContainsString('<div class="oc-block-type-picker-tools"', $html);
     }
 
+    /** 0.18.0 (was: the snippet content stays): without props the route blocks show no demo route, step or cards. */
     public function test_without_props_the_snippet_content_stays(): void
     {
-        $this->assertStringContainsString('<b>40</b><span>points</span>', $this->render('<x-oc::block.route-progress />'));
-        $this->assertStringContainsString('aria-label="Town hall seen from the square"', $this->render('<x-oc::block.step-view />'));
+        $progress = $this->render('<x-oc::block.route-progress />');
+        $this->assertStringNotContainsString('oc-block-route-progress-score', $progress);
+        $this->assertStringNotContainsString('oc-block-route-progress-bar', $progress);
+        $this->assertStringNotContainsString('Route 1', $progress);
+        $this->assertStringContainsString('<ol class="oc-block-route-progress-list" aria-label="Steps"> </ol>', $progress);
+        $this->assertStringNotContainsString('Town hall', $this->render('<x-oc::block.step-view />'));
         $steps = $this->render('<x-oc::block.route-steps />');
-        $this->assertStringContainsString('7 steps · 4 count', $steps);
+        $this->assertStringNotContainsString('7 steps', $steps);
+        $this->assertStringNotContainsString('class="oc-block-route-steps-item"', $steps);
         $this->assertStringNotContainsString('oc-block-route-steps-lock', $steps);
+        $this->assertMatchesRegularExpression('#<p class="oc-block-route-steps-empty"\s*>No step matches your search.</p>#', $steps);
         $picker = $this->render('<x-oc::block.type-picker />');
-        $this->assertStringContainsString('Code to scan', $picker);
+        $this->assertStringNotContainsString('Code to scan', $picker);
+        $this->assertStringNotContainsString('oc-block-type-picker-foot', $picker);
         $this->assertStringNotContainsString('oc-block-type-picker--action', $picker);
     }
 
@@ -286,7 +303,7 @@ BLADE);
         $this->assertStringContainsString('style="--oc-card-min: 26rem;"', $html);
         $this->assertElement($html, 'a', 'oc-product-card oc-accent--green p-0 overflow-hidden', ['href' => '/work/1']);
         $this->assertElement($html, 'a', 'oc-product-card p-0 overflow-hidden', ['href' => '/work/2']);
-        $this->assertStringContainsString('style="background: linear-gradient(135deg, var(--color-green-40), var(--color-teal-80))"', $html);
+        $this->assertStringContainsString('style="--oc-browser-frame-bg: linear-gradient(135deg, var(--color-green-40), var(--color-teal-80))"', $html);
         $this->assertElement($html, 'span', 'oc-pill oc-pill--accent justify-self-start', [], 'Custom website');
         $this->assertStringContainsString('<img src="/shot.png" alt="Shot 2">', $html);
         $this->assertStringNotContainsString('Garden design', $html);
@@ -298,7 +315,7 @@ BLADE);
         $html = $this->render('<x-oc::block.showcase :eyebrow="false" :projects="[]" />');
 
         $this->assertStringNotContainsString('oc-eyebrow', $html);
-        $this->assertStringContainsString('Websites made to measure.', $html);
+        $this->assertStringNotContainsString('Websites made to measure.', $html);
         $this->assertStringNotContainsString('oc-product-card', $html);
     }
 
@@ -317,20 +334,20 @@ BLADE);
         $this->assertElement($html, 'span', 'oc-icon-tile oc-icon-tile--float oc-accent--cyan absolute', ['style' => 'inset: 0'], 'A');
         $this->assertSame(1, substr_count($html, 'oc-icon-tile--float'));
         $this->assertElement($html, 'div', 'oc-code-window');
-        // the lead keeps the snippet text
-        $this->assertStringContainsString('From a modular ERP', $html);
+        // 0.18.0: no demo lead
+        $this->assertStringNotContainsString('From a modular ERP', $html);
+        $this->assertStringNotContainsString('oc-lead', $html);
     }
 
     public function test_hero_code_default_keeps_the_dark_window_and_three_tiles(): void
     {
+        // 0.18.0: the dark window stays, empty; no demo tiles, file name or code
         $html = $this->render('<x-oc::block.hero-code />');
         $this->assertElement($html, 'div', 'oc-code-window oc-code-window--dark');
-        $this->assertSame(3, substr_count($html, 'oc-icon-tile--float'));
-
-        $html = $this->render('<x-oc::block.hero-code :lead="false" :tiles="[]" />');
+        $this->assertStringContainsString('<pre class="oc-code-window__body"></pre>', $html);
         $this->assertStringNotContainsString('oc-icon-tile', $html);
-        $this->assertStringNotContainsString('oc-lead', $html);
-        $this->assertStringContainsString("'erp'", $html);
+        $this->assertStringNotContainsString('oc-code-window__title', $html);
+        $this->assertStringNotContainsString("'erp'", $html);
     }
 
     public function test_product_grid_builds_cards_with_glyph_or_webicon(): void
@@ -376,7 +393,10 @@ BLADE);
         $this->assertStringNotContainsString('oc-block-about-badge', $html);
         $this->assertStringContainsString('<p>One.</p><p>Two.</p>', $html);
         $this->assertStringNotContainsString('<p> <p>', $html);
-        $this->assertStringContainsString('Company 1 is founded', $html);
+        // 0.18.0: no demo timeline, title or eyebrow; no aria-labelledby without a title
+        $this->assertStringNotContainsString('Company 1 is founded', $html);
+        $this->assertStringNotContainsString('oc-timeline', $html);
+        $this->assertStringNotContainsString('aria-labelledby', $html);
     }
 
     public function test_portfolio_grid_two_without_eyebrow_and_lead_with_muted_link(): void
@@ -399,10 +419,15 @@ BLADE);
 
     public function test_portfolio_grid_hides_the_link_with_false(): void
     {
-        $html = $this->render('<x-oc::block.portfolio-grid :link="false" />');
+        $html = $this->render('<x-oc::block.portfolio-grid :link="false" link-href="/work" />');
 
         $this->assertStringNotContainsString('oc-link-arrow', $html);
-        $this->assertStringContainsString('Customer 1', $html);
+        // 0.18.0: no demo project cards without projects
+        $this->assertStringNotContainsString('Customer 1', $html);
+        $this->assertStringNotContainsString('oc-project-card', $html);
+        // a text link becomes a link arrow only with link-href
+        $this->assertStringContainsString('<a class="oc-link-arrow" href="/work">All work</a>', $this->render('<x-oc::block.portfolio-grid link="All work" link-href="/work" />'));
+        $this->assertStringNotContainsString('oc-link-arrow', $this->render('<x-oc::block.portfolio-grid link="All work" />'));
     }
 
     public function test_contact_grid_plain_with_cards_and_only_a_title(): void
@@ -459,7 +484,7 @@ BLADE);
         $this->assertStringContainsString('style="--oc-orbit-angle: 45deg;"><span class="oc-product-mark oc-product-mark--soft oc-accent--green">A</span>', $html);
         $this->assertStringContainsString('style="--oc-orbit-angle: 135deg;"', $html);
         $this->assertStringContainsString('style="--oc-orbit-angle: 300deg;"', $html);
-        $this->assertElement($html, 'span', 'oc-block-orbit-center oc-product-mark oc-product-mark--xl oc-accent--blue', ['aria-hidden' => 'true', 'style' => 'inline-size: var(--oc-mark-size);'], 'E');
+        $this->assertElement($html, 'span', 'oc-block-orbit-center oc-product-mark oc-product-mark--xl oc-accent--blue oc-block-orbit-center--mark', ['aria-hidden' => 'true'], 'E');
         $this->assertStringNotContainsString('oc-code-window', $html);
     }
 
@@ -483,7 +508,7 @@ BLADE);
 
     public function test_auth_split_photo_and_logo_href(): void
     {
-        $html = $this->render('<x-oc::block.auth-split photo="/img/team.webp" logo-href="/" />');
+        $html = $this->render('<x-oc::block.auth-split photo="/img/team.webp" logo="Company 1" logo-href="/" />');
 
         $this->assertElement($html, 'aside', 'oc-block-authsplit-brand oc-block-authsplit-brand--photo', ['style' => "--oc-authsplit-photo: url('/img/team.webp')"]);
         $this->assertElement($html, 'a', 'oc-block-authsplit-logo', ['href' => '/']);

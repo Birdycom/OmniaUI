@@ -14,22 +14,26 @@
        .oc-block-authduo-logo / -quote: Panel logo and quote
        .oc-block-authmin: Minimal centered column without a card
        .oc-separator-text: Divider with centered text (separator component)
-     Blade: <x-oc::block.forgot-password> - attributes merge onto the root element.
-     Blade slots (each falls back to the snippet content when empty): title, text, fields, footer, default.
-     The default slot replaces the whole content; each named slot replaces one region (a plain string works too).
-     Props (0.17.0, optional): form (array of attributes merged onto the <form>, e.g. ['wire:submit' => 'login']; it can override action / method; with it a non-GET form gets @csrf); heading-level (1 default; 2 renders the title as an h2 with the same look).
+     Blade: <x-oc::block.forgot-password> - attributes merge onto the root element. Written by hand (MANUAL in tools/build-blocks.mjs).
+     Blade slots (a plain string works too): title, text, fields, footer, default.
+     The default slot replaces the whole content; each named slot replaces one region. Without them the block shows only the
+       generic texts (title, labels, button): no demo content.
+     Props (0.18.0, optional): fullPage (fills the viewport without the frame), noValidate (novalidate on the form), the field
+       labels and placeholders, showLabel / hideLabel / toggleLabel (password button); footer, legal, links and quotes only
+       when you pass them (no demo content).
+     Props (0.17.0, optional): form (array of attributes merged onto the <form>, e.g. ['wire:submit' => 'login']; it can override action / method; a non-GET form gets @csrf (0.18.0: also without form)); heading-level (1 default; 2 renders the title as an h2 with the same look).
 --}}
-@props(['form' => null, 'headingLevel' => 1, 'title' => null, 'text' => null, 'fields' => null, 'footer' => null])
+@props(['form' => null, 'headingLevel' => 1, 'title' => null, 'text' => null, 'fields' => null, 'footer' => null, 'fullPage' => false, 'noValidate' => false, 'emailLabel' => 'E-mail', 'emailPlaceholder' => null])
 @php
-    $ocForm = (new \Illuminate\View\ComponentAttributeBag(is_array($form) ? $form : []))->merge(['class' => 'oc-block-authcard', 'action' => '#', 'method' => 'post']);
+    $ocForm = (new \Illuminate\View\ComponentAttributeBag(is_array($form) ? $form : []))->merge(['class' => 'oc-block-authcard', 'action' => '#', 'method' => 'post'] + ($noValidate ? ['novalidate' => true] : []));
     $ocHeading = (int) $headingLevel === 2 ? 'h2' : 'h1';
 @endphp
-<div {{ $attributes->merge(['class' => 'oc-block-authpage oc-block-authpage--plain']) }}>
+<div {{ $attributes->merge(['class' => 'oc-block-authpage oc-block-authpage--plain'.($fullPage ? ' oc-block-authpage--full' : '')]) }}>
     @if (! $slot->isEmpty())
         {{ $slot }}
     @else
   <form {{ $ocForm }}>
-      @if (is_array($form) && strtolower((string) $ocForm->get('method', 'get')) !== 'get') @csrf @endif
+      @if (strtolower((string) $ocForm->get('method', 'get')) !== 'get') @csrf @endif
     <span class="oc-block-authcard-logo"><svg data-icon="mdi:email-outline" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zm-2 0l-8 5l-8-5zm0 12H4V8l8 5l8-5z"/></svg></span>
     <div class="oc-block-authcard-head">
       <{{ $ocHeading }} class="oc-block-authcard-title">
@@ -52,19 +56,15 @@
             {{ $fields }}
         @else
       <div class="oc-field">
-        <label class="oc-field-label" for="oc-forgot-email">E-mail</label>
-        <input class="oc-input" id="oc-forgot-email" name="email" type="email" autocomplete="username" required placeholder="name@company1.example">
+        <label class="oc-field-label" for="oc-forgot-email">{{ $emailLabel }}</label>
+        <input class="oc-input" id="oc-forgot-email" name="email" type="email" autocomplete="username" required @if ($emailPlaceholder) placeholder="{{ $emailPlaceholder }}"@endif>
       </div>
       <button class="oc-btn oc-block-authcard-submit" type="submit">Send reset link</button>
         @endif
     </div>
-    <p class="oc-block-authcard-foot">
-        @if (isset($footer) && trim((string) $footer) !== '')
-            {{ $footer }}
-        @else
-        <a href="#">Back to sign in</a>
-        @endif
-    </p>
+    @if (isset($footer) && trim((string) $footer) !== '')
+        <p class="oc-block-authcard-foot">{{ $footer }}</p>
+    @endif
   </form>
     @endif
 </div>

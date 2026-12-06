@@ -57,7 +57,7 @@ class ContentAdminTest extends TestCase
         $this->assertStringContainsString('dataset?.ocBusy', $html);
 
         $progress = $this->render('<x-oc::busy-overlay id="p" :progress="40" />');
-        $this->assertStringContainsString('style="width: 40%"', $progress);
+        $this->assertStringContainsString('style="--oc-progress-value: 40%"', $progress);
         $this->assertStringNotContainsString('oc-spinner', $progress);
     }
 

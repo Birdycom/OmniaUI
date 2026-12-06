@@ -29,10 +29,11 @@ provide(popoverKey, {
   open: inner,
   setOpen,
   contentId: id,
-  anchorName: `--${id}`,
+  ownId: ref<string | undefined>(undefined),
   anchored: ref(false),
   anchorEl: ref<HTMLElement | null>(null),
   triggerEl: ref<HTMLElement | null>(null),
+  toggle: { fn: null },
 })
 
 const PARTS = new Set(['OcPopoverTrigger', 'OcPopoverContent', 'OcPopoverAnchor'])

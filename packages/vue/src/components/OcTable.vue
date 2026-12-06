@@ -78,7 +78,7 @@ function rowLabel(row: Record<string, any>) {
       <template v-else>
       <thead>
         <tr>
-          <th v-if="selectable" style="width: 2.5rem">
+          <th v-if="selectable" class="oc-table-col--select">
             <input class="oc-checkbox" type="checkbox" :checked="allSelected" :aria-label="selectAllLabel" @change="toggleAll" />
           </th>
           <th
@@ -87,7 +87,8 @@ function rowLabel(row: Record<string, any>) {
             :aria-sort="ariaSort(col.key)"
             :data-numeric="col.numeric ? '' : undefined"
             :data-hide-below="col.hideBelow"
-            :style="col.width ? { width: col.width } : undefined"
+            :class="col.width && 'oc-table-col--width'"
+            :style="col.width ? { '--oc-col-width': col.width } : undefined"
           >
             <a v-if="col.sortable" class="oc-table-sort" :href="`?sort=${col.key}`" @click="toggleSort($event, col.key)">{{ col.label }}</a>
             <template v-else>{{ col.label }}</template>

@@ -1,10 +1,12 @@
-<!-- File: packages/vue/src/components/OcMessageThread.vue | Map: props + demo -> state (messages, sending) -> header (back slot, heading, people, badge, menu)
+<!-- File: packages/vue/src/components/OcMessageThread.vue | Map: props -> state (messages, sending) -> header (back slot, heading, people, badge, menu)
      -> scroll (OcMessageList) -> footer (composer slot / form / note) -> busy overlay -->
 <script setup lang="ts">
 /**
  * Scrolling conversation (same markup as snippets/message-thread.html). Like the snippet script, a sent text is appended as an
  * outgoing bubble after the @send handler (prop onSend, may return a Promise) resolves; aria-busy shows the overlay meanwhile.
  * Ctrl/Cmd + Enter sends. `manual` = you append messages yourself. Emits: menu(name), tool(name).
+ * 0.18.0: no demo content without props (no messages, title, meta, participants, status or menu; the section is then labelled
+ * "Conversation"); the composer, busy and hint texts stay.
  * Slots: back (start of the header), composer (replaces the form). Classes: .oc-message-thread(--plain) __header __heading __title
  * __meta __people __actions __icon-btn __scroll __footer __note __busy
  */
@@ -44,23 +46,10 @@ const props = withDefaults(
     onSend?: (text: string) => void | Promise<void>
   }>(),
   {
-    title: 'Kitchen worktop: which finish?',
-    project: 'Project 1',
-    meta: 'Customer 1 → Customer 6 · 14 Oct 2026',
-    participants: () => [{ initials: 'C1', name: 'Customer 1' }, { initials: 'C6', name: 'Customer 6' }],
-    status: () => ({ label: 'Urgent', variant: 'destructive' }),
-    menu: () => [{ name: 'unread', label: 'Mark as unread' }, { name: 'archive', label: 'Move to archive' }, { separator: true }, { name: 'delete', label: 'Delete conversation', destructive: true }],
-    messages: () => [
-      { divider: 'Tuesday 14 October' },
-      { sender: 'Customer 1', avatar: 'C1', time: '09:12', datetime: '2026-10-14T09:12', text: 'The supplier dropped off two worktop samples at the workshop. Photo attached.',
-        attachments: [{ kind: 'image', href: '#samples.jpg', alt: 'Two worktop samples on the workbench', art: 6, caption: 'samples.jpg · 2.1 MB' }] },
-      { sender: 'Customer 1', avatar: 'C1', time: '09:13', datetime: '2026-10-14T09:13', continued: true,
-        html: '<p>Which one should we order: <strong>Calacatta matt</strong> or <strong>Nero Marquina polished</strong>? The cutting slot is Friday.</p>' },
-      { direction: 'out', avatar: 'C6', time: '09:20', datetime: '2026-10-14T09:20', status: 'read', text: 'Calacatta matt, 20 mm. I\'ll send the updated quote to the client today.',
-        attachments: [{ name: 'Quote kitchen Project 1 v2.pdf', size: '1.2 MB', href: '#quote.pdf' }], actions: [{ name: 'delete', label: 'Delete this message', destructive: true }] },
-      { divider: 'Today' },
-      { sender: 'Customer 1', avatar: 'C1', time: '10:02', datetime: '2026-10-24T10:02', text: 'Client signed. Can you confirm the edge profile before 16:00?' },
-    ],
+    participants: () => [],
+    status: null,
+    menu: null,
+    messages: () => [],
     scrollLabel: 'Messages',
     live: true,
     busyTitle: 'Sending message…',
@@ -103,15 +92,15 @@ function ctrlEnter(e: KeyboardEvent) {
 </script>
 
 <template>
-  <section :class="['oc-message-thread', plain && 'oc-message-thread--plain']" :aria-labelledby="`${base}-title`" :aria-busy="busy || sending ? 'true' : undefined">
-    <header class="oc-message-thread__header">
+  <section :class="['oc-message-thread', plain && 'oc-message-thread--plain']" :aria-labelledby="title ? `${base}-title` : undefined" :aria-label="title ? undefined : 'Conversation'" :aria-busy="busy || sending ? 'true' : undefined">
+    <header v-if="$slots.back || title || project || meta || participants.length || status || menu" class="oc-message-thread__header">
       <slot name="back" />
-      <div class="oc-message-thread__heading">
-        <h3 :id="`${base}-title`" class="oc-message-thread__title">{{ title }}</h3>
+      <div v-if="title || project || meta" class="oc-message-thread__heading">
+        <h3 v-if="title" :id="`${base}-title`" class="oc-message-thread__title">{{ title }}</h3>
         <p v-if="project || meta" class="oc-message-thread__meta"><strong v-if="project">{{ project }}</strong><template v-if="project && meta"> · </template>{{ meta }}</p>
       </div>
       <div v-if="participants.length" class="oc-avatar-group oc-message-thread__people" :aria-label="`${participants.length} participants`">
-        <span v-for="(p, i) in participants" :key="i" class="oc-avatar" :title="p.name">{{ p.initials }}</span>
+        <span v-for="(p, i) in participants" :key="i" class="oc-avatar oc-tooltip" :data-tooltip="p.name">{{ p.initials }}</span>
       </div>
       <div v-if="status || menu" class="oc-message-thread__actions">
         <span v-if="status" :class="['oc-badge', status.variant && `oc-badge--${status.variant}`]">{{ status.label }}</span>

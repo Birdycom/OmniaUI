@@ -15,194 +15,36 @@
        .oc-block-content-blocks-status: Live region; the script says what moved
      Opening and closing need no JavaScript. The script moves, removes and adds blocks and fires "oc-content-blocks-change"
      ({ action, id, order }) on the frame: save the order from there.
-     Blade: <x-oc::block.content-blocks> - attributes merge onto the root element.
-     Blade slots (each falls back to the snippet content when empty): title, meta, actions, default.
+     Blade: <x-oc::block.content-blocks> - attributes merge onto the root element. Written by hand (MANUAL in tools/build-blocks.mjs).
+     Blade slots (a plain string works too): title, meta, nav, actions, add, default.
+     0.18.0: the list (ol, aria-label list-label, default "Blocks of this step") holds the default slot; title, meta,
+       nav (previous / next buttons), actions and add (the add row, its menu and the block templates) only when you pass them.
+     Props: title-id (default oc-cblocks-title; id of the title, also used for aria-labelledby, only with a title).
 --}}
-@props(['title' => null, 'meta' => null, 'actions' => null])
-<section {{ $attributes->merge(['class' => 'oc-block-content-blocks', 'aria-labelledby' => 'oc-cblocks-title']) }}>
+@props(['title' => null, 'meta' => null, 'nav' => null, 'actions' => null, 'add' => null, 'listLabel' => 'Blocks of this step', 'titleId' => 'oc-cblocks-title'])
+<section {{ $attributes->merge(['class' => 'oc-block-content-blocks', 'aria-labelledby' => isset($title) && trim((string) $title) !== '' ? $titleId : null]) }}>
   <div class="oc-block-content-blocks-bar">
-    <div class="oc-block-content-blocks-nav">
-      <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" aria-label="Previous step"><x-oc::webicon name="mdi:chevron-left" bare fallback="iconify" /></button>
-      <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" aria-label="Next step"><x-oc::webicon name="mdi:chevron-right" bare fallback="iconify" /></button>
-    </div>
+    @if (isset($nav) && trim((string) $nav) !== '')
+    <div class="oc-block-content-blocks-nav">{{ $nav }}</div>
+    @endif
     <div class="oc-block-content-blocks-heading">
-      <h2 class="oc-block-content-blocks-title" id="oc-cblocks-title">
-          @if (isset($title) && trim((string) $title) !== '')
-              {{ $title }}
-          @else
-          Step 3 · Old gate
-          @endif
-      </h2>
-      <p class="oc-block-content-blocks-meta">
-          @if (isset($meta) && trim((string) $meta) !== '')
-              {{ $meta }}
-          @else
-          Route 1 · step 3 of 8 · 5 blocks
-          @endif
-      </p>
-    </div>
-    <div class="oc-block-content-blocks-actions">
-        @if (isset($actions) && trim((string) $actions) !== '')
-            {{ $actions }}
-        @else
-      <button class="oc-btn oc-btn--outline oc-btn--sm" type="button"><x-oc::webicon name="mdi:eye-outline" bare fallback="iconify" /> Preview</button>
-      <button class="oc-btn oc-btn--sm" type="button">Save</button>
-        @endif
-    </div>
-  </div>
-
-  <ol class="oc-block-content-blocks-list" aria-label="Blocks of this step">
-      @if (! $slot->isEmpty())
-          {{ $slot }}
-      @else
-    <li class="oc-block-content-blocks-item" data-id="b1">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Text" aria-pressed="false"></button>
-      <details class="oc-block-content-blocks-card" open>
-        <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type"><x-oc::webicon name="mdi:text" bare fallback="iconify" />Text</span><span class="oc-block-content-blocks-peek">Walk to the old gate and look up at the clock.</span></summary>
-        <div class="oc-block-content-blocks-body">
-          <label class="oc-visually-hidden" for="oc-cblocks-text">Text</label>
-          <textarea class="oc-input" id="oc-cblocks-text" rows="3">Walk to the old gate and look up at the clock. The gate is older than the town hall.</textarea>
-        </div>
-      </details>
-      <div class="oc-block-content-blocks-tools">
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Text up" disabled><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Text down"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Text"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></button>
-      </div>
-    </li>
-    <li class="oc-block-content-blocks-item" data-id="b2">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Image" aria-pressed="false"></button>
-      <details class="oc-block-content-blocks-card">
-        <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type" style="--oc-block-type-color: var(--color-teal-60)"><x-oc::webicon name="mdi:image-outline" bare fallback="iconify" />Image</span><span class="oc-block-content-blocks-peek">old-gate.jpg · 1600 × 1000</span></summary>
-        <div class="oc-block-content-blocks-body">
-          <label class="oc-dropzone">
-            <input type="file" accept="image/*">
-            <span><strong>Drop a photo here</strong> or click to choose</span>
-            <span class="oc-dropzone-hint">JPG, PNG or WebP, up to 5 MB</span>
-          </label>
-        </div>
-      </details>
-      <div class="oc-block-content-blocks-tools">
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Image up"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Image down"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Image"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></button>
-      </div>
-    </li>
-    <li class="oc-block-content-blocks-item" data-id="b3">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Question" aria-pressed="false"></button>
-      <details class="oc-block-content-blocks-card" open>
-        <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type" style="--oc-block-type-color: var(--color-purple-60)"><x-oc::webicon name="mdi:help-circle-outline" bare fallback="iconify" />Question</span><span class="oc-block-content-blocks-peek">In which year was the gate built?</span></summary>
-        <div class="oc-block-content-blocks-body">
-          <div class="oc-field">
-            <label class="oc-field-label" for="oc-cblocks-q">Question</label>
-            <input class="oc-input" id="oc-cblocks-q" value="In which year was the gate built?">
-          </div>
-          <fieldset class="oc-block-content-blocks-answers">
-            <legend class="oc-field-label">Answers (pick the letter of the right one)</legend>
-            <div class="oc-block-content-blocks-answer"><label class="oc-block-content-blocks-letter"><input type="radio" name="oc-cblocks-right" value="a" aria-label="A is the right answer">A</label><input class="oc-input" value="1890" aria-label="Answer A"></div>
-            <div class="oc-block-content-blocks-answer"><label class="oc-block-content-blocks-letter"><input type="radio" name="oc-cblocks-right" value="b" aria-label="B is the right answer" checked>B</label><input class="oc-input" value="1910" aria-label="Answer B"></div>
-            <div class="oc-block-content-blocks-answer"><label class="oc-block-content-blocks-letter"><input type="radio" name="oc-cblocks-right" value="c" aria-label="C is the right answer">C</label><input class="oc-input" value="1930" aria-label="Answer C"></div>
-          </fieldset>
-        </div>
-      </details>
-      <div class="oc-block-content-blocks-tools">
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Question up"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Question down"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Question"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></button>
-      </div>
-    </li>
-    <li class="oc-block-content-blocks-item" data-id="b4">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Note" aria-pressed="false"></button>
-      <details class="oc-block-content-blocks-card">
-        <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type" style="--oc-block-type-color: var(--color-darkorange-95)"><x-oc::webicon name="mdi:alert-circle-outline" bare fallback="iconify" />Note</span><span class="oc-block-content-blocks-peek">Warning · Mind the traffic at the crossing.</span></summary>
-        <div class="oc-block-content-blocks-body">
-          <div class="oc-segmented oc-segmented--sm" role="radiogroup" aria-label="Tone">
-            <label class="oc-segmented-item"><input type="radio" name="oc-cblocks-tone" value="info"> Info</label>
-            <label class="oc-segmented-item"><input type="radio" name="oc-cblocks-tone" value="warning" checked> Warning</label>
-            <label class="oc-segmented-item"><input type="radio" name="oc-cblocks-tone" value="success"> Success</label>
-          </div>
-          <label class="oc-visually-hidden" for="oc-cblocks-note">Note text</label>
-          <textarea class="oc-input" id="oc-cblocks-note" rows="2">Mind the traffic at the crossing.</textarea>
-        </div>
-      </details>
-      <div class="oc-block-content-blocks-tools">
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Note up"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Note down"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Note"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></button>
-      </div>
-    </li>
-    <li class="oc-block-content-blocks-item" data-id="b5">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Countdown" aria-pressed="false"></button>
-      <details class="oc-block-content-blocks-card">
-        <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type" style="--oc-block-type-color: var(--color-crimson-70)"><x-oc::webicon name="mdi:timer-outline" bare fallback="iconify" />Countdown</span><span class="oc-block-content-blocks-peek">90 seconds · Time left</span></summary>
-        <div class="oc-block-content-blocks-body">
-          <div class="oc-block-content-blocks-row">
-            <div class="oc-field"><label class="oc-field-label" for="oc-cblocks-sec">Seconds</label><input class="oc-input" id="oc-cblocks-sec" type="number" min="5" max="3600" step="5" value="90"></div>
-            <div class="oc-field"><label class="oc-field-label" for="oc-cblocks-label">Label</label><input class="oc-input" id="oc-cblocks-label" value="Time left"></div>
-          </div>
-          <p class="oc-block-content-blocks-hint">Starts when the step opens. It is shown to the reader only.</p>
-        </div>
-      </details>
-      <div class="oc-block-content-blocks-tools">
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Countdown up"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Countdown down" disabled><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Countdown"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></button>
-      </div>
-    </li>
+      @if (isset($title) && trim((string) $title) !== '')
+      <h2 class="oc-block-content-blocks-title" id="{{ $titleId }}">{{ $title }}</h2>
       @endif
-  </ol>
-
-  <div class="oc-block-content-blocks-foot">
-    <button class="oc-block-content-blocks-add" type="button" popovertarget="oc-cblocks-addmenu"><x-oc::webicon name="mdi:plus" bare fallback="iconify" /> Add block</button>
-    <div class="oc-dropdown-menu" id="oc-cblocks-addmenu" popover>
-      <button class="oc-dropdown-item" type="button" data-add="text" popovertarget="oc-cblocks-addmenu" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:text" bare fallback="iconify" /></span>Text</button>
-      <button class="oc-dropdown-item" type="button" data-add="note" popovertarget="oc-cblocks-addmenu" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:alert-circle-outline" bare fallback="iconify" /></span>Note</button>
-      <button class="oc-dropdown-item" type="button" data-add="link" popovertarget="oc-cblocks-addmenu" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:link-variant" bare fallback="iconify" /></span>Link</button>
+      @if (isset($meta) && trim((string) $meta) !== '')
+      <p class="oc-block-content-blocks-meta">{{ $meta }}</p>
+      @endif
     </div>
+    @if (isset($actions) && trim((string) $actions) !== '')
+    <div class="oc-block-content-blocks-actions">{{ $actions }}</div>
+    @endif
   </div>
 
-  <template class="oc-block-content-blocks-template" data-type="text">
-    <li class="oc-block-content-blocks-item">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Text" aria-pressed="false"></button>
-      <details class="oc-block-content-blocks-card" open>
-        <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type"><x-oc::webicon name="mdi:text" bare fallback="iconify" />Text</span><span class="oc-block-content-blocks-peek">Empty</span></summary>
-        <div class="oc-block-content-blocks-body"><textarea class="oc-input" rows="3" aria-label="Text" placeholder="Write something for the reader"></textarea></div>
-      </details>
-      <div class="oc-block-content-blocks-tools">
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Text up"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Text down"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Text"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></button>
-      </div>
-    </li>
-  </template>
-  <template class="oc-block-content-blocks-template" data-type="note">
-    <li class="oc-block-content-blocks-item">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Note" aria-pressed="false"></button>
-      <details class="oc-block-content-blocks-card" open>
-        <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type" style="--oc-block-type-color: var(--color-darkorange-95)"><x-oc::webicon name="mdi:alert-circle-outline" bare fallback="iconify" />Note</span><span class="oc-block-content-blocks-peek">Empty</span></summary>
-        <div class="oc-block-content-blocks-body"><textarea class="oc-input" rows="2" aria-label="Note text" placeholder="Something the reader must not miss"></textarea></div>
-      </details>
-      <div class="oc-block-content-blocks-tools">
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Note up"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Note down"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Note"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></button>
-      </div>
-    </li>
-  </template>
-  <template class="oc-block-content-blocks-template" data-type="link">
-    <li class="oc-block-content-blocks-item">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Link" aria-pressed="false"></button>
-      <details class="oc-block-content-blocks-card" open>
-        <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type" style="--oc-block-type-color: var(--color-indigo-60)"><x-oc::webicon name="mdi:link-variant" bare fallback="iconify" />Link</span><span class="oc-block-content-blocks-peek">Empty</span></summary>
-        <div class="oc-block-content-blocks-body"><div class="oc-block-content-blocks-row"><input class="oc-input" aria-label="Button text" placeholder="Button text"><input class="oc-input" type="url" aria-label="Web address" placeholder="https://"></div></div>
-      </details>
-      <div class="oc-block-content-blocks-tools">
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Link up"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Link down"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></button>
-        <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Link"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></button>
-      </div>
-    </li>
-  </template>
+  <ol class="oc-block-content-blocks-list" aria-label="{{ $listLabel }}">{{ $slot }}</ol>
+
+  @if (isset($add) && trim((string) $add) !== '')
+    {{ $add }}
+  @endif
   <p class="oc-block-content-blocks-status oc-visually-hidden" aria-live="polite"></p>
 </section>
 @once

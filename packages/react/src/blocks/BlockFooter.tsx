@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface FooterLink {
   label: ReactNode;
@@ -22,7 +22,7 @@ export interface BlockFooterProps extends HTMLAttributes<HTMLDivElement> {
 
 /** `.oc-block-footer`: multi-column site footer. */
 export const BlockFooter = forwardRef<HTMLDivElement, BlockFooterProps>(function BlockFooter(
-  { columns, copyright, credit, className, ...rest },
+  { columns = [], copyright, credit, className, ...rest },
   ref,
 ) {
   return (
@@ -32,8 +32,8 @@ export const BlockFooter = forwardRef<HTMLDivElement, BlockFooterProps>(function
           <div className="oc-block-footer-col" key={i}>
             <h4>{col.title}</h4>
             <ul>
-              {col.links.map((l, j) => (
-                <li key={j}><a href={l.href}>{l.label}</a></li>
+              {(col.links ?? []).map((l, j) => (
+                <li key={j}><a href={safeHref(l.href) ?? "#"}>{l.label}</a></li>
               ))}
             </ul>
           </div>

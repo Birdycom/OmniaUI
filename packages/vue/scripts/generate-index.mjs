@@ -28,6 +28,11 @@ const snippetAlias = {
   'sidebar-menu-button': 'sidebar',
   'sidebar-collapsible': 'sidebar',
   'sidebar-separator': 'sidebar',
+  'command-item': 'command',
+  'command-group': 'command',
+  'split-bar': 'progress',
+  'stat-list': 'definition-list',
+  'env-frame': 'mode-badge',
   'settings-section': 'settings-page',
   'settings-row': 'settings-page',
   'message-list': 'message',
@@ -53,10 +58,30 @@ const snippetAlias = {
   'resizable-panel': 'resizable',
   'menu-entries': 'menubar',
   topbar: 'site-header',
-  'section-block': 'page-sections',
-  'section-header': 'page-sections',
-  'card-grid': 'page-sections',
+  'card-grid': 'card',
   'card-link': 'card',
+  // Sub-parts shown on the page of their parent (0.18.0): "omniaui add breadcrumb -f vue" copies all of them.
+  'breadcrumb-ellipsis': 'breadcrumb',
+  'breadcrumb-item': 'breadcrumb',
+  'breadcrumb-link': 'breadcrumb',
+  'breadcrumb-list': 'breadcrumb',
+  'breadcrumb-page': 'breadcrumb',
+  'breadcrumb-separator': 'breadcrumb',
+  'button-group-text': 'button-group',
+  'item-group': 'item',
+  'item-separator': 'item',
+  'kbd-group': 'kbd',
+  'radio-group': 'radio',
+  'toggle-group': 'toggle',
+  'stat-card-grid': 'stat-card',
+  'lazy-image': 'lazy',
+  'glass-bar': 'glass',
+  'link-card': 'feature-card',
+  'header-settings': 'theme-switch',
+  'theme-toggle': 'theme-switch',
+  'meter-list': 'meter-row',
+  'save-status': 'status-dot',
+  'data-table-name': 'data-table',
   'dropdown-sub': 'dropdown-menu',
   'version-badge': 'badge',
   dialog: 'modal',
@@ -145,6 +170,8 @@ lines.push("export { badgeStatuses } from './badgeStatus'")
 lines.push("export type { BadgeStatus, BadgeStatusTone } from './badgeStatus'")
 // Barcode encoder (0.17.1): which format a value is, and whether it encodes (fallback to Code 128).
 lines.push("export { encodeBarcode, guessFormat } from '../../ui/src/barcode.js'")
+// App shell (0.18.0): closes the overlay sidebar of every app shell after a link or on Escape (also for Pro dashboards).
+lines.push("export { initAppShells } from '../../ui/src/app-shell.js'")
 lines.push('')
 lines.push('/** Every component and block by name, e.g. { OcButton, OcBlockHero, ... }. */')
 lines.push('export const components: Record<string, Component> = {')

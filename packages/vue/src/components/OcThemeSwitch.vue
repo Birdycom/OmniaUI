@@ -27,7 +27,7 @@ const uid = useUid('oc-theme')
 
 <template>
   <component :is="as" :class="['oc-theme-switch', { 'oc-theme-switch--icons': icons === true }]" :role="as === 'div' ? 'radiogroup' : undefined" :aria-label="label">
-    <label v-for="o in options" :key="o" :title="icons === true ? labels[o] : undefined">
+    <label v-for="o in options" :key="o" :class="icons === true ? 'oc-tooltip' : undefined" :data-tooltip="icons === true ? labels[o] : undefined">
       <input v-model="model" type="radio" :name="name ?? uid" :value="o" />
       <OcWebicon v-if="icons" :name="iconNames[o]" bare fallback="iconify" />
       <span v-if="icons === true" class="oc-theme-switch__text">{{ labels[o] }}</span>

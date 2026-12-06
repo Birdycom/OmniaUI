@@ -33,7 +33,7 @@ class AppDataUxTest extends TestCase
     {
         $html = $this->render('<x-oc::tree head="All" :items="[[\'label\' => \'Kitchen\', \'open\' => true, \'children\' => [[\'label\' => \'Quote\', \'href\' => \'/q\', \'current\' => true]]]]" />');
         $this->assertElement($html, 'details', 'oc-tree-node', ['open' => null]);
-        $this->assertElement($html, 'a', 'oc-tree-label', ['href' => '/q', 'aria-current' => 'true']);
+        $this->assertElement($html, 'a', 'oc-tree-label oc-tooltip', ['href' => '/q', 'aria-current' => 'true']);
         $this->assertStringContainsString('oc-tree-row oc-tree-head', $html);
     }
 
@@ -125,7 +125,7 @@ class AppDataUxTest extends TestCase
         $this->assertStringContainsString('data-oc-col-filter="type" data-oc-value="company" aria-selected="false"', $html);
         $this->assertStringContainsString('<span class="oc-data-table-tab-count">1</span>', $html);
         $this->assertStringContainsString('<select class="oc-select" data-oc-col-filter="region" aria-label="Region">', $html);
-        $this->assertStringContainsString('style="--oc-data-table-truncate: 12rem" title="Noorderlaan 88, 2030 Antwerpen"', $html);
+        $this->assertStringContainsString('style="--oc-data-table-truncate: 12rem" data-tooltip="Noorderlaan 88, 2030 Antwerpen"', $html);
         $this->assertStringContainsString('data-oc-summary="Showing {from}–{to} of {total} customers"', $html);
         $this->assertStringContainsString('aria-label="Edit Company 1"', $html);
         $this->assertStringNotContainsString('data-oc-col="order"', $html);

@@ -37,6 +37,17 @@ export function textOf(node: unknown): string {
   return "";
 }
 
+/** The href a menu may write from item data: undefined for an empty value or a javascript:, vbscript: or data: URL
+ *  (also with spaces, control characters or entities in front), the value as given otherwise. Same rule as Blade's Href::safe. */
+export function safeHref(href: unknown): string | undefined {
+  if (href == null || href === false) return undefined;
+  const value = String(href).trim();
+  if (!value) return undefined;
+  const decoded = value.replace(/&#x([0-9a-f]+);?/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/&#(\d+);?/g, (_, d) => String.fromCharCode(+d)).replace(/&colon;/gi, ":").replace(/&tab;|&newline;/gi, "");
+  const scheme = decoded.replace(/[\u0000- \u007f]+/g, "").toLowerCase();
+  return /^(javascript|vbscript|data):/.test(scheme) ? undefined : value;
+}
+
 /** Call a handler, then call another one. */
 export function callAll<E>(...fns: Array<((e: E) => void) | undefined>) {
   return (e: E) => fns.forEach((fn) => fn?.(e));

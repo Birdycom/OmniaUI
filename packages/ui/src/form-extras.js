@@ -1,6 +1,8 @@
 // File: packages/ui/src/form-extras.js
 // Map: ISO week -> date field (week label) -> name card (rename) -> avatar picker (preview, drop, remove) -> quantity
 //      (step buttons) -> language code (the closed code select) -> one-time code (active cell, 0.17.1) -> init -> boot
+// 0.18.0: time picker (slots in a popover fill the field). 0.18.0: phone input (grouping per country, also on a country
+// change) and select-on-focus (input[data-oc-select-on-focus]).
 // Small behaviour for six CSS components; each works without it (native date input, <details>, file input, number input,
 // native select, one text input).
 // Events on the component root: oc-namecard-rename { name }, oc-avatar-change { file } (null when removed),
@@ -226,20 +228,223 @@ export function bindOtp(input) {
     input.style.setProperty("--oc-otp-active", String(cell));
     input.setAttribute("data-otp-active", String(cell));
   };
+  // 0.18.0: a numeric code (pattern [0-9]*, as the Blade component and the snippet write it) keeps digits only, also
+  // when letters are typed or pasted, the same as the React and Vue wrappers
+  const digitsOnly = () => {
+    if (input.getAttribute("pattern") !== "[0-9]*") return;
+    const digits = input.value.replace(/\D/g, "");
+    if (digits !== input.value) input.value = digits;
+  };
+  input.addEventListener("input", digitsOnly);
   // The caret moves after keydown and click: read it on the next frame.
   const later = () => requestAnimationFrame(update);
   const events = ["focus", "blur", "input", "select", "keyup", "keydown", "click", "pointerup"];
   events.forEach((type) => input.addEventListener(type, type === "keydown" || type === "click" ? later : update));
   if (document.activeElement === input) update();
   return () => {
+    input.removeEventListener("input", digitsOnly);
     events.forEach((type) => input.removeEventListener(type, type === "keydown" || type === "click" ? later : update));
     delete input.dataset.ocOtpBound;
     input.removeAttribute("data-otp-active");
   };
 }
 
-/** Wire every date field, name card, avatar picker, quantity field, code language select and one-time code under scope. */
+/**
+ * 0.18.0: .oc-time-picker (a time field with its slots in a native popover): a picked slot goes into the field (with
+ * input and change events, so frameworks and wire:model see it) and closes the popover; on opening, the slot of the
+ * current value is checked. Typing in the field keeps working as before.
+ */
+export function bindTimePicker(root) {
+  const input = root.querySelector(".oc-time-input");
+  const panel = root.querySelector("[popover]");
+  if (!input || !panel || root.dataset.ocBound !== undefined) return;
+  root.dataset.ocBound = "";
+  const isRadio = (el) => el && el.tagName === "INPUT" && el.type === "radio";
+  const fill = (radio) => {
+    if (input.value === radio.value) return;
+    const Ev = input.ownerDocument.defaultView?.Event ?? Event;
+    input.value = radio.value;
+    input.dispatchEvent(new Ev("input", { bubbles: true }));
+    input.dispatchEvent(new Ev("change", { bubbles: true }));
+  };
+  const close = () => {
+    try { if (typeof panel.hidePopover === "function" && panel.matches(":popover-open")) panel.hidePopover(); } catch { /* no popover */ }
+    input.focus();
+  };
+  // The arrow keys move the checked slot (a change, and a click without pointer): fill the field, keep the panel open.
+  // A click with the pointer, Enter or Space picks the slot and closes the panel.
+  let byPointer = false;
+  panel.addEventListener("pointerdown", () => { byPointer = true; });
+  panel.addEventListener("change", (event) => { if (isRadio(event.target)) fill(event.target); });
+  panel.addEventListener("click", (event) => {
+    if (!isRadio(event.target) || !byPointer) return;
+    byPointer = false;
+    fill(event.target);
+    close();
+  });
+  panel.addEventListener("keydown", (event) => {
+    if (!isRadio(event.target) || (event.key !== "Enter" && event.key !== " ")) return;
+    event.preventDefault();
+    event.target.checked = true;
+    fill(event.target);
+    close();
+  });
+  panel.addEventListener("toggle", (event) => {
+    if (event.newState !== "open") return;
+    panel.querySelectorAll('input[type="radio"]').forEach((radio) => { radio.checked = radio.value === input.value; });
+  });
+}
+
+/**
+ * 0.18.0: input[data-oc-select-on-focus] (Blade time-input select-on-focus, on by default with slots-popover): the whole
+ * value is selected when the field gets focus (a click or Tab), so the first key types over it. A click focuses on
+ * mousedown and would drop the selection at mouseup; that first mouseup is cancelled.
+ */
+export function bindSelectOnFocus(input) {
+  if (!input || input.dataset.ocSelectBound !== undefined) return;
+  input.dataset.ocSelectBound = "";
+  let justFocused = false;
+  input.addEventListener("focus", () => { input.select(); justFocused = true; });
+  input.addEventListener("mouseup", (event) => { if (justFocused) { justFocused = false; event.preventDefault(); } });
+  input.addEventListener("blur", () => { justFocused = false; });
+}
+
+/** 0.18.0: national grouping per dial code, the same defaults as the React, Vue and Blade phone inputs. */
+export const PHONE_FORMATS = { "+32": "### ## ## ##", "+31": "# ## ## ## ##", "+33": "# ## ## ## ##", "+49": "### #### ####" };
+
+/**
+ * "470123456" in "### ## ## ##" -> "470 12 34 56". The format is one # per digit or a list of group sizes ([3, 2, 2, 2]);
+ * without one: a group of 3, then pairs. Digits beyond the pattern follow in pairs (as the wrappers do).
+ */
+export function formatPhoneDigits(digits, format) {
+  const d = String(digits ?? "").replace(/\D/g, "");
+  const sizes = Array.isArray(format) ? format.map(Number).filter((n) => n > 0) : (String(format ?? "").match(/#+/g) ?? []).map((run) => run.length);
+  const parts = [];
+  let at = 0;
+  for (const size of sizes.length ? sizes : [3]) {
+    if (at >= d.length) break;
+    parts.push(d.slice(at, at + size));
+    at += size;
+  }
+  parts.push(...(d.slice(at).match(/.{1,2}/g) ?? []));
+  return parts.filter(Boolean).join(" ");
+}
+
+/** Dial codes whose national numbers keep their leading 0 (Italy, San Marino, Vatican City). */
+const PHONE_KEEP_ZERO = new Set(["+39", "+378", "+379"]);
+
+/**
+ * 0.18.0: the dial code an international text starts with ("+31 6 ..." or "0031 6 ..."), the longest of `dials`;
+ * null for a national text or an unknown code.
+ */
+export function phoneDialOf(text, dials) {
+  const t = String(text ?? "").trim();
+  const d = t.replace(/\D/g, "");
+  if (!/^\+/.test(t) && !/^00/.test(d)) return null;
+  const rest = d.startsWith("00") && !/^\+/.test(t) ? d.slice(2) : d;
+  return [...dials].sort((a, b) => b.length - a.length).find((dial) => rest.startsWith(String(dial).replace(/\D/g, ""))) ?? null;
+}
+
+/**
+ * 0.18.0: the national digits of a typed or pasted number for a dial code: "+32 470 12 34 56" and "0032 470 ..." lose
+ * the dial code, "0470 12 34 56" its trunk 0 (not for Italy), so "+32" + digits is a valid full number.
+ */
+export function phoneNationalDigits(text, dial = "") {
+  const t = String(text ?? "").trim();
+  let d = t.replace(/\D/g, "");
+  const dialDigits = String(dial ?? "").replace(/\D/g, "");
+  if (/^\+/.test(t) || /^00/.test(d)) {
+    if (!/^\+/.test(t)) d = d.slice(2);
+    if (dialDigits && d.startsWith(dialDigits)) d = d.slice(dialDigits.length);
+  }
+  if (!PHONE_KEEP_ZERO.has(dial)) d = d.replace(/^0/, "");
+  return d;
+}
+
+/** Position just after the n-th digit of a grouped text (0: in front of the first digit). */
+export function phoneCaretAfter(text, n) {
+  if (n <= 0) return 0;
+  let seen = 0;
+  for (let i = 0; i < text.length; i++) if (/\d/.test(text[i]) && ++seen === n) return i + 1;
+  return text.length;
+}
+
+/**
+ * 0.18.0: one edit of a phone number field, the same in plain HTML, React, Vue and Blade: the national digits and the
+ * caret (as a count of digits in front of it) from the new text, its caret and the digits shown before. Backspace on a
+ * group space removes the digit in front of it (otherwise the grouping would put the space straight back).
+ */
+export function phoneEdit(text, caret, prevDigits, inputType, dial) {
+  const value = String(text ?? "");
+  const at = caret == null ? value.length : caret;
+  const raw = value.replace(/\D/g, "");
+  let digits = phoneNationalDigits(value, dial);
+  // digits dropped at the front (dial code, trunk 0) do not count for the caret
+  let caretDigits = Math.max(0, value.slice(0, at).replace(/\D/g, "").length - (raw.length - digits.length));
+  if (inputType === "deleteContentBackward" && digits === prevDigits && caretDigits > 0) {
+    digits = digits.slice(0, caretDigits - 1) + digits.slice(caretDigits);
+    caretDigits -= 1;
+  }
+  return { digits, caretDigits };
+}
+
+/**
+ * 0.18.0: .oc-phone-input (dial select + tel field): the number is grouped the way the selected country writes it, while
+ * you type (the caret stays behind the same digit) and again as soon as you pick another country. Formats of your own:
+ * data-oc-formats='{"+352": "### ### ###"}' on the frame or data-oc-format on an option (Blade: :formats).
+ */
+export function bindPhoneInput(root) {
+  const select = root.querySelector(".oc-phone-input-dial");
+  const input = root.querySelector(".oc-phone-input-number");
+  if (!select || !input || root.dataset.ocBound !== undefined) return;
+  root.dataset.ocBound = "";
+  let own = {};
+  try { own = JSON.parse(root.dataset.ocFormats || "{}") ?? {}; } catch { own = {}; }
+  const formatOf = (dial) => [...select.options].find((o) => o.value === dial)?.dataset.ocFormat || own[dial] || PHONE_FORMATS[dial];
+  const digitsIn = (text) => text.replace(/\D/g, "").length;
+  const caretAfter = phoneCaretAfter;
+  let last = input.value;
+  const apply = (digits, caretDigits) => {
+    const next = formatPhoneDigits(digits, formatOf(select.value));
+    last = next;
+    if (next === input.value) return false;
+    input.value = next;
+    if (caretDigits != null && input.ownerDocument.activeElement === input) {
+      const at = caretAfter(next, caretDigits);
+      try { input.setSelectionRange(at, at); } catch { /* type without selection */ }
+    }
+    return true;
+  };
+  let sending = false; // the input/change events this script sends after a country change
+  input.addEventListener("input", (event) => {
+    if (sending) { last = input.value; return; }
+    // a pasted international number of another country in the list picks that country ("+31 6 12 34 56 78")
+    const other = phoneDialOf(input.value, [...select.options].map((o) => o.value));
+    const switched = other && other !== select.value;
+    if (switched) select.value = other;
+    const { digits, caretDigits } = phoneEdit(input.value, input.selectionStart, last.replace(/\D/g, ""), event.inputType, select.value);
+    apply(digits, caretDigits);
+    if (switched) select.dispatchEvent(new (input.ownerDocument.defaultView?.Event ?? Event)("change", { bubbles: true }));
+  });
+  select.addEventListener("change", () => {
+    const focused = input.ownerDocument.activeElement === input;
+    const caret = focused ? digitsIn(input.value.slice(0, input.selectionStart ?? input.value.length)) : null;
+    if (!apply(input.value, caret)) return;
+    const Ev = input.ownerDocument.defaultView?.Event ?? Event;
+    sending = true;
+    try {
+      input.dispatchEvent(new Ev("input", { bubbles: true }));
+      input.dispatchEvent(new Ev("change", { bubbles: true }));
+    } finally { sending = false; }
+  });
+}
+
+/** Wire every date field, name card, avatar picker, quantity field, code language select, one-time code, time picker
+ *  and phone input under scope. */
 export function initFormExtras(scope = document) {
+  scope.querySelectorAll(".oc-phone-input").forEach(bindPhoneInput);
+  scope.querySelectorAll("input[data-oc-select-on-focus]").forEach(bindSelectOnFocus);
+  scope.querySelectorAll(".oc-time-picker").forEach(bindTimePicker);
   scope.querySelectorAll("input.oc-otp").forEach((input) => { bindOtp(input); });
   scope.querySelectorAll(".oc-date-field").forEach(bindDateField);
   scope.querySelectorAll(".oc-name-card").forEach(bindNameCard);

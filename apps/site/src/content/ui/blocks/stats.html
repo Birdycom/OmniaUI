@@ -107,6 +107,94 @@ class Stats extends Component
     @endforeach
 &lt;/x-oc::block.stats&gt;</oc-code>
         </oc-demo>
+        <h3 class="oc-section-content__title mt-2">Counting up <span class="oc-badge-version">v0.18.0</span></h3>
+        <p class="oc-section-content__desc">The same cards with figures that count up once they scroll into view: CSS only, with the <a href="../components/counter.html">counter</a>. Add it with <code>npx omniaui add stats-counter</code>.</p>
+        <oc-demo title="Stats - counting up">
+<div class="oc-block-stats">
+  <div class="oc-block-stat">
+    <strong class="oc-block-stat-value oc-counter oc-counter--on-view" style="--oc-counter-to: 12"></strong>
+    <span class="oc-block-stat-label">Years in business</span>
+  </div>
+  <div class="oc-block-stat">
+    <strong class="oc-block-stat-value oc-counter oc-counter--on-view" style="--oc-counter-to: 140; --oc-counter-suffix: '+'"></strong>
+    <span class="oc-block-stat-label">Customers</span>
+  </div>
+  <div class="oc-block-stat">
+    <strong class="oc-block-stat-value oc-counter oc-counter--on-view" style="--oc-counter-to: 98; --oc-counter-suffix: '%'"></strong>
+    <span class="oc-block-stat-label">Projects on time</span>
+  </div>
+</div>
+<oc-code lang="tsx">import { BlockStatsCounter } from "@birdycom/omniaui-react";
+
+export function Example() {
+  return (
+    &lt;BlockStatsCounter
+      stats={[
+        { to: 12, label: "Years in business" },
+        { to: 140, suffix: "+", label: "Customers" },
+        { to: 98, suffix: "%", label: "Projects on time" },
+      ]}
+    /&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcBlockStatsCounter } from "@birdycom/omniaui-vue";
+
+const stats = [
+  { to: 12, label: "Years in business" },
+  { to: 140, suffix: "+", label: "Customers" },
+  { to: 98, suffix: "%", label: "Projects on time" },
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcBlockStatsCounter :items="stats" /&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::block.stats-counter&gt;
+    &lt;div class="oc-block-stat"&gt;
+        &lt;x-oc::counter class="oc-block-stat-value" :to="12" /&gt;
+        &lt;span class="oc-block-stat-label"&gt;Years in business&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="oc-block-stat"&gt;
+        &lt;x-oc::counter class="oc-block-stat-value" :to="140" suffix="+" /&gt;
+        &lt;span class="oc-block-stat-label"&gt;Customers&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="oc-block-stat"&gt;
+        &lt;x-oc::counter class="oc-block-stat-value" :to="98" suffix="%" /&gt;
+        &lt;span class="oc-block-stat-label"&gt;Projects on time&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/x-oc::block.stats-counter&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class StatsCounter extends Component
+{
+    /** Figures that count up; fill them from your own data in mount(). */
+    public array $stats = [
+        ['to' =&gt; 12, 'suffix' =&gt; '', 'label' =&gt; 'Years in business'],
+        ['to' =&gt; 140, 'suffix' =&gt; '+', 'label' =&gt; 'Customers'],
+        ['to' =&gt; 98, 'suffix' =&gt; '%', 'label' =&gt; 'Projects on time'],
+    ];
+
+    public function render()
+    {
+        return view('livewire.stats-counter');
+    }
+}
+
+{{-- resources/views/livewire/stats-counter.blade.php --}}
+&lt;x-oc::block.stats-counter&gt;
+    @foreach ($stats as $stat)
+        &lt;div class="oc-block-stat"&gt;
+            &lt;x-oc::counter class="oc-block-stat-value" :to="$stat['to']" :suffix="$stat['suffix']" /&gt;
+            &lt;span class="oc-block-stat-label"&gt;{{ $stat['label'] }}&lt;/span&gt;
+        &lt;/div&gt;
+    @endforeach
+&lt;/x-oc::block.stats-counter&gt;</oc-code>
+        </oc-demo>
         </div>
       </section>
       <section class="oc-docs-section" id="reference">

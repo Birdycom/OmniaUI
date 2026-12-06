@@ -14,16 +14,16 @@
           <p class="oc-section-content__desc">Stars for a score you show. Any value works, also halves and tenths.</p>
           <oc-demo title="Rating - score and summary">
 <div class="oc-eg">
-  <div class="oc-eg__panels" style="--eg-min: 15rem">
+  <div class="oc-eg__panels oc-eg__panels--min-15">
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-rating</code>
       <div class="oc-eg__note">Any score: <code>--oc-rating: 4.5</code> fills four and a half stars.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="display:grid;place-items:center;padding:1rem;--eg-h:5rem"><span class="oc-rating" style="--oc-rating: 4.5" role="img" aria-label="4.5 out of 5"></span></div>
+      <div class="oc-eg__stage oc-eg__stage--plain p-1 place-items-center grid oc-eg__stage--h-5"><span class="oc-rating" style="--oc-rating: 4.5" role="img" aria-label="4.5 out of 5"></span></div>
     </div>
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-rating-summary</code>
       <div class="oc-eg__note">Small stars, the score and a link to the reviews, under a product title.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="display:grid;place-items:center;padding:1rem;--eg-h:5rem"><div class="oc-rating-summary">
+      <div class="oc-eg__stage oc-eg__stage--plain p-1 place-items-center grid oc-eg__stage--h-5"><div class="oc-rating-summary">
   <span class="oc-rating oc-rating--sm" style="--oc-rating: 4.2" role="img" aria-label="4.2 out of 5"></span>
   <span class="oc-rating-summary__score">4.2</span>
   <a class="oc-rating-summary__count" href="#reviews">128 reviews</a>
@@ -32,7 +32,7 @@
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-rating--lg</code>
       <div class="oc-eg__note">Large, for the review section itself.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="display:grid;place-items:center;padding:1rem;--eg-h:5rem"><span class="oc-rating oc-rating--lg" style="--oc-rating: 3" role="img" aria-label="3 out of 5"></span></div>
+      <div class="oc-eg__stage oc-eg__stage--plain p-1 place-items-center grid oc-eg__stage--h-5"><span class="oc-rating oc-rating--lg" style="--oc-rating: 3" role="img" aria-label="3 out of 5"></span></div>
     </div>
   </div>
 </div>
@@ -157,6 +157,55 @@ class RateProduct extends Component
     @endforeach
 &lt;/fieldset&gt;</oc-code>
           </oc-demo>
+          <h3 class="oc-section-content__title mt-2" id="demo-3">Number of stars <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc">Five stars need nothing. Three to ten stars: the class <code>.oc-rating--max-N</code>. Any other number: <code>--oc-rating-max</code> as data next to the score. The wrappers pick the right one from <code>max</code>.</p>
+          <oc-demo title="Rating - number of stars">
+<div class="oc-eg">
+  <div class="oc-eg__panels oc-eg__panels--min-15">
+    <div class="oc-eg__panel">
+      <code class="oc-eg__name">.oc-rating--max-3</code>
+      <div class="oc-eg__note">Three stars, a score of 2.5.</div>
+      <div class="oc-eg__stage oc-eg__stage--plain p-1 place-items-center grid oc-eg__stage--h-5"><span class="oc-rating oc-rating--max-3" style="--oc-rating: 2.5" role="img" aria-label="2.5 out of 3"></span></div>
+    </div>
+    <div class="oc-eg__panel">
+      <code class="oc-eg__name">.oc-rating--max-10</code>
+      <div class="oc-eg__note">Ten stars, a score of 7.5.</div>
+      <div class="oc-eg__stage oc-eg__stage--plain p-1 place-items-center grid oc-eg__stage--h-5"><span class="oc-rating oc-rating--max-10" style="--oc-rating: 7.5" role="img" aria-label="7.5 out of 10"></span></div>
+    </div>
+    <div class="oc-eg__panel">
+      <code class="oc-eg__name">--oc-rating-max</code>
+      <div class="oc-eg__note">Twelve stars, as data.</div>
+      <div class="oc-eg__stage oc-eg__stage--plain p-1 place-items-center grid oc-eg__stage--h-5"><span class="oc-rating oc-rating--sm" style="--oc-rating: 9; --oc-rating-max: 12" role="img" aria-label="9 out of 12"></span></div>
+    </div>
+  </div>
+</div>
+<oc-code lang="html">&lt;span class="oc-rating oc-rating--max-3" style="--oc-rating: 2.5" role="img" aria-label="2.5 out of 3"&gt;&lt;/span&gt;
+&lt;span class="oc-rating oc-rating--max-10" style="--oc-rating: 7.5" role="img" aria-label="7.5 out of 10"&gt;&lt;/span&gt;
+&lt;span class="oc-rating oc-rating--sm" style="--oc-rating: 9; --oc-rating-max: 12" role="img" aria-label="9 out of 12"&gt;&lt;/span&gt;</oc-code>
+<oc-code lang="tsx">import { Rating } from "@birdycom/omniaui-react";
+
+export function Example() {
+  return (
+    &lt;&gt;
+      &lt;Rating value={2.5} max={3} /&gt;
+      &lt;Rating value={7.5} max={10} /&gt;
+      &lt;Rating value={9} max={12} size="sm" /&gt;
+    &lt;/&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcRating } from '@birdycom/omniaui-vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcRating :value="2.5" :max="3" /&gt;
+  &lt;OcRating :value="7.5" :max="10" /&gt;
+  &lt;OcRating :value="9" :max="12" size="sm" /&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::rating :value="2.5" :max="3" /&gt;
+&lt;x-oc::rating :value="7.5" :max="10" /&gt;
+&lt;x-oc::rating :value="9" :max="12" size="sm" /&gt;</oc-code>
+          </oc-demo>
         </div>
       </section><section class="oc-docs-section" id="reference">
         <div class="oc-section-header">
@@ -167,13 +216,14 @@ class RateProduct extends Component
           <table class="oc-table-ref">
             <thead><tr><th class="w-perc-1/3">Class / attribute</th><th>Description</th></tr></thead>
             <tbody>
-              <tr><td><code>.oc-rating</code></td><td>The stars of a score. <code>--oc-rating</code> is the score (decimals work), <code>--oc-rating-max</code> the number of stars (default 5). Give it <code>role="img"</code> and an <code>aria-label</code> ("4.5 out of 5").</td></tr>
+              <tr><td><code>.oc-rating</code></td><td>The stars of a score. <code>--oc-rating</code> is the score (decimals work), the number of stars is 5 by default. Give it <code>role="img"</code> and an <code>aria-label</code> ("4.5 out of 5").</td></tr>
+              <tr><td><code>.oc-rating--max-3 … --max-10</code></td><td>Three to ten stars (0.18.0). Any other number: <code>--oc-rating-max</code> as data on the element, next to <code>--oc-rating</code>.</td></tr>
               <tr><td><code>.oc-rating--sm / --lg</code></td><td>Smaller or larger stars (<code>--oc-rating-size</code> sets any size).</td></tr>
               <tr><td><code>.oc-rating-summary</code></td><td>Stars, the score (<code>__score</code>) and the number of reviews (<code>__count</code>, a link or text) on one line.</td></tr>
               <tr><td><code>fieldset.oc-rating-input</code></td><td>Five <code>&lt;label&gt;</code>s with a radio inside (value 1–5) and a hidden text ("3 stars"). The checked or hovered star fills the stars before it. <code>--sm</code> / <code>--lg</code> sizes.</td></tr>
               <tr><td><code>--oc-rating-color / --oc-rating-empty</code></td><td>Colors of the filled and empty stars (default: the warning token and a light muted tone).</td></tr>
             </tbody>
           </table>
-          <p class="oc-section-content__desc mt-2">Up to five stars in the input; the display takes any number with <code>--oc-rating-max</code>.</p>
+          <p class="oc-section-content__desc mt-2">Up to five stars in the input; the display takes 3 to 10 with <code>.oc-rating--max-N</code> and any other number with <code>--oc-rating-max</code>.</p>
         </div>
       </section>

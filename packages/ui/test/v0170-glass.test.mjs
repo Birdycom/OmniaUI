@@ -39,7 +39,8 @@ test("glass: the recipe: see-through white fill, thickness from inset light only
   // only inset shadows on the filtered layer: an outer shadow there shifts the lens map in Chrome
   for (const shadow of sheet.match(/box-shadow:[^;]+;/)[0].split(/,\n/)) assert.match(shadow, /inset/);
   assert.doesNotMatch(sheet, /feTurbulence/);
-  assert.match(css, /--oc-glass-sheet: light-dark\(oklch\(100% 0 0deg \/ 0\.12\), /);
+  // 0.18.0: a denser sheet, so small text keeps 4.5:1 over a bright backdrop
+  assert.match(css, /--oc-glass-sheet: light-dark\(oklch\(100% 0 0deg \/ 0\.5\), /);
   assert.match(css, /--oc-glass-edge: light-dark\(oklch\(100% 0 0deg \/ 0\.35\), /);
   assert.match(css, /--oc-glass-edge-hi: light-dark\(oklch\(100% 0 0deg \/ 0\.65\), /);
   assert.match(css, /--oc-glass-blur: 12px;/);
@@ -166,7 +167,9 @@ test("glass-lens.js: the map has the size of the sheet, red left to right, blue 
   assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="320" height="180" viewBox="0 0 320 180">/);
   assert.match(svg, /<linearGradient id="x" x2="1" y2="0"><stop offset="0" stop-color="#000"\/><stop offset="1" stop-color="#f00"\/>/);
   assert.match(svg, /<linearGradient id="y" x2="0" y2="1"><stop offset="0" stop-color="#000"\/><stop offset="1" stop-color="#00f"\/>/);
-  assert.match(svg, /fill="url\(#y\)" style="mix-blend-mode:screen"/);
+  // 0.18.0: the blend mode from a <style> element in the map (no style attribute)
+  assert.match(svg, /<style>\.s\{mix-blend-mode:screen\}<\/style>/);
+  assert.match(svg, /fill="url\(#y\)" class="s"/);
   assert.match(svg, /<rect x="26" y="26" width="268" height="128" rx="[\d.]+" fill="#800080" filter="url\(#b\)"\/>/);
   assert.match(svg, /<feGaussianBlur stdDeviation="14"\/>/);
   // a thin bar keeps a neutral middle: the edge shrinks with the sheet

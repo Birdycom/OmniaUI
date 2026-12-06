@@ -15,9 +15,7 @@ export const BlockOtp01 = forwardRef<HTMLDivElement, BlockOtp01Props>(function B
       defaults={{
         title: "Enter verification code",
         text: "We sent a 6-digit code to your e-mail",
-        description: "Enter the 6-digit code we sent to name@company1.example.",
         submitLabel: "Verify",
-        footer: <>Didn&apos;t receive the code? <a href="#">Resend</a></>,
       }}
       {...props}
     />

@@ -80,7 +80,7 @@ const visualStyle = computed(() => (props.duration ? `--oc-orbit-duration: ${pro
           </span>
         </div>
         <slot name="center">
-          <span v-if="centerMark" :class="['oc-block-orbit-center oc-product-mark oc-product-mark--xl', centerMark.accent && `oc-accent--${centerMark.accent}`]" style="inline-size: var(--oc-mark-size)" aria-hidden="true">{{ centerMark.glyph }}</span>
+          <span v-if="centerMark" :class="['oc-block-orbit-center oc-block-orbit-center--mark oc-product-mark oc-product-mark--xl', centerMark.accent && `oc-accent--${centerMark.accent}`]" aria-hidden="true">{{ centerMark.glyph }}</span>
           <div v-else class="oc-code-window oc-block-orbit-center">
             <div class="oc-code-window__bar"><i></i><i></i><i></i><span v-if="codeTitle" class="oc-code-window__title">{{ codeTitle }}</span></div>
             <pre class="oc-code-window__body">{{ code }}</pre>

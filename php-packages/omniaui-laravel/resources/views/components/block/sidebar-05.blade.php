@@ -8,85 +8,132 @@
        .oc-block-sb-rail: Narrow icon rail for the double sidebar
        .oc-block-sb-tile / -sub: Square brand tile and small secondary line inside a menu button
        .oc-sidebar: The sidebar component (modifiers --collapsed, --right, --floating); see Sidebar
-     Blade: <x-oc::block.sidebar-05> - attributes merge onto the root element.
-     Blade slots (each falls back to the snippet content when empty): sidebar, breadcrumbs, bar, body, default.
-     The default slot replaces the whole content; each named slot replaces one region (a plain string works too).
+     Blade: <x-oc::block.sidebar-05> - attributes merge onto the root element. Written by hand (MANUAL in tools/build-blocks.mjs).
+     0.18.0: the props follow React and Vue; without them the block is an empty frame (no demo menu, user, breadcrumb or
+       placeholder blocks).
+     Props (optional): brand (['title' => …, 'sub' => …, 'icon' => 'mdi:…', 'href' => …]), groups ([['label' => …, 'open' => false,
+       'items' => [['label' => …, 'href' => …, 'icon' => 'mdi:…', 'badge' => …, 'current' => true, 'open' => true,
+       'items' => [['label' => …, 'href' => …, 'current' => true]]]]]]), user (['name' => …, 'email' => …, 'initials' => …]),
+       breadcrumbs ([['label' => …, 'href' => …, 'icon' => 'mdi:…']], or a slot), collapsibleGroups (default false),
+       submenu ('list' | 'collapsible', default 'collapsible'), floating (default false), navLabel (default "Main navigation").
+     Blade slots (a plain string works too): sidebar (the whole aside), header (replaces the brand row), footer (replaces the
+       user row), breadcrumbs, bar (the whole top bar), body (the main column), default (replaces the whole content).
 --}}
-@props(['sidebar' => null, 'breadcrumbs' => null, 'bar' => null, 'body' => null])
-<div {{ $attributes->merge(['class' => 'oc-block-sb']) }}>
-    @if (! $slot->isEmpty())
-        {{ $slot }}
-    @else
-  @if (isset($sidebar) && trim((string) $sidebar) !== '')
-      {{ $sidebar }}
+@props(['brand' => null, 'groups' => null, 'user' => null, 'breadcrumbs' => null, 'collapsibleGroups' => false, 'submenu' => 'collapsible', 'floating' => false, 'navLabel' => 'Main navigation', 'sidebar' => null, 'header' => null, 'footer' => null, 'bar' => null, 'body' => null])
+@php
+    $ocFilled = fn ($v) => isset($v) && ! is_array($v) && trim((string) $v) !== '';
+    $ocBrand = is_array($brand) && ($brand['title'] ?? null) !== null ? $brand : null;
+    $ocUser = is_array($user) && ($user['name'] ?? null) !== null ? $user : null;
+    $ocGroups = is_array($groups) ? $groups : [];
+    $ocCrumbs = is_array($breadcrumbs) ? $breadcrumbs : [];
+    $ocCollapsible = $submenu === 'collapsible';
+    $ocInitials = fn ($u) => $u['initials'] ?? strtoupper(substr(implode('', array_map(fn ($w) => substr($w, 0, 1), preg_split('/\s+/', trim((string) $u['name'])))), 0, 2));
+@endphp
+<div {{ $attributes->merge(['class' => 'oc-block-sb'.($floating ? ' oc-block-sb--floating' : '')]) }}>
+  @if (! $slot->isEmpty())
+    {{ $slot }}
   @else
-  <aside class="oc-sidebar" aria-label="Main navigation">
+  @if ($ocFilled($sidebar))
+    {{ $sidebar }}
+  @else
+  <aside class="oc-sidebar{{ $floating ? ' oc-sidebar--floating' : '' }}" aria-label="{{ $navLabel }}">
+    @if ($ocFilled($header) || $ocBrand)
     <div class="oc-sidebar-header">
-      <a class="oc-sidebar-menu-button oc-sidebar-menu-button--lg" href="#">
-        <span class="oc-block-sb-tile"><svg data-icon="mdi:layers-outline" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 18.54l7.37-5.74L21 14.07l-9 7l-9-7l1.62-1.26zM12 16L3 9l9-7l9 7zm0-11.47L6.26 9L12 13.47L17.74 9z"/></svg></span>
-        <span class="oc-sidebar-menu-label"><strong>Documentation</strong><span class="oc-block-sb-sub">v1.0.0</span></span>
+      @if ($ocFilled($header))
+      {{ $header }}
+      @else
+      <a class="oc-sidebar-menu-button oc-sidebar-menu-button--lg" href="{{ $ocBrand['href'] ?? '#' }}">
+        <span class="oc-block-sb-tile"><x-oc::webicon :name="$ocBrand['icon'] ?? 'mdi:layers-outline'" bare fallback="iconify" /></span>
+        <span class="oc-sidebar-menu-label"><strong>{{ $ocBrand['title'] }}</strong>@if (isset($ocBrand['sub']))<span class="oc-block-sb-sub">{{ $ocBrand['sub'] }}</span>@endif</span>
       </a>
+      @endif
     </div>
+    @endif
+    @if ($ocGroups !== [])
     <div class="oc-sidebar-content">
+      @foreach ($ocGroups as $ocGroup)
+      @if ($collapsibleGroups)
+      <details class="oc-block-sb-group"@if ($ocGroup['open'] ?? true) open @endif>
+        <summary>{{ $ocGroup['label'] ?? '' }}</summary>
+      @else
       <div class="oc-sidebar-group">
-        <div class="oc-sidebar-group-label">Platform</div>
+        @if (isset($ocGroup['label']))<div class="oc-sidebar-group-label">{{ $ocGroup['label'] }}</div>@endif
+      @endif
         <ul class="oc-sidebar-menu">
+          @foreach ($ocGroup['items'] ?? [] as $ocItem)
           <li>
-            <details class="oc-sidebar-collapsible" open>
-              <summary class="oc-sidebar-menu-button"><svg data-icon="mdi:home-outline" class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81zM12 3L2 12h3v8h6v-6h2v6h6v-8h3"/></svg><span class="oc-sidebar-menu-label">Dashboard</span></summary>
-              <ul class="oc-sidebar-menu-sub">
-                <li><a class="oc-sidebar-menu-button" href="#">Overview</a></li>
-                <li><a class="oc-sidebar-menu-button" href="#">Analytics</a></li>
-                <li><a class="oc-sidebar-menu-button" href="#">Reports</a></li>
-              </ul>
+            @if (! empty($ocItem['items']) && $ocCollapsible)
+            <details class="oc-sidebar-collapsible"@if (! empty($ocItem['open'])) open @endif>
+              <summary class="oc-sidebar-menu-button">@if (! empty($ocItem['icon']))<x-oc::webicon :name="$ocItem['icon']" class="oc-sidebar-menu-icon" bare fallback="iconify" />@endif<span class="oc-sidebar-menu-label">{{ $ocItem['label'] }}</span>@if (isset($ocItem['badge']))<span class="oc-sidebar-menu-badge">{{ $ocItem['badge'] }}</span>@endif</summary>
+            @else
+            <a class="oc-sidebar-menu-button" href="{{ $ocItem['href'] ?? '#' }}"@if (! empty($ocItem['current'])) aria-current="page"@endif>@if (! empty($ocItem['icon']))<x-oc::webicon :name="$ocItem['icon']" class="oc-sidebar-menu-icon" bare fallback="iconify" />@endif<span class="oc-sidebar-menu-label">{{ $ocItem['label'] }}</span>@if (isset($ocItem['badge']))<span class="oc-sidebar-menu-badge">{{ $ocItem['badge'] }}</span>@endif</a>
+            @endif
+            @if (! empty($ocItem['items']))
+            <ul class="oc-sidebar-menu-sub">
+              @foreach ($ocItem['items'] as $ocSub)
+              <li><a class="oc-sidebar-menu-button" href="{{ $ocSub['href'] ?? '#' }}"@if (! empty($ocSub['current'])) aria-current="page"@endif>{{ $ocSub['label'] }}</a></li>
+              @endforeach
+            </ul>
+            @endif
+            @if (! empty($ocItem['items']) && $ocCollapsible)
             </details>
+            @endif
           </li>
-          <li>
-            <details class="oc-sidebar-collapsible">
-              <summary class="oc-sidebar-menu-button"><svg data-icon="mdi:folder-outline" class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18H4V8h16m0-2h-8l-2-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"/></svg><span class="oc-sidebar-menu-label">Projects</span></summary>
-              <ul class="oc-sidebar-menu-sub">
-                <li><a class="oc-sidebar-menu-button" href="#">Active</a></li>
-                <li><a class="oc-sidebar-menu-button" href="#">Archived</a></li>
-              </ul>
-            </details>
-          </li>
-          <li>
-            <details class="oc-sidebar-collapsible">
-              <summary class="oc-sidebar-menu-button"><svg data-icon="mdi:account-outline" class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1"/></svg><span class="oc-sidebar-menu-label">Team</span></summary>
-              <ul class="oc-sidebar-menu-sub">
-                <li><a class="oc-sidebar-menu-button" href="#">Members</a></li>
-                <li><a class="oc-sidebar-menu-button" href="#">Roles</a></li>
-                <li><a class="oc-sidebar-menu-button" href="#">Invitations</a></li>
-              </ul>
-            </details>
-          </li>
+          @endforeach
         </ul>
+      @if ($collapsibleGroups)
+      </details>
+      @else
       </div>
+      @endif
+      @endforeach
     </div>
+    @endif
+    @if ($ocFilled($footer) || $ocUser)
+    <div class="oc-sidebar-footer">
+      @if ($ocFilled($footer))
+      {{ $footer }}
+      @else
+      <div class="oc-user">
+        <span class="oc-avatar oc-avatar--sm">{{ $ocInitials($ocUser) }}</span>
+        <span class="oc-user-text"><span class="oc-user-name">{{ $ocUser['name'] }}</span>@if (isset($ocUser['email']))<span class="oc-user-email">{{ $ocUser['email'] }}</span>@endif</span>
+      </div>
+      @endif
+    </div>
+    @endif
   </aside>
   @endif
   <div class="oc-block-sb-main">
     <header class="oc-block-sb-bar">
-        @if (isset($bar) && trim((string) $bar) !== '')
-            {{ $bar }}
-        @else
-      <span class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" aria-hidden="true"><svg data-icon="mdi:dock-left" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg></span>
-      <span class="oc-block-sb-sep"></span>
-      @if (isset($breadcrumbs) && trim((string) $breadcrumbs) !== '')
-          {{ $breadcrumbs }}
+      @if ($ocFilled($bar))
+      {{ $bar }}
       @else
-      <nav aria-label="Breadcrumb"><ol class="oc-breadcrumb oc-breadcrumb--chevron"><li class="oc-breadcrumb-item"><a href="#"><svg data-icon="mdi:home-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81zM12 3L2 12h3v8h6v-6h2v6h6v-8h3"/></svg>Building</a></li><li class="oc-breadcrumb-item" aria-current="page">Overview</li></ol></nav>
+      <span class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" aria-hidden="true"><x-oc::webicon name="mdi:dock-left" bare fallback="iconify" /></span>
+      @if ($ocFilled($breadcrumbs) || $ocCrumbs !== [])
+      <span class="oc-block-sb-sep"></span>
       @endif
-        @endif
+      @if ($ocFilled($breadcrumbs))
+      {{ $breadcrumbs }}
+      @elseif ($ocCrumbs !== [])
+      <nav aria-label="Breadcrumb">
+        <ol class="oc-breadcrumb oc-breadcrumb--chevron">
+          @foreach ($ocCrumbs as $ocCrumb)
+          @if (! empty($ocCrumb['href']) && ! $loop->last)
+          <li class="oc-breadcrumb-item"><a href="{{ $ocCrumb['href'] }}">@if (! empty($ocCrumb['icon']))<x-oc::webicon :name="$ocCrumb['icon']" bare fallback="iconify" />@endif{{ $ocCrumb['label'] }}</a></li>
+          @else
+          <li class="oc-breadcrumb-item" aria-current="page">@if (! empty($ocCrumb['icon']))<x-oc::webicon :name="$ocCrumb['icon']" bare fallback="iconify" />@endif{{ $ocCrumb['label'] }}</li>
+          @endif
+          @endforeach
+        </ol>
+      </nav>
+      @endif
+      @endif
     </header>
     <div class="oc-block-sb-body">
-        @if (isset($body) && trim((string) $body) !== '')
-            {{ $body }}
-        @else
-      <div class="oc-block-sb-ph"></div><div class="oc-block-sb-ph"></div><div class="oc-block-sb-ph"></div>
-      <div class="oc-block-sb-ph oc-block-sb-ph--wide"></div>
-        @endif
+      @if ($ocFilled($body))
+      {{ $body }}
+      @endif
     </div>
   </div>
-    @endif
+  @endif
 </div>

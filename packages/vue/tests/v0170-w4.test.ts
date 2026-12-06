@@ -44,7 +44,10 @@ describe('0.17.0 auth page blocks', () => {
     expect(w.find('.oc-block-authcard-title').text()).toBe('Login to your account')
     expect(w.find('.oc-input-reveal input[name=password]').exists()).toBe(true)
     expect(w.find('.oc-block-authcard-row').exists()).toBe(false)
-    expect(w.find('.oc-block-authcard-foot').text()).toBe("Don't have an account? Sign up")
+    // 0.18.0: no demo footer ("Sign up" to "#") without the prop
+    expect(w.find('.oc-block-authcard-foot').exists()).toBe(false)
+    const w2 = mount(OcBlockLogin01, { props: { footer: "Don't have an account?", footerLink: { label: 'Sign up', href: '/register' } } })
+    expect(w2.find('.oc-block-authcard-foot').text()).toBe("Don't have an account? Sign up")
   })
 
   it('login-01: props win, submit is emitted, footer slot replaces the line', () => {
@@ -57,8 +60,11 @@ describe('0.17.0 auth page blocks', () => {
   })
 
   it('login-02: split with quote panel, remember me and forgot link', () => {
-    const w = mount(OcBlockLogin02)
+    const bare = mount(OcBlockLogin02)
+    expect(bare.find('.oc-block-authduo-quote').exists() || bare.find('.oc-block-authduo-logo').exists() || bare.find('.oc-block-authcard-row a').exists()).toBe(false)
+    const w = mount(OcBlockLogin02, { props: { panel: { quote: 'Quote 1', quoteAuthor: 'Customer 1, operations lead', logo: 'Company 1' }, forgot: { label: 'Forgot password?', href: '/forgot-password' } } })
     expect(w.classes()).toEqual(['oc-block-authduo'])
+    expect(w.find('.oc-block-authduo-logo').text()).toContain('Company 1')
     expect(w.find('.oc-block-authduo-panel--image .oc-block-authduo-quote footer').text()).toBe('Customer 1, operations lead')
     expect(w.find('form').classes()).toEqual(['oc-block-authcard', 'oc-block-authcard--flat'])
     expect(w.find('.oc-block-authcard-logo').exists()).toBe(false)
@@ -66,8 +72,8 @@ describe('0.17.0 auth page blocks', () => {
     expect(w.find('.oc-block-authcard-row a').text()).toBe('Forgot password?')
   })
 
-  it('login-02: reverse + social + photo panel keeps the default quote', async () => {
-    const w = mount(OcBlockLogin02, { props: { reverse: true, social: ['Apple', 'Google', 'Meta'], dividerLabel: 'Or continue with e-mail', panel: { tone: 'photo', photo: '/img/a.webp' } } })
+  it('login-02: reverse + social + photo panel with a quote', async () => {
+    const w = mount(OcBlockLogin02, { props: { reverse: true, social: ['Apple', 'Google', 'Meta'], dividerLabel: 'Or continue with e-mail', panel: { tone: 'photo', photo: '/img/a.webp', quote: 'Quote 1' } } })
     expect(w.classes()).toEqual(['oc-block-authduo', 'oc-block-authduo--reverse'])
     const aside = w.find('aside')
     expect(aside.classes()).toContain('oc-block-authduo-panel--photo')
@@ -79,7 +85,9 @@ describe('0.17.0 auth page blocks', () => {
   })
 
   it('login-03: muted page, social buttons, divider and legal line with links', () => {
-    const w = mount(OcBlockLogin03)
+    const bare = mount(OcBlockLogin03)
+    expect(bare.find('.oc-block-authsocial').exists() || bare.find('.oc-block-authcard-legal').exists()).toBe(false)
+    const w = mount(OcBlockLogin03, { props: { social: ['Apple', 'Google'], legal: 'By clicking continue, you agree to our', legalLinks: [{ label: 'Terms of Service', href: '/terms' }, { label: 'Privacy Policy', href: '/privacy' }] } })
     expect(w.classes()).toEqual(['oc-block-authpage'])
     expect(w.find('.oc-block-authsocial + .oc-separator-text').text()).toBe('Or continue with')
     expect(w.find('.oc-block-authcard-legal').text()).toBe('By clicking continue, you agree to our Terms of Service and Privacy Policy.')
@@ -99,7 +107,8 @@ describe('0.17.0 auth page blocks', () => {
     expect(s1.findAll('.oc-field')).toHaveLength(4)
     expect(s1.find('input[name=password_confirmation]').exists()).toBe(true)
     expect(s1.find('.oc-block-authcard-hint').text()).toBe('Must be at least 8 characters long.')
-    const s2 = mount(OcBlockSignup02)
+    expect(mount(OcBlockSignup02).find('input[name=terms]').exists()).toBe(false)
+    const s2 = mount(OcBlockSignup02, { props: { terms: 'I agree to the', termsLink: { label: 'terms', href: '/terms' } } })
     expect(s2.classes()).toEqual(['oc-block-authduo', 'oc-block-authduo--reverse'])
     expect(s2.find('input[name=terms]').exists()).toBe(true)
     expect(s2.find('label a.oc-link').text()).toBe('terms')
@@ -111,7 +120,8 @@ describe('0.17.0 auth page blocks', () => {
   })
 
   it('otp-01 / otp-02: code input, v-model:code and complete', async () => {
-    const w = mount(OcBlockOtp01, { props: { length: 4 } })
+    expect(mount(OcBlockOtp01).find('.oc-field-description').exists()).toBe(false)
+    const w = mount(OcBlockOtp01, { props: { length: 4, description: 'Enter the 6-digit code we sent to name@company1.example.' } })
     const input = w.find('input.oc-otp')
     expect(input.attributes('maxlength')).toBe('4')
     expect(w.find('.oc-field-description').text()).toContain('name@company1.example')
@@ -124,7 +134,8 @@ describe('0.17.0 auth page blocks', () => {
   })
 
   it('forgot and reset password; default slot replaces the fields', () => {
-    const f = mount(OcBlockForgotPassword)
+    expect(mount(OcBlockForgotPassword).find('.oc-block-authcard-foot').exists()).toBe(false)
+    const f = mount(OcBlockForgotPassword, { props: { footerLink: { label: 'Back to sign in', href: '/login' } } })
     expect(f.find('.oc-block-authcard-submit').text()).toBe('Send reset link')
     expect(f.find('.oc-block-authcard-foot').text()).toBe('Back to sign in')
     const r = mount(OcBlockResetPassword)
@@ -137,16 +148,40 @@ describe('0.17.0 auth page blocks', () => {
   })
 })
 
+const SB_BRAND = { title: 'Documentation', sub: 'v1.0.0', icon: 'mdi:layers-outline' }
+const SB_GROUPS = [
+  { label: 'Getting started', items: [{ label: 'Introduction', icon: 'mdi:book-open-variant-outline', current: true }, { label: 'Installation', icon: 'mdi:code-tags' }] },
+  { label: 'Building', items: [{ label: 'Components', icon: 'mdi:layers-outline', badge: '24' }, { label: 'Blocks', icon: 'mdi:file-document-outline' }] },
+  { label: 'Reference', open: false, items: [{ label: 'Charts', icon: 'mdi:chart-bar' }] },
+]
+const SB_NESTED = [
+  { label: 'Platform', items: [
+    { label: 'Dashboard', icon: 'mdi:home-outline', open: true, items: [{ label: 'Overview' }, { label: 'Analytics' }, { label: 'Reports' }] },
+    { label: 'Projects', icon: 'mdi:folder-outline', items: [{ label: 'Active' }, { label: 'Archived' }] },
+    { label: 'Team', icon: 'mdi:account-outline', items: [{ label: 'Members' }] },
+  ] },
+]
+
 describe('0.17.0 sidebar blocks', () => {
+  it('0.18.0: without props no demo content (brand, menu, user, breadcrumb, placeholders)', () => {
+    for (const Block of [OcBlockSidebar01, OcBlockSidebar02, OcBlockSidebar03, OcBlockSidebar04, OcBlockSidebar05]) {
+      const w = mount(Block)
+      expect(w.find('aside.oc-sidebar').exists()).toBe(true)
+      expect(w.find('.oc-sidebar-header, .oc-sidebar-content, .oc-sidebar-footer, nav, .oc-block-sb-sep, .oc-block-sb-ph').exists()).toBe(false)
+      expect(w.find('.oc-block-sb-body').element.childElementCount).toBe(0)
+      expect(w.text()).toBe('')
+    }
+  })
+
   it('sidebar-01: brand, labelled groups, badge, current page and user footer', () => {
-    const w = mount(OcBlockSidebar01)
+    const w = mount(OcBlockSidebar01, { props: { brand: SB_BRAND, groups: SB_GROUPS, user: { name: 'User 1', email: 'user1@company1.example', initials: 'U1' }, breadcrumbs: [{ label: 'Building', href: '/docs', icon: 'mdi:home-outline' }, { label: 'Overview' }] } })
     expect(w.classes()).toEqual(['oc-block-sb'])
     expect(w.find('.oc-sidebar-header strong').text()).toBe('Documentation')
-    expect(w.findAll('.oc-sidebar-group')).toHaveLength(2)
+    expect(w.findAll('.oc-sidebar-group')).toHaveLength(3)
     expect(w.find('[aria-current=page] .oc-sidebar-menu-label').text()).toBe('Introduction')
     expect(w.find('.oc-sidebar-menu-badge').text()).toBe('24')
     expect(w.find('.oc-sidebar-footer .oc-user-name').text()).toBe('User 1')
-    expect(w.findAll('.oc-block-sb-ph')).toHaveLength(4)
+    expect(w.find('.oc-block-sb-sep').exists()).toBe(true)
     expect(w.find('.oc-breadcrumb-item[aria-current=page]').text()).toBe('Overview')
   })
 
@@ -162,7 +197,7 @@ describe('0.17.0 sidebar blocks', () => {
   })
 
   it('sidebar-02: groups fold with details', () => {
-    const w = mount(OcBlockSidebar02)
+    const w = mount(OcBlockSidebar02, { props: { groups: SB_GROUPS } })
     const groups = w.findAll('details.oc-block-sb-group')
     expect(groups).toHaveLength(3)
     expect((groups[0].element as HTMLDetailsElement).open).toBe(true)
@@ -172,10 +207,10 @@ describe('0.17.0 sidebar blocks', () => {
   })
 
   it('sidebar-03 visible submenus, sidebar-05 collapsible submenus, sidebar-04 floating', () => {
-    const w3 = mount(OcBlockSidebar03)
-    expect(w3.findAll('.oc-sidebar-menu-sub')).toHaveLength(2)
+    const w3 = mount(OcBlockSidebar03, { props: { groups: SB_NESTED } })
+    expect(w3.findAll('.oc-sidebar-menu-sub')).toHaveLength(3)
     expect(w3.find('details').exists()).toBe(false)
-    const w5 = mount(OcBlockSidebar05)
+    const w5 = mount(OcBlockSidebar05, { props: { groups: SB_NESTED } })
     const items = w5.findAll('details.oc-sidebar-collapsible')
     expect(items).toHaveLength(3)
     expect((items[0].element as HTMLDetailsElement).open).toBe(true)
@@ -357,14 +392,14 @@ describe('0.17.0 W4 marketing blocks (vue)', () => {
     const w = mount(OcBlockShowcase, {
       props: {
         title: 'Websites',
-        cardMin: '20rem',
+        cardMin: '26rem',
         projects: [
           { href: '/p1', accent: 'green', pill: 'Website with CMS', name: 'Project 1', image: '/s.png', imageAlt: 'Shot' },
           { href: '/p2', tag: 'Custom website', name: 'Project 2' },
         ],
       },
     })
-    expect(w.find('.oc-card-grid').attributes('style')).toContain('--oc-card-min: 20rem')
+    expect(w.find('.oc-card-grid').attributes('style')).toContain('--oc-card-min: 26rem')
     const pills = w.findAll('.oc-pill')
     expect(pills.map((p) => p.text())).toEqual(['Website with CMS', 'Custom website'])
     expect(pills[0].classes()).toEqual(['oc-pill', 'oc-pill--accent', 'justify-self-start'])
@@ -381,6 +416,12 @@ describe('0.17.0 W4 marketing blocks (vue)', () => {
     const plain = mount(OcBlockHeroCode, { props: { title: 'T', code: 'x' } })
     expect(plain.findAll('.oc-icon-tile--float').length).toBe(3)
     expect(plain.find('.oc-code-window').classes()).toEqual(['oc-code-window'])
+    // 0.18.0: default tiles use the snippet's position classes (no inline style); own tiles take a class too
+    const first = plain.find('.oc-icon-tile--float')
+    expect(first.classes()).toEqual(['oc-icon-tile', 'oc-icon-tile--float', 'oc-accent--green', 'absolute', 'oc-block-hero-tile--1'])
+    expect(first.attributes('style')).toBeUndefined()
+    const own = mount(OcBlockHeroCode, { props: { title: 'T', code: 'x', tiles: [{ glyph: 'A', accent: 'cyan', class: 'oc-block-hero-tile--3' }] } })
+    expect(own.find('.oc-icon-tile--float').classes()).toContain('oc-block-hero-tile--3')
   })
 
   it('product-grid: pill alias and webicon icon; no empty icon tile', () => {
@@ -467,7 +508,7 @@ describe('OcBlockHeroOrbit 0.17.0 options', () => {
     expect(marks[1].attributes('style')).toContain('135deg')
     expect(marks[3].attributes('style')).toContain('300deg')
     expect(marks[0].find('span').classes()).toEqual(['oc-product-mark', 'oc-product-mark--soft', 'oc-accent--green'])
-    expect(w.find('.oc-block-orbit-center').classes()).toEqual(['oc-block-orbit-center', 'oc-product-mark', 'oc-product-mark--xl', 'oc-accent--blue'])
+    expect(w.find('.oc-block-orbit-center').classes()).toEqual(['oc-block-orbit-center', 'oc-block-orbit-center--mark', 'oc-product-mark', 'oc-product-mark--xl', 'oc-accent--blue'])
     expect(w.find('.oc-code-window').exists()).toBe(false)
   })
 })

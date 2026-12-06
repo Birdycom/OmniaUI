@@ -68,9 +68,13 @@ test("combobox.js: a header portal list is at least 192px wide", () => {
   root.getBoundingClientRect = () => ({ left: 900, right: 936, top: 0, bottom: 36, width: 36, height: 36 });
   Object.defineProperty(dom.window, "innerWidth", { value: 1000 });
   bindCombobox(root);
+  // a user action opens the list (0.18.0: a focus from a script alone does not); here: Tab into the field
+  dom.window.document.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Tab" }));
   root.querySelector("input").focus();
   const list = dom.window.document.body.querySelector(":scope > .oc-combobox-list");
   assert.ok(list, "the list is in the body");
-  assert.equal(list.style.width, "192px");
-  assert.equal(list.style.left, `${1000 - 192 - 8}px`);
+  // 0.18.0: the place as data (--oc-portal-*), no inline width or left
+  assert.equal(list.style.getPropertyValue("--oc-portal-width"), "192px");
+  // aligned with the end of the field (936), as CSS flip-inline does, since it does not fit from its start
+  assert.equal(list.style.getPropertyValue("--oc-portal-left"), `${936 - 192}px`);
 });

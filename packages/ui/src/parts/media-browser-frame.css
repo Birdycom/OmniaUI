@@ -5,7 +5,10 @@
 .oc-browser-frame {
   --oc-browser-frame-ratio: 16 / 10;
   display: grid;
+  /* One column that may shrink below the address: a long URL is cut off with "…" instead of widening the frame. */
+  grid-template-columns: minmax(0, 1fr);
   inline-size: 100%;
+  min-inline-size: 0;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--oc-border);
@@ -54,7 +57,7 @@
 /* Free height: the content decides (live HTML inside the frame). */
 .oc-browser-frame--auto .oc-browser-frame__view { aspect-ratio: auto; }
 
-.oc-browser-frame__caption { padding: 0.6rem 0.9rem; border-block-start: 1px solid var(--oc-border); font-size: 0.8125rem; color: var(--oc-muted-foreground); }
+.oc-browser-frame__caption { min-inline-size: 0; overflow-wrap: anywhere; padding: 0.6rem 0.9rem; border-block-start: 1px solid var(--oc-border); font-size: 0.8125rem; color: var(--oc-muted-foreground); }
 
 /* ---- Modifiers ---- */
 .oc-browser-frame--minimal .oc-browser-frame__address,
@@ -71,3 +74,9 @@
 @media (prefers-reduced-motion: reduce) {
   .oc-browser-frame--tilt { transform: none; }
 }
+
+/* 0.18.0 modifiers, round 3: after the base rule, so they win. */
+/* Browser frame capped at 24rem (moved here from showcase.css, where .oc-browser-frame came later and won). */
+.oc-browser-frame--cap-24 { inline-size: min(100%, 24rem); }
+/* Browser frame capped at 34rem. */
+.oc-browser-frame--cap-34 { inline-size: min(100%, 34rem); }

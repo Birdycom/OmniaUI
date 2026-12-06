@@ -97,7 +97,7 @@ export const BlockAppHeader = forwardRef<HTMLElement, BlockAppHeaderProps>(funct
   return (
     <header ref={ref} className={cx("oc-block-appbar", className)} data-module={module} {...rest}>
       {toggleFor && (
-        <label className="oc-btn oc-btn--ghost oc-btn--icon" htmlFor={toggleFor} title={toggleLabel}>
+        <label className="oc-btn oc-btn--ghost oc-btn--icon oc-tooltip oc-tooltip--bottom" htmlFor={toggleFor} data-tooltip={toggleLabel}>
           <Icon d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" />
           <span className="oc-visually-hidden">{toggleLabel}</span>
         </label>

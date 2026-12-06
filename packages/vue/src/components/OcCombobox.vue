@@ -8,15 +8,19 @@
  * Catalog mode (0.17.0, all optional): valueType="number" (v-model gets numbers; the clear row gives null), `@search`
  * (debounced by searchDelay; no local filter, pass the results as options) + `loading` + `selected` (the chosen option
  * when it is not in options), `clearLabel` (first row that clears), `manageHref` / `manageLabel` / `@manage` (footer link
- * outside the listbox), `allowCustomFromSearch` + `customLabel` + `@custom` (take what was typed), `portal` (list in
- * document.body), options with `description`, `image` or `emoji`, `variant="ledger"`, `module`.
+ * outside the listbox), `allowCustomFromSearch` + `customLabel` + `@custom` (take what was typed), `portal` (floating list;
+ * 0.18.0: in the top layer as popover="manual" where the browser has popovers, so it works inside a modal OcDialog,
+ * OcSheet or OcDrawer; otherwise teleported to document.body), options with `description`, `image` or `emoji`,
+ * `variant="ledger"`, `module`.
  * Header trigger (0.17.2): trigger-variant="ghost" (no border, shadow or margin; muted text, fuller on hover with a light
  * background), size="full" (default) | "header" (36px high, 6.5rem to 14rem wide; the list goes to document.body unless
  * :portal="false"), icon-only (with header: a square 36x36 button that shows trigger-label, else the icon / image / emoji
  * of the chosen option, else a dots icon), trigger-aria-label (aria-label of the field; default: label).
  */
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useUid } from '../composables/useUid'
+import { focusFromTab, watchTab } from '../composables/focusFromTab'
+import { whenSettled } from '../composables/settle'
 import OcWebicon from './OcWebicon.vue'
 
 export interface ComboboxItem {
@@ -65,7 +69,7 @@ const props = withDefaults(
     allowCustomFromSearch?: boolean
     /** Text of that row; {query} is replaced */
     customLabel?: string
-    /** Render the list in document.body */
+    /** Float the list (top layer where the browser has popovers, else document.body) */
     portal?: boolean
     variant?: 'ledger'
     /** Module colour name: data-module */
@@ -108,7 +112,8 @@ const shown = computed(() => (text.value && !remote.value ? props.options.filter
 const showCustom = computed(() => !!props.allowCustomFromSearch && query.value !== '' && !props.options.some((o) => fold(o.label) === fold(query.value)))
 const rows = computed<Row[]>(() => [
   ...(props.clearLabel ? [{ key: 'clear', kind: 'clear' as const }] : []),
-  ...shown.value.map((o) => ({ key: `o:${String(o.value)}`, kind: 'option' as const, option: o, disabled: o.disabled })),
+  // 0.18.0: keyed by the place in options, so 1 and "1" (or two equal values) stay two rows with their own key and id
+  ...shown.value.map((o) => ({ key: `o:${props.options.indexOf(o)}`, kind: 'option' as const, option: o, disabled: o.disabled })),
   ...(showCustom.value ? [{ key: 'custom', kind: 'custom' as const }] : []),
 ])
 const enabled = computed(() => rows.value.filter((r) => !r.disabled))
@@ -118,7 +123,7 @@ const iconOnlyOn = computed(() => header.value && props.iconOnly)
 const usePortal = computed(() => props.portal ?? header.value)
 const withIcons = computed(() => iconOnlyOn.value || !!props.icon || props.options.some(hasVisual) || hasVisual(props.selected) || hasVisual(chosen.value))
 const fieldItem = computed(() => (hasVisual(chosen.value) ? chosen.value : undefined))
-const rowId = (r: Row) => (r.kind === 'option' ? `${listId}-${props.options.findIndex((o) => same(o.value, r.option!.value))}` : `${listId}-${r.kind}`)
+const rowId = (r: Row) => (r.kind === 'option' ? `${listId}-${props.options.indexOf(r.option!)}` : `${listId}-${r.kind}`)
 const activeId = computed(() => {
   const r = rows.value.find((x) => x.key === active.value)
   return open.value && r ? rowId(r) : undefined
@@ -133,26 +138,105 @@ function search(q: string) {
   timer = setTimeout(() => props.onSearch?.(q), props.searchDelay)
 }
 
-// Portal: fixed under the field, follows scrolling and resizing while open.
+// Portal: fixed under the field, follows scrolling and resizing while open. With popover support (0.18.0) the list stays in
+// the tree as popover="manual" and is shown in the top layer; otherwise it is teleported to document.body.
 const wrap = ref<HTMLElement | null>(null)
+// 0.18.0: the typing field of an icon-only trigger stays on screen; CSS flips it (anchor positioning), without that
+// support data-typing-end is set after each keystroke (same rule as fitTypingField in combobox.js).
+watch(text, () => nextTick(() => {
+  const root = wrap.value
+  const input = root?.querySelector<HTMLElement>('.oc-combobox-input')
+  if (!root || !input) return
+  if (!root.hasAttribute('data-typing')) { root.removeAttribute('data-typing-end'); return }
+  const css = globalThis.CSS
+  if (css && typeof css.supports === 'function' && css.supports('anchor-scope: --a') && css.supports('position-try-fallbacks: flip-inline')) return
+  root.removeAttribute('data-typing-end')
+  const r = input.getBoundingClientRect()
+  const rtl = getComputedStyle(root).direction === 'rtl'
+  root.toggleAttribute('data-typing-end', rtl ? r.right > innerWidth - 4 : r.left < 4)
+}), { flush: 'post' })
+const popup = ref<HTMLElement | null>(null)
 const place = ref<Record<string, string>>({})
+// 0.18.0: open, and nothing around the field moves any more (an OcSheet, OcDrawer or OcModal still animating in); the
+// field takes keys all the time
+const settled = ref(false)
+const visible = computed(() => open.value && settled.value)
+let stopSettle: (() => void) | null = null
+watch([open, usePortal], () => {
+  stopSettle?.()
+  stopSettle = null
+  if (!usePortal.value || !open.value) { settled.value = false; return }
+  let done = false
+  const stop = whenSettled(wrap.value, () => { done = true; stopSettle = null; settled.value = true })
+  if (!done) stopSettle = stop
+}, { immediate: true, flush: 'sync' })
+onBeforeUnmount(() => stopSettle?.())
 const mounted = ref(false)
-onMounted(() => { mounted.value = true })
+const topLayer = ref(false)
+// 0.18.0: in the top layer with CSS anchor positioning, CSS places the list (no measuring, no style). Same set as the
+// @supports of the stylesheet and anchoredList of combobox.js.
+const byCss = ref(false)
+const anchoredList = () => typeof CSS !== 'undefined' && typeof CSS.supports === 'function'
+  && ['anchor-scope: --a', 'position-area: block-end', 'position-try-fallbacks: flip-block', 'width: anchor-size(width)'].every((d) => CSS.supports(d))
+onMounted(() => {
+  mounted.value = true
+  watchTab()
+  topLayer.value = typeof HTMLElement !== 'undefined' && typeof HTMLElement.prototype.showPopover === 'function'
+  byCss.value = topLayer.value && anchoredList()
+})
+/** A manual popover has no light dismiss: it follows the open state (blur and Escape close it). */
+function syncPopover() {
+  const el = popup.value
+  if (!usePortal.value || !topLayer.value || !el || typeof el.showPopover !== 'function') return
+  let shown = false
+  try { shown = el.matches(':popover-open') } catch { shown = false }
+  try {
+    if (visible.value && !shown) {
+      el.showPopover()
+      // shown now, so its height is known: below or above the field
+      if (!byCss.value) measure()
+    } else if (!visible.value && shown) el.hidePopover()
+  } catch { /* not connected */ }
+}
+watch([visible, topLayer], () => nextTick(syncPopover), { flush: 'post' })
 function measure() {
   const r = wrap.value?.getBoundingClientRect()
   if (!r) return
-  // A header (or icon-only) trigger is narrow: the list gets at least 12rem and stays inside the viewport.
-  const width = header.value ? Math.max(r.width, 192) : r.width
-  const left = header.value ? Math.max(8, Math.min(r.left, window.innerWidth - width - 8)) : r.left
-  place.value = { position: 'fixed', top: `${r.bottom + 4}px`, left: `${left}px`, width: `${width}px` }
+  // 0.18.0: the list is at least 12rem wide (as with CSS anchor positioning), at most the viewport minus 16px.
+  // Inside the viewport (8px from its edges): aligned with the end of the field when it does not fit from its
+  // start (as CSS flip-inline does), and above the field when there is no room below it but more above.
+  const vw = window.innerWidth
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+  const width = Math.min(Math.max(r.width, 12 * rem), vw - 16)
+  const left = Math.max(8, Math.min(r.left + width > vw - 8 ? r.right - width : r.left, vw - width - 8))
+  const height = popup.value?.offsetHeight ?? 0
+  const below = window.innerHeight - r.bottom - 12
+  const above = r.top - 12
+  const top = height > below && above > below ? Math.max(8, r.top - 4 - height) : r.bottom + 4
+  // 0.18.0: the place as data; .oc-combobox-list--portal is fixed and reads it
+  place.value = { '--oc-portal-top': `${top}px`, '--oc-portal-left': `${left}px`, '--oc-portal-width': `${width}px` }
+}
+// 0.18.0: follow the field every frame during the first second, while a sheet or drawer may still be sliding in.
+let frame = 0
+let last = ''
+let until = 0
+function track(now: number) {
+  const r = wrap.value?.getBoundingClientRect()
+  const key = r ? `${r.left},${r.bottom},${r.width},${popup.value?.offsetHeight ?? 0}` : ''
+  if (key !== last) { last = key; measure() }
+  if (!until) until = now + 1000
+  if (now < until) frame = requestAnimationFrame(track)
 }
 function listen(on: boolean) {
   const fn = on ? window.addEventListener : window.removeEventListener
   fn.call(window, 'scroll', measure, true)
   fn.call(window, 'resize', measure)
+  if (typeof requestAnimationFrame !== 'function') return
+  cancelAnimationFrame(frame)
+  if (on) { last = ''; until = 0; frame = requestAnimationFrame(track) }
 }
-watch(open, (now) => {
-  if (!usePortal.value || typeof window === 'undefined') return
+watch(visible, (now) => {
+  if (!usePortal.value || typeof window === 'undefined' || byCss.value) return
   if (now) measure()
   listen(now)
 })
@@ -183,6 +267,12 @@ function choose(r?: Row) {
   }
   close()
 }
+/** icon-only: the chosen label is invisible in the field; select it so the first key replaces it (0.18.0) */
+function onFocusInput(e: Event) {
+  if (iconOnlyOn.value && text.value == null) (e.currentTarget as HTMLInputElement).select()
+  // 0.18.0: a click always opens; focus only after a Tab (a dialog that focuses the field on open leaves it closed)
+  if (e.type === 'click' || focusFromTab()) open.value = true
+}
 function onInput(e: Event) {
   const v = (e.target as HTMLInputElement).value
   text.value = v
@@ -208,6 +298,7 @@ function onKey(e: KeyboardEvent) {
   else if (e.key === 'Home' && open.value) move(0)
   else if (e.key === 'End' && open.value) move(items.length - 1)
   else if (e.key === 'Enter' && open.value && at >= 0) { e.preventDefault(); choose(items[at]) }
+  else if (e.key === 'Enter' && !open.value) { e.preventDefault(); open.value = true }
   else if (e.key === 'Escape' && open.value) { e.preventDefault(); close() }
 }
 function onManageClick(e: MouseEvent) {
@@ -224,7 +315,7 @@ function rowAttrs(r: Row): Record<string, unknown> {
   return { ...base, class: 'oc-combobox-option', 'data-value': String(o.value), 'aria-selected': String(same(o.value, model.value)), 'aria-disabled': o.disabled ? 'true' : undefined }
 }
 const listClass = computed(() => ['oc-combobox-list', footer.value && 'oc-combobox-list--panel', usePortal.value && 'oc-combobox-list--portal'])
-const portalAttrs = computed(() => (usePortal.value ? { style: place.value, 'data-open': open.value ? '' : 'false', 'data-module': props.module } : {}))
+const portalAttrs = computed(() => (usePortal.value ? { style: byCss.value ? undefined : place.value, 'data-open': visible.value ? '' : 'false', 'data-module': props.module, popover: topLayer.value ? 'manual' : undefined } : {}))
 </script>
 
 <template>
@@ -232,6 +323,7 @@ const portalAttrs = computed(() => (usePortal.value ? { style: place.value, 'dat
     ref="wrap"
     :class="['oc-combobox', variant === 'ledger' && 'oc-combobox--ledger', triggerVariant === 'ghost' && 'oc-combobox--ghost', header && 'oc-combobox--header', iconOnlyOn && 'oc-combobox--icon-only']"
     :data-open="open ? '' : 'false'"
+    :data-typing="text ? '' : undefined"
     :data-module="module"
   >
     <span v-if="withIcons" class="oc-combobox-icon" aria-hidden="true">
@@ -259,13 +351,13 @@ const portalAttrs = computed(() => (usePortal.value ? { style: place.value, 'dat
       :value="text ?? chosen?.label ?? ''"
       @input="onInput"
       @keydown="onKey"
-      @focus="open = true"
-      @click="open = true"
+      @focus="onFocusInput"
+      @click="onFocusInput"
       @blur="close"
     />
     <input v-if="name" type="hidden" :name="name" :value="model == null ? '' : String(model)" />
-    <Teleport to="body" :disabled="!usePortal || !mounted">
-      <div v-if="footer" :class="listClass" v-bind="portalAttrs" @mousedown.prevent>
+    <Teleport to="body" :disabled="!usePortal || !mounted || topLayer">
+      <div v-if="footer" ref="popup" :class="listClass" v-bind="portalAttrs" @mousedown.prevent>
         <ul :id="listId" class="oc-combobox-options" role="listbox" :aria-label="label" :aria-busy="loading || undefined">
           <li v-for="r in rows" :key="r.key" v-bind="rowAttrs(r)" @click="choose(r)">
             <template v-if="r.kind === 'clear'">{{ clearLabel }}</template>
@@ -285,7 +377,7 @@ const portalAttrs = computed(() => (usePortal.value ? { style: place.value, 'dat
           <a :href="manageHref ?? '#'" tabindex="-1" @click="onManageClick">{{ manageLabel }}</a>
         </div>
       </div>
-      <ul v-else :id="listId" :class="listClass" role="listbox" :aria-label="label" :aria-busy="loading || undefined" v-bind="portalAttrs" @mousedown.prevent>
+      <ul v-else ref="popup" :id="listId" :class="listClass" role="listbox" :aria-label="label" :aria-busy="loading || undefined" v-bind="portalAttrs" @mousedown.prevent>
         <li v-for="r in rows" :key="r.key" v-bind="rowAttrs(r)" @click="choose(r)">
           <template v-if="r.kind === 'clear'">{{ clearLabel }}</template>
           <template v-else-if="r.kind === 'custom'">{{ customText }}</template>

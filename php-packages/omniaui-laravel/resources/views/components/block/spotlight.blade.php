@@ -1,29 +1,46 @@
 {{-- OmniaUI block: spotlight — Highlighted flagship product: badge, big title with icon tile, tagline, copy, button and a module list. Needs @birdycom/omniaui.
-     Blade: <x-oc::block.spotlight> - attributes merge onto the root element.
-     Blade slots (each falls back to the snippet content when empty): default.
+     Blade: <x-oc::block.spotlight> - attributes merge onto the root element. Written by hand (MANUAL in tools/build-blocks.mjs).
+     0.18.0: the props follow React; without them the block is an empty spotlight card (no demo product, link or modules).
+     Props (optional): accent (oc-accent--<accent>), badge, icon (text in the large tile), title, tagline, lead,
+       modules ([['icon' => …, 'label' => …]]). Blade slots (a plain string works too): badge, title, tagline, lead, action (the
+       button or link), default (replaces the content).
 --}}
+@props(['accent' => null, 'badge' => null, 'icon' => null, 'title' => null, 'tagline' => null, 'lead' => null, 'action' => null, 'modules' => null])
+@php
+    $ocFilled = fn ($v) => isset($v) && ! is_array($v) && trim((string) $v) !== '';
+    $ocModules = is_array($modules) ? $modules : [];
+@endphp
 <section {{ $attributes->merge(['class' => 'oc-section-pad']) }}>
-    @if (! $slot->isEmpty())
-        {{ $slot }}
-    @else
+  @if (! $slot->isEmpty())
+  {{ $slot }}
+  @else
   <div class="oc-container">
-    <div class="oc-spotlight oc-accent--green">
+    <div class="oc-spotlight{{ $accent ? ' oc-accent--'.$accent : '' }}">
       <div>
-        <span class="oc-pill oc-pill--accent"><span class="oc-status-dot"></span>Our flagship</span>
-        <h2 class="oc-spotlight__title"><span class="oc-icon-tile oc-icon-tile--lg" aria-hidden="true">&#9670;</span>Product 1</h2>
-        <p class="oc-spotlight__tagline">The modular ERP for small businesses</p>
-        <p class="oc-lead">One web application for CRM, sales, invoicing, bookkeeping and stock - built from integrated modules, so your data never lives on separate islands again.</p>
-        <a class="oc-btn oc-btn--gradient oc-btn--lg" href="#">Discover Product 1 &rarr;</a>
+        @if ($ocFilled($badge))
+        <span class="oc-pill oc-pill--accent"><span class="oc-status-dot"></span>{{ $badge }}</span>
+        @endif
+        @if ($ocFilled($title) || $ocFilled($icon))
+        <h2 class="oc-spotlight__title">@if ($ocFilled($icon))<span class="oc-icon-tile oc-icon-tile--lg" aria-hidden="true">{{ $icon }}</span>@endif{{ $title }}</h2>
+        @endif
+        @if ($ocFilled($tagline))
+        <p class="oc-spotlight__tagline">{{ $tagline }}</p>
+        @endif
+        @if ($ocFilled($lead))
+        <p class="oc-lead">{{ $lead }}</p>
+        @endif
+        @if ($ocFilled($action))
+        {{ $action }}
+        @endif
       </div>
+      @if ($ocModules !== [])
       <ul class="oc-spotlight__modules">
-        <li><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9787;</span>CRM &amp; contacts</li>
-        <li><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#8364;</span>Sales &amp; invoicing</li>
-        <li><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9636;</span>Finance</li>
-        <li><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9635;</span>Stock &amp; catalogue</li>
-        <li><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9776;</span>Powerful lists</li>
-        <li><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9737;</span>Secure by design</li>
+        @foreach ($ocModules as $ocModule)
+        <li>@if (isset($ocModule['icon']))<span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">{{ $ocModule['icon'] }}</span>@endif{{ $ocModule['label'] ?? '' }}</li>
+        @endforeach
       </ul>
+      @endif
     </div>
   </div>
-    @endif
+  @endif
 </section>

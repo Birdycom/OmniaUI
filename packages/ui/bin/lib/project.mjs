@@ -3,6 +3,7 @@
 // Map: cwd + resolve -> config (omnia.config.json) -> detectFramework / resolveFramework -> defaultDir -> ensureContentGlob
 
 import fs from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -28,6 +29,12 @@ export async function readJson(file) {
 export function pkgDir(name) {
   for (const req of [requireFromProject, requireFromCli]) {
     try { return path.dirname(req.resolve(`${name}/package.json`)); } catch { /* try next */ }
+  }
+  // a package whose "exports" hide package.json (dompurify): look in the node_modules folders Node would search
+  for (const req of [requireFromProject, requireFromCli]) {
+    for (const dir of req.resolve.paths(name) || []) {
+      if (existsSync(path.join(dir, name, "package.json"))) return path.join(dir, name);
+    }
   }
   throw new Error(`Cannot find ${name}. Install it with: npm install ${name}`);
 }

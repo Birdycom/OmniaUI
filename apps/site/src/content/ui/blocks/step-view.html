@@ -128,7 +128,18 @@ const emit = defineEmits&lt;{ send: [answer: number | undefined] }&gt;()
     &lt;/template&gt;
   &lt;/OcBlockStepView&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::block.step-view&gt;
+<oc-code lang="blade">{{-- $step: your step model (title, text and content blocks); every other part is passed as a prop or slot --}}
+&lt;x-oc::block.step-view place="Market street 1" task="Find the year carved above the door."
+  :question="[
+    'kicker' =&gt; 'Question · 20 points',
+    'text' =&gt; 'In which year was the town hall built?',
+    'options' =&gt; ['1890', '1910', '1930', '1950'],
+    'hint' =&gt; 'One try: your first answer counts.',
+  ]"&gt;
+  &lt;x-slot:back&gt;&lt;x-oc::button variant="ghost" size="sm" href="/route"&gt;&lt;x-oc::webicon name="mdi:arrow-left" /&gt; All steps&lt;/x-oc::button&gt;&lt;/x-slot:back&gt;
+  &lt;x-slot:distance&gt;&lt;x-oc::badge variant="outline"&gt;12 m away&lt;/x-oc::badge&gt;&lt;/x-slot:distance&gt;
+  &lt;x-slot:picture&gt;&lt;svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Town hall seen from the square"&gt;&lt;rect width="320" height="180" class="oc-block-art-sky"/&gt;&lt;circle cx="262" cy="42" r="18" class="oc-block-art-sun"/&gt;&lt;rect x="92" y="62" width="136" height="96" class="oc-block-art-wall"/&gt;&lt;path d="M84 66 160 24l76 42z" class="oc-block-art-roof"/&gt;&lt;rect x="150" y="34" width="20" height="30" class="oc-block-art-roof"/&gt;&lt;rect x="110" y="84" width="18" height="24" class="oc-block-art-sky"/&gt;&lt;rect x="151" y="84" width="18" height="24" class="oc-block-art-sky"/&gt;&lt;rect x="192" y="84" width="18" height="24" class="oc-block-art-sky"/&gt;&lt;rect x="146" y="120" width="28" height="38" class="oc-block-art-roof"/&gt;&lt;rect y="158" width="320" height="22" class="oc-block-art-land"/&gt;&lt;/svg&gt;&lt;/x-slot:picture&gt;
+  &lt;x-slot:badges&gt;&lt;x-oc::badge variant="info"&gt;Step 3&lt;/x-oc::badge&gt;&lt;x-oc::badge variant="outline"&gt;20 points&lt;/x-oc::badge&gt;&lt;/x-slot:badges&gt;
   &lt;x-slot:title&gt;{{ $step-&gt;name }}&lt;/x-slot:title&gt;
   &lt;p&gt;{{ $step-&gt;text }}&lt;/p&gt;
   &lt;x-slot:blocks&gt;
@@ -171,8 +182,11 @@ class StepScreen extends Component
 
 {{-- resources/views/livewire/step-screen.blade.php --}}
 &lt;div&gt;
-    {{-- the block keeps its own top row, picture, place and task; title, text, blocks and question come from here --}}
-    &lt;x-oc::block.step-view&gt;
+    &lt;x-oc::block.step-view place="Market street 1" task="Find the year carved above the door."&gt;
+        &lt;x-slot:back&gt;&lt;x-oc::button variant="ghost" size="sm" href="/route" wire:navigate&gt;&lt;x-oc::webicon name="mdi:arrow-left" /&gt; All steps&lt;/x-oc::button&gt;&lt;/x-slot:back&gt;
+        &lt;x-slot:distance&gt;&lt;x-oc::badge variant="outline"&gt;12 m away&lt;/x-oc::badge&gt;&lt;/x-slot:distance&gt;
+        &lt;x-slot:picture&gt;&lt;svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Town hall seen from the square"&gt;&lt;rect width="320" height="180" class="oc-block-art-sky"/&gt;&lt;circle cx="262" cy="42" r="18" class="oc-block-art-sun"/&gt;&lt;rect x="92" y="62" width="136" height="96" class="oc-block-art-wall"/&gt;&lt;path d="M84 66 160 24l76 42z" class="oc-block-art-roof"/&gt;&lt;rect x="150" y="34" width="20" height="30" class="oc-block-art-roof"/&gt;&lt;rect x="110" y="84" width="18" height="24" class="oc-block-art-sky"/&gt;&lt;rect x="151" y="84" width="18" height="24" class="oc-block-art-sky"/&gt;&lt;rect x="192" y="84" width="18" height="24" class="oc-block-art-sky"/&gt;&lt;rect x="146" y="120" width="28" height="38" class="oc-block-art-roof"/&gt;&lt;rect y="158" width="320" height="22" class="oc-block-art-land"/&gt;&lt;/svg&gt;&lt;/x-slot:picture&gt;
+        &lt;x-slot:badges&gt;&lt;x-oc::badge variant="info"&gt;Step 3&lt;/x-oc::badge&gt;&lt;x-oc::badge variant="outline"&gt;20 points&lt;/x-oc::badge&gt;&lt;/x-slot:badges&gt;
         &lt;x-slot:title&gt;{{ $title }}&lt;/x-slot:title&gt;
         &lt;p&gt;The town hall stands on the north side of the square. Look at the stone above the main door.&lt;/p&gt;
         &lt;x-slot:blocks&gt;
@@ -427,7 +441,7 @@ class StepNoPicture extends Component
           <h3 class="oc-section-content__title mt-2" id="demo-answered">After the answer: right and wrong <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">Once the answer is checked, <code>data-result="correct"</code> or <code>"wrong"</code> on an answer card gives it a green or red edge and a mark; the other cards fade and the radios lock. The result itself is an <a href="../components/alert.html">alert with an icon</a> in place of the send button. A hidden word ("Correct", "Wrong") in the marked cards tells a screen reader the same. React and Vue: <code>question.result = { picked, correct }</code>, and <code>feedback</code> (React prop, Vue slot); Blade: <code>result</code> in the <code>question</code> array and a <code>feedback</code> slot.</p>
           <oc-demo title="Step view - after the answer">
-<div style="inline-size:min(100%,28rem)">
+<div class="inline-size-cap-112">
   <div class="oc-block-step-view-question" data-answered>
     <span class="oc-block-step-view-kicker">Question · 20 points</span>
     <p class="oc-block-step-view-ask" id="oc-stepview-done-ask">In which year was the town hall built?</p>
@@ -446,7 +460,7 @@ class StepNoPicture extends Component
     </div>
   </div>
 </div>
-<oc-code lang="html">&lt;div style="inline-size:min(100%,28rem)"&gt;
+<oc-code lang="html">&lt;div class="inline-size-cap-112"&gt;
   &lt;div class="oc-block-step-view-question" data-answered&gt;
     &lt;span class="oc-block-step-view-kicker"&gt;Question · 20 points&lt;/span&gt;
     &lt;p class="oc-block-step-view-ask" id="oc-stepview-done-ask"&gt;In which year was the town hall built?&lt;/p&gt;

@@ -80,10 +80,10 @@ class V0172Test extends TestCase
             ],
             'r' => [['key' => '1', 'cells' => ['name' => 'Company 1', 'amount' => '10', 'code' => 'C1']]],
         ]);
-        $this->assertMatchesRegularExpression('/<th data-oc-col="name"[^>]*style="min-width: 12rem;"/', $html);
-        $this->assertMatchesRegularExpression('/<th data-oc-col="amount"[^>]*style="width: 8rem; min-width: 6rem;"/', $html);
+        $this->assertMatchesRegularExpression('/<th data-oc-col="name"[^>]*class="oc-table-col--min" style=" --oc-col-min: 12rem;"/', $html);
+        $this->assertMatchesRegularExpression('/<th data-oc-col="amount"[^>]*class="oc-table-col--width oc-table-col--min" style="--oc-col-width: 8rem; --oc-col-min: 6rem;"/', $html);
         $this->assertDoesNotMatchRegularExpression('/<th data-oc-col="code"[^>]*style=/', $html);
-        $this->assertStringContainsString('class="oc-data-table-truncate" style="--oc-data-table-truncate: 10rem" title="Company 1"', $html);
+        $this->assertStringContainsString('class="oc-data-table-truncate oc-tooltip" style="--oc-data-table-truncate: 10rem" data-tooltip="Company 1"', $html);
     }
     public function test_combobox_ghost_header_trigger(): void
     {

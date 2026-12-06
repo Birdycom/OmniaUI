@@ -10,13 +10,14 @@
    (blur 12px, saturate 160%); with the script in Chrome or Edge the backdrop stays sharp and bends at the edge. */
 
 :root {
-  --oc-glass-sheet: light-dark(oklch(100% 0 0deg / 0.12), oklch(from var(--oc-background) l c h / 0.2));
+  /* Sheet and panels dense enough for 4.5:1 on small text over a bright backdrop (2/12). */
+  --oc-glass-sheet: light-dark(oklch(100% 0 0deg / 0.5), oklch(from var(--oc-background) l c h / 0.6));
   /* Light falloff from top to bottom (only the frosted variant uses it). */
   --oc-glass-sheen: light-dark(oklch(100% 0 0deg / 0.12), oklch(100% 0 0deg / 0.04));
   /* Light caught inside the edge all round, as in a thick clear lens. */
   --oc-glass-glow: light-dark(oklch(100% 0 0deg / 0.18), oklch(100% 0 0deg / 0.08));
-  --oc-glass-panel: light-dark(oklch(100% 0 0deg / 0.12), oklch(100% 0 0deg / 0.05));
-  --oc-glass-panel-strong: light-dark(oklch(100% 0 0deg / 0.4), oklch(100% 0 0deg / 0.1));
+  --oc-glass-panel: light-dark(oklch(100% 0 0deg / 0.3), oklch(from var(--oc-background) l c h / 0.35));
+  --oc-glass-panel-strong: light-dark(oklch(100% 0 0deg / 0.55), oklch(from var(--oc-background) l c h / 0.6));
   --oc-glass-edge: light-dark(oklch(100% 0 0deg / 0.35), oklch(100% 0 0deg / 0.2));
   /* The bright line just inside the top edge, and its weaker return along the bottom. */
   --oc-glass-edge-hi: light-dark(oklch(100% 0 0deg / 0.65), oklch(100% 0 0deg / 0.35));
@@ -95,11 +96,13 @@
 }
 
 /* Strong: more opaque, for text-heavy sheets and panels or a hovered row. */
-.oc-glass.oc-glass--strong { --oc-glass-sheet: light-dark(oklch(100% 0 0deg / 0.62), oklch(from var(--oc-background) l c h / 0.66)); }
+.oc-glass.oc-glass--strong { --oc-glass-sheet: light-dark(oklch(100% 0 0deg / 0.72), oklch(from var(--oc-background) l c h / 0.75)); }
 .oc-glass-panel--strong { background: var(--oc-glass-panel-strong); }
 
 /* Flat: a frameless desktop window where the OS draws the blur (acrylic, vibrancy): no own blur, no lens, no drop shadow. */
 .oc-glass--flat { border-radius: 8px; box-shadow: none; }
+/* 0.18.0: a less rounded glass panel (20px instead of 28px), e.g. a small player or a toolbar. */
+.oc-glass--round-9 { border-radius: 1.25rem; }
 .oc-glass.oc-glass--flat::after { backdrop-filter: none; }
 
 /* Hairline divider in glass (sections, header). */

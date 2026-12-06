@@ -11,7 +11,7 @@ withDefaults(defineProps<{ label: string; icon?: string; showOnHover?: boolean }
 </script>
 
 <template>
-  <button type="button" :class="['oc-sidebar-menu-action', showOnHover && 'oc-sidebar-menu-action--hover']" :aria-label="label" :title="label">
+  <button class="oc-tooltip" type="button" :class="['oc-sidebar-menu-action', showOnHover && 'oc-sidebar-menu-action--hover']" :aria-label="label" :data-tooltip="label">
     <slot><OcWebicon :name="icon" /></slot>
   </button>
 </template>

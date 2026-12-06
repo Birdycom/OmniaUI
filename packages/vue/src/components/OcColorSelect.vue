@@ -26,7 +26,7 @@ const uid = useUid('oc-color')
 
 <template>
   <fieldset :class="['oc-color-select', list && 'oc-color-select--list', size === 'sm' && 'oc-color-select--sm']" role="radiogroup" :aria-label="label">
-    <label v-for="option in options" :key="option.value" class="oc-color-select-option" :style="{ '--oc-swatch': option.color }" :title="option.title">
+    <label v-for="option in options" :key="option.value" class="oc-color-select-option oc-tooltip" :style="{ '--oc-swatch': option.color }" :data-tooltip="option.title">
       <input v-model="model" type="radio" :name="name ?? uid" :value="option.value" :disabled="option.disabled" />
       <span class="oc-color-select-swatch"></span>
       <span class="oc-color-select-name">{{ option.label }}</span>

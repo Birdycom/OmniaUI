@@ -13,7 +13,7 @@
         </div>
         <div class="oc-section-content">
           <oc-demo title="Line chart">
-<figure class="oc-chart-line oc-chart-line--dots" style="max-inline-size:40rem">
+<figure class="oc-chart-line oc-chart-line--dots max-inline-size-160">
   <figcaption class="oc-chart-line__head">
     <span class="oc-chart-line__title">Visitors</span>
     <span class="oc-chart-line__sub">January – June 2026</span>
@@ -58,9 +58,10 @@ export function Example() {
       sub="January – June 2026"
       series={series}
       labels={["January", "February", "March", "April", "May", "June"]}
+      xLabels={["Jan", "Feb", "Mar", "Apr", "May", "Jun"]}
       label="Visitors per month"
       dots
-      style={{ maxInlineSize: "40rem" }}
+      className="max-inline-size-160"
     /&gt;
   );
 }</oc-code>
@@ -72,10 +73,11 @@ const series = [
   { name: 'Mobile', values: [80, 200, 120, 190, 130, 140] },
 ]
 const labels = ['January', 'February', 'March', 'April', 'May', 'June']
+const xLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcChartLine title="Visitors" sub="January – June 2026" :series="series" :labels="labels" label="Visitors per month" dots style="max-inline-size:40rem" /&gt;
+  &lt;OcChartLine title="Visitors" sub="January – June 2026" :series="series" :labels="labels" :x-labels="xLabels" label="Visitors per month" dots class="max-inline-size-160" /&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::chart-line
     title="Visitors"
@@ -85,9 +87,10 @@ const labels = ['January', 'February', 'March', 'April', 'May', 'June']
         ['name' =&gt; 'Mobile', 'values' =&gt; [80, 200, 120, 190, 130, 140]],
     ]"
     :labels="['January', 'February', 'March', 'April', 'May', 'June']"
+    :x-labels="['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']"
     label="Visitors per month"
     dots
-    style="max-inline-size:40rem"
+    class="max-inline-size-160"
 /&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
@@ -113,15 +116,16 @@ class VisitorsChart extends Component
             ['name' =&gt; 'Mobile', 'values' =&gt; [80, 200, 120, 190, 130, 140]],
         ]"
         :labels="['January', 'February', 'March', 'April', 'May', 'June']"
+        :x-labels="['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']"
         label="Visitors per month"
         dots
-        style="max-inline-size:40rem"
+        class="max-inline-size-160"
     /&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
         <h3 id="area" class="oc-section-content__title mt-2">Area chart</h3><p class="oc-section-content__desc">Add <code>--area</code> to fill under each line. The second series is dashed (<code>.oc-chart-line__path--dashed</code>) to compare with last year; five gridline rows via <code>--oc-chart-line-rows</code>.</p>
           <oc-demo title="Area chart">
-<figure class="oc-chart-line oc-chart-line--area" style="max-inline-size:40rem">
+<figure class="oc-chart-line oc-chart-line--area max-inline-size-160">
   <figcaption class="oc-chart-line__head">
     <span class="oc-chart-line__title">Revenue per month</span>
     <span class="oc-chart-line__value">€ 24.0k</span>
@@ -168,15 +172,15 @@ export function Example() {
       variant="area"
       title="Revenue per month"
       value="€ 24.0k"
-      sub=""
       series={series}
       labels={["March", "April", "May", "June", "July", "August", "September", "October"]}
+      xLabels={["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"]}
       max={25}
       rows={5}
       dots={false}
       label="Data points"
       format={(v) =&gt; `€ ${v}k`}
-      style={{ maxInlineSize: "40rem" }}
+      className="max-inline-size-160"
     /&gt;
   );
 }</oc-code>
@@ -189,6 +193,7 @@ const series = [
   { name: '2025', values: [8.1, 9, 10.4, 9.8, 11.2, 12.9, 12.1, 14.6], dashed: true },
 ]
 const labels = ['March', 'April', 'May', 'June', 'July', 'August', 'September', 'October']
+const xLabels = ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct']
 &lt;/script&gt;
 
 &lt;template&gt;
@@ -196,14 +201,14 @@ const labels = ['March', 'April', 'May', 'June', 'July', 'August', 'September', 
     variant="area"
     title="Revenue per month"
     value="€ 24.0k"
-    sub=""
     :series="series"
     :labels="labels"
+    :x-labels="xLabels"
     :max="25"
     :rows="5"
     :dots="false"
     label="Data points"
-    style="max-inline-size:40rem"
+    class="max-inline-size-160"
   /&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- Values in thousands of euro --}}
@@ -211,17 +216,17 @@ const labels = ['March', 'April', 'May', 'June', 'July', 'August', 'September', 
     variant="area"
     title="Revenue per month"
     value="€ 24.0k"
-    :sub="null"
     :series="[
         ['name' =&gt; '2026', 'values' =&gt; [12.4, 14.1, 13.2, 16.8, 18.9, 17.6, 21.3, 24]],
         ['name' =&gt; '2025', 'values' =&gt; [8.1, 9, 10.4, 9.8, 11.2, 12.9, 12.1, 14.6], 'dashed' =&gt; true],
     ]"
     :labels="['March', 'April', 'May', 'June', 'July', 'August', 'September', 'October']"
+    :x-labels="['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct']"
     :max="25"
     :rows="5"
     :dots="false"
     label="Data points"
-    style="max-inline-size:40rem"
+    class="max-inline-size-160"
 /&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
 
@@ -243,23 +248,23 @@ class RevenueChart extends Component
         variant="area"
         title="Revenue per month"
         value="€ 24.0k"
-        :sub="null"
         :series="[
             ['name' =&gt; '2026', 'values' =&gt; [12.4, 14.1, 13.2, 16.8, 18.9, 17.6, 21.3, 24]],
             ['name' =&gt; '2025', 'values' =&gt; [8.1, 9, 10.4, 9.8, 11.2, 12.9, 12.1, 14.6], 'dashed' =&gt; true],
         ]"
         :labels="['March', 'April', 'May', 'June', 'July', 'August', 'September', 'October']"
+        :x-labels="['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct']"
         :max="25"
         :rows="5"
         :dots="false"
         label="Data points"
-        style="max-inline-size:40rem"
+        class="max-inline-size-160"
     /&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
-        <h3 id="spark" class="oc-section-content__title mt-2">Sparkline</h3><p class="oc-section-content__desc"><code>--spark</code> drops the axes and the grid, for a stat card or a table cell. The tooltip opens above the line.</p>
+        <h3 id="spark" class="oc-section-content__title mt-2">Sparkline</h3><p class="oc-section-content__desc"><code>--spark</code> drops the axes, the grid and the legend and stays inside a narrow stat card or a table cell. The tooltip opens above the line.</p>
           <oc-demo title="Sparkline">
-<div class="oc-card" style="inline-size:100%;max-inline-size:20rem;padding:1rem 1.25rem">
+<div class="oc-card oc-card--py-1 oc-card--px-1.25 inline-size-full max-inline-size-xs">
   <figure class="oc-chart-line oc-chart-line--spark oc-chart-line--area">
     <figcaption class="oc-chart-line__head"><span class="oc-chart-line__sub">Weekly sign-ups</span><span class="oc-chart-line__value">74</span></figcaption>
     <div class="oc-chart-line__body">
@@ -290,11 +295,10 @@ class RevenueChart extends Component
 
 export function Example() {
   return (
-    &lt;Card style={{ inlineSize: "100%", maxInlineSize: "20rem", padding: "1rem 1.25rem" }}&gt;
+    &lt;Card className="pv-1 ph-1.2 inline-size-full max-inline-size-xs"&gt;
       &lt;ChartLine
         variant="spark"
         className="oc-chart-line--area"
-        title=""
         sub="Weekly sign-ups"
         value="74"
         series={[{ name: "Sign-ups", values: [42, 48, 45, 51, 58, 55, 63, 61, 70, 74] }]}
@@ -314,11 +318,10 @@ const labels = ['Week 34', 'Week 35', 'Week 36', 'Week 37', 'Week 38', 'Week 39'
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcCard style="inline-size:100%;max-inline-size:20rem;padding:1rem 1.25rem"&gt;
+  &lt;OcCard class="oc-card--py-1 oc-card--px-1.25 inline-size-full max-inline-size-xs"&gt;
     &lt;OcChartLine
       variant="spark"
       class="oc-chart-line--area"
-      title=""
       sub="Weekly sign-ups"
       value="74"
       :series="series"
@@ -329,11 +332,10 @@ const labels = ['Week 34', 'Week 35', 'Week 36', 'Week 37', 'Week 38', 'Week 39'
     /&gt;
   &lt;/OcCard&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::card style="inline-size:100%;max-inline-size:20rem;padding:1rem 1.25rem"&gt;
+<oc-code lang="blade">&lt;x-oc::card class="oc-card--py-1 oc-card--px-1.25 inline-size-full max-inline-size-xs"&gt;
     &lt;x-oc::chart-line
         variant="spark"
         class="oc-chart-line--area"
-        :title="null"
         sub="Weekly sign-ups"
         value="74"
         :series="[['name' =&gt; 'Sign-ups', 'values' =&gt; [42, 48, 45, 51, 58, 55, 63, 61, 70, 74]]]"
@@ -359,11 +361,10 @@ class SignupSparkline extends Component
 
 {{-- resources/views/livewire/signup-sparkline.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::card style="inline-size:100%;max-inline-size:20rem;padding:1rem 1.25rem"&gt;
+    &lt;x-oc::card class="oc-card--py-1 oc-card--px-1.25 inline-size-full max-inline-size-xs"&gt;
         &lt;x-oc::chart-line
             variant="spark"
             class="oc-chart-line--area"
-            :title="null"
             sub="Weekly sign-ups"
             value="74"
             :series="[['name' =&gt; 'Sign-ups', 'values' =&gt; [42, 48, 45, 51, 58, 55, 63, 61, 70, 74]]]"
@@ -375,20 +376,223 @@ class SignupSparkline extends Component
     &lt;/x-oc::card&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
+        <h3 id="axis-width" class="oc-section-content__title mt-2">Charts side by side: one axis width <span class="oc-badge-version">v0.18.0</span></h3><p class="oc-section-content__desc">The y axis is as wide as its labels, so a chart that reads "80" starts its plot further left than one that reads "12,000". Give both the same width with <code>--oc-chart-line-axis-width</code> (on the charts or on a parent, such as the row of a dashboard) and the plots, gridlines and x labels line up. React and Vue <code>axisWidth</code> / <code>axis-width</code>, Blade <code>axis-width</code>: a number is pixels, a string any CSS length. Pick a width that fits the longest label. In an <code>.oc-card-grid--subgrid</code> the heads share a row as well, so a sub line on two lines does not push one plot down.</p>
+          <oc-demo title="Line chart - axis width">
+<div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--min-16 oc-chart-line--axis-3">
+  <figure class="oc-chart-line oc-chart-line--dots">
+    <figcaption class="oc-chart-line__head"><span class="oc-chart-line__title">Orders</span><span class="oc-chart-line__sub">Per quarter</span></figcaption>
+    <div class="oc-chart-line__body">
+      <ul class="oc-chart-line__y" aria-hidden="true"><li>80</li><li>60</li><li>40</li><li>20</li><li>0</li></ul>
+      <div class="oc-chart-line__plot">
+        <svg class="oc-chart-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="oc-chart-line__series"><path class="oc-chart-line__area" d="M0 50 C5.56 44.79 22.22 21.25 33.33 18.75 C44.44 18.75 55.56 35 66.67 35 C77.78 33.13 94.44 12.08 100 7.5 L100 100 L0 100 Z" /><path class="oc-chart-line__path" d="M0 50 C5.56 44.79 22.22 21.25 33.33 18.75 C44.44 18.75 55.56 35 66.67 35 C77.78 33.13 94.44 12.08 100 7.5" /></g></svg>
+        <ul class="oc-chart-line__cols" style="--n:4" aria-label="Orders per quarter">
+        <li class="oc-chart-line__col" style="--x:0" tabindex="0" aria-label="Q1: Orders 40"><i class="oc-chart-line__dot" style="--y:50%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Q1</strong><span class="oc-chart-line__row">Orders<b>40</b></span></span></li>
+        <li class="oc-chart-line__col" style="--x:1" tabindex="0" aria-label="Q2: Orders 65"><i class="oc-chart-line__dot" style="--y:81.25%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Q2</strong><span class="oc-chart-line__row">Orders<b>65</b></span></span></li>
+        <li class="oc-chart-line__col" style="--x:2" tabindex="0" aria-label="Q3: Orders 52"><i class="oc-chart-line__dot" style="--y:65%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Q3</strong><span class="oc-chart-line__row">Orders<b>52</b></span></span></li>
+        <li class="oc-chart-line__col" style="--x:3" tabindex="0" aria-label="Q4: Orders 74"><i class="oc-chart-line__dot" style="--y:92.5%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Q4</strong><span class="oc-chart-line__row">Orders<b>74</b></span></span></li>
+        </ul>
+      </div>
+      <ol class="oc-chart-line__x" aria-hidden="true"><li>Q1</li><li>Q2</li><li>Q3</li><li>Q4</li></ol>
+    </div>
+  </figure>
+  <figure class="oc-chart-line oc-chart-line--dots">
+    <figcaption class="oc-chart-line__head"><span class="oc-chart-line__title">Revenue</span><span class="oc-chart-line__sub">Per quarter, in euro</span></figcaption>
+    <div class="oc-chart-line__body">
+      <ul class="oc-chart-line__y" aria-hidden="true"><li>12,000</li><li>9,000</li><li>6,000</li><li>3,000</li><li>0</li></ul>
+      <div class="oc-chart-line__plot">
+        <svg class="oc-chart-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="oc-chart-line__series"><path class="oc-chart-line__area" d="M0 31.67 C5.56 29.72 22.22 25 33.33 20 C44.44 15 55.56 2.78 66.67 1.67 C77.78 1.67 94.44 11.39 100 13.33 L100 100 L0 100 Z" /><path class="oc-chart-line__path" d="M0 31.67 C5.56 29.72 22.22 25 33.33 20 C44.44 15 55.56 2.78 66.67 1.67 C77.78 1.67 94.44 11.39 100 13.33" /></g></svg>
+        <ul class="oc-chart-line__cols" style="--n:4" aria-label="Revenue per quarter">
+        <li class="oc-chart-line__col" style="--x:0" tabindex="0" aria-label="Q1: Revenue 8,200"><i class="oc-chart-line__dot" style="--y:68.33%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Q1</strong><span class="oc-chart-line__row">Revenue<b>8,200</b></span></span></li>
+        <li class="oc-chart-line__col" style="--x:1" tabindex="0" aria-label="Q2: Revenue 9,600"><i class="oc-chart-line__dot" style="--y:80%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Q2</strong><span class="oc-chart-line__row">Revenue<b>9,600</b></span></span></li>
+        <li class="oc-chart-line__col" style="--x:2" tabindex="0" aria-label="Q3: Revenue 11,800"><i class="oc-chart-line__dot" style="--y:98.33%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Q3</strong><span class="oc-chart-line__row">Revenue<b>11,800</b></span></span></li>
+        <li class="oc-chart-line__col" style="--x:3" tabindex="0" aria-label="Q4: Revenue 10,400"><i class="oc-chart-line__dot" style="--y:86.67%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Q4</strong><span class="oc-chart-line__row">Revenue<b>10,400</b></span></span></li>
+        </ul>
+      </div>
+      <ol class="oc-chart-line__x" aria-hidden="true"><li>Q1</li><li>Q2</li><li>Q3</li><li>Q4</li></ol>
+    </div>
+  </figure>
+</div>
+<oc-code lang="html">&lt;div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--min-16 oc-chart-line--axis-3"&gt;
+  &lt;figure class="oc-chart-line oc-chart-line--dots"&gt;
+    &lt;figcaption class="oc-chart-line__head"&gt;
+      &lt;span class="oc-chart-line__title"&gt;Orders&lt;/span&gt;
+      &lt;span class="oc-chart-line__sub"&gt;Per quarter&lt;/span&gt;
+    &lt;/figcaption&gt;
+    &lt;div class="oc-chart-line__body"&gt;
+      &lt;ul class="oc-chart-line__y" aria-hidden="true"&gt;
+        &lt;li&gt;80&lt;/li&gt;
+        &lt;li&gt;60&lt;/li&gt;
+        &lt;li&gt;40&lt;/li&gt;
+        &lt;li&gt;20&lt;/li&gt;
+        &lt;li&gt;0&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class="oc-chart-line__plot"&gt;
+        &lt;svg class="oc-chart-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"&gt;&lt;g class="oc-chart-line__series"&gt;&lt;path class="oc-chart-line__area" d="M0 50 C5.56 44.79 22.22 21.25 33.33 18.75 C44.44 18.75 55.56 35 66.67 35 C77.78 33.13 94.44 12.08 100 7.5 L100 100 L0 100 Z"&gt;&lt;/path&gt;&lt;path class="oc-chart-line__path" d="M0 50 C5.56 44.79 22.22 21.25 33.33 18.75 C44.44 18.75 55.56 35 66.67 35 C77.78 33.13 94.44 12.08 100 7.5"&gt;&lt;/path&gt;&lt;/g&gt;&lt;/svg&gt;
+        &lt;ul class="oc-chart-line__cols" style="--n:4" aria-label="Orders per quarter"&gt;
+          &lt;li class="oc-chart-line__col" style="--x:0" tabindex="0" aria-label="Q1: Orders 40"&gt;
+            &lt;i class="oc-chart-line__dot" style="--y:50%"&gt;&lt;/i&gt;
+            &lt;span class="oc-chart-line__tip" aria-hidden="true"&gt;
+              &lt;strong&gt;Q1&lt;/strong&gt;
+              &lt;span class="oc-chart-line__row"&gt;Orders&lt;b&gt;40&lt;/b&gt;&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/li&gt;
+          &lt;li class="oc-chart-line__col" style="--x:1" tabindex="0" aria-label="Q2: Orders 65"&gt;
+            &lt;i class="oc-chart-line__dot" style="--y:81.25%"&gt;&lt;/i&gt;
+            &lt;span class="oc-chart-line__tip" aria-hidden="true"&gt;
+              &lt;strong&gt;Q2&lt;/strong&gt;
+              &lt;span class="oc-chart-line__row"&gt;Orders&lt;b&gt;65&lt;/b&gt;&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/li&gt;
+          &lt;li class="oc-chart-line__col" style="--x:2" tabindex="0" aria-label="Q3: Orders 52"&gt;
+            &lt;i class="oc-chart-line__dot" style="--y:65%"&gt;&lt;/i&gt;
+            &lt;span class="oc-chart-line__tip" aria-hidden="true"&gt;
+              &lt;strong&gt;Q3&lt;/strong&gt;
+              &lt;span class="oc-chart-line__row"&gt;Orders&lt;b&gt;52&lt;/b&gt;&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/li&gt;
+          &lt;li class="oc-chart-line__col" style="--x:3" tabindex="0" aria-label="Q4: Orders 74"&gt;
+            &lt;i class="oc-chart-line__dot" style="--y:92.5%"&gt;&lt;/i&gt;
+            &lt;span class="oc-chart-line__tip" aria-hidden="true"&gt;
+              &lt;strong&gt;Q4&lt;/strong&gt;
+              &lt;span class="oc-chart-line__row"&gt;Orders&lt;b&gt;74&lt;/b&gt;&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;ol class="oc-chart-line__x" aria-hidden="true"&gt;
+        &lt;li&gt;Q1&lt;/li&gt;
+        &lt;li&gt;Q2&lt;/li&gt;
+        &lt;li&gt;Q3&lt;/li&gt;
+        &lt;li&gt;Q4&lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/div&gt;
+  &lt;/figure&gt;
+  &lt;figure class="oc-chart-line oc-chart-line--dots"&gt;
+    &lt;figcaption class="oc-chart-line__head"&gt;
+      &lt;span class="oc-chart-line__title"&gt;Revenue&lt;/span&gt;
+      &lt;span class="oc-chart-line__sub"&gt;Per quarter, in euro&lt;/span&gt;
+    &lt;/figcaption&gt;
+    &lt;div class="oc-chart-line__body"&gt;
+      &lt;ul class="oc-chart-line__y" aria-hidden="true"&gt;
+        &lt;li&gt;12,000&lt;/li&gt;
+        &lt;li&gt;9,000&lt;/li&gt;
+        &lt;li&gt;6,000&lt;/li&gt;
+        &lt;li&gt;3,000&lt;/li&gt;
+        &lt;li&gt;0&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class="oc-chart-line__plot"&gt;
+        &lt;svg class="oc-chart-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"&gt;&lt;g class="oc-chart-line__series"&gt;&lt;path class="oc-chart-line__area" d="M0 31.67 C5.56 29.72 22.22 25 33.33 20 C44.44 15 55.56 2.78 66.67 1.67 C77.78 1.67 94.44 11.39 100 13.33 L100 100 L0 100 Z"&gt;&lt;/path&gt;&lt;path class="oc-chart-line__path" d="M0 31.67 C5.56 29.72 22.22 25 33.33 20 C44.44 15 55.56 2.78 66.67 1.67 C77.78 1.67 94.44 11.39 100 13.33"&gt;&lt;/path&gt;&lt;/g&gt;&lt;/svg&gt;
+        &lt;ul class="oc-chart-line__cols" style="--n:4" aria-label="Revenue per quarter"&gt;
+          &lt;li class="oc-chart-line__col" style="--x:0" tabindex="0" aria-label="Q1: Revenue 8,200"&gt;
+            &lt;i class="oc-chart-line__dot" style="--y:68.33%"&gt;&lt;/i&gt;
+            &lt;span class="oc-chart-line__tip" aria-hidden="true"&gt;
+              &lt;strong&gt;Q1&lt;/strong&gt;
+              &lt;span class="oc-chart-line__row"&gt;Revenue&lt;b&gt;8,200&lt;/b&gt;&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/li&gt;
+          &lt;li class="oc-chart-line__col" style="--x:1" tabindex="0" aria-label="Q2: Revenue 9,600"&gt;
+            &lt;i class="oc-chart-line__dot" style="--y:80%"&gt;&lt;/i&gt;
+            &lt;span class="oc-chart-line__tip" aria-hidden="true"&gt;
+              &lt;strong&gt;Q2&lt;/strong&gt;
+              &lt;span class="oc-chart-line__row"&gt;Revenue&lt;b&gt;9,600&lt;/b&gt;&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/li&gt;
+          &lt;li class="oc-chart-line__col" style="--x:2" tabindex="0" aria-label="Q3: Revenue 11,800"&gt;
+            &lt;i class="oc-chart-line__dot" style="--y:98.33%"&gt;&lt;/i&gt;
+            &lt;span class="oc-chart-line__tip" aria-hidden="true"&gt;
+              &lt;strong&gt;Q3&lt;/strong&gt;
+              &lt;span class="oc-chart-line__row"&gt;Revenue&lt;b&gt;11,800&lt;/b&gt;&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/li&gt;
+          &lt;li class="oc-chart-line__col" style="--x:3" tabindex="0" aria-label="Q4: Revenue 10,400"&gt;
+            &lt;i class="oc-chart-line__dot" style="--y:86.67%"&gt;&lt;/i&gt;
+            &lt;span class="oc-chart-line__tip" aria-hidden="true"&gt;
+              &lt;strong&gt;Q4&lt;/strong&gt;
+              &lt;span class="oc-chart-line__row"&gt;Revenue&lt;b&gt;10,400&lt;/b&gt;&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;ol class="oc-chart-line__x" aria-hidden="true"&gt;
+        &lt;li&gt;Q1&lt;/li&gt;
+        &lt;li&gt;Q2&lt;/li&gt;
+        &lt;li&gt;Q3&lt;/li&gt;
+        &lt;li&gt;Q4&lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/div&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+&lt;!-- or on one chart: &lt;figure class="oc-chart-line oc-chart-line--axis-3"&gt; --&gt;</oc-code>
+<oc-code lang="tsx">import { CardGrid, ChartLine } from "@birdycom/omniaui-react";
+
+const quarters = ["Q1", "Q2", "Q3", "Q4"];
+const euro = (n: number) =&gt; n.toLocaleString("en-US");
+
+export function Example() {
+  return (
+    &lt;CardGrid min="16rem" subgrid&gt;
+      &lt;ChartLine title="Orders" sub="Per quarter" series={[{ name: "Orders", values: [40, 65, 52, 74] }]} labels={quarters} axisWidth="3rem" /&gt;
+      &lt;ChartLine title="Revenue" sub="Per quarter, in euro" series={[{ name: "Revenue", values: [8200, 9600, 11800, 10400] }]} labels={quarters} format={euro} axisWidth="3rem" /&gt;
+    &lt;/CardGrid&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcCardGrid, OcChartLine } from "@birdycom/omniaui-vue";
+
+const quarters = ["Q1", "Q2", "Q3", "Q4"];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcCardGrid min="16rem" subgrid&gt;
+    &lt;OcChartLine title="Orders" sub="Per quarter" :series="[{ name: 'Orders', values: [40, 65, 52, 74] }]" :labels="quarters" axis-width="3rem" /&gt;
+    &lt;OcChartLine title="Revenue" sub="Per quarter, in euro" :series="[{ name: 'Revenue', values: [8200, 9600, 11800, 10400] }]" :labels="quarters" axis-width="3rem" /&gt;
+  &lt;/OcCardGrid&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::card.grid min="16rem" subgrid&gt;
+    &lt;x-oc::chart-line title="Orders" sub="Per quarter" :series="[['name' =&gt; 'Orders', 'values' =&gt; [40, 65, 52, 74]]]" :labels="['Q1', 'Q2', 'Q3', 'Q4']" axis-width="3rem" /&gt;
+    &lt;x-oc::chart-line title="Revenue" sub="Per quarter, in euro" :series="[['name' =&gt; 'Revenue', 'values' =&gt; [8200, 9600, 11800, 10400]]]" :labels="['Q1', 'Q2', 'Q3', 'Q4']" axis-width="3rem" /&gt;
+&lt;/x-oc::card.grid&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class QuarterCharts extends Component
+{
+    public array $orders = [40, 65, 52, 74];
+
+    public array $revenue = [8200, 9600, 11800, 10400];
+
+    public function render()
+    {
+        return view('livewire.quarter-charts');
+    }
+}
+
+{{-- resources/views/livewire/quarter-charts.blade.php --}}
+&lt;div&gt;
+    &lt;x-oc::card.grid min="16rem" subgrid&gt;
+        &lt;x-oc::chart-line title="Orders" sub="Per quarter" :series="[['name' =&gt; 'Orders', 'values' =&gt; $orders]]" :labels="['Q1', 'Q2', 'Q3', 'Q4']" axis-width="3rem" /&gt;
+        &lt;x-oc::chart-line title="Revenue" sub="Per quarter, in euro" :series="[['name' =&gt; 'Revenue', 'values' =&gt; $revenue]]" :labels="['Q1', 'Q2', 'Q3', 'Q4']" axis-width="3rem" /&gt;
+    &lt;/x-oc::card.grid&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
         </div>
       </section><section class="oc-docs-section" id="reference">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Reference</h2>
-          <p class="oc-section-header__desc">Styles live in <code>packages/ui/src/parts/data-chart-line.css</code>; the series tokens and the legend come from the <a href="chart.html">chart</a> component.</p>
+          <p class="oc-section-header__desc">Styles live in <code>packages/ui/src/parts/data-chart-line.css</code>; the series tokens and the legend come from the <a href="chart.html">chart</a> component. The React, Vue and Blade wrappers show only what you pass: without <code>title</code>, <code>sub</code>, <code>labels</code> or <code>xLabels</code> that part is left out, and without <code>series</code> the plot stays empty.</p>
         </div>
         <div class="oc-section-content">
           <table class="oc-table-ref">
             <thead><tr><th class="w-perc-1/3">Class / attribute</th><th>Description</th></tr></thead>
             <tbody>
               <tr><td><code>figure.oc-chart-line</code></td><td>Chart; height from <code>--oc-chart-line-height</code> (12rem)</td></tr>
-              <tr><td><code>--area / --dots / --spark</code></td><td>Filled areas, dots always visible, compact without axes</td></tr>
+              <tr><td><code>--area / --dots / --spark</code></td><td>Filled areas, dots always visible, compact without axes, grid or legend</td></tr>
               <tr><td><code>.oc-chart-line__head / __title / __sub / __value</code></td><td>Caption row with a title, a sub line and a big number</td></tr>
               <tr><td><code>.oc-chart-line__body / __y / __x</code></td><td>Grid with the y labels (top to bottom), the plot and the x labels</td></tr>
+              <tr><td><code>--oc-chart-line-axis-width</code></td><td>v0.18.0: width of the y axis column (default: as wide as its labels); on a parent it lines up the plots of charts side by side. Prop <code>axisWidth</code> (React, Vue <code>axis-width</code>, Blade <code>axis-width</code>)</td></tr>
               <tr><td><code>.oc-chart-line__plot</code> + <code>--oc-chart-line-rows</code></td><td>Plot with gridlines (4 rows by default)</td></tr>
               <tr><td><code>svg.oc-chart-line__svg &gt; g.oc-chart-line__series</code></td><td>One group per series, colored by position</td></tr>
               <tr><td><code>path.oc-chart-line__path (--dashed) / __area</code></td><td>The line and the closed area under it</td></tr>

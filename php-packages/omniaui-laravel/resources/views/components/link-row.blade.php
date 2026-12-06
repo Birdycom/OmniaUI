@@ -10,7 +10,7 @@
 ]) }}>
 @if (is_array($links))
     @foreach ($links as $link)
-        <li><a href="{{ $link['href'] }}" @if (preg_match('#^https?://#', $link['href'])) rel="noopener" @endif>{{ $link['label'] }}</a></li>
+        <li><a href="{{ \Omniacss\Laravel\Href::safe($link['href']) ?? '#' }}" @if (preg_match('#^https?://#', $link['href'])) rel="noopener" @endif>{{ $link['label'] }}</a></li>
     @endforeach
 @else
     {{ $slot }}

@@ -16,6 +16,8 @@
             <span class="oc-breadcrumb-item"><x-oc::breadcrumb.ellipsis :items="$hidden" :label="$ellipsisLabel" /></span>
         @endif
         @continue($fold && $i >= (int) $itemsBefore && $i < $count - (int) $itemsAfter)
+        {{-- 0.18.0: a javascript:, vbscript: or data: href is dropped (the item shows as text) --}}
+        @php($item['href'] = \Omniacss\Laravel\Href::safe($item['href'] ?? null))
         @if ($i === $count - 1 || empty($item['href']))
             <span class="oc-breadcrumb-item" @if ($i === $count - 1) aria-current="page" @endif>@if (! empty($item['icon']))<x-oc::webicon :name="$item['icon']" bare fallback="iconify" />@endif{{ $item['label'] }}</span>
         @else

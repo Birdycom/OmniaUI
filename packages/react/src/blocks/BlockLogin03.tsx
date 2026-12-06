@@ -15,11 +15,8 @@ export const BlockLogin03 = forwardRef<HTMLDivElement, BlockLogin03Props>(functi
         muted: true,
         title: "Welcome back",
         text: "Login with your Apple or Google account",
-        social: ["Apple", "Google"],
         dividerLabel: "Or continue with",
         submitLabel: "Login",
-        footer: <>Don&apos;t have an account? <a href="#">Sign up</a></>,
-        legal: <>By clicking continue, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</>,
       }}
       {...props}
     />

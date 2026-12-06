@@ -17,8 +17,6 @@ const props = withDefaults(defineProps<AuthLoginProps>(), {
   text: 'Enter your e-mail below to login',
   submitLabel: 'Login',
   password: true,
-  footer: "Don't have an account?",
-  footerLink: () => ({ label: 'Sign up', href: '#' }),
 })
 const emit = defineEmits<{ submit: [event: SubmitEvent]; social: [index: number] }>()
 </script>

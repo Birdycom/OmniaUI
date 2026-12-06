@@ -20,10 +20,13 @@
      Props: title, count, locked (the order cannot change: class --locked, a lock line, grips disabled, no move items), locked-label
        ('Order locked'), steps (array of rows: id, name, meta (list), kind, numbered (default true; false: icon thumb), icon, color,
        image (img or svg in the thumb), status, statusTone, statusTooltip, badges (list of strings or ['label', 'tone']), attributes
-       (extra attributes on the main button, e.g. wire:click)), selected (id: aria-current), search (default true with steps),
+       (extra attributes on the main button, e.g. wire:click)), selected (id: aria-current), search (default true),
        search-label, kinds (array of ['value', 'label'], "All" first), actions (menu per step, default true), empty-text, title-id.
-       Without steps the snippet rows, tools and add buttons show (the default slot replaces the rows).
-     Blade slots (they win over the props; each falls back to the snippet content when empty): title, count, footer, default.
+       The default slot replaces the rows.
+     Blade slots (they win over the props; a plain string works too): title, count, footer (e.g. the add buttons), default.
+     0.18.0: no demo content without props or slots (no demo title, count, kinds, steps or add buttons); like React the search
+       field stays and the empty line shows when there are no steps; aria-labelledby only with a title.
+       Written by hand (MANUAL in tools/build-blocks.mjs).
 --}}
 @props([
     'title' => null, 'count' => null, 'footer' => null, 'locked' => false, 'lockedLabel' => 'Order locked', 'steps' => null,
@@ -32,34 +35,22 @@
 ])
 @php
     $rows = is_array($steps);
-    $data = $rows || $search !== null || $kinds !== null;
     $useSearch = $search ?? true;
     $kindList = is_array($kinds) ? $kinds : [];
     $bag = fn ($a) => new \Illuminate\View\ComponentAttributeBag(is_array($a) ? $a : []);
 @endphp
-<section {{ $attributes->merge(['class' => 'oc-block-route-steps'.($locked ? ' oc-block-route-steps--locked' : ''), 'aria-labelledby' => $titleId]) }}>
+<section {{ $attributes->merge(['class' => 'oc-block-route-steps'.($locked ? ' oc-block-route-steps--locked' : ''), 'aria-labelledby' => isset($title) && trim((string) $title) !== '' ? $titleId : null]) }}>
   <div class="oc-block-route-steps-head">
-    <h2 class="oc-block-route-steps-title" id="{{ $titleId }}">
-        @if (isset($title) && trim((string) $title) !== '')
-            {{ $title }}
-        @else
-        Steps of Route 1
-        @endif
-    </h2>
-    @if (! $rows || (isset($count) && trim((string) $count) !== ''))
-    <span class="oc-block-route-steps-count">
-        @if (isset($count) && trim((string) $count) !== '')
-            {{ $count }}
-        @else
-        7 steps · 4 count
-        @endif
-    </span>
+    @if (isset($title) && trim((string) $title) !== '')
+    <h2 class="oc-block-route-steps-title" id="{{ $titleId }}">{{ $title }}</h2>
+    @endif
+    @if (isset($count) && trim((string) $count) !== '')
+    <span class="oc-block-route-steps-count">{{ $count }}</span>
     @endif
     @if ($locked)
     <span class="oc-block-route-steps-lock">{{ $lockedLabel }}</span>
     @endif
   </div>
-  @if ($data)
   @if ($useSearch || count($kindList) > 0)
   <div class="oc-block-route-steps-tools">
     @if ($useSearch)
@@ -75,20 +66,6 @@
       @endforeach
     </fieldset>
     @endif
-  </div>
-  @endif
-  @else
-  <div class="oc-block-route-steps-tools">
-    <div class="oc-input-group oc-input-group--affix">
-      <span class="oc-input-addon" aria-hidden="true"><x-oc::webicon name="mdi:magnify" bare fallback="iconify" /></span>
-      <input class="oc-input oc-block-route-steps-search" type="search" placeholder="Search steps" aria-label="Search steps">
-    </div>
-    <fieldset class="oc-chip-filter oc-chip-filter--sm oc-block-route-steps-kinds" aria-label="Kind">
-      <label class="oc-chip-filter-item"><input type="radio" name="oc-rsteps-kind" value="all" checked> All</label>
-      <label class="oc-chip-filter-item"><input type="radio" name="oc-rsteps-kind" value="step"> Steps</label>
-      <label class="oc-chip-filter-item"><input type="radio" name="oc-rsteps-kind" value="photo"> Photo tasks</label>
-      <label class="oc-chip-filter-item"><input type="radio" name="oc-rsteps-kind" value="intro finish"> Start and finish</label>
-    </fieldset>
   </div>
   @endif
   <ol class="oc-block-route-steps-list" aria-label="Steps in route order">
@@ -133,135 +110,11 @@
       @endif
     </li>
           @endforeach
-      @else
-    <li class="oc-block-route-steps-item" data-id="s1" data-kind="intro">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Welcome" aria-pressed="false"></button>
-      <button class="oc-block-route-steps-main" type="button">
-        <span class="oc-block-route-steps-thumb" style="--oc-step-color: var(--color-indigo-60)"><x-oc::webicon name="mdi:play-circle-outline" bare fallback="iconify" /></span>
-        <span class="oc-block-route-steps-text"><span class="oc-block-route-steps-name">Welcome</span><span class="oc-block-route-steps-meta"><span>Intro</span><span>does not count</span></span></span>
-      </button>
-      <span class="oc-badge oc-badge--secondary oc-block-route-steps-status">Ready</span>
-      <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-block-route-steps-menu" type="button" popovertarget="oc-rsteps-menu-1" aria-label="Actions for Welcome"><x-oc::webicon name="mdi:dots-vertical" bare fallback="iconify" /></button>
-      <div class="oc-dropdown-menu" id="oc-rsteps-menu-1" popover>
-        <button class="oc-dropdown-item" type="button" data-action="up" popovertarget="oc-rsteps-menu-1" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></span>Move up</button>
-        <button class="oc-dropdown-item" type="button" data-action="down" popovertarget="oc-rsteps-menu-1" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></span>Move down</button>
-        <button class="oc-dropdown-item" type="button" data-action="duplicate" popovertarget="oc-rsteps-menu-1" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:content-copy" bare fallback="iconify" /></span>Duplicate</button>
-        <div class="oc-dropdown-separator"></div>
-        <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" data-action="remove" popovertarget="oc-rsteps-menu-1" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></span>Delete</button>
-      </div>
-    </li>
-    <li class="oc-block-route-steps-item" data-id="s2" data-kind="step">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Old gate" aria-pressed="false"></button>
-      <button class="oc-block-route-steps-main" type="button" aria-current="true">
-        <span class="oc-block-route-steps-thumb oc-block-route-steps-thumb--num"></span>
-        <span class="oc-block-route-steps-text"><span class="oc-block-route-steps-name">Old gate</span><span class="oc-block-route-steps-meta"><span>Question</span><span>20 points</span></span></span>
-      </button>
-      <span class="oc-badge oc-badge--success oc-block-route-steps-status">Ready</span>
-      <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-block-route-steps-menu" type="button" popovertarget="oc-rsteps-menu-2" aria-label="Actions for Old gate"><x-oc::webicon name="mdi:dots-vertical" bare fallback="iconify" /></button>
-      <div class="oc-dropdown-menu" id="oc-rsteps-menu-2" popover>
-        <button class="oc-dropdown-item" type="button" data-action="up" popovertarget="oc-rsteps-menu-2" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></span>Move up</button>
-        <button class="oc-dropdown-item" type="button" data-action="down" popovertarget="oc-rsteps-menu-2" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></span>Move down</button>
-        <button class="oc-dropdown-item" type="button" data-action="duplicate" popovertarget="oc-rsteps-menu-2" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:content-copy" bare fallback="iconify" /></span>Duplicate</button>
-        <div class="oc-dropdown-separator"></div>
-        <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" data-action="remove" popovertarget="oc-rsteps-menu-2" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></span>Delete</button>
-      </div>
-    </li>
-    <li class="oc-block-route-steps-item" data-id="s3" data-kind="step">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Market square" aria-pressed="false"></button>
-      <button class="oc-block-route-steps-main" type="button">
-        <span class="oc-block-route-steps-thumb oc-block-route-steps-thumb--num"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" class="oc-block-art-sky"/><circle cx="30" cy="11" r="5" class="oc-block-art-sun"/><path d="M0 40V28l10-8 9 7 7-5 14 10v8z" class="oc-block-art-land"/></svg></span>
-        <span class="oc-block-route-steps-text"><span class="oc-block-route-steps-name">Market square</span><span class="oc-block-route-steps-meta"><span>Question</span><span>20 points</span></span></span>
-      </button>
-      <span class="oc-badge oc-badge--success oc-block-route-steps-status">Ready</span>
-      <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-block-route-steps-menu" type="button" popovertarget="oc-rsteps-menu-3" aria-label="Actions for Market square"><x-oc::webicon name="mdi:dots-vertical" bare fallback="iconify" /></button>
-      <div class="oc-dropdown-menu" id="oc-rsteps-menu-3" popover>
-        <button class="oc-dropdown-item" type="button" data-action="up" popovertarget="oc-rsteps-menu-3" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></span>Move up</button>
-        <button class="oc-dropdown-item" type="button" data-action="down" popovertarget="oc-rsteps-menu-3" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></span>Move down</button>
-        <button class="oc-dropdown-item" type="button" data-action="duplicate" popovertarget="oc-rsteps-menu-3" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:content-copy" bare fallback="iconify" /></span>Duplicate</button>
-        <div class="oc-dropdown-separator"></div>
-        <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" data-action="remove" popovertarget="oc-rsteps-menu-3" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></span>Delete</button>
-      </div>
-    </li>
-    <li class="oc-block-route-steps-item" data-id="s4" data-kind="step">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Town hall" aria-pressed="false"></button>
-      <button class="oc-block-route-steps-main" type="button">
-        <span class="oc-block-route-steps-thumb oc-block-route-steps-thumb--num"></span>
-        <span class="oc-block-route-steps-text"><span class="oc-block-route-steps-name">Town hall</span><span class="oc-block-route-steps-meta"><span>Text only</span></span></span>
-      </button>
-      <span class="oc-badge oc-badge--warning oc-block-route-steps-status">No question</span>
-      <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-block-route-steps-menu" type="button" popovertarget="oc-rsteps-menu-4" aria-label="Actions for Town hall"><x-oc::webicon name="mdi:dots-vertical" bare fallback="iconify" /></button>
-      <div class="oc-dropdown-menu" id="oc-rsteps-menu-4" popover>
-        <button class="oc-dropdown-item" type="button" data-action="up" popovertarget="oc-rsteps-menu-4" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></span>Move up</button>
-        <button class="oc-dropdown-item" type="button" data-action="down" popovertarget="oc-rsteps-menu-4" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></span>Move down</button>
-        <button class="oc-dropdown-item" type="button" data-action="duplicate" popovertarget="oc-rsteps-menu-4" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:content-copy" bare fallback="iconify" /></span>Duplicate</button>
-        <div class="oc-dropdown-separator"></div>
-        <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" data-action="remove" popovertarget="oc-rsteps-menu-4" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></span>Delete</button>
-      </div>
-    </li>
-    <li class="oc-block-route-steps-item" data-id="s5" data-kind="step">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move River bridge" aria-pressed="false"></button>
-      <button class="oc-block-route-steps-main" type="button">
-        <span class="oc-block-route-steps-thumb oc-block-route-steps-thumb--num"></span>
-        <span class="oc-block-route-steps-text"><span class="oc-block-route-steps-name">River bridge</span><span class="oc-block-route-steps-meta"><span>Question</span><span>10 points</span></span></span>
-      </button>
-      <span class="oc-badge oc-badge--outline oc-block-route-steps-status">Draft</span>
-      <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-block-route-steps-menu" type="button" popovertarget="oc-rsteps-menu-5" aria-label="Actions for River bridge"><x-oc::webicon name="mdi:dots-vertical" bare fallback="iconify" /></button>
-      <div class="oc-dropdown-menu" id="oc-rsteps-menu-5" popover>
-        <button class="oc-dropdown-item" type="button" data-action="up" popovertarget="oc-rsteps-menu-5" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></span>Move up</button>
-        <button class="oc-dropdown-item" type="button" data-action="down" popovertarget="oc-rsteps-menu-5" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></span>Move down</button>
-        <button class="oc-dropdown-item" type="button" data-action="duplicate" popovertarget="oc-rsteps-menu-5" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:content-copy" bare fallback="iconify" /></span>Duplicate</button>
-        <div class="oc-dropdown-separator"></div>
-        <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" data-action="remove" popovertarget="oc-rsteps-menu-5" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></span>Delete</button>
-      </div>
-    </li>
-    <li class="oc-block-route-steps-item" data-id="s6" data-kind="photo">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Team photo" aria-pressed="false"></button>
-      <button class="oc-block-route-steps-main" type="button">
-        <span class="oc-block-route-steps-thumb" style="--oc-step-color: var(--color-teal-60)"><x-oc::webicon name="mdi:camera-outline" bare fallback="iconify" /></span>
-        <span class="oc-block-route-steps-text"><span class="oc-block-route-steps-name">Team photo</span><span class="oc-block-route-steps-meta"><span>Photo task</span><span>does not count</span></span></span>
-      </button>
-      <span class="oc-badge oc-badge--success oc-block-route-steps-status">Ready</span>
-      <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-block-route-steps-menu" type="button" popovertarget="oc-rsteps-menu-6" aria-label="Actions for Team photo"><x-oc::webicon name="mdi:dots-vertical" bare fallback="iconify" /></button>
-      <div class="oc-dropdown-menu" id="oc-rsteps-menu-6" popover>
-        <button class="oc-dropdown-item" type="button" data-action="up" popovertarget="oc-rsteps-menu-6" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></span>Move up</button>
-        <button class="oc-dropdown-item" type="button" data-action="down" popovertarget="oc-rsteps-menu-6" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></span>Move down</button>
-        <button class="oc-dropdown-item" type="button" data-action="duplicate" popovertarget="oc-rsteps-menu-6" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:content-copy" bare fallback="iconify" /></span>Duplicate</button>
-        <div class="oc-dropdown-separator"></div>
-        <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" data-action="remove" popovertarget="oc-rsteps-menu-6" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></span>Delete</button>
-      </div>
-    </li>
-    <li class="oc-block-route-steps-item" data-id="s7" data-kind="finish">
-      <button class="oc-sortable-row-grip" type="button" aria-label="Move Finish" aria-pressed="false"></button>
-      <button class="oc-block-route-steps-main" type="button">
-        <span class="oc-block-route-steps-thumb" style="--oc-step-color: var(--color-forestgreen-60)"><x-oc::webicon name="mdi:flag-checkered" bare fallback="iconify" /></span>
-        <span class="oc-block-route-steps-text"><span class="oc-block-route-steps-name">Finish</span><span class="oc-block-route-steps-meta"><span>Check-in</span></span></span>
-      </button>
-      <span class="oc-badge oc-badge--success oc-block-route-steps-status">Ready</span>
-      <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-block-route-steps-menu" type="button" popovertarget="oc-rsteps-menu-7" aria-label="Actions for Finish"><x-oc::webicon name="mdi:dots-vertical" bare fallback="iconify" /></button>
-      <div class="oc-dropdown-menu" id="oc-rsteps-menu-7" popover>
-        <button class="oc-dropdown-item" type="button" data-action="up" popovertarget="oc-rsteps-menu-7" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-up" bare fallback="iconify" /></span>Move up</button>
-        <button class="oc-dropdown-item" type="button" data-action="down" popovertarget="oc-rsteps-menu-7" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:arrow-down" bare fallback="iconify" /></span>Move down</button>
-        <button class="oc-dropdown-item" type="button" data-action="duplicate" popovertarget="oc-rsteps-menu-7" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:content-copy" bare fallback="iconify" /></span>Duplicate</button>
-        <div class="oc-dropdown-separator"></div>
-        <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" data-action="remove" popovertarget="oc-rsteps-menu-7" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true"><x-oc::webicon name="mdi:trash-can-outline" bare fallback="iconify" /></span>Delete</button>
-      </div>
-    </li>
       @endif
   </ol>
-  @if ($rows)
-  <p class="oc-block-route-steps-empty" @if (count($steps) > 0 || ! $slot->isEmpty()) hidden @endif>{{ $emptyText }}</p>
-  @else
-  <p class="oc-block-route-steps-empty" hidden>No step matches your search.</p>
-  @endif
-  @if (! $rows || (isset($footer) && trim((string) $footer) !== ''))
-  <div class="oc-block-route-steps-foot">
-      @if (isset($footer) && trim((string) $footer) !== '')
-          {{ $footer }}
-      @else
-    <button class="oc-btn oc-btn--outline oc-btn--sm" type="button"><x-oc::webicon name="mdi:plus" bare fallback="iconify" /> Add step</button>
-    <button class="oc-btn oc-btn--ghost oc-btn--sm" type="button"><x-oc::webicon name="mdi:camera-outline" bare fallback="iconify" /> Add photo task</button>
-      @endif
-  </div>
+  <p class="oc-block-route-steps-empty" @if (($rows && count($steps) > 0) || ! $slot->isEmpty()) hidden @endif>{{ $emptyText }}</p>
+  @if (isset($footer) && trim((string) $footer) !== '')
+  <div class="oc-block-route-steps-foot">{{ $footer }}</div>
   @endif
   <p class="oc-block-route-steps-status-line oc-visually-hidden" aria-live="polite"></p>
 </section>

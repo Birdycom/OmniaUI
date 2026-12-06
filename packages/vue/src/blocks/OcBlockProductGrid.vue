@@ -30,7 +30,7 @@ const isIcon = (v?: string) => typeof v === 'string' && v.includes(':')
     <div class="oc-container">
       <p v-if="eyebrow" class="oc-eyebrow">{{ eyebrow }}</p>
       <h2 class="oc-display oc-display--md"><slot name="title">{{ title }} <span v-if="highlight" class="oc-text-gradient">{{ highlight }}</span></slot></h2>
-      <div class="oc-card-grid">
+      <div class="oc-card-grid oc-card-grid--subgrid">
         <a v-for="(p, i) in products" :key="i" :class="['oc-product-card', p.accent && `oc-accent--${p.accent}`]" :href="p.href ?? '#'">
           <div class="oc-product-card__top">
             <span v-if="p.icon" class="oc-icon-tile" aria-hidden="true"><OcWebicon v-if="isIcon(p.icon)" :name="p.icon" bare fallback="iconify" /><template v-else>{{ p.icon }}</template></span>

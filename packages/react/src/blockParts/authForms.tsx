@@ -25,6 +25,9 @@ const handler = <V,>(onSubmit: ((values: V) => void) | undefined, read: (data: F
 
 const useAuthId = () => useId().replace(/[^\w-]/g, "");
 
+/** 0.18.0: the show / hide texts of the password fields (undefined keeps the PasswordInput defaults). */
+const passwordTexts = (p: AuthBlockBaseProps) => ({ showLabel: p.showPasswordLabel, hideLabel: p.hidePasswordLabel, toggleLabel: p.togglePasswordLabel });
+
 /* ---------------------------------------------------------------- login */
 
 export interface LoginValues { email: string; password: string; remember: boolean }
@@ -51,7 +54,7 @@ export const LoginForm = forwardRef<HTMLDivElement, BlockLoginProps & { defaults
   const id = useAuthId();
   const {
     emailLabel = "E-mail",
-    emailPlaceholder = "name@company1.example",
+    emailPlaceholder,
     passwordLabel = "Password",
     password = true,
     rememberLabel = false,
@@ -76,7 +79,7 @@ export const LoginForm = forwardRef<HTMLDivElement, BlockLoginProps & { defaults
           {password && (
             <div className="oc-field">
               <label className="oc-field-label" htmlFor={`${id}-password`}>{passwordLabel}</label>
-              <PasswordInput id={`${id}-password`} name="password" autoComplete="current-password" required />
+              <PasswordInput {...passwordTexts(frame)} id={`${id}-password`} name="password" autoComplete="current-password" required />
             </div>
           )}
           {(rememberLabel !== false || forgot !== false) && (
@@ -117,9 +120,9 @@ export const SignupForm = forwardRef<HTMLDivElement, BlockSignupProps & { defaul
   const id = useAuthId();
   const {
     nameLabel = "Full name",
-    namePlaceholder = "Contact 1",
+    namePlaceholder,
     emailLabel = "E-mail",
-    emailPlaceholder = "name@company1.example",
+    emailPlaceholder,
     passwordLabel = "Password",
     confirmLabel = false,
     terms = false,
@@ -154,12 +157,12 @@ export const SignupForm = forwardRef<HTMLDivElement, BlockSignupProps & { defaul
           </div>
           <div className="oc-field">
             <label className="oc-field-label" htmlFor={`${id}-password`}>{passwordLabel}</label>
-            <PasswordInput id={`${id}-password`} name="password" autoComplete="new-password" required />
+            <PasswordInput {...passwordTexts(frame)} id={`${id}-password`} name="password" autoComplete="new-password" required />
           </div>
           {confirmLabel !== false && (
             <div className="oc-field">
               <label className="oc-field-label" htmlFor={`${id}-confirm`}>{confirmLabel}</label>
-              <PasswordInput id={`${id}-confirm`} name="password_confirmation" autoComplete="new-password" required />
+              <PasswordInput {...passwordTexts(frame)} id={`${id}-confirm`} name="password_confirmation" autoComplete="new-password" required />
             </div>
           )}
           {terms !== false && <label><input className="oc-checkbox" type="checkbox" name="terms" required /> {terms}</label>}
@@ -221,7 +224,7 @@ export const ForgotForm = forwardRef<HTMLDivElement, BlockForgotPasswordProps & 
   ref,
 ) {
   const id = useAuthId();
-  const { emailLabel = "E-mail", emailPlaceholder = "name@company1.example", fields, onSubmit, ...frame } = withDefined(defaults, props);
+  const { emailLabel = "E-mail", emailPlaceholder, fields, onSubmit, ...frame } = withDefined(defaults, props);
   return (
     <AuthBlockFrame ref={ref} defaultPanel={defaults.panel} defaultIcon="mdi:email-outline" onFormSubmit={handler(onSubmit, (d) => ({ email: formValue(d, "email") }))} {...frame}>
       {fields ?? (
@@ -263,12 +266,12 @@ export const ResetForm = forwardRef<HTMLDivElement, BlockResetPasswordProps & { 
         <>
           <div className="oc-field">
             <label className="oc-field-label" htmlFor={`${id}-password`}>{passwordLabel}</label>
-            <PasswordInput id={`${id}-password`} name="password" autoComplete="new-password" required />
+            <PasswordInput {...passwordTexts(frame)} id={`${id}-password`} name="password" autoComplete="new-password" required />
           </div>
           {confirmLabel !== false && (
             <div className="oc-field">
               <label className="oc-field-label" htmlFor={`${id}-confirm`}>{confirmLabel}</label>
-              <PasswordInput id={`${id}-confirm`} name="password_confirmation" autoComplete="new-password" required />
+              <PasswordInput {...passwordTexts(frame)} id={`${id}-confirm`} name="password_confirmation" autoComplete="new-password" required />
             </div>
           )}
         </>

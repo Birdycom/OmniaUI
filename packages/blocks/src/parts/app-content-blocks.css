@@ -177,6 +177,9 @@
   background: oklch(from var(--oc-success) min(l, 0.5) c h);
   color: var(--color-white-50);
 }
+/* Focus in an answer field: a ring around the row. The border change alone vanished on the right answer, whose green
+   line and fill win over it, so focus and "right answer" looked the same. */
+.oc-block-content-blocks-answer:has(> .oc-input:focus-visible) { outline: var(--oc-focus-width, 2px) solid var(--oc-ring); outline-offset: 2px; }
 .oc-block-content-blocks-hint { color: var(--oc-muted-foreground); font-size: 0.8125rem; line-height: 1.45; }
 
 /* Add row under the list: a dashed button that opens the menu of block types. */
@@ -236,7 +239,8 @@
   font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--oc-destructive-foreground);
-  background: var(--oc-destructive);
+  /* white on a colour surface: the surface never lighter than L 0.5 (in dark the token is lighter: 3.74:1 before) */
+  background: oklch(from var(--oc-destructive) min(l, 0.5) c h);
   border-radius: 999px;
 }
 .oc-block-content-blocks-item[data-issue="warning"] .oc-block-content-blocks-count { color: var(--oc-warning-foreground); background: var(--oc-warning); }

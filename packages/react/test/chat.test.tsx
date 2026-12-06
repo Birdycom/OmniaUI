@@ -57,19 +57,24 @@ describe("Message", () => {
     expect(onAction).toHaveBeenCalledWith("reply");
   });
 
-  it("MessageList renders the demo with dividers and groups thumbnails", () => {
-    const { container } = render(<MessageList />);
-    expect(container.firstChild).toHaveAttribute("role", "log");
-    expect(container.querySelectorAll("article.oc-message")).toHaveLength(3);
+  it("MessageList renders dividers and groups thumbnails; without items it is empty (0.18.0)", () => {
+    const empty = render(<MessageList />).container;
+    expect(empty.firstChild).toHaveAttribute("role", "log");
+    expect(empty.firstChild).toHaveAttribute("aria-label", "Conversation");
+    expect(empty.querySelector(".oc-message-list")!.children).toHaveLength(0);
+    const { container } = render(<MessageList items={[{ divider: "Today" }, { sender: "Customer 1", avatar: "C1", text: "Hi" }, { direction: "out", avatar: "C6", text: "Hello" }, { divider: "Closed", system: true }]} />);
+    expect(container.querySelectorAll("article.oc-message")).toHaveLength(2);
     expect(container.querySelector(".oc-message-divider--system")).toHaveAttribute("role", "note");
     const thumbs = render(<Message avatar="C4" attachments={[{ kind: "thumb", alt: "A", art: 4 }, { kind: "thumb", alt: "B" }]} />).container;
     expect(thumbs.querySelectorAll(".oc-message__attachments > .oc-attachment-list > span.oc-attachment-thumb")).toHaveLength(2);
   });
 });
 
+const THREAD_MESSAGES = [{ divider: "Today" }, { direction: "out" as const, avatar: "C6", text: "Calacatta matt, 20 mm." }];
+
 describe("MessageThread", () => {
   it("renders header, menu, composer and overlay", () => {
-    const { container } = render(<MessageThread id="t" busy />);
+    const { container } = render(<MessageThread id="t" busy title="Kitchen worktop" menu={[{ name: "unread", label: "Mark as unread" }]} />);
     const thread = container.querySelector("section")!;
     expect(thread).toHaveClass("oc-message-thread");
     expect(thread).toHaveAttribute("aria-labelledby", "t-title");
@@ -83,7 +88,7 @@ describe("MessageThread", () => {
 
   it("sends with the callback and appends an outgoing bubble", async () => {
     const onSend = vi.fn();
-    const { container } = render(<MessageThread id="t" onSend={onSend} />);
+    const { container } = render(<MessageThread id="t" onSend={onSend} messages={THREAD_MESSAGES} />);
     const field = container.querySelector("textarea")!;
     field.value = "Fine by me";
     await submit(container.querySelector("form")!);
@@ -93,6 +98,19 @@ describe("MessageThread", () => {
     expect(last.querySelector(".oc-message__avatar")).toHaveTextContent("C6");
     expect(last.querySelector(".oc-message__status")).toHaveTextContent("Sent");
     expect(field.value).toBe("");
+  });
+
+  it("0.18.0: without props no demo content; the composer, hint and busy texts stay", () => {
+    const { container } = render(<MessageThread id="t" />);
+    const thread = container.querySelector("section")!;
+    expect(thread).toHaveAttribute("aria-label", "Conversation");
+    expect(thread).not.toHaveAttribute("aria-labelledby");
+    expect(container.querySelector(".oc-message-thread__header")).toBeNull();
+    expect(container.querySelector("article, .oc-message-divider, .oc-dropdown-menu, .oc-badge, .oc-avatar")).toBeNull();
+    expect(container.textContent).not.toMatch(/Customer \d|Project 1|Urgent|Kitchen/);
+    expect(container.querySelector("textarea")).toHaveAttribute("placeholder", "Type your reply…");
+    expect(container.querySelector(".oc-chat-composer__hint")).toHaveTextContent("Ctrl + Enter to send");
+    expect(container.querySelector(".oc-message-thread__busy strong")).toHaveTextContent("Sending message…");
   });
 
   it("shows a note instead of the composer", () => {
@@ -114,7 +132,12 @@ describe("Prose and ChartLine", () => {
   it("ChartLine computes the same paths, dots and axis as the snippet", () => {
     const snippet = chartLineSnippet;
     const expected = [...snippet.matchAll(/class="oc-chart-line__path" d="([^"]+)"/g)].map((m) => m[1]);
-    const { container } = render(<ChartLine />);
+    const demo = {
+      title: "Visitors", sub: "January – June 2026", label: "Visitors per month",
+      series: [{ name: "Desktop", values: [186, 305, 237, 73, 209, 214] }, { name: "Mobile", values: [80, 200, 120, 190, 130, 140] }],
+      labels: ["January", "February", "March", "April", "May", "June"], xLabels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    };
+    const { container } = render(<ChartLine {...demo} />);
     expect(Array.from(container.querySelectorAll(".oc-chart-line__path")).map((p) => p.getAttribute("d"))).toEqual(expected);
     expect(container.firstChild).toHaveClass("oc-chart-line", "oc-chart-line--dots");
     expect(Array.from(container.querySelectorAll(".oc-chart-line__y li")).map((li) => li.textContent)).toEqual(["320", "240", "160", "80", "0"]);
@@ -122,6 +145,6 @@ describe("Prose and ChartLine", () => {
     expect(col).toHaveAttribute("aria-label", "January: Desktop 186, Mobile 80");
     expect((col.querySelector(".oc-chart-line__dot") as HTMLElement).style.getPropertyValue("--y")).toBe("58.13%");
     expect(niceMax(305)).toBe(320);
-    expect(render(<ChartLine variant="area" dots={false} />).container.firstChild).toHaveClass("oc-chart-line--area");
+    expect(render(<ChartLine {...demo} variant="area" dots={false} />).container.firstChild).toHaveClass("oc-chart-line--area");
   });
 });

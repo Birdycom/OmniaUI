@@ -3,7 +3,7 @@
 /**
  * Landing hero: eyebrow, display title with a gradient word, lead, buttons and a code window with floating icon tiles.
  * `title` + `highlight` (gradient word) + `titleEnd`, or the `title` slot. Slots: lead, actions, visual (replaces the code window).
- * `tiles`: floating tiles ({ glyph, accent, style }), `[]` for none. `codeDark`: dark code window.
+ * `tiles`: floating tiles ({ glyph, accent, class, style }; default positions .oc-block-hero-tile--1..3), `[]` for none. `codeDark`: dark code window.
  * Classes: .oc-section-pad, .oc-container, .oc-split, .oc-eyebrow, .oc-display, .oc-text-gradient, .oc-lead, .oc-code-window (--dark)
  */
 import type { StyleValue } from 'vue'
@@ -11,6 +11,9 @@ import type { StyleValue } from 'vue'
 export interface HeroTile {
   glyph: string
   accent: string
+  /** 0.18.0: position class, e.g. oc-block-hero-tile--1 .. --3 (the snippet positions). */
+  class?: string
+  /** Own position (inset, animation-delay), next to or instead of `class`. */
   style?: StyleValue
 }
 withDefaults(
@@ -30,9 +33,9 @@ withDefaults(
   {
     headingLevel: 1,
     tiles: () => [
-      { glyph: '◆', accent: 'green', style: 'inset: -0.5rem auto auto 8%' },
-      { glyph: '◉', accent: 'violet', style: 'inset: 0 6% auto auto; animation-delay: -2s' },
-      { glyph: '▲', accent: 'orange', style: 'inset: auto 10% -0.5rem auto; animation-delay: -4s' },
+      { glyph: '◆', accent: 'green', class: 'oc-block-hero-tile--1' },
+      { glyph: '◉', accent: 'violet', class: 'oc-block-hero-tile--2' },
+      { glyph: '▲', accent: 'orange', class: 'oc-block-hero-tile--3' },
     ],
     codeDark: false,
   },
@@ -52,7 +55,7 @@ withDefaults(
       </div>
       <div class="relative p-2">
         <slot name="visual">
-          <span v-for="(tile, i) in tiles" :key="i" :class="['oc-icon-tile oc-icon-tile--float absolute', `oc-accent--${tile.accent}`]" :style="tile.style" aria-hidden="true">{{ tile.glyph }}</span>
+          <span v-for="(tile, i) in tiles" :key="i" :class="['oc-icon-tile oc-icon-tile--float', `oc-accent--${tile.accent}`, 'absolute', tile.class]" :style="tile.style" aria-hidden="true">{{ tile.glyph }}</span>
           <div :class="['oc-code-window', codeDark && 'oc-code-window--dark']">
             <div class="oc-code-window__bar"><i></i><i></i><i></i><span v-if="codeTitle" class="oc-code-window__title">{{ codeTitle }}</span></div>
             <pre class="oc-code-window__body">{{ code }}</pre>

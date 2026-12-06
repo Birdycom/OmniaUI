@@ -55,9 +55,15 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g
 const esc = (s) => s.replace(/&(?!\w+;|#\d+;)/g, "&amp;");
 const sentence = (s) => (/[.!?]$/.test(s) ? s : `${s}.`);
 
-/** The CLI name: the page name, or its numbered variants (login -> login-01 … 05), or "" when there is none. */
+/** packages/ui/names.json (scripts/build-names.mjs): the guides, and per name the React, Vue and Blade wrappers. */
+const NAMES = JSON.parse(fs.readFileSync(path.join(root, "packages/ui/names.json"), "utf8"));
+const GUIDES = new Set(NAMES.guides || []);
+const otherKind = { components: "blocks", blocks: "components" };
+
+/** The CLI name: the page name, or its numbered variants (login -> login-01 … 05), or "" when there is none. A name that
+ *  is both a component and a block (site-header, site-footer, data-table) gets --kind, else the CLI cannot choose. */
 function addName(kind, name) {
-  if (registry[kind].has(name)) return name;
+  if (registry[kind].has(name)) return registry[otherKind[kind]].has(name) ? `${name} --kind ${kind.slice(0, -1)}` : name;
   if (name === "password-reset") return "forgot-password reset-password";
   const stem = name.replace(/s$/, "");
   const variants = [...registry[kind].keys()].filter((n) => n.startsWith(`${stem}-`) && /-\d+$/.test(n)).sort();
@@ -87,6 +93,8 @@ function readPages(kind) {
       src,
       // "all": an OmniaUI Pro block, "some": a family with Pro variants (meta "pro" of the page)
       pro: meta.pro || "",
+      // "guide": an explanation page (forms, theming …): no component of its own, not counted, "Guide" in the card footer
+      guide: meta.kind === "guide" || (kind === "components" && GUIDES.has(name)),
     };
   });
 }
@@ -101,75 +109,13 @@ function thumbnail(name) {
   return `<span class="gx-shot${dark ? " gx-shot--themed" : ""}">${tag(`${name}.jpg`, "gx-light")}${dark}</span>`;
 }
 
-const tone = (t) => `--c: var(--color-${t}-60); --ci: light-dark(var(--color-${t}-60), var(--color-${t}-20))`;
+const tone = (t) => `gx-tone--${t}`;
 
-const CSS = `
-    .gx-hero { display: grid; gap: 1.25rem; }
-    .gx-stats { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; font: 500 0.8rem var(--ocd-mono); color: var(--oc-muted-foreground); }
-    .gx-stats b { font: 700 1.5rem var(--ocd-display); color: var(--oc-foreground); margin-inline-end: 0.35rem; }
-    .gx-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .gx-chip { --c: var(--color-vividblue-60); display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.75rem; border: 1px solid var(--oc-border); border-radius: 999px; color: inherit; font-size: 0.85rem; text-decoration: none; transition: border-color 0.2s; }
-    .gx-chip::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: var(--ci, var(--c)); }
-    .gx-chip:hover { border-color: var(--c); }
-    .gx-jump small { font: 500 0.7rem var(--ocd-mono); color: var(--oc-muted-foreground); }
-    /* Every card in a grid gets the height of the tallest one (grid-auto-rows: 1fr). */
-    .gx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); grid-auto-rows: 1fr; gap: 0.75rem; }
-    .gx-grid--blocks { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
-    .gx-card { --c: var(--color-vividblue-60); position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.35rem; padding: 1rem 1.1rem 0.9rem; border: 1px solid var(--oc-border); border-radius: 14px; color: inherit; text-decoration: none; overflow: hidden; transition: border-color 0.2s, translate 0.2s, box-shadow 0.2s; }
-    /* The accent edge stays on the straight part of the left side: running into the rounded corners, it cut the
-       border off there. */
-    .gx-card::before { content: ""; position: absolute; inset: 14px auto 14px 0; z-index: 1; inline-size: 3px; border-radius: 0 3px 3px 0; background: var(--c); pointer-events: none; opacity: 0; transition: opacity 0.2s; }
-    .gx-card:hover { border-color: color-mix(in oklch, var(--c) 55%, var(--oc-border)); translate: 0 -2px; box-shadow: 0 10px 30px -18px var(--c); }
-    .gx-card:hover::before { opacity: 1; }
-    .gx-card:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
-    /* Without a thumbnail (components): title row, text that takes the free room, footer at the bottom. */
-    .gx-card:not(:has(.gx-shot)) { grid-template-rows: auto 1fr auto; }
-    .gx-card b { font: 600 1.02rem var(--ocd-display); }
-    .gx-card span { font-size: 0.86rem; line-height: 1.5; color: var(--oc-muted-foreground); }
-    .gx-card span code { font-size: 0.8em; }
-    /* Footer: the add command (or Pro) left, the number of demos right, under a hairline. */
-    .gx-card small { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.5rem; margin-block-start: 0.35rem; padding-block-start: 0.6rem; border-block-start: 1px solid var(--oc-border); font: 500 0.7rem var(--ocd-mono); color: var(--oc-muted-foreground); }
-    .gx-card small em { font-style: normal; white-space: nowrap; }
-    .gx-card small i { font-style: normal; color: var(--ci, var(--c)); }
-    .gx-shot { margin: -1rem -1.1rem 0.4rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 13px 13px 0 0; border-block-end: 1px solid var(--oc-border); background: var(--oc-muted); }
-    .gx-shot--themed .gx-dark { display: none; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]):not(:has(.oc-theme-switch input[value="light"]:checked:not(.oc-theme-scope *))) .gx-shot--themed .gx-light { display: none; }
-      :root:not([data-theme="light"]):not(:has(.oc-theme-switch input[value="light"]:checked:not(.oc-theme-scope *))) .gx-shot--themed .gx-dark { display: block; }
-    }
-    :root:is([data-theme="dark"], :has(.oc-theme-switch input[value="dark"]:checked:not(.oc-theme-scope *))) .gx-shot--themed .gx-light { display: none; }
-    :root:is([data-theme="dark"], :has(.oc-theme-switch input[value="dark"]:checked:not(.oc-theme-scope *))) .gx-shot--themed .gx-dark { display: block; }
-    /* Title row: the name with the New and Pro badges after it, under the thumbnail, never over the image. */
-    .gx-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; }
-    .gx-head b { margin-inline-end: auto; }
-    .gx-new { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; font: 700 0.65rem var(--ocd-mono); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-white-50); background: linear-gradient(135deg, var(--color-green-70), var(--color-teal-70)); }
-    /* New in this release: a green edge and a soft green wash, so they stand out in the grid. */
-    .gx-card:has(.gx-new) {
-      border-color: color-mix(in oklch, var(--color-green-60) 55%, var(--oc-border));
-      background: linear-gradient(160deg, oklch(from var(--color-green-60) l c h / 0.1), transparent 55%);
-      box-shadow: 0 0 0 1px oklch(from var(--color-green-60) l c h / 0.18), 0 14px 30px -20px oklch(from var(--color-green-70) l c h / 0.7);
-    }
-    .gx-card:has(.gx-new)::before { background: linear-gradient(var(--color-green-60), var(--color-teal-60)); opacity: 1; }
-    .gx-shot img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; object-position: center; transition: scale 0.4s; }
-    .gx-card:hover .gx-shot img { scale: 1.03; }
-    .gx-new--updated { color: light-dark(var(--color-teal-80), var(--color-teal-10)); background: oklch(from var(--color-teal-60) l c h / 0.16); }
-    .gx-pro { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; font: 700 0.65rem var(--ocd-mono); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-primary-foreground); background: var(--ocd-accent); }
-    /* What is new (#whats-new): the same panel as the one on the docs home of omniacss.eu. */
-    .dx-new { display: grid; gap: 1rem; margin-block: 0.5rem; padding: 1.1rem 1.25rem; border: 1px solid color-mix(in oklch, var(--color-green-60) 45%, var(--oc-border)); border-radius: 14px; background: linear-gradient(160deg, oklch(from var(--color-green-60) l c h / 0.1), transparent 60%); }
-    .dx-new-head { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.35rem 0.75rem; }
-    .dx-new-head h2 { margin: 0; font: 600 1.15rem var(--ocd-display); }
-    .dx-new-head p { grid-column: 1 / -1; margin: 0; font-size: 0.875rem; color: var(--oc-muted-foreground); }
-    .dx-new-badge { padding: 0.15rem 0.5rem; border-radius: 999px; font: 700 0.65rem var(--ocd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-white-50); background: linear-gradient(135deg, var(--color-green-70), var(--color-teal-70)); }
-    .dx-new-group h3 { margin: 0 0 0.5rem; font: 600 0.72rem var(--ocd-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--oc-muted-foreground); }
-    .dx-new-group h3 small { font-weight: 500; }
-    .dx-new-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .dx-new-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.7rem; border: 1px solid var(--oc-border); border-radius: 999px; background: var(--oc-card); color: inherit; font-size: 0.85rem; text-decoration: none; transition: border-color 0.2s; }
-    .dx-new-chip:hover { border-color: var(--color-green-60); }
-    .dx-new-chip:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
-    .dx-new-chip em { padding: 0.05rem 0.35rem; border-radius: 999px; font: 700 0.58rem var(--ocd-mono); font-style: normal; text-transform: uppercase; color: var(--oc-primary-foreground); background: var(--ocd-accent); }
-    @media (prefers-reduced-motion: reduce) { .gx-card, .gx-card::before, .gx-shot img, .gx-chip, .dx-new-chip { transition: none; } }`;
+// The card CSS of the galleries (and the starter kits page) lives in public/css/oc-docs-shell.css ("Gallery cards").
 
-const dateText = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+// "2026-12-04" -> "4 December 2026": a fixed English format, the same on every machine (no locale data needed).
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const dateText = (iso) => { const [y, m, d] = String(iso).split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 
 /** The "What is new" panel of one gallery: the new pages, then the updated ones, all as chips (Pro ones marked). */
 function freshPanel(kind, pages, newest) {
@@ -246,7 +192,9 @@ for (const [kind, k] of Object.entries(KINDS)) {
   // Free and Pro: blocks from the two manifests (a card can hold several numbered blocks); free components per page
   // (every page that is not Pro only), Pro components from the Pro manifest (a page can hold a free and a Pro one).
   const proPages = pages.filter((p) => p.pro === "all").length;
-  const free = pages.length - proPages;
+  // Only real components count: guides (explanation pages) are cards in the gallery, not components.
+  const guidePages = pages.filter((p) => p.guide).length;
+  const free = pages.length - proPages - guidePages;
   if (kind === "components") checkProPages(pages);
   const pro = proComponentCount;
   const counts = kind === "blocks"
@@ -262,15 +210,18 @@ for (const [kind, k] of Object.entries(KINDS)) {
   const card = (p, t) => {
     const state = freshness(p.src, newest);
     const fresh = state === "new" ? `<em class="gx-new">New</em>` : state === "updated" ? `<em class="gx-new gx-new--updated">Updated</em>` : "";
-    const cli = p.pro === "all" ? "" : addName(kind, p.name);
+    const cli = p.pro === "all" || p.guide ? "" : addName(kind, p.name);
     const badge = p.pro ? `<em class="gx-pro">${proLabel(p.pro)}</em>` : "";
-    return `<a class="gx-card" href="${kind}/${p.name}.html" style="${tone(t)}">${kind === "blocks" ? thumbnail(p.name) : ""}<div class="gx-head"><b>${esc(p.title)}</b>${fresh}${badge}</div><span>${p.desc}</span><small><i>${cli ? `omniaui add ${cli}` : p.pro === "all" ? "OmniaUI Pro" : ""}</i>${p.demos ? `<em>${p.demos} ${p.demos === 1 ? "demo" : "demos"}</em>` : ""}</small></a>`;
+    const footer = cli ? `omniaui add ${cli}` : p.pro === "all" ? "OmniaUI Pro" : p.guide ? "Guide" : "";
+    // Every card says how to get it: a command that works in every flavour, OmniaUI Pro, or Guide. Never an empty footer.
+    if (!footer) throw new Error(`[galleries] ${kind}/${p.name}.html: no "omniaui add" name (no snippet in packages/${kind === "blocks" ? "blocks/blocks" : "ui/snippets"}), not Pro and not a guide (meta "kind": "guide")`);
+    return `<a class="gx-card ${tone(t)}" href="${kind}/${p.name}.html">${kind === "blocks" ? thumbnail(p.name) : ""}<div class="gx-head"><b>${esc(p.title)}</b>${fresh}${badge}</div><span>${p.desc}</span><small><i>${footer}</i>${p.demos ? `<em>${p.demos} ${p.demos === 1 ? "demo" : "demos"}</em>` : ""}</small></a>`;
   };
   const single = kind === "blocks" ? "block" : "component";
   const body = `<section class="oc-hero gx-hero" id="overview" data-oc-no-compat>
         ${k.hero}
-        <ul class="gx-stats"><li><b>${counts.total}</b>${kind}</li><li><b>${counts.free}</b>free</li><li><b>${counts.pro}</b>Pro</li>${freshCount ? `<li><b>${freshCount}</b>new in v${newest}</li>` : ""}${updatedCount ? `<li><b>${updatedCount}</b>updated in v${newest}</li>` : ""}<li><b>${groups.length}</b>categories</li><li><b>5</b>flavours: HTML, React, Vue, Blade, Livewire</li></ul>
-        <nav class="gx-jump" aria-label="Categories">${groups.map((g) => `<a class="gx-chip" href="#${slug(g.title)}" style="${tone(g.tone)}">${esc(g.title)} <small>${g.items.length}</small></a>`).join("")}</nav>${freshPanel(kind, pages, newest)}
+        <ul class="gx-stats"><li><b>${counts.total}</b>${kind}</li><li><b>${counts.free}</b>free</li><li><b>${counts.pro}</b>Pro</li>${freshCount ? `<li><b>${freshCount}</b>new in v${newest}</li>` : ""}${updatedCount ? `<li><b>${updatedCount}</b>updated in v${newest}</li>` : ""}<li><b>${groups.length}</b>categories</li><li><b>4</b>flavours: HTML, React, Vue, Blade (Livewire uses Blade)</li>${guidePages ? `<li><b>${guidePages}</b>guides</li>` : ""}</ul>
+        <nav class="gx-jump" aria-label="Categories">${groups.map((g) => `<a class="gx-chip ${tone(g.tone)}" href="#${slug(g.title)}">${esc(g.title)} <small>${g.items.length}</small></a>`).join("")}</nav>${freshPanel(kind, pages, newest)}
       </section>
 
       <section class="oc-docs-section" id="install">
@@ -295,7 +246,7 @@ ${k.tail}`;
   const total = `${counts.total} ${kind} (${counts.free} free, ${counts.pro} Pro)`;
   // 120-155 characters (search result snippet): the counts plus what every page in the gallery offers.
   const description = `${total} for OmniaCSS in ${groups.length} categories, as HTML, React, Vue, Blade and Livewire, each with a live demo and copy-ready code.`;
-  const meta = { title: `OmniaUI - ${kind === "blocks" ? "Blocks" : "Components"}`, description, layout: "sidebar", shell: "ui", shellClass: "ocd-shell", bodyClass: "", head: [`<style>${CSS}\n  </style>`] };
+  const meta = { title: `OmniaUI - ${kind === "blocks" ? "Blocks" : "Components"}`, description, layout: "sidebar", shell: "ui", shellClass: "ocd-shell", bodyClass: "", head: [] };
   fs.writeFileSync(path.join(contentDir, `${kind}.html`), `<!--oc-page ${JSON.stringify(meta)}-->\n<!-- Generated by scripts/build-galleries.mjs from the meta lines of ui/${kind}/*.html. Do not edit by hand. -->\n${body}`);
   const missing = pages.filter((p) => !p.desc).map((p) => p.name);
   console.log(`[galleries] apps/site/src/content/ui/${kind}.html: ${pages.length} cards in ${groups.length} group(s)${missing.length ? ` (no description: ${missing.join(", ")})` : ""}`);

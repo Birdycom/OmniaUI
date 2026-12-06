@@ -15,7 +15,6 @@ export const BlockForgotPassword = forwardRef<HTMLDivElement, BlockForgotPasswor
         title: "Forgot your password?",
         text: "Enter your e-mail and we will send you a reset link",
         submitLabel: "Send reset link",
-        footer: <a href="#">Back to sign in</a>,
       }}
       {...props}
     />

@@ -9,7 +9,7 @@
         @if (! empty($item['sep']))
         <span class="oc-glass-bar__sep" aria-hidden="true"></span>
         @else
-        <a class="oc-glass-bar__item" href="{{ $item['href'] ?? '#' }}" @if(! empty($item['current'])) aria-current="page" @endif @if($icons) aria-label="{{ $item['label'] }}" @endif>@if (! empty($item['icon']))<x-oc::webicon :name="$item['icon']" bare fallback="iconify" />@endif @unless($icons)<span>{{ $item['label'] }}</span>@endunless</a>
+        <a class="oc-glass-bar__item" href="{{ \Omniacss\Laravel\Href::safe($item['href'] ?? null) ?? '#' }}" @if(! empty($item['current'])) aria-current="page" @endif @if($icons) aria-label="{{ $item['label'] }}" @endif>@if (! empty($item['icon']))<x-oc::webicon :name="$item['icon']" bare fallback="iconify" />@endif @unless($icons)<span>{{ $item['label'] }}</span>@endunless</a>
         @endif
     @empty
         {{ $slot }}

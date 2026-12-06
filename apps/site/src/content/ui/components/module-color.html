@@ -1,4 +1,4 @@
-<!--oc-page {"title": "OmniaUI - Module colour", "category": "App UX", "since": "0.17.0", "description": "Give a part of an app its own accent: data-module with ten colour names or your own --oc-module, followed by buttons, tabs, badges and fields.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": []}-->
+<!--oc-page {"title": "OmniaUI - Module colour", "category": "App UX", "kind": "guide", "since": "0.17.0", "description": "Give a part of an app its own accent: data-module with ten colour names or your own --oc-module, followed by buttons, tabs, badges and fields.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": []}-->
 <section class="oc-hero" id="overview">
         <h1 class="oc-hero-title">Module colour</h1>
         <p class="oc-hero-text">Give each part of an app its own accent with one attribute: <code>data-module="green"</code> on a wrapper, or the <code>module</code> prop on a component. Buttons, tabs, fields, launcher cards, form sections, the module header and the sidebar follow; without it everything stays in the primary colour. <a href="../components.html">All components</a>.</p>
@@ -13,8 +13,8 @@
           <h3 class="oc-section-content__title" id="scope">One attribute for a whole module <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">Put <code>data-module="green"</code> on the element around a module (the page, a panel, the app shell). Inside it the primary button, the link button, the active tab and the focus ring of every field take the module colour; the other button variants keep their own look. A badge only follows when you ask: <code>variant="module"</code> is a soft tint, a badge with its own <code>module</code> is solid. Click in the field to see the ring.</p>
           <oc-demo title="Module colour - scope">
-<div data-module="green" style="display:grid;gap:1rem;inline-size:100%">
-  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+<div data-module="green" class="gap-1 grid inline-size-full">
+  <div class="gap-0.5 flex flex-wrap align-items-center">
     <button class="oc-btn" type="button">New invoice</button>
     <button class="oc-btn oc-btn--outline" type="button">Export</button>
     <button class="oc-btn oc-btn--link" type="button">Settings</button>
@@ -31,21 +31,22 @@
     <div class="oc-tab-panel">Quotes waiting for an answer.</div>
     <div class="oc-tab-panel">Payments received this month.</div>
   </div>
-  <div class="oc-field" style="max-inline-size:20rem">
+  <div class="oc-field max-inline-size-xs">
     <label class="oc-field-label" for="oc-module-customer">Customer</label>
     <input class="oc-input" id="oc-module-customer" value="Customer 1">
   </div>
 </div>
-<oc-code lang="html">&lt;div data-module="green"&gt;
-  &lt;button class="oc-btn" type="button"&gt;New invoice&lt;/button&gt;
-  &lt;button class="oc-btn oc-btn--outline" type="button"&gt;Export&lt;/button&gt;
-  &lt;button class="oc-btn oc-btn--link" type="button"&gt;Settings&lt;/button&gt;
-  &lt;span class="oc-badge oc-badge--module"&gt;Sales&lt;/span&gt;
-  &lt;span class="oc-badge" data-module="green"&gt;12 open&lt;/span&gt;
-
+<oc-code lang="html">&lt;div data-module="green" class="gap-1 grid inline-size-full"&gt;
+  &lt;div class="gap-0.5 flex flex-wrap align-items-center"&gt;
+    &lt;button class="oc-btn" type="button"&gt;New invoice&lt;/button&gt;
+    &lt;button class="oc-btn oc-btn--outline" type="button"&gt;Export&lt;/button&gt;
+    &lt;button class="oc-btn oc-btn--link" type="button"&gt;Settings&lt;/button&gt;
+    &lt;span class="oc-badge oc-badge--module"&gt;Sales&lt;/span&gt;
+    &lt;span class="oc-badge" data-module="green"&gt;12 open&lt;/span&gt;
+  &lt;/div&gt;
   &lt;div class="oc-tabset"&gt;
     &lt;div class="oc-tab-list" role="tablist"&gt;
-      &lt;label class="oc-tab-trigger"&gt;&lt;input type="radio" name="oc-module-tabs" checked&gt; Invoices&lt;/label&gt;
+      &lt;label class="oc-tab-trigger"&gt;&lt;input type="radio" name="oc-module-tabs" checked=""&gt; Invoices&lt;/label&gt;
       &lt;label class="oc-tab-trigger"&gt;&lt;input type="radio" name="oc-module-tabs"&gt; Quotes&lt;/label&gt;
       &lt;label class="oc-tab-trigger"&gt;&lt;input type="radio" name="oc-module-tabs"&gt; Payments&lt;/label&gt;
     &lt;/div&gt;
@@ -53,10 +54,9 @@
     &lt;div class="oc-tab-panel"&gt;Quotes waiting for an answer.&lt;/div&gt;
     &lt;div class="oc-tab-panel"&gt;Payments received this month.&lt;/div&gt;
   &lt;/div&gt;
-
-  &lt;div class="oc-field"&gt;
-    &lt;label class="oc-field-label" for="customer"&gt;Customer&lt;/label&gt;
-    &lt;input class="oc-input" id="customer" value="Customer 1"&gt;
+  &lt;div class="oc-field max-inline-size-xs"&gt;
+    &lt;label class="oc-field-label" for="oc-module-customer"&gt;Customer&lt;/label&gt;
+    &lt;input class="oc-input" id="oc-module-customer" value="Customer 1"&gt;
   &lt;/div&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="tsx">import { Badge, Button, FormField, Input, Tabs } from "@birdycom/omniaui-react";
@@ -157,8 +157,16 @@ class SalesToolbar extends Component
 &lt;div&gt;
     &lt;div data-module="green"&gt;
         &lt;x-oc::button wire:click="newInvoice"&gt;New invoice&lt;/x-oc::button&gt;
+        &lt;x-oc::button variant="outline"&gt;Export&lt;/x-oc::button&gt;
+        &lt;x-oc::button variant="link" href="/settings"&gt;Settings&lt;/x-oc::button&gt;
         &lt;x-oc::badge variant="module"&gt;Sales&lt;/x-oc::badge&gt;
-        &lt;x-oc::badge module="green"&gt;{{ $open }} open&lt;/x-oc::badge&gt;
+        &lt;x-oc::badge module="green"&gt;12 open&lt;/x-oc::badge&gt;
+
+        &lt;x-oc::tabs name="oc-module-tabs" :tabs="['Invoices', 'Quotes', 'Payments']"&gt;
+            &lt;x-oc::tabs.panel&gt;Invoices of Company 1.&lt;/x-oc::tabs.panel&gt;
+            &lt;x-oc::tabs.panel&gt;Quotes waiting for an answer.&lt;/x-oc::tabs.panel&gt;
+            &lt;x-oc::tabs.panel&gt;Payments received this month.&lt;/x-oc::tabs.panel&gt;
+        &lt;/x-oc::tabs&gt;
 
         &lt;x-oc::form-field label="Customer" for="customer"&gt;
             &lt;x-oc::input id="customer" wire:model.blur="customer" /&gt;
@@ -170,66 +178,110 @@ class SalesToolbar extends Component
           <h3 class="oc-section-content__title mt-2" id="colours">The ten colours <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">Generic colour names, each a <code>light-dark()</code> pair from the OmniaCSS palette: a dark tone with white text in light mode, a light tone with dark text in dark mode. Every pair reaches 4.5:1 for the text on the button and for module text on the page, so a badge or a link in the module colour stays readable. Switch the theme to compare.</p>
           <oc-demo title="Module colour - ten colours">
-<div style="display:grid;inline-size:100%;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:0.75rem;align-items:stretch">
-  <div data-module="blue" style="display:grid;gap:0.5rem;align-content:start;padding:0.75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);background:var(--oc-card)">
+<div class="gap-0.7 grid inline-size-full align-items-stretch grid-cols-fill-30">
+  <div data-module="blue" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
     <code>blue</code>
     <button class="oc-btn oc-btn--sm" type="button">Save</button>
-    <span class="oc-badge oc-badge--module" style="justify-self:start">Module</span>
+    <span class="oc-badge oc-badge--module justify-self-start">Module</span>
   </div>
-  <div data-module="green" style="display:grid;gap:0.5rem;align-content:start;padding:0.75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);background:var(--oc-card)">
+  <div data-module="green" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
     <code>green</code>
     <button class="oc-btn oc-btn--sm" type="button">Save</button>
-    <span class="oc-badge oc-badge--module" style="justify-self:start">Module</span>
+    <span class="oc-badge oc-badge--module justify-self-start">Module</span>
   </div>
-  <div data-module="purple" style="display:grid;gap:0.5rem;align-content:start;padding:0.75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);background:var(--oc-card)">
+  <div data-module="purple" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
     <code>purple</code>
     <button class="oc-btn oc-btn--sm" type="button">Save</button>
-    <span class="oc-badge oc-badge--module" style="justify-self:start">Module</span>
+    <span class="oc-badge oc-badge--module justify-self-start">Module</span>
   </div>
-  <div data-module="gold" style="display:grid;gap:0.5rem;align-content:start;padding:0.75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);background:var(--oc-card)">
+  <div data-module="gold" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
     <code>gold</code>
     <button class="oc-btn oc-btn--sm" type="button">Save</button>
-    <span class="oc-badge oc-badge--module" style="justify-self:start">Module</span>
+    <span class="oc-badge oc-badge--module justify-self-start">Module</span>
   </div>
-  <div data-module="cyan" style="display:grid;gap:0.5rem;align-content:start;padding:0.75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);background:var(--oc-card)">
+  <div data-module="cyan" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
     <code>cyan</code>
     <button class="oc-btn oc-btn--sm" type="button">Save</button>
-    <span class="oc-badge oc-badge--module" style="justify-self:start">Module</span>
+    <span class="oc-badge oc-badge--module justify-self-start">Module</span>
   </div>
-  <div data-module="pink" style="display:grid;gap:0.5rem;align-content:start;padding:0.75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);background:var(--oc-card)">
+  <div data-module="pink" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
     <code>pink</code>
     <button class="oc-btn oc-btn--sm" type="button">Save</button>
-    <span class="oc-badge oc-badge--module" style="justify-self:start">Module</span>
+    <span class="oc-badge oc-badge--module justify-self-start">Module</span>
   </div>
-  <div data-module="red" style="display:grid;gap:0.5rem;align-content:start;padding:0.75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);background:var(--oc-card)">
+  <div data-module="red" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
     <code>red</code>
     <button class="oc-btn oc-btn--sm" type="button">Save</button>
-    <span class="oc-badge oc-badge--module" style="justify-self:start">Module</span>
+    <span class="oc-badge oc-badge--module justify-self-start">Module</span>
   </div>
-  <div data-module="orange" style="display:grid;gap:0.5rem;align-content:start;padding:0.75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);background:var(--oc-card)">
+  <div data-module="orange" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
     <code>orange</code>
     <button class="oc-btn oc-btn--sm" type="button">Save</button>
-    <span class="oc-badge oc-badge--module" style="justify-self:start">Module</span>
+    <span class="oc-badge oc-badge--module justify-self-start">Module</span>
   </div>
-  <div data-module="teal" style="display:grid;gap:0.5rem;align-content:start;padding:0.75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);background:var(--oc-card)">
+  <div data-module="teal" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
     <code>teal</code>
     <button class="oc-btn oc-btn--sm" type="button">Save</button>
-    <span class="oc-badge oc-badge--module" style="justify-self:start">Module</span>
+    <span class="oc-badge oc-badge--module justify-self-start">Module</span>
   </div>
-  <div data-module="slate" style="display:grid;gap:0.5rem;align-content:start;padding:0.75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);background:var(--oc-card)">
+  <div data-module="slate" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
     <code>slate</code>
     <button class="oc-btn oc-btn--sm" type="button">Save</button>
-    <span class="oc-badge oc-badge--module" style="justify-self:start">Module</span>
+    <span class="oc-badge oc-badge--module justify-self-start">Module</span>
   </div>
 </div>
 <oc-code lang="html">&lt;!-- blue, green, purple, gold, cyan, pink, red, orange, teal, slate --&gt;
-&lt;div data-module="blue"&gt;
-  &lt;button class="oc-btn oc-btn--sm" type="button"&gt;Save&lt;/button&gt;
-  &lt;span class="oc-badge oc-badge--module"&gt;Module&lt;/span&gt;
-&lt;/div&gt;
-&lt;div data-module="gold"&gt;
-  &lt;button class="oc-btn oc-btn--sm" type="button"&gt;Save&lt;/button&gt;
-  &lt;span class="oc-badge oc-badge--module"&gt;Module&lt;/span&gt;
+&lt;div class="gap-0.7 grid inline-size-full align-items-stretch grid-cols-fill-30"&gt;
+  &lt;div data-module="blue" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card"&gt;
+    &lt;code&gt;blue&lt;/code&gt;
+    &lt;button class="oc-btn oc-btn--sm" type="button"&gt;Save&lt;/button&gt;
+    &lt;span class="oc-badge oc-badge--module justify-self-start"&gt;Module&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div data-module="green" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card"&gt;
+    &lt;code&gt;green&lt;/code&gt;
+    &lt;button class="oc-btn oc-btn--sm" type="button"&gt;Save&lt;/button&gt;
+    &lt;span class="oc-badge oc-badge--module justify-self-start"&gt;Module&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div data-module="purple" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card"&gt;
+    &lt;code&gt;purple&lt;/code&gt;
+    &lt;button class="oc-btn oc-btn--sm" type="button"&gt;Save&lt;/button&gt;
+    &lt;span class="oc-badge oc-badge--module justify-self-start"&gt;Module&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div data-module="gold" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card"&gt;
+    &lt;code&gt;gold&lt;/code&gt;
+    &lt;button class="oc-btn oc-btn--sm" type="button"&gt;Save&lt;/button&gt;
+    &lt;span class="oc-badge oc-badge--module justify-self-start"&gt;Module&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div data-module="cyan" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card"&gt;
+    &lt;code&gt;cyan&lt;/code&gt;
+    &lt;button class="oc-btn oc-btn--sm" type="button"&gt;Save&lt;/button&gt;
+    &lt;span class="oc-badge oc-badge--module justify-self-start"&gt;Module&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div data-module="pink" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card"&gt;
+    &lt;code&gt;pink&lt;/code&gt;
+    &lt;button class="oc-btn oc-btn--sm" type="button"&gt;Save&lt;/button&gt;
+    &lt;span class="oc-badge oc-badge--module justify-self-start"&gt;Module&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div data-module="red" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card"&gt;
+    &lt;code&gt;red&lt;/code&gt;
+    &lt;button class="oc-btn oc-btn--sm" type="button"&gt;Save&lt;/button&gt;
+    &lt;span class="oc-badge oc-badge--module justify-self-start"&gt;Module&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div data-module="orange" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card"&gt;
+    &lt;code&gt;orange&lt;/code&gt;
+    &lt;button class="oc-btn oc-btn--sm" type="button"&gt;Save&lt;/button&gt;
+    &lt;span class="oc-badge oc-badge--module justify-self-start"&gt;Module&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div data-module="teal" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card"&gt;
+    &lt;code&gt;teal&lt;/code&gt;
+    &lt;button class="oc-btn oc-btn--sm" type="button"&gt;Save&lt;/button&gt;
+    &lt;span class="oc-badge oc-badge--module justify-self-start"&gt;Module&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div data-module="slate" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card"&gt;
+    &lt;code&gt;slate&lt;/code&gt;
+    &lt;button class="oc-btn oc-btn--sm" type="button"&gt;Save&lt;/button&gt;
+    &lt;span class="oc-badge oc-badge--module justify-self-start"&gt;Module&lt;/span&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</oc-code>
 <oc-code lang="tsx">import { Badge, Button } from "@birdycom/omniaui-react";
 
@@ -278,36 +330,42 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
-class ModuleSwatch extends Component
+class ModuleSwatches extends Component
 {
-    public string $module = 'blue';
+    /** @var list&lt;string&gt; */
+    public array $modules = ['blue', 'green', 'purple', 'gold', 'cyan', 'pink', 'red', 'orange', 'teal', 'slate'];
 
-    public function save(): void
+    public string $saved = '';
+
+    public function save(string $module): void
     {
-        // ...
+        $this-&gt;saved = $module;
     }
 
     public function render()
     {
-        return view('livewire.module-swatch');
+        return view('livewire.module-swatches');
     }
 }
 
-{{-- resources/views/livewire/module-swatch.blade.php --}}
-&lt;div&gt;
-    &lt;div data-module="{{ $module }}"&gt;
-        &lt;x-oc::button size="sm" wire:click="save"&gt;Save&lt;/x-oc::button&gt;
-        &lt;x-oc::badge variant="module"&gt;{{ ucfirst($module) }}&lt;/x-oc::badge&gt;
-    &lt;/div&gt;
+{{-- resources/views/livewire/module-swatches.blade.php --}}
+&lt;div class="grid gap-3"&gt;
+    @foreach ($modules as $name)
+        &lt;div data-module="{{ $name }}" wire:key="module-{{ $name }}"&gt;
+            &lt;code&gt;{{ $name }}&lt;/code&gt;
+            &lt;x-oc::button size="sm" wire:click="save('{{ $name }}')"&gt;Save&lt;/x-oc::button&gt;
+            &lt;x-oc::badge variant="module"&gt;Module&lt;/x-oc::badge&gt;
+        &lt;/div&gt;
+    @endforeach
 &lt;/div&gt;</oc-code>
           </oc-demo>
 
           <h3 class="oc-section-content__title mt-2" id="own">Your own colour <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">A name that is not in the list sets no colour, so you choose it: set <code>--oc-module</code> on the same element (a <code>light-dark()</code> pair: dark in light mode, light in dark mode). <code>--oc-module-soft</code> is mixed from it; set <code>--oc-module-fg</code> too when white (light mode) and near-black (dark mode) do not fit your colour.</p>
           <oc-demo title="Module colour - your own colour">
-<div data-module="brand" style="--oc-module: light-dark(var(--color-violet-95), var(--color-violet-50));display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;align-items:stretch">
-  <div style="display:grid;gap:0.75rem;align-content:start">
-    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+<div data-module="brand" class="gap-1 grid inline-size-full align-items-stretch grid-cols-fit-60" style="--oc-module: light-dark(var(--color-violet-95), var(--color-violet-50))">
+  <div class="gap-0.7 grid align-start">
+    <div class="gap-0.5 flex flex-wrap align-items-center">
       <button class="oc-btn" type="button">New project</button>
       <span class="oc-badge oc-badge--module">Projects</span>
     </div>
@@ -322,15 +380,21 @@ class ModuleSwatch extends Component
     <p class="oc-launcher-description">Plans, hours and files per customer.</p>
   </a>
 </div>
-<oc-code lang="html">&lt;div data-module="brand" style="--oc-module: light-dark(var(--color-violet-95), var(--color-violet-50))"&gt;
-  &lt;button class="oc-btn" type="button"&gt;New project&lt;/button&gt;
-  &lt;span class="oc-badge oc-badge--module"&gt;Projects&lt;/span&gt;
-  &lt;div class="oc-field"&gt;
-    &lt;label class="oc-field-label" for="project"&gt;Project&lt;/label&gt;
-    &lt;input class="oc-input" id="project" value="Project 1"&gt;
+<oc-code lang="html">&lt;div data-module="brand" class="gap-1 grid inline-size-full align-items-stretch grid-cols-fit-60" style="--oc-module: light-dark(var(--color-violet-95), var(--color-violet-50))"&gt;
+  &lt;div class="gap-0.7 grid align-start"&gt;
+    &lt;div class="gap-0.5 flex flex-wrap align-items-center"&gt;
+      &lt;button class="oc-btn" type="button"&gt;New project&lt;/button&gt;
+      &lt;span class="oc-badge oc-badge--module"&gt;Projects&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="oc-field"&gt;
+      &lt;label class="oc-field-label" for="oc-module-project"&gt;Project&lt;/label&gt;
+      &lt;input class="oc-input" id="oc-module-project" value="Project 1"&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
-  &lt;a class="oc-launcher" href="/projects" aria-current="true"&gt;
-    &lt;span class="oc-launcher-icon" aria-hidden="true"&gt;&lt;svg data-icon="mdi:account-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M12 4a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1"/&gt;&lt;/svg&gt;&lt;/span&gt;
+  &lt;a class="oc-launcher" href="#own" aria-current="true"&gt;
+    &lt;span class="oc-launcher-icon" aria-hidden="true"&gt;
+      &lt;svg data-icon="mdi:account-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M12 4a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1"&gt;&lt;/path&gt;&lt;/svg&gt;
+    &lt;/span&gt;
     &lt;h3 class="oc-launcher-title"&gt;Projects&lt;/h3&gt;
     &lt;p class="oc-launcher-description"&gt;Plans, hours and files per customer.&lt;/p&gt;
   &lt;/a&gt;
@@ -338,11 +402,9 @@ class ModuleSwatch extends Component
 <oc-code lang="tsx">import type { CSSProperties } from "react";
 import { Badge, Button, FormField, Input, LauncherCard, Webicon } from "@birdycom/omniaui-react";
 
-const brand = { "--oc-module": "light-dark(var(--color-violet-95), var(--color-violet-50))" } as CSSProperties;
-
 export function Example() {
   return (
-    &lt;div data-module="brand" style={brand}&gt;
+    &lt;div data-module="brand" style={{ "--oc-module": "light-dark(var(--color-violet-95), var(--color-violet-50))" } as CSSProperties}&gt;
       &lt;Button&gt;New project&lt;/Button&gt;
       &lt;Badge variant="module"&gt;Projects&lt;/Badge&gt;
       &lt;FormField label="Project"&gt;
@@ -414,6 +476,12 @@ class ProjectsToolbar extends Component
     &lt;div data-module="brand" style="--oc-module: {{ $color }}"&gt;
         &lt;x-oc::button wire:click="create"&gt;New project&lt;/x-oc::button&gt;
         &lt;x-oc::badge variant="module"&gt;Projects&lt;/x-oc::badge&gt;
+        &lt;x-oc::form-field label="Project" for="project"&gt;
+            &lt;x-oc::input id="project" name="project" value="Project 1" /&gt;
+        &lt;/x-oc::form-field&gt;
+        &lt;x-oc::launcher-card href="/projects" active title="Projects" description="Plans, hours and files per customer."&gt;
+            &lt;x-slot:icon&gt;&lt;x-oc::webicon name="mdi:account-outline" /&gt;&lt;/x-slot:icon&gt;
+        &lt;/x-oc::launcher-card&gt;
     &lt;/div&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>

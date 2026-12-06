@@ -1,7 +1,7 @@
 // File: packages/react/src/components/LinkRow.tsx | Map: types -> LinkRow (ul.oc-link-row -> li > a per link, or children)
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface LinkRowLink {
   href: string;
@@ -27,7 +27,7 @@ export const LinkRow = forwardRef<HTMLUListElement, LinkRowProps>(function LinkR
   return (
     <ul ref={ref} className={classes} {...rest}>
       {links
-        ? links.map((l, i) => <li key={i}><a href={l.href} rel={external(l.href) ? "noopener" : undefined}>{l.label}</a></li>)
+        ? links.map((l, i) => <li key={i}><a href={safeHref(l.href)} rel={external(l.href) ? "noopener" : undefined}>{l.label}</a></li>)
         : children}
     </ul>
   );

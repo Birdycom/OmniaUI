@@ -8,7 +8,7 @@
 @props(['href' => '#', 'current' => false, 'disabled' => false, 'badge' => null, 'tooltip' => null, 'active' => false])
 @if ($variant === 'docs')
 <li>
-    <a {{ $attributes->class(['oc-sidebar-menu-button', 'is-active' => $active])->merge(array_filter(['href' => $disabled ? null : $href])) }} @if ($current) aria-current="page" @endif @if ($disabled) aria-disabled="true" @endif>{!! trim((string) $slot) !!}</a>
+    <a {{ $attributes->class(['oc-sidebar-menu-button', 'is-active' => $active])->merge(array_filter(['href' => $disabled ? null : \Omniacss\Laravel\Href::safe($href)])) }} @if ($current) aria-current="page" @endif @if ($disabled) aria-disabled="true" @endif>{!! trim((string) $slot) !!}</a>
     @if (isset($sub) && trim((string) $sub) !== '')
         <ul class="oc-sidebar-menu-sub">{{ $sub }}</ul>
     @endif
@@ -22,7 +22,7 @@
             <ul class="oc-sidebar-menu-sub">{{ $sub }}</ul>
         </details>
     @else
-        <a {{ $attributes->class(['oc-sidebar-menu-button', 'is-active' => $active, 'oc-tooltip oc-tooltip--right' => $tip])->merge(array_filter(['href' => $disabled ? null : $href, 'data-tooltip' => $tip])) }} @if ($current) aria-current="page" @endif @if ($disabled) aria-disabled="true" @endif>
+        <a {{ $attributes->class(['oc-sidebar-menu-button', 'is-active' => $active, 'oc-tooltip oc-tooltip--right' => $tip])->merge(array_filter(['href' => $disabled ? null : \Omniacss\Laravel\Href::safe($href), 'data-tooltip' => $tip])) }} @if ($current) aria-current="page" @endif @if ($disabled) aria-disabled="true" @endif>
             @if (isset($icon)){{ $icon }}@endif
             <span class="oc-sidebar-menu-label">{{ $slot }}</span>
             @if ($badge !== null)

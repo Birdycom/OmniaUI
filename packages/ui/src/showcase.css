@@ -142,9 +142,11 @@
   text-wrap: balance;
 }
 /* A long word (a German or Dutch compound) breaks instead of running off a phone screen. Hyphens need a lang
-   attribute on the page; only words of 10+ letters get a hyphen, so a short title never gets a stray dash. */
+   attribute on the page; only words of 10+ letters get a hyphen, so a short title never gets a stray dash.
+   0.18.0: anywhere instead of break-word, so the title also breaks as a grid or flex item (break-word does not lower
+   the min-content width, and the item then pushed the page wider than the screen). */
 :is(.oc-display, .oc-display--page) {
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   hyphens: auto;
   hyphenate-limit-chars: 10 4 4;
 }
@@ -158,6 +160,8 @@
 .oc-split { display: grid; grid-template-columns: var(--oc-split-cols, repeat(auto-fit, minmax(min(100%, 24rem), 1fr))); gap: var(--oc-split-gap, 3rem); align-items: center; }
 /* Ratio presets (one column up to 960px): --lead makes the text column wider, --media the image column.
    Your own ratio: set --oc-split-cols in a class (and to 1fr in a media query for small screens). */
+/* Timelines (and a split with the align-items-start utility) start at the top, so lists side by side share their first line. */
+.oc-split:has(> .oc-timeline), .oc-split.align-items-start { align-items: start; }
 .oc-split--lead { --oc-split-cols: 1.25fr 1fr; }
 .oc-split--media { --oc-split-cols: 1fr 1.15fr; }
 .oc-split__media { display: grid; place-items: center; container-type: inline-size; }
@@ -271,7 +275,83 @@
 .oc-card-grid--wide { --oc-card-min: 32rem; --oc-card-gap: 1.5rem; }
 /* --fit: the cards stretch over the full width when there are fewer than fit in a row (auto-fit instead of auto-fill). */
 .oc-card-grid--fit { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--oc-card-min, 17rem)), 1fr)); }
+/* 0.18.0: narrowest card (--min-12 … --min-20, rem; the default is 17rem) and the gap (--gap-0.5 / 0.75 / 1, rem;
+   the default is 1.25rem) as classes, so a grid needs no style attribute. */
+.oc-card-grid--min-12 { --oc-card-min: 12rem; }
+.oc-card-grid--min-13 { --oc-card-min: 13rem; }
+.oc-card-grid--min-14 { --oc-card-min: 14rem; }
+.oc-card-grid--min-15 { --oc-card-min: 15rem; }
+.oc-card-grid--min-16 { --oc-card-min: 16rem; }
+.oc-card-grid--min-18 { --oc-card-min: 18rem; }
+.oc-card-grid--min-20 { --oc-card-min: 20rem; }
+.oc-card-grid--gap-0\.5 { --oc-card-gap: 0.5rem; }
+.oc-card-grid--gap-0\.75 { --oc-card-gap: 0.75rem; }
+.oc-card-grid--gap-1 { --oc-card-gap: 1rem; }
 @media (min-width: 1280px) { .oc-card-grid--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* --subgrid (0.18.0): the cards share the rows of the grid (subgrid), so the same part of every card in a row starts on
+   the same line: titles, a tagline under a title of one or two lines, descriptions, prices, buttons and footers. Works for
+   any card: each direct child of a card takes one row. The grid counts the parts of its fullest card (up to 10; hidden
+   ones and <template> do not count) and gives every card that many rows; a card with fewer parts leaves its last rows
+   empty. A card header with a title and a description (.oc-card-header) and a toggle field (.oc-toggle-field) split into
+   a title row and a description row. --oc-card-rows on the grid sets the number of rows yourself (a card with an extra
+   absolutely positioned child, for instance). --oc-card-tracks sizes the rows of every card (default auto): give the
+   part that differs in length a 1fr row ("auto 1fr" for a toggle field, "auto 1fr auto auto" for a card with a header
+   description, content and footer) and the cards are equally high across rows too. A card that is a size container
+   (container-type, like the tint card) cannot share rows (layout containment) and keeps its own. */
+.oc-card-grid--subgrid { --_oc-card-rows: 1; --_oc-card-extra: 0; grid-auto-rows: var(--oc-card-tracks, auto); }
+.oc-card-grid--subgrid:has(> * > :nth-child(2 of :not([hidden], template, script, style))) { --_oc-card-rows: 2; }
+.oc-card-grid--subgrid:has(> * > :nth-child(3 of :not([hidden], template, script, style))) { --_oc-card-rows: 3; }
+.oc-card-grid--subgrid:has(> * > :nth-child(4 of :not([hidden], template, script, style))) { --_oc-card-rows: 4; }
+.oc-card-grid--subgrid:has(> * > :nth-child(5 of :not([hidden], template, script, style))) { --_oc-card-rows: 5; }
+.oc-card-grid--subgrid:has(> * > :nth-child(6 of :not([hidden], template, script, style))) { --_oc-card-rows: 6; }
+.oc-card-grid--subgrid:has(> * > :nth-child(7 of :not([hidden], template, script, style))) { --_oc-card-rows: 7; }
+.oc-card-grid--subgrid:has(> * > :nth-child(8 of :not([hidden], template, script, style))) { --_oc-card-rows: 8; }
+.oc-card-grid--subgrid:has(> * > :nth-child(9 of :not([hidden], template, script, style))) { --_oc-card-rows: 9; }
+.oc-card-grid--subgrid:has(> * > :nth-child(10 of :not([hidden], template, script, style))) { --_oc-card-rows: 10; }
+.oc-card-grid.oc-card-grid--subgrid > * {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-row: span var(--oc-card-rows, calc(var(--_oc-card-rows) + var(--_oc-card-extra)));
+  align-content: start;
+  /* every part at the top of its row (a card that centers its parts in a flex column would center them vertically) */
+  align-items: start;
+  min-inline-size: 0;
+}
+/* A card header with a title and a description: two rows, so the descriptions start on one line too. */
+.oc-card-grid--subgrid:has(> .oc-card > .oc-card-header > .oc-card-description) { --_oc-card-extra: 1; }
+.oc-card-grid--subgrid:has(> .oc-card > .oc-card-header > .oc-card-description) > .oc-card > .oc-card-header { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; }
+/* A toggle field: a title row and a description row, the switch beside the title (or centered on both rows). */
+.oc-card-grid.oc-card-grid--subgrid > .oc-toggle-field { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; row-gap: 0.125rem; align-items: start; }
+.oc-card-grid--subgrid > .oc-toggle-field > .oc-toggle-field-text { display: contents; }
+.oc-card-grid--subgrid > .oc-toggle-field .oc-toggle-field-label { grid-area: 1 / 1; }
+.oc-card-grid--subgrid > .oc-toggle-field .oc-toggle-field-description { grid-area: 2 / 1; }
+.oc-card-grid--subgrid > .oc-toggle-field > .oc-switch { grid-area: 1 / 2 / -1 / 3; align-self: center; }
+.oc-card-grid--subgrid > .oc-toggle-field--start > .oc-switch { grid-row: 1; align-self: start; }
+.oc-card-grid.oc-card-grid--subgrid > .oc-toggle-field--reverse { grid-template-columns: auto minmax(0, 1fr); }
+.oc-card-grid--subgrid > .oc-toggle-field--reverse .oc-toggle-field-label,
+.oc-card-grid--subgrid > .oc-toggle-field--reverse .oc-toggle-field-description { grid-column: 2; }
+.oc-card-grid--subgrid > .oc-toggle-field--reverse > .oc-switch { grid-column: 1; }
+/* Cards that center their parts (empty state) keep them centered in their rows. */
+.oc-card-grid.oc-card-grid--subgrid > .oc-empty { justify-items: center; }
+/* Product cards: the summary row takes the spare room, so the cards are equally high across rows too (top bar, name,
+   tagline, summary, link; without a top bar: name, tagline, summary, link). --oc-card-tracks on the grid still wins. */
+.oc-card-grid--subgrid:has(> .oc-product-card > .oc-product-card__summary) { --oc-card-tracks: auto auto 1fr auto; }
+.oc-card-grid--subgrid:has(> .oc-product-card > .oc-product-card__top + * + * + .oc-product-card__summary) { --oc-card-tracks: auto auto auto 1fr auto; }
+/* Media cards: the body and its text share two rows (title, meta), so the meta lines start on one line under a title of
+   one or two lines. */
+.oc-card-grid--subgrid:has(> .oc-media-card > .oc-media-card__body > .oc-media-card__text) { --_oc-card-extra: 1; }
+.oc-card-grid--subgrid > .oc-media-card > .oc-media-card__body:has(> .oc-media-card__text),
+.oc-card-grid--subgrid > .oc-media-card > .oc-media-card__body > .oc-media-card__text { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0.2rem; }
+/* Price cards: the monthly, yearly and lifetime prices share one row (only one shows at a time), so the features and
+   the buttons line up whichever period is chosen; a longer description or name only moves its own row. */
+.oc-card-grid--subgrid:has(> .oc-price-card > .oc-price-card__price--yearly) { --_oc-card-extra: -1; }
+.oc-card-grid--subgrid:has(> .oc-price-card > .oc-price-card__price--yearly):has(> .oc-price-card > .oc-price-card__price--lifetime) { --_oc-card-extra: -2; }
+.oc-card-grid--subgrid > .oc-price-card > .oc-price-card__price { grid-row: var(--_oc-price-row); }
+.oc-card-grid--subgrid > .oc-price-card { --_oc-price-row: 3; }
+.oc-card-grid--subgrid > .oc-price-card:has(> .oc-price-card__desc) { --_oc-price-row: 4; }
+.oc-card-grid--subgrid > .oc-price-card:has(> .oc-price-card__desc):not(:has(> .oc-price-card__toggle)) { --_oc-price-row: 3; }
+.oc-card-grid--subgrid > .oc-price-card:not(:has(> .oc-price-card__desc)):not(:has(> .oc-price-card__toggle)) { --_oc-price-row: 2; }
 .oc-product-card {
   position: relative;
   display: flex;
@@ -316,7 +396,8 @@
 .oc-pill--accent {
   border-color: oklch(from var(--oc-accent-from) l c h / 0.45);
   background: oklch(from var(--oc-accent-from) l c h / 0.14);
-  color: light-dark(oklch(from var(--oc-accent-from) min(l, 0.52) c h), oklch(from var(--oc-accent-from) max(l, 0.72) c h));
+  /* Small text on its own 14% tint: L at most 0.45 in light, at least 0.8 in dark, so it passes 4.5:1. */
+  color: light-dark(oklch(from var(--oc-accent-from) min(l, 0.45) c h), oklch(from var(--oc-accent-from) max(l, 0.8) c h));
 }
 /* Live dot in a pill (.oc-pill > .oc-status-dot): the ring starts at --oc-status-dot-pulse-alpha of the accent and grows
    to --oc-status-dot-pulse-size. Scoped to the pill: a plain .oc-status-dot is the status light (parts/app-status-dot.css).
@@ -355,6 +436,7 @@
 .oc-stat-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  grid-auto-rows: 1fr; /* 0.18.0: on two rows (a phone) every cell as high as the highest */
   overflow: hidden;
   border-block: 1px solid var(--oc-border);
   background: var(--oc-surface);
@@ -364,7 +446,7 @@
 .oc-stat-strip__item { padding: 2rem 1.5rem; box-shadow: -1px 0 0 var(--oc-border), 0 -1px 0 var(--oc-border); }
 .oc-stat-strip__value { font-family: var(--oc-font-display, inherit); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; }
 .oc-stat-strip__suffix { color: var(--oc-brand-1); }
-.oc-stat-strip__label { display: block; color: var(--oc-muted-foreground); font-size: 0.92rem; }
+.oc-stat-strip__label { text-wrap: balance; display: block; color: var(--oc-muted-foreground); font-size: 0.92rem; }
 /* Plain: no lines and no background of its own, for a strip inside an .oc-band (full width) or a card. */
 .oc-stat-strip--plain { border-block: 0; background: none; }
 /* Four figures on a narrower screen: two rows of two instead of three and one. */
@@ -603,8 +685,14 @@
   .oc-site-footer__about { grid-column: 1 / -1; }
 }
 @container (max-width: 54rem) {
-  .oc-site-footer__grid { grid-template-columns: 1fr 1fr; }
+  .oc-site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* 0.18.0: on a phone (or a narrow preview) the two columns get a smaller gap, and a long word in a link (an e-mail
+   address) breaks instead of pushing the footer wider than the screen. */
+@container (max-width: 30rem) {
+  .oc-site-footer__grid { gap: 1.5rem; }
+}
+.oc-site-footer :is(.oc-site-footer__list, .oc-site-footer__about) a { overflow-wrap: anywhere; }
 
 /* Reveal on scroll: elements slide in when they enter the viewport (scroll-driven, no JS; visible without support) */
 @supports (animation-timeline: view()) {
@@ -620,3 +708,42 @@
   .oc-backdrop::before, .oc-backdrop::after, .oc-backdrop > .oc-backdrop__blob,
   .oc-icon-tile--float, .oc-marquee__track, .oc-pill .oc-status-dot, .oc-reveal, .oc-site-header { animation: none; }
 }
+
+/* 0.18.0 modifiers (no style attribute needed). */
+/* Lead paragraph centered in its column. */
+.oc-lead--center { margin-inline: auto; }
+/* Card grid: narrowest card 12.5rem / 15.5rem; subgrid rows of other card layouts (--oc-card-tracks). */
+.oc-card-grid--min-12\.5 { --oc-card-min: 12.5rem; }
+.oc-card-grid--min-15\.5 { --oc-card-min: 15.5rem; }
+.oc-card-grid--tracks-auto-1fr { --oc-card-tracks: auto 1fr; }
+.oc-card-grid--tracks-auto-1fr-auto-auto { --oc-card-tracks: auto 1fr auto auto; }
+.oc-card-grid--tracks-auto-auto-1fr-auto { --oc-card-tracks: auto auto 1fr auto; }
+/* Site footer with an about column and four link columns (four columns on a tablet). */
+.oc-site-footer--cols-5 { --oc-footer-cols: 1.5fr repeat(4, 1fr); --oc-footer-cols-md: 4; }
+/* Backdrop in green, orange and sky blue with a faint grid. */
+.oc-backdrop--vivid { --oc-backdrop-1: var(--color-green-40); --oc-backdrop-2: var(--color-orange-60); --oc-backdrop-3: var(--color-skycyan-60); --oc-backdrop-grid: oklch(from var(--oc-foreground) l c h / 0.08); }
+
+/* 0.18.0 modifiers, round 3: helpers for example scenes, on any element. */
+/* Backdrops behind glass and headers in an example: dusk (blue, violet, orange) and a pale sky (cyan to violet). */
+.oc-demo-bg--dusk { background: linear-gradient(135deg, var(--color-duskblue-60), var(--color-violet-60) 55%, var(--color-orange-60)); }
+.oc-demo-bg--sky { background: linear-gradient(135deg, var(--color-skycyan-20), var(--color-violet-20)); }
+/* A photo over 58% of its scene (the rest shows the backdrop). */
+.oc-demo-photo--w-58 { inline-size: 58%; }
+/* A wide preview (56rem) that zooms out to fit its column, down to 60%. */
+.oc-demo-zoom--56 { zoom: max(0.6, min(1, 100cqi / 56rem)); }
+/* Small print of 0.8rem in a stand-in document. */
+.oc-demo-text--0\.8 { font-size: 0.8rem; }
+/* Fly-in and hover settings of an example grid: a longer step and stagger, a higher rise and more blur, a higher
+   lift and a slower hover. */
+.oc-fly--step-45 { --oc-fly-step: 45px; }
+.oc-fly--stagger-90 { --oc-fly-stagger: 90ms; }
+.oc-fly--rise-110 { --oc-fly-rise: 110px; }
+.oc-fly--blur-8 { --oc-fly-blur: 8px; }
+.oc-hover--lift-10 { --oc-hover-lift: 10px; }
+.oc-hover--duration-0\.7 { --oc-hover-duration: 0.7s; }
+
+/* 0.18.0 modifiers, round 3b. */
+/* Example grid of at most two columns that become one below 13rem each (two cards side by side, else stacked). */
+.oc-demo-grid--halves-13 { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13rem, calc(50% - 0.5rem))), 1fr)); }
+/* A dashed outline in the line color around a sample (shows the box of an element). */
+.oc-demo-outline--dashed { outline: 1px dashed var(--oc-border); }

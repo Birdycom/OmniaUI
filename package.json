@@ -1,6 +1,6 @@
 {
   "name": "omniaui-workspace",
-  "version": "0.17.3",
+  "version": "0.18.0",
   "private": true,
   "description": "OmniaUI monorepo: CSS-first components (@birdycom/omniaui), blocks (@birdycom/omniaui-blocks), React and Vue wrappers, Laravel Blade/Livewire packages and the UI site. Built on OmniaCSS utilities.",
   "type": "module",
@@ -14,19 +14,21 @@
   "scripts": {
     "build": "npm run build:packages && npm run build:wrappers && npm run site:build",
     "build:packages": "node scripts/sync-pro.mjs && node scripts/build-manifests.mjs && node scripts/build-packages.mjs",
-    "build:wrappers": "npm run build -w @birdycom/omniaui-react -w @birdycom/omniaui-vue",
+    "build:wrappers": "npm run build -w @birdycom/omniaui-react -w @birdycom/omniaui-vue && node scripts/build-names.mjs",
     "gen:index": "node packages/react/scripts/build-manifest.mjs && node packages/vue/scripts/generate-index.mjs",
     "gen:manifests": "node scripts/build-manifests.mjs",
+    "gen:names": "node scripts/build-names.mjs",
     "gen:nav": "node scripts/build-nav.mjs",
     "gen:galleries": "node scripts/build-galleries.mjs",
     "gen:code-tabs": "node scripts/gen-code-tabs.mjs",
     "check:code-tabs": "node scripts/check-code-tabs.mjs",
+    "check:cli": "node scripts/check-cli-copies.mjs",
     "qa:site": "node scripts/qa/qa-site.mjs",
     "site:dev": "npm run dev -w @birdycom/omniaui-site",
     "icons:update": "node scripts/fetch-icon-metadata.mjs && node scripts/generate-icon-categories.mjs",
     "site:build": "node scripts/build-nav.mjs && node scripts/build-galleries.mjs && npm run build -w @birdycom/omniaui-site && node scripts/sync-site.mjs && npm run assets:bust && node scripts/clean-urls.mjs && node scripts/build-llms.mjs",
     "assets:bust": "node scripts/cache-bust-assets.mjs",
-    "test": "npm run build && npm run check:code-tabs && npm test -w @birdycom/omniaui -w @birdycom/omniaui-react -w @birdycom/omniaui-vue",
+    "test": "npm run build && npm run check:code-tabs && npm run check:cli && npm test -w @birdycom/omniaui -w @birdycom/omniaui-react -w @birdycom/omniaui-vue",
     "sync:omniacss": "node scripts/sync-omniacss.mjs",
     "code-syntax-theme": "node scripts/build-code-syntax-theme.mjs",
     "blade:blocks": "node php-packages/omniaui-laravel/tools/build-blocks.mjs",
@@ -64,7 +66,9 @@
     "@iconify-json/svg-spinners": "^1.2.4",
     "@iconify-json/vscode-icons": "^1.2.95",
     "@mdn/browser-compat-data": "^8.1.5",
+    "dompurify": "^3.4.18",
     "lightningcss": "^1.33.0",
-    "postcss": "^8.5.3"
+    "postcss": "^8.5.3",
+    "squire-rte": "^2.4.11"
   }
 }

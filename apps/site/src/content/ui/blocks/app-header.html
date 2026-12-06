@@ -13,7 +13,7 @@
           <h3 class="oc-section-content__title">App header <span class="oc-badge-version">v0.17.0</span></h3>
           <oc-demo title="App header" size="tall">
 <header class="oc-block-appbar">
-  <label class="oc-btn oc-btn--ghost oc-btn--icon" for="oc-appbar-toggle" title="Toggle sidebar"><svg data-icon="mdi:menu" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span class="oc-visually-hidden">Toggle sidebar</span></label>
+  <label class="oc-btn oc-btn--ghost oc-btn--icon oc-tooltip oc-tooltip--bottom" for="oc-appbar-toggle" data-tooltip="Toggle sidebar"><svg data-icon="mdi:menu" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span class="oc-visually-hidden">Toggle sidebar</span></label>
   <nav class="oc-block-appbar-nav" aria-label="Module navigation">
     <ul class="oc-navmenu">
       <li><a class="oc-navmenu-link" href="#" aria-current="page">Contacts</a></li>
@@ -98,7 +98,7 @@ const modules = [
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::block.app-header&gt;
     &lt;x-slot:toggle&gt;
-        &lt;label class="oc-btn oc-btn--ghost oc-btn--icon" for="oc-appbar-toggle" title="Toggle sidebar"&gt;&lt;x-oc::webicon name="mdi:menu" /&gt;&lt;span class="oc-visually-hidden"&gt;Toggle sidebar&lt;/span&gt;&lt;/label&gt;
+        &lt;label class="oc-btn oc-btn--ghost oc-btn--icon oc-tooltip oc-tooltip--bottom" for="oc-appbar-toggle" data-tooltip="Toggle sidebar"&gt;&lt;x-oc::webicon name="mdi:menu" /&gt;&lt;span class="oc-visually-hidden"&gt;Toggle sidebar&lt;/span&gt;&lt;/label&gt;
     &lt;/x-slot:toggle&gt;
     {{-- The block puts the nav slot in its own &lt;nav&gt;, so the list goes in as it is --}}
     &lt;x-slot:nav&gt;
@@ -156,7 +156,7 @@ class AppHeader extends Component
 {{-- resources/views/livewire/app-header.blade.php --}}
 &lt;x-oc::block.app-header&gt;
     &lt;x-slot:toggle&gt;
-        &lt;label class="oc-btn oc-btn--ghost oc-btn--icon" for="oc-appbar-toggle" title="Toggle sidebar"&gt;&lt;x-oc::webicon name="mdi:menu" /&gt;&lt;span class="oc-visually-hidden"&gt;Toggle sidebar&lt;/span&gt;&lt;/label&gt;
+        &lt;label class="oc-btn oc-btn--ghost oc-btn--icon oc-tooltip oc-tooltip--bottom" for="oc-appbar-toggle" data-tooltip="Toggle sidebar"&gt;&lt;x-oc::webicon name="mdi:menu" /&gt;&lt;span class="oc-visually-hidden"&gt;Toggle sidebar&lt;/span&gt;&lt;/label&gt;
     &lt;/x-slot:toggle&gt;
     &lt;x-slot:nav&gt;
         &lt;ul class="oc-navmenu"&gt;
@@ -299,8 +299,8 @@ class AppHeaderSearch extends Component
           <h3 class="oc-section-content__title mt-2" id="search-collapse">Search that folds away on a phone <span class="oc-badge-version">v0.17.1</span></h3>
           <p class="oc-section-content__desc">On a narrow bar (below 40rem, measured on the bar itself) a search field takes the room the title and the actions need. <code>searchCollapse</code> (Blade <code>search-collapse</code>) shrinks it to a magnifier; a tap or Tab opens it over the whole bar and leaving the field folds it again. No script: the field is the button. Click the magnifier below.</p>
           <oc-demo title="App header - collapsible search">
-<div style="display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;align-items:start">
-  <div style="display:grid;gap:0.5rem;max-inline-size:22rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);overflow:hidden">
+<div class="gap-1 grid inline-size-full align-items-start grid-cols-fit-64">
+  <div class="round-theme border-solid border border-border gap-0.5 overflow-hidden grid max-inline-size-88">
   <header class="oc-block-appbar">
     <span class="oc-block-appbar-title">Invoices</span>
     <div class="oc-block-appbar-search oc-block-appbar-search--collapse"><input class="oc-input" type="search" placeholder="Search invoices" aria-label="Search invoices"></div>
@@ -310,13 +310,21 @@ class AppHeaderSearch extends Component
   </header>
   </div>
 </div>
-<oc-code lang="html">&lt;header class="oc-block-appbar"&gt;
-  &lt;span class="oc-block-appbar-title"&gt;Invoices&lt;/span&gt;
-  &lt;div class="oc-block-appbar-search oc-block-appbar-search--collapse"&gt;
-    &lt;input class="oc-input" type="search" placeholder="Search invoices" aria-label="Search invoices"&gt;
+<oc-code lang="html">&lt;div class="gap-1 grid inline-size-full align-items-start grid-cols-fit-64"&gt;
+  &lt;div class="round-theme border-solid border border-border gap-0.5 overflow-hidden grid max-inline-size-88"&gt;
+    &lt;header class="oc-block-appbar"&gt;
+      &lt;span class="oc-block-appbar-title"&gt;Invoices&lt;/span&gt;
+      &lt;div class="oc-block-appbar-search oc-block-appbar-search--collapse"&gt;
+        &lt;input class="oc-input" type="search" placeholder="Search invoices" aria-label="Search invoices"&gt;
+      &lt;/div&gt;
+      &lt;div class="oc-block-appbar-actions"&gt;
+        &lt;button class="oc-btn oc-btn--ghost oc-btn--icon" type="button" aria-label="User menu"&gt;
+          &lt;span class="oc-avatar oc-avatar--sm"&gt;U1&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
   &lt;/div&gt;
-  &lt;div class="oc-block-appbar-actions"&gt;…&lt;/div&gt;
-&lt;/header&gt;</oc-code>
+&lt;/div&gt;</oc-code>
 <oc-code lang="tsx">import { Avatar, BlockAppHeader, Button, Input } from "@birdycom/omniaui-react";
 
 export function Example() {
@@ -346,7 +354,7 @@ const query = ref("");
     &lt;/template&gt;
   &lt;/OcBlockAppHeader&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::block.app-header search-collapse&gt;
+<oc-code lang="blade">&lt;x-oc::block.app-header title="Invoices" search-collapse&gt;
     &lt;x-slot:search&gt;
         &lt;x-oc::input type="search" name="q" placeholder="Search invoices" aria-label="Search invoices" /&gt;
     &lt;/x-slot:search&gt;
@@ -372,7 +380,7 @@ class InvoicesHeader extends Component
 
 {{-- resources/views/livewire/invoices-header.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::block.app-header search-collapse&gt;
+    &lt;x-oc::block.app-header title="Invoices" search-collapse&gt;
         &lt;x-slot:search&gt;
             &lt;x-oc::wire.input model="query" type="search" placeholder="Search invoices" aria-label="Search invoices" /&gt;
         &lt;/x-slot:search&gt;

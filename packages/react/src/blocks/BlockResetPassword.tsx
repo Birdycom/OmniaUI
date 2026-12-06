@@ -16,7 +16,6 @@ export const BlockResetPassword = forwardRef<HTMLDivElement, BlockResetPasswordP
         text: "Your new password must differ from earlier ones",
         hint: "At least 8 characters, with a number and a symbol.",
         submitLabel: "Reset password",
-        footer: <a href="#">Back to sign in</a>,
       }}
       {...props}
     />

@@ -9,13 +9,15 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 class BlocksTest extends TestCase
 {
-    public function test_hero_block_renders_default_markup_and_merges_class(): void
+    /** 0.18.0: without props or slots a block shows no demo content (no badge, title, text or buttons of the snippet). */
+    public function test_hero_block_renders_no_demo_content_and_merges_class(): void
     {
         $html = $this->render('<x-oc::block.hero class="my-hero" />');
 
         $this->assertStringContainsString('class="oc-block-hero my-hero"', $html);
-        $this->assertStringContainsString('class="oc-block-hero-badge"', $html);
-        $this->assertStringContainsString('Quotes, invoices and stock in one app', $html);
+        $this->assertStringNotContainsString('oc-block-hero-badge', $html);
+        $this->assertStringNotContainsString('<h1', $html);
+        $this->assertStringNotContainsString('Quotes, invoices and stock in one app', $html);
     }
 
     public function test_hero_named_slots_override_defaults(): void
@@ -26,8 +28,9 @@ class BlocksTest extends TestCase
         $this->assertStringNotContainsString('Quotes, invoices and stock in one app', $html);
         $this->assertStringContainsString('<a class="oc-btn" href="/x">Go</a>', $html);
         $this->assertStringNotContainsString('See the modules', $html);
-        // untouched slots keep the snippet content
-        $this->assertStringContainsString('New: purchase orders', $html);
+        // 0.18.0: untouched slots render nothing (no demo badge or text)
+        $this->assertStringNotContainsString('New: purchase orders', $html);
+        $this->assertStringNotContainsString('oc-block-hero-badge', $html);
     }
 
     public function test_app_shell_uses_height_prop_and_default_slot(): void
@@ -37,7 +40,37 @@ class BlocksTest extends TestCase
         $this->assertStringContainsString('class="oc-block-shell"', $html);
         $this->assertStringContainsString('style="--oc-block-shell-height: 30rem"', $html);
         $this->assertStringContainsString('<main class="oc-block-shell-content"> <h1>Page</h1> </main>', $html);
-        $this->assertStringContainsString('<aside class="oc-sidebar "', $html);
+        // 0.18.0: no demo sidebar or header without their slots
+        $this->assertStringNotContainsString('<aside', $html);
+        $this->assertStringNotContainsString('oc-block-appbar', $html);
+    }
+
+    /** 0.18.0 regression: the snippet's demo class .oc-block-shell--h-30 must not fix the height of the component. */
+    public function test_app_shell_height_is_only_set_by_the_prop(): void
+    {
+        $plain = $this->render('<x-oc::block.app-shell />');
+        $this->assertStringContainsString('<div class="oc-block-shell">', $plain);
+        $this->assertStringNotContainsString('oc-block-shell--h-', $plain);
+
+        $custom = $this->render('<x-oc::block.app-shell height="42rem" />');
+        $this->assertStringContainsString('<div class="oc-block-shell" style="--oc-block-shell-height: 42rem">', $custom);
+    }
+
+    /** 0.18.0 regression: showcase / hero-code keep their props next to the snippet's modifier classes. */
+    public function test_showcase_card_min_and_hero_code_tiles_stay_adjustable(): void
+    {
+        $this->assertStringContainsString('<div class="oc-card-grid oc-card-grid--min-20">', $this->render('<x-oc::block.showcase />'));
+        $custom = $this->render('<x-oc::block.showcase card-min="14rem" />');
+        $this->assertStringContainsString('<div class="oc-card-grid" style="--oc-card-min: 14rem;">', $custom);
+        $this->assertStringNotContainsString('oc-card-grid--min-20', $custom);
+
+        // 0.18.0: no demo tiles without the tiles prop
+        $hero = $this->render('<x-oc::block.hero-code />');
+        $this->assertStringNotContainsString('oc-icon-tile', $hero);
+        $tiles = [['glyph' => 'A', 'accent' => 'cyan', 'class' => 'oc-block-hero-tile--3'], ['glyph' => 'B', 'accent' => 'green', 'style' => 'inset: 0']];
+        $own = $this->render('<x-oc::block.hero-code :tiles="$tiles" />', ['tiles' => $tiles]);
+        $this->assertStringContainsString('oc-accent--cyan absolute oc-block-hero-tile--3" aria-hidden="true">A</span>', $own);
+        $this->assertStringContainsString('oc-accent--green absolute" style="inset: 0" aria-hidden="true">B</span>', $own);
     }
 
     public function test_app_shell_sidebar_slot_replaces_the_default_sidebar(): void
@@ -60,11 +93,16 @@ class BlocksTest extends TestCase
 
     public function test_data_table_slots(): void
     {
-        $html = $this->render('<x-oc::block.data-table><x-slot:title>Invoices</x-slot:title></x-oc::block.data-table>');
+        $html = $this->render('<x-oc::block.data-table><x-slot:title>Invoices</x-slot:title><x-slot:table><table class="oc-table"></table></x-slot:table></x-oc::block.data-table>');
 
         $this->assertStringContainsString('class="oc-card oc-block-datatable"', $html);
         $this->assertMatchesRegularExpression('/>\s*Invoices\s*</', $html);
-        $this->assertStringContainsString('class="oc-table-wrap"', $html);
+        $this->assertStringContainsString('<div class="oc-table-wrap"><table class="oc-table"></table></div>', $html);
+        // 0.18.0: no demo toolbar, bulk bar, rows or footer without their slots
+        $this->assertStringNotContainsString('oc-table-toolbar', $html);
+        $this->assertStringNotContainsString('oc-data-table-bulk', $html);
+        $this->assertStringNotContainsString('Contact 1', $html);
+        $this->assertStringNotContainsString('oc-table-footer', $html);
     }
 
     public function test_wizard_dialog_builds_stepper_from_props(): void
@@ -87,11 +125,14 @@ class BlocksTest extends TestCase
 
         $blocks = $this->render('<x-oc::block.content-blocks><li class="oc-block-content-blocks-item" data-id="b9">Block</li></x-oc::block.content-blocks>');
         $this->assertStringContainsString('data-id="b9">Block</li>', $blocks);
-        $this->assertStringContainsString('Step 3 · Old gate', $blocks);
+        // 0.18.0: no demo title, buttons or add menu without their slots
+        $this->assertStringNotContainsString('Step 3 · Old gate', $blocks);
+        $this->assertStringNotContainsString('class="oc-block-content-blocks-add"', $blocks);
 
         $view = $this->render('<x-oc::block.step-view><p>Own text</p></x-oc::block.step-view>');
         $this->assertStringContainsString('<p>Own text</p>', $view);
-        $this->assertStringContainsString('class="oc-block-step-view-question"', $view);
+        $this->assertStringNotContainsString('oc-block-step-view-question', $view);
+        $this->assertStringNotContainsString('Town hall', $view);
     }
 
     #[DataProvider('allBlocks')]
@@ -109,17 +150,129 @@ class BlocksTest extends TestCase
     {
         $snippet = file_get_contents(dirname(__DIR__, 3)."/packages/blocks/blocks/{$name}.html");
         $snippet = preg_replace('/^<!--.*?-->/s', '', $snippet);
-        $snippet = str_replace(' style="--oc-block-shell-height: 30rem"', '', $snippet);
+        // app-shell: the snippet's 30rem demo frame (0.18.0 the class .oc-block-shell--h-30) is the height prop in the component
+        $snippet = str_replace(['class="oc-block-shell oc-block-shell--h-30"', ' style="--oc-block-shell-height: 30rem"'], ['class="oc-block-shell"', ''], $snippet);
+        // data-table 0.18.0: the snippet's demo id (oc-block-contacts) is not part of the component; pass your own id
+        $snippet = str_replace(' id="oc-block-contacts"', '', $snippet);
+        // route-steps / type-picker 0.18.0: the filter chips come from the kinds / categories props; their radio group is named after
+        // the title id (route-steps) or the card group (type-picker), as in React
+        $snippet = str_replace(['name="oc-rsteps-kind"', 'name="oc-picker-cat"'], ['name="oc-rsteps-title-kind"', 'name="oc-picker-title-type-cat"'], $snippet);
 
         // 0.17.0: blocks print icons with <x-oc::webicon> (inline SVG); the snippet keeps <iconify-icon>. Both become [icon:name|label].
         $icons = fn (string $html): string => preg_replace_callback(
-            '/<svg[^>]*data-webicon="([^"]+)"[^>]*>.*?<\/svg>|<iconify-icon[^>]*icon="([^"]+)"[^>]*><\/iconify-icon>/s',
+            '/<svg[^>]*data-(?:web)?icon="([^"]+)"[^>]*>.*?<\/svg>|<iconify-icon[^>]*icon="([^"]+)"[^>]*><\/iconify-icon>/s',
             fn (array $m): string => '[icon:'.($m[1] !== '' ? $m[1] : $m[2]).'|'.(preg_match('/aria-label="([^"]*)"/', strstr($m[0], '>', true), $l) ? $l[1] : '').']',
             $html,
         );
         $strip = fn (string $html): string => preg_replace('/\s+/', '', $icons($html));
 
-        $this->assertSame($strip($snippet), $strip(Blade::render("<x-oc::block.{$name} />")));
+        // app-shell 0.18.0: the component carries the close script (link / Escape) inline; the snippet loads oc-app-shell.js
+        $rendered = Blade::render(self::snippetCall($name), self::snippetData($name));
+        if ($name === 'app-shell') {
+            $rendered = preg_replace('/<script>.*?<\/script>/s', '', $rendered);
+        }
+        // 0.18.0: the password buttons carry their show / hide texts (props); entities compare decoded (quotes from props)
+        $rendered = str_replace(' data-show="Show" data-hide="Hide"', '', $rendered);
+        // 0.18.0: POST forms carry the CSRF token (the HTML snippets have no server)
+        $rendered = preg_replace('/<input type="hidden" name="_token" value="[^"]*"( autocomplete="off")?>/', '', $rendered);
+        $decode = fn (string $html): string => html_entity_decode($html, ENT_QUOTES | ENT_HTML5);
+
+        $this->assertSame($decode($strip($snippet)), $decode($strip($rendered)));
+    }
+
+    /**
+     * 0.18.0: the auth blocks show no demo content of their own (footer and legal lines, links to "#", placeholders, quotes,
+     * social buttons). The snippet is that block with the demo content passed in, so the comparison passes it the same way.
+     */
+    private const SNIPPET_CALLS = [
+        'login-01' => '<x-oc::block.login-01 email-placeholder="name@company1.example"><x-slot:footer>Don\'t have an account? <a href="#">Sign up</a></x-slot:footer></x-oc::block.login-01>',
+        'login-02' => '<x-oc::block.login-02 email-placeholder="name@company1.example" forgot-href="#" logo="Company 1" logo-href="#" quote="“This workspace saved me hours of admin every week.”" quote-author="Customer 1, operations lead"><x-slot:footer>No account yet? <a href="#">Create one</a></x-slot:footer></x-oc::block.login-02>',
+        'login-03' => '<x-oc::block.login-03 email-placeholder="name@company1.example"><x-slot:social><button class="oc-btn oc-btn--outline" type="button">Apple</button><button class="oc-btn oc-btn--outline" type="button">Google</button></x-slot:social><x-slot:footer>Don\'t have an account? <a href="#">Sign up</a></x-slot:footer><x-slot:legal>By clicking continue, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</x-slot:legal></x-oc::block.login-03>',
+        'signup-01' => '<x-oc::block.signup-01 email-placeholder="name@company1.example" name-placeholder="Contact 1"><x-slot:footer>Already have an account? <a href="#">Sign in</a></x-slot:footer></x-oc::block.signup-01>',
+        'signup-02' => '<x-oc::block.signup-02 email-placeholder="name@company1.example" name-placeholder="Contact 1" terms-href="#" logo="Company 1" logo-href="#" quote="“Setup took ten minutes and the whole team was on board by lunch.”" quote-author="Customer 3, product manager"><x-slot:footer>Already registered? <a href="#">Sign in</a></x-slot:footer></x-oc::block.signup-02>',
+        'otp-01' => '<x-oc::block.otp-01 description="Enter the 6-digit code we sent to name@company1.example."><x-slot:footer>Didn\'t receive the code? <a href="#">Resend</a></x-slot:footer></x-oc::block.otp-01>',
+        'otp-02' => '<x-oc::block.otp-02 description="Enter the 6-digit code we sent to your authenticator app." logo="Company 1" logo-href="#" quote="“Two-step verification keeps our client data where it belongs.”" quote-author="Security team"><x-slot:footer>Lost your device? <a href="#">Use a recovery code</a></x-slot:footer></x-oc::block.otp-02>',
+        'forgot-password' => '<x-oc::block.forgot-password email-placeholder="name@company1.example"><x-slot:footer><a href="#">Back to sign in</a></x-slot:footer></x-oc::block.forgot-password>',
+        'reset-password' => '<x-oc::block.reset-password><x-slot:footer><a href="#">Back to sign in</a></x-slot:footer></x-oc::block.reset-password>',
+        // 0.18.0: without a slot the Blade auth card is a real form (like React); the snippet's markup card goes in the slot
+        'auth' => '<x-oc::block.auth><h2>Sign in</h2><p class="oc-block-subtitle">Enter your credentials to continue</p><div class="oc-form-group"><label class="oc-label">Email</label><input class="oc-input" type="email" placeholder="name@company1.example"></div><div class="oc-form-group"><label class="oc-label">Password</label><input class="oc-input" type="password"></div><button class="oc-btn w-full">Sign in</button><div class="oc-block-auth-divider">or continue with</div><button class="oc-btn oc-btn--outline w-full">Sign in with Google</button><x-slot:footer>Don\'t have an account? <a href="#">Sign up</a></x-slot:footer></x-oc::block.auth>',
+        'sidebar-01' => self::SIDEBAR_CALL_01,
+        'sidebar-02' => '<x-oc::block.sidebar-02 :brand="$brand" :groups="$groups" :breadcrumbs="$crumbs"><x-slot:body>'.self::SIDEBAR_PH.'</x-slot:body></x-oc::block.sidebar-02>',
+        'sidebar-03' => '<x-oc::block.sidebar-03 :brand="$brand" :groups="$groups" :breadcrumbs="$crumbs"><x-slot:body>'.self::SIDEBAR_PH.'</x-slot:body></x-oc::block.sidebar-03>',
+        'sidebar-04' => '<x-oc::block.sidebar-04 :brand="$brand" :groups="$groups" :user="$user" :breadcrumbs="$crumbs"><x-slot:body>'.self::SIDEBAR_PH.'</x-slot:body></x-oc::block.sidebar-04>',
+        'sidebar-05' => '<x-oc::block.sidebar-05 :brand="$brand" :groups="$groups" :breadcrumbs="$crumbs"><x-slot:body>'.self::SIDEBAR_PH.'</x-slot:body></x-oc::block.sidebar-05>',
+    ];
+
+    private const SIDEBAR_PH = '<div class="oc-block-sb-ph"></div><div class="oc-block-sb-ph"></div><div class="oc-block-sb-ph"></div><div class="oc-block-sb-ph oc-block-sb-ph--wide"></div>';
+
+    private const SIDEBAR_CALL_01 = '<x-oc::block.sidebar-01 :brand="$brand" :groups="$groups" :user="$user" :breadcrumbs="$crumbs"><x-slot:body>'.self::SIDEBAR_PH.'</x-slot:body></x-oc::block.sidebar-01>';
+
+    /**
+     * 0.18.0: the call that renders the snippet. The blocks have no demo content of their own, so the call passes it: a
+     * SNIPPET_CALLS entry above, or tests/fixtures/snippet-calls/<block>.blade.php (the snippet's content in the slots).
+     */
+    private static function snippetCall(string $name): string
+    {
+        $fixture = __DIR__."/fixtures/snippet-calls/{$name}.blade.php";
+
+        return self::SNIPPET_CALLS[$name] ?? (is_file($fixture) ? file_get_contents($fixture) : "<x-oc::block.{$name} />");
+    }
+
+    /** 0.18.0: array props of the SNIPPET_CALLS above (the demo menus of the sidebar blocks). */
+    private static function snippetData(string $name): array
+    {
+        $groups = [
+            'sidebar-01' => [
+                ['label' => 'Getting started', 'items' => [
+                    ['label' => 'Introduction', 'icon' => 'mdi:book-open-variant-outline', 'current' => true],
+                    ['label' => 'Installation', 'icon' => 'mdi:code-tags'],
+                    ['label' => 'Configuration', 'icon' => 'mdi:cog-outline'],
+                ]],
+                ['label' => 'Building', 'items' => [
+                    ['label' => 'Components', 'icon' => 'mdi:layers-outline', 'badge' => '24'],
+                    ['label' => 'Blocks', 'icon' => 'mdi:file-document-outline'],
+                    ['label' => 'Charts', 'icon' => 'mdi:chart-bar'],
+                ]],
+            ],
+            'sidebar-02' => [
+                ['label' => 'Getting started', 'items' => [
+                    ['label' => 'Introduction', 'icon' => 'mdi:book-open-variant-outline', 'current' => true],
+                    ['label' => 'Installation', 'icon' => 'mdi:code-tags'],
+                ]],
+                ['label' => 'Building', 'items' => [
+                    ['label' => 'Components', 'icon' => 'mdi:layers-outline'],
+                    ['label' => 'Blocks', 'icon' => 'mdi:file-document-outline'],
+                ]],
+                ['label' => 'Reference', 'open' => false, 'items' => [
+                    ['label' => 'Configuration', 'icon' => 'mdi:cog-outline'],
+                    ['label' => 'Charts', 'icon' => 'mdi:chart-bar'],
+                ]],
+            ],
+            'sidebar-03' => [
+                ['label' => 'Getting started', 'items' => [
+                    ['label' => 'Introduction', 'icon' => 'mdi:book-open-variant-outline', 'current' => true, 'items' => [['label' => 'Overview'], ['label' => 'Quick start'], ['label' => 'Tokens']]],
+                    ['label' => 'Components', 'icon' => 'mdi:layers-outline', 'items' => [['label' => 'Buttons'], ['label' => 'Forms'], ['label' => 'Navigation']]],
+                ]],
+            ],
+            'sidebar-05' => [
+                ['label' => 'Platform', 'items' => [
+                    ['label' => 'Dashboard', 'icon' => 'mdi:home-outline', 'open' => true, 'items' => [['label' => 'Overview'], ['label' => 'Analytics'], ['label' => 'Reports']]],
+                    ['label' => 'Projects', 'icon' => 'mdi:folder-outline', 'items' => [['label' => 'Active'], ['label' => 'Archived']]],
+                    ['label' => 'Team', 'icon' => 'mdi:account-outline', 'items' => [['label' => 'Members'], ['label' => 'Roles'], ['label' => 'Invitations']]],
+                ]],
+            ],
+        ];
+        $groups['sidebar-04'] = $groups['sidebar-01'];
+        if (! isset($groups[$name])) {
+            return [];
+        }
+
+        return [
+            'brand' => ['title' => 'Documentation', 'sub' => 'v1.0.0', 'icon' => 'mdi:layers-outline', 'href' => '#'],
+            'groups' => $groups[$name],
+            'user' => in_array($name, ['sidebar-01', 'sidebar-04'], true) ? ['name' => 'User 1', 'email' => 'user1@company1.example', 'initials' => 'U1'] : null,
+            'crumbs' => [['label' => 'Building', 'href' => '#', 'icon' => 'mdi:home-outline'], ['label' => 'Overview']],
+        ];
     }
 
     public static function snippetBlocks(): array

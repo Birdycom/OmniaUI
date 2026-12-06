@@ -12,7 +12,7 @@ import { useUid } from '../composables/useUid'
 
 const props = withDefaults(
   defineProps<{
-    steps: { label: string }[]
+    steps?: { label: string }[]
     backLabel?: string
     nextLabel?: string
     finishLabel?: string
@@ -22,7 +22,7 @@ const props = withDefaults(
     /** Text for "Step 2 of 3"; receives the 1-based index and the count */
     stepText?: (index: number, total: number) => string
   }>(),
-  { backLabel: 'Back', nextLabel: 'Next', finishLabel: 'Finish', stepsLabel: 'Setup steps', closeLabel: 'Close' },
+  { steps: () => [], backLabel: 'Back', nextLabel: 'Next', finishLabel: 'Finish', stepsLabel: 'Setup steps', closeLabel: 'Close' },
 )
 const emit = defineEmits<{ finish: [] }>()
 const open = defineModel<boolean>('open', { default: false })

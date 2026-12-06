@@ -46,7 +46,10 @@ describe("0.17.0 auth page blocks", () => {
     expect(root.querySelector(".oc-input-reveal input[name=password]")).not.toBeNull();
     expect(root.querySelector(".oc-block-authcard-row")).toBeNull();
     expect(root.querySelector(".oc-block-authcard-submit")!.textContent).toBe("Login");
-    expect(root.querySelector(".oc-block-authcard-foot")!.textContent).toContain("Sign up");
+    // 0.18.0: no demo footer ("Sign up" to "#") without the prop
+    expect(root.querySelector(".oc-block-authcard-foot")).toBeNull();
+    const { container: c2 } = render(<BlockLogin01 footer={<>Don&apos;t have an account? <a href="/register">Sign up</a></>} />);
+    expect(c2.querySelector(".oc-block-authcard-foot a")!.getAttribute("href")).toBe("/register");
   });
 
   it("login-01: onSubmit gets the values; title prop wins", () => {
@@ -60,19 +63,24 @@ describe("0.17.0 auth page blocks", () => {
   });
 
   it("login-02: split with quote panel, remember me and forgot link", () => {
-    const { container } = render(<BlockLogin02 />);
+    // 0.18.0: no demo quote, logo or forgot link without props
+    const { container: bare } = render(<BlockLogin02 />);
+    expect(bare.querySelector(".oc-block-authduo-panel--image")).not.toBeNull();
+    expect(bare.querySelector(".oc-block-authduo-quote, .oc-block-authduo-logo, .oc-block-authcard-row a, .oc-block-authcard-foot")).toBeNull();
+    const { container } = render(<BlockLogin02 panel={{ quote: "Quote 1", quoteAuthor: "Customer 1, operations lead", logo: "Company 1", logoHref: "/" }} forgot={{ label: "Forgot password?", href: "/forgot-password" }} />);
     const root = container.firstElementChild!;
     expect(root.className).toBe("oc-block-authduo");
     expect(root.querySelector(".oc-block-authduo-panel--image .oc-block-authduo-quote footer")!.textContent).toBe("Customer 1, operations lead");
+    expect(root.querySelector(".oc-block-authduo-logo")!.textContent).toContain("Company 1");
     expect(root.querySelector("form")!.className).toBe("oc-block-authcard oc-block-authcard--flat");
     expect(root.querySelector(".oc-block-authcard-logo")).toBeNull();
     expect(root.querySelector(".oc-block-authcard-row input[name=remember]")).not.toBeNull();
     expect(root.querySelector(".oc-block-authcard-row a")!.textContent).toBe("Forgot password?");
   });
 
-  it("login-02: reverse + social + photo panel keep the default quote (login-04 / otp-02 demo)", () => {
+  it("login-02: reverse + social + photo panel with a quote (login-04 / otp-02 demo)", () => {
     const { container } = render(
-      <BlockLogin02 reverse social={["Apple", "Google", "Meta"]} dividerLabel="Or continue with e-mail" panel={{ tone: "photo", photo: "/img/a.webp" }} />,
+      <BlockLogin02 reverse social={["Apple", "Google", "Meta"]} dividerLabel="Or continue with e-mail" panel={{ tone: "photo", photo: "/img/a.webp", quote: "Quote 1" }} />,
     );
     const root = container.firstElementChild!;
     expect(root.className).toBe("oc-block-authduo oc-block-authduo--reverse");
@@ -86,7 +94,9 @@ describe("0.17.0 auth page blocks", () => {
 
   it("login-03: muted page, social buttons, divider and legal line", () => {
     const onSocial = vi.fn();
-    const { container } = render(<BlockLogin03 onSocial={onSocial} />);
+    const { container: bare } = render(<BlockLogin03 />);
+    expect(bare.querySelector(".oc-block-authsocial, .oc-separator-text, .oc-block-authcard-legal, .oc-block-authcard-foot")).toBeNull();
+    const { container } = render(<BlockLogin03 onSocial={onSocial} social={["Apple", "Google"]} legal={<>By clicking continue, you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.</>} />);
     const root = container.firstElementChild!;
     expect(root.className).toBe("oc-block-authpage");
     const social = root.querySelector(".oc-block-authsocial")!;
@@ -119,7 +129,8 @@ describe("0.17.0 auth page blocks", () => {
   });
 
   it("signup-02: reversed split with a terms checkbox; nameLabel=false drops the name (signup-03 demo)", () => {
-    const { container } = render(<BlockSignup02 />);
+    expect(render(<BlockSignup02 />).container.querySelector("input[name=terms]")).toBeNull();
+    const { container } = render(<BlockSignup02 terms={<>I agree to the <a className="oc-link" href="/terms">terms</a></>} />);
     expect(container.firstElementChild!.className).toBe("oc-block-authduo oc-block-authduo--reverse");
     expect(container.querySelector("input[name=terms]")).not.toBeNull();
     expect(container.querySelectorAll(".oc-field")).toHaveLength(3);
@@ -131,7 +142,8 @@ describe("0.17.0 auth page blocks", () => {
 
   it("otp-01 / otp-02: code input with length, description and muted panel", () => {
     const onComplete = vi.fn();
-    const { container } = render(<BlockOtp01 length={4} onComplete={onComplete} />);
+    expect(render(<BlockOtp01 />).container.querySelector(".oc-field-description")).toBeNull();
+    const { container } = render(<BlockOtp01 length={4} onComplete={onComplete} description="Enter the 6-digit code we sent to name@company1.example." />);
     const input = container.querySelector("input.oc-otp")! as HTMLInputElement;
     expect(input.maxLength).toBe(4);
     expect(container.querySelector(".oc-field-description")!.textContent).toContain("name@company1.example");
@@ -149,7 +161,7 @@ describe("0.17.0 auth page blocks", () => {
     fireEvent.change(container.querySelector("input[name=email]")!, { target: { value: "info@company1.example" } });
     fireEvent.submit(container.querySelector("form")!);
     expect(onSubmit).toHaveBeenCalledWith({ email: "info@company1.example" });
-    const { container: r } = render(<BlockResetPassword />);
+    const { container: r } = render(<BlockResetPassword footer={<a href="/login">Back to sign in</a>} />);
     expect(r.querySelectorAll(".oc-input-reveal")).toHaveLength(2);
     expect(r.querySelector(".oc-block-authcard-hint")!.textContent).toContain("8 characters");
     expect(r.querySelector(".oc-block-authcard-foot a")!.textContent).toBe("Back to sign in");
@@ -163,18 +175,46 @@ describe("0.17.0 auth page blocks", () => {
   });
 });
 
+const SB_BRAND = { title: "Documentation", sub: "v1.0.0", icon: "mdi:layers-outline" };
+const SB_GROUPS = [
+  { label: "Getting started", items: [{ label: "Introduction", icon: "mdi:book-open-variant-outline", current: true }, { label: "Installation", icon: "mdi:code-tags" }] },
+  { label: "Building", items: [{ label: "Components", icon: "mdi:layers-outline", badge: "24" }, { label: "Blocks", icon: "mdi:file-document-outline" }] },
+  { label: "Reference", open: false, items: [{ label: "Charts", icon: "mdi:chart-bar" }] },
+];
+const SB_NESTED = [
+  { label: "Platform", items: [
+    { label: "Dashboard", icon: "mdi:home-outline", open: true, items: [{ label: "Overview" }, { label: "Analytics" }, { label: "Reports" }] },
+    { label: "Projects", icon: "mdi:folder-outline", items: [{ label: "Active" }, { label: "Archived" }] },
+    { label: "Team", icon: "mdi:account-outline", items: [{ label: "Members" }] },
+  ] },
+];
+
 describe("0.17.0 sidebar blocks", () => {
+  it("0.18.0: without props no demo content (brand, menu, user, breadcrumb, placeholders)", () => {
+    for (const Block of [BlockSidebar01, BlockSidebar02, BlockSidebar03, BlockSidebar04, BlockSidebar05]) {
+      const { container } = render(<Block />);
+      const root = container.firstElementChild!;
+      expect(root.querySelector("aside.oc-sidebar")).not.toBeNull();
+      expect(root.querySelector(".oc-sidebar-header, .oc-sidebar-content, .oc-sidebar-footer, nav, .oc-block-sb-sep, .oc-block-sb-ph")).toBeNull();
+      expect(root.querySelector(".oc-block-sb-body")!.childElementCount).toBe(0);
+      expect(root.textContent).toBe("");
+    }
+  });
+
   it("sidebar-01: brand, labelled groups, badge, current page and user footer", () => {
-    const { container } = render(<BlockSidebar01 />);
+    const { container } = render(
+      <BlockSidebar01 brand={SB_BRAND} groups={SB_GROUPS} user={{ name: "User 1", email: "user1@company1.example", initials: "U1" }}
+        breadcrumbs={[{ label: "Building", href: "/docs", icon: "mdi:home-outline" }, { label: "Overview" }]} />,
+    );
     const root = container.firstElementChild!;
     expect(root.className).toBe("oc-block-sb");
     expect(root.querySelector(".oc-sidebar-header strong")!.textContent).toBe("Documentation");
-    expect(root.querySelectorAll(".oc-sidebar-group")).toHaveLength(2);
+    expect(root.querySelectorAll(".oc-sidebar-group")).toHaveLength(3);
     expect(root.querySelector(".oc-sidebar-group-label")!.textContent).toBe("Getting started");
     expect(root.querySelector("[aria-current=page] .oc-sidebar-menu-label")!.textContent).toBe("Introduction");
     expect(root.querySelector(".oc-sidebar-menu-badge")!.textContent).toBe("24");
     expect(root.querySelector(".oc-sidebar-footer .oc-user-name")!.textContent).toBe("User 1");
-    expect(root.querySelectorAll(".oc-block-sb-ph")).toHaveLength(4);
+    expect(root.querySelector(".oc-block-sb-sep")).not.toBeNull();
     expect(root.querySelector(".oc-breadcrumb-item[aria-current=page]")!.textContent).toBe("Overview");
   });
 
@@ -196,7 +236,7 @@ describe("0.17.0 sidebar blocks", () => {
   });
 
   it("sidebar-02: groups fold with details; open defaults to true", () => {
-    const { container } = render(<BlockSidebar02 />);
+    const { container } = render(<BlockSidebar02 groups={SB_GROUPS} />);
     const groups = container.querySelectorAll("details.oc-block-sb-group");
     expect(groups).toHaveLength(3);
     expect((groups[0] as HTMLDetailsElement).open).toBe(true);
@@ -206,10 +246,10 @@ describe("0.17.0 sidebar blocks", () => {
   });
 
   it("sidebar-03: visible submenus; sidebar-05: collapsible submenus", () => {
-    const { container } = render(<BlockSidebar03 />);
-    expect(container.querySelectorAll(".oc-sidebar-menu-sub")).toHaveLength(2);
+    const { container } = render(<BlockSidebar03 groups={SB_NESTED} />);
+    expect(container.querySelectorAll(".oc-sidebar-menu-sub")).toHaveLength(3);
     expect(container.querySelector("details")).toBeNull();
-    const { container: c5 } = render(<BlockSidebar05 />);
+    const { container: c5 } = render(<BlockSidebar05 groups={SB_NESTED} />);
     const items = c5.querySelectorAll("details.oc-sidebar-collapsible");
     expect(items).toHaveLength(3);
     expect((items[0] as HTMLDetailsElement).open).toBe(true);
@@ -404,9 +444,9 @@ describe("0.17.0 W4 route blocks (React)", () => {
 describe("0.17.0 W4 marketing blocks", () => {
   it("showcase: pill sits at the start like the snippet, cardMin sets the grid width", () => {
     const { container } = render(
-      <BlockShowcase eyebrow="Work" title="Websites" cardMin="20rem" projects={[{ href: "/p1", accent: "green", pill: "Website with CMS", name: "Project 1", image: "/s.png", imageAlt: "Shot" }]} />,
+      <BlockShowcase eyebrow="Work" title="Websites" cardMin="26rem" projects={[{ href: "/p1", accent: "green", pill: "Website with CMS", name: "Project 1", image: "/s.png", imageAlt: "Shot" }]} />,
     );
-    expect(container.querySelector(".oc-card-grid")!.getAttribute("style")).toContain("--oc-card-min: 20rem");
+    expect(container.querySelector(".oc-card-grid")!.getAttribute("style")).toContain("--oc-card-min: 26rem");
     expect(container.querySelector(".oc-pill")!.className).toBe("oc-pill oc-pill--accent justify-self-start");
     expect(container.querySelector("img")!.getAttribute("alt")).toBe("Shot");
   });
@@ -418,6 +458,14 @@ describe("0.17.0 W4 marketing blocks", () => {
     const plain = render(<BlockHeroCode title="T" code="x" />);
     expect(plain.container.querySelector(".oc-code-window")!.className).toBe("oc-code-window");
     expect(plain.container.querySelectorAll(".oc-icon-tile--float").length).toBe(3);
+    // 0.18.0: default tiles use the snippet's position classes (no inline style); own tiles take a class and/or style
+    const first = plain.container.querySelector(".oc-icon-tile--float")!;
+    expect(first.className).toBe("oc-icon-tile oc-icon-tile--float oc-accent--green absolute oc-block-hero-tile--1");
+    expect(first.getAttribute("style")).toBeNull();
+    const own = render(<BlockHeroCode title="T" code="x" tiles={[{ glyph: "A", accent: "cyan", className: "oc-block-hero-tile--3" }, { glyph: "B", accent: "green", style: { inset: "0px" } }]} />);
+    const ownTiles = own.container.querySelectorAll(".oc-icon-tile--float");
+    expect(ownTiles[0].className).toContain("oc-block-hero-tile--3");
+    expect(ownTiles[1].getAttribute("style")).toContain("inset: 0px");
   });
 
   it("product-grid: icon as glyph or webicon name", () => {
@@ -513,7 +561,8 @@ describe("BlockHeroOrbit 0.17.0 options", () => {
     expect(marks[3].style.getPropertyValue("--oc-orbit-angle")).toBe("300deg");
     expect(marks[0].firstElementChild?.className).toBe("oc-product-mark oc-product-mark--soft oc-accent--green");
     const center = container.querySelector<HTMLElement>(".oc-block-orbit-center")!;
-    expect(center.className).toBe("oc-block-orbit-center oc-product-mark oc-product-mark--xl oc-accent--blue");
+    expect(center.className).toBe("oc-block-orbit-center oc-block-orbit-center--mark oc-product-mark oc-product-mark--xl oc-accent--blue");
+    expect(center.getAttribute("style")).toBeNull();
     expect(center.getAttribute("aria-hidden")).toBe("true");
     expect(container.querySelector(".oc-code-window")).toBeNull();
   });

@@ -225,7 +225,11 @@ describe("compound Popover", () => {
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
   });
 
-  it("PopoverAnchor names the anchor; asChild trigger; old trigger prop unchanged", () => {
+  it("PopoverAnchor is the source of the open (0.18.0: no anchor name in a style); asChild trigger; old trigger prop unchanged", () => {
+    const sources: (Element | undefined)[] = [];
+    // a browser with anchor positioning: CSS places the panel, nothing is written on it
+    vi.stubGlobal("CSS", { supports: () => true, escape: (v: string) => v });
+    (HTMLElement.prototype as unknown as Record<string, unknown>).showPopover = function (this: HTMLElement, o?: { source?: Element }) { sources.push(o?.source); this.dataset.testOpen = "1"; };
     render(
       <Popover defaultOpen>
         <PopoverAnchor><span>Row 1</span></PopoverAnchor>
@@ -235,8 +239,10 @@ describe("compound Popover", () => {
     );
     const anchor = document.querySelector("[data-oc-popover-anchor]") as HTMLElement;
     const panel = document.querySelector(".oc-popover") as HTMLElement;
-    const name = anchor.style.getPropertyValue("anchor-name") || (anchor.style as unknown as Record<string, string>).anchorName;
-    expect(name).toBe(`--${panel.id}`);
+    expect(anchor.getAttribute("style")).toBeNull();
+    expect(panel.getAttribute("style")).toBeNull();
+    expect(sources).toEqual([anchor]);
+    vi.unstubAllGlobals();
     expect(screen.getByRole("button", { name: "More" }).className).toBe("oc-btn oc-btn--ghost");
     expect(panel.dataset.testOpen).toBe("1");
     render(<Popover trigger="Old">Old body</Popover>);

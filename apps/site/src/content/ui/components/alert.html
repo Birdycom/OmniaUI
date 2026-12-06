@@ -66,32 +66,32 @@ class Alert extends Component
           <p class="oc-section-content__desc"><code>--info</code>, <code>--success</code>, <code>--warning</code> and <code>--danger</code> color the border and the background with theme tokens, so they follow light and dark mode.</p>
           <oc-demo title="Alert - variants">
 <div class="oc-eg">
-  <div class="oc-eg__panels" style="--eg-min: 18rem">
+  <div class="oc-eg__panels oc-eg__panels--min-18">
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-alert--info</code>
       <div class="oc-eg__note">News the reader may want to know, nothing is wrong.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="background:var(--oc-card);padding:1rem">
+      <div class="oc-eg__stage oc-eg__stage--plain oc-eg__stage--card p-1">
         <div class="oc-alert oc-alert--info" role="status"><h4 class="oc-alert-title">Info</h4><p class="oc-alert-description">A new version is available.</p></div>
       </div>
     </div>
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-alert--success</code>
       <div class="oc-eg__note">Confirms that an action worked.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="background:var(--oc-card);padding:1rem">
+      <div class="oc-eg__stage oc-eg__stage--plain oc-eg__stage--card p-1">
         <div class="oc-alert oc-alert--success" role="status"><h4 class="oc-alert-title">Saved</h4><p class="oc-alert-description">Your changes have been saved.</p></div>
       </div>
     </div>
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-alert--warning</code>
       <div class="oc-eg__note">Something needs a look before the user goes on.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="background:var(--oc-card);padding:1rem">
+      <div class="oc-eg__stage oc-eg__stage--plain oc-eg__stage--card p-1">
         <div class="oc-alert oc-alert--warning" role="status"><h4 class="oc-alert-title">Check before publishing</h4><p class="oc-alert-description">Two products have no price yet.</p></div>
       </div>
     </div>
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-alert--danger</code>
       <div class="oc-eg__note">An action failed. <code>role="alert"</code> makes a screen reader read it at once.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="background:var(--oc-card);padding:1rem">
+      <div class="oc-eg__stage oc-eg__stage--plain oc-eg__stage--card p-1">
         <div class="oc-alert oc-alert--danger" role="alert"><h4 class="oc-alert-title">Payment failed</h4><p class="oc-alert-description">The card was declined. Try another payment method.</p></div>
       </div>
     </div>
@@ -155,7 +155,7 @@ class AlertVariants extends Component
           <h3 class="oc-section-content__title mt-2" id="inline">Inline <span class="oc-badge-version">v0.12.3</span></h3>
           <p class="oc-section-content__desc"><code>--inline</code> is a short tinted message right under a field or a form: an error or a hint, without the box spacing. With <code>--danger</code> the text takes the danger color too.</p>
           <oc-demo title="Alert - inline">
-<form class="oc-field" style="inline-size:min(100%, 22rem)" onsubmit="return false">
+<form class="oc-field inline-size-cap-88" onsubmit="return false">
   <label class="oc-label" for="alert-inline-budget">Monthly budget</label>
   <input class="oc-input" id="alert-inline-budget" value="-20" aria-invalid="true" aria-describedby="alert-inline-error">
   <div class="oc-alert oc-alert--inline oc-alert--danger" id="alert-inline-error" role="alert"><p class="oc-alert-description">Enter an amount of 0 or more.</p></div>
@@ -167,7 +167,7 @@ export function Example() {
   const [budget, setBudget] = useState("-20");
   const invalid = Number(budget) &lt; 0;
   return (
-    &lt;form className="oc-field" style={{ inlineSize: "min(100%, 22rem)" }} onSubmit={(e) =&gt; e.preventDefault()}&gt;
+    &lt;form className="oc-field inline-size-cap-88" onSubmit={(e) =&gt; e.preventDefault()}&gt;
       &lt;Label htmlFor="alert-inline-budget"&gt;Monthly budget&lt;/Label&gt;
       &lt;Input id="alert-inline-budget" value={budget} onChange={(e) =&gt; setBudget(e.target.value)} error={invalid} aria-describedby={invalid ? "alert-inline-error" : undefined} /&gt;
       {invalid &amp;&amp; &lt;Alert inline variant="danger" id="alert-inline-error" role="alert"&gt;Enter an amount of 0 or more.&lt;/Alert&gt;}
@@ -183,14 +183,14 @@ const invalid = computed(() =&gt; Number(budget.value) &lt; 0);
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;form class="oc-field" style="inline-size:min(100%, 22rem)" @submit.prevent&gt;
+  &lt;form class="oc-field inline-size-cap-88" @submit.prevent&gt;
     &lt;OcLabel for="alert-inline-budget"&gt;Monthly budget&lt;/OcLabel&gt;
     &lt;OcInput id="alert-inline-budget" v-model="budget" :error="invalid" :aria-describedby="invalid ? 'alert-inline-error' : undefined" /&gt;
     &lt;OcAlert v-if="invalid" inline variant="danger" id="alert-inline-error" role="alert"&gt;Enter an amount of 0 or more.&lt;/OcAlert&gt;
   &lt;/form&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- In your view the message comes from the validator: wrap the alert in @error('budget') … @enderror and use $message --}}
-&lt;form class="oc-field" style="inline-size:min(100%, 22rem)" method="post" action="/budget"&gt;
+&lt;form class="oc-field inline-size-cap-88" method="post" action="/budget"&gt;
     @csrf
     &lt;x-oc::label for="alert-inline-budget"&gt;Monthly budget&lt;/x-oc::label&gt;
     &lt;x-oc::input id="alert-inline-budget" name="budget" value="-20" error aria-describedby="alert-inline-error" /&gt;
@@ -221,7 +221,7 @@ class MonthlyBudget extends Component
 }
 
 {{-- resources/views/livewire/monthly-budget.blade.php --}}
-&lt;form class="oc-field" style="inline-size:min(100%, 22rem)" wire:submit="save"&gt;
+&lt;form class="oc-field inline-size-cap-88" wire:submit="save"&gt;
     &lt;x-oc::label for="alert-inline-budget"&gt;Monthly budget&lt;/x-oc::label&gt;
     &lt;x-oc::wire.input id="alert-inline-budget" model="budget" blur aria-describedby="alert-inline-error" /&gt;
     @error('budget')
@@ -233,7 +233,7 @@ class MonthlyBudget extends Component
           <h3 class="oc-section-content__title mt-2" id="alarm">Alarm: must be seen <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">For a message that someone has to see now, such as a team asking for help or a payment that failed. With <code>data-state="new"</code> it gets a thick edge in its tone and a slow pulsing ring, until someone presses Seen. Your app then sets <code>data-state="seen"</code>: the alarm stays, but calm, until it is closed. Give a new alarm <code>role="alert"</code>, so screen readers say it at once. <code>.oc-alert-icon</code> puts an icon in a soft circle on the left, and <code>.oc-alert-actions</code> puts the buttons on the right (under the text when there is no room). Press Seen on the first alarm. With reduced motion the ring stays still. Sound is up to your app: browsers only play it after the user has clicked something on the page.</p>
           <oc-demo title="Alert - alarm">
-<div style="display:grid;gap:0.75rem;inline-size:100%">
+<div class="d-grid gap-0.7 inline-size-full">
   <div class="oc-alert oc-alert--danger oc-alert--alarm" data-state="new" role="alert">
     <span class="oc-alert-icon" aria-hidden="true"><iconify-icon icon="mdi:lifebuoy"></iconify-icon></span>
     <div class="oc-alert-body">
@@ -253,7 +253,7 @@ class MonthlyBudget extends Component
     <div class="oc-alert-actions"><button type="button" class="oc-btn oc-btn--outline oc-btn--sm">Close</button></div>
   </div>
 </div>
-<oc-code lang="html">&lt;div style="display:grid;gap:0.75rem;inline-size:100%"&gt;
+<oc-code lang="html">&lt;div class="d-grid gap-0.7 inline-size-full"&gt;
   &lt;div class="oc-alert oc-alert--danger oc-alert--alarm" data-state="new" role="alert"&gt;
     &lt;span class="oc-alert-icon" aria-hidden="true"&gt;&lt;iconify-icon icon="mdi:lifebuoy"&gt;&lt;/iconify-icon&gt;&lt;/span&gt;
     &lt;div class="oc-alert-body"&gt;
@@ -318,7 +318,7 @@ class HelpRequests extends Component
 }
 
 {{-- resources/views/livewire/help-requests.blade.php --}}
-&lt;div style="display:grid;gap:0.75rem;inline-size:100%"&gt;
+&lt;div class="d-grid gap-0.7 inline-size-full"&gt;
     {{-- "new" pulses (role alert) until someone presses Seen --}}
     &lt;x-oc::alert :alarm="$helpSeen ? 'seen' : 'new'" icon="mdi:lifebuoy" title="Team 3 asks for help"&gt;
         Near the old gate · 2 minutes ago

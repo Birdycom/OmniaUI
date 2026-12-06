@@ -276,7 +276,7 @@ describe("0.17.0 color field contrast", () => {
     expect(items.map((li) => li.getAttribute("data-ok"))).toEqual(["true", "false", "true"]);
     expect(items[1].textContent).toContain("On the light page");
     expect(items[1].textContent).toContain("Too low");
-    expect(items[0].querySelector<HTMLElement>(".oc-color-field-sample")!.style.color).toBe("rgb(11, 16, 32)");
+    expect(items[0].querySelector<HTMLElement>(".oc-color-field-sample")!.style.getPropertyValue("--oc-color-field-fg")).toBe("#0b1020");
   });
 });
 

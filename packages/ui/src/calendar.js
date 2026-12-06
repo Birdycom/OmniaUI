@@ -73,8 +73,10 @@ export function bindCalendar(root) {
   const mode = root.dataset.ocCalendar === "range" ? "range" : "single";
   const days = () => [...root.querySelectorAll(DAY)].filter((b) => !b.disabled);
   const lang = root.closest("[lang]")?.getAttribute("lang") || document.documentElement.lang || undefined;
-  // data-format on the summary: short (12 Oct 2026, default), long (12 October 2026), full (Monday 12 October 2026).
+  // data-format on the summary: short (12 Oct 2026, default), long (12 October 2026), full (Monday 12 October 2026),
+  // day (0.18.0: Monday 12 October, capitalised; the day title of a booking calendar).
   const FORMATS = {
+    day: { weekday: "long", day: "numeric", month: "long" },
     short: { day: "numeric", month: "short", year: "numeric" },
     long: { day: "numeric", month: "long", year: "numeric" },
     full: { weekday: "long", day: "numeric", month: "long", year: "numeric" },
@@ -104,7 +106,8 @@ export function bindCalendar(root) {
       const fmt = fmtFor(out);
       const tpl = out.dataset.template || (mode === "range" ? "{start} – {end}" : "{date}");
       const days = end ? Math.round((toDate(end) - toDate(start)) / 86400000) + 1 : 1;
-      out.textContent = tpl.replace("{date}", fmt.format(toDate(start))).replace("{start}", fmt.format(toDate(start))).replace("{end}", end ? fmt.format(toDate(end)) : "…").replace("{days}", String(days));
+      const text = tpl.replace("{date}", fmt.format(toDate(start))).replace("{start}", fmt.format(toDate(start))).replace("{end}", end ? fmt.format(toDate(end)) : "…").replace("{days}", String(days));
+      out.textContent = out.dataset.format === "day" ? text.charAt(0).toUpperCase() + text.slice(1) : text;
     }
     const field = root.querySelector("input[data-oc-calendar-value]");
     if (field && start) field.value = mode === "range" ? `${start}/${end ?? ""}` : start;

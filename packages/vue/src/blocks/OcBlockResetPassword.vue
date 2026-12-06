@@ -17,7 +17,6 @@ const props = withDefaults(defineProps<AuthResetProps>(), {
   confirmLabel: 'Confirm password',
   hint: 'At least 8 characters, with a number and a symbol.',
   submitLabel: 'Reset password',
-  footerLink: () => ({ label: 'Back to sign in', href: '#' }),
 })
 const emit = defineEmits<{ submit: [event: SubmitEvent]; social: [index: number] }>()
 </script>

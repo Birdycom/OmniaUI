@@ -14,13 +14,13 @@
         <div class="oc-section-content">
           <p class="oc-section-content__desc">A whole conversation: header with an actions menu, scrolling messages and a reply box. Type a reply and press Ctrl + Enter or the send button: this demo adds it as a bubble with the few lines of script in the HTML tab.</p>
           <oc-demo title="Message thread" size="tall">
-<section class="oc-message-thread" aria-labelledby="oc-thread-demo-title" style="inline-size:100%;max-inline-size:40rem">
+<section class="oc-message-thread inline-size-full max-inline-size-160" aria-labelledby="oc-thread-demo-title">
   <header class="oc-message-thread__header">
     <div class="oc-message-thread__heading">
       <h3 class="oc-message-thread__title" id="oc-thread-demo-title">Kitchen worktop: which finish?</h3>
       <p class="oc-message-thread__meta"><strong>Project 1</strong> · Customer 1 → Customer 6 · 14 Oct 2026</p>
     </div>
-    <div class="oc-avatar-group oc-message-thread__people" aria-label="2 participants"><span class="oc-avatar" title="Customer 1">C1</span><span class="oc-avatar" title="Customer 6">C6</span></div>
+    <div class="oc-avatar-group oc-message-thread__people" aria-label="2 participants"><span class="oc-avatar oc-tooltip" data-tooltip="Customer 1">C1</span><span class="oc-avatar oc-tooltip" data-tooltip="Customer 6">C6</span></div>
     <div class="oc-message-thread__actions">
       <span class="oc-badge oc-badge--destructive">Urgent</span>
       <button type="button" class="oc-message-thread__icon-btn" popovertarget="oc-thread-demo-menu" aria-label="Conversation actions"><svg data-icon="mdi:dots-vertical" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 16a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2m0-6a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2m0-6a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2"/></svg></button>
@@ -156,7 +156,7 @@ export function Example() {
   return (
     &lt;MessageThread
       id="oc-thread-demo"
-      style={{ inlineSize: "100%", maxInlineSize: "40rem" }}
+      className="inline-size-full max-inline-size-160"
       title="Kitchen worktop: which finish?"
       project="Project 1"
       meta="Customer 1 → Customer 6 · 14 Oct 2026"
@@ -208,12 +208,13 @@ async function sendMessage(text: string) {
 &lt;template&gt;
   &lt;OcMessageThread
     id="oc-thread-demo"
-    style="inline-size:100%;max-inline-size:40rem"
+    class="inline-size-full max-inline-size-160"
     title="Kitchen worktop: which finish?"
     project="Project 1"
     meta="Customer 1 → Customer 6 · 14 Oct 2026"
     :participants="[{ initials: 'C1', name: 'Customer 1' }, { initials: 'C6', name: 'Customer 6' }]"
     :status="{ label: 'Urgent', variant: 'destructive' }"
+    :menu="[{ name: 'unread', label: 'Mark as unread' }, { name: 'archive', label: 'Move to archive' }, { separator: true }, { name: 'delete', label: 'Delete conversation', destructive: true }]"
     :messages="messages"
     :on-send="sendMessage"
   /&gt;
@@ -235,7 +236,7 @@ async function sendMessage(text: string) {
         ['sender' =&gt; 'Customer 1', 'avatar' =&gt; 'C1', 'time' =&gt; '10:02', 'datetime' =&gt; '2026-10-24T10:02', 'text' =&gt; 'Client signed. Can you confirm the edge profile before 16:00?'],
     ];
 @endphp
-&lt;x-oc::message-thread id="oc-thread-demo" style="inline-size:100%;max-inline-size:40rem"
+&lt;x-oc::message-thread id="oc-thread-demo" class="inline-size-full max-inline-size-160"
     title="Kitchen worktop: which finish?"
     project="Project 1"
     meta="Customer 1 → Customer 6 · 14 Oct 2026"
@@ -288,7 +289,7 @@ class MessageThread extends Component
 
 {{-- resources/views/livewire/message-thread.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::message-thread id="oc-thread-demo" style="inline-size:100%;max-inline-size:40rem"
+    &lt;x-oc::message-thread id="oc-thread-demo" class="inline-size-full max-inline-size-160"
         title="Kitchen worktop: which finish?"
         project="Project 1"
         meta="Customer 1 → Customer 6 · 14 Oct 2026"
@@ -313,7 +314,7 @@ class MessageThread extends Component
           </oc-demo>
         <h3 id="busy" class="oc-section-content__title mt-2">Sending state</h3><p class="oc-section-content__desc">Set <code>aria-busy="true"</code> on the thread while a message or a large upload is on its way. The overlay blocks double sends and tells the user to wait. Remove the attribute when the server answers.</p>
           <oc-demo title="Sending state">
-<section class="oc-message-thread oc-message-thread--plain" aria-busy="true" aria-labelledby="oc-thread-busy-title" style="--oc-message-thread-height:16rem;inline-size:100%;max-inline-size:28rem">
+<section class="oc-message-thread oc-message-thread--plain inline-size-full max-inline-size-md oc-message-thread--h-16" aria-busy="true" aria-labelledby="oc-thread-busy-title">
   <header class="oc-message-thread__header">
     <div class="oc-message-thread__heading"><h3 class="oc-message-thread__title" id="oc-thread-busy-title">Delivery note 4471</h3><p class="oc-message-thread__meta">Workshop · Customer 2</p></div>
   </header>
@@ -334,7 +335,7 @@ export function Example() {
       id="oc-thread-busy"
       plain
       busy
-      style={{ "--oc-message-thread-height": "16rem", inlineSize: "100%", maxInlineSize: "28rem" } as CSSProperties}
+      className="inline-size-full max-inline-size-md oc-message-thread--h-16"
       title="Delivery note 4471"
       meta="Workshop · Customer 2"
       participants={[]}
@@ -356,7 +357,7 @@ import { OcMessageThread } from "@birdycom/omniaui-vue";
     id="oc-thread-busy"
     plain
     busy
-    style="--oc-message-thread-height:16rem;inline-size:100%;max-inline-size:28rem"
+    class="inline-size-full max-inline-size-md oc-message-thread--h-16"
     title="Delivery note 4471"
     project=""
     meta="Workshop · Customer 2"
@@ -369,7 +370,7 @@ import { OcMessageThread } from "@birdycom/omniaui-vue";
     busy-title="Uploading attachment and sending…"
   /&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::message-thread id="oc-thread-busy" plain busy style="--oc-message-thread-height:16rem;inline-size:100%;max-inline-size:28rem"
+<oc-code lang="blade">&lt;x-oc::message-thread id="oc-thread-busy" plain busy class="inline-size-full max-inline-size-md oc-message-thread--h-16"
     title="Delivery note 4471" project="" meta="Workshop · Customer 2"
     :participants="[]" :status="[]" :menu="[]" :live="false"
     :messages="[['avatar' =&gt; 'C2', 'time' =&gt; '11:05', 'datetime' =&gt; '2026-10-24T11:05', 'text' =&gt; 'Can you send me the signed delivery note?']]"
@@ -399,7 +400,7 @@ class MessageThreadSendingState extends Component
 
 {{-- resources/views/livewire/message-thread-sending-state.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::message-thread id="oc-thread-busy" plain :busy="$uploading" style="--oc-message-thread-height:16rem;inline-size:100%;max-inline-size:28rem"
+    &lt;x-oc::message-thread id="oc-thread-busy" plain :busy="$uploading" class="inline-size-full max-inline-size-md oc-message-thread--h-16"
         title="Delivery note 4471" project="" meta="Workshop · Customer 2"
         :participants="[]" :status="[]" :menu="[]" :live="false"
         :messages="$messages"

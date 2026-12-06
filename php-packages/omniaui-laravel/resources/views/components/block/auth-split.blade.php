@@ -9,59 +9,54 @@
        .oc-block-authsplit-title / -subtitle: Heading and sub line
        .oc-block-authsplit-fields / -row: Field stack and a justified row (remember me / forgot password)
      Slots: logo, quote, title, subtitle, fields, submit, footer link
-     Blade: <x-oc::block.auth-split> - attributes merge onto the root element; props: action => #, method => post.
-     Blade slots (each falls back to the snippet content when empty): logo, quote, title, subtitle, fields.
-     Props (0.17.0, optional): photo (image URL: .oc-block-authsplit-brand--photo with --oc-authsplit-photo), logo-href (default #),
-       form (array of extra attributes on the form, e.g. ['wire:submit' => 'login'] for Livewire; it can also override action / method),
-       heading-level (1 default; 2 renders the title as an h2 with the same look).
+     Blade: <x-oc::block.auth-split> - attributes merge onto the root element. Written by hand (MANUAL in tools/build-blocks.mjs).
+     0.18.0: the props follow React and Vue; without them the block shows only the generic texts (title, labels, buttons): no
+       logo, quote, subtitle, placeholder or forgot-password link.
+     Blade slots (a plain string works too): logo (brand link content; the link is only there with it), quote (the quote; with
+       quote-author it becomes the paragraph, without it the slot fills the whole blockquote), title (default "Welcome back"),
+       subtitle, fields (replaces the fields, row and button).
+     Props (optional): action (default #), method (default post), quote-author, submit-label (default "Sign in"), remember-label
+       (default "Remember me"), forgot-href (the forgot-password link is only shown with it), forgot-label (default "Forgot
+       password?"), email-placeholder, photo (image URL: .oc-block-authsplit-brand--photo with --oc-authsplit-photo),
+       logo-href (default /), form (array of extra attributes on the form, e.g. ['wire:submit' => 'login'] for Livewire; it can
+       also override action / method), heading-level (1 default; 2 renders the title as an h2 with the same look).
 --}}
-@props(['action' => '#', 'method' => 'post', 'logo' => null, 'quote' => null, 'title' => null, 'subtitle' => null, 'fields' => null, 'photo' => null, 'logoHref' => '#', 'form' => null, 'headingLevel' => 1])
+@props(['action' => '#', 'method' => 'post', 'logo' => null, 'quote' => null, 'quoteAuthor' => null, 'title' => null, 'subtitle' => null, 'fields' => null, 'photo' => null, 'logoHref' => '/', 'form' => null, 'headingLevel' => 1, 'submitLabel' => 'Sign in', 'rememberLabel' => 'Remember me', 'forgotHref' => null, 'forgotLabel' => 'Forgot password?', 'emailPlaceholder' => null])
 @php
+    $ocFilled = fn ($v) => isset($v) && ! is_array($v) && trim((string) $v) !== '';
     $ocAuthSplitForm = (new \Illuminate\View\ComponentAttributeBag(is_array($form) ? $form : []))
         ->merge(['class' => 'oc-block-authsplit-card', 'action' => $action, 'method' => $method]);
     $ocHeading = (int) $headingLevel === 2 ? 'h2' : 'h1';
 @endphp
 <div {{ $attributes->merge(['class' => 'oc-block-authsplit']) }}>
   <aside class="oc-block-authsplit-brand{{ $photo ? ' oc-block-authsplit-brand--photo' : '' }}"@if ($photo) style="--oc-authsplit-photo: url('{{ $photo }}')"@endif>
-    <a class="oc-block-authsplit-logo" href="{{ $logoHref }}">
-        @if (isset($logo) && trim((string) $logo) !== '')
-            {{ $logo }}
-        @else
-        <svg data-icon="mdi:home-outline" class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81zM12 3L2 12h3v8h6v-6h2v6h6v-8h3"/></svg> Company 1
-        @endif
-    </a>
+    @if ($ocFilled($logo))
+    <a class="oc-block-authsplit-logo" href="{{ $logoHref }}">{{ $logo }}</a>
+    @endif
+    @if ($ocFilled($quote))
     <blockquote class="oc-block-authsplit-quote">
-        @if (isset($quote) && trim((string) $quote) !== '')
-            {{ $quote }}
-        @else
-      <p>&ldquo;One calm place for contacts, invoices and the day-to-day work.&rdquo;</p>
-      <footer>User 1, founder</footer>
-        @endif
+      @if ($ocFilled($quoteAuthor))
+      <p>{{ $quote }}</p>
+      <footer>{{ $quoteAuthor }}</footer>
+      @else
+      {{ $quote }}
+      @endif
     </blockquote>
+    @endif
   </aside>
   <div class="oc-block-authsplit-form">
     <form {{ $ocAuthSplitForm }}>@unless (strtolower((string) $ocAuthSplitForm->get('method', $method)) === 'get') @csrf @endunless
-      <{{ $ocHeading }} class="oc-block-authsplit-title">
-          @if (isset($title) && trim((string) $title) !== '')
-              {{ $title }}
-          @else
-          Welcome back
-          @endif
-      </{{ $ocHeading }}>
-      <p class="oc-block-authsplit-subtitle">
-          @if (isset($subtitle) && trim((string) $subtitle) !== '')
-              {{ $subtitle }}
-          @else
-          Sign in to your workspace
-          @endif
-      </p>
+      <{{ $ocHeading }} class="oc-block-authsplit-title">{{ $ocFilled($title) ? $title : 'Welcome back' }}</{{ $ocHeading }}>
+      @if ($ocFilled($subtitle))
+      <p class="oc-block-authsplit-subtitle">{{ $subtitle }}</p>
+      @endif
       <div class="oc-block-authsplit-fields">
-          @if (isset($fields) && trim((string) $fields) !== '')
-              {{ $fields }}
-          @else
+        @if ($ocFilled($fields))
+        {{ $fields }}
+        @else
         <div class="oc-field">
           <label class="oc-field-label" for="oc-authsplit-email">E-mail</label>
-          <input class="oc-input" id="oc-authsplit-email" name="email" type="email" autocomplete="username" placeholder="name@company1.example" required>
+          <input class="oc-input" id="oc-authsplit-email" name="email" type="email" autocomplete="username"@if ($emailPlaceholder) placeholder="{{ $emailPlaceholder }}"@endif required>
         </div>
         <div class="oc-field">
           <label class="oc-field-label" for="oc-authsplit-password">Password</label>
@@ -71,11 +66,13 @@
           </div>
         </div>
         <div class="oc-block-authsplit-row">
-          <label><input class="oc-checkbox" type="checkbox" name="remember"> Remember me</label>
-          <a class="oc-link" href="#">Forgot password?</a>
-        </div>
-        <button class="oc-btn" type="submit" style="width:100%">Sign in</button>
+          <label><input class="oc-checkbox" type="checkbox" name="remember"> {{ $rememberLabel }}</label>
+          @if ($forgotHref)
+          <a class="oc-link" href="{{ $forgotHref }}">{{ $forgotLabel }}</a>
           @endif
+        </div>
+        <button class="oc-btn w-full" type="submit">{{ $submitLabel }}</button>
+        @endif
       </div>
     </form>
   </div>

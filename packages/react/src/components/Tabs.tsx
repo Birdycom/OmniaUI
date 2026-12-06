@@ -1,10 +1,11 @@
 "use client";
 
-import { createContext, forwardRef, useCallback, useContext, useId } from "react";
+import { createContext, forwardRef, useCallback, useContext, useEffect, useId, useState } from "react";
 import type { ButtonHTMLAttributes, HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import { cx } from "../utils";
 import { useControllable } from "../hooks";
 import { webiconNode } from "./Webicon";
+import { revealTab } from "../../../ui/src/tabs.js";
 
 export interface TabItem {
   value: string;
@@ -53,10 +54,28 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   const first = tabs?.find((t) => !t.disabled) ?? tabs?.[0];
   const report = useCallback((v: string) => { onChange?.(v); onValueChange?.(v); }, [onChange, onValueChange]);
   const [current, setCurrent] = useControllable<string>(value, defaultValue ?? first?.value ?? "", report);
+  // 0.18.0: how many TabsContent elements are mounted per value (a count, so two panels with one value stay right); a
+  // trigger only points aria-controls at a panel that exists. Until the first effect (server render and hydration) every
+  // trigger keeps aria-controls, so the server HTML has it and hydration matches.
+  const [panels, setPanels] = useState<ReadonlyMap<string, number>>(() => new Map());
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const register = useCallback((v: string) => {
+    const bump = (by: number) => setPanels((s) => {
+      const n = new Map(s);
+      const c = (n.get(v) ?? 0) + by;
+      if (c > 0) n.set(v, c);
+      else n.delete(v);
+      return n;
+    });
+    bump(1);
+    return () => bump(-1);
+  }, []);
+  const hasPanel = useCallback((v: string) => !mounted || (panels.get(v) ?? 0) > 0, [mounted, panels]);
   if (module) (rest as Record<string, unknown>)["data-module"] = module;
   if (!tabs) {
     return (
-      <TabsContext.Provider value={{ value: current, select: setCurrent, base: group, variant }}>
+      <TabsContext.Provider value={{ value: current, select: setCurrent, base: group, variant, hasPanel, register }}>
         <div ref={ref} className={cx("oc-tabs", className)} {...rest} />
       </TabsContext.Provider>
     );
@@ -84,7 +103,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               aria-selected={current === t.value}
               aria-controls={`${group}-${i + 1}`}
               disabled={t.disabled}
-              onClick={() => setCurrent(t.value)}
+              onClick={(e) => { setCurrent(t.value); revealTab(e.currentTarget); }}
             >
               {inner(t)}
             </button>
@@ -109,7 +128,16 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       <div className={listClass} role="tablist" aria-label={listLabel}>
         {tabs.map((t) => (
           <label className="oc-tab-trigger" key={t.value}>
-            <input type="radio" name={group} value={t.value} checked={current === t.value} disabled={t.disabled} onChange={() => setCurrent(t.value)} /> {inner(t)}
+            {/* 0.18.0: the chosen or focused tab scrolls into view in a scrolling tab list */}
+            <input
+              type="radio"
+              name={group}
+              value={t.value}
+              checked={current === t.value}
+              disabled={t.disabled}
+              onChange={(e) => { setCurrent(t.value); revealTab(e.currentTarget.closest<HTMLElement>("label")); }}
+              onFocus={(e) => revealTab(e.currentTarget.closest<HTMLElement>("label"))}
+            /> {inner(t)}
           </label>
         ))}
       </div>
@@ -132,6 +160,10 @@ interface TabsContextValue {
   /** Base of the tab and panel ids. */
   base: string;
   variant?: "pill" | "vertical";
+  /** True when a TabsContent with this value is mounted (and always before the first effect: server render). 0.18.0 */
+  hasPanel: (value: string) => boolean;
+  /** Called by TabsContent on mount; returns the unregister function. */
+  register: (value: string) => () => void;
 }
 const TabsContext = createContext<TabsContextValue | null>(null);
 
@@ -221,12 +253,13 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
       role="tab"
       id={`${ctx.base}-tab-${idPart(value)}`}
       aria-selected={on}
-      aria-controls={`${ctx.base}-${idPart(value)}`}
+      // 0.18.0: only when its TabsContent is mounted (no reference to a panel that is not in the DOM)
+      aria-controls={ctx.hasPanel(value) ? `${ctx.base}-${idPart(value)}` : undefined}
       tabIndex={on || !ctx.value ? 0 : -1}
       data-state={on ? "active" : "inactive"}
       onClick={(e) => {
         onClick?.(e);
-        if (!e.defaultPrevented) ctx.select(value);
+        if (!e.defaultPrevented) { ctx.select(value); revealTab(e.currentTarget); }
       }}
       {...rest}
     >
@@ -247,6 +280,8 @@ export interface TabsContentProps extends HTMLAttributes<HTMLDivElement> {
 export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function TabsContent({ value, forceMount = true, className, children, ...rest }, ref) {
   const ctx = useTabs("TabsContent");
   const on = ctx.value === value;
+  const { register } = ctx;
+  useEffect(() => register(value), [register, value]);
   return (
     <div
       ref={ref}

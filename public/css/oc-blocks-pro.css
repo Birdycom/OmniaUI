@@ -1,10 +1,18 @@
-/*! OmniaUI Pro v0.17.3 - commercial software, NOT open source and NOT under the MIT license.
+/*! OmniaUI Pro v0.18.0 - commercial software, NOT open source and NOT under the MIT license.
    Copyright (c) 2026 Serge Cools (Birdycom). All rights reserved.
    Use only with a valid OmniaUI Pro license: https://omniaui.eu/legal/pro-license (buy: https://omniaui.eu/ui/pro). */
 /* File: packages/pro/src/pro.css
    Description: OmniaUI Pro - block styles that only the Pro blocks use. Load after @birdycom/omniaui-blocks.
    Map: rules taken from @birdycom/omniaui-blocks blocks.css, per section (parts/*.css are appended by the build).
    Colors: --oc-* theme tokens and Omnia palette tokens only. */
+
+/* 0.18.0: a centered Pro block (max width + auto side margins) fills its parent up to that max width, also as a child
+   of a grid or a flex column (auto margins alone size it to fit-content, so it did not shrink on a phone). */
+:where(.oc-block-masonry, .oc-block-services, .oc-block-services-head, .oc-block-watch) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
 
 /* From blocks.css - APPLICATION BLOCKS (v0.2.0) — composed sections for app UIs */
 
@@ -24,12 +32,21 @@
 }
 
 .oc-block-kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+/* 0.18.0: every head is as high as the icon (1.1rem at 1.25em), with or without one, so the labels, numbers and trends of
+   the cards side by side start on one line; grid-auto-rows: 1fr above keeps the cards equally high across rows. */
+.oc-block-kpi-head { min-block-size: calc(1.1rem * 1.25); }
 
 .oc-block-kpi-label { font-size: 0.8125rem; font-weight: 500; color: var(--oc-muted-foreground); }
 
-.oc-block-kpi-icon { font-size: 1.1rem; color: var(--oc-muted-foreground); }
+.oc-block-kpi-icon { font-size: 1.1rem; line-height: 1; color: var(--oc-muted-foreground); }
 
 .oc-block-kpi-value { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--oc-foreground); }
+/* 0.18.0: a big amount gets a smaller font in a narrow card instead of running past its edge; the last resort is an
+   ellipsis (the full value stays in the text). The card is a size container (it always sits in a grid cell). */
+.oc-block-kpi { container: oc-block-kpi / inline-size; min-inline-size: 0; contain-intrinsic-inline-size: auto 13rem; }
+.oc-block-kpi-value { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@container oc-block-kpi (max-width: 16rem) { .oc-block-kpi-value { font-size: 1.375rem; } }
+@container oc-block-kpi (max-width: 13rem) { .oc-block-kpi-value { font-size: 1.125rem; } }
 
 .oc-block-kpi-delta { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; font-weight: 600; color: var(--oc-muted-foreground); }
 
@@ -134,8 +151,13 @@
   .oc-block-sb--both > .oc-sidebar:not(.oc-sidebar--right) .oc-sidebar-menu-button { justify-content: center; padding-inline: 0; }
 }
 @container oc-block-sb (max-width: 30rem) {
-  .oc-block-sb--both { grid-template-columns: auto minmax(0, 1fr); }
   .oc-block-sb--both > .oc-sidebar--right { display: none; }
+  /* The icon rail keeps its line on the side (the free frame stacks the other variants). */
+  .oc-block-sb--both > .oc-sidebar:not(.oc-sidebar--right) { grid-column: auto; order: 0; border-block-end: 0; border-inline-end: 1px solid var(--oc-border); }
+  .oc-block-sb--both > .oc-block-sb-main { grid-column: auto; }
+  /* Phone width: the sidebar (and the rail) go above the page, as the free variants stack. */
+  .oc-block-sb--right > .oc-sidebar { order: -1; }
+  .oc-block-sb--double > .oc-block-sb-rail { order: -2; flex-direction: row; inline-size: auto; border-inline-end: 0; border-block-end: 1px solid var(--oc-border); }
 }
 
 .oc-block-sb--inset { background: var(--oc-muted); }
@@ -151,6 +173,11 @@
   border: 1px solid var(--oc-border);
   border-radius: calc(var(--oc-radius) + 4px);
   overflow: hidden;
+}
+
+/* Phone width: the inset page sits under the sidebar, so it gets its side margin back. */
+@container oc-block-sb (max-width: 30rem) {
+  .oc-block-sb--inset > .oc-block-sb-main { margin-block-start: 0; margin-inline-start: 0.5rem; }
 }
 
 .oc-block-sb-bar--sticky { position: sticky; inset-block-start: 0; z-index: 1; }
@@ -209,6 +236,9 @@
 
 .oc-block-chart-foot { margin: 0; font-size: 0.75rem; color: var(--oc-muted-foreground); }
 
+/* Foot line and closing legend sit on the bottom edge, so cards in one row line up even when a chart is shorter. */
+.oc-block-chart > :is(.oc-block-chart-foot, .oc-chart-legend:last-child) { margin-block-start: auto; }
+
 .oc-block-chart-svg { display: block; inline-size: 100%; block-size: 9rem; overflow: visible; }
 
 .oc-block-chart-grid { stroke: var(--oc-chart-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -238,7 +268,8 @@
   aspect-ratio: 1;
   margin-inline: auto;
   border-radius: 50%;
-  background: conic-gradient(var(--oc-chart-1) 0 40%, var(--oc-chart-2) 0 65%, var(--oc-chart-3) 0 82%, var(--oc-chart-4) 0 100%);
+  /* 0.18.0: the stops of a donut as data (--oc-pie-stops: var(--oc-chart-1) 0% 40%, …); without them the sample */
+  background: conic-gradient(var(--oc-pie-stops, var(--oc-chart-1) 0 40%, var(--oc-chart-2) 0 65%, var(--oc-chart-3) 0 82%, var(--oc-chart-4) 0 100%));
 }
 
 .oc-block-chart-donut::before { content: ""; position: absolute; inset: 22%; border-radius: 50%; background: var(--oc-card); }
@@ -285,7 +316,7 @@
 
 .oc-block-chart-value { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
-.oc-block-chart-grid-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.oc-block-chart-grid-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); grid-auto-rows: 1fr; gap: 1rem; }
 
 /* ===================================================================
    CALENDAR BLOCKS (calendar-01..05) — compose .oc-calendar
@@ -892,7 +923,7 @@
   background: var(--oc-card);
   transition: box-shadow 0.2s, opacity 0.2s;
 }
-.oc-block-form-builder-field:hover { box-shadow: 0 2px 10px oklch(from var(--color-black-50) l c h / 0.08); }
+.oc-block-form-builder-field:hover { box-shadow: var(--oc-shadow-md); }
 .oc-block-form-builder-field.is-dragging { opacity: 0.45; }
 .oc-block-form-builder-field.is-drop-before { box-shadow: 0 -3px 0 var(--oc-primary); }
 .oc-block-form-builder-field.is-drop-after { box-shadow: 0 3px 0 var(--oc-primary); }
@@ -945,6 +976,11 @@
 }
 @container (width < 30rem) {
   .oc-block-form-builder-grid { grid-template-columns: minmax(0, 1fr); }
+  /* 0.18.0: Edit / remove go under the label and chips, so a chip ("first_name", "checkbox_group") keeps its line;
+     only a chip that is wider than the whole column still breaks. */
+  .oc-block-form-builder-field { grid-template-columns: auto minmax(0, 1fr); }
+  .oc-block-form-builder-field-actions { grid-column: 2; justify-self: end; }
+  .oc-block-form-builder-chips > * { max-inline-size: 100%; white-space: normal; overflow-wrap: break-word; }
 }
 
 /* parts/app-media-manager.css */
@@ -1265,6 +1301,11 @@
   .oc-block-shop .oc-gallery--side > .oc-gallery__thumbs:not(:has(> .oc-gallery__thumb:nth-of-type(5))) > .oc-gallery__thumb { inline-size: auto; block-size: auto; aspect-ratio: 1; max-inline-size: 5rem; }
 }
 
+/* 0.18.0 modifiers, round 3(no style attribute needed): after the base rules, so they win. */
+/* Product hero without its own padding (inside a card that pads already); a smaller lead (0.8125rem). */
+.oc-block-shop-hero--flush { padding: 0; }
+.oc-block-shop-lead--sm { font-size: 0.8125rem; }
+
 /* parts/app-quote-lines.css */
 /* File: packages/pro/src/parts/app-quote-lines.css | Map: block grid -> page head (breadcrumb + title, buttons) -> item cell and actions -> totals */
 /* Quote lines block: lines of a quote or order in the free data table (bordered), put in order by dragging
@@ -1343,7 +1384,7 @@
 .oc-block-shop-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-block-end: 0.75rem; }
 .oc-block-shop-count { margin: 0; font-size: 0.875rem; color: var(--oc-muted-foreground); }
 .oc-block-shop-toolbar .oc-select { inline-size: auto; block-size: 2.25rem; }
-.oc-block-shop-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.oc-block-shop-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); grid-auto-rows: 1fr; gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .oc-block-shop-card { position: relative; display: grid; grid-template-rows: auto 1fr; overflow: hidden; background: var(--oc-card, var(--oc-background)); border: 1px solid var(--oc-border); border-radius: calc(var(--oc-radius) + 4px); transition: box-shadow var(--oc-transition-fast), border-color var(--oc-transition-fast); }
 .oc-block-shop-card:hover { border-color: var(--oc-muted-foreground); box-shadow: 0 8px 24px oklch(from var(--color-black-60) l c h / 0.08); }
 .oc-block-shop-card[hidden] { display: none; }
@@ -1355,7 +1396,7 @@
 .oc-block-shop-card-body h3 a::after { content: ""; position: absolute; inset: 0; }
 .oc-block-shop-card-body h3 a:focus-visible { outline: none; }
 .oc-block-shop-card:has(h3 a:focus-visible) { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
-.oc-block-shop-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-block-start: 0.25rem; }
+.oc-block-shop-card-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-block-start: 0.25rem; }
 .oc-block-shop-card-foot .oc-btn { position: relative; z-index: 1; }
 .oc-block-shop-card .oc-badge { position: absolute; inset: 0.625rem auto auto 0.625rem; z-index: 1; }
 .oc-block-shop-none { margin: 0; padding: 2rem 1rem; text-align: center; color: var(--oc-muted-foreground); }
@@ -1426,7 +1467,7 @@
 @container (min-width: 40rem) { .oc-block-shop-catalog:has(.oc-block-shop-view input[value="4"]:checked) .oc-block-shop-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* Table: one row per product under a header; columns photo | product | rating | price and stock | add.
    The header has an empty first cell as wide as the photo plus the row padding, so its labels sit over the columns. */
-.oc-block-shop-catalog:has(.oc-block-shop-view input[value="table"]:checked) .oc-block-shop-cards { --oc-shop-cols: minmax(0, 1fr) 7rem 8.5rem 2.25rem; grid-template-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--oc-border); border-radius: calc(var(--oc-radius) + 4px); overflow: hidden; }
+.oc-block-shop-catalog:has(.oc-block-shop-view input[value="table"]:checked) .oc-block-shop-cards { --oc-shop-cols: minmax(0, 1fr) 7rem 8.5rem 2.25rem; grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 0; border: 1px solid var(--oc-border); border-radius: calc(var(--oc-radius) + 4px); overflow: hidden; }
 .oc-block-shop-catalog:has(.oc-block-shop-view input[value="table"]:checked) .oc-block-shop-cards-head { display: grid; grid-template-columns: 3.875rem var(--oc-shop-cols); align-items: center; gap: 1rem; padding: 0.5rem 0.875rem 0.5rem 0; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--oc-muted-foreground); background: var(--oc-muted); }
 .oc-block-shop-catalog:has(.oc-block-shop-view input[value="table"]:checked) .oc-block-shop-card { grid-template-columns: 4rem minmax(0, 1fr); grid-template-rows: auto; border: 0; border-block-start: 1px solid var(--oc-border); border-radius: 0; }
 .oc-block-shop-catalog:has(.oc-block-shop-view input[value="table"]:checked) .oc-block-shop-card:hover { box-shadow: none; background: var(--oc-muted); }
@@ -1460,6 +1501,10 @@
 /* Both hearts are in the markup (they draw at once, also as inline SVG); aria-pressed shows one. */
 .oc-block-shop-favorite:not([aria-pressed="true"]) > .oc-block-shop-favorite-on,
 .oc-block-shop-favorite[aria-pressed="true"] > .oc-block-shop-favorite-off { display: none; }
+
+/* 0.18.0 modifiers, round 3(no style attribute needed): after the base rules, so they win. */
+/* A smaller count line (0.75rem). */
+.oc-block-shop-count--sm { font-size: 0.75rem; }
 
 /* parts/app-status-page.css */
 /* File: packages/pro/src/parts/app-status-page.css | Map: split grid -> visual panel (big code, rings, quote) -> content column + card -> code badge, title, text, detail -> actions + help -> status modifiers (403, 500, maintenance) -> full height */
@@ -1767,6 +1812,7 @@
 .oc-block-ecosystem-map.is-focused :is(.oc-block-ecosystem-node, .oc-block-ecosystem-root):not(.is-linked) { opacity: 0.3; }
 
 .oc-block-ecosystem-caption {
+  text-wrap: balance;
   min-block-size: 2.6em;
   margin-block-start: 1.25rem;
   color: var(--oc-muted-foreground);
@@ -2296,38 +2342,51 @@
   .oc-block-masonry-item { margin: 0; }
 }
 
-/* ---- Item: a button that opens the lightbox ---- */
+/* ---- Item: a button that opens the lightbox ----
+   Each item is a card in its own tone (six tones from the color tokens, in turn) with a frame around the photo, so
+   cards with light photos stay apart from each other and from the page. Set --oc-masonry-tone on an item for your own. */
 .oc-block-masonry-item {
+  --oc-masonry-frame: 0.5rem;
+  --oc-masonry-tone: var(--color-vividblue-60);
   position: relative;
   display: block;
   inline-size: 100%;
-  padding: 0;
+  padding: var(--oc-masonry-frame);
   overflow: hidden;
-  border: 0;
+  border: 1px solid color-mix(in oklab, var(--oc-masonry-tone) 45%, var(--oc-border));
   border-radius: var(--oc-radius, 10px);
-  background: var(--oc-muted);
+  background: color-mix(in oklab, var(--oc-masonry-tone) 28%, var(--oc-muted));
   color: var(--color-white-50);
   text-align: start;
   cursor: zoom-in;
 }
+.oc-block-masonry-item:nth-child(6n + 2) { --oc-masonry-tone: var(--color-teal-50); }
+.oc-block-masonry-item:nth-child(6n + 3) { --oc-masonry-tone: var(--color-orange-60); }
+.oc-block-masonry-item:nth-child(6n + 4) { --oc-masonry-tone: var(--color-green-40); }
+.oc-block-masonry-item:nth-child(6n + 5) { --oc-masonry-tone: var(--color-magenta-50); }
+.oc-block-masonry-item:nth-child(6n + 6) { --oc-masonry-tone: var(--color-yellow-60); }
 .oc-block-masonry-item > :is(img, .oc-media-art) {
   display: block;
   inline-size: 100%;
+  border-radius: calc(var(--oc-radius, 10px) - 0.25rem);
   block-size: auto;
   aspect-ratio: var(--oc-masonry-ratio, auto);
   object-fit: cover;
   transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.oc-block-masonry-item > .oc-media-art { --oc-masonry-ratio: 4 / 3; }
-.oc-block-masonry-item--tall > .oc-media-art { --oc-masonry-ratio: 3 / 4; }
-.oc-block-masonry-item--square > .oc-media-art { --oc-masonry-ratio: 1; }
-.oc-block-masonry-item--wide > .oc-media-art { --oc-masonry-ratio: 16 / 9; }
+/* A photo keeps its own shape; art without a photo is 4:3. --tall / --square / --wide crop both (photos with
+   object-fit: cover), so photos that all share one size still pack as masonry. */
+.oc-block-masonry-item > .oc-media-art { aspect-ratio: var(--oc-masonry-ratio, 4 / 3); }
+.oc-block-masonry-item--tall { --oc-masonry-ratio: 3 / 4; }
+.oc-block-masonry-item--square { --oc-masonry-ratio: 1; }
+.oc-block-masonry-item--wide { --oc-masonry-ratio: 16 / 9; }
 .oc-block-masonry-caption {
   position: absolute;
-  inset: auto 0 0;
+  inset: auto var(--oc-masonry-frame) var(--oc-masonry-frame);
   display: grid;
   gap: 0.15rem;
   padding: 2.5rem 1rem 0.9rem;
+  border-radius: 0 0 calc(var(--oc-radius, 10px) - 0.25rem) calc(var(--oc-radius, 10px) - 0.25rem);
   background: linear-gradient(transparent, oklch(from var(--color-black-50) l c h / 0.75));
   opacity: 0;
   translate: 0 0.5rem;
@@ -2335,7 +2394,8 @@
 }
 .oc-block-masonry-caption strong { font-size: 0.95rem; }
 .oc-block-masonry-caption span { font-size: 0.8rem; opacity: 0.85; }
-.oc-block-masonry-item:is(:hover, :focus-visible) > :is(img, .oc-media-art) { scale: 1.05; }
+/* 1.04 keeps the zoomed photo inside the frame */
+.oc-block-masonry-item:is(:hover, :focus-visible) > :is(img, .oc-media-art) { scale: 1.04; }
 .oc-block-masonry-item:is(:hover, :focus-visible) > .oc-block-masonry-caption { opacity: 1; translate: 0 0; }
 .oc-block-masonry-item:focus-visible { outline: 3px solid var(--oc-ring); outline-offset: 2px; }
 /* Touch screens have no hover: always show the caption */
@@ -2349,6 +2409,37 @@
 .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(6) input:checked) .oc-block-masonry-item:not([data-cat~="5"]),
 .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(7) input:checked) .oc-block-masonry-item:not([data-cat~="6"]) {
   display: none;
+}
+
+/* ---- Filter motion, CSS only ----
+   CSS columns cannot slide a tile to its new place, so the tiles that match fade and settle in a short, staggered
+   animation instead of snapping into place like a page reload. Each chip gives the tiles another animation name with
+   the same keyframes: a new name restarts the animation, also on tiles that stayed visible, and a tile that comes back
+   from display: none starts it too. The step (0-5) staggers the six tiles of a row. With
+   reduced motion there is no animation at all: the tiles simply switch. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes oc-masonry-in-0 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  @keyframes oc-masonry-in-1 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  @keyframes oc-masonry-in-2 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  @keyframes oc-masonry-in-3 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  @keyframes oc-masonry-in-4 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  @keyframes oc-masonry-in-5 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  @keyframes oc-masonry-in-6 { from { opacity: 0; scale: 0.94; translate: 0 0.75rem; } }
+  .oc-block-masonry-item {
+    animation: oc-masonry-in-0 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--oc-masonry-step, 0) * 40ms);
+  }
+  .oc-block-masonry-item:nth-child(6n + 2) { --oc-masonry-step: 1; }
+  .oc-block-masonry-item:nth-child(6n + 3) { --oc-masonry-step: 2; }
+  .oc-block-masonry-item:nth-child(6n + 4) { --oc-masonry-step: 3; }
+  .oc-block-masonry-item:nth-child(6n + 5) { --oc-masonry-step: 4; }
+  .oc-block-masonry-item:nth-child(6n + 6) { --oc-masonry-step: 5; }
+  .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(2) input:checked) .oc-block-masonry-item { animation-name: oc-masonry-in-1; }
+  .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(3) input:checked) .oc-block-masonry-item { animation-name: oc-masonry-in-2; }
+  .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(4) input:checked) .oc-block-masonry-item { animation-name: oc-masonry-in-3; }
+  .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(5) input:checked) .oc-block-masonry-item { animation-name: oc-masonry-in-4; }
+  .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(6) input:checked) .oc-block-masonry-item { animation-name: oc-masonry-in-5; }
+  .oc-block-masonry:has(.oc-block-masonry-filter > :nth-child(7) input:checked) .oc-block-masonry-item { animation-name: oc-masonry-in-6; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2535,7 +2626,8 @@
   translate: -50% -50%;
   padding: 0.25rem 0.8rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--oc-accent-from), var(--oc-accent-to));
+  /* Both stops at most OKLCH L 0.5: the white label keeps 4.5:1, also with the lighter dark-mode accents. */
+  background: linear-gradient(135deg, oklch(from var(--oc-accent-from) min(l, 0.5) c h), oklch(from var(--oc-accent-to) min(l, 0.5) c h));
   color: var(--color-white-50);
   font-size: 0.75rem;
   font-weight: 700;
@@ -2597,7 +2689,7 @@
    also when a card has no switch (Free) or a shorter description. A missing part leaves its row empty. */
 @supports (grid-template-rows: subgrid) {
   .oc-block-plans-grid > .oc-price-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 1rem; }
-  .oc-block-plans-grid > .oc-price-card > .oc-price-card__head { grid-row: 1; }
+  .oc-block-plans-grid > .oc-price-card > .oc-price-card__head { grid-row: 1; align-self: start; }
   .oc-block-plans-grid > .oc-price-card > .oc-price-card__desc { grid-row: 2; }
   .oc-block-plans-grid > .oc-price-card > .oc-price-card__toggle { grid-row: 3; justify-self: start; align-self: start; }
   .oc-block-plans-grid > .oc-price-card > .oc-price-card__price { grid-row: 4; }
@@ -2649,7 +2741,9 @@
   border-radius: var(--oc-radius-lg, 14px);
   background: var(--oc-muted);
 }
-.oc-block-services-media > :is(img, video, .oc-media-art) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.oc-block-services-media > picture { display: contents; }
+.oc-block-services-media > :is(img, video, .oc-media-art),
+.oc-block-services-media > picture > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .oc-block-services-body { display: grid; gap: 0.75rem; }
 .oc-block-services-name { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
 .oc-block-services-text { margin: 0; color: var(--oc-muted-foreground); line-height: 1.65; text-wrap: pretty; }
@@ -2662,7 +2756,8 @@
 /* The document and the video sit side by side: one frame shape (4:3) for both, so the two cards are equally high.
    The preview fills the frame from its top-left corner (the first page reads from there). */
 .oc-block-services-docs .oc-doc-viewer .oc-doc-viewer__frame { aspect-ratio: 4 / 3; }
-.oc-block-services-docs .oc-doc-viewer__frame > :is(img, .oc-media-art) { object-fit: cover; object-position: left top; }
+.oc-block-services-docs .oc-doc-viewer__frame > :is(img, .oc-media-art),
+.oc-block-services-docs .oc-doc-viewer__frame > picture > img { object-fit: cover; object-position: left top; }
 
 /* ---- Narrow: tabs become a scrolling row above the panel ---- */
 @container (width < 40rem) {
@@ -2912,6 +3007,10 @@
   border-radius: var(--oc-radius-md, 0.75rem);
   color: var(--oc-foreground);
   text-decoration: none;
+}
+/* Narrow block (a phone): the thumbnail goes on top of the text, so title and meta keep a full line. */
+@container (max-width: 26rem) {
+  .oc-block-watch .oc-block-watch-item { grid-template-columns: minmax(0, 1fr); }
 }
 .oc-block-watch-item:hover { background: var(--oc-surface-strong); }
 .oc-block-watch-item:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px; }

@@ -17,7 +17,6 @@ export const BlockLogin01 = forwardRef<HTMLDivElement, BlockLogin01Props>(functi
         title: "Login to your account",
         text: "Enter your e-mail below to login",
         submitLabel: "Login",
-        footer: <>Don&apos;t have an account? <a href="#">Sign up</a></>,
       }}
       {...props}
     />

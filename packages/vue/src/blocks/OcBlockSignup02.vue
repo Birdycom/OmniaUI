@@ -15,15 +15,11 @@ const props = withDefaults(defineProps<AuthSignupProps>(), {
   title: 'Create your account',
   text: 'Free for 14 days, no card needed',
   nameLabel: 'Full name',
-  terms: 'I agree to the',
-  termsLink: () => ({ label: 'terms', href: '#' }),
   submitLabel: 'Create account',
-  footer: 'Already registered?',
-  footerLink: () => ({ label: 'Sign in', href: '#' }),
 })
 const emit = defineEmits<{ submit: [event: SubmitEvent]; social: [index: number] }>()
 /** The brand panel of the snippet; the `panel` prop merges over it. */
-const defaultPanel: AuthBlockPanel = { tone: 'image', quote: '\u201cSetup took ten minutes and the whole team was on board by lunch.\u201d', quoteAuthor: 'Customer 3, product manager' }
+const defaultPanel: AuthBlockPanel = { tone: 'image' }
 </script>
 
 <template>

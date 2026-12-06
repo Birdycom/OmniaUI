@@ -11,6 +11,10 @@ export interface TabsContext {
   /** Base of the tab and panel ids. */
   base: string
   variant: Ref<'pill' | 'vertical' | undefined>
+  /** 0.18.0: true when an OcTabsContent with this value is mounted (and always before the tabs mount: server render). */
+  hasPanel?: (value: string) => boolean
+  /** Called by OcTabsContent on mount; returns the unregister function. */
+  register?: (value: string) => () => void
 }
 export const tabsKey: InjectionKey<TabsContext> = Symbol('oc-tabs')
 
@@ -29,10 +33,15 @@ export interface PopoverContext {
   open: Ref<boolean>
   setOpen: (open: boolean) => void
   contentId: string
-  anchorName: string
+  /** 0.18.0: an id given on OcPopoverContent; the trigger then points to that one. */
+  ownId?: Ref<string | undefined>
+  /** @deprecated 0.18.0: no longer set; the panel opens with showPopover({ source }) instead of an anchor name. */
+  anchorName?: string
   anchored: Ref<boolean>
   anchorEl: Ref<HTMLElement | null>
   triggerEl: Ref<HTMLElement | null>
+  /** 0.18.0: set by OcPopoverContent: opens the panel from its source (or closes it); false when it cannot. */
+  toggle?: { fn: (() => boolean) | null }
 }
 export const popoverKey: InjectionKey<PopoverContext> = Symbol('oc-popover-compound')
 

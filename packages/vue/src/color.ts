@@ -22,7 +22,7 @@ export function toRgb(color: string): Rgb | undefined {
   if (v) {
     const probe = document.createElement("span");
     probe.style.color = css;
-    probe.style.display = "none";
+    probe.hidden = true;
     document.body.append(probe);
     css = getComputedStyle(probe).color;
     probe.remove();

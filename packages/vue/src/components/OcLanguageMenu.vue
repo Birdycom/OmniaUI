@@ -1,5 +1,6 @@
 <!-- File: packages/vue/src/components/OcLanguageMenu.vue | Map: props + v-model -> trigger (flag + code or name, or icon only) -> popover menu (flag, native name, code, check) -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Language select as a menu: button.oc-language-select opens .oc-dropdown-menu.oc-language-menu (popover API, no script).
  * v-model = language value. An option with `href` is a link (hreflang) to the page in that language; without it a
@@ -68,7 +69,7 @@ function pick(o: LanguageMenuItem, event: MouseEvent) {
       v-for="o in options"
       :key="o.value"
       class="oc-dropdown-item"
-      :href="o.href"
+      :href="safeHref(o.href)"
       :hreflang="o.href ? o.value : undefined"
       :type="o.href ? undefined : 'button'"
       :lang="o.value"

@@ -3,5 +3,8 @@
 @php
     $score = max(0, min((float) $max, (float) $value));
     $shown = rtrim(rtrim(number_format($score, 2, '.', ''), '0'), '.');
+    // 0.18.0: 3 to 10 stars is a class (.oc-rating--max-7); another number stays data (--oc-rating-max).
+    $stars = (int) $max;
+    $maxClass = $stars !== 5 && $stars >= 3 && $stars <= 10;
 @endphp
-<span {{ $attributes->class(['oc-rating', 'oc-rating--'.$size => $size !== 'md']) }} style="--oc-rating: {{ $shown }}@if ((int) $max !== 5); --oc-rating-max: {{ (int) $max }}@endif" role="img" aria-label="{{ $label ?? $shown.' out of '.(int) $max }}"></span>
+<span {{ $attributes->class(['oc-rating', 'oc-rating--'.$size => $size !== 'md', 'oc-rating--max-'.$stars => $maxClass]) }} style="--oc-rating: {{ $shown }}@if ($stars !== 5 && ! $maxClass); --oc-rating-max: {{ $stars }}@endif" role="img" aria-label="{{ $label ?? $shown.' out of '.(int) $max }}"></span>

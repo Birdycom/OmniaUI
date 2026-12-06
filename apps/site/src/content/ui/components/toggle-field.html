@@ -14,7 +14,7 @@
         </div>
         <div class="oc-section-content">
           <oc-demo title="Toggle field">
-<div style="max-inline-size:28rem">
+<div class="max-inline-size-md">
   <label class="oc-toggle-field">
     <span class="oc-toggle-field-text">
       <span class="oc-toggle-field-label">Email notifications</span>
@@ -71,11 +71,11 @@ class NotificationSettings extends Component
           <p class="oc-section-content__desc"><code>--card</code> draws a box whose border turns primary while on. <code>--reverse</code> puts the switch first (here together with <code>--card</code>). A disabled switch dims the row.</p>
           <oc-demo title="Toggle field - variants">
 <div class="oc-eg">
-  <div class="oc-eg__panels" style="--eg-min: 18rem">
+  <div class="oc-eg__panels oc-eg__panels--min-18">
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-toggle-field--card</code>
       <div class="oc-eg__note">A box whose border turns primary while on.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="display:grid;align-items:center;padding:0.75rem">
+      <div class="oc-eg__stage oc-eg__stage--plain p-0.7 grid align-items-center">
       <label class="oc-toggle-field oc-toggle-field--card">
         <span class="oc-toggle-field-text">
           <span class="oc-toggle-field-label">Auto backup</span>
@@ -88,7 +88,7 @@ class NotificationSettings extends Component
     <div class="oc-eg__panel">
       <code class="oc-eg__name">--card --reverse</code>
       <div class="oc-eg__note">The switch first, then the text.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="display:grid;align-items:center;padding:0.75rem">
+      <div class="oc-eg__stage oc-eg__stage--plain p-0.7 grid align-items-center">
       <label class="oc-toggle-field oc-toggle-field--card oc-toggle-field--reverse">
         <span class="oc-toggle-field-text"><span class="oc-toggle-field-label">Remember me</span><span class="oc-toggle-field-description">Stay signed in for 30 days.</span></span>
         <span class="oc-switch"><input type="checkbox" role="switch"><span class="oc-switch-track"></span></span>
@@ -98,7 +98,7 @@ class NotificationSettings extends Component
     <div class="oc-eg__panel">
       <code class="oc-eg__name">input:disabled</code>
       <div class="oc-eg__note">Set by someone else: the row dims.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain" style="display:grid;align-items:center;padding:0.75rem">
+      <div class="oc-eg__stage oc-eg__stage--plain p-0.7 grid align-items-center">
       <label class="oc-toggle-field oc-toggle-field--card">
         <span class="oc-toggle-field-text">
           <span class="oc-toggle-field-label">Two-factor login</span>
@@ -110,7 +110,7 @@ class NotificationSettings extends Component
     </div>
   </div>
 </div>
-<oc-code lang="html">&lt;div style="display:grid;gap:0.75rem;max-inline-size:28rem"&gt;
+<oc-code lang="html">&lt;div class="gap-0.7 grid max-inline-size-md"&gt;
   &lt;label class="oc-toggle-field oc-toggle-field--card"&gt;
     &lt;span class="oc-toggle-field-text"&gt;
       &lt;span class="oc-toggle-field-label"&gt;Auto backup&lt;/span&gt;
@@ -158,10 +158,124 @@ class SecuritySettings extends Component
 }
 
 {{-- resources/views/livewire/security-settings.blade.php --}}
-&lt;div style="display:grid;gap:0.75rem"&gt;
+&lt;div class="gap-0.7 grid"&gt;
     &lt;x-oc::toggle-field card wire:model.live="backup" label="Auto backup" description="Every night, to the cloud." /&gt;
     &lt;x-oc::toggle-field card reverse wire:model.live="remember" label="Remember me" description="Stay signed in for 30 days." /&gt;
     &lt;x-oc::toggle-field card label="Two-factor login" description="Set by your admin." checked disabled /&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
+          <h3 id="grid" class="oc-section-content__title mt-2">Cards in a grid: switch at the top, rows that line up <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc"><code>--start</code> (React and Vue <code>align="start"</code>, Blade <code>align="start"</code>) puts the switch at the top, beside the title, instead of centered on a long description. In an <code>.oc-card-grid--subgrid</code> (React <code>&lt;CardGrid subgrid&gt;</code>, Vue <code>&lt;OcCardGrid subgrid&gt;</code>, Blade <code>&lt;x-oc::card.grid subgrid&gt;</code>) the toggle fields share a title row and a description row, so the titles, the descriptions and the switches of the cards side by side start on one line, whether a description runs one line or four. <code>tracks="auto 1fr"</code> (<code>--oc-card-tracks</code>) gives the description row the spare room, so the cards are equally high across rows too.</p>
+          <oc-demo title="Toggle field - cards in a grid">
+<div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--min-14 oc-card-grid--gap-0.75 oc-card-grid--tracks-auto-1fr">
+  <label class="oc-toggle-field oc-toggle-field--card oc-toggle-field--start">
+    <span class="oc-toggle-field-text">
+      <span class="oc-toggle-field-label">Auto backup</span>
+      <span class="oc-toggle-field-description" id="tf-grid-desc-1">Every night, to the cloud.</span>
+    </span>
+    <span class="oc-switch"><input type="checkbox" role="switch" aria-describedby="tf-grid-desc-1" checked><span class="oc-switch-track"></span></span>
+  </label>
+  <label class="oc-toggle-field oc-toggle-field--card oc-toggle-field--start">
+    <span class="oc-toggle-field-text">
+      <span class="oc-toggle-field-label">Weekly report</span>
+      <span class="oc-toggle-field-description" id="tf-grid-desc-2">A summary of the open invoices, the payments of the week and the quotes that are about to expire, every Monday at 8:00.</span>
+    </span>
+    <span class="oc-switch"><input type="checkbox" role="switch" aria-describedby="tf-grid-desc-2"><span class="oc-switch-track"></span></span>
+  </label>
+  <label class="oc-toggle-field oc-toggle-field--card oc-toggle-field--start">
+    <span class="oc-toggle-field-text">
+      <span class="oc-toggle-field-label">Two-factor login</span>
+      <span class="oc-toggle-field-description" id="tf-grid-desc-3">A code from your app at every sign-in.</span>
+    </span>
+    <span class="oc-switch"><input type="checkbox" role="switch" aria-describedby="tf-grid-desc-3" checked><span class="oc-switch-track"></span></span>
+  </label>
+</div>
+<oc-code lang="html">&lt;div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--min-14 oc-card-grid--gap-0.75 oc-card-grid--tracks-auto-1fr"&gt;
+  &lt;label class="oc-toggle-field oc-toggle-field--card oc-toggle-field--start"&gt;
+    &lt;span class="oc-toggle-field-text"&gt;
+      &lt;span class="oc-toggle-field-label"&gt;Auto backup&lt;/span&gt;
+      &lt;span class="oc-toggle-field-description" id="tf-grid-desc-1"&gt;Every night, to the cloud.&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="oc-switch"&gt;&lt;input type="checkbox" role="switch" aria-describedby="tf-grid-desc-1" checked&gt;&lt;span class="oc-switch-track"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="oc-toggle-field oc-toggle-field--card oc-toggle-field--start"&gt;
+    &lt;span class="oc-toggle-field-text"&gt;
+      &lt;span class="oc-toggle-field-label"&gt;Weekly report&lt;/span&gt;
+      &lt;span class="oc-toggle-field-description" id="tf-grid-desc-2"&gt;A summary of the open invoices, the payments of the week and the quotes that are about to expire, every Monday at 8:00.&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="oc-switch"&gt;&lt;input type="checkbox" role="switch" aria-describedby="tf-grid-desc-2"&gt;&lt;span class="oc-switch-track"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="oc-toggle-field oc-toggle-field--card oc-toggle-field--start"&gt;
+    &lt;span class="oc-toggle-field-text"&gt;
+      &lt;span class="oc-toggle-field-label"&gt;Two-factor login&lt;/span&gt;
+      &lt;span class="oc-toggle-field-description" id="tf-grid-desc-3"&gt;A code from your app at every sign-in.&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="oc-switch"&gt;&lt;input type="checkbox" role="switch" aria-describedby="tf-grid-desc-3" checked&gt;&lt;span class="oc-switch-track"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</oc-code>
+<oc-code lang="tsx">import { useState } from "react";
+import { CardGrid, ToggleField } from "@birdycom/omniaui-react";
+
+export function Example() {
+  const [backup, setBackup] = useState(true);
+  const [report, setReport] = useState(false);
+  const [twoFactor, setTwoFactor] = useState(true);
+  return (
+    &lt;CardGrid subgrid min="14rem" gap="0.75rem" tracks="auto 1fr"&gt;
+      &lt;ToggleField card align="start" label="Auto backup" description="Every night, to the cloud." checked={backup} onChange={(e) =&gt; setBackup(e.target.checked)} /&gt;
+      &lt;ToggleField card align="start" label="Weekly report" description="A summary of the open invoices, the payments of the week and the quotes that are about to expire, every Monday at 8:00." checked={report} onChange={(e) =&gt; setReport(e.target.checked)} /&gt;
+      &lt;ToggleField card align="start" label="Two-factor login" description="A code from your app at every sign-in." checked={twoFactor} onChange={(e) =&gt; setTwoFactor(e.target.checked)} /&gt;
+    &lt;/CardGrid&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from "vue";
+import { OcCardGrid, OcToggleField } from "@birdycom/omniaui-vue";
+
+const backup = ref(true);
+const report = ref(false);
+const twoFactor = ref(true);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcCardGrid subgrid min="14rem" gap="0.75rem" tracks="auto 1fr"&gt;
+    &lt;OcToggleField v-model="backup" card align="start" label="Auto backup" description="Every night, to the cloud." /&gt;
+    &lt;OcToggleField v-model="report" card align="start" label="Weekly report" description="A summary of the open invoices, the payments of the week and the quotes that are about to expire, every Monday at 8:00." /&gt;
+    &lt;OcToggleField v-model="twoFactor" card align="start" label="Two-factor login" description="A code from your app at every sign-in." /&gt;
+  &lt;/OcCardGrid&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::card.grid subgrid min="14rem" gap="0.75rem" tracks="auto 1fr"&gt;
+    &lt;x-oc::toggle-field card align="start" name="backup" label="Auto backup" description="Every night, to the cloud." checked /&gt;
+    &lt;x-oc::toggle-field card align="start" name="report" label="Weekly report" description="A summary of the open invoices, the payments of the week and the quotes that are about to expire, every Monday at 8:00." /&gt;
+    &lt;x-oc::toggle-field card align="start" name="two_factor" label="Two-factor login" description="A code from your app at every sign-in." checked /&gt;
+&lt;/x-oc::card.grid&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class NotificationSettings extends Component
+{
+    public bool $backup = true;
+
+    public bool $report = false;
+
+    public bool $twoFactor = true;
+
+    public function render()
+    {
+        return view('livewire.notification-settings');
+    }
+}
+
+{{-- resources/views/livewire/notification-settings.blade.php --}}
+&lt;div&gt;
+    &lt;x-oc::card.grid subgrid min="14rem" gap="0.75rem" tracks="auto 1fr"&gt;
+        &lt;x-oc::toggle-field card align="start" wire:model.live="backup" label="Auto backup" description="Every night, to the cloud." /&gt;
+        &lt;x-oc::toggle-field card align="start" wire:model.live="report" label="Weekly report" description="A summary of the open invoices, the payments of the week and the quotes that are about to expire, every Monday at 8:00." /&gt;
+        &lt;x-oc::toggle-field card align="start" wire:model.live="twoFactor" label="Two-factor login" description="A code from your app at every sign-in." /&gt;
+    &lt;/x-oc::card.grid&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
         </div>
@@ -176,7 +290,8 @@ class SecuritySettings extends Component
           <table class="oc-table-ref">
             <thead><tr><th class="w-perc-1/3">Class / attribute</th><th>Description</th></tr></thead>
             <tbody>
-              <tr><td><code>.oc-toggle-field</code></td><td>The row (a <code>&lt;label&gt;</code>). Modifiers: <code>--card</code>, <code>--reverse</code>.</td></tr>
+              <tr><td><code>.oc-toggle-field</code></td><td>The row (a <code>&lt;label&gt;</code>). Modifiers: <code>--card</code>, <code>--reverse</code>, <code>--start</code> (v0.18.0: the switch at the top, beside the title; prop <code>align="start"</code>).</td></tr>
+              <tr><td><code>.oc-card-grid--subgrid</code> around toggle fields</td><td>v0.18.0: a title row and a description row shared by the cards side by side (prop <code>subgrid</code> on <code>CardGrid</code> / <code>OcCardGrid</code> / <code>&lt;x-oc::card.grid&gt;</code>)</td></tr>
               <tr><td><code>.oc-toggle-field-text</code></td><td>Text block</td></tr>
               <tr><td><code>.oc-toggle-field-label</code></td><td>Title</td></tr>
               <tr><td><code>.oc-toggle-field-description</code></td><td>Muted help text; link it with <code>aria-describedby</code></td></tr>

@@ -14,7 +14,6 @@ const props = withDefaults(defineProps<AuthForgotProps>(), {
   title: 'Forgot your password?',
   text: 'Enter your e-mail and we will send you a reset link',
   submitLabel: 'Send reset link',
-  footerLink: () => ({ label: 'Back to sign in', href: '#' }),
 })
 const emit = defineEmits<{ submit: [event: SubmitEvent]; social: [index: number] }>()
 </script>

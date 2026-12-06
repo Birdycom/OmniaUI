@@ -68,14 +68,18 @@
 }
 .oc-doc-viewer--video .oc-doc-viewer__frame { aspect-ratio: 16 / 9; background: var(--color-black-40); }
 .oc-doc-viewer--image .oc-doc-viewer__frame { aspect-ratio: auto; }
-.oc-doc-viewer__frame > :is(iframe, video, img, object, .oc-media-art) {
+/* A <picture> (light and dark image) steps aside, so its <img> fills the frame like a plain one. */
+.oc-doc-viewer__frame > picture { display: contents; }
+.oc-doc-viewer__frame > :is(iframe, video, img, object, .oc-media-art),
+.oc-doc-viewer__frame > picture > img {
   display: block;
   inline-size: 100%;
   block-size: 100%;
   border: 0;
   object-fit: contain;
 }
-.oc-doc-viewer--image .oc-doc-viewer__frame > img { block-size: auto; }
+.oc-doc-viewer--image .oc-doc-viewer__frame > img,
+.oc-doc-viewer--image .oc-doc-viewer__frame > picture > img { block-size: auto; }
 
 /* A whole-card link variant ("click for full screen") */
 .oc-doc-viewer__frame > .oc-doc-viewer__open {
@@ -151,3 +155,9 @@
 @media (prefers-reduced-motion: reduce) {
   .oc-doc-viewer__open, .oc-doc-viewer__expand { transition: none; }
 }
+
+/* 0.18.0 modifiers, round 3 (no style attribute needed). */
+/* A picture that fills the frame (cover) and starts at its top left corner; doubled: they win from
+   .oc-doc-viewer__frame > :is(img, ...), which shows the whole picture (contain). */
+.oc-doc-viewer-img--cover.oc-doc-viewer-img--cover { object-fit: cover; }
+.oc-doc-viewer-img--top-left.oc-doc-viewer-img--top-left { object-position: 0 0; }

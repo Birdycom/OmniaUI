@@ -1,9 +1,9 @@
 {{-- File: resources/views/components/toggle-field.blade.php | Map: props -> label row -> text (label + description) -> span.oc-switch + checkbox
-     OmniaUI toggle field. Props: label, description, card, reverse, id.
+     OmniaUI toggle field. Props: label, description, card, reverse, align (0.18.0: "start" puts the switch beside the title), id.
      Attributes (name, checked, wire:model...) go to the checkbox; `class` goes to the row. --}}
-@props(['label' => null, 'description' => null, 'card' => false, 'reverse' => false, 'id' => null])
+@props(['label' => null, 'description' => null, 'card' => false, 'reverse' => false, 'align' => 'center', 'id' => null])
 @php($descId = ($id ?: 'oc-toggle-field-'.substr(md5(uniqid('', true)), 0, 6)).'-desc')
-<label @class(['oc-toggle-field', 'oc-toggle-field--card' => $card, 'oc-toggle-field--reverse' => $reverse, (string) $attributes->get('class') => $attributes->has('class')])>
+<label @class(['oc-toggle-field', 'oc-toggle-field--card' => $card, 'oc-toggle-field--reverse' => $reverse, 'oc-toggle-field--start' => $align === 'start', (string) $attributes->get('class') => $attributes->has('class')])>
     <span class="oc-toggle-field-text">
         <span class="oc-toggle-field-label">{{ $label ?? $slot }}</span>
         @if ($description)

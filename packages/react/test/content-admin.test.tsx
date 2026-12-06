@@ -66,7 +66,7 @@ describe("BusyOverlay", () => {
     expect(dialog).toHaveAttribute("aria-labelledby", "busy-title");
     expect(container.querySelector(".oc-spinner")).toHaveAttribute("role", "status");
     rerender(<BusyOverlay id="busy" open progress={40} />);
-    expect(container.querySelector(".oc-progress-bar")).toHaveStyle({ width: "40%" });
+    expect(container.querySelector<HTMLElement>(".oc-progress-bar")!.style.getPropertyValue("--oc-progress-value")).toBe("40%");
   });
 });
 

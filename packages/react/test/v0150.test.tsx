@@ -12,7 +12,7 @@ describe("0.15.0 theme switch with icons", () => {
     expect(root.classList.contains("oc-theme-switch--icons")).toBe(true);
     expect([...root.querySelectorAll("svg[data-webicon]")].map((i) => i.getAttribute("data-webicon"))).toEqual(["mdi:monitor", "mdi:white-balance-sunny", "mdi:weather-night"]);
     expect([...root.querySelectorAll(".oc-theme-switch__text")].map((s) => s.textContent)).toEqual(["System", "Light", "Dark"]);
-    expect(root.querySelector("label")!.getAttribute("title")).toBe("System");
+    expect(root.querySelector("label")!.getAttribute("data-tooltip")).toBe("System");
   });
 
   it("icon + text without the modifier; no icons by default", () => {

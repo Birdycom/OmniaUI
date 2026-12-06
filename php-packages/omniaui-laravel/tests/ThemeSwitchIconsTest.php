@@ -15,7 +15,7 @@ class ThemeSwitchIconsTest extends TestCase
         // 0.17.0: inline SVG (built-in webicon) instead of <iconify-icon>
         $this->assertStringContainsString('data-webicon="mdi:weather-night" aria-hidden="true"', $html);
         $this->assertStringContainsString('<span class="oc-theme-switch__text">Light</span>', $html);
-        $this->assertStringContainsString('title="System"', $html);
+        $this->assertStringContainsString('class="oc-tooltip" data-tooltip="System"', $html);
     }
 
     public function test_icon_and_text_and_default_without_icons(): void

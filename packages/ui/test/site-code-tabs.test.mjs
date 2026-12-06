@@ -82,3 +82,13 @@ test("livewire: the class is PHP, the view after the Blade comment line is Blade
   has(out, "hl-tag", "&lt;x-oc::wire.input");
   assert.equal(out.split("\n").length, code.split("\n").length, "line count is kept (gutter numbers match)");
 });
+
+test("Blade: inline @php($x = ...) stays as written (no @endphp inserted); a @php … @endphp block still works", () => {
+  const text = (html) => html.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+  const inline = "@php($signature = '<b>Company 1</b>')\n<x-oc::badge>{{ $signature }}</x-oc::badge>";
+  const out = text(highlight(inline, "blade"));
+  assert.ok(out.startsWith("@php($signature"), out.slice(0, 60));
+  assert.ok(!out.includes("@endphp"), "no @endphp added to an inline @php");
+  const block = "@php\n  $a = 1;\n@endphp";
+  assert.equal(text(highlight(block, "blade")), block);
+});

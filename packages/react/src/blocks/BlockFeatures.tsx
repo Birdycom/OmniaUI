@@ -17,7 +17,7 @@ export interface BlockFeaturesProps extends Omit<HTMLAttributes<HTMLDivElement>,
 
 /** `.oc-block-features`: heading plus a grid of feature cards. */
 export const BlockFeatures = forwardRef<HTMLDivElement, BlockFeaturesProps>(function BlockFeatures(
-  { title, description, features, className, ...rest },
+  { title, description, features = [], className, ...rest },
   ref,
 ) {
   return (

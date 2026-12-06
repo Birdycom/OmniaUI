@@ -31,7 +31,7 @@ defineEmits<{ select: [plan: PricingPlan] }>()
           <li v-for="f in plan.features" :key="f">{{ f }}</li>
         </ul>
         <slot name="action" :plan="plan">
-          <button :class="['oc-btn', !plan.featured && 'oc-btn--outline']" type="button" style="width: 100%" @click="$emit('select', plan)">{{ plan.cta }}</button>
+          <button :class="['oc-btn', !plan.featured && 'oc-btn--outline', 'w-full']" type="button" @click="$emit('select', plan)">{{ plan.cta }}</button>
         </slot>
       </div>
     </div>

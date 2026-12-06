@@ -11,7 +11,7 @@
         <span>{{ $slot }}</span>
         <ul class="oc-footerbar-links" @if ($linksLabel) aria-label="{{ $linksLabel }}" @endif>
             @foreach ($list as $link)
-                <li><a href="{{ $link['href'] }}">{{ $link['label'] }}</a></li>
+                <li><a href="{{ \Omniacss\Laravel\Href::safe($link['href']) ?? '#' }}">{{ $link['label'] }}</a></li>
             @endforeach
         </ul>
     @else

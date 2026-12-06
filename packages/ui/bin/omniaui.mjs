@@ -18,7 +18,9 @@ const HELP = `
 OmniaUI CLI
 
   omniaui add <name...> [-f css|vue|react|blade] [--kind component|block]
-                                        copy components/blocks into your project (you own the code)
+                                        copy components/blocks into your project (you own the code); the name
+                                        is the one on omniaui.eu and works in every flavour (old wrapper names such
+                                        as topbar or lazy-image too); without a wrapper you get the HTML snippet
   omniaui add <name...> -f vue --import  print the import line for the npm package instead
   omniaui list [blocks|components] [-f vue]  show what can be added in a flavour
   omniaui copy-js [name...] [--to public/js]  copy the scripts (data table, carousel, barcode; Pro: spotlight, ecosystem map,

@@ -1,4 +1,4 @@
-<!--oc-page {"title": "OmniaUI - Popover", "category": "Overlays", "description": "A floating panel in the top layer on the popover attribute and anchor positioning, tethered to its trigger, with no JavaScript for opening or closing.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": []}-->
+<!--oc-page {"title": "OmniaUI - Popover", "category": "Overlays", "description": "A floating panel in the top layer on the popover attribute and anchor positioning, tethered to its trigger, with no JavaScript for opening or closing.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": ["<script type=\"module\" src=\"/js/oc-popover.js\"></script>"]}-->
 <section class="oc-hero" id="overview">
         <h1 class="oc-hero-title">Popover</h1>
         <p class="oc-hero-text">Free-form content in the top layer, tethered to its trigger. For lists of actions use the dropdown component. <a href="../components.html">All components</a>.</p>
@@ -16,7 +16,7 @@
 <div class="oc-popover" id="oc-popover-demo" popover>
   <h3 class="oc-popover-title">Dimensions</h3>
   <p class="oc-popover-text">Set the width and height of the layer.</p>
-  <div class="oc-field" style="margin-top:.75rem">
+  <div class="oc-field mt-0.7">
     <label class="oc-field-label" for="oc-popover-width">Width</label>
     <input class="oc-input" id="oc-popover-width" value="100%">
   </div>
@@ -28,7 +28,7 @@ export function Example() {
   const [width, setWidth] = useState("100%");
   return (
     &lt;Popover trigger="Dimensions" title="Dimensions" text="Set the width and height of the layer."&gt;
-      &lt;FormField label="Width" style={{ marginTop: ".75rem" }}&gt;
+      &lt;FormField label="Width" className="mt-0.7"&gt;
         &lt;Input value={width} onChange={(e) =&gt; setWidth(e.target.value)} /&gt;
       &lt;/FormField&gt;
     &lt;/Popover&gt;
@@ -43,13 +43,13 @@ const width = ref('100%')
 
 &lt;template&gt;
   &lt;OcPopover label="Dimensions" title="Dimensions" text="Set the width and height of the layer."&gt;
-    &lt;OcFormField label="Width" style="margin-top:.75rem" v-slot="f"&gt;
+    &lt;OcFormField label="Width" class="mt-0.7" v-slot="f"&gt;
       &lt;OcInput :id="f.id" v-model="width" /&gt;
     &lt;/OcFormField&gt;
   &lt;/OcPopover&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::popover id="oc-popover-demo" trigger="Dimensions" title="Dimensions" text="Set the width and height of the layer."&gt;
-    &lt;x-oc::form-field label="Width" for="oc-popover-width" style="margin-top:.75rem"&gt;
+    &lt;x-oc::form-field label="Width" for="oc-popover-width" class="mt-0.7"&gt;
         &lt;x-oc::input id="oc-popover-width" name="width" value="100%" /&gt;
     &lt;/x-oc::form-field&gt;
 &lt;/x-oc::popover&gt;</oc-code>
@@ -73,7 +73,7 @@ class LayerDimensions extends Component
 &lt;div&gt;
     {{-- wire:ignore.self keeps the popover open while Livewire updates the field --}}
     &lt;x-oc::popover id="oc-popover-demo" wire:ignore.self trigger="Dimensions" title="Dimensions" text="Set the width and height of the layer."&gt;
-        &lt;x-oc::form-field label="Width" for="oc-popover-width" style="margin-top:.75rem"&gt;
+        &lt;x-oc::form-field label="Width" for="oc-popover-width" class="mt-0.7"&gt;
             &lt;x-oc::wire.input model="width" blur id="oc-popover-width" /&gt;
         &lt;/x-oc::form-field&gt;
     &lt;/x-oc::popover&gt;
@@ -84,10 +84,10 @@ class LayerDimensions extends Component
           <p class="oc-section-content__desc">Leave out <code>trigger</code> and build the popover from parts: <code>PopoverTrigger</code> opens it (it is also the anchor), <code>PopoverContent</code> is the panel with <code>side</code> (top, right, bottom, left), <code>align</code> (start, center, end) and <code>sideOffset</code>, and <code>PopoverAnchor</code> positions the panel against another element. The open state can be controlled with <code>open</code> + <code>onOpenChange</code> (Vue <code>v-model:open</code>); Escape and a click outside report back. In the HTML, <code>data-side</code> and <code>data-align</code> set the position. Blade: <code>&lt;x-oc::popover id&gt;</code> with <code>.trigger</code> and <code>.content</code>; <code>model</code> ties the open state to a Livewire property.</p>
           <oc-demo title="Popover - compound" size="tall" hint="Click the button: the popover opens below it.">
 <button class="oc-btn oc-btn--outline" type="button" popovertarget="oc-popover-filters" aria-controls="oc-popover-filters" aria-haspopup="dialog">Filter</button>
-<div class="oc-popover" id="oc-popover-filters" role="dialog" data-side="right" data-align="start" style="--oc-popover-offset: 8px" popover>
+<div class="oc-popover oc-popover--offset-8" id="oc-popover-filters" role="dialog" data-side="right" data-align="start" popover>
   <h3 class="oc-popover-title">Filters</h3>
   <p class="oc-popover-text">Show customers of Company 1 only.</p>
-  <label style="display:flex;gap:.5rem;align-items:center;margin-top:.75rem"><input class="oc-checkbox" type="checkbox" checked> Active customers</label>
+  <label class="gap-0.5 flex align-items-center mt-0.7"><input class="oc-checkbox" type="checkbox" checked> Active customers</label>
 </div>
 <oc-code lang="tsx">import { useState } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@birdycom/omniaui-react";
@@ -99,7 +99,7 @@ export function Example() {
     &lt;Popover open={open} onOpenChange={setOpen}&gt;
       &lt;PopoverTrigger&gt;Filter&lt;/PopoverTrigger&gt;
       &lt;PopoverContent side="right" align="start" sideOffset={8} title="Filters" text="Show customers of Company 1 only."&gt;
-        &lt;label style={{ display: "flex", gap: ".5rem", alignItems: "center", marginTop: ".75rem" }}&gt;
+        &lt;label className="gap-0.5 flex align-items-center mt-0.7"&gt;
           &lt;input className="oc-checkbox" type="checkbox" checked={active} onChange={(e) =&gt; setActive(e.target.checked)} /&gt; Active customers
         &lt;/label&gt;
       &lt;/PopoverContent&gt;
@@ -118,14 +118,14 @@ const active = ref(true)
   &lt;OcPopover id="oc-popover-filters" v-model:open="open"&gt;
     &lt;OcPopoverTrigger&gt;Filter&lt;/OcPopoverTrigger&gt;
     &lt;OcPopoverContent side="right" align="start" :side-offset="8" title="Filters" text="Show customers of Company 1 only."&gt;
-      &lt;label style="display:flex;gap:.5rem;align-items:center;margin-top:.75rem"&gt;&lt;input class="oc-checkbox" v-model="active" type="checkbox"&gt; Active customers&lt;/label&gt;
+      &lt;label class="gap-0.5 flex align-items-center mt-0.7"&gt;&lt;input class="oc-checkbox" v-model="active" type="checkbox"&gt; Active customers&lt;/label&gt;
     &lt;/OcPopoverContent&gt;
   &lt;/OcPopover&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">&lt;x-oc::popover id="oc-popover-filters"&gt;
     &lt;x-oc::popover.trigger&gt;Filter&lt;/x-oc::popover.trigger&gt;
     &lt;x-oc::popover.content side="right" align="start" offset="8" title="Filters" text="Show customers of Company 1 only."&gt;
-        &lt;label style="display:flex;gap:.5rem;align-items:center;margin-top:.75rem"&gt;&lt;input class="oc-checkbox" type="checkbox" name="active" checked&gt; Active customers&lt;/label&gt;
+        &lt;label class="gap-0.5 flex align-items-center mt-0.7"&gt;&lt;input class="oc-checkbox" type="checkbox" name="active" checked&gt; Active customers&lt;/label&gt;
     &lt;/x-oc::popover.content&gt;
 &lt;/x-oc::popover&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php
@@ -152,9 +152,231 @@ class CustomerFilters extends Component
     &lt;x-oc::popover id="oc-popover-filters" model="filtersOpen"&gt;
         &lt;x-oc::popover.trigger&gt;Filter&lt;/x-oc::popover.trigger&gt;
         &lt;x-oc::popover.content side="right" align="start" offset="8" title="Filters" text="Show customers of Company 1 only."&gt;
-            &lt;label style="display:flex;gap:.5rem;align-items:center;margin-top:.75rem"&gt;&lt;input class="oc-checkbox" type="checkbox" wire:model.live="active"&gt; Active customers&lt;/label&gt;
+            &lt;label class="gap-0.5 flex align-items-center mt-0.7"&gt;&lt;input class="oc-checkbox" type="checkbox" wire:model.live="active"&gt; Active customers&lt;/label&gt;
         &lt;/x-oc::popover.content&gt;
     &lt;/x-oc::popover&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
+
+          <h3 class="oc-section-content__title mt-2" id="match-width">Trigger width and lazy content <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc"><code>matchTriggerWidth</code> makes the panel exactly as wide as its trigger (or <code>PopoverAnchor</code>): <code>data-match-width</code> with CSS <code>anchor-size(width)</code>, and the trigger width in px from the wrapper in browsers without anchor positioning. <code>lazy</code> renders the content only from the first open on (heavy lists, data that loads when the panel opens); with <code>unmountOnClose</code> it is removed again when the panel closes. Without anchor positioning the measured fallback now flips to the other side when there is no room and shifts the panel back into the viewport. Blade: <code>match-trigger-width</code> on <code>&lt;x-oc::popover.content&gt;</code>; there the content is rendered on the server, so <code>lazy</code> is React and Vue only (use Livewire <code>lazy</code> components for server content).</p>
+          <oc-demo title="Popover - trigger width" size="tall" hint="Click the field: the panel is exactly as wide as the trigger.">
+<button class="oc-btn oc-btn--outline inline-size-64 oc-btn--between" type="button" popovertarget="oc-popover-match" aria-controls="oc-popover-match" aria-haspopup="dialog">Customer 1 <span aria-hidden="true">&#9662;</span></button>
+<div class="oc-popover" id="oc-popover-match" role="dialog" data-side="bottom" data-align="start" data-match-width popover>
+  <h3 class="oc-popover-title">Customer 1</h3>
+  <p class="oc-popover-text">info@company1.example</p>
+  <p class="oc-popover-text">Company 1, 3 open invoices</p>
+</div>
+<oc-code lang="tsx">import { Popover, PopoverContent, PopoverTrigger } from "@birdycom/omniaui-react";
+
+export function Example() {
+  return (
+    &lt;Popover&gt;
+      &lt;PopoverTrigger className="justify-between inline-size-64"&gt;Customer 1&lt;/PopoverTrigger&gt;
+      &lt;PopoverContent matchTriggerWidth lazy title="Customer 1"&gt;
+        &lt;p className="oc-popover-text"&gt;info@company1.example&lt;/p&gt;
+        &lt;p className="oc-popover-text"&gt;Company 1, 3 open invoices&lt;/p&gt;
+      &lt;/PopoverContent&gt;
+    &lt;/Popover&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcPopover, OcPopoverContent, OcPopoverTrigger } from '@birdycom/omniaui-vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcPopover id="oc-popover-match"&gt;
+    &lt;OcPopoverTrigger class="justify-between inline-size-64"&gt;Customer 1&lt;/OcPopoverTrigger&gt;
+    &lt;OcPopoverContent match-trigger-width lazy title="Customer 1"&gt;
+      &lt;p class="oc-popover-text"&gt;info@company1.example&lt;/p&gt;
+      &lt;p class="oc-popover-text"&gt;Company 1, 3 open invoices&lt;/p&gt;
+    &lt;/OcPopoverContent&gt;
+  &lt;/OcPopover&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::popover id="oc-popover-match"&gt;
+    &lt;x-oc::popover.trigger class="justify-between inline-size-64"&gt;Customer 1&lt;/x-oc::popover.trigger&gt;
+    &lt;x-oc::popover.content match-trigger-width title="Customer 1"&gt;
+        &lt;p class="oc-popover-text"&gt;info@company1.example&lt;/p&gt;
+        &lt;p class="oc-popover-text"&gt;Company 1, 3 open invoices&lt;/p&gt;
+    &lt;/x-oc::popover.content&gt;
+&lt;/x-oc::popover&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class CustomerCard extends Component
+{
+    public bool $cardOpen = false;
+
+    public function render()
+    {
+        return view('livewire.customer-card');
+    }
+}
+
+{{-- resources/views/livewire/customer-card.blade.php --}}
+&lt;div&gt;
+    &lt;x-oc::popover id="oc-popover-match" model="cardOpen"&gt;
+        &lt;x-oc::popover.trigger class="justify-between inline-size-64"&gt;Customer 1&lt;/x-oc::popover.trigger&gt;
+        &lt;x-oc::popover.content match-trigger-width title="Customer 1"&gt;
+            @if ($cardOpen)
+                &lt;p class="oc-popover-text"&gt;info@company1.example&lt;/p&gt;
+                &lt;p class="oc-popover-text"&gt;Company 1, 3 open invoices&lt;/p&gt;
+            @endif
+        &lt;/x-oc::popover.content&gt;
+    &lt;/x-oc::popover&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
+          <p class="oc-section-content__desc" id="blade-no-lazy"><strong>Blade has no <code>lazy</code>.</strong> A Blade popover is rendered on the server with the rest of the page, so its content is already in the HTML before the panel opens; there is nothing for the browser to postpone. Need content that loads only when the panel opens? With Livewire, bind the open state with <code>model</code> and wrap the content in <code>@if ($cardOpen)</code> (the Livewire tab above), or put a Livewire component with <code>lazy</code> inside the panel. Without Livewire, fetch the content yourself on the <code>toggle</code> event of the panel (<code>event.newState === "open"</code>).</p>
+
+          <h3 class="oc-section-content__title mt-2" id="in-sheet">In a sheet, drawer or dialog <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc">A popover opened while its trigger still moves (a sheet or drawer sliding in, a dialog scaling up) opens once the trigger stands still, right at its place. Without that, Firefox shows the panel where the trigger was a moment earlier, and it trails behind during the slide. React and Vue do this on their own. Plain HTML, Blade and Livewire load the small script <code>oc-popover.js</code>: <code>npx omniaui copy-js popover</code> copies it to <code>public/js</code>, and <code>&lt;script type="module" src="/js/oc-popover.js"&gt;&lt;/script&gt;</code> in the layout starts it. It holds back an open from <code>popovertarget</code>, <code>commandfor</code> or <code>showPopover({ source })</code> (the Livewire <code>model</code>) until the trigger has arrived, then opens it with the same trigger as source. It writes no style; the closed panel has <code>data-oc-settling</code> while it waits. Without the script a popover still works and simply opens at once.</p>
+          <oc-demo title="Popover - in a sheet" size="tall" hint="Open the sheet and quickly click Dimensions: the panel opens once the sheet has arrived.">
+<button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-popover-sheet">Edit layer</button>
+<dialog class="oc-sheet" id="oc-popover-sheet" closedby="any" aria-labelledby="oc-popover-sheet-title">
+  <div class="oc-sheet-content">
+    <button class="oc-sheet-close" type="button" command="close" commandfor="oc-popover-sheet" aria-label="Close">&times;</button>
+    <div class="oc-sheet-header">
+      <h2 class="oc-sheet-title" id="oc-popover-sheet-title">Layer of Company 1</h2>
+      <p class="oc-sheet-description">Size and position of the layer.</p>
+    </div>
+    <div class="oc-sheet-body">
+      <button class="oc-btn oc-btn--outline" type="button" popovertarget="oc-popover-in-sheet" aria-controls="oc-popover-in-sheet" aria-haspopup="dialog">Dimensions</button>
+      <div class="oc-popover" id="oc-popover-in-sheet" role="dialog" data-side="bottom" data-align="start" popover>
+        <h3 class="oc-popover-title">Dimensions</h3>
+        <p class="oc-popover-text">Set the width and height of the layer.</p>
+        <div class="oc-field mt-0.7">
+          <label class="oc-field-label" for="oc-popover-sheet-width">Width</label>
+          <input class="oc-input" id="oc-popover-sheet-width" value="100%">
+        </div>
+      </div>
+    </div>
+    <div class="oc-sheet-footer">
+      <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-popover-sheet">Cancel</button>
+      <button class="oc-btn" type="button" command="close" commandfor="oc-popover-sheet">Save</button>
+    </div>
+  </div>
+</dialog>
+<oc-code lang="tsx">import { useState } from "react";
+import { Button, FormField, Input, ModalClose, Popover, PopoverContent, PopoverTrigger, Sheet } from "@birdycom/omniaui-react";
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  const [width, setWidth] = useState("100%");
+  return (
+    &lt;&gt;
+      &lt;Button variant="outline" onClick={() =&gt; setOpen(true)}&gt;Edit layer&lt;/Button&gt;
+      &lt;Sheet
+        open={open}
+        onOpenChange={setOpen}
+        title="Layer of Company 1"
+        description="Size and position of the layer."
+        footer={&lt;&gt;
+          &lt;ModalClose variant="outline"&gt;Cancel&lt;/ModalClose&gt;
+          &lt;Button onClick={() =&gt; setOpen(false)}&gt;Save&lt;/Button&gt;
+        &lt;/&gt;}
+      &gt;
+        {/* waits on its own while the sheet slides in */}
+        &lt;Popover&gt;
+          &lt;PopoverTrigger&gt;Dimensions&lt;/PopoverTrigger&gt;
+          &lt;PopoverContent title="Dimensions" text="Set the width and height of the layer."&gt;
+            &lt;FormField label="Width" className="mt-0.7"&gt;
+              &lt;Input value={width} onChange={(e) =&gt; setWidth(e.target.value)} /&gt;
+            &lt;/FormField&gt;
+          &lt;/PopoverContent&gt;
+        &lt;/Popover&gt;
+      &lt;/Sheet&gt;
+    &lt;/&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from 'vue'
+import { OcButton, OcFormField, OcInput, OcPopover, OcPopoverContent, OcPopoverTrigger, OcSheet } from '@birdycom/omniaui-vue'
+
+const open = ref(false)
+const width = ref('100%')
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcButton variant="outline" @click="open = true"&gt;Edit layer&lt;/OcButton&gt;
+  &lt;OcSheet v-model:open="open" title="Layer of Company 1" description="Size and position of the layer."&gt;
+    &lt;!-- waits on its own while the sheet slides in --&gt;
+    &lt;OcPopover id="oc-popover-in-sheet"&gt;
+      &lt;OcPopoverTrigger&gt;Dimensions&lt;/OcPopoverTrigger&gt;
+      &lt;OcPopoverContent title="Dimensions" text="Set the width and height of the layer."&gt;
+        &lt;OcFormField label="Width" class="mt-0.7" v-slot="f"&gt;
+          &lt;OcInput :id="f.id" v-model="width" /&gt;
+        &lt;/OcFormField&gt;
+      &lt;/OcPopoverContent&gt;
+    &lt;/OcPopover&gt;
+    &lt;template #footer="{ close }"&gt;
+      &lt;OcButton variant="outline" @click="close"&gt;Cancel&lt;/OcButton&gt;
+      &lt;OcButton @click="close()"&gt;Save&lt;/OcButton&gt;
+    &lt;/template&gt;
+  &lt;/OcSheet&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">{{-- In the layout, once: npx omniaui copy-js popover --}}
+&lt;script type="module" src="/js/oc-popover.js"&gt;&lt;/script&gt;
+
+&lt;x-oc::sheet id="oc-popover-sheet" title="Layer of Company 1" description="Size and position of the layer."&gt;
+    &lt;x-slot:trigger&gt;
+        &lt;x-oc::button variant="outline" command="show-modal" commandfor="oc-popover-sheet"&gt;Edit layer&lt;/x-oc::button&gt;
+    &lt;/x-slot:trigger&gt;
+    &lt;x-oc::popover id="oc-popover-in-sheet"&gt;
+        &lt;x-oc::popover.trigger&gt;Dimensions&lt;/x-oc::popover.trigger&gt;
+        &lt;x-oc::popover.content title="Dimensions" text="Set the width and height of the layer."&gt;
+            &lt;x-oc::form-field label="Width" for="oc-popover-sheet-width" class="mt-0.7"&gt;
+                &lt;x-oc::input id="oc-popover-sheet-width" name="width" value="100%" /&gt;
+            &lt;/x-oc::form-field&gt;
+        &lt;/x-oc::popover.content&gt;
+    &lt;/x-oc::popover&gt;
+    &lt;x-slot:footer&gt;
+        &lt;x-oc::button variant="outline" command="close" commandfor="oc-popover-sheet"&gt;Cancel&lt;/x-oc::button&gt;
+        &lt;x-oc::button command="close" commandfor="oc-popover-sheet"&gt;Save&lt;/x-oc::button&gt;
+    &lt;/x-slot:footer&gt;
+&lt;/x-oc::sheet&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+use Omniacss\Livewire\WithOcModal;
+
+class LayerSheet extends Component
+{
+    use WithOcModal;
+
+    public bool $dimensionsOpen = false;
+
+    public string $width = '100%';
+
+    public function render()
+    {
+        return view('livewire.layer-sheet');
+    }
+}
+
+{{-- resources/views/livewire/layer-sheet.blade.php --}}
+{{-- the layout loads /js/oc-popover.js (npx omniaui copy-js popover) --}}
+&lt;div&gt;
+    &lt;button class="oc-btn oc-btn--outline" type="button" wire:click="openOcModal('layer')"&gt;Edit layer&lt;/button&gt;
+    &lt;x-oc::wire.sheet name="layer" title="Layer of Company 1" description="Size and position of the layer."&gt;
+        {{-- model: also an open from the server waits until the sheet has arrived --}}
+        &lt;x-oc::popover id="oc-popover-in-sheet" model="dimensionsOpen"&gt;
+            &lt;x-oc::popover.trigger&gt;Dimensions&lt;/x-oc::popover.trigger&gt;
+            &lt;x-oc::popover.content title="Dimensions" text="Set the width and height of the layer."&gt;
+                &lt;x-oc::form-field label="Width" for="oc-popover-sheet-width" class="mt-0.7"&gt;
+                    &lt;x-oc::wire.input model="width" blur id="oc-popover-sheet-width" /&gt;
+                &lt;/x-oc::form-field&gt;
+            &lt;/x-oc::popover.content&gt;
+        &lt;/x-oc::popover&gt;
+        &lt;x-slot:footer&gt;
+            &lt;button class="oc-btn oc-btn--outline" type="button" x-on:click="open = false"&gt;Cancel&lt;/button&gt;
+            &lt;button class="oc-btn" type="button" x-on:click="open = false"&gt;Save&lt;/button&gt;
+        &lt;/x-slot:footer&gt;
+    &lt;/x-oc::wire.sheet&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
         </div>
@@ -173,6 +395,10 @@ class CustomerFilters extends Component
               <tr><td><code>.oc-popover-title / -text</code></td><td>Optional heading and body text</td></tr>
               <tr><td><code>button[popovertarget]</code></td><td>Trigger</td></tr>
               <tr><td><code>[data-side]</code> / <code>[data-align]</code></td><td>Position of the panel (0.17.0): <code>top</code>, <code>right</code>, <code>bottom</code> (default), <code>left</code>; <code>start</code> (default), <code>center</code>, <code>end</code>. <code>--oc-popover-offset</code> sets the gap (default 4px). Styles in <code>parts/app-compound-overlays.css</code>.</td></tr>
+              <tr><td>Anchor (0.18.0)</td><td>The panel is placed against the element it opens from: a click on <code>button[popovertarget]</code> in plain HTML; in React and Vue every open (a trigger click, controlled <code>open</code>, <code>defaultOpen</code>) uses <code>showPopover({ source })</code> with the <code>PopoverAnchor</code> or else the trigger as source. No anchor name in a style. Without a script in Chrome / Edge 137, Firefox 147 and Safari 26 and newer; older browsers use the script (it measures the trigger); for the user nothing changes.</td></tr>
+              <tr><td><code>oc-popover.js</code>, <code>[data-oc-settling]</code></td><td>0.18.0: an open while the trigger still moves (a sheet, drawer or dialog animating in) waits until it stands still, then opens with that trigger as source. Built into React and Vue; plain HTML, Blade and Livewire load <code>/js/oc-popover.js</code> (<code>npx omniaui copy-js popover</code>). The closed panel has <code>data-oc-settling</code> while it waits; removing it cancels the open. Without the script the panel opens at once.</td></tr>
+              <tr><td><code>[data-match-width]</code></td><td>0.18.0: the panel is as wide as its trigger or anchor (<code>inline-size: anchor-size(width)</code>; the wrappers set the width in px where the browser has no anchor positioning).</td></tr>
+              <tr><td><code>lazy</code>, <code>unmountOnClose</code>, <code>matchTriggerWidth</code></td><td>0.18.0 props of <code>PopoverContent</code> (Vue <code>lazy</code>, <code>unmount-on-close</code>, <code>match-trigger-width</code>): content only from the first open on (and only while open), and the trigger width. Blade: <code>match-trigger-width</code>.</td></tr>
               <tr><td>React <code>PopoverTrigger</code>, <code>PopoverContent</code>, <code>PopoverAnchor</code>, <code>PopoverClose</code></td><td>Compound popover (0.17.0) inside <code>&lt;Popover&gt;</code> without <code>trigger</code>: <code>open</code> / <code>defaultOpen</code> / <code>onOpenChange</code> on the root, <code>asChild</code> on trigger and anchor, <code>side</code>, <code>align</code>, <code>sideOffset</code> on the content. The anchor uses CSS anchor positioning (<code>anchor-name</code> / <code>position-anchor</code>), with a measured fallback in browsers without it. Vue: <code>OcPopoverTrigger</code>, <code>OcPopoverContent</code>, <code>OcPopoverAnchor</code> in <code>OcPopover</code> (<code>v-model:open</code>). Blade: <code>&lt;x-oc::popover.trigger&gt;</code> and <code>.content</code> (<code>side</code>, <code>align</code>, <code>offset</code>), <code>model</code> on the root for Livewire.</td></tr>
             </tbody>
           </table>

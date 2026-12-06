@@ -250,8 +250,8 @@ class PaymentDetails extends Component
           <p class="oc-section-content__desc">For long lists that live on the server: customers, products, ledger codes. The customer field searches while you type (here a fake server that answers after 300 ms; the list shows a loading row meanwhile and an older answer never overwrites a newer one), gives numeric ids, starts with a row that clears the choice and ends with a <em>Manage customers</em> link outside the listbox. It sits in a small scrolling box and uses <code>portal</code>: the list moves to <code>document.body</code> so the box does not cut it off. The unit field is local, uses emoji and the ledger look, and offers what you typed when nothing matches exactly (type <kbd>week</kbd>). Options can have a <code>description</code>, an <code>image</code> or an <code>emoji</code>.</p>
           <oc-demo title="Combobox - catalog mode" size="tall" hint="Click the field or type: the list opens below it, also outside the scrolling box.">
 <div class="flex flex-wrap gap-2 w-full">
-<div style="inline-size:min(100%, 20rem); max-block-size:6.5rem; overflow:auto; padding:0.75rem; border:1px dashed var(--oc-border); border-radius:var(--oc-radius)">
-<div class="oc-combobox" id="cb-catalog-customer" data-oc-combobox data-oc-search="event" data-oc-value-type="number" data-oc-portal style="inline-size:100%">
+<div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26">
+<div class="oc-combobox oc-combobox--full" id="cb-catalog-customer" data-oc-combobox data-oc-search="event" data-oc-value-type="number" data-oc-portal>
   <span class="oc-combobox-icon" aria-hidden="true"><img class="oc-combobox-option-image" src="/img/samples/logo-company-1.svg" alt=""></span>
   <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="cb-catalog-customer-list" aria-autocomplete="list" aria-label="Customer" placeholder="Search customers" value="Company 1">
   <input type="hidden" name="customer_id" value="1">
@@ -264,7 +264,7 @@ class PaymentDetails extends Component
     <div class="oc-combobox-footer"><a href="#catalog" tabindex="-1">Manage customers</a></div>
   </div>
 </div>
-<p class="oc-text-muted" style="margin:0.75rem 0 0">This box scrolls; the list is not clipped.</p>
+<p class="oc-text-muted mh-0 mb-0 mt-0.7">This box scrolls; the list is not clipped.</p>
 </div>
 <div class="oc-combobox oc-combobox--ledger" data-oc-combobox>
   <span class="oc-combobox-icon" aria-hidden="true"></span>
@@ -293,32 +293,35 @@ class PaymentDetails extends Component
 })();
 </script>
 <oc-code lang="html">&lt;div class="flex flex-wrap gap-2 w-full"&gt;
-&lt;div style="inline-size:min(100%, 20rem); max-block-size:6.5rem; overflow:auto"&gt;
-&lt;div class="oc-combobox" id="cb-catalog-customer" data-oc-combobox data-oc-search="event" data-oc-value-type="number" data-oc-portal&gt;
-  &lt;span class="oc-combobox-icon" aria-hidden="true"&gt;&lt;img class="oc-combobox-option-image" src="/img/samples/logo-company-1.svg" alt=""&gt;&lt;/span&gt;
-  &lt;input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="cb-catalog-customer-list" aria-autocomplete="list" aria-label="Customer" placeholder="Search customers" value="Company 1"&gt;
-  &lt;input type="hidden" name="customer_id" value="1"&gt;
-  &lt;div class="oc-combobox-list oc-combobox-list--panel"&gt;
-    &lt;ul class="oc-combobox-options" id="cb-catalog-customer-list" role="listbox" aria-label="Customer"&gt;
-      &lt;li class="oc-combobox-option oc-combobox-clear" role="option" tabindex="-1" data-value="" aria-selected="false"&gt;No customer&lt;/li&gt;
-      &lt;li class="oc-combobox-option" role="option" tabindex="-1" data-value="1" aria-selected="true"&gt;&lt;img class="oc-combobox-option-image" src="/img/samples/logo-company-1.svg" alt=""&gt;&lt;span class="oc-combobox-option-text"&gt;&lt;span class="oc-combobox-option-label"&gt;Company 1&lt;/span&gt;&lt;span class="oc-combobox-option-description"&gt;info@company1.example&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+  &lt;div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26"&gt;
+    &lt;div class="oc-combobox oc-combobox--full" id="cb-catalog-customer" data-oc-combobox data-oc-search="event" data-oc-value-type="number" data-oc-portal&gt;
+      &lt;span class="oc-combobox-icon" aria-hidden="true"&gt;&lt;img class="oc-combobox-option-image" src="/img/samples/logo-company-1.svg" alt=""&gt;&lt;/span&gt;
+      &lt;input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="cb-catalog-customer-list" aria-autocomplete="list" aria-label="Customer" placeholder="Search customers" value="Company 1"&gt;
+      &lt;input type="hidden" name="customer_id" value="1"&gt;
+      &lt;div class="oc-combobox-list oc-combobox-list--panel"&gt;
+        &lt;ul class="oc-combobox-options" id="cb-catalog-customer-list" role="listbox" aria-label="Customer"&gt;
+          &lt;li class="oc-combobox-option oc-combobox-clear" role="option" tabindex="-1" data-value="" aria-selected="false"&gt;No customer&lt;/li&gt;
+          &lt;li class="oc-combobox-option" role="option" tabindex="-1" data-value="1" aria-selected="true"&gt;&lt;img class="oc-combobox-option-image" src="/img/samples/logo-company-1.svg" alt=""&gt;&lt;span class="oc-combobox-option-text"&gt;&lt;span class="oc-combobox-option-label"&gt;Company 1&lt;/span&gt;&lt;span class="oc-combobox-option-description"&gt;info@company1.example&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+          &lt;li class="oc-combobox-empty" role="presentation" hidden&gt;No results&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;div class="oc-combobox-footer"&gt;&lt;a href="#catalog" tabindex="-1"&gt;Manage customers&lt;/a&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class="oc-text-muted mh-0 mb-0 mt-0.7"&gt;This box scrolls; the list is not clipped.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-combobox oc-combobox--ledger" data-oc-combobox&gt;
+    &lt;span class="oc-combobox-icon" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;input class="oc-input oc-combobox-input oc-input--ledger" type="text" role="combobox" aria-expanded="false" aria-controls="cb-catalog-unit" aria-autocomplete="list" aria-label="Unit" placeholder="Unit"&gt;
+    &lt;input type="hidden" name="unit" value=""&gt;
+    &lt;ul class="oc-combobox-list" id="cb-catalog-unit" role="listbox" aria-label="Unit"&gt;
+      &lt;li class="oc-combobox-option" role="option" tabindex="-1" data-value="piece" aria-selected="false"&gt;&lt;span class="oc-combobox-option-emoji" aria-hidden="true"&gt;📦&lt;/span&gt;Piece&lt;/li&gt;
+      &lt;li class="oc-combobox-option" role="option" tabindex="-1" data-value="hour" aria-selected="false"&gt;&lt;span class="oc-combobox-option-emoji" aria-hidden="true"&gt;⏱️&lt;/span&gt;Hour&lt;/li&gt;
+      &lt;li class="oc-combobox-option" role="option" tabindex="-1" data-value="day" aria-selected="false"&gt;&lt;span class="oc-combobox-option-emoji" aria-hidden="true"&gt;📅&lt;/span&gt;Day&lt;/li&gt;
+      &lt;li class="oc-combobox-option" role="option" tabindex="-1" data-value="km" aria-selected="false"&gt;&lt;span class="oc-combobox-option-emoji" aria-hidden="true"&gt;🚗&lt;/span&gt;Kilometre&lt;/li&gt;
+      &lt;li class="oc-combobox-option oc-combobox-custom" role="option" tabindex="-1" aria-selected="false" data-oc-custom-label="Use &amp;quot;{query}&amp;quot;" hidden&gt;&lt;/li&gt;
       &lt;li class="oc-combobox-empty" role="presentation" hidden&gt;No results&lt;/li&gt;
     &lt;/ul&gt;
-    &lt;div class="oc-combobox-footer"&gt;&lt;a href="/customers" tabindex="-1"&gt;Manage customers&lt;/a&gt;&lt;/div&gt;
   &lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="oc-combobox oc-combobox--ledger" data-oc-combobox&gt;
-  &lt;span class="oc-combobox-icon" aria-hidden="true"&gt;&lt;/span&gt;
-  &lt;input class="oc-input oc-combobox-input oc-input--ledger" type="text" role="combobox" aria-expanded="false" aria-controls="cb-catalog-unit" aria-autocomplete="list" aria-label="Unit" placeholder="Unit"&gt;
-  &lt;input type="hidden" name="unit" value=""&gt;
-  &lt;ul class="oc-combobox-list" id="cb-catalog-unit" role="listbox" aria-label="Unit"&gt;
-    &lt;li class="oc-combobox-option" role="option" tabindex="-1" data-value="piece" aria-selected="false"&gt;&lt;span class="oc-combobox-option-emoji" aria-hidden="true"&gt;📦&lt;/span&gt;Piece&lt;/li&gt;
-    &lt;li class="oc-combobox-option" role="option" tabindex="-1" data-value="hour" aria-selected="false"&gt;&lt;span class="oc-combobox-option-emoji" aria-hidden="true"&gt;⏱️&lt;/span&gt;Hour&lt;/li&gt;
-    &lt;li class="oc-combobox-option oc-combobox-custom" role="option" tabindex="-1" aria-selected="false" data-oc-custom-label="Use &amp;quot;{query}&amp;quot;" hidden&gt;&lt;/li&gt;
-    &lt;li class="oc-combobox-empty" role="presentation" hidden&gt;No results&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/div&gt;
 &lt;/div&gt;
 &lt;script type="module"&gt;
 // Answer the search event with the options; the query tells the script which question this answer belongs to.
@@ -360,22 +363,25 @@ export function InvoiceLine({ searchCustomers }: { searchCustomers: (query: stri
 
   return (
     &lt;div className="flex flex-wrap gap-2 w-full"&gt;
-      &lt;Combobox
-        label="Customer"
-        placeholder="Search customers"
-        name="customer_id"
-        valueType="number"
-        value={customerId}
-        onChange={setCustomerId}
-        options={results}
-        onSearch={search}
-        loading={loading}
-        selected={company1}
-        clearLabel="No customer"
-        manageHref="/customers"
-        manageLabel="Manage customers"
-        portal
-      /&gt;
+      &lt;div className="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26"&gt;
+        &lt;Combobox
+          label="Customer"
+          placeholder="Search customers"
+          name="customer_id"
+          valueType="number"
+          value={customerId}
+          onChange={setCustomerId}
+          options={results}
+          onSearch={search}
+          loading={loading}
+          selected={company1}
+          clearLabel="No customer"
+          manageHref="/customers"
+          manageLabel="Manage customers"
+          portal
+        /&gt;
+        &lt;p className="oc-text-muted mh-0 mb-0 mt-0.7"&gt;This box scrolls; the list is not clipped.&lt;/p&gt;
+      &lt;/div&gt;
       &lt;Combobox
         label="Unit"
         placeholder="Unit"
@@ -422,40 +428,46 @@ async function search(query: string) {
 
 &lt;template&gt;
   &lt;div class="flex flex-wrap gap-2 w-full"&gt;
-    &lt;OcCombobox
-      v-model="customerId"
-      value-type="number"
-      :options="results"
-      :loading="loading"
-      :selected="company1"
-      label="Customer"
-      placeholder="Search customers"
-      name="customer_id"
-      clear-label="No customer"
-      manage-href="/customers"
-      manage-label="Manage customers"
-      portal
-      @search="search"
-    /&gt;
+    &lt;div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26"&gt;
+      &lt;OcCombobox
+        v-model="customerId"
+        value-type="number"
+        :options="results"
+        :loading="loading"
+        :selected="company1"
+        label="Customer"
+        placeholder="Search customers"
+        name="customer_id"
+        clear-label="No customer"
+        manage-href="/customers"
+        manage-label="Manage customers"
+        portal
+        @search="search"
+      /&gt;
+      &lt;p class="oc-text-muted mh-0 mb-0 mt-0.7"&gt;This box scrolls; the list is not clipped.&lt;/p&gt;
+    &lt;/div&gt;
     &lt;OcCombobox v-model="unit" :options="units" label="Unit" placeholder="Unit" name="unit" variant="ledger" allow-custom-from-search /&gt;
   &lt;/div&gt;
 &lt;/template&gt;</oc-code>
 <oc-code lang="blade">{{-- search-url: the script fetches /customers/search?q=... and expects JSON [{ value, label, description, image }] --}}
 &lt;div class="flex flex-wrap gap-2 w-full"&gt;
-    &lt;x-oc::combobox
-        name="customer_id"
-        label="Customer"
-        placeholder="Search customers"
-        value-type="number"
-        search-url="/customers/search?q="
-        value="1"
-        :selected="['value' =&gt; 1, 'label' =&gt; 'Company 1', 'description' =&gt; 'info@company1.example', 'image' =&gt; '/img/samples/logo-company-1.svg']"
-        :options="[]"
-        clear-label="No customer"
-        manage-href="/customers"
-        manage-label="Manage customers"
-        portal
-    /&gt;
+    &lt;div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26"&gt;
+        &lt;x-oc::combobox
+            name="customer_id"
+            label="Customer"
+            placeholder="Search customers"
+            value-type="number"
+            search-url="/customers/search?q="
+            value="1"
+            :selected="['value' =&gt; 1, 'label' =&gt; 'Company 1', 'description' =&gt; 'info@company1.example', 'image' =&gt; '/img/samples/logo-company-1.svg']"
+            :options="[]"
+            clear-label="No customer"
+            manage-href="/customers"
+            manage-label="Manage customers"
+            portal
+        /&gt;
+        &lt;p class="oc-text-muted mh-0 mb-0 mt-0.7"&gt;This box scrolls; the list is not clipped.&lt;/p&gt;
+    &lt;/div&gt;
     &lt;x-oc::combobox name="unit" label="Unit" placeholder="Unit" variant="ledger" allow-custom-from-search :options="[
         'piece' =&gt; ['label' =&gt; 'Piece', 'emoji' =&gt; '📦'],
         'hour' =&gt; ['label' =&gt; 'Hour', 'emoji' =&gt; '⏱️'],
@@ -504,31 +516,210 @@ class InvoiceLine extends Component
 
 {{-- resources/views/livewire/invoice-line.blade.php --}}
 &lt;div class="flex flex-wrap gap-2 w-full"&gt;
-    {{-- model: the property that gets the choice (like wire:model.live); search: the method above --}}
+    &lt;div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26"&gt;
+        {{-- model: the property that gets the choice (like wire:model.live); search: the method above --}}
+        &lt;x-oc::wire.combobox
+            model="customerId"
+            value-type="number"
+            search="searchCustomers"
+            :value="$customerId"
+            :selected="['value' =&gt; 1, 'label' =&gt; 'Company 1', 'description' =&gt; 'info@company1.example', 'image' =&gt; '/img/samples/logo-company-1.svg']"
+            :options="[]"
+            label="Customer"
+            placeholder="Search customers"
+            clear-label="No customer"
+            manage-href="/customers"
+            manage-label="Manage customers"
+            empty="No results"
+            portal
+        /&gt;
+        &lt;p class="oc-text-muted mh-0 mb-0 mt-0.7"&gt;This box scrolls; the list is not clipped.&lt;/p&gt;
+    &lt;/div&gt;
     &lt;x-oc::wire.combobox
-        model="customerId"
-        value-type="number"
-        search="searchCustomers"
-        :value="$customerId"
-        :selected="['value' =&gt; 1, 'label' =&gt; 'Company 1', 'description' =&gt; 'info@company1.example', 'image' =&gt; '/img/samples/logo-company-1.svg']"
-        :options="[]"
-        label="Customer"
-        placeholder="Search customers"
-        clear-label="No customer"
-        manage-href="/customers"
-        manage-label="Manage customers"
-        portal
+        model="unit"
+        :value="$unit"
+        :options="$units"
+        label="Unit"
+        placeholder="Unit"
+        variant="ledger"
+        allow-custom-from-search
+        empty="No results"
     /&gt;
-    &lt;x-oc::wire.combobox model="unit" :value="$unit" :options="$units" label="Unit" placeholder="Unit" variant="ledger" allow-custom-from-search /&gt;
-    &lt;p class="oc-text-muted"&gt;Customer: {{ $customerId ?? 'none' }}, unit: {{ $unit ?: 'none' }}&lt;/p&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
+
+          <h3 class="oc-section-content__title mt-2" id="in-dialog">In a dialog, sheet or drawer <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc">A modal dialog makes everything outside it inert, so a list that moved to <code>document.body</code> could not be clicked. Where the browser has popovers, <code>portal</code> now keeps the list inside the combobox as <code>popover="manual"</code> and shows it in the top layer: above the dialog, fixed under the field, and not cut off by the scrolling dialog body or moved by the sliding sheet panel. Blur and <kbd>Esc</kbd> close it (a manual popover has no light dismiss); a press in the list keeps the focus in the field. Older browsers keep the <code>document.body</code> list. Dropdowns, popovers and tooltips work in the same dialog. Nothing changes in your markup: <code>data-oc-portal</code>, React and Vue <code>portal</code>, Blade <code>portal</code>.</p>
+          <oc-demo title="Combobox - in a dialog" size="tall" hint="Open the dialog, then pick a customer: the list opens above the dialog.">
+<button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-cb-dialog">New invoice</button>
+<dialog class="oc-modal" id="oc-cb-dialog" closedby="any" aria-labelledby="oc-cb-dialog-title">
+  <div class="oc-modal-content">
+    <div class="oc-modal-header">
+      <h2 class="oc-modal-title" id="oc-cb-dialog-title">New invoice</h2>
+      <p class="oc-modal-description">For Company 1.</p>
+    </div>
+    <div class="oc-modal-body">
+      <label class="oc-field-label" for="oc-cb-dialog-input">Customer</label>
+      <div class="oc-combobox oc-combobox--full" data-oc-combobox data-oc-portal>
+        <input class="oc-input oc-combobox-input" id="oc-cb-dialog-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-dialog-list" aria-autocomplete="list" placeholder="Choose a customer">
+        <ul class="oc-combobox-list" id="oc-cb-dialog-list" role="listbox" aria-label="Customers">
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="1">Customer 1</li>
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="2">Customer 2</li>
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="3">Customer 3</li>
+          <li class="oc-combobox-empty" role="presentation" hidden>No results</li>
+        </ul>
+      </div>
+    </div>
+    <div class="oc-modal-footer">
+      <button class="oc-btn oc-btn--outline oc-btn--icon oc-tooltip" type="button" data-tooltip="More options" aria-label="More options" popovertarget="oc-cb-dialog-menu"><span aria-hidden="true">&#8943;</span></button>
+      <div class="oc-dropdown-menu" id="oc-cb-dialog-menu" data-side="top" data-align="start" popover>
+        <button class="oc-dropdown-item" type="button">Save as draft</button>
+        <button class="oc-dropdown-item" type="button">Duplicate last invoice</button>
+      </div>
+      <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-cb-dialog">Cancel</button>
+      <button class="oc-btn" type="button" command="close" commandfor="oc-cb-dialog">Create</button>
+    </div>
+  </div>
+</dialog>
+<oc-code lang="tsx">import { useState } from "react";
+import { Button, Combobox, Dropdown, DropdownItem, Modal, ModalClose, Tooltip, Webicon } from "@birdycom/omniaui-react";
+
+const customers = [
+  { value: 1, label: "Customer 1" },
+  { value: 2, label: "Customer 2" },
+  { value: 3, label: "Customer 3" },
+];
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  const [customer, setCustomer] = useState&lt;number | null&gt;(null);
+  return (
+    &lt;&gt;
+      &lt;Button variant="outline" onClick={() =&gt; setOpen(true)}&gt;New invoice&lt;/Button&gt;
+      &lt;Modal
+        open={open}
+        onOpenChange={setOpen}
+        title="New invoice"
+        description="For Company 1."
+        footer={&lt;&gt;
+          &lt;Dropdown
+            side="top"
+            triggerAsChild
+            trigger={&lt;Tooltip content="More options" asChild&gt;&lt;Button variant="outline" icon aria-label="More options"&gt;&lt;Webicon name="mdi:dots-horizontal" /&gt;&lt;/Button&gt;&lt;/Tooltip&gt;}
+          &gt;
+            &lt;DropdownItem&gt;Save as draft&lt;/DropdownItem&gt;
+            &lt;DropdownItem&gt;Duplicate last invoice&lt;/DropdownItem&gt;
+          &lt;/Dropdown&gt;
+          &lt;ModalClose variant="outline"&gt;Cancel&lt;/ModalClose&gt;
+          &lt;Button onClick={() =&gt; setOpen(false)}&gt;Create&lt;/Button&gt;
+        &lt;/&gt;}
+      &gt;
+        &lt;Combobox valueType="number" value={customer} onChange={setCustomer} options={customers} label="Customer" placeholder="Choose a customer" portal /&gt;
+      &lt;/Modal&gt;
+    &lt;/&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from 'vue'
+import { OcButton, OcCombobox, OcDropdown, OcDropdownItem, OcModal, OcTooltip, OcWebicon } from '@birdycom/omniaui-vue'
+
+const open = ref(false)
+const customer = ref&lt;number | null&gt;(null)
+const customers = [
+  { value: 1, label: 'Customer 1' },
+  { value: 2, label: 'Customer 2' },
+  { value: 3, label: 'Customer 3' },
+]
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcButton variant="outline" @click="open = true"&gt;New invoice&lt;/OcButton&gt;
+  &lt;OcModal v-model:open="open" title="New invoice" description="For Company 1."&gt;
+    &lt;OcCombobox v-model="customer" value-type="number" :options="customers" label="Customer" placeholder="Choose a customer" portal /&gt;
+    &lt;template #footer&gt;
+      &lt;OcDropdown side="top" trigger-as-child&gt;
+        &lt;template #trigger&gt;
+          &lt;OcTooltip text="More options" as-child&gt;
+            &lt;OcButton variant="outline" icon aria-label="More options"&gt;&lt;OcWebicon name="mdi:dots-horizontal" /&gt;&lt;/OcButton&gt;
+          &lt;/OcTooltip&gt;
+        &lt;/template&gt;
+        &lt;OcDropdownItem&gt;Save as draft&lt;/OcDropdownItem&gt;
+        &lt;OcDropdownItem&gt;Duplicate last invoice&lt;/OcDropdownItem&gt;
+      &lt;/OcDropdown&gt;
+      &lt;OcButton variant="outline" @click="open = false"&gt;Cancel&lt;/OcButton&gt;
+      &lt;OcButton @click="open = false"&gt;Create&lt;/OcButton&gt;
+    &lt;/template&gt;
+  &lt;/OcModal&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::modal id="oc-cb-dialog" title="New invoice" description="For Company 1."&gt;
+    &lt;x-slot:trigger&gt;
+        &lt;x-oc::button variant="outline" command="show-modal" commandfor="oc-cb-dialog"&gt;New invoice&lt;/x-oc::button&gt;
+    &lt;/x-slot:trigger&gt;
+    &lt;x-oc::combobox name="customer" label="Customer" placeholder="Choose a customer" portal :options="[
+        ['value' =&gt; 1, 'label' =&gt; 'Customer 1'],
+        ['value' =&gt; 2, 'label' =&gt; 'Customer 2'],
+        ['value' =&gt; 3, 'label' =&gt; 'Customer 3'],
+    ]" /&gt;
+    &lt;x-slot:footer&gt;
+        &lt;x-oc::dropdown id="oc-cb-dialog-menu" side="top"&gt;
+            &lt;x-slot:trigger&gt;
+                &lt;x-oc::tooltip as="button" type="button" class="oc-btn oc-btn--outline oc-btn--icon" text="More options" aria-label="More options" popovertarget="oc-cb-dialog-menu"&gt;&lt;x-oc::webicon name="mdi:dots-horizontal" /&gt;&lt;/x-oc::tooltip&gt;
+            &lt;/x-slot:trigger&gt;
+            &lt;x-oc::dropdown.item&gt;Save as draft&lt;/x-oc::dropdown.item&gt;
+            &lt;x-oc::dropdown.item&gt;Duplicate last invoice&lt;/x-oc::dropdown.item&gt;
+        &lt;/x-oc::dropdown&gt;
+        &lt;x-oc::button variant="outline" command="close" commandfor="oc-cb-dialog"&gt;Cancel&lt;/x-oc::button&gt;
+        &lt;x-oc::button command="close" commandfor="oc-cb-dialog"&gt;Create&lt;/x-oc::button&gt;
+    &lt;/x-slot:footer&gt;
+&lt;/x-oc::modal&gt;
+{{-- Typing, arrow keys and Enter: oc-combobox.js (npx omniaui copy-js combobox) --}}
+&lt;script type="module" src="/js/oc-combobox.js"&gt;&lt;/script&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class NewInvoice extends Component
+{
+    public bool $invoiceOpen = false;
+
+    public ?int $customerId = null;
+
+    public function create(): void
+    {
+        // create the invoice for $this-&gt;customerId
+        $this-&gt;invoiceOpen = false;
+    }
+
+    public function render()
+    {
+        return view('livewire.new-invoice', ['customers' =&gt; [
+            ['value' =&gt; 1, 'label' =&gt; 'Customer 1'],
+            ['value' =&gt; 2, 'label' =&gt; 'Customer 2'],
+            ['value' =&gt; 3, 'label' =&gt; 'Customer 3'],
+        ]]);
+    }
+}
+
+{{-- resources/views/livewire/new-invoice.blade.php --}}
+&lt;div&gt;
+    &lt;x-oc::button variant="outline" wire:click="$set('invoiceOpen', true)"&gt;New invoice&lt;/x-oc::button&gt;
+    &lt;x-oc::wire.modal model="invoiceOpen" title="New invoice" description="For Company 1."&gt;
+        &lt;x-oc::wire.combobox model="customerId" value-type="number" :value="$customerId" :options="$customers" label="Customer" placeholder="Choose a customer" portal /&gt;
+        &lt;x-slot:footer&gt;
+            &lt;x-oc::button variant="outline" wire:click="$set('invoiceOpen', false)"&gt;Cancel&lt;/x-oc::button&gt;
+            &lt;x-oc::button wire:click="create"&gt;Create&lt;/x-oc::button&gt;
+        &lt;/x-slot:footer&gt;
+    &lt;/x-oc::wire.modal&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
 
           <h3 class="oc-section-content__title mt-2" id="header-trigger">In a header bar: ghost, header size, icon only <span class="oc-badge-version">v0.17.2</span></h3>
-          <p class="oc-section-content__desc">A combobox in an app header (a workspace, a language, a view) should not look like a form field. <code>triggerVariant="ghost"</code> (<code>.oc-combobox--ghost</code>) drops the border, the shadow and the margin: muted text that gets fuller on hover and focus, with a light background (tinted with <code>data-module</code> when there is one; the focus ring is an outline in that colour). <code>size="header"</code> (<code>.oc-combobox--header</code>) makes it compact: 36px high and as wide as its label, between 6.5rem and 14rem, with the label cut off with an ellipsis; the default <code>size="full"</code> fills its box. <code>iconOnly</code> (with <code>size="header"</code>, <code>.oc-combobox--icon-only</code>) is a square 36x36 button without label or chevron. It shows <code>triggerLabel</code> (a short code such as "NL", <code>.oc-combobox-code</code>), else the icon, image or emoji of the chosen option, else a dots icon. Give an icon-only trigger a name with <code>triggerAriaLabel</code> (or <code>label</code>). A header combobox puts its list in <code>document.body</code> (<code>portal</code>, on by default with <code>size="header"</code>), at least 12rem wide, so the bar does not cut it off. It works with <code>variant="ledger"</code> too.</p>
+          <p class="oc-section-content__desc">A combobox in an app header (a workspace, a language, a view) should not look like a form field. <code>triggerVariant="ghost"</code> (<code>.oc-combobox--ghost</code>) drops the border, the shadow and the margin: muted text that gets fuller on hover and focus, with a light background (tinted with <code>data-module</code> when there is one; the focus ring is an outline in that colour). <code>size="header"</code> (<code>.oc-combobox--header</code>) makes it compact: 36px high and as wide as its label, between 6.5rem and 14rem, with the label cut off with an ellipsis; the default <code>size="full"</code> fills its box. <code>iconOnly</code> (with <code>size="header"</code>, <code>.oc-combobox--icon-only</code>) is a square 36x36 button without label or chevron. It shows <code>triggerLabel</code> (a short code such as "NL", <code>.oc-combobox-code</code>), else the icon, image or emoji of the chosen option, else a dots icon. While you type in it (0.18.0), the field opens towards the start over its neighbours and shows the query and the caret (<code>[data-typing]</code>); it closes again when you choose or leave it. Give an icon-only trigger a name with <code>triggerAriaLabel</code> (or <code>label</code>). A header combobox puts its list in <code>document.body</code> (<code>portal</code>, on by default with <code>size="header"</code>), at least 12rem wide, so the bar does not cut it off. It works with <code>variant="ledger"</code> too.</p>
           <oc-demo title="Combobox - in a header bar" size="tall" hint="Hover and click the workspace, the language code and the dots.">
-<div class="flex flex-wrap items-center gap-2 w-full" style="padding:0.375rem 0.75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);background:var(--oc-card)">
-  <strong style="font-size:0.875rem;margin-inline-end:auto">Invoices</strong>
+<div class="flex flex-wrap items-center gap-2 w-full round-theme border border-solid border-border pv-0.3 ph-0.7 bg-card">
+  <strong class="font-0.8 m-inline-end-auto">Invoices</strong>
   <div class="oc-combobox oc-combobox--ghost oc-combobox--header" data-oc-combobox data-oc-portal>
     <span class="oc-combobox-icon" aria-hidden="true"><iconify-icon icon="mdi:domain" aria-hidden="true"></iconify-icon></span>
     <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-workspace" aria-autocomplete="list" aria-label="Workspace" value="Company 1">
@@ -558,8 +749,8 @@ class InvoiceLine extends Component
     </ul>
   </div>
 </div>
-<oc-code lang="html">&lt;div class="flex flex-wrap items-center gap-2 w-full" style="padding:0.375rem 0.75rem;border:1px solid var(--oc-border);border-radius:var(--oc-radius);background:var(--oc-card)"&gt;
-  &lt;strong style="font-size:0.875rem;margin-inline-end:auto"&gt;Invoices&lt;/strong&gt;
+<oc-code lang="html">&lt;div class="flex flex-wrap items-center gap-2 w-full round-theme border border-solid border-border pv-0.3 ph-0.7 bg-card"&gt;
+  &lt;strong class="font-0.8 m-inline-end-auto"&gt;Invoices&lt;/strong&gt;
   &lt;div class="oc-combobox oc-combobox--ghost oc-combobox--header" data-oc-combobox data-oc-portal&gt;
     &lt;span class="oc-combobox-icon" aria-hidden="true"&gt;&lt;iconify-icon icon="mdi:domain" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/span&gt;
     &lt;input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-workspace" aria-autocomplete="list" aria-label="Workspace" value="Company 1"&gt;
@@ -705,13 +896,14 @@ class HeaderLanguage extends Component
               <tr><td><code>.oc-combobox-custom</code></td><td>Row that takes what was typed when nothing matches exactly; text from <code>data-oc-custom-label</code> (<code>Use "{query}"</code>) (0.17.0)</td></tr>
               <tr><td><code>.oc-combobox-loading</code></td><td>Loading row while results are on their way; the listbox gets <code>aria-busy="true"</code> (0.17.0)</td></tr>
               <tr><td><code>.oc-combobox-list--panel</code> &gt; <code>.oc-combobox-options</code> + <code>.oc-combobox-footer</code></td><td>Popup with a footer: the listbox scrolls, the footer link (manage) stays under it, outside the listbox (0.17.0)</td></tr>
-              <tr><td><code>.oc-combobox-list--portal</code></td><td>The list in <code>document.body</code>, <code>position: fixed</code> under the field; shown with <code>[data-open=""]</code> on the list (0.17.0)</td></tr>
+              <tr><td><code>.oc-combobox-list--portal</code></td><td>The floating list, <code>position: fixed</code> under the field; shown with <code>[data-open=""]</code> on the list (0.17.0). 0.18.0: with <code>[popover="manual"]</code> it stays inside <code>.oc-combobox</code> and is shown in the top layer (works inside a modal dialog, sheet or drawer); older browsers get it in <code>document.body</code>.</td></tr>
               <tr><td><code>.oc-combobox--ledger</code></td><td>Compact ledger look; the input gets <code>.oc-input--ledger</code>. <code>data-module</code> sets the module colour (0.17.0)</td></tr>
               <tr><td><code>data-oc-search="event"</code> / <code>data-oc-search-url</code></td><td>Server search (debounced by <code>data-oc-search-delay</code>, 250 ms): no local filter. <code>event</code> fires <code>oc-combobox-search</code> <code>{ query }</code>, answer with <code>el.ocSetOptions(items, query)</code>; a URL is fetched (<code>url + query</code>, JSON <code>[{ value, label, description, icon, image, emoji }]</code>) and an older answer is dropped (0.17.0)</td></tr>
               <tr><td><code>.oc-combobox--ghost</code></td><td>A trigger for a header bar: no border, shadow or margin, muted text, fuller with a light background on hover and focus; focus outline in the module colour <span class="oc-badge-version">v0.17.2</span></td></tr>
               <tr><td><code>.oc-combobox--header</code></td><td>Compact: 36px high, as wide as the label between 6.5rem and 14rem (<code>field-sizing: content</code>), ellipsis <span class="oc-badge-version">v0.17.2</span></td></tr>
               <tr><td><code>.oc-combobox--icon-only</code> + <code>.oc-combobox-code</code></td><td>With <code>--header</code>: a square 36x36 trigger without label or chevron; the icon slot shows a code, the chosen icon or a dots icon. <code>data-oc-fixed</code> on the slot keeps the code when <code>oc-combobox.js</code> changes the choice <span class="oc-badge-version">v0.17.2</span></td></tr>
-              <tr><td><code>data-oc-portal</code></td><td>The script moves the list to <code>document.body</code> while it is open, so a scrolling or clipping parent cannot cut it off (0.17.0)</td></tr>
+              <tr><td><code>data-oc-portal</code></td><td>The list floats above everything so a scrolling or clipping parent cannot cut it off (0.17.0). 0.18.0: the script makes it a manual popover in the top layer where the browser has popovers (closed on blur and <kbd>Esc</kbd>), else it moves it to <code>document.body</code> while open.</td></tr>
+              <tr><td>CSS anchor positioning (0.18.0)</td><td>Where the browser has it, CSS places the portal list in the top layer: <code>anchor-scope</code> on <code>.oc-combobox</code>, <code>anchor-name</code> on the field, <code>position-area: block-end span-inline-end</code>, at least 12rem wide (<code>anchor-size(width)</code>), flipped with <code>position-try-fallbacks</code> when there is no room. No script and no style on the list in Chrome / Edge 131, Firefox 147 and Safari 26 and newer. Older browsers use the script (it measures the field); for the user nothing changes.</td></tr>
             </tbody>
           </table>
           <h3 class="oc-section-content__title mt-2">Platform features used</h3>
@@ -721,6 +913,7 @@ class HeaderLanguage extends Component
               <tr><td><code>visibility</code></td><td>Hides the list while keeping the fade transition</td></tr>
               <tr><td><code>translate</code></td><td>Slide-in of the list</td></tr>
               <tr><td><code>:has()</code></td><td>Options without an icon line up with the labels of options with one; the field makes room for the icon</td></tr>
+              <tr><td><code>anchor-scope</code>, <code>anchor-name</code>, <code>position-area</code>, <code>position-try-fallbacks</code>, <code>anchor-size()</code></td><td>0.18.0: the portal list in the top layer follows its field without a script (Chrome / Edge 131, Firefox 147, Safari 26); older browsers use the script</td></tr>
             </tbody>
           </table>
         <h3 id="anatomy" class="oc-section-content__title mt-2">Anatomy</h3>
@@ -762,7 +955,7 @@ class HeaderLanguage extends Component
           <h2 class="oc-section-header__title">Browser support</h2>
         </div>
         <div class="oc-section-content">
-          <oc-compat features="css.selectors.focus-within css.selectors.has css.properties.translate"></oc-compat>
+          <oc-compat features="css.selectors.focus-within css.selectors.has css.properties.translate css.properties.anchor-scope css.properties.position-area"></oc-compat>
         </div>
       </section>
 <script type="module" src="/js/oc-combobox.js"></script>

@@ -8,14 +8,15 @@ import { useAttrsSplit } from '../composables/useAttrsSplit'
 import { useUid } from '../composables/useUid'
 
 defineOptions({ inheritAttrs: false })
-defineProps<{ label?: string; description?: string; card?: boolean; reverse?: boolean }>()
+/** align (0.18.0): "start" puts the switch at the top, beside the title (.oc-toggle-field--start). */
+defineProps<{ label?: string; description?: string; card?: boolean; reverse?: boolean; align?: 'center' | 'start' }>()
 const model = defineModel<boolean>({ default: false })
 const { root, control } = useAttrsSplit()
 const descId = useUid('oc-toggle-field')
 </script>
 
 <template>
-  <label v-bind="root" :class="['oc-toggle-field', card && 'oc-toggle-field--card', reverse && 'oc-toggle-field--reverse']">
+  <label v-bind="root" :class="['oc-toggle-field', card && 'oc-toggle-field--card', reverse && 'oc-toggle-field--reverse', align === 'start' && 'oc-toggle-field--start']">
     <span class="oc-toggle-field-text">
       <span class="oc-toggle-field-label"><slot name="label">{{ label }}</slot></span>
       <span v-if="description || $slots.description" :id="descId" class="oc-toggle-field-description"><slot name="description">{{ description }}</slot></span>
