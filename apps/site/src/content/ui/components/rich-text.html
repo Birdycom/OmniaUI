@@ -162,10 +162,13 @@ const body = ref(
 &lt;script type="module" src="/js/oc-squire.js"&gt;&lt;/script&gt;
 &lt;script type="module" src="/js/oc-purify.js"&gt;&lt;/script&gt;
 &lt;script type="module" src="/js/oc-rich-text.js"&gt;&lt;/script&gt; --}}
+@php
+    $template = '&lt;div&gt;Dear {customer},&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Your order &lt;b&gt;{order_number}&lt;/b&gt; is ready. Pick it up at the shop, or we deliver it on &lt;u&gt;{delivery_date}&lt;/u&gt;.&lt;/div&gt;&lt;ul&gt;&lt;li&gt;Opening hours: Monday to Friday, 9:00 to 17:00&lt;/li&gt;&lt;li&gt;Questions? Mail &lt;a href="mailto:info@company1.example"&gt;info@company1.example&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;Kind regards,&lt;/div&gt;&lt;div&gt;Company 1&lt;/div&gt;';
+@endphp
 &lt;form method="post" action="/templates/1"&gt;
     @csrf
     &lt;x-oc::rich-text name="body" label="Mail text" placeholder="Write your message"
-        :value="old('body', '&lt;div&gt;Dear {customer},&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Your order &lt;b&gt;{order_number}&lt;/b&gt; is ready. Pick it up at the shop, or we deliver it on &lt;u&gt;{delivery_date}&lt;/u&gt;.&lt;/div&gt;&lt;ul&gt;&lt;li&gt;Opening hours: Monday to Friday, 9:00 to 17:00&lt;/li&gt;&lt;li&gt;Questions? Mail &lt;a href="mailto:info@company1.example"&gt;info@company1.example&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;Kind regards,&lt;/div&gt;&lt;div&gt;Company 1&lt;/div&gt;')" /&gt;
+        :value="old('body', $template)" /&gt;
     &lt;button type="submit" class="oc-btn"&gt;Save template&lt;/button&gt;
 &lt;/form&gt;</oc-code>
 <oc-code lang="livewire">&lt;?php

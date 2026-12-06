@@ -2463,9 +2463,13 @@ select {
 
 /* Colored shadows: set the shadow color (Omnia palette) for any .shadow-* class — clearly visible on dark backgrounds */
 
-/* Glow: soft colored light around the element (uses the shadow color, default Omnia blue) */
+/* Glow: colored light around the element (uses the shadow color, default Omnia blue). 0.18.0: a ring, a near halo and
+   a wide one, so the glow is clearly visible on a dark surface (it was a faint 32px blur at 60%). */
 
 /* Neon: three layers of light in the shadow color (default Omnia sky cyan; change it with .drop-shadow-{color}) */
+
+/* State variants of glow and neon (hover:, focus:, active:, focus-visible:), so a glow can fade in on hover and on
+   keyboard focus with classes only. 0.18.0: hover:shadow-neon and focus-visible:shadow-glow / -neon were missing. */
 
 /* Glow border: a conic gradient runs round the border, a blurred copy of it glows behind the element.
    Round it with .round-*. Tune: --oc-conic-colors (color list, first = last for a seamless ring), --oc-conic-width (3px),
@@ -2476,6 +2480,8 @@ select {
   inherits: true;
   initial-value: 0deg;
 }
+
+/* Both layers stay inside the padding box (inset 0), so they add no scrollable overflow; the blur glows outside. */
 /* Text shadow */
 
 .text-shadow {
@@ -2533,7 +2539,8 @@ select {
 /* Float: drift to --oc-float-x / -y and grow to --oc-float-scale, then back (--oc-float-duration, 6s) */
 
 /* Typing: one step per character, then deletes again; the end border is the blinking caret. Set --oc-typing-chars
-   to the number of characters and use a monospace font (the width is counted in ch). */
+   to the number of characters and use a monospace font (the width is counted in ch). The width includes the caret
+   (0.6ch border): with border-box sizing the caret took the room of the last character. */
 
 /* Wave: a short jump that lights up in --oc-wave-color, then rests; put it on every letter with .animate-delay-stagger */
 
@@ -2836,8 +2843,9 @@ select {
 
 /* Position visibility — hide the element when its anchor is hidden or it overflows */
 
-/* anchor-visible is the current spec name; anchors-visible stays first as the fallback for
-   browsers that only know the older name (Firefox 159 rejects anchor-visible). */
+/* anchor-visible is the current spec name. Browsers that only know the older name (Firefox 159 rejects
+   anchor-visible) get anchors-visible through a custom property inside @supports: written as a plain value, Chromium
+   logs a deprecation warning for it while parsing, even inside a @supports block that does not apply. */
 
 /* Anchor size — match the anchor's width (dropdown menus) */
 
