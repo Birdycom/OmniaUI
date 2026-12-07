@@ -119,7 +119,7 @@ test("nav-overflow.js: an entry without a link becomes a button in the More menu
 
 test("minify step keeps border-image: none (lightningcss writes an empty border-image:)", async () => {
   const build = read(path.join(ROOT, "scripts/build-packages.mjs"));
-  const m = build.match(/const escapeContent = [\s\S]*?;\n/);
+  const m = build.match(/const escapeContent = [\s\S]*?;\r?\n/);
   assert.ok(m, "escapeContent in build-packages.mjs");
   const escapeContent = Function(`${m[0]} return escapeContent;`)();
   const { transform } = await import("lightningcss");
