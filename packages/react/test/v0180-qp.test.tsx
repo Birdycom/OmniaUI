@@ -240,16 +240,18 @@ describe("Combobox icon-only shows the query while typing (0.18.0)", () => {
     fireEvent.change(container.querySelector("input")!, { target: { value: "Ned" } });
     expect(root.hasAttribute("data-typing")).toBe(true);
   });
-  it("focus and click select the invisible chosen label, so typing replaces it", () => {
+  it("focus and click put the caret after the invisible chosen label (0.18.1: no select()), typing replaces it", () => {
     const { container } = render(
       <Combobox size="header" iconOnly triggerAriaLabel="Language" portal={false} defaultValue="nl" options={[{ value: "nl", label: "Nederlands" }, { value: "en", label: "English" }]} />,
     );
     const input = container.querySelector("input")!;
     expect(input.value).toBe("Nederlands");
     fireEvent.focus(input);
-    expect([input.selectionStart, input.selectionEnd]).toEqual([0, 10]);
+    expect([input.selectionStart, input.selectionEnd]).toEqual([10, 10]);
     input.setSelectionRange(3, 3);
     fireEvent.click(input);
-    expect([input.selectionStart, input.selectionEnd]).toEqual([0, 10]);
+    expect([input.selectionStart, input.selectionEnd]).toEqual([10, 10]);
+    fireEvent.change(input, { target: { value: "NederlandsE" } });
+    expect(input.value).toBe("E");
   });
 });

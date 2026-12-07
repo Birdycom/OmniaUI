@@ -414,10 +414,17 @@ describe('0.17.0 W4 marketing blocks (vue)', () => {
     expect(tiles[0].classes()).toContain('oc-accent--cyan')
     expect(tiles[0].text()).toBe('A')
     const plain = mount(OcBlockHeroCode, { props: { title: 'T', code: 'x' } })
-    expect(plain.findAll('.oc-icon-tile--float').length).toBe(3)
+    // 0.18.1: no demo tiles by default
+    expect(plain.findAll('.oc-icon-tile--float').length).toBe(0)
     expect(plain.find('.oc-code-window').classes()).toEqual(['oc-code-window'])
-    // 0.18.0: default tiles use the snippet's position classes (no inline style); own tiles take a class too
-    const first = plain.find('.oc-icon-tile--float')
+    // the snippet's position classes (no inline style); own tiles take a class too
+    const snippet = mount(OcBlockHeroCode, { props: { title: 'T', code: 'x', tiles: [
+      { glyph: '◆', accent: 'green', class: 'oc-block-hero-tile--1' },
+      { glyph: '◉', accent: 'violet', class: 'oc-block-hero-tile--2' },
+      { glyph: '▲', accent: 'orange', class: 'oc-block-hero-tile--3' },
+    ] } })
+    expect(snippet.findAll('.oc-icon-tile--float').length).toBe(3)
+    const first = snippet.find('.oc-icon-tile--float')
     expect(first.classes()).toEqual(['oc-icon-tile', 'oc-icon-tile--float', 'oc-accent--green', 'absolute', 'oc-block-hero-tile--1'])
     expect(first.attributes('style')).toBeUndefined()
     const own = mount(OcBlockHeroCode, { props: { title: 'T', code: 'x', tiles: [{ glyph: 'A', accent: 'cyan', class: 'oc-block-hero-tile--3' }] } })
@@ -467,7 +474,9 @@ describe('0.17.0 W4 marketing blocks (vue)', () => {
 // --- part e ---
 describe('OcBlockHeroOrbit 0.17.0 options', () => {
   it('keeps the default markup without the new props', () => {
-    const w = mount(OcBlockHeroOrbit, { props: { title: 'Hero' } })
+    // 0.18.1: no demo marks; without marks the ring is empty
+    expect(mount(OcBlockHeroOrbit, { props: { title: 'Bare' } }).findAll('.oc-block-orbit-mark')).toHaveLength(0)
+    const w = mount(OcBlockHeroOrbit, { props: { title: 'Hero', marks: [{ glyph: '◆', accent: 'green' }, { glyph: '◉', accent: 'violet' }, { glyph: '▲', accent: 'orange' }, { glyph: '★', accent: 'cyan' }, { glyph: '♥', accent: 'red' }, { glyph: '☀', accent: 'yellow' }] } })
     expect(w.find('h1.oc-display').exists()).toBe(true)
     expect(w.find('.oc-split--lead').exists()).toBe(false)
     const marks = w.findAll('.oc-block-orbit-mark')
@@ -478,7 +487,7 @@ describe('OcBlockHeroOrbit 0.17.0 options', () => {
   })
 
   it('renders the floating variant with a wider copy column', () => {
-    const w = mount(OcBlockHeroOrbit, { props: { title: 'Fits', splitLead: true, float: true } })
+    const w = mount(OcBlockHeroOrbit, { props: { title: 'Fits', splitLead: true, float: true, marks: [{ glyph: 'A', accent: 'green' }, { glyph: 'B', accent: 'blue' }] } })
     expect(w.find('.oc-container.oc-split.oc-split--lead').exists()).toBe(true)
     expect(w.find('.oc-block-orbit-visual.oc-block-orbit-visual--float').exists()).toBe(true)
     expect(w.find('.oc-block-orbit-mark').attributes('style')).toBeUndefined()

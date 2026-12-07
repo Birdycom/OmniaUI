@@ -1,4 +1,4 @@
-import { onMounted, watch, type Ref } from 'vue'
+import { nextTick, onMounted, watch, type Ref } from 'vue'
 
 /**
  * Keeps a native <dialog> in sync with a boolean `open` model:
@@ -15,7 +15,11 @@ export function useDialog(open: Ref<boolean | undefined>, el: Ref<HTMLDialogElem
   watch(open, sync, { flush: 'post' })
   onMounted(sync)
   function onClose() {
-    if (open.value) open.value = false
+    if (!open.value) return
+    open.value = false
+    // 0.18.1: a controlled parent that keeps open=true (one-way :open, or it refuses the close) left the dialog closed while
+    // the model said open: the watch never fires when the value does not change. Sync once more after the update.
+    nextTick(sync)
   }
   return { onClose }
 }

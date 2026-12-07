@@ -1,5 +1,7 @@
 <!-- File: packages/vue/src/components/OcMediaRow.vue | Map: props -> li row -> OcMediaThumb -> title link + meta -> menu button + popover -->
+<!-- 0.18.1: href goes through safeHref like Href::safe in Blade; without a safe href the title is a <span>. -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Compact media row (same markup as snippets/media-row.html). Put rows in
  * <ul class="oc-media-row-list"> or <ol class="oc-media-row-list oc-media-row-list--numbered"> (numbered playlist).
@@ -17,7 +19,7 @@ const menuId = useUid('oc-media-row-menu')
   <li class="oc-media-row" :aria-current="current ? 'true' : undefined">
     <OcMediaThumb v-bind="thumb" />
     <div class="oc-media-row__text">
-      <h3 class="oc-media-row__title"><a :href="href">{{ title }}</a></h3>
+      <h3 class="oc-media-row__title"><a v-if="safeHref(href)" :href="safeHref(href)">{{ title }}</a><span v-else>{{ title }}</span></h3>
       <p v-if="meta || $slots.meta" class="oc-media-row__meta"><slot name="meta">{{ meta }}</slot></p>
     </div>
     <template v-if="$slots.menu">

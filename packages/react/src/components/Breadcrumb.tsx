@@ -2,6 +2,7 @@
 // Map: item data -> context (separator, inside a list) -> Breadcrumb (items, maxItems collapse) -> compound parts (0.17.1):
 //      BreadcrumbList, BreadcrumbItem, BreadcrumbLink (asChild), BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis
 // Same markup as packages/ui/snippets/breadcrumb.html. The ellipsis menu is a native popover (no script).
+// 0.18.1: BreadcrumbLink writes its href through safeHref like Href::safe in Blade (no javascript:, vbscript: or data: link).
 import { createContext, forwardRef, useContext, useId } from "react";
 import type { AnchorHTMLAttributes, HTMLAttributes, OlHTMLAttributes, ReactNode } from "react";
 import { cx, safeHref } from "../utils";
@@ -98,12 +99,13 @@ export interface BreadcrumbLinkProps extends AnchorHTMLAttributes<HTMLAnchorElem
 }
 
 /** 0.17.1: a level you can go back to: `<a>` (or your router link with `asChild`). */
-export const BreadcrumbLink = forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(function BreadcrumbLink({ icon, asChild, children, className, ...rest }, ref) {
+export const BreadcrumbLink = forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(function BreadcrumbLink({ icon, asChild, children, className, href: rawHref, ...rest }, ref) {
+  const href = safeHref(rawHref);
   if (asChild) {
-    const merged = mergeIntoChild(children, { ...rest, className: cx("oc-breadcrumb-link", className) }, ref);
+    const merged = mergeIntoChild(children, { ...rest, ...(href ? { href } : {}), className: cx("oc-breadcrumb-link", className) }, ref);
     if (merged) return merged;
   }
-  return <a ref={ref} className={cx("oc-breadcrumb-link", className)} {...rest}>{webiconNode(icon)}{children}</a>;
+  return <a ref={ref} className={cx("oc-breadcrumb-link", className)} href={href} {...rest}>{webiconNode(icon)}{children}</a>;
 });
 
 export interface BreadcrumbPageProps extends HTMLAttributes<HTMLSpanElement> {

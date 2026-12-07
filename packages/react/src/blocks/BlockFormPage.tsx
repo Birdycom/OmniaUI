@@ -1,6 +1,8 @@
+// File: packages/react/src/blocks/BlockFormPage.tsx
+// 0.18.1: the form action goes through safeHref (an unsafe action leaves the attribute out).
 import { forwardRef } from "react";
 import type { FormHTMLAttributes, HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface BlockFormPageProps extends FormHTMLAttributes<HTMLFormElement> {
   /** Sticky action bar content (cancel + save buttons). */
@@ -13,7 +15,7 @@ export const BlockFormPage = forwardRef<HTMLFormElement, BlockFormPageProps>(fun
   ref,
 ) {
   return (
-    <form ref={ref} className={cx("oc-block-formpage", className)} {...rest}>
+    <form ref={ref} className={cx("oc-block-formpage", className)} {...rest} action={typeof rest.action === "function" ? rest.action : safeHref(rest.action)}>
       {children}
       {actions != null && <div className="oc-block-formpage-actions">{actions}</div>}
     </form>

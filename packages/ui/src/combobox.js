@@ -418,7 +418,15 @@ export function bindCombobox(root) {
     }, delay);
   };
 
+  let hiddenLabel = null;
   const onInput = () => {
+    // 0.18.1: the first key in an icon-only trigger replaces the invisible chosen label (no select() any more)
+    if (hiddenLabel != null) {
+      const v = input.value;
+      if (hiddenLabel && v.startsWith(hiddenLabel)) input.value = v.slice(hiddenLabel.length);
+      else if (v.length < hiddenLabel.length) input.value = "";
+      hiddenLabel = null;
+    }
     // 0.18.0: an icon-only trigger shows the query while you type (CSS: [data-typing])
     root.toggleAttribute("data-typing", input.value !== "");
     fitTypingField(root, input);
@@ -438,10 +446,14 @@ export function bindCombobox(root) {
     else if (e.key === "Enter" && root.dataset.open === "false") { e.preventDefault(); setOpen(true); }
     else if (e.key === "Escape" && root.dataset.open !== "false") { e.preventDefault(); setOpen(false); }
   };
-  // An icon-only trigger hides the chosen label in its field: select it, so the first key replaces it instead of
-  // landing somewhere inside the invisible text (on click too: Chrome drops a selection made on focus at mouseup).
+  // An icon-only trigger hides the chosen label in its field. 0.18.1: no select() (the selection showed the label as grey
+  // text over the icon): the caret goes to the end of the label (on click too) and the first key replaces it (onInput).
   const iconOnly = root.classList.contains("oc-combobox--icon-only");
-  const selectHidden = () => { if (iconOnly && !root.hasAttribute("data-typing")) input.select(); };
+  const selectHidden = () => {
+    if (!iconOnly || root.hasAttribute("data-typing")) return;
+    hiddenLabel = input.value;
+    try { input.setSelectionRange(input.value.length, input.value.length); } catch { /* not a text field */ }
+  };
   const onClickInput = () => { selectHidden(); if (root.dataset.open === "false") setOpen(true); };
   // A press in the list (an option, the scrollbar, the footer) keeps the focus in the field; a link still follows its click.
   const onDown = (e) => e.preventDefault();

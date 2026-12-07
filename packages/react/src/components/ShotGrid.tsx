@@ -2,11 +2,13 @@
 // Map: types -> Shot (figure.oc-shot -> link, lightbox button or plain image -> caption; + Lightbox) -> ShotGrid (div.oc-shot-grid -> shots or children)
 // Same markup as packages/ui/snippets/shot-grid.html. A link around the image opens it; with `lightbox` the image is a button
 // that opens it large in a single-image Lightbox (a <dialog> next to the figure).
+// 0.18.1: href and src go through safeHref like Href::safe in Blade (no javascript:, vbscript: or data:); a shot without a
+//         safe src is left out of the grid, a shot without a safe link is the plain image.
 "use client";
 
 import { forwardRef, useState } from "react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { Lightbox } from "./Lightbox";
 
 export interface ShotItem {
@@ -25,12 +27,13 @@ export interface ShotProps extends Omit<HTMLAttributes<HTMLElement>, "children">
 
 /** `figure.oc-shot`: a screenshot with object-fit contain and a caption. */
 export const Shot = forwardRef<HTMLElement, ShotProps>(function Shot(
-  { src, alt, caption, href, width = 640, height = 400, lightbox, className, ...rest },
+  { src: rawSrc, alt, caption, href, width = 640, height = 400, lightbox, className, ...rest },
   ref,
 ) {
   const [open, setOpen] = useState(false);
-  const img = <img src={src} alt={alt} loading="lazy" width={width} height={height} />;
-  const link = href === false ? null : href ?? src;
+  const src = safeHref(rawSrc) ?? "";
+  const img = <img src={src || undefined} alt={alt} loading="lazy" width={width} height={height} />;
+  const link = href === false ? null : safeHref(href ?? rawSrc);
   const figure = (
     <figure ref={ref} className={cx("oc-shot", className)} {...rest}>
       {lightbox
@@ -67,7 +70,7 @@ export const ShotGrid = forwardRef<HTMLDivElement, ShotGridProps>(function ShotG
   const vars = { ...(min ? { "--oc-shot-min": min } : {}), ...(ratio ? { "--oc-shot-ratio": ratio } : {}) } as CSSProperties;
   return (
     <div ref={ref} className={cx("oc-shot-grid", className)} style={{ ...vars, ...style }} {...rest}>
-      {items?.map((item, i) => <Shot key={i} lightbox={lightbox} {...item} />)}
+      {items?.filter((item) => safeHref(item.src)).map((item, i) => <Shot key={i} lightbox={lightbox} {...item} />)}
       {children}
     </div>
   );

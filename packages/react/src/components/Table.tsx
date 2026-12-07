@@ -1,6 +1,8 @@
+// File: packages/react/src/components/Table.tsx
+// 0.18.1: TableRowAction writes its href through safeHref (no javascript:, vbscript: or data:); an unsafe href gives the button.
 import { forwardRef } from "react";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ReactNode, TableHTMLAttributes, TdHTMLAttributes } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   striped?: boolean;
@@ -65,8 +67,11 @@ type RowActionProps = {
 /** `.oc-table-row-action`: link (with `href`) or button. */
 export function TableRowAction({ tone = "default", className, ...props }: RowActionProps) {
   const cls = cx("oc-table-row-action", tone !== "default" && `oc-table-row-action--${tone}`, className);
-  if (props.href !== undefined) return <a className={cls} {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)} />;
-  return <button type="button" className={cls} {...(props as ButtonHTMLAttributes<HTMLButtonElement>)} />;
+  const link = safeHref(props.href);
+  if (link) return <a className={cls} {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)} href={link} />;
+  const buttonProps: Record<string, unknown> = { ...(props as Record<string, unknown>) };
+  delete buttonProps.href;
+  return <button type="button" className={cls} {...(buttonProps as ButtonHTMLAttributes<HTMLButtonElement>)} />;
 }
 
 /** Empty-state row: `<tr class="oc-table-empty"><td colspan>`; put an `<EmptyState>` inside. */

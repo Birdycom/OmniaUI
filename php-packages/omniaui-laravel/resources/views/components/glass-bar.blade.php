@@ -9,7 +9,9 @@
         @if (! empty($item['sep']))
         <span class="oc-glass-bar__sep" aria-hidden="true"></span>
         @else
-        <a class="oc-glass-bar__item" href="{{ \Omniacss\Laravel\Href::safe($item['href'] ?? null) ?? '#' }}" @if(! empty($item['current'])) aria-current="page" @endif @if($icons) aria-label="{{ $item['label'] }}" @endif>@if (! empty($item['icon']))<x-oc::webicon :name="$item['icon']" bare fallback="iconify" />@endif @unless($icons)<span>{{ $item['label'] }}</span>@endunless</a>
+        @php($ocHref = \Omniacss\Laravel\Href::safe($item['href'] ?? null))
+        {{-- 0.18.1: a missing or unsafe href gives a button (the bar is a menu), never href="#". --}}
+        <?php if ($ocHref !== null): ?><a class="oc-glass-bar__item" href="{{ $ocHref }}"<?php else: ?><button class="oc-glass-bar__item" type="button"<?php endif; ?> @if ($ocHref === null) aria-pressed="{{ ! empty($item['current']) ? 'true' : 'false' }}" @elseif (! empty($item['current'])) aria-current="page" @endif @if($icons) aria-label="{{ $item['label'] ?? '' }}" @endif>@if (! empty($item['icon']))<x-oc::webicon :name="$item['icon']" bare fallback="iconify" />@endif @unless($icons)<span>{{ $item['label'] ?? '' }}</span>@endunless<?php if ($ocHref !== null): ?></a><?php else: ?></button><?php endif; ?>
         @endif
     @empty
         {{ $slot }}

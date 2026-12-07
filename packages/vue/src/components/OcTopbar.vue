@@ -1,4 +1,5 @@
 <!-- File: packages/vue/src/components/OcTopbar.vue | Map: optional strip -> header.oc-topbar (variant, center, plain, fixed) -> brand (logo + name) -> checkbox toggle + burger -> nav (navmenu links) -> actions -->
+<!-- 0.18.1: brandHref goes through safeHref like Href::safe in Blade; without a safe brandHref the brand is a span, never "#". -->
 <script setup lang="ts">
 import { safeHref } from '../href'
 /**
@@ -46,7 +47,8 @@ const toggleId = useUid('oc-topbar')
     v-bind="$attrs"
     :class="['oc-topbar', collapsible && 'oc-topbar--collapsible', variant && `oc-topbar--${variant}`, center && 'oc-topbar--center', plain && 'oc-topbar--plain', fixed && 'oc-topbar--fixed']"
   >
-    <a class="oc-topbar-brand" :href="brandHref"><span v-if="logo" class="oc-topbar-logo" aria-hidden="true"><OcWebicon :name="logo" bare fallback="iconify" /></span><slot name="brand">{{ brand }}</slot></a>
+    <!-- 0.18.1: without a safe brandHref the brand is text (span), like Blade; never "#". -->
+    <component :is="safeHref(brandHref) ? 'a' : 'span'" class="oc-topbar-brand" :href="safeHref(brandHref)"><span v-if="logo" class="oc-topbar-logo" aria-hidden="true"><OcWebicon :name="logo" bare fallback="iconify" /></span><slot name="brand">{{ brand }}</slot></component>
     <template v-if="collapsible">
       <input :id="toggleId" type="checkbox" class="oc-topbar-toggle" :aria-label="menuLabel">
       <label class="oc-topbar-burger" :for="toggleId" aria-hidden="true">&#9776;</label>

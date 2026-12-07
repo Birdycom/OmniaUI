@@ -8,6 +8,8 @@
        projects (list of ['href', 'name', 'type', 'meta', 'more', 'image', 'imageAlt', 'accent', 'flat', 'glow'], rendered with x-oc::project-card).
        0.18.0: no demo content without props or slots (no demo texts, link or project cards); a part only renders when it is
        given; aria-labelledby only with a title.
+       0.18.1: link-href and the project hrefs go through Href::safe (no javascript:, vbscript: or data:); an unsafe link-href gives
+       a <span> with the same classes, a card without a safe href is a <span> (project-card), a non-array project is skipped.
      Blade slots (a plain string works too): eyebrow, title, lead, link (text of the link), default (own cards).
 --}}
 @props(['eyebrow' => null, 'title' => null, 'lead' => null, 'link' => null, 'linkHref' => null, 'linkTone' => 'default', 'two' => false, 'projects' => null, 'titleId' => 'oc-portfolio-title'])
@@ -28,7 +30,8 @@
       </div>
       @if ($filled($link))
       @if ($filled($linkHref))
-      <a @class(['oc-link-arrow', 'oc-link-arrow--'.$linkTone => in_array($linkTone, ['accent', 'muted'], true)]) href="{{ $linkHref }}">{{ $link }}</a>
+      @php($ocLinkHref = \Omniacss\Laravel\Href::safe($linkHref))
+      <{{ $ocLinkHref !== null ? 'a' : 'span' }} @class(['oc-link-arrow', 'oc-link-arrow--'.$linkTone => in_array($linkTone, ['accent', 'muted'], true)])@if ($ocLinkHref !== null) href="{{ $ocLinkHref }}"@endif>{{ $link }}</{{ $ocLinkHref !== null ? 'a' : 'span' }}>
       @else
       {{ $link }}
       @endif
@@ -39,9 +42,10 @@
             {{ $slot }}
         @elseif (is_array($projects))
             @foreach ($projects as $project)
+            @continue (! is_array($project))
             <x-oc::project-card
-                :class="! empty($project['accent']) ? 'oc-accent--'.$project['accent'] : null"
-                :href="$project['href'] ?? '#'"
+                :class="! empty($project['accent']) && is_scalar($project['accent']) ? 'oc-accent--'.$project['accent'] : null"
+                :href="$project['href'] ?? null"
                 :name="$project['name'] ?? ''"
                 :type="$project['type'] ?? null"
                 :meta="$project['meta'] ?? null"

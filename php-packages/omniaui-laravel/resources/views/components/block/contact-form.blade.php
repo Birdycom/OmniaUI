@@ -6,7 +6,10 @@
      sent (shows the result), submit, note, successTitle, successText, again (label), againHref, errorText.
      Errors and old values come from Laravel ($errors, old()); $errors->first('form') is the message above the form.
      Slots: fields (own fields), note, success (own result). Attributes merge onto the section.
-     Script (optional): /js/oc-contact-form.js sends with fetch when the route answers JSON ({ sent } / { sent: false, errors }). --}}
+     Script (optional): /js/oc-contact-form.js sends with fetch when the route answers JSON ({ sent } / { sent: false, errors }).
+     0.18.1: action, againHref and the card line hrefs go through Href::safe (no javascript:, vbscript: or data:); an unsafe action
+     leaves the action attribute out (the form posts to the page itself), an unsafe againHref gives a <button type="button"> with
+     the same classes, a card line without a safe href is the <p>. --}}
 @props([
     'action' => '',
     'title' => 'Send us a message',
@@ -26,6 +29,8 @@
     $errorBag = $errors ?? new \Illuminate\Support\ViewErrorBag;
     $fieldError = fn (string $name) => $errorBag->first($name);
     $invalid = fn (string $name) => $errorBag->has($name) ? 'aria-invalid="true" aria-describedby="err-'.$name.'"' : '';
+    $ocAction = \Omniacss\Laravel\Href::safe($action);
+    $ocAgainHref = \Omniacss\Laravel\Href::safe($againHref);
     $alert = $errorBag->first('form') ?: ($errorBag->any() ? $errorText : '');
 @endphp
 <section {{ $attributes->merge(['class' => 'oc-block-contact-form', 'aria-label' => 'Contact']) }}>
@@ -41,7 +46,11 @@
                         <p class="oc-result__text">{{ $successText }}</p>
                     @endif
                     <div class="oc-result__actions">
-                        <a class="oc-btn oc-btn--outline" href="{{ $againHref }}" data-contact-again>{{ $again }}</a>
+                        @if ($ocAgainHref !== null)
+                        <a class="oc-btn oc-btn--outline" href="{{ $ocAgainHref }}" data-contact-again>{{ $again }}</a>
+                        @else
+                        <button class="oc-btn oc-btn--outline" type="button" data-contact-again>{{ $again }}</button>
+                        @endif
                     </div>
                 @endif
             </div>
@@ -55,7 +64,7 @@
                 @endif
                 <p class="oc-alert oc-alert--danger" role="alert" data-contact-alert @if ($alert === '') hidden @endif>{{ $alert }}</p>
 
-                <form class="oc-form oc-form--filled" method="post" action="{{ $action }}" novalidate data-contact-form>
+                <form class="oc-form oc-form--filled" method="post"@if ($ocAction !== null) action="{{ $ocAction }}"@endif novalidate data-contact-form>
                     @csrf
                     <div class="oc-honeypot" aria-hidden="true">
                         <label for="contact-website">Leave this field empty</label>
@@ -122,8 +131,8 @@
                         @endif
                         <h3 class="oc-block-contact-title">{{ $card['title'] }}</h3>
                         @foreach ($card['lines'] ?? [] as [$text, $href])
-                            @if ($href)
-                                <a class="oc-block-contact-line" href="{{ $href }}">{{ $text }}</a>
+                            @if (($ocLineHref = \Omniacss\Laravel\Href::safe($href)) !== null)
+                                <a class="oc-block-contact-line" href="{{ $ocLineHref }}">{{ $text }}</a>
                             @else
                                 <p class="oc-block-contact-line">{{ $text }}</p>
                             @endif

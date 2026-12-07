@@ -27,17 +27,22 @@
      0.18.0: no demo content without props or slots (no demo title, count, kinds, steps or add buttons); like React the search
        field stays and the empty line shows when there are no steps; aria-labelledby only with a title.
        Written by hand (MANUAL in tools/build-blocks.mjs).
+     0.18.1: without steps the empty line shows no-items-text ("No steps yet."); empty-text ("No step matches your search.")
+       only shows when steps exist and the search or the kind chips hide them all. The script switches to data-none-text when
+       the last step is removed.
+     0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
+       attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
 --}}
 @props([
     'title' => null, 'count' => null, 'footer' => null, 'locked' => false, 'lockedLabel' => 'Order locked', 'steps' => null,
     'selected' => null, 'search' => null, 'searchLabel' => 'Search steps', 'kinds' => null, 'actions' => true,
-    'emptyText' => 'No step matches your search.', 'titleId' => 'oc-rsteps-title',
+    'emptyText' => 'No step matches your search.', 'noItemsText' => 'No steps yet.', 'titleId' => 'oc-rsteps-title',
 ])
 @php
     $rows = is_array($steps);
     $useSearch = $search ?? true;
     $kindList = is_array($kinds) ? $kinds : [];
-    $bag = fn ($a) => new \Illuminate\View\ComponentAttributeBag(is_array($a) ? $a : []);
+    $bag = fn ($a) => \Omniacss\Laravel\Attrs::bag($a);
 @endphp
 <section {{ $attributes->merge(['class' => 'oc-block-route-steps'.($locked ? ' oc-block-route-steps--locked' : ''), 'aria-labelledby' => isset($title) && trim((string) $title) !== '' ? $titleId : null]) }}>
   <div class="oc-block-route-steps-head">
@@ -112,7 +117,11 @@
           @endforeach
       @endif
   </ol>
-  <p class="oc-block-route-steps-empty" @if (($rows && count($steps) > 0) || ! $slot->isEmpty()) hidden @endif>{{ $emptyText }}</p>
+  @if (($rows && count($steps) > 0) || ! $slot->isEmpty())
+  <p class="oc-block-route-steps-empty" data-none-text="{{ $noItemsText }}" data-empty-text="{{ $emptyText }}" hidden>{{ $emptyText }}</p>
+  @else
+  <p class="oc-block-route-steps-empty" data-none-text="{{ $noItemsText }}" data-empty-text="{{ $emptyText }}">{{ $noItemsText }}</p>
+  @endif
   @if (isset($footer) && trim((string) $footer) !== '')
   <div class="oc-block-route-steps-foot">{{ $footer }}</div>
   @endif
@@ -149,8 +158,14 @@
             if (match) shown++;
           });
           const empty = root.querySelector(".oc-block-route-steps-empty");
-          if (empty) empty.hidden = shown > 0;
+          if (!empty) return;
+          empty.hidden = shown > 0;
+          // 0.18.1: "no steps" without rows, the search message with rows (also after rows were added by your own script)
+          const text = items().length ? empty.dataset.emptyText : empty.dataset.noneText;
+          if (text) empty.textContent = text;
         };
+        // 0.18.1: rows added or removed by your own script update the empty line too
+        new MutationObserver(() => { if (!moving) filter(); }).observe(list, { childList: true });
         root.addEventListener("input", (e) => { if (e.target.closest(".oc-block-route-steps-tools")) filter(); });
         root.addEventListener("click", (e) => {
           const btn = e.target.closest("button");
@@ -180,6 +195,7 @@
             li.remove();
             changed("remove", li);
             say(`${label(li)} removed`);
+            filter();
             next?.querySelector(".oc-block-route-steps-main")?.focus();
           } else if (btn.classList.contains("oc-sortable-row-grip")) {
             btn.setAttribute("aria-pressed", String(btn.getAttribute("aria-pressed") !== "true"));

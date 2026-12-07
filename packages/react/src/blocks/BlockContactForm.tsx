@@ -1,8 +1,10 @@
 // File: packages/react/src/blocks/BlockContactForm.tsx | Map: types -> default fields -> BlockContactForm (panel: result | title, intro, alert, form -> cards)
+// 0.18.1: action and the card line hrefs go through safeHref like Href::safe in Blade; an unsafe action leaves the attribute
+//         out (the form posts to the page itself), a line without a safe href is the plain line.
 import { forwardRef, useId } from "react";
 import type { FormHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { Icon } from "../components/Icon";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { webiconNode } from "../components/Webicon";
 
 /** mdi:check */
@@ -137,7 +139,7 @@ export const BlockContactForm = forwardRef<HTMLElement, BlockContactFormProps>(f
               {title != null && <h2 className="oc-block-contact-form-title">{title}</h2>}
               {intro != null && <p className="oc-block-contact-form-intro">{intro}</p>}
               {alertText != null && <p className="oc-alert oc-alert--danger" role="alert">{alertText}</p>}
-              <form className="oc-form oc-form--filled" action={action} method={method} noValidate onSubmit={onSubmit} aria-busy={busy || undefined}>
+              <form className="oc-form oc-form--filled" action={safeHref(action)} method={method} noValidate onSubmit={onSubmit} aria-busy={busy || undefined}>
                 <div className="oc-honeypot" aria-hidden="true">
                   <label htmlFor={fid("website")}>Leave this field empty</label>
                   <input type="text" id={fid("website")} name="website" tabIndex={-1} autoComplete="off" />
@@ -158,8 +160,8 @@ export const BlockContactForm = forwardRef<HTMLElement, BlockContactFormProps>(f
                 {card.icon != null && <span className="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">{webiconNode(card.icon)}</span>}
                 <h3 className="oc-block-contact-title">{card.title}</h3>
                 {card.lines.map((line, j) =>
-                  line.href ? (
-                    <a className="oc-block-contact-line" href={line.href} key={j}>{line.text}</a>
+                  safeHref(line.href) ? (
+                    <a className="oc-block-contact-line" href={safeHref(line.href)} key={j}>{line.text}</a>
                   ) : (
                     <p className="oc-block-contact-line" key={j}>{line.text}</p>
                   ),

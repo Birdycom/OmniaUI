@@ -84,11 +84,14 @@ export function applyNavOverflow(list, more, visible) {
   if (menu) {
     menu.replaceChildren(
       ...hidden.map((li) => {
-        const link = li.querySelector("a");
-        const a = list.ownerDocument.createElement("a");
+        const link = li.querySelector("a[href], .oc-navmenu-link");
+        // 0.18.1: an entry without a link (a span, as Blade writes for a missing or unsafe href) becomes a button, never href="#".
+        const href = link?.getAttribute("href");
+        const a = list.ownerDocument.createElement(href ? "a" : "button");
         a.className = "oc-dropdown-item";
         a.setAttribute("role", "menuitem");
-        a.href = link?.getAttribute("href") ?? "#";
+        if (href) a.setAttribute("href", href);
+        else a.setAttribute("type", "button");
         a.textContent = (link ?? li).textContent.trim();
         if (link?.getAttribute("aria-current")) {
           a.setAttribute("aria-current", link.getAttribute("aria-current"));

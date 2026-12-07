@@ -1,4 +1,4 @@
-// OmniaUI Pro v0.18.0 - commercial software, NOT open source and NOT under the MIT license.
+// OmniaUI Pro v0.18.1 - commercial software, NOT open source and NOT under the MIT license.
 // Copyright (c) 2026 Serge Cools (Birdycom). All rights reserved.
 // Use only with a valid OmniaUI Pro license: https://omniaui.eu/legal/pro-license (buy: https://omniaui.eu/ui/pro).
 // File: packages/pro/src/shop.js
@@ -8,10 +8,61 @@
 // panel is a normal GET form (filter on the server) and the cart shows the totals the server rendered.
 // Events: oc-shop-filter { shown } on the catalog, oc-cart-change { lines, subtotal, total } on the cart,
 // oc-shop-choice { name, value, stock } on a product page, oc-favorite-change { pressed } on a favorite button.
+// 0.18.1: shopCount / shopRating cap stock, quantities and ratings like Money::count / Money::rating in Blade (NaN /
+// Infinity: 0 or sold out, 1e20: the max), so the React and Vue blocks never show "NaN" or "Infinity".
 
-/** Format an amount like the server does (data-oc-currency / data-oc-locale on the root, default EUR / nl-BE). */
+/** Format an amount like the server does (data-oc-currency / data-oc-locale on the root, default EUR / nl-BE).
+ *  0.18.1: an amount that is not a finite number formats as 0 (no "€ NaN"); a locale or currency Intl does not accept
+ *  falls back to "en" / "EUR" (no crash; "nl_BE" works as "nl-BE"); an amount that rounds to 0 ("-0,004") shows
+ *  0,00 without a minus sign. */
 export function money(amount, currency = "EUR", locale = "nl-BE") {
-  return new Intl.NumberFormat(locale, { style: "currency", currency }).format(amount);
+  const loc = typeof locale === "string" ? locale.trim().replace(/_/g, "-") : "";
+  const cur = typeof currency === "string" ? currency.trim() : "";
+  let fmt;
+  for (const [l, c] of [[loc, cur], ["en", cur], [loc, "EUR"], ["en", "EUR"]]) {
+    try { fmt = new Intl.NumberFormat(l || "en", { style: "currency", currency: c || "EUR" }); break; } catch { /* next */ }
+  }
+  const step = 10 ** (fmt.resolvedOptions().maximumFractionDigits ?? 2);
+  const value = Math.round(shopPrice(amount) * step) / step;
+  return fmt.format(value === 0 ? 0 : value);
+}
+
+/** 0.18.1: a VAT rate as it counts: a finite number of 0 or more, anything else (NaN, -1, text) is the default 0.21. */
+export function cartVat(vat) {
+  const n = typeof vat === "number" || typeof vat === "string" ? Number(vat) : NaN;
+  // 0.18.1: at most 1 (100 %), as Money::vat in Blade (1e20 showed "1e+22%").
+  return Number.isFinite(n) && n >= 0 && String(vat).trim() !== "" ? Math.min(n, 1) : 0.21;
+}
+
+/** 0.18.1: a price as a finite number: NaN, text that is not a number or a missing price count as 0 (no "€ NaN"). */
+export function shopPrice(price) {
+  const n = typeof price === "number" || typeof price === "string" ? Number(price) : NaN;
+  return Number.isFinite(n) ? n : 0;
+}
+
+/** 0.18.1: highest stock a shop block shows (1e20 pieces shows as this), like Money::STOCK_MAX in Blade. */
+export const STOCK_MAX = 999999;
+
+/** 0.18.1: a whole number from 0 to max for a quantity, a stock or a limit, like Money::count in Blade: 1e20 is max,
+ *  below 0 is 0; NaN, Infinity, -Infinity, text that is no number or a missing value is the fallback (0: sold out). */
+export function shopCount(value, max = 999, fallback = 0) {
+  const n = typeof value === "number" ? value : typeof value === "string" && value.trim() !== "" ? Number(value) : NaN;
+  if (!Number.isFinite(n)) return Math.max(0, Math.min(max, fallback));
+  return Math.floor(Math.max(0, Math.min(max, n)));
+}
+
+/**
+ * 0.18.1: a text prop that may be a number (a review count, a stock text), like Money::text in Blade: a number is a whole
+ * count from 0 to STOCK_MAX (NaN and Infinity show nothing, 1e20 shows 999999); any other value is returned as it is.
+ */
+export function shopText(value) {
+  if (typeof value !== "number") return value;
+  return Number.isFinite(value) ? String(shopCount(value, STOCK_MAX)) : "";
+}
+
+/** 0.18.1: a rating from 0 to max (5), like Money::rating in Blade: 1e20 is max; NaN, Infinity or text is 0. */
+export function shopRating(value, max = 5) {
+  return Math.max(0, Math.min(max, shopPrice(value)));
 }
 
 /** Does a card pass the filters? card: { category, price, stock, rating }, filters: { categories, min, max, inStock, rating }. */
@@ -24,12 +75,30 @@ export function cardPasses(card, filters) {
   return true;
 }
 
-/** Cart totals: lines [{ price, quantity }], shipping, free shipping from, VAT rate (prices incl. VAT). */
-export function cartTotals(lines, { shipping = 0, freeFrom = Infinity, vat = 0.21 } = {}) {
-  const subtotal = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
-  const ship = subtotal === 0 || subtotal >= freeFrom ? 0 : shipping;
+/** Quantity of a cart line as it counts: a number, never below 0 (0.18.1: a negative quantity no longer lowers totals;
+ *  Infinity or NaN counts as 0). */
+export function cartQuantity(quantity) {
+  const n = Number(quantity);
+  return Number.isFinite(n) ? Math.max(0, n) : 0;
+}
+
+/** Discount in whole percent for a price and an old price, or null when there is none (0.18.1: only old > price > 0,
+ *  so no "--100%" when the old price is lower, missing or 0). */
+export function discountPercent(price, old) {
+  const p = Number(price);
+  const o = Number(old);
+  if (!(p > 0) || !(o > p)) return null;
+  return Math.round((1 - p / o) * 100) || null;
+}
+
+/** Cart totals: lines [{ price, quantity }], shipping, free shipping from, VAT rate (prices incl. VAT).
+ *  0.18.1: prices, shipping and quantities that are no finite number count as 0, a bad VAT rate as 0.21 (cartVat). */
+export function cartTotals(lines = [], { shipping = 0, freeFrom = Infinity, vat = 0.21 } = {}) {
+  const subtotal = (Array.isArray(lines) ? lines : []).reduce((sum, line) => sum + shopPrice(line?.price) * cartQuantity(line?.quantity), 0);
+  const from = Number(freeFrom);
+  const ship = subtotal === 0 || (!Number.isNaN(from) && subtotal >= from) ? 0 : shopPrice(shipping);
   const total = subtotal + ship;
-  return { subtotal, shipping: ship, vat: total - total / (1 + vat), total };
+  return { subtotal, shipping: ship, vat: total - total / (1 + cartVat(vat)), total };
 }
 
 function bindCatalog(root) {
@@ -85,8 +154,8 @@ function bindCart(root) {
     const lines = [...root.querySelectorAll("[data-oc-line]")].map((line) => {
       const input = line.querySelector(".oc-quantity__input");
       // A cart line has a quantity field; a checkout summary line only data-quantity.
-      const quantity = Math.max(0, Number(input ? input.value : line.dataset.quantity ?? 1) || 0);
-      const price = Number(line.dataset.price);
+      const quantity = cartQuantity(input ? input.value : line.dataset.quantity ?? 1);
+      const price = shopPrice(line.dataset.price);
       const total = line.querySelector(".oc-block-shop-line-total");
       if (total) total.textContent = money(price * quantity, currency, locale);
       return { key: line.dataset.ocLine, price, quantity };

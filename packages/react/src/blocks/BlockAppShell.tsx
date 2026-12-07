@@ -1,6 +1,8 @@
+// File: packages/react/src/blocks/BlockAppShell.tsx
+// 0.18.1: breadcrumb hrefs go through safeHref like Href::safe in Blade; a crumb without a safe href is plain text.
 import { forwardRef, useEffect, useId } from "react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import type { BreadcrumbItemData } from "../components/Breadcrumb";
 import { webiconNode } from "../components/Webicon";
 import { initAppShells } from "../../../ui/src/app-shell.js";
@@ -49,8 +51,8 @@ export const BlockAppShell = forwardRef<HTMLDivElement, BlockAppShellProps>(func
             <nav aria-label="Breadcrumb">
               <ol className="oc-breadcrumb oc-breadcrumb--chevron">
                 {breadcrumbs.map((item, i) =>
-                  item.href && i < breadcrumbs.length - 1 ? (
-                    <li className="oc-breadcrumb-item" key={i}><a href={item.href}>{webiconNode(item.icon)}{item.label}</a></li>
+                  safeHref(item.href) && i < breadcrumbs.length - 1 ? (
+                    <li className="oc-breadcrumb-item" key={i}><a href={safeHref(item.href)}>{webiconNode(item.icon)}{item.label}</a></li>
                   ) : (
                     <li className="oc-breadcrumb-item" aria-current="page" key={i}>{webiconNode(item.icon)}{item.label}</li>
                   ),

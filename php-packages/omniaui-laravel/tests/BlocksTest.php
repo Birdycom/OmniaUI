@@ -266,6 +266,11 @@ class BlocksTest extends TestCase
         if (! isset($groups[$name])) {
             return [];
         }
+        // 0.18.1: an item without href is a <button> (no href="#" fallback); the snippet links its demo items to "#"
+        $withHref = function (array $items) use (&$withHref): array {
+            return array_map(fn (array $item): array => ['href' => '#'] + (isset($item['items']) ? ['items' => $withHref($item['items'])] + $item : $item), $items);
+        };
+        $groups[$name] = array_map(fn (array $group): array => ['items' => $withHref($group['items'])] + $group, $groups[$name]);
 
         return [
             'brand' => ['title' => 'Documentation', 'sub' => 'v1.0.0', 'icon' => 'mdi:layers-outline', 'href' => '#'],

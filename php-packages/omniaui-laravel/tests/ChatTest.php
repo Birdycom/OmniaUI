@@ -34,7 +34,8 @@ class ChatTest extends TestCase
 
     public function test_attachment_list_image_and_thumb(): void
     {
-        $list = $this->render('<x-oc::attachment.list stack />');
+        // 0.18.1: no demo files; the files are passed in
+        $list = $this->render('<x-oc::attachment.list stack :items="$items" />', ['items' => [['name' => 'Quote 1.pdf', 'size' => '1.2 MB', 'href' => '#quote.pdf'], ['name' => 'Measurements.xlsx', 'size' => '86 KB', 'href' => '#measurements.xlsx'], ['name' => 'Contract.docx', 'size' => '240 KB', 'href' => '#contract.docx'], ['name' => 'Plans.zip', 'size' => '14.8 MB', 'href' => '#plans.zip']]]);
         $this->assertElement($list, 'ul', 'oc-attachment-list oc-attachment-list--stack', ['aria-label' => 'Files in this message']);
         $this->assertSame(4, substr_count($list, '<li> <a '));
         $this->assertElement($list, 'a', 'oc-attachment oc-attachment--zip', ['href' => '#plans.zip', 'download' => null]);
@@ -104,9 +105,10 @@ class ChatTest extends TestCase
         $this->assertStringContainsString('<strong>Sending message…</strong>', $html);
     }
 
-    public function test_prose_renders_the_demo_and_size_modifier(): void
+    public function test_prose_renders_its_text_and_size_modifier(): void
     {
-        $html = $this->render('<x-oc::prose size="lg" />');
+        // 0.18.1: no demo article; the text is the slot
+        $html = $this->render('<x-oc::prose size="lg"><p class="oc-prose-lead">Intro</p></x-oc::prose>');
         $this->assertElement($html, 'article', 'oc-prose oc-prose--lg');
         $this->assertStringContainsString('<p class="oc-prose-lead">', $html);
 

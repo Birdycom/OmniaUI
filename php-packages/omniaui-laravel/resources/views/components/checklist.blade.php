@@ -19,8 +19,10 @@
             @else
                 {{ $item['label'] ?? $item['title'] ?? '' }}
             @endif
-            @if (! empty($item['href']))
-                <a class="oc-btn oc-btn--outline oc-btn--sm" href="{{ \Omniacss\Laravel\Href::safe($item['href']) ?? '#' }}">{{ $item['action'] ?? 'Open' }}</a>
+            {{-- 0.18.1: only a safe href gives the action link; an unsafe one gives no link (never href="#"). --}}
+            @php($ocHref = \Omniacss\Laravel\Href::safe($item['href'] ?? null))
+            @if ($ocHref !== null)
+                <a class="oc-btn oc-btn--outline oc-btn--sm" href="{{ $ocHref }}">{{ $item['action'] ?? 'Open' }}</a>
             @endif
         </li>
     @endforeach

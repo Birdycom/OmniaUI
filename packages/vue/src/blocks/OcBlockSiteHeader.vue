@@ -1,4 +1,6 @@
+<!-- 0.18.1: the brand link and the item hrefs go through safeHref like Href::safe in Blade; without a safe href the brand is a <span> with the same class, a nav item keeps its <a> without href (not a link, same look). -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Sticky header that turns into glass after scrolling; the mobile menu is a popover. No JavaScript needed.
  * Slots: brand (inside the brand link), brand-icon (the svg/img of a brandMark), nav (replaces the items), cta (the trailing
@@ -55,11 +57,11 @@ const navId = useUid('oc-site-nav')
         :aria-label="brandMark.label"
       ><template #icon><slot name="brand-icon" /></template></OcBrandMark>
       <!-- 0.18.0: no empty logo link without a brand slot -->
-      <a v-else-if="$slots.brand" class="oc-site-header__brand" :href="homeHref"><slot name="brand" /></a>
+      <component :is="safeHref(homeHref) ? 'a' : 'span'" v-else-if="$slots.brand" class="oc-site-header__brand" :href="safeHref(homeHref)"><slot name="brand" /></component>
       <button class="oc-site-header__toggle" type="button" :popovertarget="navId" :aria-label="menuLabel"><OcWebicon v-if="menuIcon" :name="menuIcon" bare fallback="iconify" /><template v-else>&#9776;</template></button>
       <nav :id="navId" class="oc-site-header__nav" popover :aria-label="navLabel">
         <slot name="nav">
-          <a v-for="item in items" :key="item.href + item.label" :href="item.href" :aria-current="item.current ? 'page' : undefined">{{ item.label }}</a>
+          <a v-for="item in items" :key="item.href + item.label" :href="safeHref(item.href)" :aria-current="item.current ? 'page' : undefined">{{ item.label }}</a>
         </slot>
         <slot name="cta" />
       </nav>

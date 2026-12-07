@@ -645,7 +645,9 @@ Command palette / searchable list styling (filter logic in a wrapper)
 <!-- OmniaUI component: command - Command palette / searchable list styling (filter logic in a wrapper). Needs @birdycom/omniaui CSS.
      Class API (modifiers are extra classes / attributes on the same element):
        .oc-command: Root
-       .oc-command-input: Search input
+       .oc-command-input: Search input. 0.18.1: the input is the combobox (role="combobox", aria-expanded, aria-controls = the
+         list id, aria-activedescendant = the id of the active row); your filter script moves that id and scrolls the row
+         into view inside the list
        .oc-command-list: Results ul
        .oc-command-group-label: Group heading
        .oc-command-item: Result. State: aria-selected="true", aria-disabled="true", hidden
@@ -655,16 +657,16 @@ Command palette / searchable list styling (filter logic in a wrapper)
      React CommandItem / CommandGroup and Vue OcCommandItem / OcCommandGroup (0.18.0) are read from the children as written
      (also fragments, .map(), v-for); inside your own wrapper component they are not found: use them directly or pass data.
 -->
-<div class="oc-command" role="combobox" aria-expanded="true" aria-haspopup="listbox">
-  <input class="oc-command-input" type="search" placeholder="Type a command or search..." aria-label="Search commands">
-  <ul class="oc-command-list" role="listbox">
+<div class="oc-command">
+  <input class="oc-command-input" type="search" role="combobox" aria-expanded="true" aria-controls="oc-command-1-list" aria-autocomplete="list" aria-activedescendant="oc-command-1-1" placeholder="Type a command or search..." aria-label="Search commands">
+  <ul class="oc-command-list" role="listbox" id="oc-command-1-list">
     <li class="oc-command-group-label" role="presentation">Suggestions</li>
-    <li class="oc-command-item" role="option" aria-selected="true">New invoice <span class="oc-command-shortcut">Ctrl N</span></li>
-    <li class="oc-command-item" role="option">Open contacts</li>
+    <li class="oc-command-item" id="oc-command-1-1" role="option" aria-selected="true">New invoice <span class="oc-command-shortcut">Ctrl N</span></li>
+    <li class="oc-command-item" id="oc-command-1-2" role="option">Open contacts</li>
     <li class="oc-command-separator" role="separator"></li>
     <li class="oc-command-group-label" role="presentation">Settings</li>
-    <li class="oc-command-item" role="option">Appearance</li>
-    <li class="oc-command-item" role="option" aria-disabled="true">Billing</li>
+    <li class="oc-command-item" id="oc-command-1-3" role="option">Appearance</li>
+    <li class="oc-command-item" id="oc-command-1-4" role="option" aria-disabled="true">Billing</li>
   </ul>
   <div class="oc-command-empty" hidden>No results found.</div>
 </div>

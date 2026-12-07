@@ -1,5 +1,7 @@
 <!-- File: packages/vue/src/blocks/OcBlockContactGrid.vue | Map: props -> head -> grid -> cards (mark, title, lines) -->
+<!-- 0.18.1: line hrefs go through safeHref like Href::safe in Blade; a line without a safe href is the plain line. -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Contact info cards (e-mail, phone, address, hours). A card with `address: true` renders as <address>; `icon` is a glyph or a webicon name.
  * Slot: default (own cards). Classes: .oc-block-contact (--plain), -head, -heading, -lead, -grid, -card, -title, -line
@@ -44,7 +46,7 @@ const titleId = useUid('oc-contact-title')
           <span v-if="card.icon" :class="['oc-product-mark oc-product-mark--sm oc-product-mark--soft', card.accent && `oc-accent--${card.accent}`]" aria-hidden="true"><OcWebicon v-if="card.icon.includes(':')" :name="card.icon" bare fallback="iconify" /><template v-else>{{ card.icon }}</template></span>
           <component :is="card.address ? 'span' : 'h3'" class="oc-block-contact-title">{{ card.title }}</component>
           <template v-for="(line, j) in card.lines" :key="j">
-            <a v-if="line.href" class="oc-block-contact-line" :href="line.href">{{ line.text }}</a>
+            <a v-if="safeHref(line.href)" class="oc-block-contact-line" :href="safeHref(line.href)">{{ line.text }}</a>
             <component :is="card.address ? 'span' : 'p'" v-else class="oc-block-contact-line">{{ line.text }}</component>
           </template>
         </component>

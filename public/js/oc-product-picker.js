@@ -1,4 +1,4 @@
-// OmniaUI Pro v0.18.0 - commercial software, NOT open source and NOT under the MIT license.
+// OmniaUI Pro v0.18.1 - commercial software, NOT open source and NOT under the MIT license.
 // Copyright (c) 2026 Serge Cools (Birdycom). All rights reserved.
 // Use only with a valid OmniaUI Pro license: https://omniaui.eu/legal/pro-license (buy: https://omniaui.eu/ui/pro).
 // File: packages/pro/src/product-picker.js
@@ -20,15 +20,28 @@ const STEP = { "-1": "M19 13H5v-2h14z", "1": "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"
 const CLOSE = "M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z";
 const svg = (d) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
 
-/** Format an amount (data-oc-currency / data-oc-locale on the list, default EUR / nl-BE). */
-const money = (amount, list) => new Intl.NumberFormat(list.dataset.ocLocale || "nl-BE", { style: "currency", currency: list.dataset.ocCurrency || "EUR" }).format(amount);
+/** Format an amount (data-oc-currency / data-oc-locale on the list, default EUR / nl-BE).
+ *  0.18.1: NaN / Infinity count as 0, a bad locale or currency falls back to "en" / "EUR", "-0,004" shows 0,00. */
+const money = (amount, list) => {
+  const loc = (list.dataset.ocLocale || "nl-BE").trim().replace(/_/g, "-");
+  const cur = (list.dataset.ocCurrency || "EUR").trim();
+  let fmt;
+  for (const [l, c] of [[loc, cur], ["en", cur], [loc, "EUR"], ["en", "EUR"]]) {
+    try { fmt = new Intl.NumberFormat(l || "en", { style: "currency", currency: c || "EUR" }); break; } catch { /* next */ }
+  }
+  const step = 10 ** (fmt.resolvedOptions().maximumFractionDigits ?? 2);
+  const value = Number.isFinite(amount) ? Math.round(amount * step) / step : 0;
+  return fmt.format(value === 0 ? 0 : value);
+};
+/** 0.18.1: a finite number or 0 (a data-price "NaN" or "INF" never shows "€ NaN"). */
+const finite = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
 /** Recount the amounts, the total ([data-oc-picker-total]) and the empty text of a chosen list. */
 function refreshList(list) {
   let total = 0;
   for (const row of list.querySelectorAll("[data-oc-picked]")) {
-    const quantity = Math.max(1, Number(row.querySelector(".oc-quantity__input").value) || 1);
-    const amount = Number(row.dataset.price || 0) * quantity;
+    const quantity = Math.min(999, Math.max(1, finite(row.querySelector(".oc-quantity__input").value) || 1));
+    const amount = finite(row.dataset.price) * quantity;
     total += amount;
     row.querySelector(".oc-block-shop-amount").textContent = money(amount, list);
     row.querySelector('input[type="hidden"]').value = String(quantity);

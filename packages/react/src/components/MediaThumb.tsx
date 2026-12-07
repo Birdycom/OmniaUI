@@ -1,9 +1,10 @@
 // File: packages/react/src/components/MediaThumb.tsx
 // Map: props -> MediaThumb (<a> or <div> -> picture -> badge -> duration -> progress)
 // Same markup as packages/ui/snippets/media-thumb.html.
+// 0.18.1: href and src go through safeHref like Href::safe in Blade; without a safe href the thumb is the <div>.
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface MediaThumbProps extends HTMLAttributes<HTMLElement> {
   /** Picture URL. Empty = placeholder art (`.oc-media-art`, pick a variant with `art`). */
@@ -29,15 +30,17 @@ export const MediaThumb = forwardRef<HTMLElement, MediaThumbProps>(function Medi
   { src, alt = "", art, href, duration, badge, live, progress, watched, ratio = "video", className, children, ...rest },
   ref,
 ) {
-  const Tag = (href ? "a" : "div") as "a";
+  const link = safeHref(href);
+  const image = safeHref(src);
+  const Tag = (link ? "a" : "div") as "a";
   return (
     <Tag
       ref={ref as React.Ref<HTMLAnchorElement>}
-      href={href}
+      href={link}
       className={cx("oc-media-thumb", ratio !== "video" && `oc-media-thumb--${ratio}`, watched && "is-watched", className)}
       {...(rest as HTMLAttributes<HTMLAnchorElement>)}
     >
-      {src ? <img src={src} alt={alt} /> : <div className={cx("oc-media-art", art != null && art > 1 && `oc-media-art--${art}`)} />}
+      {image ? <img src={image} alt={alt} /> : <div className={cx("oc-media-art", art != null && art > 1 && `oc-media-art--${art}`)} />}
       {badge != null && <span className={cx("oc-media-thumb__badge", live && "oc-media-thumb__badge--live")}>{badge}</span>}
       {duration != null && <span className="oc-media-thumb__duration">{duration}</span>}
       {progress != null && (

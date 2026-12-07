@@ -1,6 +1,7 @@
+// 0.18.1: plans[].href goes through safeHref (as the Blade block); without a safe href the plan action is a button.
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { Button, ButtonLink } from "../components/Button";
 
 export interface PricingPlan {
@@ -37,6 +38,8 @@ export const BlockPricing = forwardRef<HTMLDivElement, BlockPricingProps>(functi
       <div className="oc-block-pricing-grid">
         {plans.map((plan, i) => {
           const variant = plan.featured ? "default" : "outline";
+          // 0.18.1: the plan's href is item data: a javascript:, vbscript: or data: link becomes a button (same class).
+          const href = safeHref(plan.href);
           return (
             <div className={cx("oc-block-pricing-card", plan.featured && "oc-block-pricing-card--featured")} key={i}>
               <p className="oc-block-pricing-name">{plan.name}</p>
@@ -48,8 +51,8 @@ export const BlockPricing = forwardRef<HTMLDivElement, BlockPricingProps>(functi
               <ul className="oc-block-pricing-features">
                 {plan.features.map((f, j) => <li key={j}>{f}</li>)}
               </ul>
-              {plan.href ? (
-                <ButtonLink variant={variant} href={plan.href} className="w-full">{plan.action}</ButtonLink>
+              {href ? (
+                <ButtonLink variant={variant} href={href} className="w-full">{plan.action}</ButtonLink>
               ) : (
                 <Button variant={variant} className="w-full" onClick={plan.onAction}>{plan.action}</Button>
               )}

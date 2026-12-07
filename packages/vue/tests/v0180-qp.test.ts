@@ -174,14 +174,18 @@ describe('OcCombobox icon-only data-typing (0.18.0)', () => {
     await input.trigger('input')
     expect(w.attributes('data-typing')).toBe('')
   })
-  it('focus and click select the invisible chosen label, so typing replaces it', async () => {
+  it('focus and click put the caret after the invisible chosen label (0.18.1: no select()), typing replaces it', async () => {
     const w = mount(OcCombobox, { props: { size: 'header', iconOnly: true, portal: false, triggerAriaLabel: 'Language', modelValue: 'nl', options: [{ value: 'nl', label: 'Nederlands' }, { value: 'en', label: 'English' }] } })
     const el = w.find('input[role="combobox"]').element as HTMLInputElement
     expect(el.value).toBe('Nederlands')
     await w.find('input[role="combobox"]').trigger('focus')
-    expect([el.selectionStart, el.selectionEnd]).toEqual([0, 10])
+    expect([el.selectionStart, el.selectionEnd]).toEqual([10, 10])
     el.setSelectionRange(3, 3)
     await w.find('input[role="combobox"]').trigger('click')
-    expect([el.selectionStart, el.selectionEnd]).toEqual([0, 10])
+    expect([el.selectionStart, el.selectionEnd]).toEqual([10, 10])
+    el.value = 'NederlandsE'
+    await w.find('input[role="combobox"]').trigger('input')
+    expect(el.value).toBe('E')
+    expect(w.attributes('data-typing')).toBe('')
   })
 })

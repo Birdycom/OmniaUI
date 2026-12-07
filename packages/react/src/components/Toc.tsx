@@ -1,6 +1,7 @@
 // File: packages/react/src/components/Toc.tsx
 // Map: types -> list of links (sub items, current) -> Toc (nav.oc-toc -> title -> groups or one list) -> scroll-spy (toc.js)
 // Same markup as packages/ui/snippets/toc.html (groups as in doc-layout.html).
+// 0.18.1: an item without a safe href is a <span class="oc-toc-link">, never an <a> without href.
 "use client";
 
 import { forwardRef, useEffect, useRef } from "react";
@@ -43,11 +44,20 @@ export interface TocProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
 function TocList({ items }: { items: TocItem[] }) {
   return (
     <ul className="oc-toc-list">
-      {items.map((item, i) => (
-        <li key={i} className={item.sub ? "oc-toc-item--sub" : undefined}>
-          <a className="oc-toc-link" href={safeHref(item.href)} aria-current={item.current ? "true" : undefined}>{item.label}</a>
-        </li>
-      ))}
+      {items.map((item, i) => {
+        // 0.18.1: no <a> without an href: an item without a safe href is a span with the same class (as Blade).
+        const href = safeHref(item.href);
+        const current = item.current ? "true" : undefined;
+        return (
+          <li key={i} className={item.sub ? "oc-toc-item--sub" : undefined}>
+            {href ? (
+              <a className="oc-toc-link" href={href} aria-current={current}>{item.label}</a>
+            ) : (
+              <span className="oc-toc-link" aria-current={current}>{item.label}</span>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }

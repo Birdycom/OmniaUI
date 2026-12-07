@@ -148,7 +148,7 @@
       </div>
     </li>
   </ol>
-  <p class="oc-block-route-steps-empty" hidden>No step matches your search.</p>
+  <p class="oc-block-route-steps-empty" data-none-text="No steps yet." data-empty-text="No step matches your search." hidden>No step matches your search.</p>
   <div class="oc-block-route-steps-foot">
     <button class="oc-btn oc-btn--outline oc-btn--sm" type="button"><iconify-icon icon="mdi:plus" aria-hidden="true"></iconify-icon> Add step</button>
     <button class="oc-btn oc-btn--ghost oc-btn--sm" type="button"><iconify-icon icon="mdi:camera-outline" aria-hidden="true"></iconify-icon> Add photo task</button>
@@ -185,8 +185,14 @@
         if (match) shown++;
       });
       const empty = root.querySelector(".oc-block-route-steps-empty");
-      if (empty) empty.hidden = shown > 0;
+      if (!empty) return;
+      empty.hidden = shown > 0;
+      // 0.18.1: "no steps" without rows, the search message with rows (also after rows were added by your own script)
+      const text = items().length ? empty.dataset.emptyText : empty.dataset.noneText;
+      if (text) empty.textContent = text;
     };
+    // 0.18.1: rows added or removed by your own script update the empty line too
+    new MutationObserver(() => { if (!moving) filter(); }).observe(list, { childList: true });
     root.addEventListener("input", (e) => { if (e.target.closest(".oc-block-route-steps-tools")) filter(); });
     root.addEventListener("click", (e) => {
       const btn = e.target.closest("button");
@@ -216,6 +222,7 @@
         li.remove();
         changed("remove", li);
         say(`${label(li)} removed`);
+        filter();
         next?.querySelector(".oc-block-route-steps-main")?.focus();
       } else if (btn.classList.contains("oc-sortable-row-grip")) {
         btn.setAttribute("aria-pressed", String(btn.getAttribute("aria-pressed") !== "true"));

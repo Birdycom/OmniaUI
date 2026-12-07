@@ -14,7 +14,7 @@ withDefaults(defineProps<{ columns?: FooterColumn[]; copyright?: string; credit?
       <div v-for="col in columns" :key="col.title" class="oc-block-footer-col">
         <h4>{{ col.title }}</h4>
         <ul>
-          <li v-for="(link, i) in col.links ?? []" :key="i"><a :href="safeHref(link.href) ?? '#'">{{ link.label }}</a></li>
+          <li v-for="(link, i) in col.links ?? []" :key="i"><a v-if="safeHref(link.href)" :href="safeHref(link.href)">{{ link.label }}</a><span v-else>{{ link.label }}</span></li>
         </ul>
       </div>
     </div>

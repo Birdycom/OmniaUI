@@ -160,7 +160,9 @@ describe("marketing blocks", () => {
   });
 
   it("BlockHeroOrbit spreads the marks over the ring", () => {
-    const { container } = render(<BlockHeroOrbit title="Hero" code="x" />);
+    // 0.18.1: no demo marks by default; six marks are passed in.
+    const six = ["◆", "◉", "▲", "★", "♥", "☀"].map((glyph, i) => ({ glyph, accent: ["green", "violet", "orange", "cyan", "red", "yellow"][i] }));
+    const { container } = render(<BlockHeroOrbit title="Hero" code="x" marks={six} />);
     const marks = container.querySelectorAll<HTMLElement>(".oc-block-orbit-mark");
     expect(marks).toHaveLength(6);
     expect(marks[1].style.getPropertyValue("--oc-orbit-angle")).toBe("60deg");

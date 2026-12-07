@@ -1,7 +1,8 @@
 // File: packages/react/src/blocks/BlockProfileHeader.tsx | Map: types -> BlockProfileHeader (banner -> bar (avatar, info, actions) -> tabs)
+// 0.18.1: tab hrefs go through safeHref (no javascript:, vbscript: or data: link).
 import { forwardRef, useId } from "react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface ProfileHeaderTab {
   label: ReactNode;
@@ -65,7 +66,7 @@ export const BlockProfileHeader = forwardRef<HTMLElement, BlockProfileHeaderProp
       {tabs.length > 0 && !panels && (
         <nav className="oc-block-profile-tabs" aria-label={tabsLabel}>
           {tabs.map((tab, i) => (
-            <a key={i} className="oc-block-profile-tab" href={tab.href} aria-current={tab.current ? "page" : undefined}>{tab.label}</a>
+            <a key={i} className="oc-block-profile-tab" href={safeHref(tab.href)} aria-current={tab.current ? "page" : undefined}>{tab.label}</a>
           ))}
         </nav>
       )}

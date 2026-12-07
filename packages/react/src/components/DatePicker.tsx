@@ -2,6 +2,7 @@
 // Map: props (value, placeholder, locale, calendar options) -> trigger (.oc-date-picker-trigger, value or placeholder)
 //      -> popover (.oc-popover--calendar) with the Calendar -> pick (close the popover) -> hidden input for forms
 // Same markup as packages/ui/snippets/date-picker.html (the trigger and the calendar popover).
+// 0.18.1: a value that is no real "2026-10-16" ("", "abc") counts as nothing picked; a bad locale falls back to English.
 "use client";
 
 import { forwardRef, useId, useRef } from "react";
@@ -11,6 +12,7 @@ import { useControllable } from "../hooks";
 import { Calendar } from "./Calendar";
 import type { CalendarProps } from "./Calendar";
 import { Webicon } from "./Webicon";
+import { dateFormat, isIsoDate } from "../../../ui/src/calendar.js";
 
 export interface DatePickerProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "defaultValue" | "onChange"> {
   /** The picked day ("2026-10-16"). */
@@ -35,7 +37,7 @@ export interface DatePickerProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
 }
 
 const longDate = (date: string, locale?: string) =>
-  new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${date}T12:00:00`));
+  dateFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${date}T12:00:00`));
 
 const calendarIcon = <Webicon name="mdi:calendar" size="sm" />;
 
@@ -47,7 +49,8 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   const auto = useId().replace(/:/g, "");
   const popId = id ? `${id}-calendar` : `oc-date-picker-${auto}`;
   const pop = useRef<HTMLDivElement>(null);
-  const [date, setDate] = useControllable<string | undefined>(value, defaultValue, onChange as (d: string | undefined) => void);
+  const [rawDate, setDate] = useControllable<string | undefined>(value, defaultValue, onChange as (d: string | undefined) => void);
+  const date = isIsoDate(rawDate) ? rawDate : undefined;
   const pick = (d: string) => {
     setDate(d);
     try { (pop.current as (HTMLDivElement & { hidePopover?: () => void }) | null)?.hidePopover?.(); } catch { /* already closed */ }

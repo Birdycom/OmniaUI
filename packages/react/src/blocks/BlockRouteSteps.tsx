@@ -1,4 +1,5 @@
 // File: packages/react/src/blocks/BlockRouteSteps.tsx | Map: types -> BlockRouteSteps (head -> tools: search + kind chips -> ol of steps: grip, main, status, menu -> empty -> foot -> live status)
+// 0.18.1: steps is optional; without it (or with null) the list is empty with "No steps yet." (no crash).
 import { Fragment, forwardRef, useId, useRef, useState } from "react";
 import type { CSSProperties, DragEvent, HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import { attrs, cx, textOf } from "../utils";
@@ -44,7 +45,10 @@ export interface RouteStepsLabels {
   search: string;
   all: ReactNode;
   kind: string;
+  /** Shown when steps exist but the search or the kind chips hide them all. */
   empty: ReactNode;
+  /** 0.18.1: shown when there are no steps at all. */
+  none: ReactNode;
   list: string;
   moved: (name: string, position: number, total: number) => string;
 }
@@ -60,6 +64,7 @@ const EN: RouteStepsLabels = {
   all: "All",
   kind: "Kind",
   empty: "No step matches your search.",
+  none: "No steps yet.",
   list: "Steps in route order",
   moved: (n, p, t) => `${n}: position ${p} of ${t}`,
 };
@@ -68,7 +73,8 @@ export interface BlockRouteStepsProps extends Omit<HTMLAttributes<HTMLElement>, 
   title: ReactNode;
   /** "7 steps · 4 count". */
   count?: ReactNode;
-  steps: RouteStep[];
+  /** The steps in route order (0.18.1: optional; without them the list is empty with "No steps yet."). */
+  steps?: RouteStep[] | null;
   /** Id of the step open in the editor (aria-current). */
   selected?: string;
   onSelect?: (id: string) => void;
@@ -93,10 +99,12 @@ const node = (i: ReactNode) => webiconNode(i);
 
 /** `.oc-block-route-steps`: the ordered steps of a route or course in an editor, numbered by a CSS counter. */
 export const BlockRouteSteps = forwardRef<HTMLElement, BlockRouteStepsProps>(function BlockRouteSteps(
-  { title, count, steps, selected, onSelect, onMove: onMoveProp, onDuplicate, onRemove, search = true, kinds = [], footer, labels, locked, lockedLabel = "Order locked", className, ...rest },
+  { title, count, steps: stepsProp, selected, onSelect, onMove: onMoveProp, onDuplicate, onRemove, search = true, kinds = [], footer, labels, locked, lockedLabel = "Order locked", className, ...rest },
   ref,
 ) {
   const L = { ...EN, ...labels };
+  // 0.18.1: without steps (or with null) an empty list, no crash
+  const steps = Array.isArray(stepsProp) ? stepsProp : [];
   const onMove = locked ? undefined : onMoveProp;
   const auto = useId().replace(/[^\w-]/g, "");
   const titleId = `oc-rsteps-${auto}`;
@@ -221,7 +229,7 @@ export const BlockRouteSteps = forwardRef<HTMLElement, BlockRouteStepsProps>(fun
           );
         })}
       </ol>
-      {shown === 0 && <p className="oc-block-route-steps-empty">{L.empty}</p>}
+      {shown === 0 && <p className="oc-block-route-steps-empty">{steps.length ? L.empty : L.none}</p>}
       {footer != null && <div className="oc-block-route-steps-foot">{footer}</div>}
       <p className="oc-block-route-steps-status-line oc-visually-hidden" aria-live="polite">{status}</p>
     </section>

@@ -1,7 +1,8 @@
 // File: packages/react/src/components/ProjectCard.tsx | Map: props -> ProjectCard (a -> frame (bar + shot) -> body)
+// 0.18.1: href and image go through safeHref like Href::safe in Blade; without a safe href the card is a <span> with the same class.
 import { forwardRef } from "react";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 // The native anchor "type" (MIME hint) is replaced by the badge text prop below.
 export interface ProjectCardProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "type"> {
@@ -24,11 +25,14 @@ export interface ProjectCardProps extends Omit<AnchorHTMLAttributes<HTMLAnchorEl
 
 /** `<a class="oc-project-card">`: portfolio card with a browser-like preview. */
 export const ProjectCard = forwardRef<HTMLAnchorElement, ProjectCardProps>(function ProjectCard(
-  { name, type, meta, more = "View project", image, imageAlt = "", flat = false, glow = false, className, ...rest },
+  { name, type, meta, more = "View project", image: rawImage, imageAlt = "", flat = false, glow = false, className, href, ...rest },
   ref,
 ) {
+  const link = safeHref(href);
+  const image = safeHref(rawImage);
+  const Tag = (link ? "a" : "span") as "a";
   return (
-    <a ref={ref} className={cx("oc-project-card", flat && "oc-project-card--flat", glow && "oc-project-card--glow", className)} {...rest}>
+    <Tag ref={ref} className={cx("oc-project-card", flat && "oc-project-card--flat", glow && "oc-project-card--glow", className)} href={link} {...rest}>
       <span className="oc-project-card__frame">
         <span className="oc-project-card__bar" aria-hidden="true"><i /><i /><i /></span>
         {image ? (
@@ -43,6 +47,6 @@ export const ProjectCard = forwardRef<HTMLAnchorElement, ProjectCardProps>(funct
         {meta != null && <span className="oc-project-card__meta">{meta}</span>}
         {more != null && <span className="oc-project-card__more">{more}</span>}
       </span>
-    </a>
+    </Tag>
   );
 });

@@ -1,3 +1,4 @@
+<!-- 0.18.1: the href goes through safeHref like Href::safe in Blade; an unsafe href makes the item the button. -->
 <script setup lang="ts">
 /**
  * Menu item: <a> with `href`, otherwise <button>. checked (true/false) adds a check column, hint a muted text on the right,
@@ -13,6 +14,7 @@ import { computed, h, inject } from 'vue'
 import type { VNodeArrayChildren } from 'vue'
 import OcWebicon from './OcWebicon.vue'
 import { SlotChild } from '../composables/asChild'
+import { safeHref } from '../href'
 const props = withDefaults(defineProps<{
   href?: string; checked?: boolean; hint?: string; icon?: string; keepOpen?: boolean
   description?: string; iconTone?: 'primary' | 'success' | 'warning' | 'destructive' | 'muted'
@@ -49,10 +51,10 @@ function fill(own: VNodeArrayChildren): VNodeArrayChildren {
   <SlotChild v-if="asChild" v-bind="childBind" :fill="fill"><slot /></SlotChild>
   <component
     v-else
-    :is="href ? 'a' : 'button'"
+    :is="safeHref(href) ? 'a' : 'button'"
     :class="['oc-dropdown-item', destructive && 'oc-dropdown-item--destructive']"
-    :href="href"
-    :type="href ? undefined : 'button'"
+    :href="safeHref(href)"
+    :type="safeHref(href) ? undefined : 'button'"
     :role="checked !== undefined ? (radio ? 'menuitemradio' : 'menuitemcheckbox') : 'menuitem'"
     :aria-checked="checked !== undefined ? String(checked) : undefined"
     @click="onClick"

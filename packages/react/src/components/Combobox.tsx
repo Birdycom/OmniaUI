@@ -7,6 +7,7 @@
 // Catalog mode (0.17.0, all optional): numeric values (valueType), server search (onSearch + searchDelay + loading +
 // selected), a clear row (clearLabel), a manage link in a footer (manageHref / onManage), a "use what I typed" row
 // (allowCustomFromSearch), a floating list (portal) and options with a description, an image or an emoji.
+// 0.18.1: manageHref goes through safeHref like Href::safe in Blade (an unsafe link becomes "#" and only calls onManage).
 // 0.18.0: the portal list stays in the tree as popover="manual" in the top layer where the browser has popovers, so it
 // also works inside a modal Dialog, Sheet or Drawer (document.body is inert there); elsewhere it goes to document.body.
 // It shows once nothing around the field moves (whenSettled: a Sheet still sliding in); the field takes keys all the time.
@@ -15,7 +16,7 @@
 import { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, InputHTMLAttributes, KeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { useControllable } from "../hooks";
 import { webiconNode } from "./Webicon";
 import { focusFromTab, watchTab } from "../focusFromTab";
@@ -92,6 +93,15 @@ interface ComboboxBaseProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   triggerLabel?: string;
   /** 0.17.2: aria-label of the field (default: `label`). Needed for an icon-only trigger. */
   triggerAriaLabel?: string;
+}
+
+/** 0.18.1: caret at the end of the (invisible) chosen label of an icon-only trigger, without a visible selection. */
+const caretToEnd = (input: HTMLInputElement) => { const n = input.value.length; try { input.setSelectionRange(n, n); } catch { /* not a text field */ } };
+/** 0.18.1: the first key in an icon-only trigger replaces the invisible chosen label: the typed text without it. */
+export function afterHidden(value: string, hidden: string): string {
+  if (!hidden) return value;
+  if (value.startsWith(hidden)) return value.slice(hidden.length);
+  return value.length < hidden.length ? "" : value;
 }
 
 /** mdi:dots-horizontal, the fallback of an icon-only trigger (inline, so no icon registration is needed). */
@@ -391,10 +401,10 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       {listbox}
       <div className="oc-combobox-footer">
         <a
-          href={manageHref ?? "#"}
+          href={safeHref(manageHref) ?? "#"}
           tabIndex={-1}
           onMouseDown={(e) => e.preventDefault()}
-          onClick={(e) => { if (!manageHref) e.preventDefault(); onManage?.(); close(); }}
+          onClick={(e) => { if (!safeHref(manageHref)) e.preventDefault(); onManage?.(); close(); }}
         >
           {manageLabel}
         </a>
@@ -433,12 +443,13 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
         placeholder={placeholder}
         value={text ?? chosen?.label ?? ""}
         {...rest}
-        onChange={(e) => onType(e.target.value)}
+        onChange={(e) => onType(iconOnlyOn && text == null ? afterHidden(e.target.value, chosen?.label ?? "") : e.target.value)}
         onKeyDown={onKeyDown}
-        // icon-only: the chosen label is invisible in the field; select it so the first key replaces it (0.18.0)
+        // icon-only: the chosen label is invisible in the field; 0.18.1: the caret goes to its end (no select(): the
+        // selection showed the label as grey text over the icon) and the first key replaces it (afterHidden).
         // 0.18.0: only a Tab opens the list on focus; a dialog that focuses the field on open does not (a click still does)
-        onFocus={(e) => { rest.onFocus?.(e); if (iconOnlyOn && text == null) e.currentTarget.select(); if (focusFromTab()) setOpen(true); }}
-        onClick={(e) => { rest.onClick?.(e); if (iconOnlyOn && text == null) e.currentTarget.select(); setOpen(true); }}
+        onFocus={(e) => { rest.onFocus?.(e); if (iconOnlyOn && text == null) caretToEnd(e.currentTarget); if (focusFromTab()) setOpen(true); }}
+        onClick={(e) => { rest.onClick?.(e); if (iconOnlyOn && text == null) caretToEnd(e.currentTarget); setOpen(true); }}
         onBlur={(e) => { rest.onBlur?.(e); close(); }}
       />
       {name != null && <input type="hidden" name={name} value={current == null ? "" : String(current)} />}

@@ -6,6 +6,7 @@
  * an option with `disabledReason` stays focusable and shows why; the arrow keys only move the focus.
  * v-model = picked value. Slots: preview (scoped: { option }), footer. Classes: .oc-block-type-picker, -head, -title, -text,
  * -tools, -search, -cats, -grid, -item, -input, -preview, -name, -hint, -empty, -foot
+ * 0.18.1: options is optional (default none: the block shows noItemsText instead of crashing).
  */
 import { computed, ref } from 'vue'
 import { useUid } from '../composables/useUid'
@@ -28,21 +29,24 @@ const props = withDefaults(
   defineProps<{
     title?: string
     text?: string
-    options: TypePickerOption[]
+    options?: TypePickerOption[]
     categories?: TypePickerCategory[]
     search?: boolean
     searchLabel?: string
     allLabel?: string
     categoryLabel?: string
     typeLabel?: string
+    /** Shown when cards exist but the search or the category chips hide them all. */
     emptyText?: string
+    /** 0.18.1: shown when there are no cards at all (default "No block types yet."). */
+    noItemsText?: string
     name?: string
     mode?: 'pick' | 'action'
     draggable?: boolean
   }>(),
   {
-    title: 'Add a block', categories: () => [], search: true, searchLabel: 'Search blocks', allLabel: 'All',
-    categoryLabel: 'Category', typeLabel: 'Block type', emptyText: 'No block matches your search.', mode: 'pick',
+    title: 'Add a block', options: () => [], categories: () => [], search: true, searchLabel: 'Search blocks', allLabel: 'All',
+    categoryLabel: 'Category', typeLabel: 'Block type', emptyText: 'No block matches your search.', noItemsText: 'No block types yet.', mode: 'pick',
   },
 )
 const emit = defineEmits<{ pick: [value: string, option: TypePickerOption]; 'item-dragstart': [option: TypePickerOption, event: DragEvent] }>()
@@ -105,7 +109,7 @@ const shown = computed(() => {
         <span v-if="o.hint" class="oc-block-type-picker-hint">{{ o.hint }}</span>
         <span v-if="o.disabledReason" :id="`${group}-${o.value}-reason`" class="oc-block-type-picker-reason">{{ o.disabledReason }}</span>
       </button>
-      <p v-if="!shown.length" class="oc-block-type-picker-empty">{{ emptyText }}</p>
+      <p v-if="!shown.length" class="oc-block-type-picker-empty">{{ options.length ? emptyText : noItemsText }}</p>
     </div>
     <fieldset v-else class="oc-block-type-picker-grid">
       <legend class="oc-visually-hidden">{{ typeLabel }}</legend>
@@ -115,7 +119,7 @@ const shown = computed(() => {
         <span class="oc-block-type-picker-name">{{ o.label }}</span>
         <span v-if="o.hint" class="oc-block-type-picker-hint">{{ o.hint }}</span>
       </label>
-      <p v-if="!shown.length" class="oc-block-type-picker-empty">{{ emptyText }}</p>
+      <p v-if="!shown.length" class="oc-block-type-picker-empty">{{ options.length ? emptyText : noItemsText }}</p>
     </fieldset>
     <div v-if="$slots.footer" class="oc-block-type-picker-foot"><slot name="footer" /></div>
   </section>

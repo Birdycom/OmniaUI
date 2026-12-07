@@ -7,6 +7,8 @@
        cards (list of ['title', 'lines' => [['text', 'href'?], ...], 'icon' (glyph or webicon name like mdi:email-outline), 'accent', 'address' (bool)]).
        0.18.0: no demo content without props or slots (no demo texts or cards); a part only renders when it is given;
        aria-labelledby only with a title.
+     0.18.1: line hrefs go through Href::safe (no javascript:, vbscript: or data:); a line without a safe href is the plain line
+       (p or span, same class), a non-array card or line is skipped.
      Blade slots (a plain string works too): eyebrow, title, lead, default (own cards).
 --}}
 @props(['eyebrow' => null, 'title' => null, 'lead' => null, 'cards' => null, 'plain' => false, 'titleId' => 'oc-contact-title'])
@@ -30,15 +32,17 @@
           {{ $slot }}
       @elseif (is_array($cards))
       @foreach ($cards as $card)
+      @continue (! is_array($card))
       @php($isAddress = ! empty($card['address']))
       <{{ $isAddress ? 'address' : 'article' }} class="oc-block-contact-card">
         @if (! empty($card['icon']))
         <span @class(['oc-product-mark oc-product-mark--sm oc-product-mark--soft', 'oc-accent--'.($card['accent'] ?? '') => ! empty($card['accent'])]) aria-hidden="true">@if (str_contains((string) $card['icon'], ':'))<x-oc::webicon :name="$card['icon']" bare fallback="iconify" />@else{{ $card['icon'] }}@endif</span>
         @endif
         <{{ $isAddress ? 'span' : 'h3' }} class="oc-block-contact-title">{{ $card['title'] ?? '' }}</{{ $isAddress ? 'span' : 'h3' }}>
-        @foreach ($card['lines'] ?? [] as $line)
-        @if (! empty($line['href']))
-        <a class="oc-block-contact-line" href="{{ $line['href'] }}">{{ $line['text'] ?? '' }}</a>
+        @foreach (is_array($card['lines'] ?? null) ? $card['lines'] : [] as $line)
+        @continue (! is_array($line))
+        @if (($ocLineHref = \Omniacss\Laravel\Href::safe($line['href'] ?? null)) !== null)
+        <a class="oc-block-contact-line" href="{{ $ocLineHref }}">{{ $line['text'] ?? '' }}</a>
         @else
         <{{ $isAddress ? 'span' : 'p' }} class="oc-block-contact-line">{{ $line['text'] ?? '' }}</{{ $isAddress ? 'span' : 'p' }}>
         @endif

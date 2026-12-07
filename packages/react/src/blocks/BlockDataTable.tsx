@@ -1,6 +1,8 @@
+// File: packages/react/src/blocks/BlockDataTable.tsx
+// 0.18.1: FilterPill writes its href through safeHref (no javascript:, vbscript: or data: link).
 import { forwardRef } from "react";
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface BlockDataTableProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   title?: ReactNode;
@@ -52,6 +54,6 @@ export function FilterPills({ className, ...rest }: HTMLAttributes<HTMLDivElemen
 }
 
 /** `a.oc-filter-pill` (set `current` for the active filter). */
-export function FilterPill({ current, className, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { current?: boolean }) {
-  return <a className={cx("oc-filter-pill", className)} aria-current={current ? "true" : undefined} {...rest} />;
+export function FilterPill({ current, className, href, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { current?: boolean }) {
+  return <a className={cx("oc-filter-pill", className)} aria-current={current ? "true" : undefined} href={safeHref(href)} {...rest} />;
 }

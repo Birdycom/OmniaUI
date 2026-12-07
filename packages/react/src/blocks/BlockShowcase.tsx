@@ -1,7 +1,8 @@
 // File: packages/react/src/blocks/BlockShowcase.tsx | Map: types -> BlockShowcase (eyebrow, title -> card grid of browser-framed projects)
+// 0.18.1: href and image go through safeHref like Href::safe in Blade; a card without a safe href is a <span> with the same class.
 import { forwardRef } from "react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface ShowcaseProject {
   href: string;
@@ -36,12 +37,16 @@ export const BlockShowcase = forwardRef<HTMLElement, BlockShowcaseProps>(functio
         {eyebrow != null && <p className="oc-eyebrow">{eyebrow}</p>}
         <h2 className="oc-display oc-display--md">{title}</h2>
         <div className={cx("oc-card-grid", cardMin === "20rem" && "oc-card-grid--min-20")} style={cardMin === "20rem" ? undefined : ({ "--oc-card-min": cardMin } as CSSProperties)}>
-          {projects.map((p, i) => (
-            <a className={cx("oc-product-card", p.accent && `oc-accent--${p.accent}`, "p-0 overflow-hidden")} href={p.href} key={i}>
+          {projects.map((p, i) => {
+            const href = safeHref(p.href);
+            const image = safeHref(p.image);
+            const Card = (href ? "a" : "span") as "a";
+            return (
+            <Card className={cx("oc-product-card", p.accent && `oc-accent--${p.accent}`, "p-0 overflow-hidden")} href={href} key={i}>
               <span className="oc-browser-frame m-1">
                 <span className="oc-browser-frame__bar"><i /><i /><i /></span>
                 <span className={cx("oc-browser-frame__body", p.background && "oc-browser-frame__body--bg")} style={p.background ? ({ "--oc-browser-frame-bg": p.background } as CSSProperties) : undefined}>
-                  {p.image && <img src={p.image} alt={p.imageAlt ?? ""} />}
+                  {image && <img src={image} alt={p.imageAlt ?? ""} />}
                 </span>
               </span>
               <span className="grid gap-0.5 p-1.5 pt-0">
@@ -50,8 +55,9 @@ export const BlockShowcase = forwardRef<HTMLElement, BlockShowcaseProps>(functio
                 {p.summary != null && <span className="oc-product-card__summary">{p.summary}</span>}
                 {p.more != null && <span className="oc-product-card__more">{p.more}</span>}
               </span>
-            </a>
-          ))}
+            </Card>
+            );
+          })}
         </div>
       </div>
     </section>

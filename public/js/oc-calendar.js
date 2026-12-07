@@ -8,6 +8,8 @@
 // data-template ("{start} – {end} ({days} days)", "{date}"); dates are written with Intl in the language of the page. An
 // input[data-oc-calendar-value] in the root gets the ISO date (or "start/end") for a form.
 // Event on the root: oc-calendar-change { mode, date } or { mode, start, end }.
+// 0.18.1: isIsoDate / isIsoMonth / safeLocale / dateFormat for the React and Vue calendars; a bad page lang falls back
+// to English.
 
 const DAY = "button.oc-calendar-day[data-date]";
 
@@ -15,6 +17,45 @@ const DAY = "button.oc-calendar-day[data-date]";
 const toDate = (iso) => new Date(`${iso}T12:00:00`);
 /** A Date -> "2026-10-20". */
 const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+/** 0.18.1: true for a real "2026-10-20" (no "abc", no "2026-13-45", no "2026-02-30", no array). */
+export function isIsoDate(v) {
+  if (typeof v !== "string") return false;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  if (!m) return false;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  const last = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+  return last != null && d >= 1 && d <= last;
+}
+
+/** 0.18.1: true for a real "2026-10" (month 01 to 12). */
+export function isIsoMonth(v) {
+  return typeof v === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(v);
+}
+
+/** 0.18.1: a locale Intl can use. undefined / null stays undefined (the default language); "nl_BE" becomes "nl-BE";
+ *  anything Intl does not accept ("", "de@calendar=hebrew", "../../x", "C", a very long string) becomes "en". */
+export function safeLocale(v) {
+  if (v == null) return undefined;
+  if (typeof v !== "string") return "en";
+  const tag = v.trim().replace(/_/g, "-");
+  if (!tag || tag.length > 35) return "en";
+  try {
+    return Intl.getCanonicalLocales(tag)[0] ?? "en";
+  } catch {
+    return "en";
+  }
+}
+
+/** 0.18.1: an Intl.DateTimeFormat that never throws (a bad locale falls back to English). */
+export function dateFormat(locale, options) {
+  try {
+    return new Intl.DateTimeFormat(safeLocale(locale), options);
+  } catch {
+    return new Intl.DateTimeFormat("en", options);
+  }
+}
 
 /** The date `days` after (or before) an ISO date. */
 export function shiftDate(iso, days) {
@@ -81,7 +122,8 @@ export function bindCalendar(root) {
     long: { day: "numeric", month: "long", year: "numeric" },
     full: { weekday: "long", day: "numeric", month: "long", year: "numeric" },
   };
-  const fmtFor = (el) => new Intl.DateTimeFormat(lang, FORMATS[el?.dataset.format] ?? FORMATS.short);
+  // 0.18.1: a lang Intl cannot use ("xx_", "de@calendar=hebrew") falls back to English instead of breaking the calendar
+  const fmtFor = (el) => dateFormat(lang, FORMATS[el?.dataset.format] ?? FORMATS.short);
 
   // Start from what the markup already shows.
   const marked = days().filter((b) => b.getAttribute("aria-selected") === "true" || RANGE.some((c) => b.classList.contains(c)));

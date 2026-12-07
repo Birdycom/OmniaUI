@@ -1,6 +1,9 @@
+// File: packages/react/src/components/Navmenu.tsx
+// 0.18.1: NavmenuLink writes its href through safeHref like Href::safe in Blade; without a safe href it is a span (or a
+// button with an onClick), never href="#" or an <a> without href (sixth round).
 import { forwardRef, useId } from "react";
-import type { AnchorHTMLAttributes, HTMLAttributes, LiHTMLAttributes, ReactNode } from "react";
-import { attrs, cx } from "../utils";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, LiHTMLAttributes, ReactNode, Ref } from "react";
+import { attrs, cx, safeHref } from "../utils";
 
 export interface NavmenuProps extends HTMLAttributes<HTMLUListElement> {
   /** `aria-label` of the wrapping <nav>. */
@@ -33,12 +36,23 @@ export interface NavmenuLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement
   current?: boolean;
 }
 
-/** `<a class="oc-navmenu-link">` */
+const LINK_ONLY = new Set(["target", "rel", "download", "hrefLang", "ping", "referrerPolicy", "type", "media"]);
+
+/** `<a class="oc-navmenu-link">`; without a safe href a span (or a button with an onClick). */
 export const NavmenuLink = forwardRef<HTMLAnchorElement, NavmenuLinkProps>(function NavmenuLink(
-  { current, className, ...rest },
+  { current, className, href, ...rest },
   ref,
 ) {
-  return <a ref={ref} className={cx("oc-navmenu-link", className)} aria-current={current ? "page" : undefined} {...rest} />;
+  // 0.18.1: like the Blade navmenu, a missing or unsafe href (javascript:, vbscript:, data:) gives a span, or a button
+  // when there is an onClick; never "#".
+  const link = safeHref(href);
+  const shared = { className: cx("oc-navmenu-link", className), "aria-current": current ? ("page" as const) : undefined };
+  if (link != null) return <a ref={ref} {...shared} href={link} {...rest} />;
+  // Link-only attributes (target, rel, download …) have no meaning on a span or button.
+  const plain: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(rest)) if (!LINK_ONLY.has(k)) plain[k] = v;
+  if (plain.onClick) return <button ref={ref as unknown as Ref<HTMLButtonElement>} type="button" {...shared} {...(plain as unknown as ButtonHTMLAttributes<HTMLButtonElement>)} />;
+  return <span ref={ref as unknown as Ref<HTMLSpanElement>} {...shared} {...(plain as HTMLAttributes<HTMLSpanElement>)} />;
 });
 
 export interface NavmenuDropdownProps extends HTMLAttributes<HTMLDivElement> {

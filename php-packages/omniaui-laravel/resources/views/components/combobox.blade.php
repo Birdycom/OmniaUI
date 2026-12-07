@@ -14,7 +14,8 @@
      a light background), size ("full" default | "header": 36px high, 6.5rem to 14rem wide; portal is on unless
      :portal="false"), icon-only (with size="header": a square 36x36 button that shows trigger-label, else the icon / image
      / emoji of the chosen option, else a dots icon), trigger-label (short code: "NL"), trigger-aria-label (aria-label of the
-     field; default: label). --}}
+     field; default: label).
+     0.18.1: manage-href goes through Href::safe (no javascript:, vbscript: or data:); without a safe href there is no footer. --}}
 @props([
     'options' => [], 'value' => null, 'name' => null, 'label' => 'Choose', 'placeholder' => null, 'icon' => null, 'empty' => 'No results', 'id' => null,
     'valueType' => 'string', 'search' => null, 'searchUrl' => null, 'searchDelay' => null, 'loadingText' => null, 'selected' => null,
@@ -32,7 +33,8 @@
 @php($portal = $portal ?? $header)
 @php($withIcons = $iconOnly || $icon || $items->contains($hasVisual) || ($selectedItem && $hasVisual($selectedItem)))
 @php($ledger = $variant === 'ledger')
-@php($footer = filled($manageHref))
+@php($manageHref = \Omniacss\Laravel\Href::safe($manageHref))
+@php($footer = $manageHref !== null)
 <div {{ $attributes->class(['oc-combobox', 'oc-combobox--ledger' => $ledger, 'oc-combobox--ghost' => $triggerVariant === 'ghost', 'oc-combobox--header' => $header, 'oc-combobox--icon-only' => $iconOnly])->merge(array_filter([
     'data-oc-search' => $search ?: null,
     'data-oc-search-url' => $searchUrl ?: null,

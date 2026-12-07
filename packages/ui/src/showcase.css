@@ -53,10 +53,13 @@
 /* Gradient button: a calm shift inside one color family (from the accent to a slightly deeper tone of it), in the
    normal button shape. No glow underneath and no lift on hover. Colors: --oc-accent-from / --oc-accent-to of the nearest
    .oc-accent--* scope (the brand colors by default). The text color follows the fill; --oc-btn-gradient-ink sets it
-   by hand. Add .oc-btn--pill for round ends. */
+   by hand. Add .oc-btn--pill for round ends.
+   0.18.1: both ends of the fill are capped at a lightness of 0.5 (oklch), so white text keeps at least 4.5:1 on any accent
+   and in dark mode too (a light brand color gave 2.3:1, the glow call to action 3.7:1). A dark accent stays as it is.
+   --oc-btn-gradient-from / --oc-btn-gradient-to set the ends by hand (then --oc-btn-gradient-ink is yours to check). */
 .oc-btn--gradient {
-  --oc-btn-gradient-from: var(--oc-accent-from);
-  --oc-btn-gradient-to: color-mix(in oklch, var(--oc-accent-from) 72%, var(--oc-accent-to));
+  --oc-btn-gradient-from: oklch(from var(--oc-accent-from) min(l, 0.5) c h);
+  --oc-btn-gradient-to: oklch(from color-mix(in oklch, var(--oc-accent-from) 72%, var(--oc-accent-to)) min(l, 0.5) c h);
   border-color: transparent;
   /* border-box: the gradient also runs under the transparent 1px border of .oc-btn; from the padding box it would
      repeat in that border and show a thin stripe of the other end's color on both sides. */
@@ -270,7 +273,14 @@
 @keyframes oc-float { 50% { translate: 0 -12px; } }
 
 /* Product / feature card with a soft hover lift and an accent border (no glow) */
-.oc-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--oc-card-min, 17rem)), 1fr)); gap: var(--oc-card-gap, 1.25rem); }
+/* 0.18.1: running text in cards, steps and the footer wraps "pretty": no single word alone on the last line. One shared
+   rule (no specificity, so a text-wrap of your own still wins); headings keep their balance. */
+:where(.oc-product-card__summary, .oc-feature-card__text, .oc-link-card__text, .oc-steps p, .oc-site-footer__about p,
+  .oc-card-description, .oc-card-content p, .oc-tint-card__text, .oc-media-card__text, .oc-shot > figcaption) { text-wrap: pretty; }
+
+/* 0.18.1: grid-auto-rows 1fr, so every card in the grid is equally high, also across rows (the tallest card sets the row;
+   no fixed height). --subgrid and --bands size their own rows (the parts of a card share rows) and keep auto rows. */
+.oc-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--oc-card-min, 17rem)), 1fr)); grid-auto-rows: 1fr; gap: var(--oc-card-gap, 1.25rem); }
 /* Wide cards (projects, case studies): from 32rem, three in a row on a wide screen. */
 .oc-card-grid--wide { --oc-card-min: 32rem; --oc-card-gap: 1.5rem; }
 /* --fit: the cards stretch over the full width when there are fewer than fit in a row (auto-fit instead of auto-fill). */
@@ -674,12 +684,16 @@
 .oc-site-footer__list { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 0; list-style: none; font-style: normal; }
 .oc-site-footer a { color: inherit; text-decoration: none; }
 .oc-site-footer a:hover { color: var(--oc-foreground); }
-.oc-site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-block-start: 3rem; padding-block: 1.5rem; border-block-start: 1px solid var(--oc-border); color: var(--oc-footer-bottom-color, inherit); font-size: 0.85rem; }
+.oc-site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-block-start: 3rem; padding-block: 1.5rem; border-block-start: 1px solid var(--oc-border); color: var(--oc-footer-bottom-color, var(--oc-footer-bottom-ink)); font-size: 0.85rem; }
+/* 0.18.1: the small print of the bottom bar (text, legal links, build number) sits on the footer gradient; muted text alone
+   fell under 4.5:1 there (3.9-4.0:1). A step towards the foreground, as --oc-on-muted-foreground does on muted surfaces,
+   in light and dark mode; set on the footer, so a local theme counts. --oc-footer-bottom-color still sets it by hand. */
+.oc-site-footer { --oc-footer-bottom-ink: color-mix(in oklab, var(--oc-muted-foreground) 60%, var(--oc-foreground)); }
 /* A second title further down in a column (e.g. "Tools" under the projects). */
 .oc-site-footer__subtitle { margin-block-start: 1.75rem; }
 /* Legal links in the bottom bar (Terms · Privacy · Cookies) and the build number after them. */
 .oc-site-footer__legal { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; }
-.oc-site-footer__build { opacity: 0.7; font-variant-numeric: tabular-nums; }
+.oc-site-footer__build { font-variant-numeric: tabular-nums; } /* 0.18.1: no opacity (it took the contrast under 4.5:1) */
 @container (max-width: 66rem) {
   .oc-site-footer__grid { grid-template-columns: repeat(var(--oc-footer-cols-md, 3), minmax(0, 1fr)); }
   .oc-site-footer__about { grid-column: 1 / -1; }

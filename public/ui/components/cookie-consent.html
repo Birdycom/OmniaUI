@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://omniaui.eu/img/og-omniaui.png">
   <meta name="twitter:image:alt" content="OmniaUI: components and blocks that are just HTML">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OmniaUI","item":"https://omniaui.eu/"},{"@type":"ListItem","position":2,"name":"Components","item":"https://omniaui.eu/ui/components"},{"@type":"ListItem","position":3,"name":"Cookie consent","item":"https://omniaui.eu/ui/components/cookie-consent"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Cookie consent","description":"Cookie banner with categories on a manual popover: it never blocks the page, remembers the choice in localStorage and fires an oc-consent event.","url":"https://omniaui.eu/ui/components/cookie-consent","mainEntityOfPage":"https://omniaui.eu/ui/components/cookie-consent","inLanguage":"en","image":"https://omniaui.eu/img/og-omniaui.png","isPartOf":{"@type":"WebSite","name":"OmniaUI","url":"https://omniaui.eu/","inLanguage":"en","publisher":{"@type":"Organization","name":"Birdycom","url":"https://birdycom.be"}},"publisher":{"@type":"Organization","name":"Birdycom","url":"https://birdycom.be"},"about":{"@type":"SoftwareApplication","name":"OmniaUI","applicationCategory":"DeveloperApplication"}}</script>
-  <meta name="generator" content="OmniaUI 0.18.0">
+  <meta name="generator" content="OmniaUI 0.18.1">
   <!-- Favicon: SVG for modern browsers, ICO/PNG as fallback (Safari, Google, /favicon.ico). "icon": "pro" in the
        page meta shows the OmniaUI Pro star instead of the OmniaUI puzzle piece. -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -34,7 +34,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=4b63076f51"><link rel="stylesheet" href="/css/oc-components.css?v=2495a6d7bc"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=58717af17e"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=1a6927be95"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=f8c8844b28"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=703ac3961a">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=4b63076f51"><link rel="stylesheet" href="/css/oc-components.css?v=51e7dbe39c"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=b645a50188"><link rel="stylesheet" href="/css/oc-blocks.css?v=e80aa52367"><link rel="stylesheet" href="/css/oc-blocks-pro.css?v=aa767030d1"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=25cc809374"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=ada032321a"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=a76f68af03">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -57,7 +57,7 @@
     
     <input type="checkbox" id="ocd-nav-toggle" class="ocd-nav-toggle" aria-label="Show the menu">
     <label class="ocd-nav-button oc-tooltip oc-tooltip--bottom" for="ocd-nav-toggle" aria-label="Menu" data-tooltip="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></label>
-    <a class="oc-topbar-brand" href="/">OmniaUI<span class="oc-badge-version ml-1">v0.18.0</span></a>
+    <a class="oc-topbar-brand" href="/">OmniaUI<span class="oc-badge-version ml-1">v0.18.1</span></a>
     <nav class="oc-topbar-nav" aria-label="Main">
       <ul class="oc-navmenu oc-navmenu--site">
         <li><a class="oc-navmenu-link" href="https://omniacss.test/">OmniaCSS</a></li><li><a class="oc-navmenu-link" href="https://omniacss.test/docs/">Docs</a></li><li><a class="oc-navmenu-link" href="/ui/components" aria-current="page">Components</a></li><li><a class="oc-navmenu-link" href="/ui/blocks">Blocks</a></li><li><a class="oc-navmenu-link" href="/ui/starter-kits">Starter kits</a></li><li><a class="oc-navmenu-link" href="/ui/webicons">Webicons</a></li><li><a class="oc-navmenu-link" href="https://omniacss.test/story">Our story</a></li><li><a class="oc-navmenu-link" href="https://omniacss.test/release-notes">Release notes</a></li>
@@ -283,11 +283,25 @@
 6
 7
 8
-9</pre><pre class="code-preview"><code>{<span class="hl-comment">/* manual: only opens from its "Cookie settings" button (leave it out to show the banner until a choice is stored) */</span>}
+9
+10
+11
+12
+13
+14
+15
+16</pre><pre class="code-preview"><code><span class="hl-keyword">const</span> categories = [
+  { name: <span class="hl-string">"necessary"</span>, label: <span class="hl-string">"Necessary"</span>, text: <span class="hl-string">"Session, security and your cookie choice. Always on."</span>, required: <span class="hl-keyword">true</span> },
+  { name: <span class="hl-string">"statistics"</span>, label: <span class="hl-string">"Statistics"</span>, text: <span class="hl-string">"Anonymous visit counts."</span> },
+  { name: <span class="hl-string">"marketing"</span>, label: <span class="hl-string">"Marketing"</span>, text: <span class="hl-string">"Embedded videos and ads that track you."</span> },
+];
+
+{<span class="hl-comment">/* manual: only opens from its "Cookie settings" button (leave it out to show the banner until a choice is stored) */</span>}
 <span class="hl-tag">&lt;CookieConsent</span>
   <span class="hl-attr">manual</span>
   <span class="hl-attr">openLabel</span>=<span class="hl-string">"Open the cookie banner"</span>
-  <span class="hl-attr">policyHref</span>=<span class="hl-string">"/cookie-policy"</span>
+  <span class="hl-attr">categories</span>={categories}
+  <span class="hl-attr">text</span>={<span class="hl-tag">&lt;&gt;</span>Necessary cookies keep the site working. With your permission we also measure visits to improve the site. Read the <span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"/cookie-policy"</span><span class="hl-tag">&gt;</span>cookie policy<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>.<span class="hl-tag">&lt;/&gt;</span>}
   <span class="hl-attr">onConsent</span>={(choice) =&gt; {
     <span class="hl-keyword">if</span> (choice.statistics) <span class="hl-function">loadStatistics</span>();
   }}
@@ -297,15 +311,53 @@
 4
 5
 6
-7</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- manual: only opens from its "Cookie settings" button (leave it out to show the banner until a choice is stored) --&gt;</span>
-<span class="hl-tag">&lt;OcCookieConsent</span>
-  <span class="hl-attr">manual</span>
-  <span class="hl-attr">open-label</span>=<span class="hl-string">"Open the cookie banner"</span>
-  <span class="hl-attr">policy-href</span>=<span class="hl-string">"/cookie-policy"</span>
-  <span class="hl-attr">@consent</span>=<span class="hl-string">"(choice) =&gt; choice.statistics &amp;&amp; loadStatistics()"</span>
-<span class="hl-tag">/&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div><div class="oc-demo__code" data-code="4"><div class="oc-code-block" data-lang="blade"><pre class="oc-code-block__gutter" aria-hidden="true">1
-2</pre><pre class="code-preview"><code><span class="hl-comment">{{-- manual: only opens from its "Cookie settings" button (leave it out to show the banner until a choice is stored) --}}</span>
-<span class="hl-tag">&lt;x-oc::cookie-consent</span> <span class="hl-attr">manual</span> <span class="hl-attr">open-label</span>=<span class="hl-string">"Open the cookie banner"</span> <span class="hl-attr">policy-href</span>=<span class="hl-string">"/cookie-policy"</span> <span class="hl-tag">/&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div><div class="oc-demo__code" data-code="5"><div class="oc-code-block" data-lang="livewire"><pre class="oc-code-block__gutter" aria-hidden="true">1
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20</pre><pre class="code-preview"><code><span class="hl-tag">&lt;script</span> <span class="hl-attr">setup</span> <span class="hl-attr">lang</span>=<span class="hl-string">"ts"</span><span class="hl-tag">&gt;</span>
+<span class="hl-keyword">const</span> categories = [
+  { name: <span class="hl-string">'necessary'</span>, label: <span class="hl-string">'Necessary'</span>, text: <span class="hl-string">'Session, security and your cookie choice. Always on.'</span>, required: <span class="hl-keyword">true</span> },
+  { name: <span class="hl-string">'statistics'</span>, label: <span class="hl-string">'Statistics'</span>, text: <span class="hl-string">'Anonymous visit counts.'</span> },
+  { name: <span class="hl-string">'marketing'</span>, label: <span class="hl-string">'Marketing'</span>, text: <span class="hl-string">'Embedded videos and ads that track you.'</span> },
+]
+<span class="hl-keyword">const</span> loadStatistics = () =&gt; { <span class="hl-comment">/* your own loader */</span> }
+<span class="hl-tag">&lt;/script</span><span class="hl-tag">&gt;</span>
+
+<span class="hl-tag">&lt;template</span><span class="hl-tag">&gt;</span>
+  <span class="hl-comment">&lt;!-- manual: only opens from its "Cookie settings" button (leave it out to show the banner until a choice is stored) --&gt;</span>
+  <span class="hl-tag">&lt;OcCookieConsent</span>
+    <span class="hl-attr">manual</span>
+    <span class="hl-attr">open-label</span>=<span class="hl-string">"Open the cookie banner"</span>
+    <span class="hl-attr">:categories</span>=<span class="hl-string">"categories"</span>
+    <span class="hl-attr">@consent</span>=<span class="hl-string">"(choice) =&gt; choice.statistics &amp;&amp; loadStatistics()"</span>
+  <span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;template</span> <span class="hl-attr">#text</span><span class="hl-tag">&gt;</span>Necessary cookies keep the site working. With your permission we also measure visits to improve the site. Read the <span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"/cookie-policy"</span><span class="hl-tag">&gt;</span>cookie policy<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>.<span class="hl-tag">&lt;/template</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/OcCookieConsent</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/template</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div><div class="oc-demo__code" data-code="4"><div class="oc-code-block" data-lang="blade"><pre class="oc-code-block__gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</pre><pre class="code-preview"><code><span class="hl-comment">{{-- manual: only opens from its "Cookie settings" button (leave it out to show the banner until a choice is stored) --}}</span>
+<span class="hl-tag">&lt;x-oc::cookie-consent</span> <span class="hl-attr">manual</span> <span class="hl-attr">open-label</span>=<span class="hl-string">"Open the cookie banner"</span> <span class="hl-attr">:categories</span>=<span class="hl-string">"[
+    ['name' =&gt; 'necessary', 'label' =&gt; 'Necessary', 'text' =&gt; 'Session, security and your cookie choice. Always on.', 'required' =&gt; true],
+    ['name' =&gt; 'statistics', 'label' =&gt; 'Statistics', 'text' =&gt; 'Anonymous visit counts.'],
+    ['name' =&gt; 'marketing', 'label' =&gt; 'Marketing', 'text' =&gt; 'Embedded videos and ads that track you.'],
+]"</span><span class="hl-tag">&gt;</span>
+    Necessary cookies keep the site working. With your permission we also measure visits to improve the site. Read the <span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"/cookie-policy"</span><span class="hl-tag">&gt;</span>cookie policy<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>.
+<span class="hl-tag">&lt;/x-oc::cookie-consent</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div><div class="oc-demo__code" data-code="5"><div class="oc-code-block" data-lang="livewire"><pre class="oc-code-block__gutter" aria-hidden="true">1
 2
 3
 4
@@ -334,7 +386,16 @@
 27
 28
 29
-30</pre><pre class="code-preview"><code><span class="hl-keyword">&lt;?php</span>
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39</pre><pre class="code-preview"><code><span class="hl-keyword">&lt;?php</span>
 
 <span class="hl-keyword">namespace</span> App\Livewire;
 
@@ -344,6 +405,13 @@
 {
     <span class="hl-comment">/** @var array&lt;string, bool|string&gt; */</span>
     <span class="hl-keyword">public</span> <span class="hl-keyword">array</span> <span class="hl-variable">$choice</span> = [];
+
+    <span class="hl-comment">/** The switches under "Customize"; the name is the key in the stored choice. */</span>
+    <span class="hl-keyword">public</span> <span class="hl-keyword">array</span> <span class="hl-variable">$categories</span> = [
+        [<span class="hl-string">'name'</span> =&gt; <span class="hl-string">'necessary'</span>, <span class="hl-string">'label'</span> =&gt; <span class="hl-string">'Necessary'</span>, <span class="hl-string">'text'</span> =&gt; <span class="hl-string">'Session, security and your cookie choice. Always on.'</span>, <span class="hl-string">'required'</span> =&gt; <span class="hl-keyword">true</span>],
+        [<span class="hl-string">'name'</span> =&gt; <span class="hl-string">'statistics'</span>, <span class="hl-string">'label'</span> =&gt; <span class="hl-string">'Statistics'</span>, <span class="hl-string">'text'</span> =&gt; <span class="hl-string">'Anonymous visit counts.'</span>],
+        [<span class="hl-string">'name'</span> =&gt; <span class="hl-string">'marketing'</span>, <span class="hl-string">'label'</span> =&gt; <span class="hl-string">'Marketing'</span>, <span class="hl-string">'text'</span> =&gt; <span class="hl-string">'Embedded videos and ads that track you.'</span>],
+    ];
 
     <span class="hl-comment">/** The banner stores the choice in the browser and fires "oc-consent"; keep a copy on the server. */</span>
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">store</span>(<span class="hl-keyword">array</span> <span class="hl-variable">$choice</span>): <span class="hl-keyword">void</span>
@@ -361,7 +429,9 @@
 <span class="hl-comment">{{-- resources/views/livewire/cookie-choice.blade.php --}}</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-prop">x-data</span> <span class="hl-prop">x-on:oc-consent.document</span>=<span class="hl-string">"$wire.store($event.detail)"</span><span class="hl-tag">&gt;</span>
     <span class="hl-tag">&lt;div</span> <span class="hl-prop">wire:ignore</span><span class="hl-tag">&gt;</span>
-        <span class="hl-tag">&lt;x-oc::cookie-consent</span> <span class="hl-attr">manual</span> <span class="hl-attr">open-label</span>=<span class="hl-string">"Open the cookie banner"</span> <span class="hl-attr">policy-href</span>=<span class="hl-string">"/cookie-policy"</span> <span class="hl-tag">/&gt;</span>
+        <span class="hl-tag">&lt;x-oc::cookie-consent</span> <span class="hl-attr">manual</span> <span class="hl-attr">open-label</span>=<span class="hl-string">"Open the cookie banner"</span> <span class="hl-attr">:categories</span>=<span class="hl-string">"$categories"</span><span class="hl-tag">&gt;</span>
+            Necessary cookies keep the site working. With your permission we also measure visits to improve the site. Read the <span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"/cookie-policy"</span><span class="hl-tag">&gt;</span>cookie policy<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>.
+        <span class="hl-tag">&lt;/x-oc::cookie-consent</span><span class="hl-tag">&gt;</span>
     <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
         </div>
@@ -451,7 +521,7 @@ import { OcCookieConsent } from "@birdycom/omniaui-vue";
 
   
   <footer class="oc-footerbar oc-footerbar--split oc-footerbar--fixed ocd-footer">
-    <span class="ocd-footer-copy">© <span class="ocd-footer-years">2022–</span>2026 Birdycom · <span class="ocd-footer-name">OmniaUI </span>v0.18.0<span class="ocd-footer-tag"> — CSS-first components and blocks on OmniaCSS</span></span>
+    <span class="ocd-footer-copy">© <span class="ocd-footer-years">2022–</span>2026 Birdycom · <span class="ocd-footer-name">OmniaUI </span>v0.18.1<span class="ocd-footer-tag"> — CSS-first components and blocks on OmniaCSS</span></span>
     <ul class="oc-footerbar-links" aria-label="Site links">
       <li><a href="https://omniacss.test/docs/">OmniaCSS docs</a></li><li><a href="/ui/components">OmniaUI components</a></li><li><a href="https://omniacss.test/release-notes">Release notes</a></li><li><a href="https://github.com/Birdycom/OmniaUI">GitHub</a></li><li><a href="/legal/terms#license">License</a></li><li><a href="https://birdycom.be/en/terms/omniaui-pro">Terms</a></li><li><a href="https://birdycom.be/en/privacy">Privacy</a></li><li><a href="https://birdycom.be/en/cookies">Cookies</a></li><li><a href="https://birdycom.be/en">birdycom.be</a></li>
     </ul>

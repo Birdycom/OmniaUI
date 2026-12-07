@@ -1,4 +1,5 @@
 <!-- File: packages/vue/src/components/OcMessage.vue | Map: types + icons -> props -> article (avatar, bubble: sender, quote, text, attachments, meta; actions) -->
+<!-- 0.18.1: the quote href goes through safeHref like Href::safe in Blade; a quote without a safe href is a <span> with the same class. -->
 <script lang="ts">
 import type { AttachmentFile } from './OcAttachment.vue'
 
@@ -35,6 +36,7 @@ export const MESSAGE_ICONS: Record<string, string> = {
 </script>
 
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Chat bubble (same markup as snippets/message.html): incoming / outgoing, sender, avatar, time, read receipt, reply quote,
  * attachments and hover actions. Slot default = extra text content. Emits: action(name).
@@ -66,7 +68,7 @@ const file = (a: MessageAttachment) => strip(a) as AttachmentFile
     <span class="oc-avatar oc-message__avatar">{{ avatar }}</span>
     <div class="oc-message__bubble">
       <p v-if="sender && !continued" class="oc-message__sender">{{ sender }}</p>
-      <a v-if="quote" class="oc-message__quote" :href="quote.href"><strong>{{ quote.sender }}</strong><span>{{ quote.text }}</span></a>
+      <component :is="safeHref(quote.href) ? 'a' : 'span'" v-if="quote" class="oc-message__quote" :href="safeHref(quote.href)"><strong>{{ quote.sender }}</strong><span>{{ quote.text }}</span></component>
       <div v-if="html" class="oc-message__text" v-html="html"></div>
       <div v-else-if="text || $slots.default" class="oc-message__text"><p v-if="text">{{ text }}</p><slot /></div>
       <div v-if="attachments?.length" class="oc-message__attachments">

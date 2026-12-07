@@ -20,18 +20,32 @@
        password?"), email-placeholder, photo (image URL: .oc-block-authsplit-brand--photo with --oc-authsplit-photo),
        logo-href (default /), form (array of extra attributes on the form, e.g. ['wire:submit' => 'login'] for Livewire; it can
        also override action / method), heading-level (1 default; 2 renders the title as an h2 with the same look).
+     0.18.1: logo-href, forgot-href, photo and the form action go through Href::safe (no javascript:, vbscript: or data:);
+       without a safe logo-href the logo is a <span> with the same class, an unsafe action is left out, quotes and brackets in
+       the photo URL are percent-encoded so it stays inside url('…').
+     0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
+       attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
 --}}
 @props(['action' => '#', 'method' => 'post', 'logo' => null, 'quote' => null, 'quoteAuthor' => null, 'title' => null, 'subtitle' => null, 'fields' => null, 'photo' => null, 'logoHref' => '/', 'form' => null, 'headingLevel' => 1, 'submitLabel' => 'Sign in', 'rememberLabel' => 'Remember me', 'forgotHref' => null, 'forgotLabel' => 'Forgot password?', 'emailPlaceholder' => null])
 @php
     $ocFilled = fn ($v) => isset($v) && ! is_array($v) && trim((string) $v) !== '';
-    $ocAuthSplitForm = (new \Illuminate\View\ComponentAttributeBag(is_array($form) ? $form : []))
+    $ocAuthSplitForm = \Omniacss\Laravel\Attrs::bag($form)
         ->merge(['class' => 'oc-block-authsplit-card', 'action' => $action, 'method' => $method]);
+    $ocAuthSplitForm = $ocAuthSplitForm->has('action') && \Omniacss\Laravel\Href::safe($ocAuthSplitForm->get('action')) === null ? $ocAuthSplitForm->except('action') : $ocAuthSplitForm;
+    $ocLogoHref = \Omniacss\Laravel\Href::safe($logoHref);
+    $ocForgotHref = \Omniacss\Laravel\Href::safe($forgotHref);
+    $ocPhoto = \Omniacss\Laravel\Href::safe($photo);
+    $ocPhoto = $ocPhoto === null ? null : strtr($ocPhoto, ["'" => '%27', '"' => '%22', '(' => '%28', ')' => '%29', '\\' => '%5C',"\n" => '', "\r" => '']);
     $ocHeading = (int) $headingLevel === 2 ? 'h2' : 'h1';
 @endphp
 <div {{ $attributes->merge(['class' => 'oc-block-authsplit']) }}>
-  <aside class="oc-block-authsplit-brand{{ $photo ? ' oc-block-authsplit-brand--photo' : '' }}"@if ($photo) style="--oc-authsplit-photo: url('{{ $photo }}')"@endif>
+  <aside class="oc-block-authsplit-brand{{ $ocPhoto ? ' oc-block-authsplit-brand--photo' : '' }}"@if ($ocPhoto) style="--oc-authsplit-photo: url('{{ $ocPhoto }}')"@endif>
     @if ($ocFilled($logo))
-    <a class="oc-block-authsplit-logo" href="{{ $logoHref }}">{{ $logo }}</a>
+    @if ($ocLogoHref !== null)
+    <a class="oc-block-authsplit-logo" href="{{ $ocLogoHref }}">{{ $logo }}</a>
+    @else
+    <span class="oc-block-authsplit-logo">{{ $logo }}</span>
+    @endif
     @endif
     @if ($ocFilled($quote))
     <blockquote class="oc-block-authsplit-quote">
@@ -67,8 +81,8 @@
         </div>
         <div class="oc-block-authsplit-row">
           <label><input class="oc-checkbox" type="checkbox" name="remember"> {{ $rememberLabel }}</label>
-          @if ($forgotHref)
-          <a class="oc-link" href="{{ $forgotHref }}">{{ $forgotLabel }}</a>
+          @if ($ocForgotHref !== null)
+          <a class="oc-link" href="{{ $ocForgotHref }}">{{ $forgotLabel }}</a>
           @endif
         </div>
         <button class="oc-btn w-full" type="submit">{{ $submitLabel }}</button>

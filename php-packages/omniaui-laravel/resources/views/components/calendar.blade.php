@@ -11,7 +11,16 @@
 @props(['month' => null, 'value' => null, 'start' => null, 'end' => null, 'mode' => 'single', 'min' => null, 'max' => null, 'today' => null, 'name' => null, 'nav' => true, 'locale' => null, 'prevMonth' => null, 'nextMonth' => null])
 @php
     $ocYm = fn ($v) => is_string($v) && preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $v) === 1;
-    $today = $today ?? now()->format('Y-m-d');
+    // 0.18.1: today, value, start, end, min and max only count as a real "Y-m-d" date; anything else (an array, "abc",
+    // "2026-13-45") is no date, so the calendar never fails on it (today falls back to the current day)
+    $ocYmd = fn ($v) => is_string($v) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $v, $m) === 1 && checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
+    $today = $ocYmd($today) ? $today : now()->format('Y-m-d');
+    $value = $ocYmd($value) ? $value : null;
+    $start = $ocYmd($start) ? $start : null;
+    $end = $ocYmd($end) ? $end : null;
+    $min = $ocYmd($min) ? $min : null;
+    $max = $ocYmd($max) ? $max : null;
+    $name = is_scalar($name) && (string) $name !== '' ? (string) $name : null;
     if (! $ocYm($month)) {
         $ocQuery = request()->query('month');
         $month = $ocYm($ocQuery) ? $ocQuery : substr((string) ($mode === 'range' ? ($start ?? $today) : ($value ?? $today)), 0, 7);
@@ -20,9 +29,17 @@
         $month = substr($today, 0, 7);
     }
     $first = \Carbon\CarbonImmutable::createFromFormat('Y-m-d', $month.'-01')->setTime(12, 0);
+    // 0.18.1: a locale Carbon cannot use ("xx", "de@calendar=hebrew", "../../x", a very long string, "C", an array) falls back
+    // to English instead of failing
     $locale = $locale ?? app()->getLocale();
+    $locale = is_string($locale) && preg_match('/^[A-Za-z]{2,8}([_-][A-Za-z0-9]{1,8}){0,3}$/', $locale) === 1 ? $locale : 'en';
     $gridStart = $first->subDays(($first->dayOfWeekIso + 6) % 7);
-    $title = $first->locale($locale)->isoFormat('MMMM YYYY');
+    try {
+        $title = $first->locale($locale)->isoFormat('MMMM YYYY');
+    } catch (\Throwable) {
+        $locale = 'en';
+        $title = $first->locale($locale)->isoFormat('MMMM YYYY');
+    }
     $sel = $mode === 'range' ? $start : $value;
     $state = function (string $iso) use ($mode, $value, $start, $end) {
         if ($mode !== 'range') return [$iso === $value, []];

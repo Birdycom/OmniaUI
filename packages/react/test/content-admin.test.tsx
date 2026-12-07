@@ -6,8 +6,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { BusyOverlay, CookieConsent, DocViewer, Sidebar } from "../src";
 
 describe("DocViewer", () => {
-  it("renders the demo cards with dialogs wired by command / commandfor", () => {
-    const { container } = render(<DocViewer idPrefix="dv" className="mt-2" />);
+  // 0.18.1: no demo documents by default; the cards are passed in.
+  const DOCS = [
+    { label: "Brochure 2026", meta: "PDF · 2.4 MB", alt: "First page of Brochure 2026", art: 2, download: "#brochure.pdf" },
+    { label: "Site visit", meta: "1:42", type: "video" as const, alt: "Video still: site visit", art: 5 },
+  ];
+
+  it("renders the cards with dialogs wired by command / commandfor", () => {
+    const { container } = render(<DocViewer idPrefix="dv" className="mt-2" items={DOCS} />);
     expect(container.querySelector(".oc-doc-viewer-grid")).toHaveClass("mt-2");
     const expand = container.querySelector(".oc-doc-viewer__expand")!;
     expect(expand).toHaveAttribute("command", "show-modal");
@@ -34,7 +40,12 @@ describe("CookieConsent", () => {
 
   it("renders the popover with categories and stores the choice", () => {
     const onConsent = vi.fn();
-    const { container, getByText } = render(<CookieConsent bar onConsent={onConsent} />);
+    const categories = [
+      { name: "necessary", label: "Necessary", required: true },
+      { name: "statistics", label: "Statistics" },
+      { name: "marketing", label: "Marketing" },
+    ];
+    const { container, getByText } = render(<CookieConsent bar categories={categories} onConsent={onConsent} />);
     const box = container.querySelector("aside")!;
     expect(box).toHaveClass("oc-cookie-consent", "oc-cookie-consent--bar");
     expect(box).toHaveAttribute("popover", "manual");

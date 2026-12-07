@@ -27,8 +27,14 @@ describe('OcAttachment', () => {
     expect(up.emitted('remove')).toHaveLength(1)
   })
 
-  it('OcAttachmentList renders the demo files in list items', () => {
-    const w = mount(OcAttachmentList, { props: { stack: true } })
+  it('OcAttachmentList renders the files in list items (0.18.1: passed in, no demo files)', () => {
+    const items = [
+      { name: 'Quote 1.pdf', size: '1.2 MB', href: '#quote.pdf' },
+      { name: 'Measurements.xlsx', size: '86 KB', href: '#measurements.xlsx' },
+      { name: 'Contract.docx', size: '240 KB', href: '#contract.docx' },
+      { name: 'Plans.zip', size: '14.8 MB', href: '#plans.zip' },
+    ]
+    const w = mount(OcAttachmentList, { props: { stack: true, items } })
     expect(w.classes()).toEqual(['oc-attachment-list', 'oc-attachment-list--stack'])
     expect(w.findAll('li > a.oc-attachment')).toHaveLength(4)
   })
@@ -102,8 +108,8 @@ describe('OcMessageThread', () => {
 })
 
 describe('OcProse and OcChartLine', () => {
-  it('OcProse renders the demo and size modifiers', () => {
-    const w = mount(OcProse, { props: { size: 'lg' } })
+  it('OcProse renders its text and size modifiers (0.18.1: no demo article)', () => {
+    const w = mount(OcProse, { props: { size: 'lg' }, slots: { default: '<p class="oc-prose-lead">Intro</p>' } })
     expect(w.classes()).toEqual(['oc-prose', 'oc-prose--lg'])
     expect(w.find('.oc-prose-lead').exists()).toBe(true)
     expect(mount(OcProse, { props: { as: 'div', full: true }, slots: { default: '<p>Own</p>' } }).html()).toBe('<div class="oc-prose oc-prose--full">\n  <p>Own</p>\n</div>')

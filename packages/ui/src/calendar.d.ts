@@ -15,3 +15,11 @@ export function initCalendar(scope?: ParentNode): Array<() => void>;
 export function monthGrid(month: string, weekStart?: 0 | 1): Array<Array<{ iso: string; day: number; outside: boolean }>>;
 /** "2026-10" plus or minus some months. */
 export function shiftMonth(month: string, by: number): string;
+/** 0.18.1: true for a real "2026-10-20". */
+export function isIsoDate(v: unknown): v is string;
+/** 0.18.1: true for a real "2026-10". */
+export function isIsoMonth(v: unknown): v is string;
+/** 0.18.1: a locale Intl accepts ("nl_BE" -> "nl-BE"); undefined stays undefined, anything bad becomes "en". */
+export function safeLocale(v: unknown): string | undefined;
+/** 0.18.1: an Intl.DateTimeFormat that never throws (a bad locale falls back to English). */
+export function dateFormat(locale: unknown, options?: Intl.DateTimeFormatOptions): Intl.DateTimeFormat;

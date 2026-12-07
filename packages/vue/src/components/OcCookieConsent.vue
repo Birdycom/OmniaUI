@@ -5,8 +5,10 @@
  * when no choice is stored, saves { necessary, <categories>, date } in localStorage and fires "oc-consent" on document.
  * Emits: consent (the choice, also on load when one is stored). Slot: text (replaces the paragraph content).
  * Classes: .oc-cookie-consent(--bar) __title __text __prefs __category __category-name __category-text __actions
+ * 0.18.1: policyHref goes through safeHref; a javascript:, vbscript: or data: href counts as none (no paragraph).
  */
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { safeHref } from '../href'
 
 export interface CookieCategory {
   name: string
@@ -18,13 +20,21 @@ export type ConsentChoice = { necessary: boolean; date: string } & Record<string
 
 const props = withDefaults(
   defineProps<{
+    /**
+     * 0.18.1: no demo categories. Without them there is no "Customize" panel and one button (okLabel, stores only the
+     * necessary cookies) instead of "Only necessary" / "Save choice" / "Accept all".
+     */
     categories?: CookieCategory[]
     title?: string
+    /** Policy link, shown as its own paragraph (policyLabel) when the text slot is empty. */
     policyHref?: string
+    policyLabel?: string
     customizeLabel?: string
     necessaryLabel?: string
     selectedLabel?: string
     allLabel?: string
+    /** 0.18.1: text of the single button without categories (default "OK"). */
+    okLabel?: string
     /** Text of the "Cookie settings" button; empty string hides it. */
     openLabel?: string
     bar?: boolean
@@ -33,17 +43,14 @@ const props = withDefaults(
     id?: string
   }>(),
   {
-    categories: () => [
-      { name: 'necessary', label: 'Necessary', text: 'Session, security and your cookie choice. Always on.', required: true },
-      { name: 'statistics', label: 'Statistics', text: 'Anonymous visit counts.' },
-      { name: 'marketing', label: 'Marketing', text: 'Embedded videos and ads that track you.' },
-    ],
+    categories: () => [],
     title: 'We use cookies',
-    policyHref: '#cookie-policy',
+    policyLabel: 'Read the cookie policy',
     customizeLabel: 'Customize',
     necessaryLabel: 'Only necessary',
     selectedLabel: 'Save choice',
     allLabel: 'Accept all',
+    okLabel: 'OK',
     openLabel: 'Cookie settings',
     storageKey: 'oc-consent',
     id: 'oc-cookie-consent',
@@ -99,10 +106,9 @@ onBeforeUnmount(() => document.removeEventListener('click', reopen))
     @click="choose"
   >
     <h2 :id="`${id}-title`" class="oc-cookie-consent__title"><span aria-hidden="true">&#127850;</span> {{ title }}</h2>
-    <p class="oc-cookie-consent__text">
-      <slot name="text">Necessary cookies keep the site working. With your permission we also measure visits to improve the site. Read the <a :href="policyHref">cookie policy</a>.</slot>
-    </p>
-    <details class="oc-cookie-consent__prefs">
+    <p v-if="$slots.text" class="oc-cookie-consent__text"><slot name="text" /></p>
+    <p v-else-if="safeHref(policyHref)" class="oc-cookie-consent__text"><a :href="safeHref(policyHref)">{{ policyLabel }}</a></p>
+    <details v-if="categories.length" class="oc-cookie-consent__prefs">
       <summary>{{ customizeLabel }}</summary>
       <div v-for="c in categories" :key="c.name" class="oc-cookie-consent__category">
         <span class="oc-cookie-consent__category-name">{{ c.label }}</span>
@@ -111,9 +117,12 @@ onBeforeUnmount(() => document.removeEventListener('click', reopen))
       </div>
     </details>
     <div class="oc-cookie-consent__actions">
-      <button type="button" class="oc-btn oc-btn--outline" data-oc-consent="necessary">{{ necessaryLabel }}</button>
-      <button type="button" class="oc-btn oc-btn--secondary" data-oc-consent="selected">{{ selectedLabel }}</button>
-      <button type="button" class="oc-btn" data-oc-consent="all">{{ allLabel }}</button>
+      <template v-if="categories.length">
+        <button type="button" class="oc-btn oc-btn--outline" data-oc-consent="necessary">{{ necessaryLabel }}</button>
+        <button type="button" class="oc-btn oc-btn--secondary" data-oc-consent="selected">{{ selectedLabel }}</button>
+        <button type="button" class="oc-btn" data-oc-consent="all">{{ allLabel }}</button>
+      </template>
+      <button v-else type="button" class="oc-btn" data-oc-consent="necessary">{{ okLabel }}</button>
     </div>
   </aside>
 </template>

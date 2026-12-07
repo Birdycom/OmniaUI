@@ -2,7 +2,10 @@
      Strings get an automatic "n/total" meta text.
      Click hook: action (Livewire method; a done or active step gets wire:click="{action}({n})" with its 1-based number), or per step
      'attributes' (extra attributes for its button, e.g. ['wire:click' => "goTo('address')"] or ['onclick' => '...']).
-     0.18.0: per step 'enabled' (true/false) overrides which steps can be clicked (default: done and active ones). --}}
+     0.18.0: per step 'enabled' (true/false) overrides which steps can be clicked (default: done and active ones).
+     0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
+       attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
+--}}
 @props(['steps' => [], 'current' => 1, 'horizontal' => false, 'label' => null, 'action' => null])
 <ol {{ $attributes->class(['oc-stepper', 'oc-stepper--horizontal' => $horizontal])->merge(['aria-label' => $label]) }}>
     @foreach ($steps as $i => $step)
@@ -12,7 +15,7 @@
             $state = $step['state'] ?? ($n < $current ? 'done' : ($n === (int) $current ? 'active' : 'upcoming'));
             $meta = $step['meta'] ?? $n.'/'.count($steps);
             $enabled = array_key_exists('enabled', $step) ? (bool) $step['enabled'] : $state !== 'upcoming';
-            $stepBag = (new \Illuminate\View\ComponentAttributeBag((array) ($step['attributes'] ?? [])))
+            $stepBag = \Omniacss\Laravel\Attrs::bag($step['attributes'] ?? [])
                 ->merge($action && $enabled ? ['wire:click' => $action.'('.$n.')'] : [])
                 ->class(['oc-stepper-item', 'oc-stepper-item--done' => $state === 'done', 'oc-stepper-item--active' => $state === 'active']);
         @endphp

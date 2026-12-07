@@ -7,7 +7,8 @@
  * 0.18.0: the rows can also come from the default slot: <OcCommandGroup label="…"><OcCommandItem value="…">…</OcCommandItem>
  * </OcCommandGroup> (after `items`); an OcCommandItem shows its own slot content and may have its own @select.
  */
-import { Comment, Fragment, h, isVNode, ref, useSlots, watch } from 'vue'
+import { computed, Comment, Fragment, h, isVNode, nextTick, ref, useAttrs, useSlots, watch } from 'vue'
+import { useUid } from '../composables/useUid'
 import type { VNode } from 'vue'
 import OcWebicon from './OcWebicon.vue'
 import OcCommandItem from './OcCommandItem.vue'
@@ -28,7 +29,19 @@ const props = withDefaults(
     label?: string
     emptyText?: string
   }>(),
-  { items: () => [], placeholder: 'Type a command or search...', label: 'Search commands', emptyText: 'No results found.' },
+  { items: () => [], placeholder: 'Type a command or search...', label: undefined, emptyText: 'No results found.' },
+)
+// 0.18.1: the input carries the accessible name: label, else an aria-label / aria-labelledby set on <OcCommand>, else
+// "Search commands" (an empty label counts as none); the other attributes stay on the root
+defineOptions({ inheritAttrs: false })
+const attrs = useAttrs()
+const rootAttrs = computed(() => {
+  const { 'aria-label': _l, 'aria-labelledby': _b, ariaLabel: _l2, ariaLabelledby: _b2, ...rest } = attrs as Record<string, unknown>
+  return rest
+})
+const labelledBy = computed(() => (attrs['aria-labelledby'] ?? attrs.ariaLabelledby) as string | undefined)
+const inputLabel = computed(() =>
+  labelledBy.value ? undefined : props.label || ((attrs['aria-label'] ?? attrs.ariaLabel) as string | undefined) || 'Search commands',
 )
 const emit = defineEmits<{ select: [item: CommandItem] }>()
 const query = defineModel<string>('query', { default: '' })
@@ -81,11 +94,23 @@ function slotRows(): Row[] {
 
 /** The flat list of the last render (keyboard navigation reads it). */
 let flat: Row[] = []
+/** 0.18.1: a stable key per row (value or label, plus a repeat number after a separator no value contains), taken over
+ *  the unfiltered list in build(). */
+const REPEAT = '\u0000'
+let rowKeys = new Map<Row, string>()
 
 /** Sections to render: `items` then the slotted rows, filtered by the query, grouped by `group`. Called in the render. */
 function build() {
   const q = query.value.trim().toLowerCase()
   const all: Row[] = [...props.items, ...slotRows()]
+  const seen = new Map<string, number>()
+  rowKeys = new Map()
+  for (const item of all) {
+    const base = item.value ?? item.label
+    const n = (seen.get(base) ?? 0) + 1
+    seen.set(base, n)
+    rowKeys.set(item, n === 1 ? base : `${base}${REPEAT}${n}`)
+  }
   const filtered = q ? all.filter((i) => i.label.toLowerCase().includes(q)) : all
   const order: string[] = []
   const map = new Map<string, Row[]>()
@@ -127,6 +152,35 @@ const RowContent = (p: { render: () => unknown }) => {
 }
 
 const active = ref(0)
+// 0.18.1: every row has an id; the input points at the active one (aria-activedescendant) and the list scrolls it into view
+const listId = useUid('oc-command-list')
+const listEl = ref<HTMLUListElement | null>(null)
+/** 0.18.1: the row id comes from the row key, so a row keeps its id when the list is filtered. */
+// Every character other than A-Z, a-z and 0-9 is written as "_<hex>_", so the repeat number after "--" ("x--2") never
+// comes from a value ("x~2" is "x_7e_2").
+const idPart = (key: string) => {
+  const [base, n] = key.split(REPEAT)
+  return base.replace(/[^A-Za-z0-9]/g, (c) => `_${c.codePointAt(0)!.toString(16)}_`) + (n ? `--${n}` : '')
+}
+const optionId = (item: Row) => `${listId}-option-${idPart(rowKeys.get(item) ?? String(flat.indexOf(item)))}`
+/** Id of the active row (read in the render, after build()). */
+const activeOptionId = () => {
+  const item = flat[current()]
+  return item && !item.disabled ? optionId(item) : undefined
+}
+/** Keeps the active row inside the visible part of the list (only the list scrolls, never the page). */
+function scrollActive() {
+  nextTick(() => {
+    const list = listEl.value
+    const id = activeOptionId()
+    const row = id ? list?.querySelector<HTMLElement>(`[id="${id}"]`) : null
+    if (!list || !row) return
+    const l = list.getBoundingClientRect()
+    const r = row.getBoundingClientRect()
+    if (r.top < l.top) list.scrollTop -= l.top - r.top
+    else if (r.bottom > l.bottom) list.scrollTop += r.bottom - l.bottom
+  })
+}
 
 function firstEnabled(from = 0, step = 1) {
   const list = flat
@@ -136,6 +190,8 @@ function firstEnabled(from = 0, step = 1) {
 
 watch([query, () => props.items], () => {
   active.value = 0
+  // 0.18.1: after filtering the first row is active again; keep it in view
+  scrollActive()
 })
 
 /** The active index: the chosen one, or the first enabled row when that one is gone or disabled. */
@@ -147,6 +203,7 @@ function current() {
 function move(step: 1 | -1) {
   const next = firstEnabled(current() + step, step)
   if (next !== -1) active.value = next
+  scrollActive()
 }
 
 function choose(item: Row) {
@@ -175,22 +232,30 @@ function onKeydown(e: KeyboardEvent) {
 </script>
 
 <template>
-  <div class="oc-command" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+  <div class="oc-command" v-bind="rootAttrs">
+    <!-- 0.18.1: the input is the combobox (ARIA 1.2): it keeps the focus and points at the active row -->
     <input
       v-model="query"
       class="oc-command-input"
       type="search"
+      role="combobox"
+      aria-expanded="true"
+      :aria-controls="listId"
+      aria-autocomplete="list"
+      :aria-activedescendant="(build(), activeOptionId())"
       :placeholder="placeholder"
-      :aria-label="label"
+      :aria-label="inputLabel"
+      :aria-labelledby="labelledBy"
       @keydown="onKeydown"
     />
-    <ul class="oc-command-list" role="listbox">
+    <ul :id="listId" ref="listEl" class="oc-command-list" role="listbox">
       <template v-for="(section, s) in build()" :key="section.label + s">
         <li v-if="s > 0" class="oc-command-separator" role="separator"></li>
         <li v-if="section.label" class="oc-command-group-label" role="presentation">{{ section.label }}</li>
         <li
           v-for="(item, n) in section.items"
-          :key="`${item.value ?? item.label}~${n}`"
+          :id="optionId(item)"
+          :key="optionId(item)"
           class="oc-command-item"
           role="option"
           :aria-selected="flat[current()] === item ? 'true' : undefined"

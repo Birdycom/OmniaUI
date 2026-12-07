@@ -1,4 +1,4 @@
-<!-- File: packages/vue/src/blocks/OcBlockHeroOrbit.vue | Map: props + default marks -> copy -> visual (ring with marks + center slot / code window) -->
+<!-- File: packages/vue/src/blocks/OcBlockHeroOrbit.vue | Map: props -> copy -> visual (ring with marks + center slot / code window) -->
 <script setup lang="ts">
 /**
  * Hero with a code window and product marks that orbit around it (reduced motion: they stand still).
@@ -44,14 +44,8 @@ const props = withDefaults(
     headingLevel: 1,
     startAngle: 0,
     markSize: 'sm',
-    marks: () => [
-      { glyph: '◆', accent: 'green' },
-      { glyph: '◉', accent: 'violet' },
-      { glyph: '▲', accent: 'orange' },
-      { glyph: '★', accent: 'cyan' },
-      { glyph: '♥', accent: 'red' },
-      { glyph: '☀', accent: 'yellow' },
-    ],
+    // 0.18.1: no demo marks; the ring stays empty without marks.
+    marks: () => [],
   },
 )
 // Spread the marks evenly over the ring.

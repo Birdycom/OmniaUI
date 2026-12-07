@@ -457,9 +457,16 @@ describe("0.17.0 W4 marketing blocks", () => {
     expect(container.querySelectorAll(".oc-icon-tile").length).toBe(0);
     const plain = render(<BlockHeroCode title="T" code="x" />);
     expect(plain.container.querySelector(".oc-code-window")!.className).toBe("oc-code-window");
-    expect(plain.container.querySelectorAll(".oc-icon-tile--float").length).toBe(3);
-    // 0.18.0: default tiles use the snippet's position classes (no inline style); own tiles take a class and/or style
-    const first = plain.container.querySelector(".oc-icon-tile--float")!;
+    // 0.18.1: no demo tiles by default
+    expect(plain.container.querySelectorAll(".oc-icon-tile--float").length).toBe(0);
+    // the snippet's position classes (no inline style); own tiles take a class and/or style
+    const snippet = render(<BlockHeroCode title="T" code="x" tiles={[
+      { glyph: "◆", accent: "green", className: "oc-block-hero-tile--1" },
+      { glyph: "◉", accent: "violet", className: "oc-block-hero-tile--2" },
+      { glyph: "▲", accent: "orange", className: "oc-block-hero-tile--3" },
+    ]} />);
+    expect(snippet.container.querySelectorAll(".oc-icon-tile--float").length).toBe(3);
+    const first = snippet.container.querySelector(".oc-icon-tile--float")!;
     expect(first.className).toBe("oc-icon-tile oc-icon-tile--float oc-accent--green absolute oc-block-hero-tile--1");
     expect(first.getAttribute("style")).toBeNull();
     const own = render(<BlockHeroCode title="T" code="x" tiles={[{ glyph: "A", accent: "cyan", className: "oc-block-hero-tile--3" }, { glyph: "B", accent: "green", style: { inset: "0px" } }]} />);
@@ -518,7 +525,10 @@ describe("0.17.0 W4 marketing blocks", () => {
 // --- part e ---
 describe("BlockHeroOrbit 0.17.0 options", () => {
   it("keeps the default markup without the new props", () => {
-    const { container } = render(<BlockHeroOrbit title="Hero" />);
+    // 0.18.1: no demo marks; without marks the ring is empty
+    expect(render(<BlockHeroOrbit title="Bare" />).container.querySelectorAll(".oc-block-orbit-mark")).toHaveLength(0);
+    const six = ["◆", "◉", "▲", "★", "♥", "☀"].map((glyph, i) => ({ glyph, accent: ["green", "violet", "orange", "cyan", "red", "yellow"][i] }));
+    const { container } = render(<BlockHeroOrbit title="Hero" marks={six} />);
     expect(container.querySelector("h1.oc-display")).not.toBeNull();
     expect(container.querySelector(".oc-split--lead")).toBeNull();
     const marks = container.querySelectorAll<HTMLElement>(".oc-block-orbit-mark");
@@ -529,7 +539,7 @@ describe("BlockHeroOrbit 0.17.0 options", () => {
   });
 
   it("renders the floating variant with a wider copy column", () => {
-    const { container } = render(<BlockHeroOrbit title="Fits" splitLead float />);
+    const { container } = render(<BlockHeroOrbit title="Fits" splitLead float marks={[{ glyph: "A", accent: "green" }, { glyph: "B", accent: "blue" }]} />);
     expect(container.querySelector(".oc-container.oc-split.oc-split--lead")).not.toBeNull();
     expect(container.querySelector(".oc-block-orbit-visual.oc-block-orbit-visual--float")).not.toBeNull();
     expect(container.querySelector<HTMLElement>(".oc-block-orbit-mark")!.getAttribute("style")).toBeNull();

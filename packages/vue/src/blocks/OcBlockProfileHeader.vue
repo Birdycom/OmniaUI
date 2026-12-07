@@ -1,5 +1,7 @@
 <!-- File: packages/vue/src/blocks/OcBlockProfileHeader.vue | Map: props -> banner -> bar (avatar slot, info, actions slot) -> tabs -->
+<!-- 0.18.1: tab hrefs go through safeHref (no javascript:, vbscript: or data: link). -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Profile / channel header: banner, overhanging avatar, name, meta, bio, actions and link tabs.
  * Slots: avatar (initials or <img>), actions, bio, panel-0, panel-1 … (with panel slots the tabs switch on the page
@@ -55,7 +57,7 @@ const bannerStyle = computed(() => (props.banner ? `--oc-profile-banner: url("${
       </div>
     </template>
     <nav v-else-if="tabs.length" class="oc-block-profile-tabs" :aria-label="tabsLabel">
-      <a v-for="(tab, i) in tabs" :key="i" class="oc-block-profile-tab" :href="tab.href" :aria-current="tab.current ? 'page' : undefined">{{ tab.label }}</a>
+      <a v-for="(tab, i) in tabs" :key="i" class="oc-block-profile-tab" :href="safeHref(tab.href)" :aria-current="tab.current ? 'page' : undefined">{{ tab.label }}</a>
     </nav>
   </section>
 </template>

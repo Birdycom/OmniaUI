@@ -1,7 +1,8 @@
 {{-- File: resources/views/components/attachment.blade.php | Map: props -> type / extension -> a[download] or div chip (icon, name, size, remove)
      OmniaUI file chip. Props: name, size (or the error text), type (pdf|doc|sheet|zip|image; from the extension when empty),
      ext (icon text; default the extension, e.g. XLS), href (download link; ignored when removable), image (preview in the icon tile),
-     state (uploading|error), progress (0-100), removable, removeLabel. No JavaScript: removing a file is up to your app. --}}
+     state (uploading|error), progress (0-100), removable, removeLabel. No JavaScript: removing a file is up to your app.
+     0.18.1: href and image go through Href::safe (no javascript:, vbscript: or data:); without a safe href the chip is the <div>. --}}
 @props(['name' => '', 'size' => null, 'type' => null, 'ext' => null, 'href' => null, 'image' => null, 'state' => null, 'progress' => 0, 'removable' => false, 'removeLabel' => null])
 @php
     $extension = str_contains($name, '.') ? strtolower(pathinfo($name, PATHINFO_EXTENSION)) : '';
@@ -10,7 +11,9 @@
     $type ??= $types[$extension] ?? null;
     $ext ??= preg_replace('/^(DOC|XLS|PPT)X$/', '$1', strtoupper($extension));
     $uploading = $state === 'uploading';
-    $link = $href && ! $removable;
+    $href = \Omniacss\Laravel\Href::safe($href);
+    $image = \Omniacss\Laravel\Href::safe($image);
+    $link = $href !== null && ! $removable;
     $tag = $link ? 'a' : 'div';
     $attrs = $attributes->class(['oc-attachment', 'oc-attachment--'.$type => $type, 'oc-attachment--'.$state => $state]);
     if ($link) {

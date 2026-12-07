@@ -2,9 +2,10 @@
 // Map: TableActionIcon (square icon action) -> TableActionsMenu (three dots trigger + popover menu)
 // The cell itself (`td.oc-table-actions`) is the existing `TableActions` in Table.tsx.
 // This file only adds the new parts, so the export names do not collide with it.
+// 0.18.1: TableActionIcon writes its href through safeHref (no javascript:, vbscript: or data:); an unsafe href gives the button.
 import { forwardRef, useId } from "react";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
-import { attrs, cx } from "../utils";
+import { attrs, cx, safeHref } from "../utils";
 
 export type TableActionTone = "default" | "primary" | "success" | "destructive";
 
@@ -26,10 +27,13 @@ export function TableActionIcon({ label, tone = "default", showLabel, className,
   const cls = cx("oc-table-actions-icon", tone !== "default" && `oc-table-actions-icon--${tone}`, className);
   // aria-label gives the name to screen readers; title shows it on hover.
   const common = { className: cls, "aria-label": label, title: label };
-  if (props.href !== undefined) {
-    return <a {...common} {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}>{children}</a>;
+  const link = safeHref(props.href);
+  if (link) {
+    return <a {...common} {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)} href={link}>{children}</a>;
   }
-  return <button type="button" {...common} {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}>{children}</button>;
+  const buttonProps: Record<string, unknown> = { ...(props as Record<string, unknown>) };
+  delete buttonProps.href;
+  return <button type="button" {...common} {...(buttonProps as ButtonHTMLAttributes<HTMLButtonElement>)}>{children}</button>;
 }
 
 export interface TableActionsMenuProps extends HTMLAttributes<HTMLDivElement> {

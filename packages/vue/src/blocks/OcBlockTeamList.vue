@@ -1,4 +1,6 @@
+<!-- 0.18.1: action hrefs go through safeHref like Href::safe in Blade; an action without a safe href is the button. -->
 <script setup lang="ts">
+import { safeHref } from '../href'
 /**
  * Member rows with avatar, role badge and a row action menu (popover). Emits `action` ({ member, action }).
  * Slot `meta` (scoped: { member }) adds extra badges. Classes: .oc-block-team, -row, -meta, .oc-user, .oc-dropdown-menu
@@ -42,7 +44,7 @@ const base = useUid('oc-team-menu')
           <div :id="`${base}-${i}`" class="oc-dropdown-menu" popover>
             <template v-for="action in member.actions" :key="action.label">
               <div v-if="action.separator" class="oc-dropdown-separator"></div>
-              <a v-if="action.href" class="oc-dropdown-item" :href="action.href" @click="$emit('action', { member, action })">{{ action.label }}</a>
+              <a v-if="safeHref(action.href)" class="oc-dropdown-item" :href="safeHref(action.href)" @click="$emit('action', { member, action })">{{ action.label }}</a>
               <button v-else class="oc-dropdown-item" type="button" @click="$emit('action', { member, action })">{{ action.label }}</button>
             </template>
           </div>
