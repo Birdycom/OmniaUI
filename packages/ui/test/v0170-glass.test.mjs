@@ -22,7 +22,7 @@ const block = (css, selector) => {
 };
 /** Light and dark alpha of a sheet token: light-dark(oklch(<white or from var(--oc-background) l c h> / a), oklch(… / b)). */
 const alpha = (css, token) => {
-  const tint = "oklch\\((?:100% 0 0deg|from var\\(--oc-background\\) l c h) / ([\\d.]+)\\)";
+  const tint = "ok(?:lch|lab)\\((?:100% 0 0deg|from var\\(--oc-background\\) l a b) / ([\\d.]+)\\)";
   const m = css.match(new RegExp(`${token}: light-dark\\(${tint}, ${tint}\\)`));
   assert.ok(m, `missing ${token}`);
   return [Number(m[1]), Number(m[2])];

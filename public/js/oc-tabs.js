@@ -104,6 +104,8 @@ export function bindTabs(list) {
 
 /** Starts every [data-oc-tabs] tab list under `scope`. */
 export function initTabs(scope = document) {
+  // 0.19.0: link tabs (no JS needed): a narrow row of a[aria-current="page"] links scrolls the current one into view.
+  for (const a of scope.querySelectorAll(".oc-tab-list > a[aria-current=\"page\"]")) revealTab(a, false);
   return [...scope.querySelectorAll("[data-oc-tabs]")].map(bindTabs);
 }
 

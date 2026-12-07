@@ -631,6 +631,9 @@ select {
   font-family: "Lucida Console", Courier, monospace;
 }
 
+/* 0.19.0: .font-mono, the Tailwind name, follows the theme token --oc-font-mono (set it once and every .font-mono and
+   every OmniaUI code part follows); without a theme the system monospace. .font-monospace keeps its own fixed stack. */
+
 /* The font size property */
 
 .font-0\.7 {
@@ -971,6 +974,9 @@ select {
 .mt-0\.35 {
   margin-top: 0.35rem;
 }
+
+/* 0.19.0: negative margins, the mirror of the positive scale: .-mt-2 = margin-top: -2rem. Pull an element up over the
+   one before (a card that overlaps a hero), or let a full-bleed image reach past the padding of its parent. */
 
 /* The Padding property */
 .p-0 {
@@ -1623,6 +1629,10 @@ select {
 /* Overflow axis utilities */
 .overflow-x-auto {
   overflow-x: auto;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
 }
 
 /* Overscroll behavior utilities */
@@ -2458,7 +2468,7 @@ select {
 /* Box shadow */
 
 .shadow {
-  box-shadow: 0 1px 3px 0 light-dark(oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.12), oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.65)), 0 1px 2px -1px light-dark(oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.1), oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.55)), 0 0 0 1px light-dark(transparent, oklch(from var(--color-white-50) l c h / 0.2));
+  box-shadow: 0 1px 3px 0 light-dark(oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.12), oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.65)), 0 1px 2px -1px light-dark(oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.1), oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.55)), 0 0 0 1px light-dark(transparent, oklab(from var(--color-white-50) l a b / 0.2));
 }
 
 /* Colored shadows: set the shadow color (Omnia palette) for any .shadow-* class — clearly visible on dark backgrounds */
@@ -2485,7 +2495,7 @@ select {
 /* Text shadow */
 
 .text-shadow {
-  text-shadow: 0 1px 2px oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h/0.35);
+  text-shadow: 0 1px 2px oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b/0.35);
 }
 
 /* Neon text: the same three layers of light as .shadow-neon, around the letters */
@@ -2514,8 +2524,8 @@ select {
    Tune: --oc-glass-tint (white), --oc-glass-alpha (0.12), --oc-glass-backdrop (blur(14px) saturate(1.4)).
    Needs something colorful behind it; without backdrop-filter support it stays a readable tinted panel. */
 .glass {
-  border: 1px solid oklch(from var(--oc-glass-tint, var(--color-white-50)) l c h/0.35);
-  background-color: oklch(from var(--oc-glass-tint, var(--color-white-50)) l c h/var(--oc-glass-alpha, 0.12));
+  border: 1px solid oklab(from var(--oc-glass-tint, var(--color-white-50)) l a b/0.35);
+  background-color: oklab(from var(--oc-glass-tint, var(--color-white-50)) l a b/var(--oc-glass-alpha, 0.12));
   backdrop-filter: var(--oc-glass-backdrop, blur(14px) saturate(1.4));
   -webkit-backdrop-filter: var(--oc-glass-backdrop, blur(14px) saturate(1.4));
 }
@@ -2537,6 +2547,8 @@ select {
 /* Showcase presets. .animate-wave and .animate-beat are written as longhands, so they combine with
    .animate-delay-stagger (one delay per child from sibling-index()) and with .animate-duration-* / .animate-ease-*. */
 /* Float: drift to --oc-float-x / -y and grow to --oc-float-scale, then back (--oc-float-duration, 6s) */
+
+/* 0.19.0: a calm float for a hero image or a card: 6px up and back, no drift sideways, no scale. Works on its own or next to .animate-float. */
 
 /* Typing: one step per character, then deletes again; the end border is the blinking caret. Set --oc-typing-chars
    to the number of characters and use a monospace font (the width is counted in ch). The width includes the caret
@@ -2814,7 +2826,7 @@ select {
 }
 
 .scrollbar-omnia {
-  --oc-scrollbar-thumb: light-dark(oklch(from var(--color-vividblue-95) l c h / 0.45), oklch(from var(--color-vividblue-60) l c h / 0.45));
+  --oc-scrollbar-thumb: light-dark(oklab(from var(--color-vividblue-95) l a b / 0.45), oklab(from var(--color-vividblue-60) l a b / 0.45));
   --oc-scrollbar-track: transparent;
   scrollbar-color: var(--oc-scrollbar-thumb) var(--oc-scrollbar-track);
 }
@@ -3118,7 +3130,18 @@ select {
 
 /* Small / large / dynamic viewport units (svh = toolbars shown, lvh = toolbars hidden, dvh = follows them) */
 
+.min-h-svh {
+  min-height: 100svh;
+}
+
 /* 0.18.0: a tenth of the viewport height in each unit (the units demo: vh, svh, lvh, dvh side by side) */
+
+/* 0.19.0: parts and multiples of a viewport height in each unit: .h-{n}svh, .min-h-{n}svh (and lvh, dvh) for n = 25, 50,
+   75, 200, 300. A half screen, or a hero that runs over two or three screens with sticky media. */
+
+.h-50svh {
+  height: 50svh;
+}
 
 /* Logical size scale: inline-size-{n} / block-size-{n} (n * 0.25rem) */
 

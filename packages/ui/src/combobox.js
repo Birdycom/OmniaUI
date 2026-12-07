@@ -369,6 +369,9 @@ export function bindCombobox(root) {
     if (custom) custom.hidden = true;
     if (empty) empty.hidden = true;
     setOpen(false);
+    // 0.19.0: an icon-only trigger that keeps the focus after a choice (Enter, a click in the list) hides the new label
+    // again, so the next key starts a new search instead of being added behind the invisible label.
+    if (doc.activeElement === input) selectHidden();
     root.dispatchEvent(new win.CustomEvent("oc-combobox-change", { bubbles: true, detail: { value, label, custom: isCustom } }));
   };
 

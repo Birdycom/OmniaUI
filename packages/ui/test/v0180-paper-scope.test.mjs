@@ -33,11 +33,13 @@ test("paper sets the light theme tokens itself on a dark page (.dark, data-theme
 test("the light values are the light column of the OmniaCSS theme tokens", () => {
   const s = scope();
   const light = {};
-  for (const m of theme.matchAll(/^\s*(--oc-[\w-]+): light-dark\((var\(--color-[\w-]+\)|oklch\(from var\(--color-[\w-]+\) l c h \/ [\d.]+\)), /gm)) light[m[1]] = m[2];
+  for (const m of theme.matchAll(/^\s*(--oc-[\w-]+): light-dark\((var\(--color-[\w-]+\)|ok(?:lch\(from var\(--color-[\w-]+\) l c h|lab\(from var\(--color-[\w-]+\) l a b) \/ [\d.]+\)),/gm)) light[m[1]] = m[2];
   let compared = 0;
   for (const [k, v] of Object.entries(s)) {
     if (["--oc-foreground", "--oc-primary", "--oc-primary-foreground"].includes(k) || !light[k]) continue;
-    assert.equal(v, light[k], k);
+    // 0.19.0: oklch(from x l c h / a) and oklab(from x l a b / a) are the same colour (the theme may still be on oklch)
+    const same = (s) => s.replace(/oklch\((from var\([^)]*\)) l c h /, "oklab($1 l a b ");
+    assert.equal(same(v), same(light[k]), k);
     compared++;
   }
   assert.ok(compared >= 15, `compared ${compared} tokens`);

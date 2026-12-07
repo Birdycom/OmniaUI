@@ -104,8 +104,9 @@ test("footer bottom bar reaches 4.5:1 on the darkest end of the footer gradient 
 
 // --- 2. gradient button -------------------------------------------------------------------------------------------
 test("gradient button: both ends capped at lightness 0.5, white text 4.5:1 on every accent in light and dark", () => {
-  assert.match(showcase, /--oc-btn-gradient-from: oklch\(from var\(--oc-accent-from\) min\(l, 0\.5\) c h\);/);
-  assert.match(showcase, /--oc-btn-gradient-to: oklch\(from color-mix\(in oklch, var\(--oc-accent-from\) 72%, var\(--oc-accent-to\)\) min\(l, 0\.5\) c h\);/);
+  // 0.19.0: oklab (same colour, no hue to lose on a near-neutral accent)
+  assert.match(showcase, /--oc-btn-gradient-from: oklab\(from var\(--oc-accent-from\) min\(l, 0\.5\) a b\);/);
+  assert.match(showcase, /--oc-btn-gradient-to: oklab\(from color-mix\(in oklch, var\(--oc-accent-from\) 72%, var\(--oc-accent-to\)\) min\(l, 0\.5\) a b\);/);
   const cap = (col) => ({ ...col, l: Math.min(col.l, 0.5) });
   const accents = { brand: { from: themeToken("brand-1"), to: themeToken("brand-2") } };
   for (const m of showcase.matchAll(/\.oc-accent--(\w+) \{ --oc-accent-from: light-dark\(var\(--color-([a-z]+-\d+)\), var\(--color-([a-z]+-\d+)\)\); --oc-accent-to: light-dark\(var\(--color-([a-z]+-\d+)\), var\(--color-([a-z]+-\d+)\)\); \}/g)) {

@@ -1,8 +1,9 @@
 "use client";
 
-import { createContext, forwardRef, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { Children, createContext, forwardRef, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { attrs, cx } from "../utils";
+import { useMergedRef } from "../hooks";
 
 export type ToastVariant = "success" | "error" | "warning" | "info";
 
@@ -49,17 +50,42 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   );
 });
 
-/** `.oc-toast-container` (fixed bottom right; `top` or `static` for in-flow). */
-export const ToastContainer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement> & { top?: boolean; static?: boolean }>(function ToastContainer(
-  { top, static: isStatic, className, ...rest },
+/**
+ * `.oc-toast-container` (fixed bottom right; `top` or `static` for in-flow).
+ * 0.19.0: on popover="manual" in the top layer, above an open modal dialog.
+ */
+export const ToastContainer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement> & { top?: boolean; static?: boolean; children?: ReactNode }>(function ToastContainer(
+  { top, static: isStatic, className, children, ...rest },
   ref,
 ) {
+  const box = useRef<HTMLDivElement>(null);
+  const merged = useMergedRef(box, ref);
+
+  // 0.19.0: re-show on every change so the container ends up on top of the top layer (above a modal dialog opened earlier).
+  const count = Children.count(children);
+  useEffect(() => {
+    const el = box.current;
+    if (isStatic || !el) return;
+    const isOpen = () => {
+      try { return el.matches(":popover-open"); } catch { return false; } // jsdom has no :popover-open
+    };
+    if (count > 0) {
+      if (isOpen()) el.hidePopover?.();
+      el.showPopover?.();
+    } else if (isOpen()) {
+      el.hidePopover?.();
+    }
+  }, [isStatic, count]);
+
   return (
     <div
-      ref={ref}
+      ref={merged}
       className={cx("oc-toast-container", top && "oc-toast-container--top", isStatic && "oc-toast-container--static", className)}
+      {...attrs({ popover: isStatic ? undefined : "manual" })}
       {...rest}
-    />
+    >
+      {children}
+    </div>
   );
 });
 

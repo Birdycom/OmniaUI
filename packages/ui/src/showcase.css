@@ -58,8 +58,8 @@
    and in dark mode too (a light brand color gave 2.3:1, the glow call to action 3.7:1). A dark accent stays as it is.
    --oc-btn-gradient-from / --oc-btn-gradient-to set the ends by hand (then --oc-btn-gradient-ink is yours to check). */
 .oc-btn--gradient {
-  --oc-btn-gradient-from: oklch(from var(--oc-accent-from) min(l, 0.5) c h);
-  --oc-btn-gradient-to: oklch(from color-mix(in oklch, var(--oc-accent-from) 72%, var(--oc-accent-to)) min(l, 0.5) c h);
+  --oc-btn-gradient-from: oklab(from var(--oc-accent-from) min(l, 0.5) a b);
+  --oc-btn-gradient-to: oklab(from color-mix(in oklch, var(--oc-accent-from) 72%, var(--oc-accent-to)) min(l, 0.5) a b);
   border-color: transparent;
   /* border-box: the gradient also runs under the transparent 1px border of .oc-btn; from the padding box it would
      repeat in that border and show a thin stripe of the other end's color on both sides. */
@@ -121,8 +121,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(var(--oc-backdrop-grid, oklch(from var(--oc-foreground) l c h / 0.05)) 1px, transparent 1px),
-    linear-gradient(90deg, var(--oc-backdrop-grid, oklch(from var(--oc-foreground) l c h / 0.05)) 1px, transparent 1px);
+    linear-gradient(var(--oc-backdrop-grid, oklab(from var(--oc-foreground) l a b / 0.05)) 1px, transparent 1px),
+    linear-gradient(90deg, var(--oc-backdrop-grid, oklab(from var(--oc-foreground) l a b / 0.05)) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 70%);
 }
@@ -153,6 +153,8 @@
   hyphens: auto;
   hyphenate-limit-chars: 10 4 4;
 }
+/* 0.19.0: one step up for a home page hero or a single statement: up to 6rem on a wide screen, still 3rem on a phone. */
+.oc-display--xl { font-size: clamp(3rem, 8vw, 6rem); line-height: 1; letter-spacing: -0.03em; }
 .oc-display--md { font-size: clamp(1.9rem, 4vw, 3rem); }
 .oc-display--sm { font-size: clamp(1.5rem, 3vw, 2.1rem); }
 .oc-lead { margin: 0 0 1rem; color: var(--oc-muted-foreground); font-size: 1.15rem; line-height: 1.65; max-inline-size: 42rem; text-wrap: pretty; }
@@ -191,8 +193,8 @@
   position: relative;
   border: 1px solid var(--oc-border-strong);
   border-radius: var(--oc-radius-lg);
-  background: light-dark(var(--oc-card), oklch(from var(--color-shallowblue-60) l c h / 0.9));
-  box-shadow: 0 40px 80px -30px oklch(from var(--color-black-50) l c h / 0.6);
+  background: light-dark(var(--oc-card), oklab(from var(--color-shallowblue-60) l a b / 0.9));
+  box-shadow: 0 40px 80px -30px oklab(from var(--color-black-50) l a b / 0.6);
   backdrop-filter: blur(12px);
   overflow: hidden;
   /* Syntax colors (oc-code-syntax.css) for both themes; the code sits on the window surface. */
@@ -216,10 +218,10 @@
   --oc-syntax-id: light-dark(var(--color-steelblue-80),var(--color-skycyan-70));
   --oc-syntax-unit: light-dark(var(--color-peru-80), var(--color-peru-40));
   --oc-syntax-key: light-dark(var(--color-brown-70), var(--color-brown-10));
-  --oc-code-block-line-number-color: light-dark(var(--color-gray-40), oklch(from var(--color-white-2) l c h / 0.25));
+  --oc-code-block-line-number-color: light-dark(var(--color-gray-40), oklab(from var(--color-white-2) l a b / 0.25));
 }
-.oc-code-window--dark { color-scheme: dark; box-shadow: 0 40px 80px -30px oklch(from var(--color-black-50) l c h / 0.6); }
-.oc-code-window:not(.oc-code-window--dark) { box-shadow: 0 24px 60px -30px oklch(from var(--color-black-50) l c h / 0.25); }
+.oc-code-window--dark { color-scheme: dark; box-shadow: 0 40px 80px -30px oklab(from var(--color-black-50) l a b / 0.6); }
+.oc-code-window:not(.oc-code-window--dark) { box-shadow: 0 24px 60px -30px oklab(from var(--color-black-50) l a b / 0.25); }
 /* The code block inside follows the window instead of its own always-dark theme. */
 .oc-code-window :is(.oc-code-block, pre.code-preview) { color-scheme: inherit; }
 .oc-code-window__bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.8rem 1rem; border-block-end: 1px solid var(--oc-border); }
@@ -237,7 +239,7 @@
   border-radius: var(--oc-radius-md);
   background: var(--oc-card);
   overflow: hidden;
-  box-shadow: 0 30px 60px -30px light-dark(oklch(from var(--color-black-50) l c h / 0.22), oklch(from var(--color-black-50) l c h / 0.6));
+  box-shadow: 0 30px 60px -30px light-dark(oklab(from var(--color-black-50) l a b / 0.22), oklab(from var(--color-black-50) l a b / 0.6));
 }
 .oc-browser-frame__bar { display: flex; gap: 0.4rem; padding: 0.6rem 0.8rem; border-block-end: 1px solid var(--oc-border); background: var(--oc-surface-strong); }
 .oc-browser-frame__bar > i { inline-size: 0.6rem; aspect-ratio: 1; border-radius: 50%; background: var(--oc-border-strong); }
@@ -257,11 +259,11 @@
   aspect-ratio: 1;
   flex-shrink: 0;
   border-radius: 28%;
-  border: 1px solid oklch(from var(--oc-accent-from) l c h / 0.4);
+  border: 1px solid oklab(from var(--oc-accent-from) l a b / 0.4);
   background:
-    linear-gradient(135deg, oklch(from var(--oc-accent-from) l c h / 0.3), oklch(from var(--oc-accent-to) l c h / 0.18)),
+    linear-gradient(135deg, oklab(from var(--oc-accent-from) l a b / 0.3), oklab(from var(--oc-accent-to) l a b / 0.18)),
     var(--oc-card);
-  color: light-dark(oklch(from var(--oc-accent-from) min(l, 0.52) c h), oklch(from var(--oc-accent-from) max(l, 0.72) c h));
+  color: light-dark(oklab(from var(--oc-accent-from) min(l, 0.52) a b), oklab(from var(--oc-accent-from) max(l, 0.72) a b));
   font-size: calc(var(--oc-tile-size) * 0.45);
   line-height: 1;
 }
@@ -298,6 +300,19 @@
 .oc-card-grid--gap-0\.75 { --oc-card-gap: 0.75rem; }
 .oc-card-grid--gap-1 { --oc-card-gap: 1rem; }
 @media (min-width: 1280px) { .oc-card-grid--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* 0.19.0: one column (a phone): every card follows its own content (auto rows); 1fr there made every card as high as the
+   tallest card of the whole grid. From the width where two cards fit next to each other (two times the narrowest card,
+   the gap and the page padding) the rows are 1fr again, so cards stay equally high across rows. --subgrid and --bands
+   keep their own rows. */
+@media (width < 37.5rem) { .oc-card-grid:not([class*="oc-card-grid--min-"], .oc-card-grid--wide, .oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@media (width < 27.5rem) { .oc-card-grid--min-12:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@media (width < 29.5rem) { .oc-card-grid--min-13:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@media (width < 31.5rem) { .oc-card-grid--min-14:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@media (width < 33.5rem) { .oc-card-grid--min-15:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@media (width < 35.5rem) { .oc-card-grid--min-16:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@media (width < 39.5rem) { .oc-card-grid--min-18:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@media (width < 43.5rem) { .oc-card-grid--min-20:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@media (width < 67.5rem) { .oc-card-grid--wide:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
 /* --subgrid (0.18.0): the cards share the rows of the grid (subgrid), so the same part of every card in a row starts on
    the same line: titles, a tagline under a title of one or two lines, descriptions, prices, buttons and footers. Works for
    any card: each direct child of a card takes one row. The grid counts the parts of its fullest card (up to 10; hidden
@@ -379,11 +394,11 @@
 .oc-product-card:hover {
   /* The lift uses translate; a fly-in (.oc-reveal--fly) animates the transform, so both keep working. */
   translate: 0 calc(-1 * var(--oc-hover-lift, 6px));
-  border-color: oklch(from var(--oc-accent-from) l c h / 0.45);
+  border-color: oklab(from var(--oc-accent-from) l a b / 0.45);
 }
 .oc-product-card__top { display: flex; justify-content: space-between; align-items: flex-start; margin-block-end: 0.75rem; }
 .oc-product-card__name { margin: 0; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
-.oc-product-card__tagline { margin: 0; color: light-dark(oklch(from var(--oc-accent-from) min(l, 0.52) c h), oklch(from var(--oc-accent-from) max(l, 0.72) c h)); font-weight: 600; font-size: 0.95rem; }
+.oc-product-card__tagline { margin: 0; color: light-dark(oklab(from var(--oc-accent-from) min(l, 0.52) a b), oklab(from var(--oc-accent-from) max(l, 0.72) a b)); font-weight: 600; font-size: 0.95rem; }
 .oc-product-card__summary { margin: 0; color: var(--oc-muted-foreground); font-size: 0.95rem; flex-grow: 1; }
 .oc-product-card__more { display: inline-flex; align-items: center; gap: 0.4rem; margin-block-start: 0.75rem; font-weight: 600; font-size: 0.92rem; }
 .oc-product-card__more::after { content: "\002192"; transition: translate 0.3s ease 0.08s; }
@@ -404,10 +419,10 @@
   font-weight: 600;
 }
 .oc-pill--accent {
-  border-color: oklch(from var(--oc-accent-from) l c h / 0.45);
-  background: oklch(from var(--oc-accent-from) l c h / 0.14);
+  border-color: oklab(from var(--oc-accent-from) l a b / 0.45);
+  background: oklab(from var(--oc-accent-from) l a b / 0.14);
   /* Small text on its own 14% tint: L at most 0.45 in light, at least 0.8 in dark, so it passes 4.5:1. */
-  color: light-dark(oklch(from var(--oc-accent-from) min(l, 0.45) c h), oklch(from var(--oc-accent-from) max(l, 0.8) c h));
+  color: light-dark(oklab(from var(--oc-accent-from) min(l, 0.45) a b), oklab(from var(--oc-accent-from) max(l, 0.8) a b));
 }
 /* Live dot in a pill (.oc-pill > .oc-status-dot): the ring starts at --oc-status-dot-pulse-alpha of the accent and grows
    to --oc-status-dot-pulse-size. Scoped to the pill: a plain .oc-status-dot is the status light (parts/app-status-dot.css).
@@ -471,15 +486,15 @@
   gap: 3rem;
   align-items: center;
   padding: clamp(2rem, 5vw, 3.5rem);
-  border: 1px solid oklch(from var(--oc-accent-from) l c h / 0.4);
+  border: 1px solid oklab(from var(--oc-accent-from) l a b / 0.4);
   border-radius: calc(var(--oc-radius-lg) * 1.6);
   background:
-    radial-gradient(36rem circle at 100% 0%, oklch(from var(--oc-accent-to) l c h / 0.16), transparent 60%),
-    radial-gradient(36rem circle at 0% 100%, oklch(from var(--oc-accent-from) l c h / 0.22), transparent 60%),
+    radial-gradient(36rem circle at 100% 0%, oklab(from var(--oc-accent-to) l a b / 0.16), transparent 60%),
+    radial-gradient(36rem circle at 0% 100%, oklab(from var(--oc-accent-from) l a b / 0.22), transparent 60%),
     var(--oc-card);
 }
 .oc-spotlight__title { display: flex; align-items: center; gap: 1rem; margin: 1.25rem 0 0.5rem; font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.1; }
-.oc-spotlight__tagline { color: light-dark(oklch(from var(--oc-accent-from) min(l, 0.52) c h), oklch(from var(--oc-accent-from) max(l, 0.72) c h)); font-size: 1.2rem; font-weight: 600; }
+.oc-spotlight__tagline { color: light-dark(oklab(from var(--oc-accent-from) min(l, 0.52) a b), oklab(from var(--oc-accent-from) max(l, 0.72) a b)); font-size: 1.2rem; font-weight: 600; }
 /* --oc-spotlight-cols: your own ratio above 960px (copy | modules); on a smaller screen the spotlight stacks. */
 @media (min-width: 961px) {
   .oc-spotlight { grid-template-columns: var(--oc-spotlight-cols, repeat(auto-fit, minmax(min(100%, 22rem), 1fr))); }
@@ -519,7 +534,7 @@
 
 /* Tag list (tech stack) and check list */
 .oc-tag-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
-.oc-tag-list > li { padding: 0.55rem 1.1rem; border: 1px solid oklch(from var(--oc-accent-from) l c h / 0.35); border-radius: 999px; background: oklch(from var(--oc-accent-from) l c h / 0.1); font-family: var(--oc-font-mono); font-size: 0.88rem; }
+.oc-tag-list > li { padding: 0.55rem 1.1rem; border: 1px solid oklab(from var(--oc-accent-from) l a b / 0.35); border-radius: 999px; background: oklab(from var(--oc-accent-from) l a b / 0.1); font-family: var(--oc-font-mono); font-size: 0.88rem; }
 /* Neutral chips (no accent color) and large chips in the display font, e.g. a strip of brand names. */
 .oc-tag-list--neutral > li { border-color: var(--oc-border); background: var(--oc-surface); color: var(--oc-foreground); }
 .oc-tag-list--lg > li { padding: 0.45rem 1rem; font-family: var(--oc-font-display, inherit); font-size: 1rem; font-weight: 700; letter-spacing: 0.02em; }
@@ -536,7 +551,7 @@
   /* The glass is written as plain declarations with a factor (0 = clear, 1 = glass). Only the factor is animated, so
      the colors keep following the theme, also when it changes while the page is scrolled (a theme switch in a scope). */
   border-block-end: 1px solid color-mix(in oklch, var(--oc-border) calc(var(--oc-header-glass) * 100%), transparent);
-  background-color: oklch(from var(--oc-background) l c h / calc(0.72 * var(--oc-header-glass)));
+  background-color: oklab(from var(--oc-background) l a b / calc(0.72 * var(--oc-header-glass)));
   backdrop-filter: blur(calc(16px * var(--oc-header-glass))) saturate(calc(1 + 0.4 * var(--oc-header-glass)));
 }
 @property --oc-header-glass {
@@ -594,7 +609,7 @@
     gap: 0.25rem;
     padding: 1rem 1.25rem 1.5rem;
     border-block-end: 1px solid var(--oc-border);
-    background: oklch(from var(--oc-background) l c h / 0.96);
+    background: oklab(from var(--oc-background) l a b / 0.96);
     backdrop-filter: blur(16px);
   }
   /* Not the items of a dropdown in the menu (language select): they keep their own size. */
@@ -618,7 +633,7 @@
     gap: 0.25rem;
     padding: 1rem 1.25rem 1.5rem;
     border-block-end: 1px solid var(--oc-border);
-    background: oklch(from var(--oc-background) l c h / 0.96);
+    background: oklab(from var(--oc-background) l a b / 0.96);
     backdrop-filter: blur(16px);
   }
   .oc-site-header--collapse-lg:where(:not(.oc-site-header--container)) .oc-site-header__nav[popover] a:not(.oc-btn, .oc-dropdown-item) { padding: 0.75rem 0; font-size: 1.1rem; }
@@ -651,7 +666,7 @@
     gap: 0.25rem;
     padding: 1rem 1.25rem 1.5rem;
     border-block-end: 1px solid var(--oc-border);
-    background: oklch(from var(--oc-background) l c h / 0.96);
+    background: oklab(from var(--oc-background) l a b / 0.96);
     backdrop-filter: blur(16px);
   }
   @supports (anchor-name: --a) {
@@ -735,7 +750,7 @@
 /* Site footer with an about column and four link columns (four columns on a tablet). */
 .oc-site-footer--cols-5 { --oc-footer-cols: 1.5fr repeat(4, 1fr); --oc-footer-cols-md: 4; }
 /* Backdrop in green, orange and sky blue with a faint grid. */
-.oc-backdrop--vivid { --oc-backdrop-1: var(--color-green-40); --oc-backdrop-2: var(--color-orange-60); --oc-backdrop-3: var(--color-skycyan-60); --oc-backdrop-grid: oklch(from var(--oc-foreground) l c h / 0.08); }
+.oc-backdrop--vivid { --oc-backdrop-1: var(--color-green-40); --oc-backdrop-2: var(--color-orange-60); --oc-backdrop-3: var(--color-skycyan-60); --oc-backdrop-grid: oklab(from var(--oc-foreground) l a b / 0.08); }
 
 /* 0.18.0 modifiers, round 3: helpers for example scenes, on any element. */
 /* Backdrops behind glass and headers in an example: dusk (blue, violet, orange) and a pale sky (cyan to violet). */
