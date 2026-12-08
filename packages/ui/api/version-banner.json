@@ -1,0 +1,166 @@
+{
+ "name": "version-banner",
+ "description": "Small \"new version available - reload\" chip; the reload is a plain link to the current page",
+ "react": [
+  {
+   "component": "VersionBanner",
+   "description": "`.oc-version-banner`: \"new version available - reload\" chip.",
+   "props": [
+    {
+     "name": "version",
+     "type": "string | null",
+     "required": false,
+     "description": "The new version, e.g. \"v0.6.0\". Empty = no banner."
+    },
+    {
+     "name": "text",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Long text; default \"New version (vX) available - reload the page\"."
+    },
+    {
+     "name": "short",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Short text below 40rem; default \"New version\". Empty (`\"\"` or `null`): no short text, the long text stays."
+    },
+    {
+     "name": "actionLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onReload",
+     "type": "() => void",
+     "required": false,
+     "description": "Custom reload; without it the action is a plain link to the current page."
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": "Link for the action instead of the current page (e.g. the release notes); ignored with `onReload`."
+    },
+    {
+     "name": "tone",
+     "type": "\"warning\" | \"info\" | \"success\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "floating",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "HTMLAttributes<HTMLDivElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcVersionBanner",
+   "description": "\"New version available - reload\" chip. Renders nothing while `version` is empty. Without an @reload listener the action is a plain link to the current page (or to `href`); with one it is a button. An empty `short` leaves the short text out (the long text then stays on narrow screens). Slots: default (long text). Classes: .oc-version-banner(--info/--success/--floating), -dot, -text, -short, -action",
+   "props": [
+    {
+     "name": "version",
+     "type": "string | null",
+     "required": false,
+     "description": "",
+     "default": "null"
+    },
+    {
+     "name": "short",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'New version'"
+    },
+    {
+     "name": "actionLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Reload'"
+    },
+    {
+     "name": "tone",
+     "type": "'warning' | 'info' | 'success'",
+     "required": false,
+     "description": "",
+     "default": "'warning'"
+    },
+    {
+     "name": "floating",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": "Link for the action instead of the current page (ignored with",
+     "default": "''"
+    },
+    {
+     "name": "onReload",
+     "type": "() => void",
+     "required": false,
+     "description": "Declared as a prop so the component can see whether a listener is set.",
+     "default": "undefined"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::version-banner",
+  "props": [
+   {
+    "name": "version",
+    "default": "null"
+   },
+   {
+    "name": "short",
+    "default": "'New version'"
+   },
+   {
+    "name": "action",
+    "default": "'Reload'"
+   },
+   {
+    "name": "href",
+    "default": "''"
+   },
+   {
+    "name": "button",
+    "default": "false"
+   },
+   {
+    "name": "actionAttributes",
+    "default": "[]"
+   },
+   {
+    "name": "tone",
+    "default": "'warning'"
+   },
+   {
+    "name": "floating",
+    "default": "false"
+   },
+   {
+    "name": "hidden",
+    "default": "false"
+   }
+  ]
+ },
+ "events": []
+}

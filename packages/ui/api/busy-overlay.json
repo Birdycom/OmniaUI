@@ -1,0 +1,117 @@
+{
+ "name": "busy-overlay",
+ "description": "Modal \"please wait\" overlay while a long form submit or upload runs",
+ "react": [
+  {
+   "component": "BusyOverlay",
+   "description": "`dialog.oc-busy-overlay[closedby=none]`. Controlled with `open` / `onOpenChange`, or uncontrolled.",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "text",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "progress",
+     "type": "number",
+     "required": false,
+     "description": "Known percentage: shows `.oc-progress` instead of the spinner."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "aria-label of the spinner / progress bar (default \"Busy\")."
+    }
+   ],
+   "inherits": [
+    "Omit<DialogHTMLAttributes<HTMLDialogElement>, \"title\" | \"open\" | \"onClose\">",
+    "DialogState"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcBusyOverlay",
+   "description": "Modal \"please wait\" overlay (same markup as snippets/busy-overlay.html). v-model:open shows it while a long submit or upload runs; the page is inert and Esc does not close it. `progress` (0-100) swaps the spinner for a progress bar. Slot: default (replaces the text). Classes: .oc-busy-overlay __title __text; .oc-spinner / .oc-progress",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Saving…'"
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'The photos are being processed. This can take a minute; please keep this page open.'"
+    },
+    {
+     "name": "progress",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Busy'"
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::busy-overlay",
+  "props": [
+   {
+    "name": "id"
+   },
+   {
+    "name": "title",
+    "default": "'Saving…'"
+   },
+   {
+    "name": "text",
+    "default": "'The photos are being processed. This can take a minute; please keep this page open.'"
+   },
+   {
+    "name": "progress",
+    "default": "null"
+   },
+   {
+    "name": "label",
+    "default": "'Busy'"
+   }
+  ]
+ },
+ "events": []
+}

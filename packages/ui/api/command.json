@@ -1,0 +1,192 @@
+{
+ "name": "command",
+ "description": "Command palette / searchable list styling (filter logic in a wrapper)",
+ "react": [
+  {
+   "component": "Command",
+   "description": "Command palette. The list is filtered by the search input (non-matching rows get `hidden`), the active row carries `aria-selected=\"true\"`; arrow keys move it and Enter selects. Rows come from `groups` and/or `<CommandGroup>` / `<CommandItem>` children (0.18.0).",
+   "props": [
+    {
+     "name": "groups",
+     "type": "CommandGroupData[]",
+     "required": false,
+     "description": "The rows as data. 0.18.0: optional; `<CommandGroup>` / `<CommandItem>` children work too (after these groups)."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "emptyText",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "query",
+     "type": "string",
+     "required": false,
+     "description": "Search value (controlled)."
+    },
+    {
+     "name": "onQueryChange",
+     "type": "(query: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSelect",
+     "type": "(item: CommandItemData) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "0.18.1: accessible name of the search input (default \"Search commands\"); an `aria-label` on the Command goes there too."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLDivElement>, \"onSelect\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcCommand",
+   "description": "Command palette / searchable list. Filtering, aria-selected and keyboard navigation (ArrowUp/ArrowDown/Enter) are handled here (the CSS only styles the markup). v-model:query is the search text. Emits `select` with the chosen item. Classes: .oc-command, -input, -list, -group-label, -item, -shortcut, -separator, -empty 0.18.0: the rows can also come from the default slot: <OcCommandGroup label=\"…\"><OcCommandItem value=\"…\">…</OcCommandItem> </OcCommandGroup> (after `items`); an OcCommandItem shows its own slot content and may have its own @select.",
+   "props": [
+    {
+     "name": "items",
+     "type": "CommandItem[]",
+     "required": false,
+     "description": "",
+     "default": "() => []"
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Type a command or search...'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "emptyText",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'No results found.'"
+    }
+   ],
+   "emits": [
+    {
+     "name": "select",
+     "args": "item: CommandItem"
+    }
+   ],
+   "models": [
+    {
+     "name": "query",
+     "type": "string",
+     "default": "''"
+    }
+   ],
+   "slots": []
+  },
+  {
+   "component": "OcCommandGroup",
+   "description": "0.18.0: a group of OcCommandItems with an optional heading (`label`), in the slot of an OcCommand. OcCommand reads it; on its own it renders nothing.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcCommandItem",
+   "description": "0.18.0: one row of an OcCommand written in its slot (<OcCommandItem value=\"new\" shortcut=\"Ctrl N\">New invoice</OcCommandItem>). OcCommand reads it and renders the li.oc-command-item; on its own it renders nothing. label: the searched text (default: the text of the slot); value: what `select` reports (default: the label). Emits `select` with the item when this row is chosen (before the `select` of the OcCommand).",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "shortcut",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "group",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [
+    {
+     "name": "select",
+     "args": "item: { label: string; value?: string; group?: string; shortcut?: string; disabled?: boolean }"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::command",
+  "props": [
+   {
+    "name": "items",
+    "default": "[]"
+   },
+   {
+    "name": "placeholder",
+    "default": "'Type a command or search...'"
+   },
+   {
+    "name": "empty",
+    "default": "'No results found.'"
+   },
+   {
+    "name": "label",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

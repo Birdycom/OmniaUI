@@ -1,0 +1,269 @@
+{
+ "name": "attachment",
+ "description": "File chip and image preview for chat messages and composers: icon by type, name, size, remove and upload states",
+ "react": [
+  {
+   "component": "Attachment",
+   "description": "`.oc-attachment` file chip: icon tile, name, size and an optional remove button.",
+   "props": [
+    {
+     "name": "onRemove",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "ReactNode",
+     "required": false,
+     "description": "\"1.2 MB\", or the error text when `state` is \"error\"."
+    },
+    {
+     "name": "type",
+     "type": "AttachmentType",
+     "required": false,
+     "description": "Icon tint. Derived from the extension when empty."
+    },
+    {
+     "name": "ext",
+     "type": "string",
+     "required": false,
+     "description": "Text in the icon tile (default: the extension, e.g. \"PDF\", \"XLS\")."
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": "Download link (the chip becomes an `<a download>` unless it is removable)."
+    },
+    {
+     "name": "image",
+     "type": "string",
+     "required": false,
+     "description": "Small preview image in the icon tile."
+    },
+    {
+     "name": "state",
+     "type": "\"uploading\" | \"error\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "progress",
+     "type": "number",
+     "required": false,
+     "description": "Upload progress in % (shown while uploading)."
+    },
+    {
+     "name": "removable",
+     "type": "boolean",
+     "required": false,
+     "description": "Show the remove button (composer)."
+    },
+    {
+     "name": "removeLabel",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"type\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcAttachment",
+   "description": "File chip (same markup as snippets/attachment.html): icon tile by type, name, size, upload / error state and remove button. With href (and not removable) it is an <a download>. Emits: remove. Classes: .oc-attachment(--pdf/--doc/--sheet/--zip/--image, --uploading/--error) __icon __body __name __size __remove; --oc-attachment-progress while uploading.",
+   "props": [],
+   "emits": [
+    {
+     "name": "remove",
+     "args": ""
+    }
+   ],
+   "models": [],
+   "slots": []
+  },
+  {
+   "component": "OcAttachmentImage",
+   "description": "Image preview inside a message (4 : 3, same markup as snippets/attachment.html). No src = placeholder art. Classes: .oc-attachment-image, __caption",
+   "props": [
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "src",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "alt",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "art",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "caption",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": []
+  },
+  {
+   "component": "OcAttachmentList",
+   "description": "Wrapping row of file chips (snippets/attachment.html). items = AttachmentFile[]; slot default replaces them. 0.18.1: no demo files; nothing renders without items or slot. stack = one per line. as = ul (default) or div. Emits: remove(file, index). Classes: .oc-attachment-list(--stack)",
+   "props": [
+    {
+     "name": "items",
+     "type": "AttachmentFile[]",
+     "required": false,
+     "description": "",
+     "default": "() => []"
+    },
+    {
+     "name": "stack",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "as",
+     "type": "'ul' | 'div'",
+     "required": false,
+     "description": "",
+     "default": "'ul'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Files in this message'"
+    }
+   ],
+   "emits": [
+    {
+     "name": "remove",
+     "args": "file: AttachmentFile, index: number"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcAttachmentThumb",
+   "description": "Square thumbnail of a pasted screenshot (snippets/attachment.html). removeLabel adds the remove button. Emits: remove.",
+   "props": [
+    {
+     "name": "src",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "alt",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "art",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "removeLabel",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "as",
+     "type": "'div' | 'span'",
+     "required": false,
+     "description": "",
+     "default": "'div'"
+    }
+   ],
+   "emits": [
+    {
+     "name": "remove",
+     "args": ""
+    }
+   ],
+   "models": [],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::attachment",
+  "props": [
+   {
+    "name": "name",
+    "default": "''"
+   },
+   {
+    "name": "size",
+    "default": "null"
+   },
+   {
+    "name": "type",
+    "default": "null"
+   },
+   {
+    "name": "ext",
+    "default": "null"
+   },
+   {
+    "name": "href",
+    "default": "null"
+   },
+   {
+    "name": "image",
+    "default": "null"
+   },
+   {
+    "name": "state",
+    "default": "null"
+   },
+   {
+    "name": "progress",
+    "default": "0"
+   },
+   {
+    "name": "removable",
+    "default": "false"
+   },
+   {
+    "name": "removeLabel",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

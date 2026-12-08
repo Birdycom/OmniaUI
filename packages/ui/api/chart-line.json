@@ -1,0 +1,250 @@
+{
+ "name": "chart-line",
+ "description": "Line and area chart in inline SVG with axes, legend and tooltips on hover and focus",
+ "react": [
+  {
+   "component": "ChartLine",
+   "description": "`figure.oc-chart-line`: line / area chart in inline SVG with axes, legend and tooltips. Only what is passed is shown (no demo defaults).",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "sub",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Big number in the head (`oc-chart-line__value`)."
+    },
+    {
+     "name": "series",
+     "type": "ChartLineSeries[]",
+     "required": false,
+     "description": "The data; nothing is drawn without it (no demo data)."
+    },
+    {
+     "name": "labels",
+     "type": "string[]",
+     "required": false,
+     "description": "One label per point, used in the tooltips (e.g. \"January\"); without it the tooltip shows only the values."
+    },
+    {
+     "name": "xLabels",
+     "type": "string[]",
+     "required": false,
+     "description": "Short x axis labels (default: labels; no x axis without either)."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "Top of the y axis (default: a round number above the highest value)."
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "required": false,
+     "description": "0.18.0: bottom of the y axis (default 0, or a round number below the lowest negative value)."
+    },
+    {
+     "name": "rows",
+     "type": "number",
+     "required": false,
+     "description": "Gridline rows (default 4)."
+    },
+    {
+     "name": "variant",
+     "type": "\"line\" | \"area\" | \"spark\"",
+     "required": false,
+     "description": "\"area\" fills the series, \"spark\" draws only the line: no axes, grid or legend."
+    },
+    {
+     "name": "dots",
+     "type": "boolean",
+     "required": false,
+     "description": "Dots always visible."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "aria-label of the point columns."
+    },
+    {
+     "name": "format",
+     "type": "(value: number) => string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "axisWidth",
+     "type": "number | string",
+     "required": false,
+     "description": "0.18.0: width of the y axis column (`--oc-chart-line-axis-width`): a number is pixels, a string any CSS length (\"3rem\"). Give charts side by side the same width and their plots start on the same line. Default: as wide as the labels."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcChartLine",
+   "description": "Line / area chart in inline SVG (same markup as snippets/chart-line.html); tooltips open on :hover / :focus-visible (CSS only). series: { name, values, dashed? }[]; labels = one per point (tooltips), xLabels = short axis labels. max defaults to a round number above the data. variant: line | area | spark (spark: no axes, grid or legend); dots = always visible. Only what is passed is shown: no demo title, labels or data. Classes: .oc-chart-line(--area/--dots/--spark) __head __title __sub __value __body __y __plot __svg __series __area __path(--dashed) __cols __col __dot __tip __row __x; .oc-chart-legend",
+   "props": [
+    {
+     "name": "title",
+     "type": "string | number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "sub",
+     "type": "string | number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "string | number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "series",
+     "type": "ChartLineSeries[]",
+     "required": false,
+     "description": "",
+     "default": "() => []"
+    },
+    {
+     "name": "labels",
+     "type": "string[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "xLabels",
+     "type": "string[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "required": false,
+     "description": "0.18.0: bottom of the y axis (default 0, or a round number below the lowest negative value)."
+    },
+    {
+     "name": "rows",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "4"
+    },
+    {
+     "name": "variant",
+     "type": "'line' | 'area' | 'spark'",
+     "required": false,
+     "description": "",
+     "default": "'line'"
+    },
+    {
+     "name": "dots",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "axisWidth",
+     "type": "number | string",
+     "required": false,
+     "description": "0.18.0: width of the y axis column (--oc-chart-line-axis-width): a number is pixels, a string a CSS length."
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::chart-line",
+  "props": [
+   {
+    "name": "title",
+    "default": "null"
+   },
+   {
+    "name": "sub",
+    "default": "null"
+   },
+   {
+    "name": "value",
+    "default": "null"
+   },
+   {
+    "name": "series",
+    "default": "[]"
+   },
+   {
+    "name": "labels",
+    "default": "null"
+   },
+   {
+    "name": "xLabels",
+    "default": "null"
+   },
+   {
+    "name": "max",
+    "default": "null"
+   },
+   {
+    "name": "min",
+    "default": "null"
+   },
+   {
+    "name": "rows",
+    "default": "4"
+   },
+   {
+    "name": "variant",
+    "default": "'line'"
+   },
+   {
+    "name": "dots",
+    "default": "true"
+   },
+   {
+    "name": "label",
+    "default": "null"
+   },
+   {
+    "name": "axisWidth",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

@@ -1,0 +1,251 @@
+{
+ "name": "confirm-dialog",
+ "description": "Alert dialog variant: icon ring, close button, typed confirmation and a discard action - no JavaScript",
+ "react": [
+  {
+   "component": "ConfirmDialog",
+   "description": "Confirm variant of the alert dialog (`.oc-alert-dialog--confirm`).",
+   "props": [
+    {
+     "name": "type",
+     "type": "AlertDialogType",
+     "required": false,
+     "description": "Icon color; default `error` (destructive confirm)."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "message",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Message: pass as `message` or as children."
+    },
+    {
+     "name": "confirmLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "cancelLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "discardLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Optional third action at the footer start (\"Don't save\")."
+    },
+    {
+     "name": "confirmWord",
+     "type": "string",
+     "required": false,
+     "description": "The user must type this word before confirming, e.g. \"DELETE\"."
+    },
+    {
+     "name": "confirmWordLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Label above the typed field; defaults to \"Type WORD to confirm\"."
+    },
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "closeRound",
+     "type": "boolean",
+     "required": false,
+     "description": "Round close button (`oc-close--round`)."
+    },
+    {
+     "name": "closeClassName",
+     "type": "string",
+     "required": false,
+     "description": "Extra class on the close button."
+    },
+    {
+     "name": "onConfirm",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onDiscard",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Omit<DialogHTMLAttributes<HTMLDialogElement>, \"title\" | \"open\" | \"onClose\">",
+    "DialogState"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcConfirmDialog",
+   "description": "Confirm variant of the alert dialog. v-model:open. Emits `confirm`, `cancel`, `discard` (all close the dialog). With `confirmWord` the browser blocks the submit until the typed value matches (pattern + required). Slots: icon, title, default (message). Classes: .oc-alert-dialog--confirm, .oc-alert-dialog-close, .oc-alert-dialog-form, .oc-alert-dialog-typed, .oc-alert-dialog-confirm, .oc-alert-dialog-discard",
+   "props": [
+    {
+     "name": "type",
+     "type": "'success' | 'error' | 'warning' | 'info' | 'question'",
+     "required": false,
+     "description": "",
+     "default": "'error'"
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "message",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "confirmLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Confirm'"
+    },
+    {
+     "name": "cancelLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Cancel'"
+    },
+    {
+     "name": "discardLabel",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "confirmWord",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Close'"
+    },
+    {
+     "name": "closeRound",
+     "type": "boolean",
+     "required": false,
+     "description": "Round close button (.oc-close--round)."
+    },
+    {
+     "name": "closeClass",
+     "type": "string",
+     "required": false,
+     "description": "Extra class on the close button."
+    }
+   ],
+   "emits": [
+    {
+     "name": "confirm",
+     "args": ""
+    },
+    {
+     "name": "cancel",
+     "args": ""
+    },
+    {
+     "name": "discard",
+     "args": ""
+    }
+   ],
+   "models": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "slots": [
+    "icon",
+    "title",
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::confirm-dialog",
+  "props": [
+   {
+    "name": "id"
+   },
+   {
+    "name": "type",
+    "default": "'error'"
+   },
+   {
+    "name": "title",
+    "default": "null"
+   },
+   {
+    "name": "icon",
+    "default": "null"
+   },
+   {
+    "name": "cancel",
+    "default": "'Cancel'"
+   },
+   {
+    "name": "confirm",
+    "default": "'Confirm'"
+   },
+   {
+    "name": "discard",
+    "default": "null"
+   },
+   {
+    "name": "word",
+    "default": "null"
+   },
+   {
+    "name": "action",
+    "default": "null"
+   },
+   {
+    "name": "method",
+    "default": "'dialog'"
+   },
+   {
+    "name": "closeRound",
+    "default": "false"
+   },
+   {
+    "name": "closeClass",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

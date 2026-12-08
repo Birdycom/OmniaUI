@@ -1,0 +1,243 @@
+{
+ "name": "progress",
+ "description": "Progress bar",
+ "react": [
+  {
+   "component": "Progress",
+   "description": "`<div class=\"oc-progress\" role=\"progressbar\">` with an `oc-progress-bar` sized in percent.",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": false,
+     "description": "Current value (default 0); not used with `segments`."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "Maximum (default 100). With `segments`: the total (default the sum of the parts)."
+    },
+    {
+     "name": "variant",
+     "type": "\"default\" | \"success\" | \"warning\" | \"danger\"",
+     "required": false,
+     "description": "Bar color. Wins over `levels`."
+    },
+    {
+     "name": "size",
+     "type": "\"xs\" | \"sm\" | \"md\"",
+     "required": false,
+     "description": "Height: 4 px (xs), 6 px (sm) or 8 px (default)."
+    },
+    {
+     "name": "glow",
+     "type": "boolean",
+     "required": false,
+     "description": "Light top edge and a soft glow in the bar color."
+    },
+    {
+     "name": "levels",
+     "type": "boolean | [number, number]",
+     "required": false,
+     "description": "Color by the value: warning from 70 %, danger from 90 %; or your own [warning, danger] limits in percent."
+    },
+    {
+     "name": "marker",
+     "type": "number",
+     "required": false,
+     "description": "A target or schedule point, in the unit of `value`: an upright line on the track."
+    },
+    {
+     "name": "track",
+     "type": "\"plain\" | \"striped\"",
+     "required": false,
+     "description": "0.18.0: `\"striped\"` hatches the part still to do with flat stripes (`.oc-progress--striped`)."
+    },
+    {
+     "name": "segments",
+     "type": "ProgressSegment[]",
+     "required": false,
+     "description": "0.18.0: a split bar (`.oc-progress--split`): parts side by side in their tones; `value` is then ignored."
+    }
+   ],
+   "inherits": [
+    "HTMLAttributes<HTMLDivElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcProgress",
+   "description": "Progress bar. `value` of `max` (default 100). Classes: .oc-progress(--sm/--xs/--glow), .oc-progress-bar--success/warning/danger, .oc-progress-marker. `levels`: warning from 70 %, danger from 90 % (or [warning, danger]); an explicit variant wins. `marker`: a target point in the unit of `value`. 0.18.0: `track=\"striped\"` (.oc-progress--striped: flat stripes on the part still to do); `segments` [{ value, tone, label }] makes a split bar (.oc-progress--split, role img with the parts as label; `max` = total, default the sum).",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "0"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "variant",
+     "type": "'default' | 'success' | 'warning' | 'danger'",
+     "required": false,
+     "description": "",
+     "default": "'default'"
+    },
+    {
+     "name": "size",
+     "type": "'xs' | 'sm' | 'md'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "glow",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "levels",
+     "type": "boolean | [number, number]",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "marker",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "track",
+     "type": "'plain' | 'striped'",
+     "required": false,
+     "description": "",
+     "default": "'plain'"
+    },
+    {
+     "name": "segments",
+     "type": "{ value: number; tone?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'muted'; label?: string }[]",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": []
+  },
+  {
+   "component": "OcSplitBar",
+   "description": "0.18.0: a split bar (right / wrong, done / open): OcProgress with `segments` [{ value, tone, label }] and an optional legend (dot, label and value per part). `max` is the total (default the sum of the parts).",
+   "props": [
+    {
+     "name": "segments",
+     "type": "{ value: number; tone?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'muted'; label?: string }[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "size",
+     "type": "'xs' | 'sm' | 'md'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "track",
+     "type": "'plain' | 'striped'",
+     "required": false,
+     "description": "",
+     "default": "'plain'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "legend",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::progress",
+  "props": [
+   {
+    "name": "value",
+    "default": "0"
+   },
+   {
+    "name": "max",
+    "default": "null"
+   },
+   {
+    "name": "variant",
+    "default": "null"
+   },
+   {
+    "name": "label",
+    "default": "null"
+   },
+   {
+    "name": "size",
+    "default": "'md'"
+   },
+   {
+    "name": "glow",
+    "default": "false"
+   },
+   {
+    "name": "levels",
+    "default": "false"
+   },
+   {
+    "name": "marker",
+    "default": "null"
+   },
+   {
+    "name": "track",
+    "default": "'plain'"
+   },
+   {
+    "name": "segments",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

@@ -1,0 +1,180 @@
+{
+ "name": "toast-stack",
+ "description": "Toast stack: overlapping toasts that expand on hover or focus",
+ "react": [
+  {
+   "component": "Toast",
+   "description": "One `.oc-toast` notification (`role=\"alert\"` for errors, `status` otherwise).",
+   "props": [
+    {
+     "name": "variant",
+     "type": "ToastVariant",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Custom status glyph (defaults per variant)."
+    },
+    {
+     "name": "onDismiss",
+     "type": "() => void",
+     "required": false,
+     "description": "Shows the dismiss button."
+    },
+    {
+     "name": "dismissLabel",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "action",
+     "type": "ToastAction",
+     "required": false,
+     "description": "0.18.0: a button in the toast (\"Undo\"); a click runs `onClick` and then `onDismiss`."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLDivElement>, \"title\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcToast",
+   "description": "One notification. Emits `dismiss`. role=\"alert\" for errors, role=\"status\" otherwise. Slots: icon, title, default (description). Classes: .oc-toast--success/error/warning/info, -icon, -body, -title, -description, -close 0.18.0: `action` { label, onClick }: a button in the toast (.oc-toast-action); a click runs onClick and emits `dismiss`.",
+   "props": [
+    {
+     "name": "variant",
+     "type": "'success' | 'error' | 'warning' | 'info'",
+     "required": false,
+     "description": "",
+     "default": "'info'"
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "dismissible",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "dismissLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Dismiss'"
+    },
+    {
+     "name": "action",
+     "type": "{ label: string; onClick: () => void }",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [
+    {
+     "name": "dismiss",
+     "args": ""
+    }
+   ],
+   "models": [],
+   "slots": [
+    "icon",
+    "title",
+    "default"
+   ]
+  },
+  {
+   "component": "OcToastContainer",
+   "description": "Fixed stack that renders the useToast() queue. Mount once near the app root. Classes: .oc-toast-container(--top/--static). 0.19.0: on popover=\"manual\" in the top layer, above an open modal dialog.",
+   "props": [
+    {
+     "name": "position",
+     "type": "'bottom' | 'top'",
+     "required": false,
+     "description": "",
+     "default": "'bottom'"
+    },
+    {
+     "name": "static",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::toast",
+  "props": [
+   {
+    "name": "variant",
+    "default": "'info'"
+   },
+   {
+    "name": "title",
+    "default": "null"
+   },
+   {
+    "name": "icon",
+    "default": "null"
+   },
+   {
+    "name": "dismissible",
+    "default": "true"
+   },
+   {
+    "name": "auto",
+    "default": "false"
+   },
+   {
+    "name": "action",
+    "default": "null"
+   },
+   {
+    "name": "actionClick",
+    "default": "null"
+   },
+   {
+    "name": "actionHref",
+    "default": "null"
+   },
+   {
+    "name": "actionAttributes",
+    "default": "[]"
+   }
+  ]
+ },
+ "events": []
+}

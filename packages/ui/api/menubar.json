@@ -1,0 +1,85 @@
+{
+ "name": "menubar",
+ "description": "Menubar: horizontal menu bar built from popover dropdown menus",
+ "react": [
+  {
+   "component": "Menubar",
+   "description": "Horizontal menu bar (`.oc-menubar`, role=\"menubar\") with one popover dropdown menu per trigger. ArrowLeft / Right move along the bar.",
+   "props": [
+    {
+     "name": "menus",
+     "type": "MenubarMenu[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the bar (aria-label)."
+    }
+   ],
+   "inherits": [
+    "HTMLAttributes<HTMLDivElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcMenuEntries",
+   "description": "The items of an .oc-dropdown-menu[role=menu] from data, shared by OcMenubar and OcContextMenu. An entry: { label, shortcut?, checked? (menuitemcheckbox, keeps the menu open), destructive?, disabled?, onSelect?, items? (sub-menu) } | { separator: true } | { heading }. Classes: .oc-dropdown-item(--destructive), -shortcut, -separator, -label, -sub, -submenu",
+   "props": [
+    {
+     "name": "items",
+     "type": "MenuEntry[]",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": []
+  },
+  {
+   "component": "OcMenubar",
+   "description": "Horizontal menu bar built from popover dropdown menus (same markup as packages/ui/snippets/menubar.html). menus: [{ label, items (see OcMenuEntries), id? }]. Slot `menu-{index}` (scoped: { menu }) replaces the items of that menu. `label` = aria-label of the bar. Attributes land on the bar. Classes: .oc-menubar, .oc-menubar-trigger, .oc-dropdown-menu",
+   "props": [
+    {
+     "name": "menus",
+     "type": "MenubarMenu[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "`menu-${i}`"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::menubar",
+  "props": [
+   {
+    "name": "menus",
+    "default": "[]"
+   },
+   {
+    "name": "label",
+    "default": "null"
+   },
+   {
+    "name": "id",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

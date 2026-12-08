@@ -1,0 +1,341 @@
+{
+ "name": "rich-text",
+ "description": "Small rich text editor for mail texts and signatures",
+ "react": [
+  {
+   "component": "RichText",
+   "description": "`div.oc-rich-text`: toolbar (bold, italic, underline, lists, link, image, clear, undo, redo) over a sanitized rich text field.",
+   "props": [
+    {
+     "name": "engine",
+     "type": "RichTextEngineSource",
+     "required": true,
+     "description": "The editing engine: `import Squire from \"squire-rte\"`."
+    },
+    {
+     "name": "sanitize",
+     "type": "RichTextSanitizer",
+     "required": true,
+     "description": "The sanitizer: `import DOMPurify from \"dompurify\"`, or a function html => clean html."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "Controlled HTML. Not written into the editor while it has focus (applied on blur)."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onChange",
+     "type": "(html: string) => void",
+     "required": false,
+     "description": "The HTML after every change (\"\" when empty)."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "readOnly",
+     "type": "boolean",
+     "required": false,
+     "description": "Text can be read and selected, not changed; the toolbar is hidden."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "Hidden input with the HTML, for a plain form post."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the text box (default labels.content, \"Message\")."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<RichTextLabels>",
+     "required": false,
+     "description": "Texts of the toolbar, the link field and the notices (English by default)."
+    },
+    {
+     "name": "toolbar",
+     "type": "Array<RichTextCommand | \"|\">",
+     "required": false,
+     "description": "Commands in order; \"|\" starts a new group."
+    },
+    {
+     "name": "minHeight",
+     "type": "string",
+     "required": false,
+     "description": "Minimum height of the text (CSS length, default 10rem)."
+    },
+    {
+     "name": "onImageUpload",
+     "type": "(file: File) => Promise<string | { url: string }> | string | { url: string }",
+     "required": false,
+     "description": "Upload an image and return its https URL. Without it an image becomes a data: URI up to maxImageSize."
+    },
+    {
+     "name": "maxImageSize",
+     "type": "number",
+     "required": false,
+     "description": "Largest data: image in bytes (default 256 KB)."
+    },
+    {
+     "name": "onNotice",
+     "type": "(notice: RichTextNotice) => void",
+     "required": false,
+     "description": "A pasted local image, an image that is too large, an upload that failed."
+    },
+    {
+     "name": "paper",
+     "type": "boolean",
+     "required": false,
+     "description": "A light canvas in both themes, as the message looks in a mail program."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "description": "Red border (validation)."
+    },
+    {
+     "name": "apiRef",
+     "type": "Ref<RichTextApi | null>",
+     "required": false,
+     "description": "The editor API (getHTML, setHTML, focus, exec, engine ...)."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\" | \"children\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcRichText",
+   "description": "Rich text (0.18.0): a small editor for mail texts and signatures. Pass the engine and the sanitizer yourself, so they are only in the bundles that use them: import Squire from 'squire-rte'; import DOMPurify from 'dompurify'; <OcRichText v-model=\"html\" :engine=\"Squire\" :sanitize=\"DOMPurify\" /> Without either the editor shows why and stays read-only. Sanitize the HTML on the server too before you store or send it. Events: update:modelValue (html), notice ({ type, message }). Prop image-upload: (file) => url; else data: images up to max-image-size. Classes: .oc-rich-text (--paper, --error), .oc-rich-text__toolbar, .oc-rich-text__content, .oc-rich-text__link, .oc-rich-text__notice",
+   "props": [
+    {
+     "name": "engine",
+     "type": "RichTextEngineSource",
+     "required": true,
+     "description": "The editing engine: import Squire from 'squire-rte'."
+    },
+    {
+     "name": "sanitize",
+     "type": "RichTextSanitizer",
+     "required": true,
+     "description": "The sanitizer: import DOMPurify from 'dompurify', or a function html => clean html."
+    },
+    {
+     "name": "modelValue",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "''"
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "readOnly",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "Hidden input with the HTML, for a plain form post.",
+     "default": "undefined"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the text box (default labels.content, \"Message\").",
+     "default": "undefined"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<RichTextLabels>",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "toolbar",
+     "type": "Array<RichTextCommand | '|'>",
+     "required": false,
+     "description": "",
+     "default": "() => richTextToolbar"
+    },
+    {
+     "name": "minHeight",
+     "type": "string",
+     "required": false,
+     "description": "Minimum height of the text (CSS length, default 10rem).",
+     "default": "undefined"
+    },
+    {
+     "name": "imageUpload",
+     "type": "(file: File) => Promise<string | { url: string }> | string | { url: string }",
+     "required": false,
+     "description": "Upload an image and return its https URL; without it an image becomes a data: URI up to maxImageSize.",
+     "default": "undefined"
+    },
+    {
+     "name": "maxImageSize",
+     "type": "number",
+     "required": false,
+     "description": "Largest data: image in bytes (default 256 KB).",
+     "default": "undefined"
+    },
+    {
+     "name": "paper",
+     "type": "boolean",
+     "required": false,
+     "description": "A light canvas in both themes, as the message looks in a mail program."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    }
+   ],
+   "emits": [
+    {
+     "name": "update:modelValue",
+     "args": "html: string"
+    },
+    {
+     "name": "notice",
+     "args": "notice: RichTextNotice"
+    }
+   ],
+   "models": [],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::rich-text",
+  "props": [
+   {
+    "name": "name",
+    "default": "null"
+   },
+   {
+    "name": "value",
+    "default": "''"
+   },
+   {
+    "name": "placeholder",
+    "default": "null"
+   },
+   {
+    "name": "label",
+    "default": "null"
+   },
+   {
+    "name": "paper",
+    "default": "false"
+   },
+   {
+    "name": "invalid",
+    "default": "false"
+   },
+   {
+    "name": "disabled",
+    "default": "false"
+   },
+   {
+    "name": "readonly",
+    "default": "false"
+   },
+   {
+    "name": "uploadUrl",
+    "default": "null"
+   },
+   {
+    "name": "maxImageSize",
+    "default": "null"
+   },
+   {
+    "name": "minHeight",
+    "default": "null"
+   },
+   {
+    "name": "labels",
+    "default": "[]"
+   },
+   {
+    "name": "toolbar",
+    "default": "null"
+   },
+   {
+    "name": "id",
+    "default": "null"
+   }
+  ]
+ },
+ "events": [
+  {
+   "name": "oc-rich-text-change",
+   "module": "rich-text"
+  },
+  {
+   "name": "oc-rich-text-error",
+   "module": "rich-text"
+  },
+  {
+   "name": "oc-rich-text-notice",
+   "module": "rich-text"
+  },
+  {
+   "name": "oc-rich-text-ready",
+   "module": "rich-text"
+  }
+ ]
+}

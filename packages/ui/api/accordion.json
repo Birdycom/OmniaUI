@@ -1,0 +1,103 @@
+{
+ "name": "accordion",
+ "description": "Exclusive accordion on <details name> — no JavaScript",
+ "react": [
+  {
+   "component": "Accordion",
+   "description": "`<div class=\"oc-accordion\">`",
+   "props": [
+    {
+     "name": "flush",
+     "type": "boolean",
+     "required": false,
+     "description": "No outer border or radius (`oc-accordion--flush`): edge to edge with the parent, for inside a card or a panel."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "Group name for all items: one open at a time (native exclusive details). Without it (and without a `name` on the items) several items can be open together."
+    }
+   ],
+   "inherits": [
+    "HTMLAttributes<HTMLDivElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcAccordion",
+   "description": "Exclusive accordion on <details name>. Put OcAccordionItem children inside; they share one group name. multiple: no group name, so several items can be open together. flush: no outer border or radius (.oc-accordion--flush).",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "multiple",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "flush",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcAccordionItem",
+   "description": "One accordion section (details/summary). v-model:open; default slot = content, `title` prop or slot = trigger. Script-controlled (0.17.0): bind `expanded` (v-model:expanded, or :expanded + @update:expanded) and the item becomes div.oc-accordion-item (.is-open) with a <button> trigger, for state in your own code; `disabled` dims that trigger.",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "expanded",
+     "type": "boolean | undefined",
+     "default": "undefined"
+    }
+   ],
+   "slots": [
+    "title",
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::accordion",
+  "props": [
+   {
+    "name": "flush",
+    "default": "false"
+   }
+  ]
+ },
+ "events": []
+}

@@ -1,0 +1,250 @@
+{
+ "name": "popover",
+ "description": "Floating panel on popover + anchor positioning - no JavaScript",
+ "react": [
+  {
+   "component": "Popover",
+   "description": "Trigger + `<div class=\"oc-popover\" popover>` floating panel. Without `trigger`: root of the compound Popover.",
+   "props": [
+    {
+     "name": "trigger",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Content of the trigger button. Leave it out for the compound API: `<PopoverTrigger>`, `<PopoverContent>` (and `<PopoverAnchor>`) as children."
+    },
+    {
+     "name": "triggerProps",
+     "type": "ButtonProps",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "text",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Short body text (`oc-popover-text`)."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "Compound API: open state (controlled); with `onOpenChange`."
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "description": "Compound API: open on the first render (uncontrolled)."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": "Compound API: called with the new open state (trigger click, Esc, outside click, close())."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLDivElement>, \"title\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcPopover",
+   "description": "Floating panel on the popover attribute + anchor positioning. Trigger = `trigger` slot (scoped: { id }) or a default outline button with `label`. Default slot = panel content. Classes: .oc-popover(--sm/--lg), -title, -text. Attributes land on the panel. Compound (0.17.0): put OcPopoverTrigger, OcPopoverContent (and OcPopoverAnchor) in the default slot; the open state is v-model:open (or default-open), the default slot is then scoped: { open, close }.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md' | 'lg'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "open",
+     "type": "boolean | undefined",
+     "default": "undefined"
+    }
+   ],
+   "slots": [
+    "default",
+    "trigger"
+   ]
+  },
+  {
+   "component": "OcPopoverAnchor",
+   "description": "Anchor of the compound OcPopover (0.17.0): OcPopoverContent is positioned against this element instead of the trigger. 0.18.0: the panel opens with this element as its source (showPopover({ source })), so CSS anchor positioning uses it without an anchor name in a style; a getBoundingClientRect fallback where the browser has no anchor positioning.",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcPopoverContent",
+   "description": "Panel of the compound OcPopover (0.17.0): <div class=\"oc-popover\" popover>, shown and hidden from the v-model:open state; trigger clicks, Esc and outside clicks update it. side: top | right | bottom (default) | left; align: start (default) | center | end; side-offset in px (default 4). title / text as in OcPopover. Default slot (scoped: { close }). 0.18.0: lazy (the default slot renders from the first open on; with unmount-on-close only while open), match-trigger-width (as wide as the trigger or anchor: data-match-width + CSS anchor-size, px fallback), and the fallback placement (no anchor positioning) flips to the other side and shifts to stay inside the viewport. Classes: .oc-popover(--sm/--lg)[data-side][data-align][data-match-width], -title, -text",
+   "props": [
+    {
+     "name": "side",
+     "type": "'top' | 'right' | 'bottom' | 'left'",
+     "required": false,
+     "description": "",
+     "default": "'bottom'"
+    },
+    {
+     "name": "align",
+     "type": "'start' | 'center' | 'end'",
+     "required": false,
+     "description": "",
+     "default": "'start'"
+    },
+    {
+     "name": "sideOffset",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md' | 'lg'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lazy",
+     "type": "boolean",
+     "required": false,
+     "description": "0.18.0: render the default slot only from the first open on"
+    },
+    {
+     "name": "unmountOnClose",
+     "type": "boolean",
+     "required": false,
+     "description": "0.18.0: with lazy, unmount the slot again when the panel closes"
+    },
+    {
+     "name": "matchTriggerWidth",
+     "type": "boolean",
+     "required": false,
+     "description": "0.18.0: as wide as the trigger (or OcPopoverAnchor)"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcPopoverTrigger",
+   "description": "Trigger of the compound OcPopover (0.17.0): an outline OcButton with popovertarget (so it is also the implicit anchor), or with as-child the only element in the default slot (it must be a <button>). Classes: .oc-btn",
+   "props": [
+    {
+     "name": "variant",
+     "type": "'default' | 'secondary' | 'outline' | 'ghost' | 'link'",
+     "required": false,
+     "description": "",
+     "default": "'outline'"
+    },
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Merge the trigger into the only slot element (a <button>) instead of rendering one."
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::popover",
+  "props": [
+   {
+    "name": "id",
+    "default": "null"
+   },
+   {
+    "name": "title",
+    "default": "null"
+   },
+   {
+    "name": "text",
+    "default": "null"
+   },
+   {
+    "name": "size",
+    "default": "null"
+   },
+   {
+    "name": "trigger",
+    "default": "'Open'"
+   },
+   {
+    "name": "variant",
+    "default": "'outline'"
+   },
+   {
+    "name": "model",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

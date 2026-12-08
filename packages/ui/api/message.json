@@ -1,0 +1,235 @@
+{
+ "name": "message",
+ "description": "Chat bubble: incoming and outgoing, sender, avatar, time, read receipt, hover actions, grouping, reply quote and date divider",
+ "react": [
+  {
+   "component": "Message",
+   "description": "`article.oc-message`: one chat bubble with avatar, meta and hover actions.",
+   "props": [
+    {
+     "name": "onAction",
+     "type": "(name: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "direction",
+     "type": "\"in\" | \"out\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "sender",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "avatar",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Initials in the avatar."
+    },
+    {
+     "name": "time",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "datetime",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "status",
+     "type": "\"sent\" | \"read\" | \"failed\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "statusLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Default \"Sent\" / \"Read\" / \"Failed\"."
+    },
+    {
+     "name": "statusIcon",
+     "type": "boolean",
+     "required": false,
+     "description": "Double check icon before the status."
+    },
+    {
+     "name": "continued",
+     "type": "boolean",
+     "required": false,
+     "description": "Follows a message of the same sender (no name; avatar on the last one)."
+    },
+    {
+     "name": "quote",
+     "type": "{ href?: string; sender: ReactNode; text: ReactNode }",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "text",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A string becomes one paragraph; pass elements for lists, links and more paragraphs."
+    },
+    {
+     "name": "attachments",
+     "type": "MessageAttachment[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "actions",
+     "type": "MessageAction[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "aria-label of the row, e.g. \"Customer 1, 09:12\"."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"id\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcMessage",
+   "description": "Chat bubble (same markup as snippets/message.html): incoming / outgoing, sender, avatar, time, read receipt, reply quote, attachments and hover actions. Slot default = extra text content. Emits: action(name). Classes: .oc-message(--out/--continued) __avatar __bubble __sender __quote __text __attachments __meta __status(--read/--failed) __actions __action",
+   "props": [],
+   "emits": [
+    {
+     "name": "action",
+     "args": "name: string"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcMessageList",
+   "description": "Column of messages and dividers (snippets/message.html). items: (MessageData | { divider, system? })[] (0.18.0: empty by default, no demo conversation); slot default replaces them. log = role=\"log\" (default true). Emits: action(name, message, index). Classes: .oc-message-list, .oc-message-divider(--system)",
+   "props": [
+    {
+     "name": "items",
+     "type": "MessageListItem[]",
+     "required": false,
+     "description": "",
+     "default": "() => []"
+    },
+    {
+     "name": "log",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Conversation'"
+    }
+   ],
+   "emits": [
+    {
+     "name": "action",
+     "args": "name: string, message: MessageData, index: number"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::message",
+  "props": [
+   {
+    "name": "direction",
+    "default": "'in'"
+   },
+   {
+    "name": "sender",
+    "default": "null"
+   },
+   {
+    "name": "avatar",
+    "default": "null"
+   },
+   {
+    "name": "time",
+    "default": "null"
+   },
+   {
+    "name": "datetime",
+    "default": "null"
+   },
+   {
+    "name": "status",
+    "default": "null"
+   },
+   {
+    "name": "statusLabel",
+    "default": "null"
+   },
+   {
+    "name": "statusIcon",
+    "default": "false"
+   },
+   {
+    "name": "continued",
+    "default": "false"
+   },
+   {
+    "name": "quote",
+    "default": "null"
+   },
+   {
+    "name": "text",
+    "default": "null"
+   },
+   {
+    "name": "html",
+    "default": "null"
+   },
+   {
+    "name": "attachments",
+    "default": "[]"
+   },
+   {
+    "name": "actions",
+    "default": "[]"
+   },
+   {
+    "name": "label",
+    "default": "null"
+   },
+   {
+    "name": "id",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

@@ -1,0 +1,105 @@
+{
+ "name": "pagination",
+ "description": "Pagination",
+ "react": [
+  {
+   "component": "Pagination",
+   "description": "`<nav class=\"oc-pagination\">` with numbered links and `aria-current=\"page\"`.",
+   "props": [
+    {
+     "name": "page",
+     "type": "number",
+     "required": true,
+     "description": "Current page (1-based)."
+    },
+    {
+     "name": "pageCount",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onPageChange",
+     "type": "(page: number) => void",
+     "required": false,
+     "description": "Called with the new page; when set, link navigation is prevented."
+    },
+    {
+     "name": "hrefFor",
+     "type": "(page: number) => string",
+     "required": false,
+     "description": "Builds the href of a page (default `?page=n`)."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"onChange\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcPagination",
+   "description": "Pagination. v-model = current page (1-based), `pages` = page count. Links point to `hrefFor(page)` (default ?page=n); without a custom hrefFor, clicks update the model instead of navigating.",
+   "props": [
+    {
+     "name": "pages",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "hrefFor",
+     "type": "(page: number) => string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Pagination'"
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "number",
+     "default": "1"
+    }
+   ],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::pagination",
+  "props": [
+   {
+    "name": "paginator",
+    "default": "null"
+   },
+   {
+    "name": "current",
+    "default": "1"
+   },
+   {
+    "name": "total",
+    "default": "1"
+   },
+   {
+    "name": "url",
+    "default": "'?page=%d'"
+   },
+   {
+    "name": "label",
+    "default": "'Pagination'"
+   },
+   {
+    "name": "window",
+    "default": "2"
+   }
+  ]
+ },
+ "events": []
+}

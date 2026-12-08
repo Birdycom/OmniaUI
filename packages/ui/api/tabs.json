@@ -1,0 +1,273 @@
+{
+ "name": "tabs",
+ "description": "Tabs with radio inputs and :has() — no JavaScript",
+ "react": [
+  {
+   "component": "Tabs",
+   "description": "`.oc-tabset`: radio triggers + panels; CSS (`:has()`) shows the selected panel. `mode=\"buttons\"`: class-toggle tabs.",
+   "props": [
+    {
+     "name": "tabs",
+     "type": "TabItem[]",
+     "required": false,
+     "description": "The tabs (props API). Leave it out for the compound API: `<TabsList>`, `<TabsTrigger>` and `<TabsContent>` as children."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": "Called with the new value (same as `onChange`; the compound name)."
+    },
+    {
+     "name": "module",
+     "type": "string",
+     "required": false,
+     "description": "Module color (`data-module` on the root)."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "Radio group name (generated when omitted); in buttons mode the base of the tab and panel ids."
+    },
+    {
+     "name": "variant",
+     "type": "\"pill\" | \"vertical\"",
+     "required": false,
+     "description": "Line tabs (default), a muted track with a raised pill (`pill`) or the tabs beside the panels (`vertical`)."
+    },
+    {
+     "name": "mode",
+     "type": "\"radio\" | \"buttons\"",
+     "required": false,
+     "description": "`radio` (default): radio inputs and `:has()`, no state needed. `buttons`: class-toggle tabs, `button[role=tab]` with `aria-selected` and `.is-active` on the panel (the component holds the state)."
+    },
+    {
+     "name": "listLabel",
+     "type": "string",
+     "required": false,
+     "description": "`aria-label` of the tab list."
+    },
+    {
+     "name": "listClassName",
+     "type": "string",
+     "required": false,
+     "description": "Extra class for the tab list."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcTabs",
+   "description": "Tabs with radio inputs and :has() (the CSS switches the panels). v-model = value of the active tab. One named slot per tab value renders its panel: <template #account>...</template>. variant: pill | vertical. mode=\"buttons\": class-toggle tabs (button role=tab, aria-selected, .is-active on the panel). Tab items may have an icon (webicon name), a count (+ countTone) and disabled. Compound (0.17.0): leave out `tabs` and use OcTabsList / OcTabsTrigger / OcTabsContent as children (class-toggle tabs, arrow keys); v-model / default-value = the active value. module = data-module on the root. Classes: .oc-tabs (compound root), .oc-tabset, .oc-tab-list(--pill/--vertical), .oc-tab-trigger, .oc-tab-panel, .oc-data-table-tabs, .oc-data-table-tab-count",
+   "props": [
+    {
+     "name": "tabs",
+     "type": "TabItem[]",
+     "required": false,
+     "description": "The tabs (props API). Leave it out for the compound API."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": "Compound API: active value when v-model is not bound."
+    },
+    {
+     "name": "module",
+     "type": "string",
+     "required": false,
+     "description": "Module color (data-module on the root)."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "variant",
+     "type": "'pill' | 'vertical'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "mode",
+     "type": "'radio' | 'buttons'",
+     "required": false,
+     "description": "radio (default): radio inputs + :has(). buttons: class-toggle tabs (the component holds the state).",
+     "default": "'radio'"
+    },
+    {
+     "name": "listLabel",
+     "type": "string",
+     "required": false,
+     "description": "aria-label of the tab list."
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "string"
+    }
+   ],
+   "slots": [
+    "default",
+    "key(tab)"
+   ]
+  },
+  {
+   "component": "OcTabsContent",
+   "description": "Panel of the compound OcTabs (0.17.0): .oc-tab-panel[role=tabpanel], .is-active when `value` is selected. force-mount (default true) keeps the content in the DOM while hidden; false renders only the active panel's content. Classes: .oc-tab-panel, .is-active",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "forceMount",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcTabsList",
+   "description": "Tab list of the compound OcTabs (0.17.0): .oc-tab-list[role=tablist]. Arrow keys (Up/Down when vertical), Home and End move between the enabled OcTabsTrigger buttons. variant overrides the one of OcTabs; counts adds .oc-data-table-tabs. Classes: .oc-tab-list(--pill/--vertical), .oc-data-table-tabs",
+   "props": [
+    {
+     "name": "variant",
+     "type": "'pill' | 'vertical'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "counts",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcTabsTrigger",
+   "description": "Tab of the compound OcTabs (0.17.0): button.oc-tab-trigger[role=tab] that selects `value`. icon = webicon name before the label, count (+ count-tone) after it. Classes: .oc-tab-trigger, .oc-data-table-tab-count(--success/--info/--warning)",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "icon",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "count",
+     "type": "string | number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "countTone",
+     "type": "'success' | 'info' | 'warning'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::tabs",
+  "props": [
+   {
+    "name": "name"
+   },
+   {
+    "name": "tabs",
+    "default": "[]"
+   },
+   {
+    "name": "active",
+    "default": "0"
+   },
+   {
+    "name": "variant",
+    "default": "null"
+   },
+   {
+    "name": "mode",
+    "default": "'radio'"
+   },
+   {
+    "name": "label",
+    "default": "null"
+   },
+   {
+    "name": "model",
+    "default": "null"
+   },
+   {
+    "name": "module",
+    "default": "null"
+   }
+  ]
+ },
+ "events": [
+  {
+   "name": "oc-tabs-change",
+   "module": "tabs"
+  }
+ ]
+}

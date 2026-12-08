@@ -1,0 +1,137 @@
+{
+ "name": "sortable-row",
+ "description": "Table row with a drag grip and drag / drop states (styling only)",
+ "react": [
+  {
+   "component": "SortableRow",
+   "description": "`tr.oc-sortable-row[draggable]` with a `button.oc-sortable-row-grip` in the first cell.",
+   "props": [
+    {
+     "name": "gripLabel",
+     "type": "string",
+     "required": true,
+     "description": "Accessible name of the grip, e.g. \"Move Install\"."
+    },
+    {
+     "name": "dragging",
+     "type": "boolean",
+     "required": false,
+     "description": "This row is being moved (`.is-dragging`)."
+    },
+    {
+     "name": "drop",
+     "type": "\"before\" | \"after\" | null",
+     "required": false,
+     "description": "Show the drop line above or below this row."
+    },
+    {
+     "name": "locked",
+     "type": "boolean",
+     "required": false,
+     "description": "Locked row: no dragging, grip disabled."
+    },
+    {
+     "name": "grabbed",
+     "type": "boolean",
+     "required": false,
+     "description": "Picked up with the keyboard (grip `aria-pressed`)."
+    },
+    {
+     "name": "onGripKeyDown",
+     "type": "(e: React.KeyboardEvent<HTMLButtonElement>) => void",
+     "required": false,
+     "description": "Keyboard handler for the grip (e.g. ArrowUp / ArrowDown to move)."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "HTMLAttributes<HTMLTableRowElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcSortableRow",
+   "description": "Table row with a drag grip. Styling only: listen to @dragstart / @dragover / @drop on the component (they fall through to the <tr>) and set `dragging` / `drop` yourself. Emits `grip-keydown` for keyboard moves. Classes: tr.oc-sortable-row(.is-dragging/.is-drop-before/.is-drop-after), td.oc-sortable-row-grip-cell, button.oc-sortable-row-grip",
+   "props": [
+    {
+     "name": "gripLabel",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "dragging",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "drop",
+     "type": "'before' | 'after' | null",
+     "required": false,
+     "description": "",
+     "default": "null"
+    },
+    {
+     "name": "locked",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "grabbed",
+     "type": "boolean",
+     "required": false,
+     "description": "Picked up with the keyboard (aria-pressed). Leave undefined when not used.",
+     "default": "undefined"
+    }
+   ],
+   "emits": [
+    {
+     "name": "grip-keydown",
+     "args": "e: KeyboardEvent"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::sortable-row",
+  "props": [
+   {
+    "name": "grip",
+    "default": "'Move row'"
+   },
+   {
+    "name": "dragging",
+    "default": "false"
+   },
+   {
+    "name": "drop",
+    "default": "null"
+   },
+   {
+    "name": "locked",
+    "default": "false"
+   },
+   {
+    "name": "grabbed",
+    "default": "null"
+   },
+   {
+    "name": "gripAttributes",
+    "default": "[]"
+   }
+  ]
+ },
+ "events": []
+}

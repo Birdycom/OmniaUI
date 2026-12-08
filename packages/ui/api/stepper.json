@@ -1,0 +1,112 @@
+{
+ "name": "stepper",
+ "description": "Wizard step navigation: done, active and upcoming steps (vertical or horizontal)",
+ "react": [
+  {
+   "component": "Stepper",
+   "description": "`<ol class=\"oc-stepper\">`: done, active and upcoming steps.",
+   "props": [
+    {
+     "name": "steps",
+     "type": "StepperStep[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "current",
+     "type": "number",
+     "required": true,
+     "description": "Index of the active step (0-based). Earlier steps are done, later ones disabled."
+    },
+    {
+     "name": "horizontal",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onStepChange",
+     "type": "(index: number) => void",
+     "required": false,
+     "description": "Called when an enabled step is clicked."
+    },
+    {
+     "name": "isStepEnabled",
+     "type": "(index: number) => boolean",
+     "required": false,
+     "description": "0.18.0: which steps can be clicked (default: the done ones and the active one, `index <= current`). Return true for a later step the visitor may already open (a wizard where the steps do not depend on each other)."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLOListElement>, \"onChange\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcStepper",
+   "description": "Wizard step navigation. v-model = index of the active step (0-based); earlier steps are done and clickable, later steps are disabled. Classes: .oc-stepper(--horizontal), .oc-stepper-item(--done/--active), -label, -meta. isStepEnabled (0.18.0): (index) => boolean, which steps can be clicked (default: index <= current).",
+   "props": [
+    {
+     "name": "steps",
+     "type": "StepperStep[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "horizontal",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "isStepEnabled",
+     "type": "(index: number) => boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "number",
+     "default": "0"
+    }
+   ],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::stepper",
+  "props": [
+   {
+    "name": "steps",
+    "default": "[]"
+   },
+   {
+    "name": "current",
+    "default": "1"
+   },
+   {
+    "name": "horizontal",
+    "default": "false"
+   },
+   {
+    "name": "label",
+    "default": "null"
+   },
+   {
+    "name": "action",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

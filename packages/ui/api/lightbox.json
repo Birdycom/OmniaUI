@@ -1,0 +1,104 @@
+{
+ "name": "lightbox",
+ "description": "Image viewer on a native <dialog> with prev / next, counter and caption",
+ "react": [
+  {
+   "component": "Lightbox",
+   "description": "`.oc-lightbox-thumbs` + `<dialog class=\"oc-lightbox\">`. Controlled with `open` / `onOpenChange`, or uncontrolled.",
+   "props": [
+    {
+     "name": "images",
+     "type": "LightboxImage[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Text in the top bar (`oc-lightbox__title`)."
+    },
+    {
+     "name": "thumbnails",
+     "type": "boolean",
+     "required": false,
+     "description": "Render the thumbnail grid that opens the viewer. Default true."
+    }
+   ],
+   "inherits": [
+    "Omit<DialogHTMLAttributes<HTMLDialogElement>, \"title\" | \"open\" | \"onClose\">",
+    "DialogState"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcLightbox",
+   "description": "Lightbox on a native <dialog> (same markup as snippets/lightbox.html). v-model:open controls it. images: { src?, alt, caption?, thumb? }[] (no src = placeholder art). Prev / next are anchor links; with JavaScript they scroll without putting #slide in the address, and closing removes a slide hash of this viewer. Slot: caption (scoped: { image, index }). Classes: .oc-lightbox(--single), __bar, __title, __close, __track, __slide, __media, __nav(--prev/--next), __caption, __counter; .oc-lightbox-thumbs / -thumb.",
+   "props": [
+    {
+     "name": "images",
+     "type": "{ src?: string; alt: string; caption?: string; thumb?: string }[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Photo viewer'"
+    },
+    {
+     "name": "thumbnails",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "slots": [
+    "caption"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::lightbox",
+  "props": [
+   {
+    "name": "id"
+   },
+   {
+    "name": "images",
+    "default": "[]"
+   },
+   {
+    "name": "title",
+    "default": "null"
+   },
+   {
+    "name": "label",
+    "default": "'Photo viewer'"
+   },
+   {
+    "name": "thumbnails",
+    "default": "true"
+   }
+  ]
+ },
+ "events": []
+}

@@ -1,0 +1,106 @@
+{
+ "name": "back-link",
+ "description": "Outline link that names its destination (Back to Products)",
+ "react": [
+  {
+   "component": "BackLink",
+   "description": "`<a class=\"oc-back-link\">Back to Products</a>`; with `fallbackHref` it goes back in the history when it can, with `onBack` a plain click runs your own back action, with `as` it renders your router link.",
+   "props": [
+    {
+     "name": "fallbackHref",
+     "type": "string",
+     "required": false,
+     "description": "Where the link goes when there is no page of this site to go back to (opened from a bookmark, a mail, a new tab). With it, a click goes back in the history (filters and scroll position stay) when the visitor came from this site."
+    },
+    {
+     "name": "fallbackLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Label shown when the link goes to `fallbackHref` (e.g. \"Back to Products\" where the history label is \"Back\")."
+    },
+    {
+     "name": "onBack",
+     "type": "() => void",
+     "required": false,
+     "description": "0.18.0: your own back action (router navigate, close a panel). A plain click calls it instead of following the link or going back in the history; Ctrl/Cmd/Shift and middle click keep the browser behaviour (open href in a new tab)."
+    },
+    {
+     "name": "as",
+     "type": "ElementType",
+     "required": false,
+     "description": "0.18.0: render this element or component instead of `<a>` (a router `Link`); other props such as `to` fall through."
+    }
+   ],
+   "inherits": [
+    "AnchorHTMLAttributes<HTMLAnchorElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcBackLink",
+   "description": "Outline link that names its destination (Back to Products). fallbackHref: where the link goes when there is no page of this site to go back to; with it, a click goes back in the history (filters and scroll position stay) when the visitor came from this site (same-origin referrer or more than one history entry). fallbackLabel (or slot `fallback`): the label while the link goes to fallbackHref. 0.18.0: @back — with a listener a plain click emits `back` instead of navigating (Ctrl/Cmd/Shift/middle click keep the browser behaviour); `as` renders another tag or component (RouterLink …; `to` and other attributes fall through).",
+   "props": [
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'#'"
+    },
+    {
+     "name": "fallbackHref",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "fallbackLabel",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "as",
+     "type": "string | Component",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [
+    {
+     "name": "back",
+     "args": ""
+    }
+   ],
+   "models": [],
+   "slots": [
+    "fallback",
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::back-link",
+  "props": [
+   {
+    "name": "href",
+    "default": "'#'"
+   },
+   {
+    "name": "fallbackHref",
+    "default": "null"
+   },
+   {
+    "name": "fallbackLabel",
+    "default": "null"
+   }
+  ]
+ },
+ "events": [
+  {
+   "name": "oc-back",
+   "module": "back-link"
+  }
+ ]
+}

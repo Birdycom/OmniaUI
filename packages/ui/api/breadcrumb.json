@@ -1,0 +1,251 @@
+{
+ "name": "breadcrumb",
+ "description": "Breadcrumb",
+ "react": [
+  {
+   "component": "Breadcrumb",
+   "description": "`<nav class=\"oc-breadcrumb\">` with links and a final `aria-current=\"page\"` item; or the compound parts as children.",
+   "props": [
+    {
+     "name": "items",
+     "type": "BreadcrumbItemData[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "separator",
+     "type": "Separator",
+     "required": false,
+     "description": "`\"slash\"` (default) or `\"chevron\"` (›) between the items."
+    },
+    {
+     "name": "maxItems",
+     "type": "number",
+     "required": false,
+     "description": "0.17.1: a longer trail folds its middle into a \"…\" button with a menu of the hidden levels. Keeps `itemsBefore` levels at the start and `itemsAfter` at the end (the current page included)."
+    },
+    {
+     "name": "itemsBefore",
+     "type": "number",
+     "required": false,
+     "description": "Levels kept before the \"…\" (default 1)."
+    },
+    {
+     "name": "itemsAfter",
+     "type": "number",
+     "required": false,
+     "description": "Levels kept after the \"…\", the current page included (default 2)."
+    },
+    {
+     "name": "ellipsisLabel",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the \"…\" button; `{count}` is the number of hidden levels. Default \"Show {count} more levels\"."
+    }
+   ],
+   "inherits": [
+    "HTMLAttributes<HTMLElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcBreadcrumb",
+   "description": "Breadcrumb. Pass `items` (the last one is the current page) or use the default slot: plain .oc-breadcrumb-item markup or the compound parts (0.17.1: OcBreadcrumbList, OcBreadcrumbItem, OcBreadcrumbLink, OcBreadcrumbPage, OcBreadcrumbSeparator, OcBreadcrumbEllipsis). `icon` per item is a webicon name (mdi:home-outline …), drawn as inline SVG (OcWebicon); separator=\"chevron\" puts › between. maxItems (0.17.1): a longer trail folds its middle into a \"…\" button with a menu of the hidden levels; itemsBefore (1) and itemsAfter (2, the current page included) say how many levels stay. ellipsisLabel: name of the button ({count}).",
+   "props": [
+    {
+     "name": "items",
+     "type": "BreadcrumbItem[]",
+     "required": false,
+     "description": "",
+     "default": "() => []"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Breadcrumb'"
+    },
+    {
+     "name": "separator",
+     "type": "'slash' | 'chevron'",
+     "required": false,
+     "description": "",
+     "default": "'slash'"
+    },
+    {
+     "name": "maxItems",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "itemsBefore",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "1"
+    },
+    {
+     "name": "itemsAfter",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "2"
+    },
+    {
+     "name": "ellipsisLabel",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcBreadcrumbEllipsis",
+   "description": "Compound breadcrumb (0.17.1): the folded middle of a long trail. items: the hidden levels, in a menu under the \"…\" button (a native popover, no script); or your own menu content in the default slot (.oc-dropdown-item links). Without items or slot it is only a \"…\" mark. label: accessible name, {count} = number of hidden levels. Put it in an OcBreadcrumbItem. 0.18.0: the \"…\" is inline SVG (no icon runtime needed).",
+   "props": [
+    {
+     "name": "items",
+     "type": "BreadcrumbEllipsisItem[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcBreadcrumbItem",
+   "description": "Compound breadcrumb (0.17.1): one level, .oc-breadcrumb-item (<li> inside OcBreadcrumbList, else <span>). Holds a link, the page or the ellipsis.",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcBreadcrumbLink",
+   "description": "Compound breadcrumb (0.17.1): a level you can go back to. An <a> by default; `as` renders your router link (RouterLink, Inertia Link …) with the same attributes (to, …). href: the link. icon: a webicon name before the label.",
+   "props": [
+    {
+     "name": "as",
+     "type": "string | Component",
+     "required": false,
+     "description": "",
+     "default": "'a'"
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "icon",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcBreadcrumbList",
+   "description": "Compound breadcrumb (0.17.1): the <ol> inside OcBreadcrumb; its OcBreadcrumbItem / OcBreadcrumbSeparator become <li>.",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcBreadcrumbPage",
+   "description": "Compound breadcrumb (0.17.1): the current page (aria-current=\"page\"), not a link. icon: a webicon name before the label.",
+   "props": [
+    {
+     "name": "icon",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcBreadcrumbSeparator",
+   "description": "Compound breadcrumb (0.17.1): an explicit separator (.oc-breadcrumb-separator), e.g. your own icon in the slot. Without it the items get \"/\" or › by CSS.",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::breadcrumb",
+  "props": [
+   {
+    "name": "items",
+    "default": "[]"
+   },
+   {
+    "name": "label",
+    "default": "'Breadcrumb'"
+   },
+   {
+    "name": "separator",
+    "default": "'slash'"
+   },
+   {
+    "name": "maxItems",
+    "default": "null"
+   },
+   {
+    "name": "itemsBefore",
+    "default": "1"
+   },
+   {
+    "name": "itemsAfter",
+    "default": "2"
+   },
+   {
+    "name": "ellipsisLabel",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

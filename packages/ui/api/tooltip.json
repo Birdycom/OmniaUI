@@ -1,0 +1,192 @@
+{
+ "name": "tooltip",
+ "description": "Tooltip (CSS only)",
+ "react": [
+  {
+   "component": "Tooltip",
+   "description": "`<span class=\"oc-tooltip\" data-tooltip>`: CSS-only tooltip around its children.",
+   "props": [
+    {
+     "name": "content",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Tooltip text (`data-tooltip`); with `heading`, the lines under the title. A node (0.17.0) renders rich content: `.oc-tooltip__content[role=tooltip]`, linked with `aria-describedby`."
+    },
+    {
+     "name": "multiline",
+     "type": "boolean",
+     "required": false,
+     "description": "Keep the line breaks of `content` (`oc-tooltip--multiline`)."
+    },
+    {
+     "name": "heading",
+     "type": "string",
+     "required": false,
+     "description": "Title above `content` (`.oc-tooltip__title`: larger, capital first letter); renders `.oc-tooltip__content`."
+    },
+    {
+     "name": "side",
+     "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+     "required": false,
+     "description": "Preferred side (default top); with anchor positioning it moves to the other side when there is no room."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "Controlled visibility (0.17.0): `true` shows it (`.is-open`), `false` keeps it hidden, also on hover (`.is-closed`)."
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "description": "Visible on the first render (uncontrolled)."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": "Called when hover or keyboard focus shows or hides the tooltip."
+    },
+    {
+     "name": "delayDuration",
+     "type": "number",
+     "required": false,
+     "description": "Delay before showing, in ms (`--oc-tooltip-delay`; overrides the TooltipProvider)."
+    },
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "0.18.0: put the tooltip on the only child itself (a button, a link) instead of a wrapping `<span>`: it gets `oc-tooltip` and `data-tooltip` (rich content is appended inside it). The child must be able to hold a `::after` (not an `<input>` or `<img>`)."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLSpanElement>, \"content\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcTooltip",
+   "description": "CSS-only tooltip: wraps the default slot and shows `text` via data-tooltip. `multiline` keeps its line breaks; `heading` puts a title above `text` (.oc-tooltip__content); `side` is the preferred side (default top), with anchor positioning it flips when there is no room. 0.17.0: a `content` slot renders rich content (.oc-tooltip__content[role=tooltip] + aria-describedby); v-model:open controls it (true = .is-open, false = .is-closed: hidden also on hover); delay-duration (ms) sets --oc-tooltip-delay. 0.18.0: as-child puts the tooltip on the only slot element itself (a button, a link, a RouterLink) instead of a wrapping <span>; rich content is appended inside it. The element must be able to hold a ::after (not <input>/<img>).",
+   "props": [
+    {
+     "name": "text",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "multiline",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "heading",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "side",
+     "type": "'top' | 'bottom' | 'left' | 'right'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "delayDuration",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "open",
+     "type": "boolean | undefined",
+     "default": "undefined"
+    }
+   ],
+   "slots": [
+    "default",
+    "content"
+   ]
+  },
+  {
+   "component": "OcTooltipProvider",
+   "description": "Shared settings for the tooltips inside it (0.17.0): a display: contents wrapper (.oc-tooltip-provider) that sets --oc-tooltip-delay from delay-duration (ms). skip-delay-duration is accepted for API compatibility (CSS tooltips have no shared skip timer). Classes: .oc-tooltip-provider",
+   "props": [
+    {
+     "name": "delayDuration",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "skipDelayDuration",
+     "type": "number",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::tooltip",
+  "props": [
+   {
+    "name": "text",
+    "default": "null"
+   },
+   {
+    "name": "multiline",
+    "default": "false"
+   },
+   {
+    "name": "heading",
+    "default": "null"
+   },
+   {
+    "name": "side",
+    "default": "'top'"
+   },
+   {
+    "name": "open",
+    "default": "null"
+   },
+   {
+    "name": "delay",
+    "default": "null"
+   },
+   {
+    "name": "contentId",
+    "default": "null"
+   },
+   {
+    "name": "as",
+    "default": "'span'"
+   }
+  ]
+ },
+ "events": []
+}

@@ -1,0 +1,252 @@
+{
+ "name": "form-field",
+ "description": "Form field with label, description and error",
+ "react": [
+  {
+   "component": "FormField",
+   "description": "`<div class=\"oc-field\">` with label, control, description and error wired through ids.",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Error message (`oc-field-error`); also sets `aria-invalid` on the control."
+    },
+    {
+     "name": "horizontal",
+     "type": "boolean",
+     "required": false,
+     "description": "Horizontal layout (`oc-field--horizontal`)."
+    },
+    {
+     "name": "htmlFor",
+     "type": "string",
+     "required": false,
+     "description": "Id of the control; generated when omitted."
+    },
+    {
+     "name": "tooltip",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Help behind an info icon after the label (`.oc-field-tooltip`): text, or any node for a rich tooltip."
+    },
+    {
+     "name": "tooltipLabel",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the info icon (default \"More information\")."
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "required": false,
+     "description": "Required field: a mark after the label (`.oc-field-required`) and `required` + `aria-required` on the control."
+    },
+    {
+     "name": "labelTrailing",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Content at the end of the label row (`.oc-field-label-trailing`): a link, a counter, a small button."
+    },
+    {
+     "name": "errorKey",
+     "type": "string",
+     "required": false,
+     "description": "Key of the field in your error bag: `data-error-key` on the field and `<errorKey>-error` as the id of the error."
+    },
+    {
+     "name": "hideLabel",
+     "type": "boolean",
+     "required": false,
+     "description": "Keep the label for screen readers only (`oc-visually-hidden`)."
+    },
+    {
+     "name": "variant",
+     "type": "\"ledger\"",
+     "required": false,
+     "description": "Compact bookkeeping look for label and control (`oc-field--ledger`)."
+    },
+    {
+     "name": "module",
+     "type": "string",
+     "required": false,
+     "description": "Module colour name: sets `data-module`."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A single control (Input, Select, Textarea...) gets id / aria-describedby / aria-invalid injected."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLDivElement>, \"children\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcFormField",
+   "description": "Form field: label, control (default slot), description and error. The slot receives { id, describedBy, invalid, required } so the control can be wired: <OcFormField label=\"Email\" description=\"...\" v-slot=\"f\"><OcInput :id=\"f.id\" :aria-describedby=\"f.describedBy\" /></OcFormField> Classes: .oc-field(--horizontal), .oc-field-label, .oc-field-description, .oc-field-error 0.17.0: `tooltip` (info icon after the label; slot `tooltip` for rich content), `required` (mark after the label; bind f.required on the control), `labelTrailing` (or slot `label-trailing`: content at the end of the label row), `errorKey` (data-error-key + `<errorKey>-error` as the error id), `hideLabel` (screen readers only), `variant=\"ledger\"`, `module`. An OcInput with validationType inside reports its blur check: the field shows its validationMessage when `error` is empty.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "for",
+     "type": "string",
+     "required": false,
+     "description": "id of the control; generated when omitted"
+    },
+    {
+     "name": "horizontal",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tooltip",
+     "type": "string",
+     "required": false,
+     "description": "Help text behind an info icon after the label"
+    },
+    {
+     "name": "tooltipLabel",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the info icon",
+     "default": "'More information'"
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "required": false,
+     "description": "Required mark after the label"
+    },
+    {
+     "name": "labelTrailing",
+     "type": "string",
+     "required": false,
+     "description": "Text at the end of the label row"
+    },
+    {
+     "name": "errorKey",
+     "type": "string",
+     "required": false,
+     "description": "Key in the error bag: data-error-key and the id of the error"
+    },
+    {
+     "name": "hideLabel",
+     "type": "boolean",
+     "required": false,
+     "description": "Label for screen readers only"
+    },
+    {
+     "name": "variant",
+     "type": "'ledger'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "module",
+     "type": "string",
+     "required": false,
+     "description": "Module colour name: data-module"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "label",
+    "tooltip",
+    "label-trailing",
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::form-field",
+  "props": [
+   {
+    "name": "label",
+    "default": "null"
+   },
+   {
+    "name": "for",
+    "default": "null"
+   },
+   {
+    "name": "description",
+    "default": "null"
+   },
+   {
+    "name": "error",
+    "default": "null"
+   },
+   {
+    "name": "name",
+    "default": "null"
+   },
+   {
+    "name": "tooltip",
+    "default": "null"
+   },
+   {
+    "name": "tooltipLabel",
+    "default": "'More information'"
+   },
+   {
+    "name": "required",
+    "default": "false"
+   },
+   {
+    "name": "labelTrailing",
+    "default": "null"
+   },
+   {
+    "name": "errorKey",
+    "default": "null"
+   },
+   {
+    "name": "hideLabel",
+    "default": "false"
+   },
+   {
+    "name": "variant",
+    "default": "null"
+   },
+   {
+    "name": "module",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

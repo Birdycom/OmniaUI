@@ -1,0 +1,544 @@
+{
+ "name": "sidebar",
+ "description": "Vertical navigation: header, groups, menu items, badges, nested menu, footer, icon-only mode",
+ "react": [
+  {
+   "component": "Sidebar",
+   "description": "`<aside class=\"oc-sidebar\">`: children go in the scrolling `oc-sidebar-content`.",
+   "props": [
+    {
+     "name": "collapsed",
+     "type": "boolean",
+     "required": false,
+     "description": "Icon-only mode."
+    },
+    {
+     "name": "right",
+     "type": "boolean",
+     "required": false,
+     "description": "Dock on the right."
+    },
+    {
+     "name": "floating",
+     "type": "boolean",
+     "required": false,
+     "description": "Floating card look."
+    },
+    {
+     "name": "dark",
+     "type": "boolean",
+     "required": false,
+     "description": "Dark panel that stays dark in the light theme (`--dark`)."
+    },
+    {
+     "name": "header",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Fixed top area (logo, workspace switcher)."
+    },
+    {
+     "name": "footer",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Fixed bottom area (user)."
+    },
+    {
+     "name": "overlay",
+     "type": "boolean",
+     "required": false,
+     "description": "Open over the content instead of next to it (a tablet): the page darkens; a click outside or Escape collapses it."
+    },
+    {
+     "name": "onCollapsedChange",
+     "type": "(collapsed: boolean) => void",
+     "required": false,
+     "description": "Called when the overlay asks to collapse (a click outside, Escape)."
+    },
+    {
+     "name": "variant",
+     "type": "\"app\" | \"docs\"",
+     "required": false,
+     "description": "app (default): the panel with header, scrolling content and footer. docs (0.17.0): the documentation navigation (`nav.oc-sidebar.oc-sidebar--docs`): an optional title, then groups of text links as plain siblings, no wrappers."
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Docs variant: the heading on top (`h2.oc-sidebar-title`)."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+   ]
+  },
+  {
+   "component": "SidebarMeta",
+   "description": "`.oc-sidebar-meta` in `<Sidebar footer={…}>`.",
+   "props": [
+    {
+     "name": "brand",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "version",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "copyright",
+     "type": "string",
+     "required": false,
+     "description": "Copyright text, e.g. \"© 2026 Company 1\"."
+    },
+    {
+     "name": "wrap",
+     "type": "boolean",
+     "required": false,
+     "description": "Two lines: brand + version, then the copyright (for a narrow rail)."
+    },
+    {
+     "name": "collapsed",
+     "type": "boolean",
+     "required": false,
+     "description": "The collapsed look (only the version, the line as a tooltip) outside a collapsed `.oc-sidebar`."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLDivElement>, \"children\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcSidebar",
+   "description": "Vertical navigation shell. Slots: header, default (scrolling content: OcSidebarGroup...), footer. Classes: .oc-sidebar(--collapsed/--right/--floating/--dark/--overlay), -header, -content, -footer. Compose with OcSidebarGroup, OcSidebarMenu, OcSidebarMenuButton, OcSidebarCollapsible, OcSidebarSeparator. overlay (0.17.0): open over the content (a tablet), the page darkens; a click outside or Escape emits update:collapsed (true), so v-model:collapsed closes it. variant=\"docs\" (0.17.0): the documentation navigation, nav.oc-sidebar.oc-sidebar--docs with an optional title (h2.oc-sidebar-title, prop or #title slot) and groups of text links as plain siblings; OcSidebarGroup, OcSidebarMenu and OcSidebarMenuButton inside follow it (no wrappers, labels or tooltips). Inside an OcSidebarProvider (0.17.0) the sidebar follows the provider (collapsed, mobile overlay, closing); its own collapsed / overlay props win.",
+   "props": [
+    {
+     "name": "collapsed",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "right",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "floating",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "dark",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "overlay",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "variant",
+     "type": "'app' | 'docs'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [
+    {
+     "name": "update:collapsed",
+     "args": "collapsed: boolean"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "title",
+    "default",
+    "header",
+    "footer"
+   ]
+  },
+  {
+   "component": "OcSidebarCollapsible",
+   "description": "Expandable sidebar item (details). v-model:open. Slots: icon, label (or `label` prop), default (sub items as <li>).",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "slots": [
+    "icon",
+    "label",
+    "default"
+   ]
+  },
+  {
+   "component": "OcSidebarGroup",
+   "description": "Group of sidebar items with an optional heading (`label`). In the docs sidebar: a p.oc-sidebar-group-label and the items, no wrapper.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcSidebarInset",
+   "description": "The page next to the sidebar (0.17.0): main.oc-sidebar-inset takes the remaining width (min-inline-size 0).",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcSidebarMenu",
+   "description": "The <ul class=\"oc-sidebar-menu\">; put <li> elements (each with an OcSidebarMenuButton or OcSidebarCollapsible) inside. sub (0.17.0): the nested ul.oc-sidebar-menu-sub under a parent link, as in the docs sidebar.",
+   "props": [
+    {
+     "name": "sub",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcSidebarMenuAction",
+   "description": "A small button on the right of a sidebar menu item (more, add …) (0.17.0). Put it in the <li> next to the OcSidebarMenuButton. label: accessible name and tooltip; icon: webicon name (default \"mdi:dots-vertical\"); show-on-hover: only visible while the item is hovered or has focus.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "icon",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'mdi:dots-vertical'"
+    },
+    {
+     "name": "showOnHover",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcSidebarMenuBadge",
+   "description": "The count pill of a sidebar item (0.17.0), the same as the badge prop of OcSidebarMenuButton.",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcSidebarMenuButton",
+   "description": "Sidebar item: <a> with `href`, otherwise <button>. State: `current` (aria-current=\"page\"), `disabled`. Slots: icon (inline svg with class oc-sidebar-menu-icon), default (label). `badge` shows a count pill. In a collapsed sidebar the label shows as a tooltip (`tooltip`, default: the text of the label; false: none). active (0.17.0): the section that holds the current page (.is-active). In the docs sidebar the text stands without a label span and without a tooltip.",
+   "props": [
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "current",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "active",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "large",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "badge",
+     "type": "string | number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tooltip",
+     "type": "string | false",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "icon",
+    "default"
+   ]
+  },
+  {
+   "component": "OcSidebarMenuSub",
+   "description": "The nested list under a parent link (0.17.0), the same as <OcSidebarMenu sub>.",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcSidebarMeta",
+   "description": "Meta line for the footer of an app sidebar: brand, version, copyright. Collapsed: only the version, the line as tooltip. wrap: copyright on a second line; collapsed: the collapsed look outside a collapsed .oc-sidebar.",
+   "props": [
+    {
+     "name": "brand",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "version",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "copyright",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "wrap",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "collapsed",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": []
+  },
+  {
+   "component": "OcSidebarProvider",
+   "description": "Holds the sidebar state (0.17.0) for OcSidebar, OcSidebarTrigger, OcSidebarRail and useSidebar(). An OcSidebar inside follows it unless it gets its own `collapsed`. v-model:collapsed (optional), default-collapsed, persist (true or a key: remember the desktop state), storage (\"local\" default or \"cookie\": oc-sidebar-<key>, readable by the server), mobile-breakpoint (px, default 768, 0 = never: below it the sidebar opens over the page and starts closed), shortcut (Ctrl/Cmd + key, default \"b\", false = none). Put OcSidebar, OcSidebarRail and OcSidebarInset inside.",
+   "props": [
+    {
+     "name": "collapsed",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "defaultCollapsed",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "persist",
+     "type": "string | boolean",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "storage",
+     "type": "'local' | 'cookie'",
+     "required": false,
+     "description": "",
+     "default": "'local'"
+    },
+    {
+     "name": "mobileBreakpoint",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "768"
+    },
+    {
+     "name": "shortcut",
+     "type": "string | false",
+     "required": false,
+     "description": "",
+     "default": "'b'"
+    }
+   ],
+   "emits": [
+    {
+     "name": "update:collapsed",
+     "args": "collapsed: boolean"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcSidebarRail",
+   "description": "A thin hit area on the sidebar edge that toggles it (0.17.0). Put it right after OcSidebar in OcSidebarProvider.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Toggle sidebar'"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": []
+  },
+  {
+   "component": "OcSidebarSeparator",
+   "description": "Divider line between sidebar groups.",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": []
+  },
+  {
+   "component": "OcSidebarTrigger",
+   "description": "Opens or collapses the sidebar of the OcSidebarProvider (0.17.0). label: accessible name (default \"Toggle sidebar\"); icon: webicon name (default \"mdi:menu\"); the default slot replaces the icon.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Toggle sidebar'"
+    },
+    {
+     "name": "icon",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'mdi:menu'"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::sidebar",
+  "props": [
+   {
+    "name": "label",
+    "default": "'Main navigation'"
+   },
+   {
+    "name": "collapsed",
+    "default": "false"
+   },
+   {
+    "name": "right",
+    "default": "false"
+   },
+   {
+    "name": "floating",
+    "default": "false"
+   },
+   {
+    "name": "dark",
+    "default": "false"
+   },
+   {
+    "name": "variant",
+    "default": "'app'"
+   },
+   {
+    "name": "title",
+    "default": "null"
+   }
+  ]
+ },
+ "events": [
+  {
+   "name": "oc-sidebar-change",
+   "module": "sidebar"
+  }
+ ]
+}

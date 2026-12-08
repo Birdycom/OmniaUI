@@ -1,0 +1,149 @@
+{
+ "name": "input",
+ "description": "Text input with states (default, error, disabled)",
+ "react": [
+  {
+   "component": "Input",
+   "description": "`<input class=\"oc-input\">`",
+   "props": [
+    {
+     "name": "error",
+     "type": "boolean",
+     "required": false,
+     "description": "Error state: adds `oc-input--error` and `aria-invalid`."
+    },
+    {
+     "name": "variant",
+     "type": "\"ledger\"",
+     "required": false,
+     "description": "Compact bookkeeping look (`oc-input--ledger`)."
+    },
+    {
+     "name": "module",
+     "type": "string",
+     "required": false,
+     "description": "Module colour name: sets `data-module` (the focus colour follows `--oc-module`)."
+    },
+    {
+     "name": "mask",
+     "type": "InputMask",
+     "required": false,
+     "description": "Live formatting: \"iban\", \"bic\", \"vat\", \"phone\" or a pattern (9 = digit, A = letter, * = any; \"9999 AA\")."
+    },
+    {
+     "name": "validationType",
+     "type": "InputValidationType",
+     "required": false,
+     "description": "Checked on blur: an invalid value gets `aria-invalid` + `oc-input--error`. An empty value is valid (use `required`)."
+    },
+    {
+     "name": "validationMessage",
+     "type": "string",
+     "required": false,
+     "description": "Message for an invalid value; a surrounding FormField shows it when it has no `error` of its own."
+    },
+    {
+     "name": "onValidate",
+     "type": "(valid: boolean, value: string) => void",
+     "required": false,
+     "description": "Called after every blur check (and when a wrong value becomes right while typing)."
+    }
+   ],
+   "inherits": [
+    "InputHTMLAttributes<HTMLInputElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcInput",
+   "description": "Text input. v-model. `error` sets .oc-input--error + aria-invalid. Any native attribute falls through. 0.17.0: `variant=\"ledger\"` (compact bookkeeping look), `module` (data-module), `mask` (\"iban\" | \"bic\" | \"vat\" | \"phone\" or a pattern: 9 = digit, A = letter, * = any) formats while typing, `validationType` checks on blur (aria-invalid + .oc-input--error, event `validate(valid, value)`); inside an OcFormField the field shows `validationMessage`. Mask and validation are the helpers of packages/ui/src/input-mask.js.",
+   "props": [
+    {
+     "name": "error",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "variant",
+     "type": "'ledger'",
+     "required": false,
+     "description": "Compact bookkeeping look (.oc-input--ledger)"
+    },
+    {
+     "name": "module",
+     "type": "string",
+     "required": false,
+     "description": "Module colour name: data-module"
+    },
+    {
+     "name": "mask",
+     "type": "string",
+     "required": false,
+     "description": "\"iban\" | \"bic\" | \"vat\" | \"phone\" or a pattern (9 = digit, A = letter, * = any)"
+    },
+    {
+     "name": "validationType",
+     "type": "'iban' | 'bic' | 'vat' | 'email' | 'phone'",
+     "required": false,
+     "description": "Checked on blur; an empty value is valid (use required)"
+    },
+    {
+     "name": "validationMessage",
+     "type": "string",
+     "required": false,
+     "description": "Message an OcFormField shows for an invalid value"
+    }
+   ],
+   "emits": [
+    {
+     "name": "validate",
+     "args": "valid: boolean, value: string"
+    }
+   ],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "string | number"
+    }
+   ],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::input",
+  "props": [
+   {
+    "name": "error",
+    "default": "null"
+   },
+   {
+    "name": "variant",
+    "default": "null"
+   },
+   {
+    "name": "module",
+    "default": "null"
+   },
+   {
+    "name": "mask",
+    "default": "null"
+   },
+   {
+    "name": "validationType",
+    "default": "null"
+   },
+   {
+    "name": "validationMessage",
+    "default": "null"
+   }
+  ]
+ },
+ "events": [
+  {
+   "name": "oc-input-validate",
+   "module": "input-mask"
+  }
+ ]
+}

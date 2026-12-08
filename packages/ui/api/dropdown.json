@@ -1,0 +1,322 @@
+{
+ "name": "dropdown",
+ "description": "Dropdown menu on popover + anchor positioning — no JavaScript",
+ "react": [
+  {
+   "component": "Dropdown",
+   "description": "Trigger button + `<div class=\"oc-dropdown-menu\" popover>`, wired with `popoverTarget` (native popover and anchor positioning, no state needed). `mode=\"toggle\"`: `.oc-dropdown` + `.is-open` with state. 0.18.0: the WAI-ARIA menu button pattern (`menu.js`): role=\"menu\" / \"menuitem\", aria-haspopup on the trigger; the first item gets the focus on open, ArrowDown / ArrowUp (round), Home / End and a letter move between the items, ArrowRight / ArrowLeft open and leave a sub-menu, Escape closes and focuses the trigger, Tab closes.",
+   "props": [
+    {
+     "name": "trigger",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Content of the trigger button."
+    },
+    {
+     "name": "triggerProps",
+     "type": "ButtonProps",
+     "required": false,
+     "description": "Props for the trigger button (default variant `outline`)."
+    },
+    {
+     "name": "renderTrigger",
+     "type": "(args: DropdownTriggerArgs) => ReactNode",
+     "required": false,
+     "description": "Your own trigger instead of the outline button (an icon button, a breadcrumb ellipsis, an avatar): `renderTrigger={({ props }) => <button className=\"oc-breadcrumb-ellipsis\" {...props}>…</button>}`."
+    },
+    {
+     "name": "mode",
+     "type": "\"popover\" | \"toggle\"",
+     "required": false,
+     "description": "`popover` (default): native popover in the top layer, no state. `toggle`: your own open state on a wrapper (`.oc-dropdown.is-open`), the menu stays in the page; it closes on an item click, an outside click and Esc."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "Toggle mode: open state (controlled); with `onOpenChange`."
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "description": "Toggle mode: open on the first render (uncontrolled)."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": "Toggle mode: called with the new open state."
+    },
+    {
+     "name": "wrapperClassName",
+     "type": "string",
+     "required": false,
+     "description": "Toggle mode: class of the `.oc-dropdown` wrapper (`className` goes to the menu)."
+    },
+    {
+     "name": "triggerAsChild",
+     "type": "boolean",
+     "required": false,
+     "description": "0.18.0: merge the trigger props (`popoverTarget`, or the toggle props) into the `trigger` element itself (an icon button, an avatar button) instead of wrapping it in an outline Button. `trigger` must then be one element."
+    },
+    {
+     "name": "side",
+     "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+     "required": false,
+     "description": "0.18.0: side of the trigger the menu opens on (`data-side`; default bottom, flips when there is no room)."
+    },
+    {
+     "name": "align",
+     "type": "\"start\" | \"center\" | \"end\"",
+     "required": false,
+     "description": "0.18.0: alignment along that side (`data-align`; default start)."
+    }
+   ],
+   "inherits": [
+    "HTMLAttributes<HTMLDivElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcDropdown",
+   "description": "Dropdown menu on the popover attribute + anchor positioning. The trigger is the `trigger` slot (scoped: { id }) or a default outline button showing `label`. Default slot = menu content (OcDropdownLabel / OcDropdownItem / OcDropdownSeparator / OcDropdownSub). Attributes land on the menu element. mode=\"toggle\": your own state instead of the popover (.oc-dropdown + .is-open, v-model:open); the menu stays in the page and closes on an item click, an outside click and Esc. The trigger slot then gets { id, open, toggle }. 0.18.0: side (top | right | bottom | left) and align (start | center | end) place the menu (data-side / data-align); trigger-as-child merges popovertarget (or the toggle click) into the only element of the trigger slot, so the slot needs no wiring of its own. 0.18.0: the WAI-ARIA menu button pattern (menu.js): role=\"menu\", aria-haspopup on the default trigger; the first item gets the focus on open, arrows (round), Home / End and a letter move between the items, ArrowRight / ArrowLeft open and leave a sub-menu, Escape closes and focuses the trigger, Tab closes. Your own trigger slot: add aria-haspopup=\"menu\" to it.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "mode",
+     "type": "'popover' | 'toggle'",
+     "required": false,
+     "description": "",
+     "default": "'popover'"
+    },
+    {
+     "name": "wrapperClass",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "side",
+     "type": "'top' | 'right' | 'bottom' | 'left'",
+     "required": false,
+     "description": "0.18.0: side of the trigger the menu opens on (default bottom)"
+    },
+    {
+     "name": "align",
+     "type": "'start' | 'center' | 'end'",
+     "required": false,
+     "description": "0.18.0: alignment along that side (default start)"
+    },
+    {
+     "name": "triggerAsChild",
+     "type": "boolean",
+     "required": false,
+     "description": "0.18.0: merge the trigger wiring into the only element of the trigger slot"
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "slots": [
+    "trigger",
+    "default"
+   ]
+  },
+  {
+   "component": "OcDropdownItem",
+   "description": "Menu item: <a> with `href`, otherwise <button>. checked (true/false) adds a check column, hint a muted text on the right, icon a webicon name (\"mdi:pencil\") in front of the label (slot `icon` for any other icon), icon-tone puts it in a soft tinted square, description (or slot `description`) a muted second line under the label. A click closes the popover menu around it; `keep-open` stops that (a check item stays open by default). destructive: a red item (.oc-dropdown-item--destructive); radio (with checked): role menuitemradio. 0.18.0: as-child renders the only slot element (a RouterLink, your own <a>) as the item: it gets the item class, the check column, icon, description and hint around its own text, and a click closes the menu. Every item has a menu role (menuitem, or menuitemcheckbox / menuitemradio); a role attribute of your own wins.",
+   "props": [
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "checked",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "hint",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "icon",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "keepOpen",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "iconTone",
+     "type": "'primary' | 'success' | 'warning' | 'destructive' | 'muted'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "destructive",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "radio",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [
+    {
+     "name": "click",
+     "args": "event: MouseEvent"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "default",
+    "icon",
+    "description"
+   ]
+  },
+  {
+   "component": "OcDropdownLabel",
+   "description": "Heading inside a dropdown menu.",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcDropdownRadioGroup",
+   "description": "role=\"group\" around OcDropdownRadioItem's (0.17.2): v-model is the chosen value; the item with that value is checked (role menuitemradio). A click on an item sets the v-model; like every check item it keeps the menu open.",
+   "props": [],
+   "emits": [],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "string | undefined",
+     "default": "undefined"
+    }
+   ],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcDropdownRadioItem",
+   "description": "Radio item inside OcDropdownRadioGroup (0.17.2): an OcDropdownItem with radio and checked from the group's v-model. value: what this item stands for. Other props (icon, hint, description, keep-open, href ...) pass through to OcDropdownItem.",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "emits": [
+    {
+     "name": "click",
+     "args": "event: MouseEvent"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "icon",
+    "description",
+    "default"
+   ]
+  },
+  {
+   "component": "OcDropdownSeparator",
+   "description": "Divider inside a dropdown menu.",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::dropdown",
+  "props": [
+   {
+    "name": "label",
+    "default": "'Options'"
+   },
+   {
+    "name": "variant",
+    "default": "'outline'"
+   },
+   {
+    "name": "id",
+    "default": "null"
+   },
+   {
+    "name": "items",
+    "default": "[]"
+   },
+   {
+    "name": "mode",
+    "default": "'popover'"
+   },
+   {
+    "name": "open",
+    "default": "false"
+   },
+   {
+    "name": "triggerAttributes",
+    "default": "[]"
+   },
+   {
+    "name": "script",
+    "default": "true"
+   },
+   {
+    "name": "side",
+    "default": "null"
+   },
+   {
+    "name": "align",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

@@ -1,0 +1,232 @@
+{
+ "name": "alert-dialog",
+ "description": "Confirmation modal with a status icon (success, error, warning, info, question)",
+ "react": [
+  {
+   "component": "AlertDialog",
+   "description": "Confirmation `<dialog class=\"oc-modal\">` with a status icon.",
+   "props": [
+    {
+     "name": "type",
+     "type": "AlertDialogType",
+     "required": false,
+     "description": "Type modifier on the content box (sets the icon color). Default `warning`."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Custom icon glyph or SVG (defaults to a glyph for the type)."
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "message",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Message (`oc-modal-body`): pass as `message` or as children."
+    },
+    {
+     "name": "footer",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Secondary + primary buttons (`oc-modal-footer`), e.g. `<ModalClose>`s."
+    },
+    {
+     "name": "discardLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Third action at the start of the footer (\"Don't save\", `.oc-alert-dialog-discard`); closes the dialog."
+    },
+    {
+     "name": "onDiscard",
+     "type": "() => void",
+     "required": false,
+     "description": "Called when the discard button is pressed (before the dialog closes)."
+    },
+    {
+     "name": "closeButton",
+     "type": "boolean",
+     "required": false,
+     "description": "A close button (×) in the corner; on by itself when `closeRound` or `closeClassName` is set."
+    },
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the close button (default \"Close\")."
+    },
+    {
+     "name": "closeRound",
+     "type": "boolean",
+     "required": false,
+     "description": "Round close button (`oc-close--round`)."
+    },
+    {
+     "name": "closeClassName",
+     "type": "string",
+     "required": false,
+     "description": "Extra class on the close button."
+    }
+   ],
+   "inherits": [
+    "Omit<DialogHTMLAttributes<HTMLDialogElement>, \"title\" | \"open\" | \"onClose\">",
+    "DialogState"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcAlertDialog",
+   "description": "Confirmation modal with a status icon. v-model:open. Emits `confirm` / `cancel` (both close the dialog). Slots: icon, title, default (message), footer (scoped: { close }). Classes: .oc-alert-dialog(--success/--error/--warning/--info/--question), .oc-alert-dialog-icon",
+   "props": [
+    {
+     "name": "type",
+     "type": "'success' | 'error' | 'warning' | 'info' | 'question'",
+     "required": false,
+     "description": "",
+     "default": "'warning'"
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "message",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "confirmLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Confirm'"
+    },
+    {
+     "name": "cancelLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Cancel'"
+    },
+    {
+     "name": "discardLabel",
+     "type": "string",
+     "required": false,
+     "description": "Third action at the start of the footer (\"Don't save\", .oc-alert-dialog-discard); emits `discard` and closes."
+    },
+    {
+     "name": "confirmVariant",
+     "type": "'default' | 'destructive' | 'success'",
+     "required": false,
+     "description": "Variant of the confirm button; defaults to destructive for warning/error."
+    },
+    {
+     "name": "closeButton",
+     "type": "boolean",
+     "required": false,
+     "description": "A close button (×) in the corner; also shown when closeRound or close-class is set."
+    },
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Close'"
+    },
+    {
+     "name": "closeRound",
+     "type": "boolean",
+     "required": false,
+     "description": "Round close button (.oc-close--round)."
+    },
+    {
+     "name": "closeClass",
+     "type": "string",
+     "required": false,
+     "description": "Extra class on the close button."
+    }
+   ],
+   "emits": [
+    {
+     "name": "confirm",
+     "args": ""
+    },
+    {
+     "name": "cancel",
+     "args": ""
+    },
+    {
+     "name": "discard",
+     "args": ""
+    }
+   ],
+   "models": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "slots": [
+    "icon",
+    "title",
+    "default",
+    "footer"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::alert-dialog",
+  "props": [
+   {
+    "name": "id"
+   },
+   {
+    "name": "type",
+    "default": "'warning'"
+   },
+   {
+    "name": "title",
+    "default": "null"
+   },
+   {
+    "name": "icon",
+    "default": "null"
+   },
+   {
+    "name": "cancel",
+    "default": "'Cancel'"
+   },
+   {
+    "name": "confirm",
+    "default": "'Confirm'"
+   },
+   {
+    "name": "confirmVariant",
+    "default": "'destructive'"
+   },
+   {
+    "name": "closedby",
+    "default": "'closerequest'"
+   },
+   {
+    "name": "discard",
+    "default": "null"
+   },
+   {
+    "name": "discardAttributes",
+    "default": "[]"
+   }
+  ]
+ },
+ "events": []
+}

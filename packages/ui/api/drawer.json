@@ -1,0 +1,141 @@
+{
+ "name": "drawer",
+ "description": "Drawer: bottom sheet on dialog with drag handle look, no JavaScript",
+ "react": [
+  {
+   "component": "Drawer",
+   "description": "Bottom sheet on a native `<dialog class=\"oc-drawer\">`. The `open` prop is synced to showModal() / close(); the optional trigger also carries the invoker command (`command=\"show-modal\"`), so it opens before hydration too.",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Heading (`oc-drawer-title`)."
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Muted text under the title (`oc-drawer-description`)."
+    },
+    {
+     "name": "footer",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Stacked actions (`oc-drawer-footer`). Use `<DrawerClose>` for buttons that close the drawer."
+    },
+    {
+     "name": "center",
+     "type": "boolean",
+     "required": false,
+     "description": "Centered panel from 40rem up (`oc-drawer--center`)."
+    },
+    {
+     "name": "closeOnBackdrop",
+     "type": "boolean",
+     "required": false,
+     "description": "Close when the backdrop is clicked (native `closedby=\"any\"`). Default true."
+    },
+    {
+     "name": "trigger",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Content of a trigger button rendered before the dialog (`command=\"show-modal\"`)."
+    },
+    {
+     "name": "triggerProps",
+     "type": "ButtonProps",
+     "required": false,
+     "description": "Props for the trigger button (default variant `outline`)."
+    }
+   ],
+   "inherits": [
+    "Omit<DialogHTMLAttributes<HTMLDialogElement>, \"title\" | \"open\" | \"onClose\">",
+    "DialogState"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcDrawer",
+   "description": "Bottom sheet on a native <dialog class=\"oc-drawer\"> (same markup as packages/ui/snippets/drawer.html). v-model:open controls it; Esc / backdrop / close() update the model. `label` renders an outline trigger button (command=\"show-modal\", so it also opens before hydration); slot `trigger` (scoped: { id, open }) replaces it. Slots: header (replaces title + description), default (body), footer (scoped: { close }). Classes: .oc-drawer(--center), -content, -handle, -header, -title, -description, -body, -footer",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Text of the trigger button (none without it)."
+    },
+    {
+     "name": "center",
+     "type": "boolean",
+     "required": false,
+     "description": "Centered panel from 40rem up."
+    },
+    {
+     "name": "closedby",
+     "type": "'any' | 'closerequest' | 'none'",
+     "required": false,
+     "description": "",
+     "default": "'any'"
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "slots": [
+    "trigger",
+    "header",
+    "default",
+    "footer"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::drawer",
+  "props": [
+   {
+    "name": "id",
+    "default": "null"
+   },
+   {
+    "name": "title",
+    "default": "null"
+   },
+   {
+    "name": "description",
+    "default": "null"
+   },
+   {
+    "name": "label",
+    "default": "null"
+   },
+   {
+    "name": "center",
+    "default": "false"
+   },
+   {
+    "name": "closedby",
+    "default": "'any'"
+   }
+  ]
+ },
+ "events": []
+}

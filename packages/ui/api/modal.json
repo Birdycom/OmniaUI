@@ -1,0 +1,334 @@
+{
+ "name": "modal",
+ "description": "Modal on <dialog> — opens with invoker commands, no JavaScript",
+ "react": [
+  {
+   "component": "Modal",
+   "description": "`<dialog class=\"oc-modal\">`. The `open` prop is synced to showModal() / close() in an effect; Escape and backdrop clicks are reported through `onOpenChange(false)`.",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Heading (`oc-modal-title`)."
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Muted text under the title (`oc-modal-description`)."
+    },
+    {
+     "name": "footer",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Button row (`oc-modal-footer`). Use `<ModalClose>` for buttons that close the dialog."
+    },
+    {
+     "name": "size",
+     "type": "ModalSize",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "closeOnBackdrop",
+     "type": "boolean",
+     "required": false,
+     "description": "Close when the backdrop is clicked (native `closedby=\"any\"`). Default true."
+    },
+    {
+     "name": "closeButton",
+     "type": "boolean",
+     "required": false,
+     "description": "A close button (×) in the corner; on by itself when `closeRound` or `closeClassName` is set."
+    },
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the close button (default \"Close\")."
+    },
+    {
+     "name": "closeRound",
+     "type": "boolean",
+     "required": false,
+     "description": "Round close button (`oc-close--round`)."
+    },
+    {
+     "name": "closeClassName",
+     "type": "string",
+     "required": false,
+     "description": "Extra class on the close button."
+    }
+   ],
+   "inherits": [
+    "Omit<DialogHTMLAttributes<HTMLDialogElement>, \"title\" | \"open\" | \"onClose\">",
+    "DialogState"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcDialog",
+   "description": "Root of the compound dialog (0.17.0): holds the open state (v-model:open, or default-open) for OcDialogTrigger, OcDialogContent, OcDialogTitle, OcDialogDescription and OcDialogClose. Renders no markup of its own. Default slot (scoped: { open, close }).",
+   "props": [
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "open",
+     "type": "boolean | undefined",
+     "default": "undefined"
+    }
+   ],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcDialogBody",
+   "description": "Body of the compound OcDialog (0.17.0): the part between header and footer that scrolls. Classes: .oc-modal-body",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcDialogClose",
+   "description": "Closes the compound OcDialog (0.17.0): an OcButton (variant, default 'outline'), or with as-child the only element in the default slot gets the click. Classes: .oc-btn",
+   "props": [
+    {
+     "name": "variant",
+     "type": "'default' | 'secondary' | 'outline' | 'ghost' | 'link' | 'destructive' | 'success'",
+     "required": false,
+     "description": "",
+     "default": "'outline'"
+    },
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Merge the close behaviour into the only slot element instead of rendering a button."
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcDialogContent",
+   "description": "The <dialog class=\"oc-modal\"> of the compound OcDialog (0.17.0), opened with showModal() from the OcDialog state; Esc, backdrop and the × button close it. size: sm | md | lg | xl | full. scroll: header and footer stay, OcDialogBody scrolls. close-button (default true), close-label, close-round. Classes: .oc-modal, .oc-modal-content(--size, --scroll), .oc-modal-close",
+   "props": [
+    {
+     "name": "size",
+     "type": "'sm' | 'md' | 'lg' | 'xl' | 'full'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "closedby",
+     "type": "'any' | 'closerequest' | 'none'",
+     "required": false,
+     "description": "",
+     "default": "'any'"
+    },
+    {
+     "name": "closeButton",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Close'"
+    },
+    {
+     "name": "closeRound",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "scroll",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "contentClass",
+     "type": "string",
+     "required": false,
+     "description": "Class of the inner .oc-modal-content (class goes to the <dialog>)."
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcDialogDescription",
+   "description": "Description of the compound OcDialog (0.17.0), the accessible description of the dialog. Classes: .oc-modal-description",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcDialogFooter",
+   "description": "Button row of the compound OcDialog (0.17.0). Classes: .oc-modal-footer",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcDialogHeader",
+   "description": "Header of the compound OcDialog (0.17.0): wraps OcDialogTitle and OcDialogDescription. Classes: .oc-modal-header",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcDialogTitle",
+   "description": "Title of the compound OcDialog (0.17.0), the accessible name of the dialog. Classes: .oc-modal-title",
+   "props": [],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcDialogTrigger",
+   "description": "Opens the compound OcDialog (0.17.0): an OcButton (variant, default 'default'), or with as-child the only element in the default slot gets the click and the aria attributes. Classes: .oc-btn",
+   "props": [
+    {
+     "name": "variant",
+     "type": "'default' | 'secondary' | 'outline' | 'ghost' | 'link' | 'destructive' | 'success'",
+     "required": false,
+     "description": "",
+     "default": "'default'"
+    },
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Merge the trigger into the only slot element instead of rendering a button."
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcModal",
+   "description": "Modal on a native <dialog> opened with showModal(). v-model:open controls it; Esc / backdrop / close() update the model. Slots: header (replaces title + description), default (body), footer (scoped: { close }). Classes: .oc-modal, .oc-modal-content(--sm/--lg/--xl/--full), -header, -title, -description, -body, -footer, -close. close-button / close-round / close-class: the × in the corner (round, own class).",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md' | 'lg' | 'xl' | 'full'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "closedby",
+     "type": "'any' | 'closerequest' | 'none'",
+     "required": false,
+     "description": "",
+     "default": "'any'"
+    },
+    {
+     "name": "closeButton",
+     "type": "boolean",
+     "required": false,
+     "description": "A close button (×) in the corner; also shown when closeRound or close-class is set."
+    },
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Close'"
+    },
+    {
+     "name": "closeRound",
+     "type": "boolean",
+     "required": false,
+     "description": "Round close button (.oc-close--round)."
+    },
+    {
+     "name": "closeClass",
+     "type": "string",
+     "required": false,
+     "description": "Extra class on the close button."
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "slots": [
+    "header",
+    "default",
+    "footer"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::dialog",
+  "props": [
+   {
+    "name": "id",
+    "default": "'oc-dialog'"
+   },
+   {
+    "name": "model",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

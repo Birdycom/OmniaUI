@@ -1,0 +1,220 @@
+{
+ "name": "table-actions",
+ "description": "Row actions as small icon buttons or as one overflow menu (popover) - no JavaScript",
+ "react": [
+  {
+   "component": "Table",
+   "description": "`div.oc-table-wrap > table.oc-table`",
+   "props": [
+    {
+     "name": "striped",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "compact",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "borderless",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "sticky",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "caption",
+     "type": "ReactNode",
+     "required": false,
+     "description": "`<caption>` text."
+    },
+    {
+     "name": "wrapClassName",
+     "type": "string",
+     "required": false,
+     "description": "Class for the `oc-table-wrap` scroll container."
+    },
+    {
+     "name": "layout",
+     "type": "\"fixed\" | \"auto\"",
+     "required": false,
+     "description": "\"auto\": columns sized by their content (`.oc-table--auto`); default \"fixed\"."
+    }
+   ],
+   "inherits": [
+    "TableHTMLAttributes<HTMLTableElement>"
+   ]
+  },
+  {
+   "component": "TableActions",
+   "description": "",
+   "props": [],
+   "inherits": []
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcTable",
+   "description": "Data table: sortable header (v-model:sort), row selection (v-model:selected), row actions, empty state, density modifiers. Slots: `cell-<key>` (scoped: { row, value }), `actions` (scoped: { row }), `empty`. Free slot (0.17.0): without `columns` the default slot is the inside of the table (your own thead / tbody / rows, e.g. OcSortableRow), with the same wrapper and modifiers. Classes: .oc-table-wrap > .oc-table(--striped/--compact/--borderless/--sticky), .oc-table-sort, .oc-table-actions, .oc-table-empty; aria-sort / aria-selected / data-numeric attributes.",
+   "props": [
+    {
+     "name": "columns",
+     "type": "TableColumn[]",
+     "required": false,
+     "description": "",
+     "default": "() => []"
+    },
+    {
+     "name": "rows",
+     "type": "Record<string, any>[]",
+     "required": false,
+     "description": "",
+     "default": "() => []"
+    },
+    {
+     "name": "rowKey",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'id'"
+    },
+    {
+     "name": "caption",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "striped",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "compact",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "borderless",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "sticky",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "selectable",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "actionsLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Actions'"
+    },
+    {
+     "name": "selectAllLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Select all'"
+    },
+    {
+     "name": "layout",
+     "type": "'fixed' | 'auto'",
+     "required": false,
+     "description": "'auto': columns sized by their content."
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "selected",
+     "type": "(string | number)[]",
+     "default": "() => []"
+    },
+    {
+     "name": "sort",
+     "type": "TableSort | null",
+     "default": "null"
+    }
+   ],
+   "slots": [
+    "default",
+    "`cell-${col.key}`",
+    "actions",
+    "empty"
+   ]
+  },
+  {
+   "component": "OcTableActions",
+   "description": "Row actions cell. Two modes: - no `menuLabel`: the default slot holds icon actions (`a` / `button` with class oc-table-actions-icon(--primary/--success/--destructive)). - with `menuLabel`: a three dots trigger opens a native popover; the default slot holds `.oc-dropdown-item`s. Classes: td.oc-table-actions(--icons), .oc-table-actions-icon, .oc-table-actions-more, .oc-dropdown-menu[popover]",
+   "props": [
+    {
+     "name": "menuLabel",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the overflow trigger, e.g. \"Actions for Ada\". Turns on menu mode."
+    },
+    {
+     "name": "compact",
+     "type": "boolean",
+     "required": false,
+     "description": "Icons only: the labels (.oc-table-action-label) stay hidden."
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::table",
+  "props": [
+   {
+    "name": "caption",
+    "default": "null"
+   },
+   {
+    "name": "striped",
+    "default": "false"
+   },
+   {
+    "name": "compact",
+    "default": "false"
+   },
+   {
+    "name": "borderless",
+    "default": "false"
+   },
+   {
+    "name": "sticky",
+    "default": "false"
+   },
+   {
+    "name": "layout",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

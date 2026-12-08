@@ -1,0 +1,294 @@
+{
+ "name": "language-select",
+ "description": "Compact language or currency switcher for a site header",
+ "react": [
+  {
+   "component": "LanguageMenu",
+   "description": "`button.oc-language-select` + `.oc-dropdown-menu.oc-language-menu`: a language menu with flags, native names and a check.",
+   "props": [
+    {
+     "name": "options",
+     "type": "LanguageMenuOption[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "show",
+     "type": "\"code\" | \"name\"",
+     "required": false,
+     "description": "What the trigger shows next to the flag: the code (\"NL\", default) or the name."
+    },
+    {
+     "name": "compact",
+     "type": "boolean",
+     "required": false,
+     "description": "Round icon-only trigger (the current flag, or a globe without flags); the name goes in a tooltip."
+    },
+    {
+     "name": "ghost",
+     "type": "boolean",
+     "required": false,
+     "description": "No frame until hover or focus."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Word for \"Language\" in the accessible name, the tooltip and the menu (default \"Language\")."
+    },
+    {
+     "name": "menuClassName",
+     "type": "string",
+     "required": false,
+     "description": "Class for the menu."
+    },
+    {
+     "name": "flags",
+     "type": "\"auto\"",
+     "required": false,
+     "description": "\"auto\": a flag from the language code when an option has none (en -> gb, nl-BE -> be; see languageFlag)."
+    },
+    {
+     "name": "flagFor",
+     "type": "(value: string) => ReactNode",
+     "required": false,
+     "description": "Your own flag per language code (a webicon name or a node); undefined falls back to flags=\"auto\" or no flag."
+    }
+   ],
+   "inherits": [
+    "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"value\" | \"defaultValue\" | \"onChange\">"
+   ]
+  },
+  {
+   "component": "LanguageSelect",
+   "description": "`.oc-language-select`: native select in a pill with a leading icon.",
+   "props": [
+    {
+     "name": "options",
+     "type": "LanguageSelectOption[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "currency",
+     "type": "boolean",
+     "required": false,
+     "description": "Currency look (symbol in primary color)."
+    },
+    {
+     "name": "ghost",
+     "type": "boolean",
+     "required": false,
+     "description": "No frame until hover / focus."
+    },
+    {
+     "name": "code",
+     "type": "boolean",
+     "required": false,
+     "description": "Closed it shows only the code (\"NL\"); pair with ghost in a title bar. The option's value, upper case."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the globe icon (e.g. \"€\")."
+    },
+    {
+     "name": "labelClassName",
+     "type": "string",
+     "required": false,
+     "description": "Class for the wrapping label (`className` goes to the select)."
+    }
+   ],
+   "inherits": [
+    "Omit<SelectHTMLAttributes<HTMLSelectElement>, \"value\" | \"defaultValue\" | \"onChange\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcLanguageMenu",
+   "description": "Language select as a menu: button.oc-language-select opens .oc-dropdown-menu.oc-language-menu (popover API, no script). v-model = language value. An option with `href` is a link (hreflang) to the page in that language; without it a button that sets v-model. `flag` is a webicon name (\"flag:nl-4x3\"). `compact`: round icon-only trigger with a tooltip.",
+   "props": [
+    {
+     "name": "options",
+     "type": "LanguageMenuItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "show",
+     "type": "'code' | 'name'",
+     "required": false,
+     "description": "",
+     "default": "'code'"
+    },
+    {
+     "name": "compact",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "ghost",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Language'"
+    },
+    {
+     "name": "flags",
+     "type": "'auto'",
+     "required": false,
+     "description": "'auto': a flag from the language code when an option has none (en -> gb, nl-BE -> be)."
+    },
+    {
+     "name": "flagFor",
+     "type": "(value: string) => string | undefined",
+     "required": false,
+     "description": "Your own flag (webicon name) per language code; undefined falls back to flags=\"auto\" or no flag."
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "string"
+    }
+   ],
+   "slots": []
+  },
+  {
+   "component": "OcLanguageSelect",
+   "description": "Compact language / currency switcher. v-model = selected value. Slot `icon` replaces the globe / symbol. Same markup as packages/ui/snippets/language-select.html. class/style on the pill, other attributes on the select.",
+   "props": [
+    {
+     "name": "options",
+     "type": "LanguageSelectItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "aria-label of the select (default \"Language\" / \"Currency\")"
+    },
+    {
+     "name": "currency",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "ghost",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "code",
+     "type": "boolean",
+     "required": false,
+     "description": "Closed it shows only the code (\"NL\"), the value in upper case"
+    },
+    {
+     "name": "icon",
+     "type": "string",
+     "required": false,
+     "description": "Text icon, e.g. \"€\" (default: globe, or € with `currency`)"
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "string"
+    }
+   ],
+   "slots": [
+    "icon"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::language-menu",
+  "props": [
+   {
+    "name": "options",
+    "default": "[]"
+   },
+   {
+    "name": "value",
+    "default": "null"
+   },
+   {
+    "name": "show",
+    "default": "'code'"
+   },
+   {
+    "name": "compact",
+    "default": "false"
+   },
+   {
+    "name": "ghost",
+    "default": "false"
+   },
+   {
+    "name": "label",
+    "default": "'Language'"
+   },
+   {
+    "name": "id",
+    "default": "null"
+   },
+   {
+    "name": "flags",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

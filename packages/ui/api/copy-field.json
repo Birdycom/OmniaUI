@@ -1,0 +1,263 @@
+{
+ "name": "copy-field",
+ "description": "Read-only monospace value with a copy button",
+ "react": [
+  {
+   "component": "CopyField",
+   "description": "Read-only monospace value with a copy button (`is-copied` feedback for 2s).",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the read-only value (default \"Value\"). Same as `ariaLabel`."
+    },
+    {
+     "name": "ariaLabel",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the value when there is no visible label; wins over `label`. Translate it (\"Waarde\")."
+    },
+    {
+     "name": "buttonLabel",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "copiedLabel",
+     "type": "string",
+     "required": false,
+     "description": "Feedback on the button and in a live region after copying (default \"Copied\")."
+    },
+    {
+     "name": "feedbackMs",
+     "type": "number",
+     "required": false,
+     "description": "How long the `is-copied` feedback stays (ms)."
+    },
+    {
+     "name": "onCopy",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "display",
+     "type": "boolean | \"lg\"",
+     "required": false,
+     "description": "Large centred code to read and type over (a join code, a voucher); \"lg\" for reading from a distance."
+    },
+    {
+     "name": "group",
+     "type": "number",
+     "required": false,
+     "description": "Show the value in groups of n characters (\"K7QM 2XPA\"); the copy button still copies the raw value."
+    },
+    {
+     "name": "caption",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A short line under the code, inside the frame (with `display`)."
+    },
+    {
+     "name": "masked",
+     "type": "boolean",
+     "required": false,
+     "description": "A secret (API key, setup key): shown as dots with a show/hide toggle (aria-pressed); copy still copies the value."
+    },
+    {
+     "name": "revealLabel",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the show/hide toggle (default \"Show value\")."
+    },
+    {
+     "name": "wrap",
+     "type": "boolean",
+     "required": false,
+     "description": "Long values (a token, a URL) break over lines instead of ending in an ellipsis. Not with `masked`."
+    },
+    {
+     "name": "icon",
+     "type": "boolean",
+     "required": false,
+     "description": "The copy icon (mdi:content-copy) on the button. Default true."
+    },
+    {
+     "name": "block",
+     "type": "boolean",
+     "required": false,
+     "description": "0.18.0: the field stretches with a narrow column and may shrink below its content (`oc-copy-field--block`)."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLDivElement>, \"onCopy\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcCopyField",
+   "description": "Read-only monospace value with a copy button. Copies via navigator.clipboard and adds .is-copied for 2 seconds. Emits `copy` with the value. display (true | 'lg'): large centred code; group: show it in groups of n (the raw value is copied); caption (or slot `caption`): a line under the code. 0.17.0: masked (a secret as dots with a show/hide toggle, aria-pressed), wrap (long values break over lines), copiedLabel (feedback on the button and in a live region), ariaLabel (accessible name without a visible label, default \"Value\"), revealLabel (name of the toggle), icon (mdi:content-copy on the button, default true).",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "ariaLabel",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "buttonLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Copy'"
+    },
+    {
+     "name": "copiedLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Copied'"
+    },
+    {
+     "name": "display",
+     "type": "boolean | 'lg'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "group",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "caption",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "masked",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "revealLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Show value'"
+    },
+    {
+     "name": "wrap",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "block",
+     "type": "boolean",
+     "required": false,
+     "description": "0.18.0: the field stretches with a narrow column (.oc-copy-field--block)."
+    },
+    {
+     "name": "icon",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    }
+   ],
+   "emits": [
+    {
+     "name": "copy",
+     "args": "value: string"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "caption"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::copy-field",
+  "props": [
+   {
+    "name": "value",
+    "default": "''"
+   },
+   {
+    "name": "label",
+    "default": "null"
+   },
+   {
+    "name": "ariaLabel",
+    "default": "null"
+   },
+   {
+    "name": "button",
+    "default": "'Copy'"
+   },
+   {
+    "name": "copiedLabel",
+    "default": "'Copied'"
+   },
+   {
+    "name": "display",
+    "default": "false"
+   },
+   {
+    "name": "group",
+    "default": "null"
+   },
+   {
+    "name": "caption",
+    "default": "null"
+   },
+   {
+    "name": "masked",
+    "default": "false"
+   },
+   {
+    "name": "revealLabel",
+    "default": "'Show value'"
+   },
+   {
+    "name": "wrap",
+    "default": "false"
+   },
+   {
+    "name": "icon",
+    "default": "true"
+   },
+   {
+    "name": "block",
+    "default": "false"
+   }
+  ]
+ },
+ "events": []
+}

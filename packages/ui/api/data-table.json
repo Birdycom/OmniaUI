@@ -1,0 +1,804 @@
+{
+ "name": "data-table",
+ "description": "List table for business apps: search, sort, pages, trash filter and bulk actions",
+ "react": [
+  {
+   "component": "DataTable",
+   "description": "List table for business apps. The script in",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "columns",
+     "type": "DataTableColumn[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "rows",
+     "type": "DataTableRow[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "pageSize",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "searchPlaceholder",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "selectable",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "draggable",
+     "type": "boolean",
+     "required": false,
+     "description": "Grip column to drag rows. The drag itself is OmniaUI Pro (data-table-pro.js). Default false."
+    },
+    {
+     "name": "resizable",
+     "type": "boolean",
+     "required": false,
+     "description": "Handles to drag a column width. The resize itself is OmniaUI Pro (data-table-pro.js). Default false."
+    },
+    {
+     "name": "columnMenu",
+     "type": "boolean",
+     "required": false,
+     "description": "Column chooser in the actions header (show or hide columns). Needs the OmniaUI Pro CSS. Default false."
+    },
+    {
+     "name": "filters",
+     "type": "boolean",
+     "required": false,
+     "description": "Trash pills (active / including trash / trash only). Default true."
+    },
+    {
+     "name": "archive",
+     "type": "boolean",
+     "required": false,
+     "description": "Also an \"Archive only\" pill. Default true."
+    },
+    {
+     "name": "tabs",
+     "type": "DataTableTabs",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "columnFilters",
+     "type": "DataTableColumnFilter[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "rowActions",
+     "type": "(row: DataTableRow) => ReactNode",
+     "required": false,
+     "description": "The buttons in the actions column of a row. Default: one soft edit button."
+    },
+    {
+     "name": "summary",
+     "type": "string",
+     "required": false,
+     "description": "Footer count, e.g. \"Showing {from}–{to} of {total} customers\"."
+    },
+    {
+     "name": "importable",
+     "type": "boolean",
+     "required": false,
+     "description": "Offer \"Import CSV\" in the settings (fires oc-datatable-import with the file). Default false."
+    },
+    {
+     "name": "variant",
+     "type": "\"default\" | \"bordered\"",
+     "required": false,
+     "description": "\"bordered\" = version 2: tinted header, lines between the columns, sort chevrons always visible."
+    },
+    {
+     "name": "striped",
+     "type": "boolean",
+     "required": false,
+     "description": "Striped rows. Default true."
+    },
+    {
+     "name": "live",
+     "type": "boolean",
+     "required": false,
+     "description": "Demo mode: trash, restore, duplicate and delete change the rows in the page."
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Page actions on the right of the toolbar (New article, …)."
+    },
+    {
+     "name": "onBulk",
+     "type": "(action: string, keys: string[]) => void",
+     "required": false,
+     "description": "A selection bar button was clicked: its key (built-in or from `bulkActions`) and the selected row keys."
+    },
+    {
+     "name": "bulkActions",
+     "type": "DataTableBulkAction[]",
+     "required": false,
+     "description": "Your own selection bar buttons (0.17.2), or changes to the built-in ones (same key = replace, `hidden` = leave out)."
+    },
+    {
+     "name": "onReorder",
+     "type": "(keys: string[], detail: { key?: string; server?: boolean }) => void",
+     "required": false,
+     "description": "A row was dropped in a new place (v0.17.1): `keys` are the row keys in the new order, `detail.key` the dragged row. The drag itself is OmniaUI Pro (data-table-pro.js) with `draggable`. In server mode (`detail.server`) the script does not move the row: save the order and render the rows again."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<DataTableLabels>",
+     "required": false,
+     "description": "Texts in another language (any subset; the rest stays English)."
+    },
+    {
+     "name": "view",
+     "type": "boolean",
+     "required": false,
+     "description": "false: no table / cards switch, the table only."
+    },
+    {
+     "name": "pagination",
+     "type": "boolean",
+     "required": false,
+     "description": "false: every row on one page, no pager and no rows-per-page (a report to print)."
+    },
+    {
+     "name": "bulk",
+     "type": "boolean",
+     "required": false,
+     "description": "The selection bar and the selection items of the list menu (default: as `filters`)."
+    },
+    {
+     "name": "server",
+     "type": "boolean",
+     "required": false,
+     "description": "Server mode (0.17.0): `rows` is the current page from your API. The table does not filter, sort or slice them; every control (sort, search, trash pills, column filters, pager, rows per page) calls back so you can fetch the next page."
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": false,
+     "description": "Server mode: the number of matches on the server (all pages), for the pager and the \"Showing\" line."
+    },
+    {
+     "name": "page",
+     "type": "number",
+     "required": false,
+     "description": "Server mode: the current page, 1-based (controlled). Without it the table keeps the page itself."
+    },
+    {
+     "name": "onPageChange",
+     "type": "(page: number) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onPageSizeChange",
+     "type": "(pageSize: number) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "sort",
+     "type": "DataTableSort | null",
+     "required": false,
+     "description": "The sorted column (controlled): `{ key, dir }`, or null for none. Without it: the columns' defaultSort."
+    },
+    {
+     "name": "onSortChange",
+     "type": "(sort: DataTableSort | null) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "search",
+     "type": "string",
+     "required": false,
+     "description": "Text in the search field (controlled from outside, e.g. from the URL)."
+    },
+    {
+     "name": "onSearchChange",
+     "type": "(search: string) => void",
+     "required": false,
+     "description": "Server mode: called after the typing stops (`searchDelay`)."
+    },
+    {
+     "name": "searchDelay",
+     "type": "number",
+     "required": false,
+     "description": "Server mode: wait this long after the last key before onSearchChange. Default 300 ms."
+    },
+    {
+     "name": "trashed",
+     "type": "DataTableTrashed",
+     "required": false,
+     "description": "The trash pill that is on (controlled). Default \"active\"."
+    },
+    {
+     "name": "onTrashedChange",
+     "type": "(trashed: DataTableTrashed) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onColumnFilterChange",
+     "type": "(column: string, value: string) => void",
+     "required": false,
+     "description": "Server mode: a column filter (select or tab) changed; \"\" means all."
+    },
+    {
+     "name": "onQueryChange",
+     "type": "(query: DataTableQuery) => void",
+     "required": false,
+     "description": "Server mode: every change at once (sort, dir, page, pageSize, search, trashed, filters), handy for one fetch."
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "required": false,
+     "description": "Loading: skeleton rows instead of the rows and aria-busy on the table."
+    },
+    {
+     "name": "skeletonRows",
+     "type": "number",
+     "required": false,
+     "description": "Number of skeleton rows. Default: the page size (5 without pagination)."
+    },
+    {
+     "name": "emptyState",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Shown when there are no rows (default: the noResults text)."
+    },
+    {
+     "name": "visibleColumns",
+     "type": "string[]",
+     "required": false,
+     "description": "Column chooser (free, 0.17.0): the keys of the visible columns (controlled). Setting this, defaultVisibleColumns or onVisibleColumnsChange adds a columns button to the actions header; unchecked columns are not rendered. Columns with hideable false always show."
+    },
+    {
+     "name": "defaultVisibleColumns",
+     "type": "string[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onVisibleColumnsChange",
+     "type": "(keys: string[]) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "selectedKeys",
+     "type": "string[]",
+     "required": false,
+     "description": "The selected row keys (controlled), kept over pages."
+    },
+    {
+     "name": "onSelectionChange",
+     "type": "(keys: string[]) => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": []
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcDataTable",
+   "description": "List table for business apps. Same markup as packages/ui/snippets/data-table.html. Search, column filters, sort, pages, columns, resize, drag and bulk actions come from data-table.js. Listen on the root for oc-datatable-bulk, oc-datatable-reorder, oc-datatable-search, oc-datatable-import. Slots: cell-<key> ({ row }) for a rich cell (an OcDataTableName, a badge …), actions ({ row }) for the row buttons (default: one soft edit button), page-actions for the toolbar (New customer …). @reorder (keys, { key, server }) (v0.17.1): a row was dropped; the drag itself is OmniaUI Pro (data-table-pro.js). In server mode the script does not move the row: save the order and pass the rows again. Icons of tabs and filters are webicon names (mdi:account-outline …), drawn as inline SVG (OcWebicon). Server mode (0.17.0): `server` + `total`; `rows` is the current page from your API. The table does not filter, sort or slice; every control emits instead: v-model:page (1-based), v-model:page-size, v-model:sort ({ key, dir } | null), v-model:search (after search-delay, default 300 ms), v-model:trashed, column-filter (column, value) and query (all at once, handy for one fetch). loading: skeleton rows + aria-busy. Slot empty: the text when there are no rows. bulk-actions (0.17.2): your own selection bar buttons (or replace / hide built-in ones by key); @bulk gets the key. Columns take width and min-width (0.17.2). Column chooser (free): v-model:visible-columns (keys); a columns button in the actions header, unchecked columns are not rendered (hideable false always shows). v-model:selected-keys: the selection, kept over pages.",
+   "props": [
+    {
+     "name": "tableId",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'List'"
+    },
+    {
+     "name": "columns",
+     "type": "DataTableColumn[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "rows",
+     "type": "DataTableRow[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "pageSize",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "15"
+    },
+    {
+     "name": "searchPlaceholder",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Search...'"
+    },
+    {
+     "name": "selectable",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "draggable",
+     "type": "boolean",
+     "required": false,
+     "description": "Grip column to drag rows; the drag is OmniaUI Pro (data-table-pro.js).",
+     "default": "false"
+    },
+    {
+     "name": "resizable",
+     "type": "boolean",
+     "required": false,
+     "description": "Handles to drag a column width; the resize is OmniaUI Pro (data-table-pro.js).",
+     "default": "false"
+    },
+    {
+     "name": "columnMenu",
+     "type": "boolean",
+     "required": false,
+     "description": "Column chooser in the actions header (show or hide columns). Needs the OmniaUI Pro CSS.",
+     "default": "false"
+    },
+    {
+     "name": "filters",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "archive",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "tabs",
+     "type": "DataTableTabs",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "columnFilters",
+     "type": "DataTableColumnFilter[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "summary",
+     "type": "string",
+     "required": false,
+     "description": "Footer count, e.g. \"Showing {from}–{to} of {total} customers\".",
+     "default": "''"
+    },
+    {
+     "name": "importable",
+     "type": "boolean",
+     "required": false,
+     "description": "Offer \"Import CSV\" in the settings (fires oc-datatable-import with the file).",
+     "default": "false"
+    },
+    {
+     "name": "variant",
+     "type": "'default' | 'bordered'",
+     "required": false,
+     "description": "'bordered' = version 2: tinted header, lines between the columns, sort chevrons always visible.",
+     "default": "'default'"
+    },
+    {
+     "name": "striped",
+     "type": "boolean",
+     "required": false,
+     "description": "Striped rows (default true).",
+     "default": "true"
+    },
+    {
+     "name": "live",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Record<string, string>",
+     "required": false,
+     "description": "Texts in another language (any subset; the rest stays English). See DataTableLabels."
+    },
+    {
+     "name": "view",
+     "type": "boolean",
+     "required": false,
+     "description": "false: no table / cards switch.",
+     "default": "true"
+    },
+    {
+     "name": "pagination",
+     "type": "boolean",
+     "required": false,
+     "description": "false: every row on one page, no pager (a report to print).",
+     "default": "true"
+    },
+    {
+     "name": "bulk",
+     "type": "boolean",
+     "required": false,
+     "description": "The selection bar and the selection items of the list menu (default: as filters).",
+     "default": "undefined"
+    },
+    {
+     "name": "bulkActions",
+     "type": "DataTableBulkAction[]",
+     "required": false,
+     "description": "Your own selection bar buttons (0.17.2), or changes to the built-in ones (same key = replace, hidden = leave out).",
+     "default": "undefined"
+    },
+    {
+     "name": "server",
+     "type": "boolean",
+     "required": false,
+     "description": "Server mode (0.17.0): rows is the current page; the controls emit instead of filtering, sorting and slicing.",
+     "default": "false"
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": false,
+     "description": "Server mode: all matches on the server, for the pager and the \"Showing\" line.",
+     "default": "undefined"
+    },
+    {
+     "name": "page",
+     "type": "number",
+     "required": false,
+     "description": "Server mode: the current page, 1-based (v-model:page).",
+     "default": "undefined"
+    },
+    {
+     "name": "sort",
+     "type": "DataTableSort | null",
+     "required": false,
+     "description": "The sorted column (v-model:sort): { key, dir } or null. Without it: the columns' defaultSort.",
+     "default": "undefined"
+    },
+    {
+     "name": "search",
+     "type": "string",
+     "required": false,
+     "description": "Text in the search field (v-model:search).",
+     "default": "undefined"
+    },
+    {
+     "name": "searchDelay",
+     "type": "number",
+     "required": false,
+     "description": "Server mode: wait this long after the last key (ms). Default 300.",
+     "default": "undefined"
+    },
+    {
+     "name": "trashed",
+     "type": "DataTableTrashed",
+     "required": false,
+     "description": "The trash pill that is on (v-model:trashed). Default \"active\".",
+     "default": "undefined"
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "required": false,
+     "description": "Skeleton rows instead of the rows, and aria-busy.",
+     "default": "false"
+    },
+    {
+     "name": "skeletonRows",
+     "type": "number",
+     "required": false,
+     "description": "Number of skeleton rows (default: the page size).",
+     "default": "undefined"
+    },
+    {
+     "name": "visibleColumns",
+     "type": "string[]",
+     "required": false,
+     "description": "Column chooser: the keys of the visible columns (v-model:visible-columns).",
+     "default": "undefined"
+    },
+    {
+     "name": "selectedKeys",
+     "type": "string[]",
+     "required": false,
+     "description": "The selected row keys (v-model:selected-keys), kept over pages.",
+     "default": "undefined"
+    }
+   ],
+   "emits": [
+    {
+     "name": "update:page",
+     "args": "page: number"
+    },
+    {
+     "name": "update:pageSize",
+     "args": "pageSize: number"
+    },
+    {
+     "name": "update:sort",
+     "args": "sort: DataTableSort | null"
+    },
+    {
+     "name": "update:search",
+     "args": "search: string"
+    },
+    {
+     "name": "update:trashed",
+     "args": "trashed: DataTableTrashed"
+    },
+    {
+     "name": "update:visibleColumns",
+     "args": "keys: string[]"
+    },
+    {
+     "name": "update:selectedKeys",
+     "args": "keys: string[]"
+    },
+    {
+     "name": "column-filter",
+     "args": "column: string, value: string"
+    },
+    {
+     "name": "query",
+     "args": "query: DataTableQuery"
+    },
+    {
+     "name": "bulk",
+     "args": "action: string, keys: string[]"
+    },
+    {
+     "name": "reorder",
+     "args": "keys: string[], detail: { key?: string; server?: boolean }"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "page-actions",
+    "`cell-${col.key}`",
+    "actions",
+    "empty"
+   ]
+  },
+  {
+   "component": "OcDataTableName",
+   "description": "Name cell of a data table: avatar (initials or image), name with a badge (slot) and a muted second line.",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "initials",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "avatar",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "sub",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "badge",
+    "sub"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::data-table",
+  "props": [
+   {
+    "name": "title",
+    "default": "'List'"
+   },
+   {
+    "name": "tableId",
+    "default": "'oc-data-table'"
+   },
+   {
+    "name": "columns",
+    "default": "[]"
+   },
+   {
+    "name": "rows",
+    "default": "[]"
+   },
+   {
+    "name": "pageSize",
+    "default": "15"
+   },
+   {
+    "name": "live",
+    "default": "false"
+   },
+   {
+    "name": "searchPlaceholder",
+    "default": "'Search...'"
+   },
+   {
+    "name": "selectable",
+    "default": "true"
+   },
+   {
+    "name": "draggable",
+    "default": "false"
+   },
+   {
+    "name": "resizable",
+    "default": "false"
+   },
+   {
+    "name": "columnMenu",
+    "default": "false"
+   },
+   {
+    "name": "filters",
+    "default": "true"
+   },
+   {
+    "name": "archive",
+    "default": "true"
+   },
+   {
+    "name": "tabs",
+    "default": "null"
+   },
+   {
+    "name": "columnFilters",
+    "default": "[]"
+   },
+   {
+    "name": "summary",
+    "default": "''"
+   },
+   {
+    "name": "importable",
+    "default": "false"
+   },
+   {
+    "name": "variant",
+    "default": "'default'"
+   },
+   {
+    "name": "striped",
+    "default": "true"
+   },
+   {
+    "name": "pageActions",
+    "default": "null"
+   },
+   {
+    "name": "labels",
+    "default": "[]"
+   },
+   {
+    "name": "view",
+    "default": "true"
+   },
+   {
+    "name": "pagination",
+    "default": "true"
+   },
+   {
+    "name": "bulk",
+    "default": "null"
+   },
+   {
+    "name": "server",
+    "default": "false"
+   },
+   {
+    "name": "total",
+    "default": "null"
+   },
+   {
+    "name": "page",
+    "default": "null"
+   },
+   {
+    "name": "sort",
+    "default": "null"
+   },
+   {
+    "name": "sortDir",
+    "default": "'asc'"
+   },
+   {
+    "name": "search",
+    "default": "null"
+   },
+   {
+    "name": "searchDelay",
+    "default": "null"
+   },
+   {
+    "name": "trashed",
+    "default": "'active'"
+   },
+   {
+    "name": "loading",
+    "default": "false"
+   },
+   {
+    "name": "skeletonRows",
+    "default": "null"
+   },
+   {
+    "name": "visibleColumns",
+    "default": "null"
+   },
+   {
+    "name": "bulkActions",
+    "default": "[]"
+   }
+  ]
+ },
+ "events": [
+  {
+   "name": "oc-datatable-selection",
+   "module": "data-table"
+  }
+ ]
+}

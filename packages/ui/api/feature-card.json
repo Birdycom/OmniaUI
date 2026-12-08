@@ -1,0 +1,233 @@
+{
+ "name": "feature-card",
+ "description": "Cards for services and features (icon tile, title, text) and cards that are links, in a grid whose column width you set",
+ "react": [
+  {
+   "component": "FeatureCard",
+   "description": "Service or feature card (`.oc-feature-card`): tile, title, text (children).",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Icon in the tile: a webicon name (\"mdi:rocket-launch-outline\", drawn as inline SVG), an <Icon> or any node."
+    },
+    {
+     "name": "accent",
+     "type": "string",
+     "required": false,
+     "description": "Accent preset of the tile (green, violet …)."
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4",
+     "required": false,
+     "description": "Heading level of the title (default 3)."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+   ]
+  },
+  {
+   "component": "LinkCard",
+   "description": "A card that is a whole link (`.oc-link-card`): tile, title, text (children), more.",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "accent",
+     "type": "string",
+     "required": false,
+     "description": "Accent preset: the tile and the hover border (violet …)."
+    },
+    {
+     "name": "more",
+     "type": "ReactNode",
+     "required": false,
+     "description": "The \"more\" line with an arrow."
+    }
+   ],
+   "inherits": [
+    "Omit<AnchorHTMLAttributes<HTMLAnchorElement>, \"title\">"
+   ]
+  },
+  {
+   "component": "TagList",
+   "description": "`ul.oc-tag-list`: a wrapping row of rounded chips (tech stack, brands, skills).",
+   "props": [
+    {
+     "name": "items",
+     "type": "ReactNode[]",
+     "required": false,
+     "description": "One chip per entry; or pass your own <li> elements as children."
+    },
+    {
+     "name": "neutral",
+     "type": "boolean",
+     "required": false,
+     "description": "Chips without the accent color (`--neutral`)."
+    },
+    {
+     "name": "size",
+     "type": "\"md\" | \"lg\"",
+     "required": false,
+     "description": "Larger chips in the display font (`--lg`), e.g. a strip of brand names."
+    }
+   ],
+   "inherits": [
+    "HTMLAttributes<HTMLUListElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcFeatureCard",
+   "description": "Service or feature card (snippets/feature-card.html). icon = webicon name; slots: default (text), icon.",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "icon",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "accent",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4",
+     "required": false,
+     "description": "",
+     "default": "3"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "icon",
+    "default"
+   ]
+  },
+  {
+   "component": "OcLinkCard",
+   "description": "A card that is a whole link (snippets/feature-card.html). icon = webicon name; slots: default (text), icon.",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "icon",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "accent",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "more",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "icon",
+    "default"
+   ]
+  },
+  {
+   "component": "OcTagList",
+   "description": "Wrapping row of rounded chips (tech stack, brands). Props: items, neutral, size (md|lg). Classes: .oc-tag-list(--neutral/--lg)",
+   "props": [
+    {
+     "name": "items",
+     "type": "string[]",
+     "required": false,
+     "description": "",
+     "default": "() => []"
+    },
+    {
+     "name": "neutral",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::feature-card",
+  "props": [
+   {
+    "name": "title",
+    "default": "''"
+   },
+   {
+    "name": "icon",
+    "default": "null"
+   },
+   {
+    "name": "accent",
+    "default": "null"
+   },
+   {
+    "name": "level",
+    "default": "3"
+   }
+  ]
+ },
+ "events": []
+}
