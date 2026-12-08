@@ -68,7 +68,7 @@ export const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(function Li
       {thumbnails && (
         <div className="oc-lightbox-thumbs">
           {images.map((img, i) => (
-            <button key={i} type="button" className="oc-lightbox-thumb" aria-label={`Open photo ${i + 1}: ${img.alt}`} onClick={() => { setStart(i); dlg.setOpen(true); }}>
+            <button key={i} type="button" className="oc-lightbox-thumb" aria-label={`Open photo ${i + 1}: ${img.alt}`} onClick={() => { setStart(i); dlg.setOpen(true, { reason: "open", source: "user" }); }}>
               {media(img, img.thumb ?? img.src)}
             </button>
           ))}
@@ -77,7 +77,7 @@ export const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(function Li
       <dialog ref={ref} className={cx("oc-lightbox", single && "oc-lightbox--single", className)} aria-label={label} {...attrs({ closedby: "any" })} {...rest} onClose={onClose}>
         <div className="oc-lightbox__bar">
           {title != null ? <h2 className="oc-lightbox__title">{title}</h2> : <span />}
-          <button type="button" className="oc-lightbox__close" aria-label="Close" onClick={dlg.close}>&#10005;</button>
+          <button type="button" className="oc-lightbox__close" aria-label="Close" onClick={() => dlg.close()}>&#10005;</button>
         </div>
         <div className="oc-lightbox__track" tabIndex={0} aria-label="Photos, use the arrow keys">
           {images.map((img, i) => (

@@ -3,6 +3,7 @@
 // Injection keys of the 0.17.0 compound components (provide in the root, inject in the parts).
 
 import type { InjectionKey, Ref } from 'vue'
+import type { OpenChangeDetails } from './useDialog'
 
 /** Provided by OcTabs without `tabs`, injected by OcTabsList / OcTabsTrigger / OcTabsContent. */
 export interface TabsContext {
@@ -21,7 +22,8 @@ export const tabsKey: InjectionKey<TabsContext> = Symbol('oc-tabs')
 /** Provided by OcDialog, injected by OcDialogTrigger / OcDialogContent / OcDialogTitle / OcDialogDescription / OcDialogClose. */
 export interface DialogContext {
   open: Ref<boolean>
-  setOpen: (open: boolean) => void
+  /** 0.19.0: details say why the dialog opened or closed (open-change). */
+  setOpen: (open: boolean, details?: OpenChangeDetails) => void
   contentId: string
   titleId: string
   descriptionId: string

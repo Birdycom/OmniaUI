@@ -17,7 +17,7 @@ withDefaults(
   { variant: 'outline' },
 )
 const ctx = inject(dialogKey, null)
-const bind = computed(() => ({ onClick: (e: MouseEvent) => { if (!e.defaultPrevented) ctx?.setOpen(false) } }))
+const bind = computed(() => ({ onClick: (e: MouseEvent) => { if (!e.defaultPrevented) ctx?.setOpen(false, { reason: 'close', source: 'user' }) } }))
 </script>
 
 <template>

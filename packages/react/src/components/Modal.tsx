@@ -5,7 +5,7 @@ import type { DialogHTMLAttributes, HTMLAttributes, MouseEvent, ReactNode } from
 import { attrs, cx } from "../utils";
 import { DialogContext, useControllable, useDialog, useDialogContext, useMergedRef } from "../hooks";
 import { mergeIntoChild } from "../asChild";
-import type { DialogState } from "../hooks";
+import type { DialogState, OpenChangeDetails } from "../hooks";
 import { Button } from "./Button";
 import type { ButtonProps } from "./Button";
 
@@ -60,7 +60,7 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
       <DialogContext.Provider value={{ close: dlg.close }}>
         <div className={cx("oc-modal-content", size !== "md" && `oc-modal-content--${size}`)}>
           {(closeButton ?? (closeRound || closeClassName != null)) && (
-            <button className={cx("oc-modal-close", closeRound && "oc-close--round", closeClassName)} type="button" aria-label={closeLabel} onClick={dlg.close}>&times;</button>
+            <button className={cx("oc-modal-close", closeRound && "oc-close--round", closeClassName)} type="button" aria-label={closeLabel} onClick={() => dlg.close()}>&times;</button>
           )}
           {(title != null || description != null) && (
             <div className="oc-modal-header">
@@ -100,7 +100,7 @@ export const ModalClose = forwardRef<HTMLButtonElement, ButtonProps>(function Mo
 
 interface DialogRootContext {
   open: boolean;
-  setOpen: (open: boolean) => void;
+  setOpen: (open: boolean, details?: OpenChangeDetails) => void;
   contentId: string;
   titleId: string;
   descriptionId: string;
@@ -119,7 +119,7 @@ export interface DialogProps extends DialogState {
 
 /** Root of the compound Dialog: holds the open state (controlled with `open` + `onOpenChange`, or `defaultOpen`). No markup. */
 export function Dialog({ open, defaultOpen, onOpenChange, children }: DialogProps) {
-  const [isOpen, setOpen] = useControllable<boolean>(open, defaultOpen ?? false, onOpenChange);
+  const [isOpen, setOpen] = useControllable<boolean, OpenChangeDetails>(open, defaultOpen ?? false, onOpenChange);
   const base = `oc-dialog-${useId().replace(/:/g, "")}`;
   return (
     <DialogRoot.Provider value={{ open: isOpen, setOpen, contentId: base, titleId: `${base}-title`, descriptionId: `${base}-description` }}>
@@ -142,7 +142,7 @@ export const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(f
     "aria-controls": ctx.contentId,
     onClick: (e: MouseEvent<HTMLButtonElement>) => {
       onClick?.(e);
-      if (!e.defaultPrevented) ctx.setOpen(true);
+      if (!e.defaultPrevented) ctx.setOpen(true, { reason: "open", source: "user" });
     },
   };
   if (asChild) {
@@ -196,7 +196,7 @@ export const DialogContent = forwardRef<HTMLDialogElement, DialogContentProps>(f
       <DialogContext.Provider value={{ close: dlg.close }}>
         <div className={cx("oc-modal-content", size !== "md" && `oc-modal-content--${size}`, scroll && "oc-modal-content--scroll", contentClassName)}>
           {closeButton && (
-            <button className={cx("oc-modal-close", closeRound && "oc-close--round")} type="button" aria-label={closeLabel} onClick={dlg.close}>&times;</button>
+            <button className={cx("oc-modal-close", closeRound && "oc-close--round")} type="button" aria-label={closeLabel} onClick={() => dlg.close()}>&times;</button>
           )}
           {children}
         </div>
@@ -247,7 +247,7 @@ export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(funct
   const ctx = useDialogRoot("DialogClose");
   const handle = (e: MouseEvent<HTMLButtonElement>) => {
     onClick?.(e);
-    if (!e.defaultPrevented) ctx.setOpen(false);
+    if (!e.defaultPrevented) ctx.setOpen(false, { reason: "close", source: "user" });
   };
   if (asChild) {
     const merged = mergeIntoChild(children, { ...rest, onClick: handle }, ref);

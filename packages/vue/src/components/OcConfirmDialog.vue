@@ -6,9 +6,10 @@
  * Slots: icon, title, default (message).
  * Classes: .oc-alert-dialog--confirm, .oc-alert-dialog-close, .oc-alert-dialog-form, .oc-alert-dialog-typed,
  * .oc-alert-dialog-confirm, .oc-alert-dialog-discard
+ * 0.19.0: open-change (open, details) reports why the dialog opened or closed.
  */
 import { ref } from 'vue'
-import { useDialog } from '../composables/useDialog'
+import { useDialog, type OpenChangeDetails } from '../composables/useDialog'
 import { useUid } from '../composables/useUid'
 
 const props = withDefaults(
@@ -28,10 +29,10 @@ const props = withDefaults(
   }>(),
   { type: 'error', confirmLabel: 'Confirm', cancelLabel: 'Cancel', closeLabel: 'Close' },
 )
-const emit = defineEmits<{ confirm: []; cancel: []; discard: [] }>()
+const emit = defineEmits<{ confirm: []; cancel: []; discard: []; 'open-change': [open: boolean, details: OpenChangeDetails] }>()
 const open = defineModel<boolean>('open', { default: false })
 const el = ref<HTMLDialogElement | null>(null)
-const { onClose } = useDialog(open, el)
+const { onClose, close } = useDialog(open, el, (v, d) => { open.value = v; emit('open-change', v, d) })
 const titleId = useUid('oc-confirm-dialog-title')
 const textId = `${titleId}-text`
 const glyphs = { success: '✓', error: '×', warning: '!', info: 'i', question: '?' } as const
@@ -41,7 +42,7 @@ function done(event: 'confirm' | 'cancel' | 'discard') {
   if (event === 'confirm') emit('confirm')
   else if (event === 'cancel') emit('cancel')
   else emit('discard')
-  open.value = false
+  close()
 }
 const destructive = () => props.type === 'error'
 </script>

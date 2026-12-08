@@ -146,7 +146,7 @@ describe("0.16.1 close button options", () => {
     const btn = alert.querySelector<HTMLButtonElement>(".oc-alert-dialog-close")!;
     expect(btn.className).toBe("oc-alert-dialog-close x");
     act(() => btn.click());
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(onOpenChange).toHaveBeenCalledWith(false, { reason: "close", source: "user" });
   });
 });
 

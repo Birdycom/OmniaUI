@@ -6,18 +6,20 @@
  * they scroll without putting #slide in the address, and closing removes a slide hash of this viewer.
  * Slot: caption (scoped: { image, index }). Classes: .oc-lightbox(--single), __bar, __title, __close, __track,
  * __slide, __media, __nav(--prev/--next), __caption, __counter; .oc-lightbox-thumbs / -thumb.
+ * 0.19.0: open-change (open, details) reports why the dialog opened or closed.
  */
 import { nextTick, ref } from 'vue'
-import { useDialog } from '../composables/useDialog'
+import { useDialog, type OpenChangeDetails } from '../composables/useDialog'
 import { useUid } from '../composables/useUid'
 
 const props = withDefaults(
   defineProps<{ images: { src?: string; alt: string; caption?: string; thumb?: string }[]; title?: string; label?: string; thumbnails?: boolean }>(),
   { label: 'Photo viewer', thumbnails: true },
 )
+const emit = defineEmits<{ 'open-change': [open: boolean, details: OpenChangeDetails] }>()
 const open = defineModel<boolean>('open', { default: false })
 const el = ref<HTMLDialogElement | null>(null)
-const { onClose: dialogClose } = useDialog(open, el)
+const { onClose: dialogClose, close } = useDialog(open, el, (v, d) => { open.value = v; emit('open-change', v, d) })
 const onClose = () => {
   const slide = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
   if (slide && el.value?.contains(slide)) history.replaceState(history.state, '', location.pathname + location.search)
@@ -40,7 +42,7 @@ async function show(i: number) {
   await nextTick()
   document.getElementById(slideId(i))?.scrollIntoView?.({ behavior: 'instant' as ScrollBehavior, block: 'nearest', inline: 'center' })
 }
-defineExpose({ show, close: () => (open.value = false) })
+defineExpose({ show, close: () => close({ reason: 'close', source: 'api' }) })
 </script>
 
 <template>
@@ -54,7 +56,7 @@ defineExpose({ show, close: () => (open.value = false) })
     <div class="oc-lightbox__bar">
       <h2 v-if="title" class="oc-lightbox__title">{{ title }}</h2>
       <span v-else />
-      <button type="button" class="oc-lightbox__close" aria-label="Close" @click="open = false">&#10005;</button>
+      <button type="button" class="oc-lightbox__close" aria-label="Close" @click="close()">&#10005;</button>
     </div>
     <div class="oc-lightbox__track" tabindex="0" aria-label="Photos, use the arrow keys">
       <figure v-for="(img, i) in images" :id="slideId(i)" :key="i" class="oc-lightbox__slide">

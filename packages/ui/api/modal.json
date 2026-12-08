@@ -70,7 +70,7 @@
  "vue": [
   {
    "component": "OcDialog",
-   "description": "Root of the compound dialog (0.17.0): holds the open state (v-model:open, or default-open) for OcDialogTrigger, OcDialogContent, OcDialogTitle, OcDialogDescription and OcDialogClose. Renders no markup of its own. Default slot (scoped: { open, close }).",
+   "description": "Root of the compound dialog (0.17.0): holds the open state (v-model:open, or default-open) for OcDialogTrigger, OcDialogContent, OcDialogTitle, OcDialogDescription and OcDialogClose. Renders no markup of its own. Default slot (scoped: { open, close }). 0.19.0: open-change (open, details) reports why the dialog opened or closed.",
    "props": [
     {
      "name": "defaultOpen",
@@ -79,7 +79,12 @@
      "description": ""
     }
    ],
-   "emits": [],
+   "emits": [
+    {
+     "name": "open-change",
+     "args": "open: boolean, details: OpenChangeDetails"
+    }
+   ],
    "models": [
     {
      "name": "open",
@@ -248,7 +253,7 @@
   },
   {
    "component": "OcModal",
-   "description": "Modal on a native <dialog> opened with showModal(). v-model:open controls it; Esc / backdrop / close() update the model. Slots: header (replaces title + description), default (body), footer (scoped: { close }). Classes: .oc-modal, .oc-modal-content(--sm/--lg/--xl/--full), -header, -title, -description, -body, -footer, -close. close-button / close-round / close-class: the × in the corner (round, own class).",
+   "description": "Modal on a native <dialog> opened with showModal(). v-model:open controls it; Esc / backdrop / close() update the model. Slots: header (replaces title + description), default (body), footer (scoped: { close }). Classes: .oc-modal, .oc-modal-content(--sm/--lg/--xl/--full), -header, -title, -description, -body, -footer, -close. close-button / close-round / close-class: the × in the corner (round, own class). 0.19.0: open-change (open, details) reports why the dialog opened or closed (reason: open/close/escape/backdrop).",
    "props": [
     {
      "name": "title",
@@ -302,7 +307,12 @@
      "description": "Extra class on the close button."
     }
    ],
-   "emits": [],
+   "emits": [
+    {
+     "name": "open-change",
+     "args": "open: boolean, details: OpenChangeDetails"
+    }
+   ],
    "models": [
     {
      "name": "open",

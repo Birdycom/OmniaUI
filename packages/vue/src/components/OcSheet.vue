@@ -7,9 +7,10 @@
  * footer-panel: the footer is a block of content on its own background.
  * 0.18.0: floating (the panel floats free of the edge, margin and rounded corners: .oc-sheet--floating), rounded (.oc-sheet--rounded).
  * A bottom sheet is centered with --oc-sheet-max (40rem) from 48rem wide.
+ * 0.19.0: open-change (open, details) reports why the dialog opened or closed.
  */
 import { ref } from 'vue'
-import { useDialog } from '../composables/useDialog'
+import { useDialog, type OpenChangeDetails } from '../composables/useDialog'
 import { useUid } from '../composables/useUid'
 
 withDefaults(
@@ -31,12 +32,12 @@ withDefaults(
   }>(),
   { side: 'right', closeLabel: 'Close' },
 )
+const emit = defineEmits<{ 'open-change': [open: boolean, details: OpenChangeDetails] }>()
 const open = defineModel<boolean>('open', { default: false })
 const el = ref<HTMLDialogElement | null>(null)
-const { onClose } = useDialog(open, el)
+const { onClose, close } = useDialog(open, el, (v, d) => { open.value = v; emit('open-change', v, d) })
 const titleId = useUid('oc-sheet-title')
-const close = () => (open.value = false)
-defineExpose({ close })
+defineExpose({ close: () => close({ reason: 'close', source: 'api' }) })
 </script>
 
 <template>
@@ -48,7 +49,7 @@ defineExpose({ close })
     @close="onClose"
   >
     <div :class="['oc-sheet-content', wide && 'oc-sheet-content--wide']">
-      <button :class="['oc-sheet-close', closeRound && 'oc-close--round', closeClass]" type="button" :aria-label="closeLabel" @click="close">&times;</button>
+      <button :class="['oc-sheet-close', closeRound && 'oc-close--round', closeClass]" type="button" :aria-label="closeLabel" @click="close()">&times;</button>
       <div v-if="title || description || $slots.header" class="oc-sheet-header">
         <slot name="header">
           <h2 v-if="title" :id="titleId" class="oc-sheet-title">{{ title }}</h2>
@@ -56,7 +57,7 @@ defineExpose({ close })
         </slot>
       </div>
       <div v-if="$slots.default" class="oc-sheet-body"><slot /></div>
-      <div v-if="$slots.footer" :class="['oc-sheet-footer', footerPanel && 'oc-sheet-footer--panel']"><slot name="footer" :close="close" /></div>
+      <div v-if="$slots.footer" :class="['oc-sheet-footer', footerPanel && 'oc-sheet-footer--panel']"><slot name="footer" :close="() => close()" /></div>
     </div>
   </dialog>
 </template>
