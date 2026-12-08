@@ -7,6 +7,22 @@
 // native select, one text input).
 // Events on the component root: oc-namecard-rename { name }, oc-avatar-change { file } (null when removed),
 // oc-avatar-invalid { file, reason } (wrong type or too large).
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 /** ISO 8601 week of a date: { week, year } (the week with the year's first Thursday is week 1). */
 export function isoWeek(date) {
@@ -52,7 +68,7 @@ export function bindNameCard(root) {
     const name = input.value.trim();
     if (save && name && name !== title.textContent) {
       title.textContent = name;
-      root.dispatchEvent(new CustomEvent("oc-namecard-rename", { bubbles: true, detail: { name } }));
+      emitOcEvent(root, "oc-namecard-rename", { name }, { reason: "rename", source: "user" });
     }
     input.hidden = true;
     title.hidden = false;
@@ -119,7 +135,7 @@ export function bindAvatarPicker(root) {
       img.alt = "";
       preview.prepend(img);
     }
-    root.dispatchEvent(new CustomEvent("oc-avatar-change", { bubbles: true, detail: { file: picked || null } }));
+    emitOcEvent(root, "oc-avatar-change", { file: picked || null }, { reason: picked ? "select" : "clear", source: "user" });
   };
   const take = (picked) => {
     if (!picked) return show(null);
@@ -129,7 +145,7 @@ export function bindAvatarPicker(root) {
     if (reason) {
       file.value = "";
       error(reason);
-      root.dispatchEvent(new CustomEvent("oc-avatar-invalid", { bubbles: true, detail: { file: picked, reason } }));
+      emitOcEvent(root, "oc-avatar-invalid", { file: picked, reason }, { source: "user" });
       return;
     }
     error("");

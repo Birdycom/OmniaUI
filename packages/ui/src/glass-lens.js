@@ -11,6 +11,22 @@
 // Skips .oc-glass--flat, Pro's .oc-glass--lens (its own #oc-glass-lens filter) and [data-oc-glass-lens="off"].
 // Per sheet: data-oc-glass-lens-scale="-80" (stronger with a bigger number, the minus sign turns the direction); a sheet
 // with a short side under 160px gets a proportionally smaller scale (lensScale).
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 const NS = "http://www.w3.org/2000/svg";
 const DEFS_ID = "oc-lens-defs";
@@ -207,7 +223,7 @@ export function moveGlass(el, x, y) {
   if (!state) return;
   [state.x, state.y] = clampGlassDrag(el, x, y, state);
   el.style.translate = state.x || state.y ? `${state.x}px ${state.y}px` : "";
-  el.dispatchEvent(new el.ownerDocument.defaultView.CustomEvent("oc-glass-move", { detail: { x: state.x, y: state.y } }));
+  emitOcEvent(el, "oc-glass-move", { x: state.x, y: state.y }, { reason: "move", source: "user", bubbles: false });
 }
 
 /** Makes one sheet draggable (mouse, touch, keyboard). Returns a function that undoes it. */

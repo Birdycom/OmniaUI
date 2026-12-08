@@ -105,11 +105,11 @@ test("combobox.js: labels without description, choose an emoji option, clear row
   root.addEventListener("oc-combobox-change", (e) => seen.push(e.detail));
   doc.querySelector(".oc-combobox-input").focus();
   opt.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
-  assert.deepEqual(seen[0], { value: "1", label: "Company 1", custom: false });
+  assert.deepEqual(seen[0], { value: "1", label: "Company 1", custom: false, reason: "select", source: "user", cancel: seen[0].cancel });
   assert.equal(doc.querySelector('input[type="hidden"]').value, "1");
   assert.match(root.querySelector(".oc-combobox-icon").innerHTML, /oc-combobox-option-emoji/);
   doc.querySelector(".oc-combobox-clear").dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
-  assert.deepEqual(seen[1], { value: "", label: "", custom: false });
+  assert.deepEqual(seen[1], { value: "", label: "", custom: false, reason: "clear", source: "user", cancel: seen[1].cancel });
   assert.equal(doc.querySelector(".oc-combobox-input").value, "");
 });
 
@@ -128,7 +128,7 @@ test("combobox.js: custom row appears without an exact match", async () => {
   let detail;
   root.addEventListener("oc-combobox-change", (e) => { detail = e.detail; });
   custom.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
-  assert.deepEqual(detail, { value: "Customer 9", label: "Customer 9", custom: true });
+  assert.deepEqual(detail, { value: "Customer 9", label: "Customer 9", custom: true, reason: "custom", source: "user", cancel: detail.cancel });
   input.value = "customer 1";
   input.dispatchEvent(new window.Event("input", { bubbles: true }));
   assert.equal(custom.hidden, true);

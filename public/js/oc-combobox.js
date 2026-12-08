@@ -22,6 +22,22 @@
 //   li.oc-combobox-custom         a row that takes what was typed (data-oc-custom-label='Use "{query}"'), shown when nothing matches exactly
 //   .oc-combobox-footer > a       a manage link under the list (event oc-combobox-manage)
 // Events on the wrapper: oc-combobox-change { value, label, custom }, oc-combobox-search { query }, oc-combobox-manage.
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 const OPTION = ".oc-combobox-option";
 
@@ -372,7 +388,7 @@ export function bindCombobox(root) {
     // 0.19.0: an icon-only trigger that keeps the focus after a choice (Enter, a click in the list) hides the new label
     // again, so the next key starts a new search instead of being added behind the invisible label.
     if (doc.activeElement === input) selectHidden();
-    root.dispatchEvent(new win.CustomEvent("oc-combobox-change", { bubbles: true, detail: { value, label, custom: isCustom } }));
+    emitOcEvent(root, "oc-combobox-change", { value, label, custom: isCustom }, { reason: isClear ? "clear" : isCustom ? "custom" : "select", source: "user" });
   };
 
   /** Replaces the plain options with new ones from data (server search results). With `query`, an answer for an older
@@ -405,7 +421,7 @@ export function bindCombobox(root) {
       if (!searchUrl) {
         // The listener answers with root.ocSetOptions(items, query); that also ends the loading row.
         setLoading(true);
-        root.dispatchEvent(new win.CustomEvent("oc-combobox-search", { bubbles: true, detail: { query } }));
+        emitOcEvent(root, "oc-combobox-search", { query }, { reason: "search", source: "user" });
         return;
       }
       setLoading(true);
@@ -463,7 +479,7 @@ export function bindCombobox(root) {
   const onClick = (e) => {
     const link = e.target.closest(".oc-combobox-footer a");
     if (link) {
-      root.dispatchEvent(new win.CustomEvent("oc-combobox-manage", { bubbles: true, detail: { href: link.getAttribute("href") } }));
+      emitOcEvent(root, "oc-combobox-manage", { href: link.getAttribute("href") }, { reason: "manage", source: "user" });
       setOpen(false);
       return;
     }

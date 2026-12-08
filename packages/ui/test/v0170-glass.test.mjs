@@ -318,7 +318,7 @@ test("glass drag: the pointer moves the sheet with translate, clamped inside its
   // after the pointer is up, moving does nothing
   fire(card, "pointermove", 0, 0);
   assert.equal(card.style.translate, "140px 160px");
-  assert.deepEqual(moves.at(-1), { x: 140, y: 160 });
+  assert.deepEqual(moves.at(-1), { x: 140, y: 160, reason: "move", source: "user", cancel: moves.at(-1).cancel });
   // a new drag starts from where the sheet is
   fire(card, "pointerdown", 300, 300);
   fire(card, "pointermove", 290, 280);

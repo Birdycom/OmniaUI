@@ -7,6 +7,7 @@ export function toCsv(headers: string[], rows: string[][]): string;
 /** 0.18.1: the row link the table may open; null for an empty value or a javascript:, vbscript: or data: URL. */
 export function safeRowHref(href: unknown): string | null;
 export function rowPasses(status: string | undefined, filter: string, text: string, query: string): boolean;
+/** Starts one .oc-data-table / [data-oc-data-table] root. Events: oc-datatable-selection, oc-datatable-query, oc-datatable-columns, oc-datatable-import, oc-datatable-search, oc-datatable-row, oc-datatable-bulk (0.19.0: detail also has reason, source, cancel()). */
 export function bindDataTable(root: HTMLElement): void;
 export function initDataTables(scope?: ParentNode): void;
 

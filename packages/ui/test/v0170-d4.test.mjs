@@ -81,7 +81,10 @@ test("trigger and rail toggle the sidebar, remember it and fire oc-sidebar-chang
   click(root.querySelector("[data-oc-sidebar-rail]"));
   assert.ok(!aside.classList.contains("oc-sidebar--collapsed"));
   assert.equal(localStorage.getItem("oc-sidebar:t1"), "0");
-  assert.deepEqual(events, [{ collapsed: true, mobile: false }, { collapsed: false, mobile: false }]);
+  assert.deepEqual(events, [
+    { collapsed: true, mobile: false, reason: "toggle", source: "user", cancel: events[0].cancel },
+    { collapsed: false, mobile: false, reason: "toggle", source: "user", cancel: events[1].cancel },
+  ]);
   host.remove();
 });
 
@@ -205,7 +208,7 @@ test("sort click fires a query and does not reorder the rows", () => {
   click(root.querySelector('th[data-oc-col="name"] .oc-table-sort'));
   assert.deepEqual(names(), ["Zed", "Ann", "Bob"]);
   assert.equal(queries.length, 1);
-  assert.deepEqual(queries[0], { reason: "sort", sort: "name", dir: "asc", page: 1, pageSize: 10, search: "", trashed: "active", filters: { type: "" } });
+  assert.deepEqual(queries[0], { reason: "sort", sort: "name", dir: "asc", page: 1, pageSize: 10, search: "", trashed: "active", filters: { type: "" }, source: "user", cancel: queries[0].cancel });
   assert.equal(root.querySelector('th[data-oc-col="name"]').getAttribute("aria-sort"), "ascending");
   click(root.querySelector('th[data-oc-col="name"] .oc-table-sort'));
   assert.equal(queries[1].dir, "desc");
@@ -306,7 +309,7 @@ test("column chooser checkboxes fire oc-datatable-columns", () => {
   const box = root.querySelector('[data-oc-visible-col="price"]');
   box.checked = false;
   change(box);
-  assert.deepEqual(got, [{ visible: ["name"], key: "price", checked: false }]);
+  assert.deepEqual(got, [{ visible: ["name"], key: "price", checked: false, reason: "toggle", source: "user", cancel: got[0].cancel }]);
   host.remove();
 });
 

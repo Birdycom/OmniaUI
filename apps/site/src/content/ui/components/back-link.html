@@ -172,6 +172,73 @@ class BackLinkOwnBackAction extends Component
     &lt;x-oc::back-link href="/customers" wire:click.prevent="close"&gt;Back to Customers&lt;/x-oc::back-link&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
+          <h3 class="oc-section-content__title mt-2" id="event-details">Event details: reason, source and cancel() <span class="oc-badge-version">v0.19.0</span></h3>
+          <p class="oc-section-content__desc">Since v0.19.0 every <code>oc-*</code> event of the OmniaUI scripts carries <code>detail.reason</code> (why it fired), <code>detail.source</code> ("user", "api" or "system") and <code>detail.cancel()</code>. On <code>oc-back</code>, <code>event.detail.cancel()</code> does the same as <code>preventDefault()</code>; on events that cannot be cancelled (<code>oc-tabs-change</code>, <code>oc-sidebar-change</code>, ...) <code>cancel()</code> does nothing and logs a console warning. The helper ships as <code>@birdycom/omniaui/events.js</code> (<code>emitOcEvent</code>, <code>OC_EVENT_REASONS</code>, <code>OC_EVENT_SOURCES</code>).</p>
+          <oc-demo title="Back link - event details">
+<div class="gap-0.5 flex flex-wrap align-items-center">
+  <a class="oc-back-link" href="#customers" data-oc-back>Back to Customers</a>
+</div>
+<oc-code lang="html">&lt;div class="gap-0.5 flex flex-wrap align-items-center"&gt;
+  &lt;a class="oc-back-link" href="#customers" data-oc-back id="back-to-customers"&gt;Back to Customers&lt;/a&gt;
+&lt;/div&gt;
+&lt;script type="module" src="/js/oc-back-link.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  document.getElementById("back-to-customers").addEventListener("oc-back", (event) =&gt; {
+    const { reason, source } = event.detail; // "back", "user"
+    console.info(`oc-back: ${reason} (${source})`);
+    event.detail.cancel(); // same as preventDefault()
+    document.getElementById("customer-panel")?.setAttribute("hidden", "");
+  });
+&lt;/script&gt;</oc-code>
+<oc-code lang="tsx">import { BackLink } from "@birdycom/omniaui-react";
+
+export function Example({ onClose }: { onClose: () =&gt; void }) {
+  return (
+    &lt;div className="gap-0.5 flex flex-wrap align-items-center"&gt;
+      &lt;BackLink href="/customers" onBack={onClose}&gt;Back to Customers&lt;/BackLink&gt;
+    &lt;/div&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcBackLink } from "@birdycom/omniaui-vue";
+import { ref } from "vue";
+
+const panelOpen = ref(true);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcBackLink href="/customers" @back="panelOpen = false"&gt;Back to Customers&lt;/OcBackLink&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;div x-data="{ panelOpen: true }"&gt;
+    &lt;x-oc::back-link fallback-href="/customers" x-on:oc-back="$event.detail.cancel(); panelOpen = false"&gt;Back to Customers&lt;/x-oc::back-link&gt;
+&lt;/div&gt;
+&lt;script type="module" src="/js/oc-back-link.js"&gt;&lt;/script&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class BackLinkEventDetails extends Component
+{
+    public bool $panelOpen = true;
+
+    public function close(): void
+    {
+        $this-&gt;panelOpen = false;
+    }
+
+    public function render()
+    {
+        return view('livewire.back-link-event-details');
+    }
+}
+
+{{-- resources/views/livewire/back-link-event-details.blade.php --}}
+&lt;div&gt;
+    &lt;x-oc::back-link href="/customers" wire:click.prevent="close"&gt;Back to Customers&lt;/x-oc::back-link&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
         </div>
       </section>
 
@@ -187,7 +254,7 @@ class BackLinkOwnBackAction extends Component
               <tr><td><code>.oc-back-link</code></td><td>Anchor styled as an outline button with a leading arrow</td></tr>
               <tr><td><code>[data-oc-back]</code></td><td>With <code>oc-back-link.js</code>: a click goes back in the history when the visitor came from this site; otherwise the link follows its <code>href</code> (the fallback). Ctrl/Cmd-click still opens the href in a new tab. React and Vue: <code>fallbackHref</code>; Blade: <code>fallback-href</code>.</td></tr>
               <tr><td><code>data-oc-fallback-label</code></td><td>The label while the link goes to the fallback (e.g. "Back to Products" where the history label is "Back"). React and Vue: <code>fallbackLabel</code>; Blade: <code>fallback-label</code>.</td></tr>
-              <tr><td><code>oc-back</code> event </td><td>With <code>oc-back-link.js</code>: fired (bubbling, cancelable) on a plain click of a <code>[data-oc-back]</code> link; <code>preventDefault()</code> replaces the navigation with your own action. React: <code>onBack</code>; Vue: <code>@back</code>.</td></tr>
+              <tr><td><code>oc-back</code> event </td><td>With <code>oc-back-link.js</code>: fired (bubbling, cancelable) on a plain click of a <code>[data-oc-back]</code> link; <code>preventDefault()</code> replaces the navigation with your own action. Since v0.19.0 <code>event.detail</code> has <code>reason</code> ("back"), <code>source</code> ("user") and <code>cancel()</code> (same as <code>preventDefault()</code>). React: <code>onBack</code>; Vue: <code>@back</code>.</td></tr>
               <tr><td><code>as</code> </td><td>React and Vue: render your router link (<code>Link</code>, <code>RouterLink</code>) with the back-link classes; <code>to</code> and other props fall through.</td></tr>
             </tbody>
           </table>

@@ -9,6 +9,22 @@
 // method on the Livewire component around the list with the new order.
 // Frameworks: bindSortableList(list, { move: false, onReorder }) leaves the DOM alone and only reports from / to, so React or
 // Vue re-render the items themselves.
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 const ITEM = ".oc-sortable-item";
 const GRIP = ".oc-sortable-row-grip";
@@ -134,7 +150,7 @@ export function bindSortableList(list, options = {}) {
     }
     const order = sortableOrder(list);
     opts.onReorder?.(from, to, order);
-    list.dispatchEvent(new win.CustomEvent("oc-reorder", { bubbles: true, detail: { from, to, order, id } }));
+    emitOcEvent(list, "oc-reorder", { from, to, order, id }, { reason: "reorder", source: "user" });
     const call = list.dataset.ocReorderCall;
     if (call && win.Livewire) {
       const host = list.closest("[wire\\:id]");

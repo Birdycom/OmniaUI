@@ -11,6 +11,22 @@
 // Everything that enters the editor (the value, a paste, a drop) goes through the sanitizer and then through an allowlist of tags,
 // attributes, styles and URL schemes here. The HTML still has to be sanitized on the server before it is stored or sent.
 // Events on the root: "oc-rich-text-change" ({ html }), "oc-rich-text-notice" ({ type, message }), "oc-rich-text-ready", "oc-rich-text-error".
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 /** Default texts (English). Pass `labels` to override any of them. {size} and {count} are filled in. */
 export const richTextLabels = {
@@ -522,7 +538,7 @@ export function bindRichText(root, options = {}) {
     content.removeAttribute("contenteditable");
     // eslint-disable-next-line no-console
     console.error(`[OmniaUI rich-text] ${message}`, error ?? "");
-    root.dispatchEvent(new win.CustomEvent("oc-rich-text-error", { bubbles: true, detail: { message, error } }));
+    emitOcEvent(root, "oc-rich-text-error", { message, error }, { reason: "error", source: "system" });
     return undefined;
   };
 
@@ -573,7 +589,7 @@ export function bindRichText(root, options = {}) {
     win.clearTimeout(noticeTimer);
     if (type !== "error") noticeTimer = win.setTimeout(() => { if (notice.textContent === message) notice.textContent = ""; }, 10000);
     opts.onNotice?.({ type, message });
-    root.dispatchEvent(new win.CustomEvent("oc-rich-text-notice", { bubbles: true, detail: { type, message } }));
+    emitOcEvent(root, "oc-rich-text-notice", { type, message }, { reason: "notice", source: "system" });
   };
 
   const maxImage = () => (Number.isFinite(opts.maxImageSize) && opts.maxImageSize > 0 ? opts.maxImageSize : DEFAULT_MAX_IMAGE);
@@ -625,7 +641,7 @@ export function bindRichText(root, options = {}) {
       hidden.dispatchEvent(new win.Event("input", { bubbles: true }));
     }
     opts.onChange?.(html);
-    root.dispatchEvent(new win.CustomEvent("oc-rich-text-change", { bubbles: true, detail: { html } }));
+    emitOcEvent(root, "oc-rich-text-change", { html }, { reason: "input", source: "user" });
   };
 
   // toolbar state
@@ -950,7 +966,7 @@ export function bindRichText(root, options = {}) {
   };
   root._ocRichText = api;
   refresh();
-  root.dispatchEvent(new win.CustomEvent("oc-rich-text-ready", { bubbles: true, detail: { api } }));
+  emitOcEvent(root, "oc-rich-text-ready", { api }, { reason: "init", source: "system" });
   return api;
 }
 

@@ -15,6 +15,22 @@
 //   - Check and radio items (role menuitemcheckbox / menuitemradio) toggle with Enter and Space, like any button.
 // Closing a toggle-mode menu fires a cancelable "oc-menu-close" event on the menu (React and Vue close on it); a Blade
 // toggle menu ([data-oc-dropdown]) is closed here.
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 const MENU = ".oc-dropdown-menu";
 const LEVEL = ".oc-dropdown-menu, .oc-dropdown-submenu";
@@ -90,8 +106,7 @@ export function closeMenuEl(menu, { focusTrigger = true } = {}) {
   if (isPopover(menu)) {
     try { menu.hidePopover(); } catch { /* already closed */ }
   } else {
-    const ev = new (menu.ownerDocument.defaultView?.CustomEvent ?? CustomEvent)("oc-menu-close", { bubbles: true, cancelable: true });
-    if (menu.dispatchEvent(ev)) {
+    if (!emitOcEvent(menu, "oc-menu-close", null, { reason: "close", source: "user", cancelable: true }).defaultPrevented) {
       const box = menu.closest("[data-oc-dropdown]");
       if (box) {
         box.classList.remove("is-open");

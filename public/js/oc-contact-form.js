@@ -13,6 +13,22 @@
 //   [data-contact-again]           the "Send another message" link or button in the result
 // Field errors: aria-invalid="true" + aria-describedby on the field and <p class="oc-field-error" id="err-<name>">.
 // Texts: data-busy-label, data-error-fields, data-error-network on the form (English by default).
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 const TEXT = {
   busy: "Sending…",
@@ -90,7 +106,7 @@ export function initContactForm(form) {
           success.focus({ preventScroll: true });
           success.scrollIntoView?.({ behavior: "smooth", block: "center" });
         }
-        form.dispatchEvent(new CustomEvent("oc-contact-sent", { bubbles: true }));
+        emitOcEvent(form, "oc-contact-sent", null, { reason: "submit", source: "user" });
         return;
       }
       // Laravel sends a list per field ({ email: ["…"] }): the first message is shown.
