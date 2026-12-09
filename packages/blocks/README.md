@@ -7,4 +7,8 @@ npx omniacss add block pricing        # → omnia/blocks/pricing.html
 npx omniacss list blocks
 ```
 
-CSS: `import "@birdycom/omniaui-blocks"` (or let `omniacss build` include it). MIT
+CSS: `import "@birdycom/omniaui-blocks"` (or let `omniacss build` include it).
+
+Docs of this version, offline: `llms.txt` and `docs/<block>.md` in this package; components and the API: `@birdycom/omniaui`.
+
+MIT

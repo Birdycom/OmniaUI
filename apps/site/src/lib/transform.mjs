@@ -25,6 +25,7 @@ import path from "node:path";
 import { compatTable, hasCompat, mdnLink, supportSummary } from "./compat.mjs";
 import { REPO, CONTENT } from "./site.mjs";
 import { proLabel } from "./pro.mjs";
+import { apiSection, proApiSection } from "./api-section.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/&amp;|&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
 
@@ -326,7 +327,22 @@ function uiPageExtras(body, route, document) {
   const h1 = body.querySelector(".oc-hero-title");
   if (label && h1 && !h1.querySelector(".ocd-pro-label")) h1.insertAdjacentHTML("beforeend", ` <a class="ocd-pro-label" href="../pro.html" data-ocd-pro="${label}">${label}</a>`);
   const demos = body.querySelectorAll(".oc-demo");
-  if (demos.length && [...demos].every((d) => d.classList.contains("oc-demo--pro"))) return;
+  if (demos.length && [...demos].every((d) => d.classList.contains("oc-demo--pro"))) {
+    // Pro-only pages: name and description only, after the last section.
+    if (m[1] === "components" && !body.querySelector("#api")) {
+      const html = proApiSection(m[2], REPO);
+      if (html) {
+        const tpl = document.createElement("template");
+        tpl.innerHTML = html;
+        const last = [...body.children].filter((el) => el.localName === "section").at(-1);
+        if (last) last.after(tpl.content); else body.append(tpl.content);
+        const footer = pageFooter(body);
+        const api = body.querySelector("#api");
+        if (footer && api && footer.closest("section") !== api) api.append(footer);
+      }
+    }
+    return;
+  }
   const [, kind, slug] = m;
   const f = uiSourceFiles(kind, slug);
   const sections = () => [...body.children].filter((el) => el.localName === "section");
@@ -347,6 +363,20 @@ function uiPageExtras(body, route, document) {
   const ref = sections().find((el) => el.id === "reference");
   const fw = sections().find((el) => el.id === "frameworks");
   if (ref && fw && ref.nextElementSibling !== fw) ref.after(fw);
+  // API reference: right after the framework wrappers, else after the reference, else last.
+  if (kind === "components" && !body.querySelector("#api")) {
+    const html = apiSection(slug, REPO);
+    if (html) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      const anchor = sections().find((el) => el.id === "frameworks") ?? sections().find((el) => el.id === "reference");
+      if (anchor) anchor.after(tpl.content); else body.append(tpl.content);
+      // The source footer stays in the last section: move it into the API section when that one is now last.
+      const footer = pageFooter(body);
+      const last = sections().at(-1);
+      if (footer && last?.id === "api" && footer.closest("section") !== last) last.append(footer);
+    }
+  }
   if (!pageFooter(body)) {
     const rows = [[f.css, "Styles"], ...f.snippets.map((s) => [s, "Copy-paste markup"])];
     if (f.react || f.vue) rows.push([[f.react?.file, f.vue?.file].filter(Boolean).join("</code> / <code>"), "Wrappers"]);
