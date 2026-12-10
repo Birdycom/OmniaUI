@@ -158,6 +158,9 @@ lines.push("export { useToast } from './composables/useToast'")
 lines.push("export type { ToastItem, ToastOptions, ToastVariant } from './composables/useToast'")
 // Used by the OmniaUI Pro blocks (@birdycom/omniaui-pro-vue) for their id wiring.
 lines.push("export { useUid } from './composables/useUid'")
+// 0.19.0: useAgentBridge, the composable around the agent bridge (packages/ui/src/agent.js).
+lines.push("export { useAgentBridge } from './composables/useAgentBridge'")
+lines.push("export type { AgentAction, AgentBridge, AgentBridgeOptions, AgentElement, AgentResult, AgentSnapshot } from '../../ui/src/agent.js'")
 // Webicons: icons by name as inline SVG (OcWebicon), from icons the app registers (no network).
 lines.push("export { addWebicons, getWebicon, hasWebicon, languageFlag, registerWebicons } from './webicons'")
 lines.push("export type { ResolvedWebicon, WebiconData, WebiconMap, WebiconSet } from './webicons'")

@@ -1,0 +1,315 @@
+<!--oc-page {"title": "OmniaUI - AI agents", "description": "The agent bridge lets an AI agent in the browser read and use an OmniaUI page: a snapshot of the controls you opt in, actions through the real components, secrets that never leak, confirmation in an Omnia dialog and experimental WebMCP tools.", "nav": "AI agents", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": ["<script type=\"module\" src=\"/js/oc-agent.js\"></script>"]}-->
+<!-- File: apps/site/src/content/ui/agents.html | Map: hero -> demo (live snapshot) -> opt in -> security attributes -> JavaScript API -> events -> React, Vue, Blade -> WebMCP (experimental) -> browser support -> source -->
+<section class="oc-hero" id="overview" data-oc-no-compat>
+        <h1 class="oc-hero-title">AI agents</h1>
+        <p class="oc-hero-text"><code>agent.js</code> is an optional bridge between your page and an AI agent in the browser (a browser assistant, an extension or a test runner). The agent reads a short snapshot of the controls you opt in and uses them through the real components, with the same events a person would cause. Nothing is exposed until you add <code>data-agent</code>.</p>
+      </section>
+
+      <section class="oc-docs-section" id="demo">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Demo</h2>
+          <p class="oc-section-header__desc">Markup and OmniaUI classes, with <code>agent.js</code> for the bridge. The buttons on the right do what an agent does: read the page and act on it.</p>
+        </div>
+        <div class="oc-section-content">
+          <h3 class="oc-section-content__title" id="snapshot">Live snapshot <span class="oc-badge-version">v0.19.0</span></h3>
+          <p class="oc-section-content__desc">The form opts in with <code>data-agent</code>. The snapshot names every control with a ref, a role and its state; the password shows as <code>secret</code> without its value and the internal note (<code>data-agent-hidden</code>) is not there at all. Type in the form and take a new snapshot. <strong>Agent: delete</strong> asks for confirmation in an Omnia dialog first, because the button has <code>data-agent-confirm</code>.</p>
+          <oc-demo title="Agent snapshot">
+<div class="grid gap-1 w-full md:grid-cols-2">
+  <form class="oc-card min-w-0" id="agent-demo-form" data-agent>
+    <div class="oc-card-content grid gap-1">
+      <div class="oc-field"><label class="oc-label" for="agent-demo-company">Company</label><input class="oc-input" id="agent-demo-company" name="company" value="Company 1"></div>
+      <div class="oc-field"><label class="oc-label" for="agent-demo-email">Email</label><input class="oc-input" id="agent-demo-email" type="email" name="email" value="info@company1.example"></div>
+      <div class="oc-field"><label class="oc-label" for="agent-demo-password">Password</label><input class="oc-input" id="agent-demo-password" type="password" name="password" value="demo-secret" autocomplete="off"></div>
+      <div class="oc-field" data-agent-hidden><label class="oc-label" for="agent-demo-note">Internal note</label><input class="oc-input" id="agent-demo-note" name="note" value="Not for agents"></div>
+      <label class="oc-label oc-label--inline"><input class="oc-checkbox" type="checkbox" name="newsletter"> Newsletter</label>
+      <div class="flex gap-1">
+        <button class="oc-btn" type="button" data-agent-id="save">Save</button>
+        <button class="oc-btn oc-btn--destructive" type="button" data-agent-id="delete" data-agent-confirm="Delete Company 1?">Delete</button>
+      </div>
+    </div>
+  </form>
+  <div class="flex flex-col gap-1 min-w-0">
+    <div class="flex flex-wrap gap-1">
+      <button class="oc-btn oc-btn--outline" type="button" id="agent-demo-read">Take snapshot</button>
+      <button class="oc-btn oc-btn--outline" type="button" id="agent-demo-fill">Agent: fill email</button>
+      <button class="oc-btn oc-btn--outline" type="button" id="agent-demo-delete">Agent: delete</button>
+    </div>
+    <div class="oc-code-window">
+      <div class="oc-code-window__bar"><i></i><i></i><i></i><span class="oc-code-window__title">snapshot.txt</span></div>
+      <pre class="oc-code-window__body" id="agent-demo-out" aria-live="polite"></pre>
+    </div>
+  </div>
+</div>
+<script type="module">
+  // Demo: the same bridge an agent uses (oc-agent.js also sets window.ocAgent when it starts on its own).
+  import { createAgentBridge } from "/js/oc-agent.js";
+  const bridge = createAgentBridge();
+  const out = document.getElementById("agent-demo-out");
+  const read = () => { out.textContent = bridge.snapshot({ format: "text" }); };
+  document.getElementById("agent-demo-read").addEventListener("click", read);
+  document.getElementById("agent-demo-fill").addEventListener("click", async () => {
+    const [email] = bridge.query({ name: "Email" });
+    const result = await bridge.act(email.ref, "fill", "sales@company1.example");
+    read();
+    out.textContent += "\n\nact(" + email.ref + ", fill): " + JSON.stringify(result);
+  });
+  document.getElementById("agent-demo-delete").addEventListener("click", async () => {
+    const result = await bridge.act("delete", "click");
+    read();
+    out.textContent += "\n\nact(delete, click): " + JSON.stringify(result);
+  });
+  read();
+</script>
+<oc-code lang="html">&lt;div class="grid gap-1 w-full md:grid-cols-2"&gt;
+  &lt;form class="oc-card min-w-0" id="agent-demo-form" data-agent&gt;
+    &lt;div class="oc-card-content grid gap-1"&gt;
+      &lt;div class="oc-field"&gt;&lt;label class="oc-label" for="agent-demo-company"&gt;Company&lt;/label&gt;&lt;input class="oc-input" id="agent-demo-company" name="company" value="Company 1"&gt;&lt;/div&gt;
+      &lt;div class="oc-field"&gt;&lt;label class="oc-label" for="agent-demo-email"&gt;Email&lt;/label&gt;&lt;input class="oc-input" id="agent-demo-email" type="email" name="email" value="info@company1.example"&gt;&lt;/div&gt;
+      &lt;div class="oc-field"&gt;&lt;label class="oc-label" for="agent-demo-password"&gt;Password&lt;/label&gt;&lt;input class="oc-input" id="agent-demo-password" type="password" name="password" value="demo-secret" autocomplete="off"&gt;&lt;/div&gt;
+      &lt;div class="oc-field" data-agent-hidden&gt;&lt;label class="oc-label" for="agent-demo-note"&gt;Internal note&lt;/label&gt;&lt;input class="oc-input" id="agent-demo-note" name="note" value="Not for agents"&gt;&lt;/div&gt;
+      &lt;label class="oc-label oc-label--inline"&gt;&lt;input class="oc-checkbox" type="checkbox" name="newsletter"&gt; Newsletter&lt;/label&gt;
+      &lt;div class="flex gap-1"&gt;
+        &lt;button class="oc-btn" type="button" data-agent-id="save"&gt;Save&lt;/button&gt;
+        &lt;button class="oc-btn oc-btn--destructive" type="button" data-agent-id="delete" data-agent-confirm="Delete Company 1?"&gt;Delete&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+  &lt;div class="flex flex-col gap-1 min-w-0"&gt;
+    &lt;div class="flex flex-wrap gap-1"&gt;
+      &lt;button class="oc-btn oc-btn--outline" type="button" id="agent-demo-read"&gt;Take snapshot&lt;/button&gt;
+      &lt;button class="oc-btn oc-btn--outline" type="button" id="agent-demo-fill"&gt;Agent: fill email&lt;/button&gt;
+      &lt;button class="oc-btn oc-btn--outline" type="button" id="agent-demo-delete"&gt;Agent: delete&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="oc-code-window"&gt;
+      &lt;div class="oc-code-window__bar"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;span class="oc-code-window__title"&gt;snapshot.txt&lt;/span&gt;&lt;/div&gt;
+      &lt;pre class="oc-code-window__body" id="agent-demo-out" aria-live="polite"&gt;&lt;/pre&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script type="module"&gt;
+  // Demo: the same bridge an agent uses (oc-agent.js also sets window.ocAgent when it starts on its own).
+  import { createAgentBridge } from "/js/oc-agent.js";
+  const bridge = createAgentBridge();
+  const out = document.getElementById("agent-demo-out");
+  const read = () =&gt; { out.textContent = bridge.snapshot({ format: "text" }); };
+  document.getElementById("agent-demo-read").addEventListener("click", read);
+  document.getElementById("agent-demo-fill").addEventListener("click", async () =&gt; {
+    const [email] = bridge.query({ name: "Email" });
+    const result = await bridge.act(email.ref, "fill", "sales@company1.example");
+    read();
+    out.textContent += "\n\nact(" + email.ref + ", fill): " + JSON.stringify(result);
+  });
+  document.getElementById("agent-demo-delete").addEventListener("click", async () =&gt; {
+    const result = await bridge.act("delete", "click");
+    read();
+    out.textContent += "\n\nact(delete, click): " + JSON.stringify(result);
+  });
+  read();
+&lt;/script&gt;</oc-code>
+<oc-code lang="tsx">import { useState } from "react";
+import { Button, Input, Label, useAgentBridge } from "@birdycom/omniaui-react";
+
+export function Example() {
+  const bridge = useAgentBridge();
+  const [text, setText] = useState("");
+  return (
+    &lt;&gt;
+      &lt;form data-agent&gt;
+        &lt;Label htmlFor="company"&gt;Company&lt;/Label&gt;
+        &lt;Input id="company" name="company" defaultValue="Company 1" /&gt;
+        &lt;Label htmlFor="password"&gt;Password&lt;/Label&gt;
+        &lt;Input id="password" type="password" name="password" /&gt;
+        &lt;Button type="button" data-agent-id="delete" data-agent-confirm="Delete Company 1?"&gt;Delete&lt;/Button&gt;
+      &lt;/form&gt;
+      &lt;Button variant="outline" onClick={() =&gt; setText(bridge?.snapshot({ format: "text" }) ?? "")}&gt;Take snapshot&lt;/Button&gt;
+      &lt;pre className="oc-code-window__body"&gt;{text}&lt;/pre&gt;
+    &lt;/&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from "vue";
+import { OcButton, OcInput, OcLabel, useAgentBridge } from "@birdycom/omniaui-vue";
+
+const bridge = useAgentBridge();
+const company = ref("Company 1");
+const password = ref("");
+const text = ref("");
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;form data-agent&gt;
+    &lt;OcLabel for="company"&gt;Company&lt;/OcLabel&gt;
+    &lt;OcInput id="company" v-model="company" name="company" /&gt;
+    &lt;OcLabel for="password"&gt;Password&lt;/OcLabel&gt;
+    &lt;OcInput id="password" v-model="password" type="password" name="password" /&gt;
+    &lt;OcButton type="button" data-agent-id="delete" data-agent-confirm="Delete Company 1?"&gt;Delete&lt;/OcButton&gt;
+  &lt;/form&gt;
+  &lt;OcButton variant="outline" @click="text = bridge?.snapshot({ format: 'text' }) ?? ''"&gt;Take snapshot&lt;/OcButton&gt;
+  &lt;pre class="oc-code-window__body"&gt;{{ text }}&lt;/pre&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">{{-- npx omniaui copy-js agent --}}
+&lt;form data-agent&gt;
+    &lt;x-oc::label for="company"&gt;Company&lt;/x-oc::label&gt;
+    &lt;x-oc::input id="company" name="company" value="Company 1" /&gt;
+    &lt;x-oc::label for="password"&gt;Password&lt;/x-oc::label&gt;
+    &lt;x-oc::input id="password" type="password" name="password" /&gt;
+    &lt;x-oc::button type="button" data-agent-id="delete" data-agent-confirm="Delete Company 1?"&gt;Delete&lt;/x-oc::button&gt;
+&lt;/form&gt;
+
+&lt;script type="module" src="/js/oc-agent.js"&gt;&lt;/script&gt;</oc-code>
+          </oc-demo>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="opt-in">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Opt in</h2>
+          <p class="oc-section-header__desc">Copy the script into your project and load it. As <code>/js/oc-agent.js</code> it starts on its own and sets <code>window.ocAgent</code>, the bridge an agent calls.</p>
+        </div>
+        <div class="oc-section-content">
+          <oc-code lang="shell">npx omniaui copy-js agent</oc-code>
+          <oc-code lang="html">&lt;script type="module" src="/js/oc-agent.js"&gt;&lt;/script&gt;</oc-code>
+          <ul class="oc-docs-list">
+            <li><strong><code>data-agent</code></strong> on a form, a section or one control exposes that control or every control inside it.</li>
+            <li><strong><code>data-agent-id="ref"</code></strong> gives an element a stable ref (otherwise refs are <code>e1</code>, <code>e2</code>, … and stay the same while the page lives). On an element without controls, such as an order total, the agent can read its text.</li>
+            <li>Everything else on the page stays invisible to the bridge. In a module bundle import <code>createAgentBridge</code> or <code>initAgentBridge</code> from <code>@birdycom/omniaui/agent.js</code> instead.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="security">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Security attributes</h2>
+          <p class="oc-section-header__desc">The bridge only reads and drives what you opt in. These attributes narrow it further.</p>
+        </div>
+        <div class="oc-section-content">
+          <table class="oc-table-ref">
+            <thead><tr><th class="w-perc-1/3">Attribute</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>data-agent</code></td><td>Opt in: the element and the controls inside it are exposed.</td></tr>
+              <tr><td><code>data-agent-id="ref"</code></td><td>Opt in with a stable ref, the name an agent uses in <code>act()</code>.</td></tr>
+              <tr><td><code>data-agent-name="…"</code></td><td>The name in the snapshot (default: <code>aria-label</code>, the label, the placeholder or the text).</td></tr>
+              <tr><td><code>data-agent-hidden</code></td><td>Hides the element and everything inside it, also from <code>act()</code>. Elements with <code>hidden</code>, <code>inert</code>, <code>aria-hidden="true"</code> or in a closed dialog are never exposed either.</td></tr>
+              <tr><td><code>data-agent-secret</code></td><td>The value is never shown (snapshot, results, events). The agent may still fill the field.</td></tr>
+              <tr><td><code>input[type=password]</code></td><td>Always secret, like fields with <code>autocomplete="cc-…"</code> or <code>autocomplete="one-time-code"</code>.</td></tr>
+              <tr><td><code>data-agent-confirm="question"</code></td><td>Before an action on this element (or inside it) the user confirms in an Omnia alert dialog; the agent waits. No browser <code>confirm()</code>.</td></tr>
+              <tr><td><code>data-agent-webmcp</code> on <code>&lt;html&gt;</code></td><td>The self-starting <code>oc-agent.js</code> also registers the <a href="#webmcp">WebMCP tools</a>.</td></tr>
+            </tbody>
+          </table>
+          <div class="oc-alert oc-alert--info mt-2" role="note">
+            <h3 class="oc-alert-title">What the bridge never does</h3>
+            <p class="oc-alert-description">It never follows a link or submits a form to another origin, never looks into iframes, never shows the value of a secret field and never touches hidden, inert or unexposed elements. Every read and every action fires an event your page can cancel.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="api">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">JavaScript API</h2>
+          <p class="oc-section-header__desc">From <code>@birdycom/omniaui/agent.js</code> (types in <code>agent.d.ts</code>).</p>
+        </div>
+        <div class="oc-section-content">
+          <table class="oc-table-ref">
+            <thead><tr><th class="w-perc-1/3">Function / option</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>createAgentBridge(options)</code></td><td>The bridge on its own: <code>{ snapshot, query, act, stats, webmcp, destroy }</code>.</td></tr>
+              <tr><td><code>initAgentBridge(options)</code></td><td>The bridge plus the options <code>global</code> and <code>webmcp</code>. The self-starting script calls it with <code>global: true</code>.</td></tr>
+              <tr><td><code>bridge.snapshot({ format })</code></td><td><code>{ url, title, elements }</code>; each element <code>{ ref, role, name, value?, checked?, options?, disabled?, required?, secret?, confirm? }</code>. <code>format: "text"</code> gives one line per element, short enough for a prompt.</td></tr>
+              <tr><td><code>bridge.query({ role, name, ref })</code></td><td>The exposed elements that match: <code>role</code> exactly, <code>name</code> as a part in any case. A string is a name.</td></tr>
+              <tr><td><code>bridge.act(ref, action, value)</code></td><td>Promise of <code>{ ok, ref, action, error? }</code>. Actions: <code>click</code>, <code>fill</code> (text fields, sets the value and fires <code>input</code> and <code>change</code>), <code>select</code> (a select or a <a href="components/combobox.html">combobox</a>, by value or label), <code>toggle</code> (checkbox, radio, switch; <code>true</code>/<code>false</code> sets a state).</td></tr>
+              <tr><td><code>bridge.stats</code></td><td><code>{ reads, actions, refused }</code>, counted since the start.</td></tr>
+              <tr><td><code>bridge.destroy()</code></td><td>Unregisters the WebMCP tools and removes <code>window.ocAgent</code>.</td></tr>
+              <tr><td><code>options.root</code></td><td>Where to look (default <code>document</code>).</td></tr>
+              <tr><td><code>options.confirm(message, el)</code></td><td>Your own confirmation (true or false, may be a promise) instead of the Omnia dialog.</td></tr>
+              <tr><td><code>options.labels</code></td><td>Texts of the dialog: <code>{ title, question, ok, cancel }</code>.</td></tr>
+              <tr><td><code>options.global</code> / <code>options.webmcp</code></td><td><code>initAgentBridge</code> only: set <code>window.ocAgent</code> / register the WebMCP tools (experimental).</td></tr>
+            </tbody>
+          </table>
+          <table class="oc-table-ref mt-2">
+            <thead><tr><th class="w-perc-1/3"><code>error</code> of <code>act()</code></th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>not-found</code></td><td>No exposed element has this ref (not opted in, hidden or gone).</td></tr>
+              <tr><td><code>unsupported-action</code></td><td>The action does not fit the element, such as <code>fill</code> on a button.</td></tr>
+              <tr><td><code>disabled</code></td><td>The element is disabled.</td></tr>
+              <tr><td><code>cross-origin</code></td><td>A link or form that goes to another origin.</td></tr>
+              <tr><td><code>cancelled</code></td><td>Your page cancelled <code>oc-agent-action</code>.</td></tr>
+              <tr><td><code>declined</code></td><td>The user said no in the confirmation dialog.</td></tr>
+              <tr><td><code>no-option</code></td><td><code>select</code> found no option with that value or label.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="events">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Events</h2>
+          <p class="oc-section-header__desc">Like every OmniaUI event, with <code>detail.reason</code>, <code>detail.source</code> (here <code>"agent"</code>) and <code>detail.cancel()</code>.</p>
+        </div>
+        <div class="oc-section-content">
+          <table class="oc-table-ref">
+            <thead><tr><th class="w-perc-1/3">Event</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>oc-agent-read</code></td><td>On <code>&lt;html&gt;</code> before every snapshot or query; <code>reason</code> is <code>snapshot</code> or <code>query</code>. Cancel it and the agent gets nothing.</td></tr>
+              <tr><td><code>oc-agent-action</code></td><td>On the element before an action: <code>detail = { ref, action, value }</code> (no value for a secret field). Cancel it and the action does not happen.</td></tr>
+              <tr><td><code>oc-agent-done</code></td><td>After every action: <code>detail = { ref, action, ok, error? }</code>. Use it to log what an agent did.</td></tr>
+            </tbody>
+          </table>
+          <oc-code lang="js">// Never let an agent delete, and log everything it does.
+document.addEventListener("oc-agent-action", (e) =&gt; {
+  if (e.detail.ref === "delete") e.detail.cancel();
+});
+document.addEventListener("oc-agent-done", (e) =&gt; console.info("agent", e.detail.action, e.detail.ref, e.detail.ok));</oc-code>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="frameworks">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">React, Vue and Blade</h2>
+          <p class="oc-section-header__desc">The same bridge, started and stopped with the component.</p>
+        </div>
+        <div class="oc-section-content">
+          <ul class="oc-docs-list">
+            <li><strong>React</strong>: <code>useAgentBridge(options)</code> from <code>@birdycom/omniaui-react</code> returns the bridge after mount (<code>null</code> before) and calls <code>destroy()</code> on unmount.</li>
+            <li><strong>Vue</strong>: <code>useAgentBridge(options)</code> from <code>@birdycom/omniaui-vue</code> returns a <code>ShallowRef</code> that holds the bridge while the component is mounted.</li>
+            <li><strong>Blade</strong>: every <code>&lt;x-oc::…&gt;</code> component passes <code>data-agent</code>, <code>data-agent-id</code> and the other attributes on to its element. Load <code>/js/oc-agent.js</code> once in your layout.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="webmcp">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">WebMCP (experimental)</h2>
+          <p class="oc-section-header__desc">WebMCP is a draft web API of the W3C Web Machine Learning Community Group: a page offers tools that an agent in the browser can call. It is still an experiment and can change.</p>
+        </div>
+        <div class="oc-section-content">
+          <h3 class="oc-section-content__title" id="webmcp-tools">Tools of the bridge <span class="oc-badge-version">v0.19.0</span></h3>
+          <p class="oc-section-content__desc"><code>initAgentBridge({ webmcp: true })</code> registers three tools with <code>document.modelContext.registerTool()</code> (older browser builds: <code>navigator.modelContext</code>): <code>omniaui_snapshot</code> and <code>omniaui_query</code> (read only) and <code>omniaui_act</code>. Where the browser has no WebMCP, nothing happens. <code>destroy()</code> unregisters them through the <code>AbortSignal</code> of the registration. The tools go through the same bridge, so opt-in, secrets, confirmation and events all still apply.</p>
+          <oc-code lang="js">import { initAgentBridge } from "@birdycom/omniaui/agent.js";
+
+const bridge = initAgentBridge({ webmcp: true });
+console.info(bridge.webmcp ? "WebMCP tools registered" : "No WebMCP in this browser");</oc-code>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="support">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Browser support</h2>
+          <p class="oc-section-header__desc">The bridge works in every current browser; WebMCP only where the browser offers it.</p>
+        </div>
+        <div class="oc-section-content"><oc-compat features="api.HTMLDialogElement.showModal api.CustomEvent api.AbortController"></oc-compat></div>
+      </section>
+
+      <section class="oc-docs-section" id="source">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Source &amp; further reading</h2>
+          <p class="oc-section-header__desc">Script: <code>packages/ui/src/agent.js</code>. Hooks: React <code>useAgentBridge</code>, Vue <code>useAgentBridge</code>.</p>
+        </div>
+        <div class="oc-section-content">
+          <ul class="oc-docs-list">
+            <li><a class="source-link" href="components/alert-dialog.html">Alert dialog</a></li>
+            <li><a href="https://webmachinelearning.github.io/webmcp/" target="_blank" rel="noopener">WebMCP draft (Web Machine Learning Community Group)</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal" target="_blank" rel="noopener">MDN: HTMLDialogElement.showModal()</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent" target="_blank" rel="noopener">MDN: CustomEvent</a></li>
+          </ul>
+        </div>
+      </section>

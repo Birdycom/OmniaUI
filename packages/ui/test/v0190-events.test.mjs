@@ -57,7 +57,7 @@ test("cancel() on a non-cancelable event does nothing and warns once", () => {
 });
 
 test("OC_EVENT_SOURCES and OC_EVENT_REASONS are frozen lists without duplicates", () => {
-  assert.deepEqual([...OC_EVENT_SOURCES], ["user", "api", "system"]);
+  assert.deepEqual([...OC_EVENT_SOURCES], ["user", "api", "system", "agent"]);
   assert.equal(new Set(OC_EVENT_SOURCES).size, OC_EVENT_SOURCES.length, "duplicate in OC_EVENT_SOURCES");
   assert.equal(new Set(OC_EVENT_REASONS).size, OC_EVENT_REASONS.length, "duplicate in OC_EVENT_REASONS");
 });

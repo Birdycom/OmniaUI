@@ -41,6 +41,7 @@ const SCRIPTS = [
   ["@birdycom/omniaui", "dist/app-shell.js", "oc-app-shell.js", "app shell block: a link in the overlay sidebar or Escape closes it (.oc-block-shell)"],
   ["@birdycom/omniaui", "dist/toc.js", "oc-toc.js", "table of contents: highlight the heading you are reading where :target-current is missing (.oc-toc)"],
   ["@birdycom/omniaui", "dist/form-extras.js", "oc-form-extras.js", "ISO week in date fields, name card rename, avatar picker preview, quantity steps, language code"],
+  ["@birdycom/omniaui", "dist/agent.js", "oc-agent.js", "agent bridge: AI agents in the browser read and use only the elements you opt in with data-agent (snapshot, query, act; optional WebMCP tools)"],
   ["@birdycom/omniaui-pro", "dist/spotlight.js", "oc-spotlight.js", "spotlight cards (Pro)"],
   ["@birdycom/omniaui-pro", "dist/ecosystem-map.js", "oc-ecosystem-map.js", "ecosystem map lines (Pro)"],
   ["@birdycom/omniaui-pro", "dist/infinite-carousel.js", "oc-infinite-carousel.js", "infinite carousel (Pro)"],

@@ -716,6 +716,8 @@ export type { TypePickerOption, TypePickerCategory } from './blocks/OcBlockTypeP
 export { useToast } from './composables/useToast'
 export type { ToastItem, ToastOptions, ToastVariant } from './composables/useToast'
 export { useUid } from './composables/useUid'
+export { useAgentBridge } from './composables/useAgentBridge'
+export type { AgentAction, AgentBridge, AgentBridgeOptions, AgentElement, AgentResult, AgentSnapshot } from '../../ui/src/agent.js'
 export { addWebicons, getWebicon, hasWebicon, languageFlag, registerWebicons } from './webicons'
 export type { ResolvedWebicon, WebiconData, WebiconMap, WebiconSet } from './webicons'
 export { contrastRatio, luminance, pickOnColor, toRgb } from './color'

@@ -21,12 +21,13 @@ function emitOcEvent(target, name, detail, { reason = "change", source = "user",
 }
 // </oc-event>
 
-/** Values of detail.source: "user" (click, key, drag, typing), "api" (a call from code), "system" (timer, resize, start-up). */
-export const OC_EVENT_SOURCES = Object.freeze(["user", "api", "system"]);
+/** Values of detail.source: "user" (click, key, drag, typing), "api" (a call from code), "system" (timer, resize, start-up),
+ * "agent" (the agent bridge, agent.js: an AI agent in the browser acting through snapshot/query/act). */
+export const OC_EVENT_SOURCES = Object.freeze(["user", "api", "system", "agent"]);
 /** Values of detail.reason used by the scripts (an event may also keep an older reason value it already had). */
 export const OC_EVENT_REASONS = Object.freeze([
   "select", "clear", "custom", "input", "search", "manage", "submit", "timer", "sort", "filter", "page", "pageSize",
   "trashed", "toggle", "upload", "action", "bulk", "rename", "invalid", "move", "resize", "change", "error", "notice",
-  "init", "reorder", "close", "back",
+  "init", "reorder", "close", "back", "snapshot", "query", "confirm",
 ]);
 export { emitOcEvent };

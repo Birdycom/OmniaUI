@@ -33,6 +33,7 @@ const SECTIONS = [
       { id: "frameworks-react", label: "React", href: "/ui/frameworks-react.html" },
       { id: "frameworks-vue", label: "Vue", href: "/ui/frameworks-vue.html" },
       { id: "frameworks-laravel", label: "Laravel", href: "/ui/frameworks-laravel.html" },
+      { id: "agents", label: "AI agents", href: "/ui/agents.html" },
     ],
   },
   {

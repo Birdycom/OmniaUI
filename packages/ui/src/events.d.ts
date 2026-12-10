@@ -1,7 +1,7 @@
 // File: packages/ui/src/events.d.ts
 // Types for the shared oc-* event helper (detail.reason, detail.source, detail.cancel()).
 
-export type OcEventSource = "user" | "api" | "system";
+export type OcEventSource = "user" | "api" | "system" | "agent";
 
 export interface OcEventDetail {
   reason: string;
