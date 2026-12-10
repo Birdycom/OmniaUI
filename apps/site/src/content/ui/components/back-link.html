@@ -102,11 +102,20 @@ class ProductBack extends Component
           <h3 class="oc-section-content__title mt-2" id="own-back">Your own back action and router link <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc">React <code>onBack</code>: a plain click runs your own back action (close a panel, <code>navigate(-1)</code>) instead of following the link; Ctrl/Cmd/Shift and middle click still open the <code>href</code> in a new tab. <code>as</code> renders your router link with the back-link classes (<code>to</code> and other props fall through). Vue: <code>@back</code> and <code>as</code> (<code>RouterLink</code>). Plain HTML and Blade: with <code>oc-back-link.js</code> a click on a <code>[data-oc-back]</code> link first fires a cancelable <code>oc-back</code> event; call <code>preventDefault()</code> in a listener to run your own action.</p><p class="oc-section-content__desc" id="blade-no-callback"><strong>Blade has no callback prop.</strong> A Blade component is rendered on the server and cannot hold a JavaScript function, so <code>&lt;x-oc::back-link&gt;</code> has no <code>onBack</code>. Listen for the <code>oc-back</code> event instead: with Alpine (included in Livewire) <code>x-on:oc-back.prevent="panelOpen = false"</code> cancels the navigation and runs your expression (see the Blade tab). The event only fires on a link with <code>fallback-href</code> (that adds <code>data-oc-back</code>) and with <code>oc-back-link.js</code> on the page. In Livewire you can also skip the event and put <code>wire:click.prevent</code> on a plain link, as in the Livewire tab.</p>
           <oc-demo title="Back link - own back action">
-<div class="gap-0.5 flex flex-wrap align-items-center">
-  <a class="oc-back-link" href="#customers" data-oc-back>Back to Customers</a>
+<div class="grid gap-0.7 w-full">
+  <a class="oc-back-link" href="/customers" data-oc-back id="back-to-customers">Back to Customers</a>
+  <div class="oc-card" id="customer-panel"><div class="oc-card-content">Customer 1 · info@company1.example</div></div>
 </div>
-<oc-code lang="html">&lt;div class="gap-0.5 flex flex-wrap align-items-center"&gt;
+<script type="module" src="/js/oc-back-link.js"></script>
+<script>
+  document.getElementById("back-to-customers").addEventListener("oc-back", (event) => {
+    event.preventDefault(); // no navigation: close the panel instead
+    document.getElementById("customer-panel")?.setAttribute("hidden", "");
+  });
+</script>
+<oc-code lang="html">&lt;div class="grid gap-0.7 w-full"&gt;
   &lt;a class="oc-back-link" href="/customers" data-oc-back id="back-to-customers"&gt;Back to Customers&lt;/a&gt;
+  &lt;div class="oc-card" id="customer-panel"&gt;&lt;div class="oc-card-content"&gt;Customer 1 · info@company1.example&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;script type="module" src="/js/oc-back-link.js"&gt;&lt;/script&gt;
 &lt;script&gt;
@@ -175,20 +184,63 @@ class BackLinkOwnBackAction extends Component
           <h3 class="oc-section-content__title mt-2" id="event-details">Event details: reason, source and cancel() <span class="oc-badge-version">v0.19.0</span></h3>
           <p class="oc-section-content__desc">Since v0.19.0 every <code>oc-*</code> event of the OmniaUI scripts carries <code>detail.reason</code> (why it fired), <code>detail.source</code> ("user", "api" or "system") and <code>detail.cancel()</code>. On <code>oc-back</code>, <code>event.detail.cancel()</code> does the same as <code>preventDefault()</code>; on events that cannot be cancelled (<code>oc-tabs-change</code>, <code>oc-sidebar-change</code>, ...) <code>cancel()</code> does nothing and logs a console warning. The helper ships as <code>@birdycom/omniaui/events.js</code> (<code>emitOcEvent</code>, <code>OC_EVENT_REASONS</code>, <code>OC_EVENT_SOURCES</code>).</p>
           <oc-demo title="Back link - event details">
-<div class="gap-0.5 flex flex-wrap align-items-center">
-  <a class="oc-back-link" href="#customers" data-oc-back>Back to Customers</a>
+<div class="grid gap-0.7 w-full">
+  <div class="gap-0.5 flex flex-wrap align-items-center">
+    <a class="oc-back-link" href="#customers" data-oc-back id="back-to-list">Back to Customers</a>
+    <button class="oc-btn oc-btn--outline oc-btn--sm" type="button" id="customer-reopen" hidden>Open Customer 2 again</button>
+  </div>
+  <div class="oc-card" id="customer-card"><div class="oc-card-content">Customer 2 · info@company2.example</div></div>
+  <p class="oc-text-muted m-0" id="back-event-log" role="status">Click the link: the event details show here.</p>
 </div>
-<oc-code lang="html">&lt;div class="gap-0.5 flex flex-wrap align-items-center"&gt;
-  &lt;a class="oc-back-link" href="#customers" data-oc-back id="back-to-customers"&gt;Back to Customers&lt;/a&gt;
+<script type="module" src="/js/oc-back-link.js"></script>
+<script>
+  {
+    const card = document.getElementById("customer-card");
+    const reopen = document.getElementById("customer-reopen");
+    const log = document.getElementById("back-event-log");
+    document.getElementById("back-to-list").addEventListener("oc-back", (event) => {
+      const { reason, source } = event.detail; // "back", "user"
+      event.detail.cancel(); // same as preventDefault(): no navigation
+      card.hidden = true;
+      reopen.hidden = false;
+      log.textContent = `oc-back: reason "${reason}", source "${source}", cancelled: ${event.defaultPrevented}`;
+    });
+    reopen.addEventListener("click", () => {
+      card.hidden = false;
+      reopen.hidden = true;
+      log.textContent = "Click the link: the event details show here.";
+      document.getElementById("back-to-list").focus(); // the button hides itself: keep the focus on the page
+    });
+  }
+</script>
+<oc-code lang="html">&lt;div class="grid gap-0.7 w-full"&gt;
+  &lt;div class="gap-0.5 flex flex-wrap align-items-center"&gt;
+    &lt;a class="oc-back-link" href="#customers" data-oc-back id="back-to-list"&gt;Back to Customers&lt;/a&gt;
+    &lt;button class="oc-btn oc-btn--outline oc-btn--sm" type="button" id="customer-reopen" hidden&gt;Open Customer 2 again&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="oc-card" id="customer-card"&gt;&lt;div class="oc-card-content"&gt;Customer 2 · info@company2.example&lt;/div&gt;&lt;/div&gt;
+  &lt;p class="oc-text-muted m-0" id="back-event-log" role="status"&gt;Click the link: the event details show here.&lt;/p&gt;
 &lt;/div&gt;
 &lt;script type="module" src="/js/oc-back-link.js"&gt;&lt;/script&gt;
 &lt;script&gt;
-  document.getElementById("back-to-customers").addEventListener("oc-back", (event) =&gt; {
-    const { reason, source } = event.detail; // "back", "user"
-    console.info(`oc-back: ${reason} (${source})`);
-    event.detail.cancel(); // same as preventDefault()
-    document.getElementById("customer-panel")?.setAttribute("hidden", "");
-  });
+  {
+    const card = document.getElementById("customer-card");
+    const reopen = document.getElementById("customer-reopen");
+    const log = document.getElementById("back-event-log");
+    document.getElementById("back-to-list").addEventListener("oc-back", (event) =&gt; {
+      const { reason, source } = event.detail; // "back", "user"
+      event.detail.cancel(); // same as preventDefault(): no navigation
+      card.hidden = true;
+      reopen.hidden = false;
+      log.textContent = `oc-back: reason "${reason}", source "${source}", cancelled: ${event.defaultPrevented}`;
+    });
+    reopen.addEventListener("click", () =&gt; {
+      card.hidden = false;
+      reopen.hidden = true;
+      log.textContent = "Click the link: the event details show here.";
+      document.getElementById("back-to-list").focus(); // the button hides itself: keep the focus on the page
+    });
+  }
 &lt;/script&gt;</oc-code>
 <oc-code lang="tsx">import { BackLink } from "@birdycom/omniaui-react";
 

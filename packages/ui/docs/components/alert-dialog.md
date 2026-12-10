@@ -102,6 +102,103 @@ class ContactActions extends Component
 </div>
 ```
 
+### Why it closed: onOpenChange(open, details)
+
+0.19.0: `onOpenChange(open, details)` in React and the `open-change` event of `OcAlertDialog` in Vue say why the alert dialog closed: `details.reason` is `"close"` (a close button) or `"escape"`; an alert dialog does not close on a click outside, `details.source` is `"user"` or `"api"`. The second argument is optional, so existing handlers keep working. In plain HTML the script in the HTML tab reads the same reasons from the dialog events.
+
+#### Alert dialog - open-change details
+
+HTML:
+
+```html
+<div class="grid gap-0.7 justify-items-start">
+  <button class="oc-btn oc-btn--destructive" type="button" command="show-modal" commandfor="oc-alert-dialog-why">Remove Customer 1</button>
+  <p class="oc-text-muted m-0" id="oc-alert-dialog-why-log" role="status">Close the dialog with Escape or a button: the reason shows here.</p>
+</div>
+
+<dialog class="oc-modal" id="oc-alert-dialog-why" closedby="closerequest" aria-labelledby="oc-alert-dialog-why-title" aria-describedby="oc-alert-dialog-why-text">
+  <div class="oc-modal-content oc-modal-content--sm oc-alert-dialog oc-alert-dialog--warning">
+    <span class="oc-alert-dialog-icon" aria-hidden="true">!</span>
+    <h2 class="oc-modal-title" id="oc-alert-dialog-why-title">Remove Customer 1?</h2>
+    <div class="oc-modal-body" id="oc-alert-dialog-why-text">Invoices of Customer 1 stay; only the link to the customer is removed.</div>
+    <div class="oc-modal-footer">
+      <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-alert-dialog-why">Cancel</button>
+      <button class="oc-btn oc-btn--destructive" type="button" command="close" commandfor="oc-alert-dialog-why">Remove</button>
+    </div>
+  </div>
+</dialog>
+<script>
+  {
+    // Plain HTML: the dialog events give the same reasons as onOpenChange(open, details) in React and Vue.
+    const dialog = document.getElementById("oc-alert-dialog-why");
+    const log = document.getElementById("oc-alert-dialog-why-log");
+    let reason = "close";
+    dialog.addEventListener("keydown", (event) => { if (event.key === "Escape") reason = "escape"; });
+    dialog.addEventListener("close", () => {
+      log.textContent = `open-change: false, reason "${reason}", source "user"`;
+      reason = "close";
+    });
+  }
+</script>
+```
+
+React:
+
+```tsx
+import { useState } from "react";
+import { AlertDialog, Button, ModalClose } from "@birdycom/omniaui-react";
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  const [log, setLog] = useState("");
+  return (
+    <div className="grid gap-0.7 justify-items-start">
+      <Button variant="destructive" onClick={() => setOpen(true)}>Remove Customer 1</Button>
+      <p className="oc-text-muted m-0" role="status">{log}</p>
+      <AlertDialog
+        open={open}
+        onOpenChange={(next, details) => {
+          setOpen(next);
+          setLog(`open-change: ${next}, reason "${details.reason}", source "${details.source}"`);
+        }}
+        type="warning"
+        title="Remove Customer 1?"
+        message="Invoices of Customer 1 stay; only the link to the customer is removed."
+        footer={<>
+          <ModalClose variant="outline">Cancel</ModalClose>
+          <ModalClose variant="destructive">Remove</ModalClose>
+        </>}
+      />
+    </div>
+  );
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { OcAlertDialog, OcButton } from "@birdycom/omniaui-vue";
+import { ref } from "vue";
+
+const open = ref(false);
+const log = ref("");
+function report(next: boolean, details: { reason: string; source: string }) {
+  log.value = `open-change: ${next}, reason "${details.reason}", source "${details.source}"`;
+}
+</script>
+
+<template>
+  <div class="grid gap-0.7 justify-items-start">
+    <OcButton variant="destructive" @click="open = true">Remove Customer 1</OcButton>
+    <p class="oc-text-muted m-0" role="status">{{ log }}</p>
+    <OcAlertDialog v-model:open="open" type="warning" title="Remove Customer 1?"
+      message="Invoices of Customer 1 stay; only the link to the customer is removed."
+      confirm-label="Remove" confirm-variant="destructive" @open-change="report" />
+  </div>
+</template>
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/components.css`. Colors are theme tokens (`--oc-*`), so light and dark mode work without extra classes. Slots: icon, title, message (body), footer buttons (secondary + primary).

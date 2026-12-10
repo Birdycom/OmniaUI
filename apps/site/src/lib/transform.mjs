@@ -26,6 +26,7 @@ import { compatTable, hasCompat, mdnLink, supportSummary } from "./compat.mjs";
 import { REPO, CONTENT } from "./site.mjs";
 import { proLabel } from "./pro.mjs";
 import { apiSection, proApiSection } from "./api-section.mjs";
+import { isMarkdownPage } from "../../../../scripts/lib/page-md.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/&amp;|&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
 
@@ -391,7 +392,7 @@ function uiPageExtras(body, route, document) {
 const pageFooter = (body) => [...body.querySelectorAll(".oc-section-footer")].find((f) => !f.closest(".oc-demo"));
 const isBrowserSupportHeading = (el) => !!el && /^h[23]$/.test(el.localName) && /^browser support$/i.test(el.textContent.trim());
 
-export function transform(content, route = "") {
+export function transform(content, route = "", { head = "" } = {}) {
   const { document } = parseHTML(`<!doctype html><html><head></head><body>${content}</body></html>`);
   const body = document.body;
 
@@ -483,12 +484,16 @@ export function transform(content, route = "") {
   // 2c. Page actions: "Copy page" and "Copy prompt" under the page title, on the pages that get a .md twin
   //     (scripts/lib/page-md.mjs: ui/**, docs/** and release-notes.html). The buttons copy the Markdown URL and a
   //     prompt that points at it (public/js/oc-docs-v2.js); data-md-skip keeps them out of the Markdown twin.
+  //     Same test as the build of the twins (isMarkdownPage): no buttons on moved (noindex) or redirect pages. head = the
+  //     robots/refresh tags of the page (ContentPage.astro). data-md-href is the twin's own path, so a folder page opened
+  //     without its trailing slash still finds its index.md.
   const plainRoute = route.replace(/^\//, "");
-  if (/^(ui|docs)\//.test(plainRoute) || plainRoute === "release-notes.html") {
+  if (isMarkdownPage(plainRoute, head)) {
     const heroText = body.querySelector(".oc-hero-text");
     const anchor = heroText || body.querySelector(".oc-hero-title, h1");
     if (anchor && !body.querySelector(".ocd-page-actions")) {
-      anchor.insertAdjacentHTML("afterend", `<div class="oc-btn-group ocd-page-actions mt-1" role="group" aria-label="Page as Markdown" data-md-skip><button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-copy-page>Copy page</button><button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-copy-prompt>Copy prompt</button></div>`);
+      const md = "/" + plainRoute.replace(/\.html$/, ".md");
+      anchor.insertAdjacentHTML("afterend", `<div class="oc-btn-group ocd-page-actions mt-1" role="group" aria-label="Page as Markdown" data-md-skip><button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-copy-page data-md-href="${md}">Copy page</button><button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-copy-prompt data-md-href="${md}">Copy prompt</button></div>`);
     }
   }
 

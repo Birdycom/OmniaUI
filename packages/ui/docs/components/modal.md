@@ -109,6 +109,109 @@ class Contacts extends Component
 </div>
 ```
 
+### Why it closed: onOpenChange(open, details)
+
+0.19.0: `onOpenChange(open, details)` in React and the `open-change` event of `OcModal` in Vue say why the dialog closed: `details.reason` is `"close"` (a close button), `"escape"` or `"backdrop"` (a click outside), `details.source` is `"user"` or `"api"`. The second argument is optional, so existing handlers keep working. In plain HTML the script in the HTML tab reads the same reasons from the dialog events.
+
+#### Modal - open-change details
+
+HTML:
+
+```html
+<div class="grid gap-0.7 justify-items-start">
+  <button class="oc-btn" type="button" command="show-modal" commandfor="oc-modal-why">Open modal</button>
+  <p class="oc-text-muted m-0" id="oc-modal-why-log" role="status">Close the dialog with Escape, a click outside or a button: the reason shows here.</p>
+</div>
+
+<dialog class="oc-modal" id="oc-modal-why" closedby="any" aria-labelledby="oc-modal-why-title">
+  <div class="oc-modal-content">
+    <div class="oc-modal-header">
+      <h2 class="oc-modal-title" id="oc-modal-why-title">Archive Customer 1?</h2>
+      <p class="oc-modal-description">You can restore it later from the archive.</p>
+    </div>
+    <div class="oc-modal-footer">
+      <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-modal-why">Cancel</button>
+      <button class="oc-btn" type="button" command="close" commandfor="oc-modal-why">Archive</button>
+    </div>
+  </div>
+</dialog>
+<script>
+  {
+    // Plain HTML: the dialog events give the same reasons as onOpenChange(open, details) in React and Vue.
+    const dialog = document.getElementById("oc-modal-why");
+    const log = document.getElementById("oc-modal-why-log");
+    let reason = "close";
+    dialog.addEventListener("keydown", (event) => { if (event.key === "Escape") reason = "escape"; });
+    dialog.addEventListener("pointerdown", (event) => { if (event.target === dialog) reason = "backdrop"; });
+    // A press on the dialog itself (its edge) that leaves it open is no backdrop click: forget it.
+    dialog.addEventListener("pointerup", () => setTimeout(() => { if (dialog.open) reason = "close"; }));
+    dialog.addEventListener("close", () => {
+      log.textContent = `open-change: false, reason "${reason}", source "user"`;
+      reason = "close";
+    });
+  }
+</script>
+```
+
+React:
+
+```tsx
+import { useState } from "react";
+import { Button, Modal, ModalClose } from "@birdycom/omniaui-react";
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  const [log, setLog] = useState("");
+  return (
+    <div className="grid gap-0.7 justify-items-start">
+      <Button onClick={() => setOpen(true)}>Open modal</Button>
+      <p className="oc-text-muted m-0" role="status">{log}</p>
+      <Modal
+        open={open}
+        onOpenChange={(next, details) => {
+          setOpen(next);
+          setLog(`open-change: ${next}, reason "${details.reason}", source "${details.source}"`);
+        }}
+        title="Archive Customer 1?"
+        description="You can restore it later from the archive."
+        footer={<>
+          <ModalClose variant="outline">Cancel</ModalClose>
+          <ModalClose>Archive</ModalClose>
+        </>}
+      />
+    </div>
+  );
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { OcButton, OcModal } from "@birdycom/omniaui-vue";
+import { ref } from "vue";
+
+const open = ref(false);
+const log = ref("");
+function report(next: boolean, details: { reason: string; source: string }) {
+  log.value = `open-change: ${next}, reason "${details.reason}", source "${details.source}"`;
+}
+</script>
+
+<template>
+  <div class="grid gap-0.7 justify-items-start">
+    <OcButton @click="open = true">Open modal</OcButton>
+    <p class="oc-text-muted m-0" role="status">{{ log }}</p>
+    <OcModal v-model:open="open" title="Archive Customer 1?" description="You can restore it later from the archive." @open-change="report">
+      <template #footer="{ close }">
+        <OcButton variant="outline" @click="close">Cancel</OcButton>
+        <OcButton @click="close">Archive</OcButton>
+      </template>
+    </OcModal>
+  </div>
+</template>
+```
+
 ### Form with a body
 
 `.oc-modal-body` scrolls when the content is taller than the screen; header and footer stay in place. `.oc-modal-close` adds the × button.

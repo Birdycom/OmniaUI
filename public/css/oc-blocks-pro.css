@@ -2609,15 +2609,21 @@
 .oc-block-plans-offer,
 .oc-block-plans-help { margin: 0; }
 
-/* Stacked on narrow screens; from 40rem all plans side by side in one row (never a lone card on a second row). */
+/* Stacked on narrow screens; from 36rem all plans side by side in one row (never a lone card on a second row).
+   36rem: the docs column of a 1280 px screen (about 39rem) still shows three plans next to each other. */
 .oc-block-plans-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   align-items: stretch;
 }
-@container (min-width: 40rem) {
+@container (min-width: 36rem) {
   .oc-block-plans-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+/* Three narrow cards (36rem to 48rem): less padding, so the three-option switch fits inside the card. */
+@container (min-width: 36rem) and (max-width: 48rem) {
+  .oc-block-plans-grid { gap: 1rem; }
+  .oc-block-plans-grid > .oc-price-card { padding: 1.5rem 1rem; }
 }
 .oc-block-plans-grid > .oc-price-card { position: relative; }
 /* The call to action sits at the bottom, so the buttons of all cards line up. */
@@ -2697,6 +2703,8 @@
   .oc-block-plans-grid > .oc-price-card > .oc-price-card__head { grid-row: 1; align-self: start; }
   .oc-block-plans-grid > .oc-price-card > .oc-price-card__desc { grid-row: 2; }
   .oc-block-plans-grid > .oc-price-card > .oc-price-card__toggle { grid-row: 3; justify-self: start; align-self: start; }
+  /* Three options take the card width in equal parts (site-price-card.css), also in this grid: never past the edge. */
+  .oc-block-plans-grid > .oc-price-card > .oc-price-card__toggle:has(> :nth-child(3)) { justify-self: stretch; }
   .oc-block-plans-grid > .oc-price-card > .oc-price-card__price { grid-row: 4; }
   .oc-block-plans-grid > .oc-price-card > .oc-price-card__features { grid-row: 5; }
   .oc-block-plans-grid > .oc-price-card > .oc-price-card__cta { grid-row: 6; align-self: end; }

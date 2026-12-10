@@ -255,3 +255,23 @@ test("the deploy .htaccess serves the .md twins as text/markdown (local Herd ser
   const deploy = fs.readFileSync(path.join(root, "scripts/deploy.mjs"), "utf8");
   assert.ok(deploy.includes('AddType "text/markdown; charset=utf-8" .md'), "scripts/deploy.mjs .htaccess misses the .md type");
 });
+
+// QA 0.19.0 (item 11): the .md twins are LF only (two pages had CR from CRLF source code), title line first.
+test("Markdown twin: LF only from CRLF input, no kicker before the # title", () => {
+  const html = "<main>\r\n<p class=\"kicker\">00 Components</p>\r\n<h1>Demo panel</h1>\r\n<pre><code>a\r\nb</code></pre></main>";
+  const { markdown } = pageToMarkdown(html, { url: "https://omniaui.eu/ui/components/demo-panel", version: "0.19.0" });
+  assert.ok(!markdown.includes("\r"), JSON.stringify(markdown));
+  assert.ok(markdown.startsWith("# Demo panel\n\nSource: https://omniaui.eu/ui/components/demo-panel (version 0.19.0)\n"), markdown);
+});
+
+test("every generated .md twin in public/ui is LF only and starts with a # title (after a build)", (t) => {
+  const dir = new URL("../../../public/ui/", import.meta.url);
+  if (!fs.existsSync(dir)) return t.skip("no site build yet");
+  const bad = [];
+  for (const f of fs.globSync("**/*.md", { cwd: dir })) {
+    const md = fs.readFileSync(new URL(f.split("\\").join("/"), dir), "utf8");
+    if (md.includes("\r")) bad.push(`${f}: CR`);
+    if (!md.startsWith("# ")) bad.push(`${f}: starts with ${JSON.stringify(md.slice(0, 30))}`);
+  }
+  assert.deepEqual(bad.slice(0, 5), [], `${bad.length} problems`);
+});

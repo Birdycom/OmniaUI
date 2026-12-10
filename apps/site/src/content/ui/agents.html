@@ -1,4 +1,4 @@
-<!--oc-page {"title": "OmniaUI - AI agents", "description": "The agent bridge lets an AI agent in the browser read and use an OmniaUI page: a snapshot of the controls you opt in, actions through the real components, secrets that never leak, confirmation in an Omnia dialog and experimental WebMCP tools.", "nav": "AI agents", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": ["<script type=\"module\" src=\"/js/oc-agent.js\"></script>"]}-->
+<!--oc-page {"title": "OmniaUI - AI agents", "description": "The agent bridge lets an AI agent in the browser read and use an OmniaUI page: a snapshot of the controls you opt in, actions through the real components, secrets that never leak, confirmation in an Omnia dialog and experimental WebMCP tools.", "nav": "AI agents", "since": "0.19.0", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": ["<script type=\"module\" src=\"/js/oc-agent.js\"></script>"]}-->
 <!-- File: apps/site/src/content/ui/agents.html | Map: hero -> demo (live snapshot) -> opt in -> security attributes -> JavaScript API -> events -> React, Vue, Blade -> WebMCP (experimental) -> browser support -> source -->
 <section class="oc-hero" id="overview" data-oc-no-compat>
         <h1 class="oc-hero-title">AI agents</h1>
@@ -14,7 +14,7 @@
           <h3 class="oc-section-content__title" id="snapshot">Live snapshot <span class="oc-badge-version">v0.19.0</span></h3>
           <p class="oc-section-content__desc">The form opts in with <code>data-agent</code>. The snapshot names every control with a ref, a role and its state; the password shows as <code>secret</code> without its value and the internal note (<code>data-agent-hidden</code>) is not there at all. Type in the form and take a new snapshot. <strong>Agent: delete</strong> asks for confirmation in an Omnia dialog first, because the button has <code>data-agent-confirm</code>.</p>
           <oc-demo title="Agent snapshot">
-<div class="grid gap-1 w-full md:grid-cols-2">
+<div class="grid gap-1 w-full">
   <form class="oc-card min-w-0" id="agent-demo-form" data-agent>
     <div class="oc-card-content grid gap-1">
       <div class="oc-field"><label class="oc-label" for="agent-demo-company">Company</label><input class="oc-input" id="agent-demo-company" name="company" value="Company 1"></div>
@@ -36,7 +36,7 @@
     </div>
     <div class="oc-code-window">
       <div class="oc-code-window__bar"><i></i><i></i><i></i><span class="oc-code-window__title">snapshot.txt</span></div>
-      <pre class="oc-code-window__body" id="agent-demo-out" aria-live="polite"></pre>
+      <pre class="oc-code-window__body" id="agent-demo-out" aria-live="polite" aria-label="Snapshot" tabindex="0"></pre>
     </div>
   </div>
 </div>
@@ -60,7 +60,7 @@
   });
   read();
 </script>
-<oc-code lang="html">&lt;div class="grid gap-1 w-full md:grid-cols-2"&gt;
+<oc-code lang="html">&lt;div class="grid gap-1 w-full"&gt;
   &lt;form class="oc-card min-w-0" id="agent-demo-form" data-agent&gt;
     &lt;div class="oc-card-content grid gap-1"&gt;
       &lt;div class="oc-field"&gt;&lt;label class="oc-label" for="agent-demo-company"&gt;Company&lt;/label&gt;&lt;input class="oc-input" id="agent-demo-company" name="company" value="Company 1"&gt;&lt;/div&gt;
@@ -82,7 +82,7 @@
     &lt;/div&gt;
     &lt;div class="oc-code-window"&gt;
       &lt;div class="oc-code-window__bar"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;span class="oc-code-window__title"&gt;snapshot.txt&lt;/span&gt;&lt;/div&gt;
-      &lt;pre class="oc-code-window__body" id="agent-demo-out" aria-live="polite"&gt;&lt;/pre&gt;
+      &lt;pre class="oc-code-window__body" id="agent-demo-out" aria-live="polite" aria-label="Snapshot" tabindex="0"&gt;&lt;/pre&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;
@@ -183,7 +183,7 @@ const text = ref("");
           <p class="oc-section-header__desc">The bridge only reads and drives what you opt in. These attributes narrow it further.</p>
         </div>
         <div class="oc-section-content">
-          <table class="oc-table-ref">
+          <div class="oc-expandable-table"><table class="oc-table-ref">
             <thead><tr><th class="w-perc-1/3">Attribute</th><th>What it does</th></tr></thead>
             <tbody>
               <tr><td><code>data-agent</code></td><td>Opt in: the element and the controls inside it are exposed.</td></tr>
@@ -195,7 +195,7 @@ const text = ref("");
               <tr><td><code>data-agent-confirm="question"</code></td><td>Before an action on this element (or inside it) the user confirms in an Omnia alert dialog; the agent waits. No browser <code>confirm()</code>.</td></tr>
               <tr><td><code>data-agent-webmcp</code> on <code>&lt;html&gt;</code></td><td>The self-starting <code>oc-agent.js</code> also registers the <a href="#webmcp">WebMCP tools</a>.</td></tr>
             </tbody>
-          </table>
+          </table></div>
           <div class="oc-alert oc-alert--info mt-2" role="note">
             <h3 class="oc-alert-title">What the bridge never does</h3>
             <p class="oc-alert-description">It never follows a link or submits a form to another origin, never looks into iframes, never shows the value of a secret field and never touches hidden, inert or unexposed elements. Every read and every action fires an event your page can cancel.</p>
@@ -209,7 +209,7 @@ const text = ref("");
           <p class="oc-section-header__desc">From <code>@birdycom/omniaui/agent.js</code> (types in <code>agent.d.ts</code>).</p>
         </div>
         <div class="oc-section-content">
-          <table class="oc-table-ref">
+          <div class="oc-expandable-table"><table class="oc-table-ref">
             <thead><tr><th class="w-perc-1/3">Function / option</th><th>Description</th></tr></thead>
             <tbody>
               <tr><td><code>createAgentBridge(options)</code></td><td>The bridge on its own: <code>{ snapshot, query, act, stats, webmcp, destroy }</code>.</td></tr>
@@ -224,8 +224,8 @@ const text = ref("");
               <tr><td><code>options.labels</code></td><td>Texts of the dialog: <code>{ title, question, ok, cancel }</code>.</td></tr>
               <tr><td><code>options.global</code> / <code>options.webmcp</code></td><td><code>initAgentBridge</code> only: set <code>window.ocAgent</code> / register the WebMCP tools (experimental).</td></tr>
             </tbody>
-          </table>
-          <table class="oc-table-ref mt-2">
+          </table></div>
+          <div class="oc-expandable-table mt-2"><table class="oc-table-ref">
             <thead><tr><th class="w-perc-1/3"><code>error</code> of <code>act()</code></th><th>Meaning</th></tr></thead>
             <tbody>
               <tr><td><code>not-found</code></td><td>No exposed element has this ref (not opted in, hidden or gone).</td></tr>
@@ -241,7 +241,7 @@ const text = ref("");
               <tr><td><code>invalid-value</code></td><td><code>fill</code> with a value the field does not take: text in a number field, a wrong date, a slider value it changes (out of range, off the step, not a number) or a color that is not <code>#rrggbb</code>. The old value stays and no event fires.</td></tr>
               <tr><td><code>failed</code></td><td>The element refused the action; <code>oc-agent-done</code> still fires.</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </section>
 
@@ -251,14 +251,14 @@ const text = ref("");
           <p class="oc-section-header__desc">Like every OmniaUI event, with <code>detail.reason</code>, <code>detail.source</code> (here <code>"agent"</code>) and <code>detail.cancel()</code>.</p>
         </div>
         <div class="oc-section-content">
-          <table class="oc-table-ref">
+          <div class="oc-expandable-table"><table class="oc-table-ref">
             <thead><tr><th class="w-perc-1/3">Event</th><th>Description</th></tr></thead>
             <tbody>
               <tr><td><code>oc-agent-read</code></td><td>On <code>&lt;html&gt;</code> before every snapshot or query; <code>reason</code> is <code>snapshot</code> or <code>query</code>. Cancel it and the agent gets nothing.</td></tr>
               <tr><td><code>oc-agent-action</code></td><td>On the element before an action: <code>detail = { ref, action, value }</code> (no value for a secret field). Cancel it and the action does not happen.</td></tr>
               <tr><td><code>oc-agent-done</code></td><td>After every action: <code>detail = { ref, action, ok, error? }</code>. Use it to log what an agent did.</td></tr>
             </tbody>
-          </table>
+          </table></div>
           <oc-code lang="js">// Never let an agent delete, and log everything it does.
 document.addEventListener("oc-agent-action", (e) =&gt; {
   if (e.detail.ref === "delete") e.detail.cancel();
@@ -287,7 +287,7 @@ document.addEventListener("oc-agent-done", (e) =&gt; console.info("agent", e.det
           <p class="oc-section-header__desc">WebMCP is a draft web API of the W3C Web Machine Learning Community Group: a page offers tools that an agent in the browser can call. It is still an experiment and can change.</p>
         </div>
         <div class="oc-section-content">
-          <h3 class="oc-section-content__title" id="webmcp-tools">Tools of the bridge <span class="oc-badge-version">v0.19.0</span></h3>
+          <h3 class="oc-section-content__title" id="webmcp-tools">Tools of the bridge</h3>
           <p class="oc-section-content__desc"><code>initAgentBridge({ webmcp: true })</code> registers three tools with <code>document.modelContext.registerTool()</code> (older browser builds: <code>navigator.modelContext</code>): <code>omniaui_snapshot</code> and <code>omniaui_query</code> (read only) and <code>omniaui_act</code>. Where the browser has no WebMCP, nothing happens. <code>destroy()</code> unregisters them through the <code>AbortSignal</code> of the registration. The tools go through the same bridge, so opt-in, secrets, confirmation and events all still apply.</p>
           <oc-code lang="js">import { initAgentBridge } from "@birdycom/omniaui/agent.js";
 

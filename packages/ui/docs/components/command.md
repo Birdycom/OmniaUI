@@ -121,6 +121,134 @@ class Command extends Component
 </div>
 ```
 
+### Why it changed: onSelect and onQueryChange details
+
+0.19.0: `onSelect(item, details)` and `onQueryChange(query, details)` in React, and the `select` and `query-change` events in Vue, get `{ reason, source }` as their second argument: `reason` is `"select"`, `"input"` or `"clear"`, `source` is `"user"`, `"api"` or `"system"`. Existing handlers with one argument keep working. In plain HTML the script in the HTML tab gives the same details.
+
+#### Command - select and query details
+
+HTML:
+
+```html
+<div class="grid gap-0.7 inline-size-cap-88">
+  <div class="oc-command" id="oc-command-why">
+    <input class="oc-command-input" type="search" role="combobox" aria-expanded="true" aria-controls="oc-command-why-list" aria-autocomplete="list" aria-activedescendant="oc-command-why-1" placeholder="Search customers..." aria-label="Search customers">
+    <ul class="oc-command-list" role="listbox" id="oc-command-why-list">
+      <li class="oc-command-group-label" role="presentation">Customers</li>
+      <li class="oc-command-item" id="oc-command-why-1" role="option" aria-selected="true">Customer 1</li>
+      <li class="oc-command-item" id="oc-command-why-2" role="option">Customer 2</li>
+      <li class="oc-command-item" id="oc-command-why-3" role="option">Customer 3</li>
+    </ul>
+    <div class="oc-command-empty" hidden>No results found.</div>
+  </div>
+  <p class="oc-text-muted m-0" id="oc-command-why-log" role="status">Type, clear the search, use the arrow keys and Enter or click a row: the details show here.</p>
+</div>
+<script>
+  {
+    // Plain HTML: the same details as onQueryChange / onSelect (React) and query-change / select (Vue).
+    // Keyboard as in the wrappers: arrow up/down move the active row (aria-activedescendant), Enter selects it.
+    const command = document.getElementById("oc-command-why");
+    const input = command.querySelector(".oc-command-input");
+    const items = [...command.querySelectorAll(".oc-command-item")];
+    const label = command.querySelector(".oc-command-group-label");
+    const log = document.getElementById("oc-command-why-log");
+    const visible = () => items.filter((item) => !item.hidden && item.getAttribute("aria-disabled") !== "true");
+    const activate = (item) => {
+      for (const other of items) other.setAttribute("aria-selected", String(other === item));
+      if (item) input.setAttribute("aria-activedescendant", item.id);
+      else input.removeAttribute("aria-activedescendant");
+    };
+    const select = (item) => {
+      activate(item);
+      log.textContent = `select: "${item.textContent}", reason "select", source "user"`;
+    };
+    input.addEventListener("input", () => {
+      const query = input.value.trim().toLowerCase();
+      for (const item of items) item.hidden = !item.textContent.toLowerCase().includes(query);
+      const shown = visible();
+      // No rows left: the group label goes too, only "No results found." stays.
+      label.hidden = !items.some((item) => !item.hidden);
+      command.querySelector(".oc-command-empty").hidden = !label.hidden;
+      activate(shown[0]);
+      log.textContent = `query-change: "${input.value}", reason "${input.value ? "input" : "clear"}", source "user"`;
+    });
+    input.addEventListener("keydown", (event) => {
+      const shown = visible();
+      const current = shown.findIndex((item) => item.getAttribute("aria-selected") === "true");
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (!shown.length) return;
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        activate(shown[current < 0 ? (step > 0 ? 0 : shown.length - 1) : (current + step + shown.length) % shown.length]);
+      } else if (event.key === "Enter" && current >= 0) {
+        event.preventDefault();
+        select(shown[current]);
+      }
+    });
+    for (const item of items) item.addEventListener("click", () => select(item));
+  }
+</script>
+```
+
+React:
+
+```tsx
+import { useState } from "react";
+import { Command } from "@birdycom/omniaui-react";
+
+const groups = [
+  { label: "Customers", items: [{ id: "customer-1", label: "Customer 1" }, { id: "customer-2", label: "Customer 2" }, { id: "customer-3", label: "Customer 3" }] },
+];
+
+export function Example() {
+  const [log, setLog] = useState("");
+  return (
+    <div className="grid gap-0.7 inline-size-cap-88">
+      <Command
+        groups={groups}
+        placeholder="Search customers..."
+        label="Search customers"
+        onQueryChange={(query, details) => setLog(`query-change: "${query}", reason "${details.reason}", source "${details.source}"`)}
+        onSelect={(item, details) => setLog(`select: "${item.label}", reason "${details.reason}", source "${details.source}"`)}
+      />
+      <p className="oc-text-muted m-0" role="status">{log}</p>
+    </div>
+  );
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { OcCommand } from "@birdycom/omniaui-vue";
+import { ref } from "vue";
+
+const query = ref("");
+const log = ref("");
+const items = [
+  { label: "Customer 1", value: "customer-1", group: "Customers" },
+  { label: "Customer 2", value: "customer-2", group: "Customers" },
+  { label: "Customer 3", value: "customer-3", group: "Customers" },
+];
+type Details = { reason: string; source: string };
+function onQuery(value: string, details: Details) {
+  log.value = `query-change: "${value}", reason "${details.reason}", source "${details.source}"`;
+}
+function onSelect(item: { label: string }, details: Details) {
+  log.value = `select: "${item.label}", reason "${details.reason}", source "${details.source}"`;
+}
+</script>
+
+<template>
+  <div class="grid gap-0.7 inline-size-cap-88">
+    <OcCommand v-model:query="query" :items="items" placeholder="Search customers..." label="Search customers"
+      @query-change="onQuery" @select="onSelect" />
+    <p class="oc-text-muted m-0" role="status">{{ log }}</p>
+  </div>
+</template>
+```
+
 ### Items as children
 
 Next to the `groups` / `items` data, the rows can be written as children: `<CommandGroup>` with `<CommandItem>` in React, `<OcCommandGroup>` / `<OcCommandItem>` in Vue. A row shows its own content (text, `<strong>`, an icon), is searched by its text (or `label`, `keywords`) and may have its own `onSelect` / `@select`. Filtering and the arrow keys and Enter work as before. The rows are read from the children as you write them (also inside fragments, `.map()` and `v-for`); a row inside your own wrapper component is not found, see [Items in your own component](./command.md#children-wrapper). Blade: `<x-oc::command.group>` and `<x-oc::command.item>` (markup only). A row is a flex line with a gap after a leading icon: React and Vue put the text after the icon in one `<span>` for you; in HTML and Blade wrap mixed text such as `<strong>New</strong> invoice` in a `<span>` yourself. Every row has an id (the input points at the active one with `aria-activedescendant`): `<palette id>-option-<value or label>`. In Blade the palette id is your `id` attribute, or a page-unique one; inside a Livewire component that one follows the component, but give the palette its own `id` when it is updated on its own.

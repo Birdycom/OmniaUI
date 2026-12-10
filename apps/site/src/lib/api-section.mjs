@@ -51,16 +51,18 @@ const eventRow = (e) => `<tr><td><code>${esc(e.name)}</code></td><td>${text(e.mo
 
 const componentBlock = (c) => {
   let out = `<h4 class="oc-section-content__title"><code>&lt;${esc(c.component)}&gt;</code></h4>`;
-  if (c.description) out += `<p class="oc-section-content__desc">${text(c.description)}</p>`;
+  if (c.description) out += `<p class="oc-section-content__desc wrap-anywhere">${text(c.description)}</p>`;
   if (c.props && c.props.length) out += table(["Prop", "Type", "Description"], c.props.map(propRow));
   if (c.inherits && c.inherits.length)
-    out += `<p class="oc-section-content__desc">Also accepts the attributes of <code>${esc(c.inherits.join(", "))}</code>.</p>`;
+    // wrap-anywhere (also on the descriptions): a long type (Omit<AnchorHTMLAttributes<HTMLElement>, "title">) or a value
+    // list (primary|success|warning) breaks instead of widening the page on a phone
+    out += `<p class="oc-section-content__desc wrap-anywhere">Also accepts the attributes of <code>${esc(c.inherits.join(", "))}</code>.</p>`;
   return out;
 };
 
 const vueBlock = (c) => {
   let out = `<h4 class="oc-section-content__title"><code>&lt;${esc(c.component)}&gt;</code></h4>`;
-  if (c.description) out += `<p class="oc-section-content__desc">${text(c.description)}</p>`;
+  if (c.description) out += `<p class="oc-section-content__desc wrap-anywhere">${text(c.description)}</p>`;
   if (c.props && c.props.length) out += table(["Prop", "Type", "Default", "Description"], c.props.map(vuePropRow));
   if (c.models && c.models.length) out += table(["v-model", "Type", "Default"], c.models.map(modelRow));
   if (c.emits && c.emits.length) out += table(["Event", "Arguments"], c.emits.map(emitRow));

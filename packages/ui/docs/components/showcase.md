@@ -1,5 +1,3 @@
-v0.4.0 · showcase.css · zero JavaScript
-
 # Showcase components
 
 Source: https://omniaui.eu/ui/components/showcase (version 0.18.1)

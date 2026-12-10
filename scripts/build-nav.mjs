@@ -60,6 +60,18 @@ const labelOf = (meta, id) => meta.nav || (meta.title || id).replace(/^Omnia(?:C
 const pageFiles = (folder) => fs.readdirSync(path.join(contentDir, folder)).filter((f) => f.endsWith(".html"));
 const newest = newestOnPages(SECTIONS.flatMap((s) => pageFiles(s.folder).map((f) => fs.readFileSync(path.join(contentDir, s.folder, f), "utf8"))));
 
+// Overview pages with their own content file (AI agents: apps/site/src/content/ui/agents.html) get the same New /
+// Updated label as the component and block pages.
+for (const s of SECTIONS) {
+  for (const item of s.overview) {
+    const file = path.join(contentDir, item.href.replace(/^\/ui\//, ""));
+    if (!fs.existsSync(file)) continue;
+    const fresh = freshness(fs.readFileSync(file, "utf8"), newest);
+    if (fresh === "new") item.new = newest;
+    if (fresh === "updated") item.updated = newest;
+  }
+}
+
 for (const s of SECTIONS) {
   const dir = path.join(contentDir, s.folder);
   const groups = new Map();

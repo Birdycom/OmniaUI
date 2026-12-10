@@ -15,7 +15,8 @@ const match = source.match(/^<!--oc-page (.*?)-->\r?\n?/);
 if (!match && source.startsWith("<!--oc-page")) throw new Error(`${route}: the oc-page meta must be on the first line (no raw line breaks; use \\n inside strings)`);
 const meta = match ? JSON.parse(match[1]) : {};
 const raw = match ? source.slice(match[0].length) : source;
-const page = transform(raw, route);
+// head: the robots and extra head tags of the page, so the "Copy page" buttons follow the same rule as the .md twins.
+const page = transform(raw, route, { head: (meta.robots ? `<meta name="robots" content="${meta.robots}">` : "") + (meta.head || []).join("\n") });
 // Links to /docs/... and /pages/... in the content go to the OmniaCSS site (base URL: OMNIACSS_URL in lib/site.mjs).
 const html = crossLinks(page.html);
 const toc = page.toc;

@@ -5,7 +5,7 @@
  * Controleert elke pagina uit de lokale sitemap (public/sitemap.xml, redirect-stubs met meta refresh overgeslagen)
  * in licht en donker (localStorage "oc-theme" + data-theme op <html>, net als ContentPage.astro) op 1280/768/390:
  *   1. console-fouten, pageerror, mislukte requests (>= 400 / requestfailed)
- *   2. horizontale scroll (+ veroorzakend element)              — 1280, 768, 390
+ *   2. horizontale scroll (+ veroorzakend element)              — 1280, 768, 390, 360
  *   3. demo's (.oc-demo): krimp, gelijke hoogte, codetabs, overflow uit het demovak, screenshots
  *   4. links/assets/anchors (gededupliceerd, alleen *.test-hosts)
  *   5. toegankelijkheid basis (alt, toegankelijke naam, dubbele id's, h1, lege koppen)
@@ -563,10 +563,10 @@ async function checkPage(ctxs, site, url) {
         } finally { await shotMode(page, null); }
       }
 
-      // 768 en 390
-      for (const w of [768, 390]) {
+      // 768, 390 en 360 (360: alleen horizontale scroll, de kleinste gsm waarop de docs moeten werken)
+      for (const w of [768, 390, 360]) {
         vp = String(w);
-        await page.setViewportSize({ width: w, height: w === 390 ? 844 : 1024 });
+        await page.setViewportSize({ width: w, height: w <= 390 ? 844 : 1024 });
         await page.waitForTimeout(200);
         const h = await page.evaluate(inPage, { mode: "hscroll", theme, vw: w });
         if (h) add({ category: "hscroll", message: `scrollWidth ${h.scrollWidth} > ${h.innerWidth}${h.where !== "document" ? ` (in ${h.where})` : ""}`, selector: h.culprits[0]?.selector || "", value: h.culprits });

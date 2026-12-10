@@ -155,8 +155,9 @@ React `onBack`: a plain click runs your own back action (close a panel, `navigat
 HTML:
 
 ```html
-<div class="gap-0.5 flex flex-wrap align-items-center">
+<div class="grid gap-0.7 w-full">
   <a class="oc-back-link" href="/customers" data-oc-back id="back-to-customers">Back to Customers</a>
+  <div class="oc-card" id="customer-panel"><div class="oc-card-content">Customer 1 · info@company1.example</div></div>
 </div>
 <script type="module" src="/js/oc-back-link.js"></script>
 <script>
@@ -252,17 +253,34 @@ Since v0.19.0 every `oc-*` event of the OmniaUI scripts carries `detail.reason` 
 HTML:
 
 ```html
-<div class="gap-0.5 flex flex-wrap align-items-center">
-  <a class="oc-back-link" href="#customers" data-oc-back id="back-to-customers">Back to Customers</a>
+<div class="grid gap-0.7 w-full">
+  <div class="gap-0.5 flex flex-wrap align-items-center">
+    <a class="oc-back-link" href="#customers" data-oc-back id="back-to-list">Back to Customers</a>
+    <button class="oc-btn oc-btn--outline oc-btn--sm" type="button" id="customer-reopen" hidden>Open Customer 2 again</button>
+  </div>
+  <div class="oc-card" id="customer-card"><div class="oc-card-content">Customer 2 · info@company2.example</div></div>
+  <p class="oc-text-muted m-0" id="back-event-log" role="status">Click the link: the event details show here.</p>
 </div>
 <script type="module" src="/js/oc-back-link.js"></script>
 <script>
-  document.getElementById("back-to-customers").addEventListener("oc-back", (event) => {
-    const { reason, source } = event.detail; // "back", "user"
-    console.info(`oc-back: ${reason} (${source})`);
-    event.detail.cancel(); // same as preventDefault()
-    document.getElementById("customer-panel")?.setAttribute("hidden", "");
-  });
+  {
+    const card = document.getElementById("customer-card");
+    const reopen = document.getElementById("customer-reopen");
+    const log = document.getElementById("back-event-log");
+    document.getElementById("back-to-list").addEventListener("oc-back", (event) => {
+      const { reason, source } = event.detail; // "back", "user"
+      event.detail.cancel(); // same as preventDefault(): no navigation
+      card.hidden = true;
+      reopen.hidden = false;
+      log.textContent = `oc-back: reason "${reason}", source "${source}", cancelled: ${event.defaultPrevented}`;
+    });
+    reopen.addEventListener("click", () => {
+      card.hidden = false;
+      reopen.hidden = true;
+      log.textContent = "Click the link: the event details show here.";
+      document.getElementById("back-to-list").focus(); // the button hides itself: keep the focus on the page
+    });
+  }
 </script>
 ```
 
@@ -424,14 +442,8 @@ DOM events (CustomEvent) the component fires; listen with `addEventListener`.
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [`::focus-visible`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:focus-visible) | ✓ 86 | ✓ 86 | ✓ 85 (earlier ◐ 4) | ✓ 15.4 | ✓ 72 | ✓ 86 | ✓ 85 (earlier ◐ 4) | ✓ 15.4 | ✓ 14.0 | ✓ 61 |
-| `display: flex` | ✓ 29 (earlier ◐ -webkit- 21) | ✓ 12 | ✓ 20 | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 16 (earlier ◐ -webkit- 15) | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 20 | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 16 (earlier ◐ -webkit- 14) |
-| [`gap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/gap) | ✓ 57 | ✓ 16 | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 7.0 | ✓ 43 |
-
-Notes:
-
-- display: flex, Firefox: Firefox 28 added multi-line flexbox support.
-- display: flex, Firefox Android: Firefox for Android 28 added multi-line flexbox support.
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
+| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
 
 - ✓ Supported
 - ◐ Partial support
