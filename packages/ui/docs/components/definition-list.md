@@ -534,20 +534,19 @@ Stat list (0.18.0): a score or cost breakdown, label / value rows in tabular num
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`hyphens`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphens) | 55◐ -webkit- 13 | 79◐ -webkit- 79 | 43◐ -moz- 6 | 17◐ -webkit- 5.1 | 42◐ -webkit- 15 | 55◐ -webkit- 18 | 43◐ -moz- 6 | 17◐ -webkit- 4.2 | 6.0◐ -webkit- 1.0 | 42◐ -webkit- 14 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
-| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | 111 | 111 | 113 | 16.2 | 97 | 111 | 113 | 16.2 | 22.0 | 75 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`hyphens`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphens) | ✓ 55 (earlier ◐ -webkit- 13) | ✓ 79 (earlier ◐ -webkit- 79) | ✓ 43 (earlier ◐ -moz- 6) | ✓ 17 (earlier ◐ -webkit- 5.1) | ✓ 42 (earlier ◐ -webkit- 15) | ✓ 55 (earlier ◐ -webkit- 18) | ✓ 43 (earlier ◐ -moz- 6) | ✓ 17 (earlier ◐ -webkit- 4.2) | ✓ 6.0 (earlier ◐ -webkit- 1.0) | ✓ 42 (earlier ◐ -webkit- 14) |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
+| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

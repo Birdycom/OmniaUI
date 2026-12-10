@@ -347,19 +347,18 @@ Aspect-ratio box. `ratio` is a preset (square | photo | portrait | wide), a numb
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`aspect-ratio`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/aspect-ratio) | 88 | 88 | 89 | 15 | 74 | 88 | 89 | 15 | 15.0 | 63 |
-| [`object-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-fit) | 32 | 79 | 36 | 10 | 19 | 32 | 36 | 10 | 2.0 | 19 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`aspect-ratio`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/aspect-ratio) | ✓ 88 | ✓ 88 | ✓ 89 | ✓ 15 | ✓ 74 | ✓ 88 | ✓ 89 | ✓ 15 | ✓ 15.0 | ✓ 63 |
+| [`object-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-fit) | ✓ 32 | ✓ 79 | ✓ 36 | ✓ 10 | ✓ 19 | ✓ 32 | ✓ 36 | ✓ 10 | ✓ 2.0 | ✓ 19 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

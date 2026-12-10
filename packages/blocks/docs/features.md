@@ -162,19 +162,22 @@ import { OcBlockFeatures } from "@birdycom/omniaui-vue";
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| `display: grid` | 57 | 16◐ -ms- 12 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 6.0 | 43 |
-| [`grid-template-columns`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-columns) | 57 | 16 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 6.0 | 43 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `display: grid` | ✓ 57 | ✓ 16 (earlier ◐ -ms- 12) | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
+| [`grid-template-columns`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-columns) | ✓ 57 | ✓ 16 | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- display: grid, Samsung Internet: Samsung Browser added this earlier than the corresponding Chrome version would indicate.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

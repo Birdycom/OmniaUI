@@ -260,22 +260,27 @@ A small measured value ("57 °C") in tabular numbers. level: cool (default), war
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
-| [`grid-template-columns`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-columns) | 57 | 16 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 6.0 | 43 |
-| `display: flex` | 29◐ -webkit- 21 | 12 | 20 | 9◐ -webkit- 7 | 16◐ -webkit- 15 | 29◐ -webkit- 25 | 20 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 16◐ -webkit- 14 |
-| `display: grid` | 57 | 16◐ -ms- 12 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 6.0 | 43 |
-| [`gap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/gap) | 57 | 16 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 7.0 | 43 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
+| [`grid-template-columns`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-columns) | ✓ 57 | ✓ 16 | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
+| `display: flex` | ✓ 29 (earlier ◐ -webkit- 21) | ✓ 12 | ✓ 20 | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 16 (earlier ◐ -webkit- 15) | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 20 | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 16 (earlier ◐ -webkit- 14) |
+| `display: grid` | ✓ 57 | ✓ 16 (earlier ◐ -ms- 12) | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
+| [`gap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/gap) | ✓ 57 | ✓ 16 | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 7.0 | ✓ 43 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- display: flex, Firefox: Firefox 28 added multi-line flexbox support.
+- display: flex, Firefox Android: Firefox for Android 28 added multi-line flexbox support.
+- display: grid, Samsung Internet: Samsung Browser added this earlier than the corresponding Chrome version would indicate.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

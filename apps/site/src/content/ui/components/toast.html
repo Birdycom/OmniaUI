@@ -178,7 +178,7 @@ class ToastButtons extends Component
           </oc-demo>
 
           <h3 class="oc-section-content__title mt-2" id="dialog">Above an open dialog <span class="oc-badge-version">v0.19.0</span></h3>
-          <p class="oc-section-content__desc">The toast container sits on <code>popover="manual"</code> in the top layer and is shown again for every new toast, so a toast is never hidden behind an open modal dialog. ToastProvider (React) and OcToastContainer (Vue) do this for you.</p>
+          <p class="oc-section-content__desc">The toast container sits on <code>popover="manual"</code> in the top layer and is shown again for every new toast, so a toast is never hidden behind an open modal dialog. A modal dialog makes everything outside it inert, also a popover drawn above it, so while a modal dialog is open the container moves into the modal dialog opened last (also when that one comes earlier in the page) and its buttons stay clickable. Every dialog that opens or closes moves it again, also while a toast is showing; it goes back when no modal dialog is open. ToastProvider (React), OcToastContainer (Vue), <code>&lt;x-oc::toast-stack&gt;</code> (Livewire) and <code>&lt;x-oc::toast.container popover&gt;</code> (Blade) do this for you.</p>
           <oc-demo title="Toast - above a dialog">
 <button type="button" class="oc-btn" onclick="document.getElementById('oc-demo-toast-dialog').showModal()">Open dialog</button>
 
@@ -196,23 +196,48 @@ class ToastButtons extends Component
 </dialog>
 <script>
   // Same as ocDemoToast, but the container is a popover in the top layer, re-shown for every toast so it stays above an open dialog.
-  function ocDemoToastTop(variant, title) {
-    let stack = document.getElementById("oc-demo-toasts-top");
-    if (!stack) {
-      stack = Object.assign(document.createElement("div"), { id: "oc-demo-toasts-top", className: "oc-toast-container", popover: "manual" });
-      document.body.append(stack);
-    }
-    const toast = document.createElement("div");
-    toast.className = `oc-toast oc-toast--${variant} oc-toast--auto`;
-    toast.setAttribute("role", variant === "error" ? "alert" : "status");
-    toast.innerHTML = `<span class="oc-toast-icon" aria-hidden="true">${{ success: "✓", info: "i" }[variant] ?? "!"}</span><div class="oc-toast-body"><p class="oc-toast-title"></p></div><button class="oc-toast-close" type="button" aria-label="Dismiss">×</button>`;
-    toast.querySelector(".oc-toast-title").textContent = title;
-    toast.querySelector(".oc-toast-close").addEventListener("click", () => toast.remove());
-    toast.addEventListener("animationend", (e) => { if (e.animationName === "oc-toast-out") { toast.remove(); if (!stack.querySelector(".oc-toast")) stack.hidePopover(); } });
-    stack.append(toast);
-    if (stack.matches(":popover-open")) stack.hidePopover();
-    stack.showPopover();
-  }
+  // A modal dialog makes everything outside it inert (also a popover drawn above it): the container moves into the modal
+  // dialog opened last (not the last one in the page), so the close button works, and back to the body when none is open.
+  // Every dialog that opens or closes places it again, also while a toast is showing; a dialog that leaves the page gives it back.
+  (() => {
+    const opened = [];
+    let stack = null;
+    const place = () => {
+      if (!stack) return;
+      const open = [...document.querySelectorAll("dialog:modal")].sort((a, b) => opened.indexOf(a) - opened.indexOf(b));
+      const dialog = stack.querySelector(".oc-toast") ? open.pop() : null;
+      if (stack.matches(":popover-open")) stack.hidePopover();
+      if (dialog && stack.parentNode !== dialog) dialog.append(stack);
+      else if (!dialog && stack.parentNode !== document.body) document.body.append(stack);
+      if (stack.querySelector(".oc-toast")) stack.showPopover();
+    };
+    new MutationObserver((records) => {
+      let changed = stack !== null && !stack.isConnected;
+      for (const { type, target } of records) {
+        if (type !== "attributes" || target.localName !== "dialog") continue;
+        if (opened.includes(target)) opened.splice(opened.indexOf(target), 1);
+        if (target.open) opened.push(target);
+        changed = true;
+      }
+      for (const dialog of opened.filter((dialog) => !dialog.isConnected)) opened.splice(opened.indexOf(dialog), 1);
+      if (changed) place();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["open"], subtree: true, childList: true });
+    window.ocDemoToastTop = (variant, title) => {
+      if (!stack) {
+        stack = Object.assign(document.createElement("div"), { id: "oc-demo-toasts-top", className: "oc-toast-container", popover: "manual" });
+        document.body.append(stack);
+      }
+      const toast = document.createElement("div");
+      toast.className = `oc-toast oc-toast--${variant} oc-toast--auto`;
+      toast.setAttribute("role", variant === "error" ? "alert" : "status");
+      toast.innerHTML = `<span class="oc-toast-icon" aria-hidden="true">${{ success: "✓", info: "i" }[variant] ?? "!"}</span><div class="oc-toast-body"><p class="oc-toast-title"></p></div><button class="oc-toast-close" type="button" aria-label="Dismiss">×</button>`;
+      toast.querySelector(".oc-toast-title").textContent = title;
+      toast.querySelector(".oc-toast-close").addEventListener("click", () => { toast.remove(); place(); });
+      toast.addEventListener("animationend", (e) => { if (e.animationName === "oc-toast-out") { toast.remove(); place(); } });
+      stack.append(toast);
+      place();
+    };
+  })();
 </script>
 <oc-code lang="html">&lt;button type="button" class="oc-btn" onclick="document.getElementById('oc-demo-toast-dialog').showModal()"&gt;Open dialog&lt;/button&gt;
 
@@ -230,23 +255,48 @@ class ToastButtons extends Component
 &lt;/dialog&gt;
 &lt;script&gt;
   // Same as ocDemoToast, but the container is a popover in the top layer, re-shown for every toast so it stays above an open dialog.
-  function ocDemoToastTop(variant, title) {
-    let stack = document.getElementById("oc-demo-toasts-top");
-    if (!stack) {
-      stack = Object.assign(document.createElement("div"), { id: "oc-demo-toasts-top", className: "oc-toast-container", popover: "manual" });
-      document.body.append(stack);
-    }
-    const toast = document.createElement("div");
-    toast.className = `oc-toast oc-toast--${variant} oc-toast--auto`;
-    toast.setAttribute("role", variant === "error" ? "alert" : "status");
-    toast.innerHTML = `&lt;span class="oc-toast-icon" aria-hidden="true"&gt;${{ success: "✓", info: "i" }[variant] ?? "!"}&lt;/span&gt;&lt;div class="oc-toast-body"&gt;&lt;p class="oc-toast-title"&gt;&lt;/p&gt;&lt;/div&gt;&lt;button class="oc-toast-close" type="button" aria-label="Dismiss"&gt;×&lt;/button&gt;`;
-    toast.querySelector(".oc-toast-title").textContent = title;
-    toast.querySelector(".oc-toast-close").addEventListener("click", () => toast.remove());
-    toast.addEventListener("animationend", (e) => { if (e.animationName === "oc-toast-out") { toast.remove(); if (!stack.querySelector(".oc-toast")) stack.hidePopover(); } });
-    stack.append(toast);
-    if (stack.matches(":popover-open")) stack.hidePopover();
-    stack.showPopover();
-  }
+  // A modal dialog makes everything outside it inert (also a popover drawn above it): the container moves into the modal
+  // dialog opened last (not the last one in the page), so the close button works, and back to the body when none is open.
+  // Every dialog that opens or closes places it again, also while a toast is showing; a dialog that leaves the page gives it back.
+  (() =&gt; {
+    const opened = [];
+    let stack = null;
+    const place = () =&gt; {
+      if (!stack) return;
+      const open = [...document.querySelectorAll("dialog:modal")].sort((a, b) =&gt; opened.indexOf(a) - opened.indexOf(b));
+      const dialog = stack.querySelector(".oc-toast") ? open.pop() : null;
+      if (stack.matches(":popover-open")) stack.hidePopover();
+      if (dialog &amp;&amp; stack.parentNode !== dialog) dialog.append(stack);
+      else if (!dialog &amp;&amp; stack.parentNode !== document.body) document.body.append(stack);
+      if (stack.querySelector(".oc-toast")) stack.showPopover();
+    };
+    new MutationObserver((records) =&gt; {
+      let changed = stack !== null &amp;&amp; !stack.isConnected;
+      for (const { type, target } of records) {
+        if (type !== "attributes" || target.localName !== "dialog") continue;
+        if (opened.includes(target)) opened.splice(opened.indexOf(target), 1);
+        if (target.open) opened.push(target);
+        changed = true;
+      }
+      for (const dialog of opened.filter((dialog) =&gt; !dialog.isConnected)) opened.splice(opened.indexOf(dialog), 1);
+      if (changed) place();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["open"], subtree: true, childList: true });
+    window.ocDemoToastTop = (variant, title) =&gt; {
+      if (!stack) {
+        stack = Object.assign(document.createElement("div"), { id: "oc-demo-toasts-top", className: "oc-toast-container", popover: "manual" });
+        document.body.append(stack);
+      }
+      const toast = document.createElement("div");
+      toast.className = `oc-toast oc-toast--${variant} oc-toast--auto`;
+      toast.setAttribute("role", variant === "error" ? "alert" : "status");
+      toast.innerHTML = `&lt;span class="oc-toast-icon" aria-hidden="true"&gt;${{ success: "✓", info: "i" }[variant] ?? "!"}&lt;/span&gt;&lt;div class="oc-toast-body"&gt;&lt;p class="oc-toast-title"&gt;&lt;/p&gt;&lt;/div&gt;&lt;button class="oc-toast-close" type="button" aria-label="Dismiss"&gt;×&lt;/button&gt;`;
+      toast.querySelector(".oc-toast-title").textContent = title;
+      toast.querySelector(".oc-toast-close").addEventListener("click", () =&gt; { toast.remove(); place(); });
+      toast.addEventListener("animationend", (e) =&gt; { if (e.animationName === "oc-toast-out") { toast.remove(); place(); } });
+      stack.append(toast);
+      place();
+    };
+  })();
 &lt;/script&gt;</oc-code>
           </oc-demo>
         </div>

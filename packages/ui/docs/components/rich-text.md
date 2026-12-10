@@ -698,21 +698,26 @@ DOM events (CustomEvent) the component fires; listen with `addEventListener`.
 
 Editable content, the clipboard events and popovers work in all current browsers. The engine supports the current Chrome, Edge, Firefox and Safari.
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`contentEditable`](https://developer.mozilla.org/docs/Web/API/HTMLElement/contentEditable) | 1 | 12 | 3 | 3 | 9 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`api.ClipboardEvent`](https://developer.mozilla.org/docs/Web/API/ClipboardEvent) | 41 | 12 | 22 | 10.1 | 28 | 41 | 22 | 10.3 | 4.0 | 28 |
-| [`api.FileReader`](https://developer.mozilla.org/docs/Web/API/FileReader) | 6 | 12 | 3.6 | 6 | 11 | 18 | 32 | 6 | 1.0 | 11 |
-| [`popover`](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover) | 114 | 114 | 125 | 17 | 100 | 114 | 125 | 17 | 23.0 | 76 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`contentEditable`](https://developer.mozilla.org/docs/Web/API/HTMLElement/contentEditable) | ✓ 1 | ✓ 12 | ✓ 3 | ✓ 3 | ✓ 9 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`ClipboardEvent`](https://developer.mozilla.org/docs/Web/API/ClipboardEvent) | ✓ 41 | ✓ 12 | ✓ 22 | ✓ 10.1 | ✓ 28 | ✓ 41 | ✓ 22 | ✓ 10.3 | ✓ 4.0 | ✓ 28 |
+| [`FileReader`](https://developer.mozilla.org/docs/Web/API/FileReader) | ✓ 6 | ✓ 12 | ✓ 3.6 | ✓ 6 | ✓ 11 | ✓ 18 | ✓ 32 | ✓ 6 | ✓ 1.0 | ✓ 11 |
+| [`popover`](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover) | ✓ 114 | ✓ 114 | ✓ 125 | ✓ 17 | ✓ 100 | ✓ 114 | ✓ 125 | ✓ 17 | ✓ 23.0 | ✓ 76 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- ClipboardEvent, Firefox: When pasting multiple files, only returns the first file. See bug 1954680.; Before Firefox 140, when pasting multiple files, and the first file was not acceptable, returned no file. See bug 1961170.
+- ClipboardEvent, Firefox Android: When pasting multiple files, only returns the first file. See bug 1954680.; Before Firefox for Android 140, when pasting multiple files, and the first file was not acceptable, returned no file. See bug 1961170.
+- FileReader, Firefox: Before Firefox 4, Blob parameters were File parameters.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & further reading
 

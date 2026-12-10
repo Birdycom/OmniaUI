@@ -254,20 +254,25 @@ DOM events (CustomEvent) the component fires; listen with `addEventListener`.
 
 Pointer events work with mouse, pen and touch in all current browsers.
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`api.PointerEvent`](https://developer.mozilla.org/docs/Web/API/PointerEvent) | 55 | 12 | 59 | 13 | 42 | 55 | 79 | 13 | 6.0 | 42 |
-| [`setPointerCapture`](https://developer.mozilla.org/docs/Web/API/Element/setPointerCapture) | 55 | 12 | 59 | 13 | 42 | 55 | 79 | 13 | 6.0 | 42 |
-| [`touch-action`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/touch-action) | 36 | 12 | 52 | 13 | 23 | 36 | 52 | 9.3 | 3.0 | 24 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`PointerEvent`](https://developer.mozilla.org/docs/Web/API/PointerEvent) | ✓ 55 | ✓ 12 | ✓ 59 | ✓ 13 | ✓ 42 | ✓ 55 | ✓ 79 | ✓ 13 | ✓ 6.0 | ✓ 42 |
+| [`setPointerCapture`](https://developer.mozilla.org/docs/Web/API/Element/setPointerCapture) | ✓ 55 | ✓ 12 | ✓ 59 | ✓ 13 | ✓ 42 | ✓ 55 | ✓ 79 | ✓ 13 | ✓ 6.0 | ✓ 42 |
+| [`touch-action`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/touch-action) | ✓ 36 | ✓ 12 | ✓ 52 | ✓ 13 | ✓ 23 | ✓ 36 | ✓ 52 | ✓ 9.3 | ✓ 3.0 | ✓ 24 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- setPointerCapture, Firefox: Before Firefox 82, setPointerCapture() throws InvalidPointerId for an invalid pointerId argument. From Firefox 82, it throws the specified NotFoundError exception. See bug 1662124.
+- setPointerCapture, Firefox Android: Before Firefox 82, setPointerCapture() throws InvalidPointerId for an invalid pointerId argument. From Firefox 82, it throws the specified NotFoundError exception. See bug 1662124.
+- touch-action, Firefox: Not applicable to Firefox platforms that support neither pointer nor touch events.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & further reading
 

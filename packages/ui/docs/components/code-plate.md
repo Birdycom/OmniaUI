@@ -304,20 +304,19 @@ A QR code or barcode (default slot) on its own white plate with a caption on the
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`figure`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/figure) | 8 | 12 | 4 | 5.1 | 11 | 18 | 4 | 5 | 1.0 | 11 |
-| [`color-scheme`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/color-scheme) | 81 | 81 | 96 | 13 | 68 | 81 | 96 | 13 | 13.0 | 58 |
-| [`print-color-adjust`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/print-color-adjust) | 136◐ -webkit- 17 | 136◐ -webkit- 79 | 97◐ 48 | 15.4◐ -webkit- 6 | 121◐ -webkit- 15 | 136◐ -webkit- 18 | 97◐ 48 | 15.4◐ -webkit- 6 | 29.0◐ -webkit- 1.0 | 90◐ -webkit- 14 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`figure`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/figure) | ✓ 8 | ✓ 12 | ✓ 4 | ✓ 5.1 | ✓ 11 | ✓ 18 | ✓ 4 | ✓ 5 | ✓ 1.0 | ✓ 11 |
+| [`color-scheme`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/color-scheme) | ✓ 81 | ✓ 81 | ✓ 96 | ✓ 13 | ✓ 68 | ✓ 81 | ✓ 96 | ✓ 13 | ✓ 13.0 | ✓ 58 |
+| [`print-color-adjust`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/print-color-adjust) | ✓ 136 (earlier ◐ -webkit- 17) | ✓ 136 (earlier ◐ -webkit- 79) | ✓ 97 (earlier ◐ 48) | ✓ 15.4 (earlier ◐ -webkit- 6) | ✓ 121 (earlier ◐ -webkit- 15) | ✓ 136 (earlier ◐ -webkit- 18) | ✓ 97 (earlier ◐ 48) | ✓ 15.4 (earlier ◐ -webkit- 6) | ✓ 29.0 (earlier ◐ -webkit- 1.0) | ✓ 90 (earlier ◐ -webkit- 14) |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

@@ -780,21 +780,20 @@ Line / area chart in inline SVG (same markup as snippets/chart-line.html); toolt
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`vector-effect`](https://developer.mozilla.org/docs/Web/SVG/Reference/Attribute/vector-effect) | ≤ 80 | ≤ 80 | ≤ 72 | ≤ 13.1 | ≤ 67 | ≤ 80 | ≤ 79 | ≤ 13.4 | ≤ 13.0 | ≤ 57 |
-| [`::focus-visible`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:focus-visible) | 86 | 86 | 85◐ 4 | 15.4 | 72 | 86 | 85◐ 4 | 15.4 | 14.0 | 61 |
-| [`translate`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/translate) | 104 | 104 | 72 | 14.1 | 90 | 104 | 79 | 14.5 | 20.0 | 71 |
-| [`scale`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scale) | 104 | 104 | 72 | 14.1 | 90 | 104 | 79 | 14.5 | 20.0 | 71 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`vector-effect`](https://developer.mozilla.org/docs/Web/SVG/Reference/Attribute/vector-effect) | ✓ ≤ 80 | ✓ ≤ 80 | ✓ ≤ 72 | ✓ ≤ 13.1 | ✓ ≤ 67 | ✓ ≤ 80 | ✓ ≤ 79 | ✓ ≤ 13.4 | ✓ ≤ 13.0 | ✓ ≤ 57 |
+| [`::focus-visible`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:focus-visible) | ✓ 86 | ✓ 86 | ✓ 85 (earlier ◐ 4) | ✓ 15.4 | ✓ 72 | ✓ 86 | ✓ 85 (earlier ◐ 4) | ✓ 15.4 | ✓ 14.0 | ✓ 61 |
+| [`translate`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/translate) | ✓ 104 | ✓ 104 | ✓ 72 | ✓ 14.1 | ✓ 90 | ✓ 104 | ✓ 79 | ✓ 14.5 | ✓ 20.0 | ✓ 71 |
+| [`scale`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scale) | ✓ 104 | ✓ 104 | ✓ 72 | ✓ 14.1 | ✓ 90 | ✓ 104 | ✓ 79 | ✓ 14.5 | ✓ 20.0 | ✓ 71 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

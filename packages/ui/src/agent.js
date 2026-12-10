@@ -37,15 +37,39 @@ const CLEANUPS = new WeakMap();
 // (/js/oc-agent.js and /js/oc-agent.js?v=...): the table lives on a shared global symbol.
 const REFS = (globalThis[Symbol.for("oc-agent-refs")] ??= { map: new WeakMap(), next: 0 });
 
+/** True when a data-agent-id in the document already uses this ref. */
+function ownIdTaken(doc, ref) {
+  for (const node of doc.querySelectorAll("[data-agent-id]")) if (node.getAttribute("data-agent-id") === ref) return true;
+  return false;
+}
+
 function refOf(el) {
   const own = el.getAttribute("data-agent-id");
   if (own) return own;
   let ref = REFS.map.get(el);
-  if (!ref) {
-    ref = "e" + ++REFS.next;
+  // An automatic ref never equals a data-agent-id on the page (data-agent-id="e1" next to an automatic e1).
+  if (!ref || ownIdTaken(el.ownerDocument, ref)) {
+    do ref = "e" + ++REFS.next; while (ownIdTaken(el.ownerDocument, ref));
     REFS.map.set(el, ref);
   }
   return ref;
+}
+
+/** Inside a closed <details> (its own <summary> stays reachable) or a closed popover. */
+function inClosedPart(el) {
+  let node = el;
+  while (node) {
+    const details = node.closest("details:not([open])");
+    if (!details) break;
+    const summary = node.closest("summary");
+    if (!(summary && summary.parentElement === details)) return true;
+    node = details.parentElement;
+  }
+  const pop = el.closest("[popover]");
+  if (pop) {
+    try { if (!pop.matches(":popover-open")) return true; } catch { /* no popover support: the panel is always shown */ }
+  }
+  return false;
 }
 
 function isSkipped(el) {
@@ -54,7 +78,26 @@ function isSkipped(el) {
     el.closest("[hidden], [inert], [aria-hidden='true']") ||
     el.closest("dialog:not([open])") ||
     el.closest("[data-oc-agent-confirm]") ||
-    el.matches('input[type="hidden"]'));
+    el.matches('input[type="hidden"]') ||
+    inClosedPart(el));
+}
+
+// Parts of a text that an agent never reads: hidden, secret, or not text at all.
+const TEXT_SKIP = "[data-agent-hidden], [data-agent-secret], [hidden], [inert], [aria-hidden='true'], script, style, template";
+
+/** The text of an element without its hidden or secret children, whitespace collapsed. */
+function visibleText(el) {
+  let out = "";
+  for (const node of el.childNodes) {
+    if (node.nodeType === 3) out += node.data;
+    else if (node.nodeType === 1 && !node.matches(TEXT_SKIP)) out += visibleText(node);
+  }
+  return out;
+}
+
+/** visibleText, trimmed and with the whitespace collapsed. */
+function textOf(el) {
+  return visibleText(el).replace(/\s+/g, " ").trim();
 }
 
 function roleOf(el) {
@@ -73,6 +116,8 @@ function roleOf(el) {
     if (type === "range") return "slider";
     if (type === "number") return "spinbutton";
     if (type === "search") return "searchbox";
+    // A file field never shows its value (the browser's fake path or a file name).
+    if (type === "file") return "file";
     return "textbox";
   }
   return "text";
@@ -89,18 +134,33 @@ function isButtonish(el) {
   return role === "button" || role === "link";
 }
 
+/** The label an input button shows: its value, or the browser's own word when it has none. */
+function inputButtonText(el) {
+  const type = (el.getAttribute("type") || "").toLowerCase();
+  if (type === "image") return el.getAttribute("alt") || "";
+  if (el.hasAttribute("value")) return el.value || "";
+  return type === "submit" ? "Submit" : type === "reset" ? "Reset" : "";
+}
+
 function nameOf(el) {
   const doc = el.ownerDocument;
   let name = el.getAttribute("data-agent-name") || "";
   if (!name.trim()) name = el.getAttribute("aria-label") || "";
+  // A secret link or button is named only by data-agent-name or aria-label, never by the text it shows.
+  if (isButtonish(el) && isSecret(el)) return name.trim().replace(/\s+/g, " ").slice(0, 120);
   if (!name.trim()) {
     const ids = (el.getAttribute("aria-labelledby") || "").split(/\s+/).filter(Boolean);
-    const parts = ids.map((id) => doc.getElementById(id)?.textContent ?? "").filter(Boolean);
+    const parts = ids
+      .map((id) => doc.getElementById(id))
+      // A label target that is itself hidden or secret never names anything.
+      .filter((target) => target && !target.matches(TEXT_SKIP) && !target.closest("[data-agent-hidden]") && !isSecret(target))
+      .map((target) => textOf(target))
+      .filter(Boolean);
     if (parts.length) name = parts.join(" ");
   }
-  if (!name.trim() && el.labels?.[0]) name = el.labels[0].textContent ?? "";
+  if (!name.trim() && el.labels?.[0]) name = textOf(el.labels[0]);
   if (!name.trim()) name = el.getAttribute("placeholder") || "";
-  if (!name.trim() && isButtonish(el)) name = el.textContent ?? "";
+  if (!name.trim() && isButtonish(el)) name = el.tagName.toLowerCase() === "input" ? inputButtonText(el) : textOf(el);
   if (!name.trim()) name = el.getAttribute("title") || "";
   if (!name.trim()) name = el.getAttribute("name") || "";
   return name.trim().replace(/\s+/g, " ").slice(0, 120);
@@ -109,9 +169,20 @@ function nameOf(el) {
 function isSecret(el) {
   if (el.matches('input[type="password"]')) return true;
   if (el.closest("[data-agent-secret]")) return true;
-  const ac = el.getAttribute("autocomplete") || "";
-  return ac.startsWith("cc-") || ac === "one-time-code";
+  // The field of a password input (.oc-input-reveal, every layer) stays secret after "show", whatever its autocomplete.
+  if (el.matches("input, textarea") && el.closest(".oc-input-reveal")) return true;
+  // The value of a masked CopyField (it has a show/hide toggle, every layer) stays secret after "Show value" (type=text).
+  if (el.matches(".oc-copy-field-value")) {
+    const field = el.closest(".oc-copy-field");
+    if (field && field.querySelector(".oc-copy-field-toggle")) return true;
+  }
+  // autocomplete is a token list ("section-a billing cc-number"); a PasswordInput stays secret after "show" (type=text).
+  const tokens = (el.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/);
+  return tokens.some((t) => t.startsWith("cc-") || t === "one-time-code" || t === "current-password" || t === "new-password");
 }
+
+// The longest value or text a snapshot shows; a longer one is cut and flagged as truncated.
+const VALUE_MAX = 500;
 
 function describe(el) {
   const role = roleOf(el);
@@ -123,12 +194,15 @@ function describe(el) {
   const disabled = !!(el.disabled || el.getAttribute("aria-disabled") === "true" || el.closest("fieldset[disabled]"));
   if (disabled) entry.disabled = true;
   if (el.required) entry.required = true;
+  if (isReadOnly(el)) entry.readonly = true;
   if (role === "checkbox" || role === "radio" || role === "switch") {
     entry.checked = el.tagName.toLowerCase() === "input" ? !!el.checked : el.getAttribute("aria-checked") === "true";
-  } else if (role === "text") {
-    entry.value = (el.textContent ?? "").trim().slice(0, 500);
-  } else if (role === "textbox" || role === "searchbox" || role === "spinbutton" || role === "slider" || role === "combobox") {
-    if (!secret) entry.value = "value" in el ? String(el.value ?? "") : (el.textContent ?? "").trim().slice(0, 500);
+  } else if (role === "text" || role === "textbox" || role === "searchbox" || role === "spinbutton" || role === "slider" || role === "combobox") {
+    if (!secret) {
+      const full = role !== "text" && "value" in el ? String(el.value ?? "") : textOf(el);
+      entry.value = full.slice(0, VALUE_MAX);
+      if (full.length > VALUE_MAX) entry.truncated = true;
+    }
   }
   if (el.tagName.toLowerCase() === "select" && !secret) {
     entry.options = [...el.options].map((o) => ({ value: o.value, label: o.label.trim() || o.textContent.trim(), selected: o.selected }));
@@ -163,9 +237,11 @@ function collect(root) {
 function textLine(entry) {
   let line = `[${entry.ref}] ${entry.role} "${entry.name}"`;
   if (entry.value !== undefined) line += ` value="${entry.value}"`;
+  if (entry.truncated) line += " truncated";
   if (entry.checked) line += " checked";
   if (entry.disabled) line += " disabled";
   if (entry.required) line += " required";
+  if (entry.readonly) line += " readonly";
   if (entry.secret) line += " secret";
   if (entry.confirm) line += " confirm";
   if (entry.options) line += " options=" + entry.options.map((o) => o.label).join("|");
@@ -233,27 +309,40 @@ function isDisabledEl(el) {
   return !!(el.disabled || el.getAttribute("aria-disabled") === "true" || el.closest("fieldset[disabled]"));
 }
 
+function isReadOnly(el) {
+  return !!((("readOnly" in el) && el.readOnly) || el.getAttribute("aria-readonly") === "true");
+}
+
 function actionAllowed(el, action) {
   const role = roleOf(el);
   const tag = el.tagName.toLowerCase();
   if (action === "click") return role !== "text";
-  if (action === "fill") return ["textbox", "searchbox", "spinbutton", "slider"].includes(role) || el.hasAttribute("contenteditable");
+  if (action === "fill") {
+    // A file field only takes files from the user's own picker, never a typed value.
+    if (tag === "input" && (el.getAttribute("type") || "").toLowerCase() === "file") return false;
+    return ["textbox", "searchbox", "spinbutton", "slider"].includes(role) || el.hasAttribute("contenteditable");
+  }
   if (action === "select") return tag === "select" || (tag === "input" && !!el.closest(".oc-combobox"));
   if (action === "toggle") return ["checkbox", "radio", "switch"].includes(role);
   return false;
 }
 
 function crossOriginError(el) {
-  const win = el.ownerDocument.defaultView ?? globalThis;
+  const doc = el.ownerDocument;
+  const win = doc.defaultView ?? globalThis;
   const origin = win.location?.origin;
-  if (el.tagName.toLowerCase() === "a" && el.hasAttribute("href")) {
-    try { if (new URL(el.href, win.location.href).origin !== origin) return true; } catch { /* relative */ }
-  }
-  // A submit button sends its form: refuse when that form posts to another origin.
-  const submits = el.form && (el.matches('button:not([type]), button[type="submit"], input[type="submit"], input[type="image"]'));
-  const form = submits ? el.form : null;
-  if (form && form.hasAttribute("action")) {
-    try { if (new URL(form.getAttribute("action"), win.location.href).origin !== origin) return true; } catch { /* relative */ }
+  const base = doc.baseURI || win.location?.href;
+  const elsewhere = (url) => {
+    try { return new URL(url, base).origin !== origin; } catch { return true; }
+  };
+  // A link, also a control inside one (the click bubbles to the link).
+  const link = el.closest("a[href], area[href]");
+  if (link && elsewhere(link.getAttribute("href"))) return true;
+  // A submit button sends its form to formaction on the button when it has one, otherwise to the form's action.
+  const submits = el.form && el.matches('button:not([type]), button[type="submit"], input[type="submit"], input[type="image"]');
+  if (submits) {
+    const target = el.hasAttribute("formaction") ? el.getAttribute("formaction") : el.form.getAttribute("action");
+    if (target && elsewhere(target)) return true;
   }
   return false;
 }
@@ -264,6 +353,18 @@ function setNativeValue(el, value, win) {
   const setter = proto && Object.getOwnPropertyDescriptor(proto, "value")?.set;
   if (setter) setter.call(el, value);
   else el.value = value;
+}
+
+/** True when a range, color or number input holds another value than the one asked for (the browser sanitized it). */
+function replacedValue(el, wanted) {
+  if (el.tagName.toLowerCase() !== "input") return false;
+  const type = (el.getAttribute("type") || "").toLowerCase();
+  const asked = wanted.trim();
+  if (type === "color") return el.value.toLowerCase() !== asked.toLowerCase();
+  if (type === "range" || (type === "number" && asked !== "")) {
+    return asked === "" || !Number.isFinite(Number(asked)) || Number(el.value) !== Number(asked);
+  }
+  return false;
 }
 
 function fireInput(el, win) {
@@ -277,8 +378,22 @@ function perform(el, action, value, doc, win) {
     return null;
   }
   if (action === "fill") {
-    if (el.hasAttribute("contenteditable")) el.textContent = String(value ?? "");
-    else setNativeValue(el, String(value ?? ""), win);
+    let wanted = String(value ?? "");
+    // Spaces around a value are no part of a number, slider or color (' 60 ', ' #112233 '): trim them there, like every
+    // browser trims typed input in those fields. Text fields keep what was asked, spaces included.
+    if (el.tagName.toLowerCase() === "input" && ["range", "number", "color"].includes((el.getAttribute("type") || "").toLowerCase())) wanted = wanted.trim();
+    if (el.hasAttribute("contenteditable")) el.textContent = wanted;
+    else {
+      const before = el.value;
+      setNativeValue(el, wanted, win);
+      // The field threw the value away (text in type=number, a wrong date): keep the old value and say so.
+      // A range, color or number field puts another value in its place ('abc' in a slider becomes the middle, 'red'
+      // in a color field becomes #000000, 150 in a slider up to 100 becomes 100): that is no fill either.
+      if ((wanted.trim() !== "" && el.value === "") || replacedValue(el, wanted)) {
+        setNativeValue(el, before, win);
+        return "invalid-value";
+      }
+    }
     fireInput(el, win);
     return null;
   }
@@ -289,6 +404,7 @@ function perform(el, action, value, doc, win) {
       const o = options.find((option) => option.value === wanted) ||
         options.find((option) => (option.label || option.textContent).trim().toLowerCase() === wanted.trim().toLowerCase());
       if (!o) return "no-option";
+      if (o.disabled || o.closest("optgroup[disabled]")) return "disabled-option";
       el.value = o.value;
       fireInput(el, win);
       return null;
@@ -298,6 +414,7 @@ function perform(el, action, value, doc, win) {
     const option = options.find((o) => o.dataset.value === wanted) ||
       options.find((o) => (o.textContent ?? "").trim().toLowerCase() === wanted.trim().toLowerCase());
     if (!option) return "no-option";
+    if (option.getAttribute("aria-disabled") === "true" || option.hasAttribute("data-disabled")) return "disabled-option";
     option.click();
     return null;
   }
@@ -351,7 +468,8 @@ export function createAgentBridge(options = {}) {
   /** Runs one action on an exposed element; the result and the events never carry the value of a secret field. */
   async function act(ref, action, value) {
     stats.actions++;
-    const el = collect(root).find((node) => refOf(node) === String(ref)) ?? null;
+    const matches = collect(root).filter((node) => refOf(node) === String(ref));
+    const el = matches[0] ?? null;
     const secret = el ? isSecret(el) : false;
     const finish = (error) => {
       const ok = !error;
@@ -360,8 +478,11 @@ export function createAgentBridge(options = {}) {
       return error ? { ok, ref, action, error } : { ok, ref, action };
     };
     if (!el) return finish("not-found");
+    // Two elements with the same data-agent-id: never guess which one is meant.
+    if (matches.length > 1) return finish("ambiguous-ref");
     if (!AGENT_ACTIONS.includes(action) || !actionAllowed(el, action)) return finish("unsupported-action");
     if (isDisabledEl(el)) return finish("disabled");
+    if (action === "fill" && isReadOnly(el)) return finish("readonly");
     if (action === "click" && crossOriginError(el)) return finish("cross-origin");
     const detail = secret ? { ref, action } : { ref, action, value };
     if (emitOcEvent(el, "oc-agent-action", detail, { reason: "action", source: "agent", cancelable: true }).defaultPrevented) return finish("cancelled");
@@ -378,8 +499,17 @@ export function createAgentBridge(options = {}) {
       // The page may have changed while the dialog was open: the element must still be exposed and enabled.
       if (!collect(root).includes(el)) return finish("not-found");
       if (isDisabledEl(el)) return finish("disabled");
+      if (action === "fill" && isReadOnly(el)) return finish("readonly");
+      if (action === "click" && crossOriginError(el)) return finish("cross-origin");
     }
-    return finish(perform(el, action, value, doc, win));
+    let error;
+    try {
+      error = perform(el, action, value, doc, win);
+    } catch {
+      // The element refused the action (for example a value it cannot take): report it, oc-agent-done still fires.
+      error = "failed";
+    }
+    return finish(error);
   }
 
   const cleanups = [];

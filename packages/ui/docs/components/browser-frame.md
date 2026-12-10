@@ -512,22 +512,27 @@ Fake browser chrome (same markup as snippets/browser-frame.html). Props: url (ad
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`aspect-ratio`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/aspect-ratio) | 88 | 88 | 89 | 15 | 74 | 88 | 89 | 15 | 15.0 | 63 |
-| [`object-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-fit) | 32 | 79 | 36 | 10 | 19 | 32 | 36 | 10 | 2.0 | 19 |
-| [`color-scheme`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/color-scheme) | 81 | 81 | 96 | 13 | 68 | 81 | 96 | 13 | 13.0 | 58 |
-| [`perspective`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/perspective) | 36◐ -webkit- 12 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 4 | 23◐ -webkit- 15 | 36◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 2 | 3.0◐ -webkit- 1.0 | 24◐ -webkit- 14 |
-| [`text-overflow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-overflow) | 1 | 12 | 7 | 1.3 | 11 | 18 | 7 | 1 | 1.0 | 11 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`aspect-ratio`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/aspect-ratio) | ✓ 88 | ✓ 88 | ✓ 89 | ✓ 15 | ✓ 74 | ✓ 88 | ✓ 89 | ✓ 15 | ✓ 15.0 | ✓ 63 |
+| [`object-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-fit) | ✓ 32 | ✓ 79 | ✓ 36 | ✓ 10 | ✓ 19 | ✓ 32 | ✓ 36 | ✓ 10 | ✓ 2.0 | ✓ 19 |
+| [`color-scheme`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/color-scheme) | ✓ 81 | ✓ 81 | ✓ 96 | ✓ 13 | ✓ 68 | ✓ 81 | ✓ 96 | ✓ 13 | ✓ 13.0 | ✓ 58 |
+| [`perspective`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/perspective) | ✓ 36 (earlier ◐ -webkit- 12) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 4) | ✓ 23 (earlier ◐ -webkit- 15) | ✓ 36 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 2) | ✓ 3.0 (earlier ◐ -webkit- 1.0) | ✓ 24 (earlier ◐ -webkit- 14) |
+| [`text-overflow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-overflow) | ✓ 1 | ✓ 12 | ✓ 7 | ✓ 1.3 | ✓ 11 | ✓ 18 | ✓ 7 | ✓ 1 | ✓ 1.0 | ✓ 11 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- perspective, Safari iOS: In iOS 13, the perspective property did not function properly. The issues were fixed in iOS 14.
+- text-overflow, Firefox: Until Firefox 10, handling of text-overflow on blocks with inline overflow on both horizontal sides was incorrect. Before Firefox 10, if only one value was specified (such as text-overflow: ellipsis;), text was ellipsed on both sides of the block, instead of only the end edge based on the block's text direction.
+- text-overflow, Firefox Android: Until Firefox for Android 10, handling of text-overflow on blocks with inline overflow on both horizontal sides was incorrect. Before Firefox for Android 10, if only one value was specified (such as text-overflow: ellipsis;), text was ellipsed on both sides of the block, instead of only the end edge based on the block's text direction.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

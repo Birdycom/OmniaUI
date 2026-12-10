@@ -1840,23 +1840,22 @@ DOM events (CustomEvent) the component fires; listen with `addEventListener`.
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`input type_search`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input/search) | 5 | 12 | 4 | 5 | 10.6 | 18 | 4 | 4.2 | 1.0 | 14 |
-| [`draggable`](https://developer.mozilla.org/docs/Web/API/HTMLElement/draggable) | 4 | 12 | 2 | 5 | 12 | 18 | 4 | 4 | 1.0 | 12 |
-| [`position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position) | 1 | 12 | 1 | 1 | 4 | 18 | 4 | 1 | 1.0 | 14 |
-| [`popover`](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover) | 114 | 114 | 125 | 17 | 100 | 114 | 125 | 17 | 23.0 | 76 |
-| [`:has`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | 105 | 105 | 121 | 15.4 | 91 | 105 | 121 | 15.4 | 20.0 | 72 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`input type_search`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input/search) | ✓ 5 | ✓ 12 | ✓ 4 | ✓ 5 | ✓ 10.6 | ✓ 18 | ✓ 4 | ✓ 4.2 | ✓ 1.0 | ✓ 14 |
+| [`draggable`](https://developer.mozilla.org/docs/Web/API/HTMLElement/draggable) | ✓ 4 | ✓ 12 | ✓ 2 | ✓ 5 | ✓ 12 | ✓ 18 | ✓ 4 | ✓ 4 | ✓ 1.0 | ✓ 12 |
+| [`position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 4 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`popover`](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover) | ✓ 114 | ✓ 114 | ✓ 125 | ✓ 17 | ✓ 100 | ✓ 114 | ✓ 125 | ✓ 17 | ✓ 23.0 | ✓ 76 |
+| [`:has`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | ✓ 105 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 91 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 20.0 | ✓ 72 |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

@@ -447,21 +447,20 @@ Square thumbnail of a pasted screenshot (snippets/attachment.html). removeLabel 
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`clip-path`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clip-path) | 55◐ -webkit- 23 | 79 | 3.5 | 9.1◐ -webkit- 7 | 42◐ -webkit- 15 | 55◐ -webkit- 25 | 4 | 9.3◐ -webkit- 7 | 6.0◐ -webkit- 1.5 | 42◐ -webkit- 14 |
-| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | 111 | 111 | 113 | 16.2 | 97 | 111 | 113 | 16.2 | 22.0 | 75 |
-| [`aspect-ratio`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/aspect-ratio) | 88 | 88 | 89 | 15 | 74 | 88 | 89 | 15 | 15.0 | 63 |
-| [`object-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-fit) | 32 | 79 | 36 | 10 | 19 | 32 | 36 | 10 | 2.0 | 19 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`clip-path`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clip-path) | ✓ 55 (earlier ◐ -webkit- 23) | ✓ 79 | ✓ 3.5 | ✓ 9.1 (earlier ◐ -webkit- 7) | ✓ 42 (earlier ◐ -webkit- 15) | ✓ 55 (earlier ◐ -webkit- 25) | ✓ 4 | ✓ 9.3 (earlier ◐ -webkit- 7) | ✓ 6.0 (earlier ◐ -webkit- 1.5) | ✓ 42 (earlier ◐ -webkit- 14) |
+| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
+| [`aspect-ratio`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/aspect-ratio) | ✓ 88 | ✓ 88 | ✓ 89 | ✓ 15 | ✓ 74 | ✓ 88 | ✓ 89 | ✓ 15 | ✓ 15.0 | ✓ 63 |
+| [`object-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-fit) | ✓ 32 | ✓ 79 | ✓ 36 | ✓ 10 | ✓ 19 | ✓ 32 | ✓ 36 | ✓ 10 | ✓ 2.0 | ✓ 19 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

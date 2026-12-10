@@ -189,9 +189,9 @@ const text = ref("");
               <tr><td><code>data-agent</code></td><td>Opt in: the element and the controls inside it are exposed.</td></tr>
               <tr><td><code>data-agent-id="ref"</code></td><td>Opt in with a stable ref, the name an agent uses in <code>act()</code>.</td></tr>
               <tr><td><code>data-agent-name="…"</code></td><td>The name in the snapshot (default: <code>aria-label</code>, the label, the placeholder or the text).</td></tr>
-              <tr><td><code>data-agent-hidden</code></td><td>Hides the element and everything inside it, also from <code>act()</code>. Elements with <code>hidden</code>, <code>inert</code>, <code>aria-hidden="true"</code> or in a closed dialog are never exposed either.</td></tr>
-              <tr><td><code>data-agent-secret</code></td><td>The value is never shown (snapshot, results, events). The agent may still fill the field.</td></tr>
-              <tr><td><code>input[type=password]</code></td><td>Always secret, like fields with <code>autocomplete="cc-…"</code> or <code>autocomplete="one-time-code"</code>.</td></tr>
+              <tr><td><code>data-agent-hidden</code></td><td>Hides the element and everything inside it, also from <code>act()</code>. Elements with <code>hidden</code>, <code>inert</code>, <code>aria-hidden="true"</code> in a closed dialog, a closed <code>&lt;details&gt;</code> (its summary stays) or a closed popover are never exposed either. The text of an element leaves out hidden and secret children.</td></tr>
+              <tr><td><code>data-agent-secret</code></td><td>The value is never shown (snapshot, results, events), also on a text element. The agent may still fill the field.</td></tr>
+              <tr><td><code>input[type=password]</code></td><td>Always secret, like fields with <code>autocomplete="cc-…"</code>, <code>"one-time-code"</code>, <code>"current-password"</code> or <code>"new-password"</code> (a password field stays secret after "show"). The field of a <code>.oc-input-reveal</code> and the value of a masked <a href="components/copy-field.html">copy field</a> stay secret after "show" too.</td></tr>
               <tr><td><code>data-agent-confirm="question"</code></td><td>Before an action on this element (or inside it) the user confirms in an Omnia alert dialog; the agent waits. No browser <code>confirm()</code>.</td></tr>
               <tr><td><code>data-agent-webmcp</code> on <code>&lt;html&gt;</code></td><td>The self-starting <code>oc-agent.js</code> also registers the <a href="#webmcp">WebMCP tools</a>.</td></tr>
             </tbody>
@@ -214,9 +214,9 @@ const text = ref("");
             <tbody>
               <tr><td><code>createAgentBridge(options)</code></td><td>The bridge on its own: <code>{ snapshot, query, act, stats, webmcp, destroy }</code>.</td></tr>
               <tr><td><code>initAgentBridge(options)</code></td><td>The bridge plus the options <code>global</code> and <code>webmcp</code>. The self-starting script calls it with <code>global: true</code>.</td></tr>
-              <tr><td><code>bridge.snapshot({ format })</code></td><td><code>{ url, title, elements }</code>; each element <code>{ ref, role, name, value?, checked?, options?, disabled?, required?, secret?, confirm? }</code>. <code>format: "text"</code> gives one line per element, short enough for a prompt.</td></tr>
+              <tr><td><code>bridge.snapshot({ format })</code></td><td><code>{ url, title, elements }</code>; each element <code>{ ref, role, name, value?, truncated?, checked?, options?, disabled?, required?, readonly?, secret?, confirm? }</code>. <code>role</code> is <code>button</code>, <code>link</code>, <code>textbox</code>, <code>searchbox</code>, <code>spinbutton</code>, <code>slider</code>, <code>combobox</code>, <code>file</code>, <code>checkbox</code>, <code>radio</code>, <code>switch</code>, <code>tab</code>, <code>option</code>, <code>menuitem</code>, <code>text</code> or the element's own ARIA role. A value or text longer than 500 characters is cut and has <code>truncated: true</code>; a file field never has a value. <code>format: "text"</code> gives one line per element, short enough for a prompt.</td></tr>
               <tr><td><code>bridge.query({ role, name, ref })</code></td><td>The exposed elements that match: <code>role</code> exactly, <code>name</code> as a part in any case. A string is a name.</td></tr>
-              <tr><td><code>bridge.act(ref, action, value)</code></td><td>Promise of <code>{ ok, ref, action, error? }</code>. Actions: <code>click</code>, <code>fill</code> (text fields, sets the value and fires <code>input</code> and <code>change</code>), <code>select</code> (a select or a <a href="components/combobox.html">combobox</a>, by value or label), <code>toggle</code> (checkbox, radio, switch; <code>true</code>/<code>false</code> sets a state).</td></tr>
+              <tr><td><code>bridge.act(ref, action, value)</code></td><td>Promise of <code>{ ok, ref, action, error? }</code>. Actions: <code>click</code>, <code>fill</code> (text, number, range and color fields, sets the value and fires <code>input</code> and <code>change</code>; never a file field), <code>select</code> (a select or a <a href="components/combobox.html">combobox</a>, by value or label), <code>toggle</code> (checkbox, radio, switch; <code>true</code>/<code>false</code> sets a state).</td></tr>
               <tr><td><code>bridge.stats</code></td><td><code>{ reads, actions, refused }</code>, counted since the start.</td></tr>
               <tr><td><code>bridge.destroy()</code></td><td>Unregisters the WebMCP tools and removes <code>window.ocAgent</code>.</td></tr>
               <tr><td><code>options.root</code></td><td>Where to look (default <code>document</code>).</td></tr>
@@ -231,10 +231,15 @@ const text = ref("");
               <tr><td><code>not-found</code></td><td>No exposed element has this ref (not opted in, hidden or gone).</td></tr>
               <tr><td><code>unsupported-action</code></td><td>The action does not fit the element, such as <code>fill</code> on a button.</td></tr>
               <tr><td><code>disabled</code></td><td>The element is disabled.</td></tr>
-              <tr><td><code>cross-origin</code></td><td>A link or form that goes to another origin.</td></tr>
+              <tr><td><code>cross-origin</code></td><td>A link or form that goes to another origin (also through <code>formaction</code> on the submit button).</td></tr>
               <tr><td><code>cancelled</code></td><td>Your page cancelled <code>oc-agent-action</code>.</td></tr>
               <tr><td><code>declined</code></td><td>The user said no in the confirmation dialog.</td></tr>
               <tr><td><code>no-option</code></td><td><code>select</code> found no option with that value or label.</td></tr>
+              <tr><td><code>disabled-option</code></td><td><code>select</code> found the option, but it is disabled.</td></tr>
+              <tr><td><code>readonly</code></td><td><code>fill</code> on a read-only field.</td></tr>
+              <tr><td><code>ambiguous-ref</code></td><td>Two elements share this <code>data-agent-id</code>; nothing is done.</td></tr>
+              <tr><td><code>invalid-value</code></td><td><code>fill</code> with a value the field does not take: text in a number field, a wrong date, a slider value it changes (out of range, off the step, not a number) or a color that is not <code>#rrggbb</code>. The old value stays and no event fires.</td></tr>
+              <tr><td><code>failed</code></td><td>The element refused the action; <code>oc-agent-done</code> still fires.</td></tr>
             </tbody>
           </table>
         </div>

@@ -308,23 +308,36 @@ Number field with - / + buttons. v-model: number | null. Buttons disable themsel
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`input type_number`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input/number) | 7 | 12 | 29 | 5.1 | 15 | 18 | 29 | 5 | 1.0 | 14 |
-| [`stepUp`](https://developer.mozilla.org/docs/Web/API/HTMLInputElement/stepUp) | 5 | 12 | 16 | 5 | ≤ 12.1 | 18 | 16 | 4 | 1.0 | ≤ 12.1 |
-| [`appearance`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/appearance) | 84◐ -webkit- 1 | 84◐ -webkit- 12 | 80◐ -webkit- 64 | 15.4◐ -webkit- 3 | 70◐ -webkit- 15 | 84◐ -webkit- 18 | 80◐ -webkit- 64 | 15.4◐ -webkit- 1 | 14.0◐ -webkit- 1.0 | 60◐ -webkit- 14 |
-| [`:has`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | 105 | 105 | 121 | 15.4 | 91 | 105 | 121 | 15.4 | 20.0 | 72 |
-| [`::user-invalid`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:user-invalid) | 119 | 119 | 88◐ 4 | 16.5 | 105 | 119 | 88◐ 4 | 16.5 | 25.0 | 79 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`input type_number`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input/number) | ✓ 7 | ✓ 12 | ✓ 29 | ✓ 5.1 | ✓ 15 | ✓ 18 | ✓ 29 | ✓ 5 | ✓ 1.0 | ✓ 14 |
+| [`stepUp`](https://developer.mozilla.org/docs/Web/API/HTMLInputElement/stepUp) | ✓ 5 | ✓ 12 | ◐ 16 | ✓ 5 | ✓ ≤ 12.1 | ✓ 18 | ◐ 16 | ✓ 4 | ✓ 1.0 | ✓ ≤ 12.1 |
+| [`appearance`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/appearance) | ✓ 84 (earlier ◐ -webkit- 1) | ✓ 84 (earlier ◐ -webkit- 12) | ✓ 80 (earlier ◐ -webkit- 64) | ✓ 15.4 (earlier ◐ -webkit- 3) | ✓ 70 (earlier ◐ -webkit- 15) | ✓ 84 (earlier ◐ -webkit- 18) | ✓ 80 (earlier ◐ -webkit- 64) | ✓ 15.4 (earlier ◐ -webkit- 1) | ✓ 14.0 (earlier ◐ -webkit- 1.0) | ✓ 60 (earlier ◐ -webkit- 14) |
+| [`:has`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | ✓ 105 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 91 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 20.0 | ✓ 72 |
+| [`::user-invalid`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:user-invalid) | ✓ 119 | ✓ 119 | ✓ 88 (earlier ◐ 4) | ✓ 16.5 | ✓ 105 | ✓ 119 | ✓ 88 (earlier ◐ 4) | ✓ 16.5 | ✓ 25.0 | ✓ 79 |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- input type_number, Chrome: Prevents users from typing non-numeric content.
+- input type_number, Firefox: Allows users to type non-numeric content, with the value reflecting an empty string.
+- input type_number, Safari: Allows users to type non-numeric content, with the value reflecting an empty string.
+- input type_number, Opera: Prevents users from typing non-numeric content.
+- input type_number, Chrome Android: Prevents users from typing non-numeric content.
+- input type_number, Firefox Android: Allows users to type non-numeric content, with the value reflecting an empty string.
+- input type_number, Safari iOS: Allows users to type non-numeric content, with the value reflecting an empty string.
+- input type_number, Samsung Internet: Prevents users from typing non-numeric content.
+- input type_number, Opera Android: Prevents users from typing non-numeric content.
+- stepUp, Firefox: partial implementation; Does not have a specific UI. There are still differences with the latest spec; see bug 835773.
+- stepUp, Firefox Android: partial implementation; Does not have a specific UI. There are still differences with the latest spec; see bug 835773.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

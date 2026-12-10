@@ -466,21 +466,20 @@ A webicon by name ("mdi:home", "flag:nl-4x3") as inline SVG in currentColor, fro
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`svg`](https://developer.mozilla.org/docs/Web/SVG/Reference/Element/svg) | 1 | 12 | 1.5 | 3 | 8 | 18 | 4 | 2 | 1.0 | 10.1 |
-| [`title`](https://developer.mozilla.org/docs/Web/SVG/Reference/Element/title) | 1 | 12 | 1.5 | 3 | 8 | 18 | 4 | 3 | 1.0 | 14 |
-| `currentcolor()` | 1 | 12 | 1.5 | 4 | 9.5 | 18 | 4 | 3.2 | 1.0 | 14 |
-| [`custom-property`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/--*) | 49 | 15 | 31 | 9.1 | 36 | 49 | 31 | 9.3 | 5.0 | 36 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`svg`](https://developer.mozilla.org/docs/Web/SVG/Reference/Element/svg) | ✓ 1 | ✓ 12 | ✓ 1.5 | ✓ 3 | ✓ 8 | ✓ 18 | ✓ 4 | ✓ 2 | ✓ 1.0 | ✓ 10.1 |
+| [`title`](https://developer.mozilla.org/docs/Web/SVG/Reference/Element/title) | ✓ 1 | ✓ 12 | ✓ 1.5 | ✓ 3 | ✓ 8 | ✓ 18 | ✓ 4 | ✓ 3 | ✓ 1.0 | ✓ 14 |
+| `currentcolor()` | ✓ 1 | ✓ 12 | ✓ 1.5 | ✓ 4 | ✓ 9.5 | ✓ 18 | ✓ 4 | ✓ 3.2 | ✓ 1.0 | ✓ 14 |
+| [`custom-property`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/--*) | ✓ 49 | ✓ 15 | ✓ 31 | ✓ 9.1 | ✓ 36 | ✓ 49 | ✓ 31 | ✓ 9.3 | ✓ 5.0 | ✓ 36 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

@@ -249,22 +249,21 @@ Pagination. v-model = current page (1-based), `pages` = page count. Links point 
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`nav`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/nav) | 5 | 12 | 4 | 5 | 11.1 | 18 | 4 | 4.2 | 1.0 | 11.1 |
-| [`::attribute`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/Attribute_selectors) | 1 | 12 | 1 | 3 | 9 | 18 | 4 | 1 | 1.0 | 14 |
-| [`::focus-visible`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:focus-visible) | 86 | 86 | 85◐ 4 | 15.4 | 72 | 86 | 85◐ 4 | 15.4 | 14.0 | 61 |
-| `gap: flex-context` | 84 | 84 | 63 | 14.1 | 70 | 84 | 63 | 14.5 | 14.0 | 60 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`nav`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/nav) | ✓ 5 | ✓ 12 | ✓ 4 | ✓ 5 | ✓ 11.1 | ✓ 18 | ✓ 4 | ✓ 4.2 | ✓ 1.0 | ✓ 11.1 |
+| [`::attribute`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/Attribute_selectors) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 3 | ✓ 9 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`::focus-visible`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:focus-visible) | ✓ 86 | ✓ 86 | ✓ 85 (earlier ◐ 4) | ✓ 15.4 | ✓ 72 | ✓ 86 | ✓ 85 (earlier ◐ 4) | ✓ 15.4 | ✓ 14.0 | ✓ 61 |
+| `gap: flex-context` | ✓ 84 | ✓ 84 | ✓ 63 | ✓ 14.1 | ✓ 70 | ✓ 84 | ✓ 63 | ✓ 14.5 | ✓ 14.0 | ✓ 60 |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

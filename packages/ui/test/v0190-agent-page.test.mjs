@@ -51,6 +51,19 @@ test("house rules: no style attributes, no browser dialogs, no vendor names", ()
   assert.ok(!/\b(claude|anthropic|openai|chatgpt|gemini|copilot)\b/i.test(src), "no vendor or model names");
 });
 
+// Regression (0.19.0 rescan, round 3): the page missed the error invalid-value, the element field truncated and the role file.
+test("the page documents every error code, element field and role of agent.d.ts", () => {
+  const src = rd(PAGE);
+  const types = rd("packages/ui/src/agent.d.ts");
+  const literals = (name) => [...types.match(new RegExp(`export type ${name} =([\\s\\S]*?);`))[1].matchAll(/"([a-z-]+)"/g)].map((m) => m[1]);
+  const errors = src.match(/<code>error<\/code> of <code>act\(\)<\/code>[\s\S]*?<\/table>/)?.[0] ?? "";
+  for (const code of literals("AgentError")) assert.ok(errors.includes(`<tr><td><code>${code}</code></td>`), `error ${code} is not in the act() error table`);
+  const snapshotRow = src.match(/<tr><td><code>bridge\.snapshot\(\{ format \}\)<\/code><\/td>[\s\S]*?<\/tr>/)?.[0] ?? "";
+  const fields = [...types.match(/export interface AgentElement \{([\s\S]*?)\n\}/)[1].matchAll(/^\s+(\w+)\??:/gm)].map((m) => m[1]);
+  for (const field of fields) assert.ok(new RegExp(`[{ ]${field}\\??[,} ]`).test(snapshotRow), `element field ${field} is not in the snapshot row`);
+  for (const role of literals("AgentRole")) assert.ok(snapshotRow.includes(`<code>${role}</code>`), `role ${role} is not in the snapshot row`);
+});
+
 test("agent.js ships: export, site copy and copy-js entry", () => {
   const pkg = JSON.parse(rd("packages/ui/package.json"));
   assert.equal(pkg.exports["./agent.js"], "./dist/agent.js");

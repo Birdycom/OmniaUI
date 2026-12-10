@@ -247,21 +247,25 @@ Thin page-top loading bar. `active` shows it; when `active` turns false the bar 
 
 The progress element and `:indeterminate` work everywhere. With reduced motion the slide runs slower.
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`progress`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/progress) | 6 | 12 | 6 | 6 | 11 | 18 | 6 | 8 | 1.0 | 11 |
-| [`::indeterminate`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:indeterminate) | 1 | 12 | 2 | 3 | 9 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`appearance`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/appearance) | 84◐ -webkit- 1 | 84◐ -webkit- 12 | 80◐ -webkit- 64 | 15.4◐ -webkit- 3 | 70◐ -webkit- 15 | 84◐ -webkit- 18 | 80◐ -webkit- 64 | 15.4◐ -webkit- 1 | 14.0◐ -webkit- 1.0 | 60◐ -webkit- 14 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`progress`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/progress) | ✓ 6 | ✓ 12 | ✓ 6 | ✓ 6 | ✓ 11 | ✓ 18 | ✓ 6 | ✓ 8 | ✓ 1.0 | ✓ 11 |
+| [`::indeterminate`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:indeterminate) | ✓ 1 | ✓ 12 | ✓ 2 | ✓ 3 | ✓ 9 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`appearance`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/appearance) | ✓ 84 (earlier ◐ -webkit- 1) | ✓ 84 (earlier ◐ -webkit- 12) | ✓ 80 (earlier ◐ -webkit- 64) | ✓ 15.4 (earlier ◐ -webkit- 3) | ✓ 70 (earlier ◐ -webkit- 15) | ✓ 84 (earlier ◐ -webkit- 18) | ✓ 80 (earlier ◐ -webkit- 64) | ✓ 15.4 (earlier ◐ -webkit- 1) | ✓ 14.0 (earlier ◐ -webkit- 1.0) | ✓ 60 (earlier ◐ -webkit- 14) |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- progress, Firefox: Before Firefox 14, the <progress> element was incorrectly classified as a form element, and therefore had a form attribute.
+- progress, Firefox Android: Before Firefox for Android 14, the <progress> element was incorrectly classified as a form element, and therefore had a form attribute.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & further reading
 

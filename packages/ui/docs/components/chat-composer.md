@@ -307,21 +307,20 @@ Chat composer (same markup as snippets/chat-composer.html). v-model = text. Emit
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`field-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/field-sizing) | 123 | 123 | 152 | 26.2 | 109 | 123 | 152 | 26.2 | 27.0 | 82 |
-| [`::placeholder-shown`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:placeholder-shown) | 47 | 79 | 51 | 9 | 34 | 47 | 51 | 9 | 5.0 | 34 |
-| [`:has`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | 105 | 105 | 121 | 15.4 | 91 | 105 | 121 | 15.4 | 20.0 | 72 |
-| [`::focus-within`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:focus-within) | 60 | 79 | 52 | 10.1 | 47 | 60 | 52 | 10.3 | 8.0 | 44 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`field-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/field-sizing) | ✓ 123 | ✓ 123 | ✓ 152 | ✓ 26.2 | ✓ 109 | ✓ 123 | ✓ 152 | ✓ 26.2 | ✓ 27.0 | ✓ 82 |
+| [`::placeholder-shown`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:placeholder-shown) | ✓ 47 | ✓ 79 | ✓ 51 | ✓ 9 | ✓ 34 | ✓ 47 | ✓ 51 | ✓ 9 | ✓ 5.0 | ✓ 34 |
+| [`:has`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | ✓ 105 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 91 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 20.0 | ✓ 72 |
+| [`::focus-within`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:focus-within) | ✓ 60 | ✓ 79 | ✓ 52 | ✓ 10.1 | ✓ 47 | ✓ 60 | ✓ 52 | ✓ 10.3 | ✓ 8.0 | ✓ 44 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

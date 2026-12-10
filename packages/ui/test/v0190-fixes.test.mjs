@@ -39,6 +39,31 @@ test("card grid: one column (a phone) gets auto rows, two or more columns keep 1
   assert.match(css, /@media \(width < 67\.5rem\) \{ \.oc-card-grid--wide:not/);
 });
 
+test("card grid in a narrow container on a wide screen (sidebar): auto rows once only one card fits", () => {
+  const css = read("showcase.css");
+  // The viewport rules above never see a narrow sidebar on a wide screen; inside a query container the width of that
+  // container decides: below two cards and the gap there is one column.
+  assert.ok(css.includes('@container (width < 35.25rem) { .oc-card-grid:not([class*="oc-card-grid--min-"], .oc-card-grid--wide, .oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }'));
+  for (const min of [12, 13, 14, 15, 16, 18, 20]) {
+    const bp = 2 * min + 1.25;
+    assert.ok(css.includes(`@container (width < ${bp}rem) { .oc-card-grid--min-${min}:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }`), `--min-${min}`);
+  }
+  assert.ok(css.includes("@container (width < 65.5rem) { .oc-card-grid--wide:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }"));
+});
+
+test("wide card grid in a narrow container on a wide screen: no forced three columns (rescan 0.19.0)", () => {
+  const css = read("showcase.css").replace(/\r\n/g, "\n");
+  // From 1280px the screen forces three columns; inside a container narrower than two wide cards and the gap (65.5rem)
+  // the columns follow the container again (auto-fill, or auto-fit with --fit). The container rule must come later.
+  const media = css.indexOf("@media (min-width: 1280px) { .oc-card-grid--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }");
+  const block = css.match(/@container \(width < 65\.5rem\) \{\n([^@]*?)\n\}/);
+  assert.ok(media > -1, "the 1280px rule stays for grids without a container");
+  assert.ok(block, "a @container (width < 65.5rem) block for the columns");
+  assert.ok(block.index > media, "after the 1280px rule");
+  assert.match(block[1], /\.oc-card-grid--wide:not\(\.oc-card-grid--fit\) \{ grid-template-columns: repeat\(auto-fill, minmax\(min\(100%, var\(--oc-card-min, 17rem\)\), 1fr\)\); \}/);
+  assert.match(block[1], /\.oc-card-grid--wide\.oc-card-grid--fit \{ grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, var\(--oc-card-min, 17rem\)\), 1fr\)\); \}/);
+});
+
 test("shot grid and block grid: auto rows in one column", () => {
   assert.match(read("parts/site-cards.css"), /\.oc-shot-grid \{[^}]*grid-auto-rows: 1fr;[^}]*\}\s*\/\*[^*]*\*\/\s*@media \(width < 39\.5rem\) \{ \.oc-shot-grid \{ grid-auto-rows: auto; \} \}/);
   assert.match(read("components.css"), /\.oc-block-grid \{[^}]*grid-auto-rows: 1fr;[^}]*\}\s*\/\*[^*]*\*\/\s*@media \(width < 30\.5rem\) \{ \.oc-block-grid \{ grid-auto-rows: auto; \} \}/);

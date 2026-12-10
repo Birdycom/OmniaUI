@@ -346,19 +346,27 @@ Native range input. v-model: number. Keeps --oc-slider-progress in sync (the fil
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`accent-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/accent-color) | 93 | 93 | 92 | 26.2 | 79 | 93 | 92 | 26.2 | 17.0 | 66 |
-| [`writing-mode`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/writing-mode) | 48◐ -webkit- 8 | 12◐ -webkit- 12 | 41 | 10.1◐ -webkit- 5.1 | 35◐ -webkit- 15 | 48◐ -webkit- 18 | 41 | 10.3◐ -webkit- 5 | 5.0◐ -webkit- 1.0 | 35◐ -webkit- 14 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`accent-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/accent-color) | ✓ 93 | ✓ 93 | ✓ 92 | ✓ 26.2 | ◐ 79 | ◐ 93 | ✓ 92 | ✓ 26.2 | ◐ 17.0 | ◐ 66 |
+| [`writing-mode`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/writing-mode) | ✓ 48 (earlier ◐ -webkit- 8) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 41 | ✓ 10.1 (earlier ◐ -webkit- 5.1) | ✓ 35 (earlier ◐ -webkit- 15) | ✓ 48 (earlier ◐ -webkit- 18) | ✓ 41 | ✓ 10.3 (earlier ◐ -webkit- 5) | ✓ 5.0 (earlier ◐ -webkit- 1.0) | ✓ 35 (earlier ◐ -webkit- 14) |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- accent-color, Opera: Opera draws its own form controls and ignores accent-color (tested in Opera 140)
+- accent-color, Chrome Android: partial implementation; Chrome for Android does not maintain minimum contrast for legibility of the control. See bug 343503163.
+- accent-color, Samsung Internet: partial implementation; Chrome for Android does not maintain minimum contrast for legibility of the control. See bug 343503163.
+- accent-color, Opera Android: partial implementation; Chrome for Android does not maintain minimum contrast for legibility of the control. See bug 343503163.
+- writing-mode, Firefox: Firefox 42 added support for bidirectional and RTL scripts in vertical modes.
+- writing-mode, Firefox Android: Firefox for Android 42 added support for bidirectional and RTL scripts in vertical modes.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

@@ -995,22 +995,33 @@ DOM events (CustomEvent) the component fires; listen with `addEventListener`.
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`:has`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | 105 | 105 | 121 | 15.4 | 91 | 105 | 121 | 15.4 | 20.0 | 72 |
-| [`::checked`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:checked) | 1 | 12 | 1 | 3.1 | 9 | 18 | 4 | 2 | 1.0 | 10.1 |
-| [`::nth-child`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:nth-child) | 1 | 12 | 3.5 | 3.1 | 9.5 | 18 | 4 | 2 | 1.0 | 10.1 |
-| [`input type_radio`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input/radio) | 1 | 12 | 1 | 1 | 15 | 18 | 4 | 1 | 1.0 | 14 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`:has`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | ✓ 105 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 91 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 20.0 | ✓ 72 |
+| [`::checked`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:checked) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 3.1 | ✓ 9 | ✓ 18 | ✓ 4 | ✓ 2 | ✓ 1.0 | ✓ 10.1 |
+| [`::nth-child`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:nth-child) | ✓ 1 | ✓ 12 | ✓ 3.5 | ✓ 3.1 | ✓ 9.5 | ✓ 18 | ✓ 4 | ✓ 2 | ✓ 1.0 | ✓ 10.1 |
+| [`input type_radio`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input/radio) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 15 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- ::checked, Chrome: On macOS, styling <option> elements has no effect.
+- ::checked, Edge: On macOS, styling <option> elements has no effect.
+- ::checked, Firefox: From Firefox 56, <option> elements cannot be styled.; On macOS, styling <option> elements has no effect.
+- ::checked, Safari: Styling <option> elements has no effect.
+- ::checked, Opera: On macOS, styling <option> elements has no effect.
+- ::checked, Firefox Android: From Firefox 56, <option> elements cannot be styled.
+- ::checked, Safari iOS: Styling <option> elements has no effect.
+- ::nth-child, Opera: Before Opera 15, Opera does not handle dynamically inserted elements for :nth-child().
+- ::nth-child, Opera Android: Before Opera 15, Opera does not handle dynamically inserted elements for :nth-child().
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

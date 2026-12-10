@@ -332,24 +332,30 @@ One pane of OcResizable. `resizable` gives it the resize grip; the others take t
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`container`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container) | 105 | 105 | 110 | 16 | 91 | 105 | 110 | 16 | 20.0 | 72 |
-| [`inline-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inline-size) | 57◐ 8 | 79◐ 79 | 41 | 12.1◐ 5.1 | 44◐ 15 | 57◐ 18 | 41 | 12.2◐ 5 | 7.0◐ 1.0 | 43◐ 14 |
-| [`block-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/block-size) | 57◐ 8 | 79◐ 79 | 41 | 12.1◐ 5.1 | 44◐ 15 | 57◐ 18 | 41 | 12.2◐ 5 | 7.0◐ 1.0 | 43◐ 14 |
-| [`flex`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex) | 29◐ -webkit- 21 | 12◐ -webkit- 12 | 22◐ -webkit- 49 | 9◐ -webkit- 7 | 12.1 | 29◐ -webkit- 25 | 22◐ -webkit- 49 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 12.1 |
-| [`resize`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/resize) | 1 | 79 | 4 | 3 | 12.1 | 18 | No | No | 1.0 | 14 |
-| [`min-inline-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/min-inline-size) | 57 | 79 | 41 | 12.1 | 44 | 57 | 41 | 12.2 | 7.0 | 43 |
-| [`max-inline-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/max-inline-size) | 57 | 79 | 41 | 12.1◐ -webkit- 10.1 | 44 | 57 | 41 | 12.2◐ -webkit- 10.3 | 7.0 | 43 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`container`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container) | ✓ 105 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 91 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 20.0 | ✓ 72 |
+| [`inline-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inline-size) | ✓ 57 (earlier ◐ 8) | ✓ 79 (earlier ◐ 79) | ✓ 41 | ✓ 12.1 (earlier ◐ 5.1) | ✓ 44 (earlier ◐ 15) | ✓ 57 (earlier ◐ 18) | ✓ 41 | ✓ 12.2 (earlier ◐ 5) | ✓ 7.0 (earlier ◐ 1.0) | ✓ 43 (earlier ◐ 14) |
+| [`block-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/block-size) | ✓ 57 (earlier ◐ 8) | ✓ 79 (earlier ◐ 79) | ✓ 41 | ✓ 12.1 (earlier ◐ 5.1) | ✓ 44 (earlier ◐ 15) | ✓ 57 (earlier ◐ 18) | ✓ 41 | ✓ 12.2 (earlier ◐ 5) | ✓ 7.0 (earlier ◐ 1.0) | ✓ 43 (earlier ◐ 14) |
+| [`flex`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex) | ✓ 29 (earlier ◐ -webkit- 21) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 22 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 12.1 | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 22 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 12.1 |
+| [`resize`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/resize) | ✓ 1 | ✓ 79 | ✓ 4 | ✓ 3 | ✓ 12.1 | ✓ 18 | ✕ | ✕ | ✓ 1.0 | ✓ 14 |
+| [`min-inline-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/min-inline-size) | ✓ 57 | ✓ 79 | ✓ 41 | ✓ 12.1 | ✓ 44 | ✓ 57 | ✓ 41 | ✓ 12.2 | ✓ 7.0 | ✓ 43 |
+| [`max-inline-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/max-inline-size) | ✓ 57 | ✓ 79 | ✓ 41 | ✓ 12.1 (earlier ◐ -webkit- 10.1) | ✓ 44 | ✓ 57 | ✓ 41 | ✓ 12.2 (earlier ◐ -webkit- 10.3) | ✓ 7.0 | ✓ 43 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- flex, Firefox: Since Firefox 28, multi-line flexbox is supported.; Before Firefox 32, Firefox wasn't able to animate values starting or stopping at 0.; Until Firefox 61, flex items that are sized according to their content are sized using fit-content, not max-content.
+- flex, Firefox Android: Since Firefox for Android 28, multi-line flexbox is supported.; Before Firefox for Android 32, Firefox for Android wasn't able to animate values starting or stopping at 0.; Until Firefox for Android 61, flex items that are sized according to their content are sized using fit-content, not max-content.
+- resize, Firefox Android: The property is recognized, but has no effect. See bug 1776834.
+- resize, Safari iOS: The property is recognized, but has no effect. See bug 211994.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

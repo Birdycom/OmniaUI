@@ -824,23 +824,34 @@ Shared settings for the tooltips inside it (0.17.0): a display: contents wrapper
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`attr()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/attr) | 2 | 12 | 1 | 3.1 | 9 | 18 | 4 | 2 | 1.0 | 10.1 |
-| [`::after`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::after) | 1◐ 1 | 12◐ 12 | 1.5◐ 1 | 4◐ 4 | 7◐ 4 | 18◐ 18 | 4◐ 4 | 3.2◐ 3.2 | 1.0◐ 1.0 | 10.1◐ 10.1 |
-| [`::focus-within`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:focus-within) | 60 | 79 | 52 | 10.1 | 47 | 60 | 52 | 10.3 | 8.0 | 44 |
-| [`:hover`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:hover) | 1 | 12 | 1 | 2 | 4 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`position-area`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-area) | 129 | 129 | 147 | 26 | 115 | 129 | 147 | 26 | 28.0 | 86 |
-| [`position-try-fallbacks`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-try-fallbacks) | 128 | 128 | 147 | 26 | 114 | 128 | 147 | 26 | 28.0 | 85 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`attr()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/attr) | ✓ 2 | ✓ 12 | ✓ 1 | ✓ 3.1 | ✓ 9 | ✓ 18 | ✓ 4 | ✓ 2 | ✓ 1.0 | ✓ 10.1 |
+| [`::after`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::after) | ✓ 1 (earlier ◐ 1) | ✓ 12 (earlier ◐ 12) | ✓ 1.5 (earlier ◐ 1) | ✓ 4 (earlier ◐ 4) | ✓ 7 (earlier ◐ 4) | ✓ 18 (earlier ◐ 18) | ✓ 4 (earlier ◐ 4) | ✓ 3.2 (earlier ◐ 3.2) | ✓ 1.0 (earlier ◐ 1.0) | ✓ 10.1 (earlier ◐ 10.1) |
+| [`::focus-within`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:focus-within) | ✓ 60 | ✓ 79 | ✓ 52 | ✓ 10.1 | ✓ 47 | ✓ 60 | ✓ 52 | ✓ 10.3 | ✓ 8.0 | ✓ 44 |
+| [`:hover`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:hover) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 2 | ✓ 4 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`position-area`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-area) | ✓ 129 | ✓ 129 | ✓ 147 | ✓ 26 | ✓ 115 | ✓ 129 | ✓ 147 | ✓ 26 | ✓ 28.0 | ✓ 86 |
+| [`position-try-fallbacks`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-try-fallbacks) | ✓ 128 | ✓ 128 | ✓ 147 | ✓ 26 | ✓ 114 | ✓ 128 | ✓ 147 | ✓ 26 | ✓ 28.0 | ✓ 85 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- ::after, Firefox: Before Firefox 57, Firefox had a bug where ::after pseudo-elements were still generated, even if the content property value were set to normal or none.; Before Firefox 3.5, only the CSS level 2 behavior of :after was supported, which disallowed position, float, list-style-* and some display properties.
+- ::after, Firefox Android: Before Firefox for Android 57, Firefox for Android had a bug where ::after pseudo-elements were still generated, even if the content property value were set to normal or none.; Before Firefox for Android 4.5, only the CSS level 2 behavior of :after was supported, which disallowed position, float, list-style-* and some display properties.
+- :hover, Safari iOS: As of Safari for iOS 7.1.2, tapping a clickable element causes the element to enter the :hover state. The element will remain in the :hover state until a different element has entered the :hover state.
+- position-area, Chrome: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Edge: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Opera: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Chrome Android: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Samsung Internet: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Opera Android: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

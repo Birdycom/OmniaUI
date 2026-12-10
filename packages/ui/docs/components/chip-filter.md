@@ -317,22 +317,35 @@ Rounded filter chips. `multiple`: checkboxes, v-model = string[]. Otherwise radi
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`:has`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | 105 | 105 | 121 | 15.4 | 91 | 105 | 121 | 15.4 | 20.0 | 72 |
-| [`::checked`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:checked) | 1 | 12 | 1 | 3.1 | 9 | 18 | 4 | 2 | 1.0 | 10.1 |
-| [`fieldset`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/fieldset) | 1 | 12 | 1 | ≤ 4 | ≤ 15 | 18 | 4 | ≤ 3.2 | 1.0 | ≤ 14 |
-| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | 111 | 111 | 113 | 16.2 | 97 | 111 | 113 | 16.2 | 22.0 | 75 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`:has`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | ✓ 105 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 91 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 20.0 | ✓ 72 |
+| [`::checked`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:checked) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 3.1 | ✓ 9 | ✓ 18 | ✓ 4 | ✓ 2 | ✓ 1.0 | ✓ 10.1 |
+| [`fieldset`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/fieldset) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ ≤ 4 | ✓ ≤ 15 | ✓ 18 | ✓ 4 | ✓ ≤ 3.2 | ✓ 1.0 | ✓ ≤ 14 |
+| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- ::checked, Chrome: On macOS, styling <option> elements has no effect.
+- ::checked, Edge: On macOS, styling <option> elements has no effect.
+- ::checked, Firefox: From Firefox 56, <option> elements cannot be styled.; On macOS, styling <option> elements has no effect.
+- ::checked, Safari: Styling <option> elements has no effect.
+- ::checked, Opera: On macOS, styling <option> elements has no effect.
+- ::checked, Firefox Android: From Firefox 56, <option> elements cannot be styled.
+- ::checked, Safari iOS: Styling <option> elements has no effect.
+- fieldset, Chrome: Before version 86, this element did not support flexbox and grid layouts within this element. See bug 41027853.
+- fieldset, Edge: Before version 86, this element did not support flexbox and grid layouts within this element. See bug 4511145.
+- fieldset, Chrome Android: Before version 86, this element did not support flexbox and grid layouts within this element. See bug 41027853.
+- fieldset, Samsung Internet: Before version 14.0, this element did not support flexbox and grid layouts within this element. See bug 41027853.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

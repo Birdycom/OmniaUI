@@ -560,23 +560,26 @@ Locale decimal field (1.234,56). v-model: number | null. Formats on blur with In
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`inputmode`](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/inputmode) | 66 | 79 | 95 | 12.1 | 53 | 66 | 79 | 12.2 | 9.0 | 47 |
-| [`input pattern`](https://developer.mozilla.org/docs/Web/HTML/Reference/Attributes/pattern) | 4 | 12 | 4 | 5 | ≤ 12.1 | 18 | 4 | 4 | 1.0 | ≤ 12.1 |
-| [`::user-invalid`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:user-invalid) | 119 | 119 | 88◐ 4 | 16.5 | 105 | 119 | 88◐ 4 | 16.5 | 25.0 | 79 |
-| [`font-variant-numeric`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-numeric) | 52 | 79 | 34 | 9.1 | 39 | 52 | 34 | 9.3 | 6.0 | 41 |
-| [`Intl NumberFormat`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat) | 24 | 12 | 29 | 10 | 15 | 25 | 56 | 10 | 1.5 | 14 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`inputmode`](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/inputmode) | ✓ 66 | ✓ 79 | ✓ 95 | ✓ 12.1 | ✓ 53 | ✓ 66 | ✓ 79 | ✓ 12.2 | ✓ 9.0 | ✓ 47 |
+| [`input pattern`](https://developer.mozilla.org/docs/Web/HTML/Reference/Attributes/pattern) | ✓ 4 | ✓ 12 | ✓ 4 | ✓ 5 | ✓ ≤ 12.1 | ✓ 18 | ✓ 4 | ✓ 4 | ✓ 1.0 | ✓ ≤ 12.1 |
+| [`::user-invalid`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:user-invalid) | ✓ 119 | ✓ 119 | ✓ 88 (earlier ◐ 4) | ✓ 16.5 | ✓ 105 | ✓ 119 | ✓ 88 (earlier ◐ 4) | ✓ 16.5 | ✓ 25.0 | ✓ 79 |
+| [`font-variant-numeric`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-numeric) | ✓ 52 | ✓ 79 | ✓ 34 | ✓ 9.1 | ✓ 39 | ✓ 52 | ✓ 34 | ✓ 9.3 | ✓ 6.0 | ✓ 41 |
+| [`Intl NumberFormat`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat) | ✓ 24 | ✓ 12 | ✓ 29 | ✓ 10 | ✓ 15 | ✓ 25 | ✓ 56 | ✓ 10 | ✓ 1.5 | ✓ 14 |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- inputmode, Safari iOS: Before iOS 13, inputmode="none" had no effect.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

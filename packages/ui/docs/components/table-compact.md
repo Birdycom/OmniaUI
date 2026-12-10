@@ -375,20 +375,19 @@ Small striped table for inside cards. Pass `columns` + `rows` (+ `footer` total 
 
 Plain table CSS; the selectors used are supported everywhere.
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`border-collapse`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-collapse) | 1 | 12 | 1 | 1.1 | 4 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`:is`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:is) | 88◐ 12 | 88◐ 79 | 78◐ 4 | 14◐ 9 | 74◐ 15 | 88◐ 18 | 79◐ 4 | 14◐ 9 | 15.0◐ 1.0 | 63◐ 14 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`border-collapse`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-collapse) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1.1 | ✓ 4 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`:is`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:is) | ✓ 88 (earlier ◐ 12) | ✓ 88 (earlier ◐ 79) | ✓ 78 (earlier ◐ 4) | ✓ 14 (earlier ◐ 9) | ✓ 74 (earlier ◐ 15) | ✓ 88 (earlier ◐ 18) | ✓ 79 (earlier ◐ 4) | ✓ 14 (earlier ◐ 9) | ✓ 15.0 (earlier ◐ 1.0) | ✓ 63 (earlier ◐ 14) |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & further reading
 

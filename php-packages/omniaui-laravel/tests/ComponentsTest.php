@@ -175,6 +175,27 @@ class ComponentsTest extends TestCase
 
         $this->assertStringContainsString('oc-toast-container oc-toast-container--top', $html);
         $this->assertElement($html, 'div', 'oc-toast oc-toast--error', ['role' => 'alert']);
+        // Without the opt-in the container stays pure CSS: no popover, no script.
+        $this->assertStringNotContainsString('popover=', $html);
+        $this->assertStringNotContainsString('<script', $html);
+    }
+
+    public function test_toast_container_popover_moves_into_an_open_modal_dialog(): void
+    {
+        $html = $this->render('<x-oc::toast.container popover /><x-oc::toast.container popover top />');
+
+        // 0.19.0: popover="manual" in the top layer; a popover above a modal dialog is still inert, so the script moves it in.
+        $this->assertSame(2, substr_count($html, 'popover="manual"'));
+        $this->assertSame(1, substr_count($html, '<script'));
+        $this->assertStringContainsString("querySelectorAll('dialog:modal')", $html);
+        $this->assertStringContainsString('dialog.append(box)', $html);
+        // Rescan 0.19.0: the dialog opened last is on top (not the last one in the page), and every dialog that opens or
+        // closes places the container again (behaviour: packages/ui/test/v0190-toast-modal-order.test.mjs).
+        $this->assertStringContainsString("attributeFilter: ['open']", $html);
+        $this->assertStringContainsString('open.sort((a, b) => opened.indexOf(a) - opened.indexOf(b))', $html);
+
+        $static = $this->render('<x-oc::toast.container popover static />');
+        $this->assertStringNotContainsString('popover=', $static);
     }
 
     public function test_user_derives_initials(): void

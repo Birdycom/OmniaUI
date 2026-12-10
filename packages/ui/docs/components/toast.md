@@ -227,7 +227,7 @@ class ToastButtons extends Component
 
 ### Above an open dialog
 
-The toast container sits on `popover="manual"` in the top layer and is shown again for every new toast, so a toast is never hidden behind an open modal dialog. ToastProvider (React) and OcToastContainer (Vue) do this for you.
+The toast container sits on `popover="manual"` in the top layer and is shown again for every new toast, so a toast is never hidden behind an open modal dialog. A modal dialog makes everything outside it inert, also a popover drawn above it, so while a modal dialog is open the container moves into the modal dialog opened last (also when that one comes earlier in the page) and its buttons stay clickable. Every dialog that opens or closes moves it again, also while a toast is showing; it goes back when no modal dialog is open. ToastProvider (React), OcToastContainer (Vue), `<x-oc::toast-stack>` (Livewire) and `<x-oc::toast.container popover>` (Blade) do this for you.
 
 #### Toast - above a dialog
 
@@ -250,23 +250,48 @@ HTML:
 </dialog>
 <script>
   // Same as ocDemoToast, but the container is a popover in the top layer, re-shown for every toast so it stays above an open dialog.
-  function ocDemoToastTop(variant, title) {
-    let stack = document.getElementById("oc-demo-toasts-top");
-    if (!stack) {
-      stack = Object.assign(document.createElement("div"), { id: "oc-demo-toasts-top", className: "oc-toast-container", popover: "manual" });
-      document.body.append(stack);
-    }
-    const toast = document.createElement("div");
-    toast.className = `oc-toast oc-toast--${variant} oc-toast--auto`;
-    toast.setAttribute("role", variant === "error" ? "alert" : "status");
-    toast.innerHTML = `<span class="oc-toast-icon" aria-hidden="true">${{ success: "✓", info: "i" }[variant] ?? "!"}</span><div class="oc-toast-body"><p class="oc-toast-title"></p></div><button class="oc-toast-close" type="button" aria-label="Dismiss">×</button>`;
-    toast.querySelector(".oc-toast-title").textContent = title;
-    toast.querySelector(".oc-toast-close").addEventListener("click", () => toast.remove());
-    toast.addEventListener("animationend", (e) => { if (e.animationName === "oc-toast-out") { toast.remove(); if (!stack.querySelector(".oc-toast")) stack.hidePopover(); } });
-    stack.append(toast);
-    if (stack.matches(":popover-open")) stack.hidePopover();
-    stack.showPopover();
-  }
+  // A modal dialog makes everything outside it inert (also a popover drawn above it): the container moves into the modal
+  // dialog opened last (not the last one in the page), so the close button works, and back to the body when none is open.
+  // Every dialog that opens or closes places it again, also while a toast is showing; a dialog that leaves the page gives it back.
+  (() => {
+    const opened = [];
+    let stack = null;
+    const place = () => {
+      if (!stack) return;
+      const open = [...document.querySelectorAll("dialog:modal")].sort((a, b) => opened.indexOf(a) - opened.indexOf(b));
+      const dialog = stack.querySelector(".oc-toast") ? open.pop() : null;
+      if (stack.matches(":popover-open")) stack.hidePopover();
+      if (dialog && stack.parentNode !== dialog) dialog.append(stack);
+      else if (!dialog && stack.parentNode !== document.body) document.body.append(stack);
+      if (stack.querySelector(".oc-toast")) stack.showPopover();
+    };
+    new MutationObserver((records) => {
+      let changed = stack !== null && !stack.isConnected;
+      for (const { type, target } of records) {
+        if (type !== "attributes" || target.localName !== "dialog") continue;
+        if (opened.includes(target)) opened.splice(opened.indexOf(target), 1);
+        if (target.open) opened.push(target);
+        changed = true;
+      }
+      for (const dialog of opened.filter((dialog) => !dialog.isConnected)) opened.splice(opened.indexOf(dialog), 1);
+      if (changed) place();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["open"], subtree: true, childList: true });
+    window.ocDemoToastTop = (variant, title) => {
+      if (!stack) {
+        stack = Object.assign(document.createElement("div"), { id: "oc-demo-toasts-top", className: "oc-toast-container", popover: "manual" });
+        document.body.append(stack);
+      }
+      const toast = document.createElement("div");
+      toast.className = `oc-toast oc-toast--${variant} oc-toast--auto`;
+      toast.setAttribute("role", variant === "error" ? "alert" : "status");
+      toast.innerHTML = `<span class="oc-toast-icon" aria-hidden="true">${{ success: "✓", info: "i" }[variant] ?? "!"}</span><div class="oc-toast-body"><p class="oc-toast-title"></p></div><button class="oc-toast-close" type="button" aria-label="Dismiss">×</button>`;
+      toast.querySelector(".oc-toast-title").textContent = title;
+      toast.querySelector(".oc-toast-close").addEventListener("click", () => { toast.remove(); place(); });
+      toast.addEventListener("animationend", (e) => { if (e.animationName === "oc-toast-out") { toast.remove(); place(); } });
+      stack.append(toast);
+      place();
+    };
+  })();
 </script>
 ```
 
@@ -348,7 +373,7 @@ One notification. Emits `dismiss`. role="alert" for errors, role="status" otherw
 
 #### `<OcToastContainer>`
 
-Fixed stack that renders the useToast() queue. Mount once near the app root. Classes: .oc-toast-container(--top/--static). 0.19.0: on popover="manual" in the top layer, above an open modal dialog.
+Fixed stack that renders the useToast() queue. Mount once near the app root. Classes: .oc-toast-container(--top/--static). 0.19.0: on popover="manual" in the top layer, above an open modal dialog, and teleported into the modal dialog opened last (not the last one in the page) so the toasts stay clickable; every dialog that opens or closes moves it again.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -373,23 +398,31 @@ Fixed stack that renders the useToast() queue. Mount once near the app root. Cla
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`popover`](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover) | 114 | 114 | 125 | 17 | 100 | 114 | 125 | 17 | 23.0 | 76 |
-| [`position-area`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-area) | 129 | 129 | 147 | 26 | 115 | 129 | 147 | 26 | 28.0 | 86 |
-| [`dialog`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dialog) | 37 | 79 | 98 | 15.4 | 24 | 37 | 98 | 15.4 | 3.0 | 24 |
-| `button command` | 135 | 135 | 144 | 26.2 | 120 | 135 | 144 | 26.2 | 29.0 | 89 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
-| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | 111 | 111 | 113 | 16.2 | 97 | 111 | 113 | 16.2 | 22.0 | 75 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`popover`](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover) | ✓ 114 | ✓ 114 | ✓ 125 | ✓ 17 | ✓ 100 | ✓ 114 | ✓ 125 | ✓ 17 | ✓ 23.0 | ✓ 76 |
+| [`position-area`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-area) | ✓ 129 | ✓ 129 | ✓ 147 | ✓ 26 | ✓ 115 | ✓ 129 | ✓ 147 | ✓ 26 | ✓ 28.0 | ✓ 86 |
+| [`dialog`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dialog) | ✓ 37 | ✓ 79 | ✓ 98 | ✓ 15.4 | ✓ 24 | ✓ 37 | ✓ 98 | ✓ 15.4 | ✓ 3.0 | ✓ 24 |
+| `button command` | ✓ 135 | ✓ 135 | ✓ 144 | ✓ 26.2 | ✓ 120 | ✓ 135 | ✓ 144 | ✓ 26.2 | ✓ 29.0 | ✓ 89 |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
+| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- position-area, Chrome: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Edge: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Opera: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Chrome Android: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Samsung Internet: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Opera Android: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

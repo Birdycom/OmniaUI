@@ -680,6 +680,14 @@ Transient notifications (success, error, warning, info) with optional CSS auto-d
 <!-- OmniaUI component: toast - Transient notifications (success, error, warning, info) with optional CSS auto-dismiss. Needs @birdycom/omniaui CSS.
      Class API (modifiers are extra classes / attributes on the same element):
        .oc-toast-container: Fixed stack (bottom right). Modifiers: --top, --static (in-flow, for docs).
+         Above a modal dialog (0.19.0): give the fixed container popover="manual" and call showPopover() after each new
+         toast. A modal dialog makes everything outside it inert, also a popover drawn above it: while one is open, move
+         the container into the modal dialog opened LAST (keep the opening order with a MutationObserver on the dialogs'
+         open attribute; the last "dialog:modal" in the page is not always on top) before showPopover(). Place it again
+         whenever a dialog opens or closes, also while a toast is showing, and move it back when no modal dialog is open.
+         Watch childList too: a dialog that leaves the page takes the container along, so keep a reference and put it back.
+         The React, Vue, Livewire and Blade (popover prop) wrappers do this for you; the docs demo "Above an open dialog"
+         shows the script.
        .oc-toast: One notification (role="status"; use role="alert" for errors). Variants: --success, --error, --warning, --info. --auto = CSS auto-dismiss.
        .oc-toast-icon: Status glyph
        .oc-toast-body: Text column

@@ -729,13 +729,19 @@ dialog.oc-drawer[open] .oc-drawer-content {
    Add .oc-select--custom where `appearance: base-select` exists to also style the picker popup (rounded, themed, checkmark).
    =================================================================== */
 @supports (appearance: base-select) {
+  /* .oc-select with the utility .appearance-base-select: .oc-select sets appearance: none and loads after the
+     utilities, so with the same specificity it won; the pair (two classes) keeps base-select and the one-row layout. */
   .oc-select--custom,
+  .oc-select.appearance-base-select,
   .oc-select--custom::picker(select) { appearance: base-select; }
   /* One row like the closed .oc-select: text left, icon right, full width of the field
      (display: block put the icon on a second line and base-select shrank to the text). */
-  .oc-select--custom { display: flex; align-items: center; gap: 0.5rem; inline-size: 100%; field-sizing: fixed; background-image: none; padding-inline-end: 0.75rem; }
-  .oc-select--custom::picker-icon { margin-inline-start: auto; color: var(--oc-muted-foreground); transition: rotate var(--oc-transition-fast); }
-  .oc-select--custom:open::picker-icon { rotate: 180deg; }
+  .oc-select--custom,
+  .oc-select.appearance-base-select { display: flex; align-items: center; gap: 0.5rem; inline-size: 100%; field-sizing: fixed; background-image: none; padding-inline-end: 0.75rem; }
+  .oc-select--custom::picker-icon,
+  .oc-select.appearance-base-select::picker-icon { margin-inline-start: auto; color: var(--oc-muted-foreground); transition: rotate var(--oc-transition-fast); }
+  .oc-select--custom:open::picker-icon,
+  .oc-select.appearance-base-select:open::picker-icon { rotate: 180deg; }
   .oc-select--custom::picker(select) {
     padding: 4px;
     margin-block: 4px;

@@ -312,21 +312,25 @@ Cookie banner on popover="manual" (same markup as snippets/cookie-consent.html).
 
 ## Browser support
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`popover`](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover) | 114 | 114 | 125 | 17 | 100 | 114 | 125 | 17 | 23.0 | 76 |
-| [`@starting-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@starting-style) | 117 | 117 | 129 | 17.5 | 103 | 117 | 129 | 17.5 | 24.0 | 78 |
-| [`transition-behavior`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-behavior) | 117 | 117 | 129 | 17.4 | 103 | 117 | 129 | 17.4 | 24.0 | 78 |
-| [`details`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/details) | 12 | 79 | 49 | 6 | 15 | 18 | 49 | 6 | 1.0 | 14 |
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`popover`](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover) | ✓ 114 | ✓ 114 | ✓ 125 | ✓ 17 | ✓ 100 | ✓ 114 | ✓ 125 | ✓ 17 | ✓ 23.0 | ✓ 76 |
+| [`@starting-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@starting-style) | ✓ 117 | ✓ 117 | ✓ 129 | ✓ 17.5 | ✓ 103 | ✓ 117 | ✓ 129 | ✓ 17.5 | ✓ 24.0 | ✓ 78 |
+| [`transition-behavior`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-behavior) | ✓ 117 | ✓ 117 | ✓ 129 | ✓ 17.4 | ✓ 103 | ✓ 117 | ✓ 129 | ✓ 17.4 | ✓ 24.0 | ✓ 78 |
+| [`details`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/details) | ✓ 12 | ✓ 79 | ✓ 49 | ✓ 6 | ✓ 15 | ✓ 18 | ✓ 49 | ✓ 6 | ✓ 1.0 | ✓ 14 |
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+Notes:
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
+- details, Firefox: Before Firefox 57, there was a bug meaning that <details> elements can't be made open by default using the open attribute if they have a CSS animation active on them.
+- details, Firefox Android: There is a bug meaning that <details> elements can't be made open by default using the open attribute if they have a CSS animation active on them.
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.5 (2026-10-08).
 
 ## Source & Further Reading
 

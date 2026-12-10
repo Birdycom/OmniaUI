@@ -83,3 +83,13 @@ export function sectionOf(route) {
   if (route === "ui/starter-kits.html") return "starter-kits";
   return "home";
 }
+
+/**
+ * The header item marked as the current page (aria-current="page"), or null. The Pro page belongs to the Blocks section
+ * (sidebar), but in the header it is the Pro button that is current, not "Blocks".
+ */
+export function headerCurrent(route) {
+  if (route === PRO_LINK.route) return null;
+  const section = sectionOf(route);
+  return HEADER_LINKS.some((link) => link.id === section) ? section : null;
+}

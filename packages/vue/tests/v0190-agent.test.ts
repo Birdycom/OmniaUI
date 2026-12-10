@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { defineComponent, h } from 'vue'
 import { mount } from '@vue/test-utils'
 import { useAgentBridge } from '../src/composables/useAgentBridge'
+import { OcCopyField, OcPasswordInput } from '../src'
 
 const Demo = defineComponent({
   setup() {
@@ -31,5 +32,44 @@ describe('useAgentBridge 0.19.0', () => {
     expect(JSON.stringify(snap)).not.toContain('hunter2')
     wrapper.unmount()
     expect(window.ocAgent).toBeUndefined()
+  })
+
+  it('OcPasswordInput has autocomplete current-password by default (overridable) and stays secret after show', async () => {
+    const Login = defineComponent({
+      setup() {
+        return { bridge: useAgentBridge() }
+      },
+      render() {
+        return h('form', { 'data-agent': '' }, [h(OcPasswordInput, { 'aria-label': 'Password', modelValue: 'hunter2' })])
+      },
+    })
+    const wrapper = mount(Login, { attachTo: document.body })
+    expect(wrapper.find('input').attributes('autocomplete')).toBe('current-password')
+    await wrapper.find('button').trigger('click')
+    expect(wrapper.find('input').attributes('type')).toBe('text')
+    const snap = wrapper.vm.bridge!.snapshot()
+    expect(snap.elements.find((e) => e.name === 'Password')?.secret).toBe(true)
+    expect(JSON.stringify(snap)).not.toContain('hunter2')
+    wrapper.unmount()
+    const custom = mount(OcPasswordInput, { attrs: { autocomplete: 'new-password' } })
+    expect(custom.find('input').attributes('autocomplete')).toBe('new-password')
+  })
+
+  it('a masked OcCopyField stays secret after Show value', async () => {
+    const Keys = defineComponent({
+      setup() {
+        return { bridge: useAgentBridge() }
+      },
+      render() {
+        return h('div', { 'data-agent': '' }, [h(OcCopyField, { label: 'API key', value: 'sk_live_company1', masked: true })])
+      },
+    })
+    const wrapper = mount(Keys, { attachTo: document.body })
+    await wrapper.find('.oc-copy-field-toggle').trigger('click')
+    expect(wrapper.find('input.oc-copy-field-value').attributes('type')).toBe('text')
+    const snap = wrapper.vm.bridge!.snapshot()
+    expect(snap.elements.find((e) => e.name === 'API key')?.secret).toBe(true)
+    expect(JSON.stringify(snap) + wrapper.vm.bridge!.snapshot({ format: 'text' })).not.toContain('sk_live')
+    wrapper.unmount()
   })
 })

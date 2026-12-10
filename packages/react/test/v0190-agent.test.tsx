@@ -3,7 +3,9 @@
 
 import { render, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { fireEvent, screen } from "@testing-library/react";
 import { useAgentBridge } from "../src/agentBridge";
+import { CopyField, PasswordInput } from "../src";
 import type { AgentBridge, AgentBridgeOptions } from "../src/agentBridge";
 
 let seen: AgentBridge | null = null;
@@ -40,5 +42,45 @@ describe("useAgentBridge 0.19.0", () => {
     expect(window.ocAgent).toBe(seen);
     unmount();
     expect(window.ocAgent).toBeUndefined();
+  });
+
+  it("a shown PasswordInput stays secret, also with autoComplete=\"off\"", async () => {
+    seen = null;
+    function Login() {
+      seen = useAgentBridge();
+      return (
+        <form data-agent>
+          <PasswordInput aria-label="Password" autoComplete="off" defaultValue="hunter2" />
+        </form>
+      );
+    }
+    const { unmount } = render(<Login />);
+    await waitFor(() => expect(seen).not.toBeNull());
+    fireEvent.click(screen.getByRole("button", { name: "Toggle password visibility" }));
+    expect((screen.getByLabelText("Password") as HTMLInputElement).type).toBe("text");
+    const snap = seen!.snapshot();
+    expect(snap.elements.find((e) => e.name === "Password")?.secret).toBe(true);
+    expect(JSON.stringify(snap)).not.toContain("hunter2");
+    unmount();
+  });
+
+  it("a masked CopyField stays secret after 'Show value'", async () => {
+    seen = null;
+    function Keys() {
+      seen = useAgentBridge();
+      return (
+        <div data-agent>
+          <CopyField label="API key" value="sk_live_company1" masked />
+        </div>
+      );
+    }
+    const { unmount } = render(<Keys />);
+    await waitFor(() => expect(seen).not.toBeNull());
+    fireEvent.click(screen.getByRole("button", { name: "Show value" }));
+    expect((document.querySelector(".oc-copy-field-value") as HTMLInputElement).type).toBe("text");
+    const snap = seen!.snapshot();
+    expect(snap.elements.find((e) => e.name === "API key")?.secret).toBe(true);
+    expect(JSON.stringify(snap) + seen!.snapshot({ format: "text" })).not.toContain("sk_live");
+    unmount();
   });
 });
