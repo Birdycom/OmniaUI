@@ -435,6 +435,12 @@ Nested tree list on details / summary. Renders itself recursively for child list
 | `ellipsis` | `false` |
 | `nested` | `false` |
 
+#### `<x-oc::tree.actions>`
+
+| Prop | Default |
+| --- | --- |
+| `actions` | `[]` |
+
 ## Browser support
 
 Everything here is widely supported; `:has()` is only used for the selected state of a leaf link.

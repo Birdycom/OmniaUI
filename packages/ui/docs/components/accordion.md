@@ -762,6 +762,17 @@ One accordion section (details/summary). v-model:open; default slot = content, `
 | --- | --- |
 | `flush` | `false` |
 
+#### `<x-oc::accordion.item>`
+
+| Prop | Default |
+| --- | --- |
+| `title` | — |
+| `name` | `'oc-accordion'` |
+| `open` | `false` |
+| `expanded` | `null` |
+| `disabled` | `false` |
+| `triggerAttributes` | `[]` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

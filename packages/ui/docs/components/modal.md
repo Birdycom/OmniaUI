@@ -1052,6 +1052,54 @@ Modal on a native <dialog> opened with showModal(). v-model:open controls it; Es
 | `id` | `'oc-dialog'` |
 | `model` | `null` |
 
+#### `<x-oc::dialog.body>`
+
+#### `<x-oc::dialog.close>`
+
+| Prop | Default |
+| --- | --- |
+| `variant` | `'outline'` |
+| `size` | `null` |
+| `id` | `'oc-dialog'` |
+
+#### `<x-oc::dialog.content>`
+
+| Prop | Default |
+| --- | --- |
+| `size` | `null` |
+| `closedby` | `'any'` |
+| `closeButton` | `true` |
+| `close` | `'Close'` |
+| `closeRound` | `false` |
+| `scroll` | `false` |
+| `id` | `'oc-dialog'` |
+| `model` | `null` |
+
+#### `<x-oc::dialog.description>`
+
+| Prop | Default |
+| --- | --- |
+| `id` | `'oc-dialog'` |
+
+#### `<x-oc::dialog.footer>`
+
+#### `<x-oc::dialog.header>`
+
+#### `<x-oc::dialog.title>`
+
+| Prop | Default |
+| --- | --- |
+| `id` | `'oc-dialog'` |
+
+#### `<x-oc::dialog.trigger>`
+
+| Prop | Default |
+| --- | --- |
+| `variant` | `'default'` |
+| `size` | `null` |
+| `id` | `'oc-dialog'` |
+| `model` | `null` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

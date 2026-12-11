@@ -985,6 +985,41 @@ Tab of the compound OcTabs (0.17.0): button.oc-tab-trigger[role=tab] that select
 | `model` | `null` |
 | `module` | `null` |
 
+#### `<x-oc::tabs.content>`
+
+| Prop | Default |
+| --- | --- |
+| `value` | `''` |
+| `name` | `'oc-tabs'` |
+| `active` | `null` |
+
+#### `<x-oc::tabs.list>`
+
+| Prop | Default |
+| --- | --- |
+| `counts` | `false` |
+| `variant` | `null` |
+| `label` | `null` |
+
+#### `<x-oc::tabs.panel>`
+
+| Prop | Default |
+| --- | --- |
+| `active` | `false` |
+
+#### `<x-oc::tabs.trigger>`
+
+| Prop | Default |
+| --- | --- |
+| `value` | `''` |
+| `icon` | `null` |
+| `count` | `null` |
+| `tone` | `null` |
+| `disabled` | `false` |
+| `name` | `'oc-tabs'` |
+| `active` | `null` |
+| `model` | `null` |
+
 ### Events
 
 DOM events (CustomEvent) the component fires; listen with `addEventListener`.

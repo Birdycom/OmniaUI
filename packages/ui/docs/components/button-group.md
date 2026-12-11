@@ -315,6 +315,8 @@ Static text cell inside OcButtonGroup (a count, a unit). Class: .oc-btn-group-te
 | `vertical` | `false` |
 | `label` | `null` |
 
+#### `<x-oc::button-group.text>`
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

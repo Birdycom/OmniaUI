@@ -369,6 +369,14 @@ Divider between items in an OcItemGroup. Class: .oc-item-separator
 | `title` | `null` |
 | `description` | `null` |
 
+#### `<x-oc::item.group>`
+
+| Prop | Default |
+| --- | --- |
+| `outline` | `false` |
+
+#### `<x-oc::item.separator>`
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

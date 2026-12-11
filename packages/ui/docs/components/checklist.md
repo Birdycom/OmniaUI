@@ -349,6 +349,14 @@ Rule / step list with met and unmet states. Classes: .oc-checklist(--card), .oc-
 | `label` | `null` |
 | `variant` | `'default'` |
 
+#### `<x-oc::checklist.item>`
+
+| Prop | Default |
+| --- | --- |
+| `done` | `false` |
+| `title` | `null` |
+| `hint` | `null` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

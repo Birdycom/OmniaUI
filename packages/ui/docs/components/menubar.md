@@ -305,6 +305,12 @@ Horizontal menu bar built from popover dropdown menus (same markup as packages/u
 | `label` | `null` |
 | `id` | `null` |
 
+#### `<x-oc::menubar.entries>`
+
+| Prop | Default |
+| --- | --- |
+| `items` | `[]` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

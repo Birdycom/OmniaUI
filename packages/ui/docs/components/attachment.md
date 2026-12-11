@@ -445,6 +445,35 @@ Square thumbnail of a pasted screenshot (snippets/attachment.html). removeLabel 
 | `removable` | `false` |
 | `removeLabel` | `null` |
 
+#### `<x-oc::attachment.image>`
+
+| Prop | Default |
+| --- | --- |
+| `href` | `null` |
+| `src` | `null` |
+| `alt` | `''` |
+| `art` | `null` |
+| `caption` | `null` |
+
+#### `<x-oc::attachment.list>`
+
+| Prop | Default |
+| --- | --- |
+| `items` | `[]` |
+| `stack` | `false` |
+| `as` | `'ul'` |
+| `label` | `'Files in this message'` |
+
+#### `<x-oc::attachment.thumb>`
+
+| Prop | Default |
+| --- | --- |
+| `src` | `null` |
+| `alt` | `''` |
+| `art` | `null` |
+| `removeLabel` | `null` |
+| `as` | `'div'` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

@@ -331,6 +331,8 @@ Overlapping avatars. Put <OcAvatar> elements in the default slot.
 | `src` | `null` |
 | `alt` | `''` |
 
+#### `<x-oc::avatar.group>`
+
 ### Events
 
 DOM events (CustomEvent) the component fires; listen with `addEventListener`.

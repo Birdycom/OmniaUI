@@ -679,6 +679,22 @@ Data table: sortable header (v-model:sort), row selection (v-model:selected), ro
 | `sticky` | `false` |
 | `layout` | `null` |
 
+#### `<x-oc::table.empty>`
+
+| Prop | Default |
+| --- | --- |
+| `colspan` | `1` |
+| `title` | `'Nothing here yet'` |
+| `text` | `null` |
+
+#### `<x-oc::table.sort>`
+
+| Prop | Default |
+| --- | --- |
+| `href` | `'#'` |
+| `direction` | `null` |
+| `numeric` | `false` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

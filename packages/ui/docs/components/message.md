@@ -364,6 +364,20 @@ Column of messages and dividers (snippets/message.html). items: (MessageData | {
 | `label` | `null` |
 | `id` | `null` |
 
+#### `<x-oc::message.divider>`
+
+| Prop | Default |
+| --- | --- |
+| `system` | `false` |
+
+#### `<x-oc::message.list>`
+
+| Prop | Default |
+| --- | --- |
+| `items` | `[]` |
+| `log` | `true` |
+| `label` | `'Conversation'` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

@@ -791,6 +791,41 @@ Compound breadcrumb (0.17.1): an explicit separator (.oc-breadcrumb-separator), 
 | `itemsAfter` | `2` |
 | `ellipsisLabel` | `null` |
 
+#### `<x-oc::breadcrumb.ellipsis>`
+
+| Prop | Default |
+| --- | --- |
+| `items` | `null` |
+| `label` | `null` |
+| `id` | `null` |
+
+#### `<x-oc::breadcrumb.item>`
+
+| Prop | Default |
+| --- | --- |
+| `as` | `'li'` |
+
+#### `<x-oc::breadcrumb.link>`
+
+| Prop | Default |
+| --- | --- |
+| `href` | `null` |
+| `icon` | `null` |
+
+#### `<x-oc::breadcrumb.list>`
+
+#### `<x-oc::breadcrumb.page>`
+
+| Prop | Default |
+| --- | --- |
+| `icon` | `null` |
+
+#### `<x-oc::breadcrumb.separator>`
+
+| Prop | Default |
+| --- | --- |
+| `as` | `'li'` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

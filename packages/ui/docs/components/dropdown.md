@@ -1044,6 +1044,53 @@ Divider inside a dropdown menu.
 | `side` | `null` |
 | `align` | `null` |
 
+#### `<x-oc::dropdown.item>`
+
+| Prop | Default |
+| --- | --- |
+| `href` | `null` |
+| `icon` | `null` |
+| `tone` | `null` |
+| `description` | `null` |
+| `hint` | `null` |
+| `checked` | `null` |
+| `radio` | `false` |
+| `destructive` | `false` |
+| `disabled` | `false` |
+
+#### `<x-oc::dropdown.label>`
+
+#### `<x-oc::dropdown.radio-group>`
+
+| Prop | Default |
+| --- | --- |
+| `value` | `null` |
+| `items` | `[]` |
+| `model` | `null` |
+
+#### `<x-oc::dropdown.radio-item>`
+
+| Prop | Default |
+| --- | --- |
+| `value` | `null` |
+| `checked` | `false` |
+| `href` | `null` |
+| `icon` | `null` |
+| `tone` | `null` |
+| `description` | `null` |
+| `hint` | `null` |
+| `destructive` | `false` |
+| `disabled` | `false` |
+
+#### `<x-oc::dropdown.separator>`
+
+#### `<x-oc::dropdown.sub>`
+
+| Prop | Default |
+| --- | --- |
+| `label` | `''` |
+| `icon` | `null` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

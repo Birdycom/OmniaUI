@@ -396,6 +396,14 @@ Fixed stack that renders the useToast() queue. Mount once near the app root. Cla
 | `actionHref` | `null` |
 | `actionAttributes` | `[]` |
 
+#### `<x-oc::toast.container>`
+
+| Prop | Default |
+| --- | --- |
+| `top` | `false` |
+| `static` | `false` |
+| `popover` | `false` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

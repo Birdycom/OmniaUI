@@ -375,11 +375,18 @@ export async function buildComponentApi(root) {
       const file = path.join(vueDir, X + ".vue");
       vue.push(fs.existsSync(file) ? { component: X, ...vueApi(fs.readFileSync(file, "utf8")) } : { component: X, description: "", props: [], emits: [], models: [], slots: [] });
     }
-    // Blade: the first name with a view; no name -> null.
+    // Blade: the first name with a view; no name -> null. The views in its folder (<x-oc::toast.container>,
+    // <x-oc::dialog.header>, ...) follow as parts, each with its own props.
     let blade = null;
     for (const B of entry.blade || []) {
       const file = [path.join(bladeDir, B + ".blade.php"), path.join(bladeDir, B, "index.blade.php")].find((p) => fs.existsSync(p));
       blade = { tag: "x-oc::" + B, props: file ? bladeProps(fs.readFileSync(file, "utf8")) : [] };
+      const sub = path.join(bladeDir, B);
+      const parts = fs.existsSync(sub) && fs.statSync(sub).isDirectory()
+        ? fs.readdirSync(sub).filter((f) => f.endsWith(".blade.php") && f !== "index.blade.php").sort()
+            .map((f) => ({ tag: "x-oc::" + B + "." + f.slice(0, -".blade.php".length), props: bladeProps(fs.readFileSync(path.join(sub, f), "utf8")) }))
+        : [];
+      if (parts.length) blade.parts = parts;
       break;
     }
     // Events: module === name, module in aliases, or the name starts with "oc-<name>-" and no longer component fits.

@@ -443,6 +443,14 @@ Connected toggles. v-model = array of pressed values (type "multiple", checkbox 
 | `button` | `false` |
 | `pressed` | `false` |
 
+#### `<x-oc::toggle.group>`
+
+| Prop | Default |
+| --- | --- |
+| `label` | `null` |
+| `single` | `false` |
+| `spaced` | `false` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

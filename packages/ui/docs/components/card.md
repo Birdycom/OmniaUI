@@ -1223,6 +1223,20 @@ A small link in the primary color for a card footer ("Manage members"). Class: .
 | `bare` | `false` |
 | `text` | `null` |
 
+#### `<x-oc::card.grid>`
+
+| Prop | Default |
+| --- | --- |
+| `min` | `null` |
+| `gap` | `null` |
+| `bands` | `false` |
+| `wide` | `false` |
+| `fit` | `false` |
+| `subgrid` | `false` |
+| `tracks` | `null` |
+
+#### `<x-oc::card.link>`
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

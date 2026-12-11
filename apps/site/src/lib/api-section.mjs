@@ -93,6 +93,11 @@ export function apiSection(name, repo) {
     content += `<p class="oc-section-content__desc"><code>&lt;${esc(blade.tag)}&gt;</code></p>`;
     if (blade.props && blade.props.length)
       content += table(["Prop", "Default"], blade.props.map((p) => `<tr>${nameCell(p.name, false)}${defaultCell(p.default)}</tr>`));
+    for (const part of blade.parts ?? []) {
+      content += `<h4 class="oc-section-content__title"><code>&lt;${esc(part.tag)}&gt;</code></h4>`;
+      if (part.props && part.props.length)
+        content += table(["Prop", "Default"], part.props.map((p) => `<tr>${nameCell(p.name, false)}${defaultCell(p.default)}</tr>`));
+    }
   }
   if (events.length) {
     content += `<h3 class="oc-section-content__title" id="api-events">Events</h3>`;

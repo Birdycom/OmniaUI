@@ -990,6 +990,8 @@ Wrapper that gives a sheet with a cut edge (torn, zigzag, holes) a shadow that f
 | `stack` | `false` |
 | `theme` | `false` |
 
+#### `<x-oc::paper.lift>`
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

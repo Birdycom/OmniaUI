@@ -226,6 +226,13 @@ PDF, video or image cards with a full-screen view (same markup as snippets/doc-v
 | `openText` | `'Click for full screen'` |
 | `downloadText` | `'Download'` |
 
+#### `<x-oc::doc-viewer.media>`
+
+| Prop | Default |
+| --- | --- |
+| `doc` | `[]` |
+| `alt` | `''` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

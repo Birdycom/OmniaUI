@@ -614,6 +614,28 @@ Trigger of the compound OcPopover (0.17.0): an outline OcButton with popovertarg
 | `variant` | `'outline'` |
 | `model` | `null` |
 
+#### `<x-oc::popover.content>`
+
+| Prop | Default |
+| --- | --- |
+| `side` | `'bottom'` |
+| `align` | `'start'` |
+| `offset` | `null` |
+| `size` | `null` |
+| `title` | `null` |
+| `text` | `null` |
+| `id` | `'oc-popover'` |
+| `model` | `null` |
+| `matchTriggerWidth` | `false` |
+
+#### `<x-oc::popover.trigger>`
+
+| Prop | Default |
+| --- | --- |
+| `variant` | `'outline'` |
+| `size` | `null` |
+| `id` | `'oc-popover'` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

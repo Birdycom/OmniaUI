@@ -776,6 +776,22 @@ Command palette / searchable list. Filtering, aria-selected and keyboard navigat
 | `empty` | `'No results found.'` |
 | `label` | `null` |
 
+#### `<x-oc::command.group>`
+
+| Prop | Default |
+| --- | --- |
+| `label` | `null` |
+| `separator` | `false` |
+
+#### `<x-oc::command.item>`
+
+| Prop | Default |
+| --- | --- |
+| `shortcut` | `null` |
+| `selected` | `false` |
+| `disabled` | `false` |
+| `value` | `null` |
+
 ## Browser support
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |

@@ -450,6 +450,22 @@ Row actions cell. Two modes: - no `menuLabel`: the default slot holds icon actio
 | `sticky` | `false` |
 | `layout` | `null` |
 
+#### `<x-oc::table.empty>`
+
+| Prop | Default |
+| --- | --- |
+| `colspan` | `1` |
+| `title` | `'Nothing here yet'` |
+| `text` | `null` |
+
+#### `<x-oc::table.sort>`
+
+| Prop | Default |
+| --- | --- |
+| `href` | `'#'` |
+| `direction` | `null` |
+| `numeric` | `false` |
+
 ## Browser support
 
 The menu needs the popover attribute. Anchor positioning places it next to the trigger; without it the menu still opens.

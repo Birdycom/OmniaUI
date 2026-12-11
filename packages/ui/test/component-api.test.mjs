@@ -113,6 +113,12 @@ test("buildComponentApi on the repo: every free component, React/Vue/Blade, even
   assert.ok(byName(acc.vue[0].props, "multiple"));
   assert.ok(byName(acc.blade.props, "flush") || acc.blade.props.length >= 0);
   assert.equal(acc.blade.tag, "x-oc::accordion");
+  // Blade parts: the views in the folder of the component, each with its own props (toast.container has popover).
+  assert.deepEqual(acc.blade.parts.map((p) => p.tag), ["x-oc::accordion.item"]);
+  const container = files.get("toast").blade.parts.find((p) => p.tag === "x-oc::toast.container");
+  assert.deepEqual(container.props.map((p) => p.name), ["top", "static", "popover"]);
+  assert.equal(byName(container.props, "popover").default, "false");
+  assert.equal("parts" in files.get("badge").blade, false, "no folder -> no parts");
   assert.ok(files.get("tabs").events.some((e) => e.name === "oc-tabs-change"));
   const entry = index.components.find((c) => c.name === "accordion");
   assert.deepEqual(entry, { name: "accordion", description: acc.description, file: "api/accordion.json", react: ["Accordion"], vue: ["OcAccordion", "OcAccordionItem"], blade: "x-oc::accordion", events: [] });

@@ -67,3 +67,11 @@ test("the site adds the section on component pages (transform.mjs)", () => {
   assert.match(src, /proApiSection\(/);
   assert.match(src, /apiSection\(/);
 });
+
+test("Blade parts: the views in the component folder get their own heading and props (toast.container popover)", () => {
+  const html = apiSection("toast", root);
+  assert.match(html, /<h4 class="oc-section-content__title"><code>&lt;x-oc::toast\.container&gt;<\/code><\/h4>/);
+  const part = html.slice(html.indexOf("x-oc::toast.container"));
+  assert.match(part, /<code>popover<\/code>/, "the popover prop of the container is listed");
+  assert.ok(!/x-oc::badge\./.test(apiSection("badge", root)), "no folder, no parts");
+});

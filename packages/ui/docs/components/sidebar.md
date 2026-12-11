@@ -1456,6 +1456,72 @@ Opens or collapses the sidebar of the OcSidebarProvider (0.17.0). label: accessi
 | `variant` | `'app'` |
 | `title` | `null` |
 
+#### `<x-oc::sidebar.group>`
+
+| Prop | Default |
+| --- | --- |
+| `label` | `null` |
+| `separator` | `false` |
+
+#### `<x-oc::sidebar.inset>`
+
+| Prop | Default |
+| --- | --- |
+| `as` | `'main'` |
+
+#### `<x-oc::sidebar.item>`
+
+| Prop | Default |
+| --- | --- |
+| `href` | `'#'` |
+| `current` | `false` |
+| `disabled` | `false` |
+| `badge` | `null` |
+| `tooltip` | `null` |
+| `active` | `false` |
+
+#### `<x-oc::sidebar.menu-action>`
+
+| Prop | Default |
+| --- | --- |
+| `label` | — |
+| `icon` | `'mdi:dots-vertical'` |
+| `showOnHover` | `false` |
+
+#### `<x-oc::sidebar.meta>`
+
+| Prop | Default |
+| --- | --- |
+| `brand` | `null` |
+| `version` | `null` |
+| `copyright` | `null` |
+| `wrap` | `false` |
+| `collapsed` | `false` |
+
+#### `<x-oc::sidebar.provider>`
+
+| Prop | Default |
+| --- | --- |
+| `collapsed` | `false` |
+| `persist` | `null` |
+| `storage` | `'local'` |
+| `mobileBreakpoint` | `768` |
+| `shortcut` | `'b'` |
+
+#### `<x-oc::sidebar.rail>`
+
+| Prop | Default |
+| --- | --- |
+| `label` | `'Toggle sidebar'` |
+
+#### `<x-oc::sidebar.trigger>`
+
+| Prop | Default |
+| --- | --- |
+| `label` | `'Toggle sidebar'` |
+| `icon` | `'mdi:menu'` |
+| `expanded` | `true` |
+
 ### Events
 
 DOM events (CustomEvent) the component fires; listen with `addEventListener`.
