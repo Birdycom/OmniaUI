@@ -903,7 +903,7 @@ A lighter layer inside a glass sheet. Classes: .oc-glass-panel(--strong)
 
 ### Blade
 
-`<x-oc::glass>`
+#### `<x-oc::glass>`
 
 | Prop | Default |
 | --- | --- |

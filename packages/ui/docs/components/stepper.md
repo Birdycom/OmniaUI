@@ -270,7 +270,7 @@ Wizard step navigation. v-model = index of the active step (0-based); earlier st
 
 ### Blade
 
-`<x-oc::stepper>`
+#### `<x-oc::stepper>`
 
 | Prop | Default |
 | --- | --- |

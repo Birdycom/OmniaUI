@@ -424,7 +424,7 @@ Nested tree list on details / summary. Renders itself recursively for child list
 
 ### Blade
 
-`<x-oc::tree>`
+#### `<x-oc::tree>`
 
 | Prop | Default |
 | --- | --- |

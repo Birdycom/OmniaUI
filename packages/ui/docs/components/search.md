@@ -161,7 +161,7 @@ Search field (same markup as packages/ui/snippets/search.html). v-model: the que
 
 ### Blade
 
-`<x-oc::search>`
+#### `<x-oc::search>`
 
 | Prop | Default |
 | --- | --- |

@@ -259,7 +259,7 @@ Also accepts the attributes of `HTMLAttributes<HTMLElement>`.
 
 ### Blade
 
-`<x-oc::media-thumb>`
+#### `<x-oc::media-thumb>`
 
 | Prop | Default |
 | --- | --- |

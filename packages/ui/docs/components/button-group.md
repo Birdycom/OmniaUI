@@ -308,7 +308,7 @@ Static text cell inside OcButtonGroup (a count, a unit). Class: .oc-btn-group-te
 
 ### Blade
 
-`<x-oc::button-group>`
+#### `<x-oc::button-group>`
 
 | Prop | Default |
 | --- | --- |

@@ -397,7 +397,7 @@ Wrapping row of rounded chips (tech stack, brands). Props: items, neutral, size 
 
 ### Blade
 
-`<x-oc::feature-card>`
+#### `<x-oc::feature-card>`
 
 | Prop | Default |
 | --- | --- |

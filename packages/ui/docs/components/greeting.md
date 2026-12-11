@@ -282,7 +282,7 @@ Dashboard greeting. The time of day comes from `date` (default now): morning 05-
 
 ### Blade
 
-`<x-oc::greeting>`
+#### `<x-oc::greeting>`
 
 | Prop | Default |
 | --- | --- |

@@ -491,7 +491,7 @@ Fake browser chrome (same markup as snippets/browser-frame.html). Props: url (ad
 
 ### Blade
 
-`<x-oc::browser-frame>`
+#### `<x-oc::browser-frame>`
 
 | Prop | Default |
 | --- | --- |

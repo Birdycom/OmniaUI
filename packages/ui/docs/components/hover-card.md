@@ -194,7 +194,7 @@ Preview on hover/focus (interestfor + popover, CSS hover fallback). The trigger 
 
 ### Blade
 
-`<x-oc::hover-card>`
+#### `<x-oc::hover-card>`
 
 | Prop | Default |
 | --- | --- |

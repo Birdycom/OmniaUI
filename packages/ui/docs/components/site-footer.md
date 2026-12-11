@@ -314,7 +314,7 @@ Slim footer bar (snippets/site-footer.html). Props: links ({ href, label }[]), l
 
 ### Blade
 
-`<x-oc::footerbar>`
+#### `<x-oc::footerbar>`
 
 | Prop | Default |
 | --- | --- |

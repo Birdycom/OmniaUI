@@ -302,7 +302,7 @@ Rounded filter chips. `multiple`: checkboxes, v-model = string[]. Otherwise radi
 
 ### Blade
 
-`<x-oc::chip-filter>`
+#### `<x-oc::chip-filter>`
 
 | Prop | Default |
 | --- | --- |

@@ -292,7 +292,7 @@ Cookie banner on popover="manual" (same markup as snippets/cookie-consent.html).
 
 ### Blade
 
-`<x-oc::cookie-consent>`
+#### `<x-oc::cookie-consent>`
 
 | Prop | Default |
 | --- | --- |

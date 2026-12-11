@@ -524,7 +524,7 @@ Read-only monospace value with a copy button. Copies via navigator.clipboard and
 
 ### Blade
 
-`<x-oc::copy-field>`
+#### `<x-oc::copy-field>`
 
 | Prop | Default |
 | --- | --- |

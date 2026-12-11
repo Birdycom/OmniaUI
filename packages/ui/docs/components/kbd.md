@@ -224,7 +224,7 @@ Shortcut: `keys` ["Ctrl", "K"] renders one key per entry, with a "+" separator w
 
 ### Blade
 
-`<x-oc::kbd>`
+#### `<x-oc::kbd>`
 
 | Prop | Default |
 | --- | --- |

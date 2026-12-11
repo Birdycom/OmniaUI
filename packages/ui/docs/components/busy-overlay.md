@@ -235,7 +235,7 @@ Modal "please wait" overlay (same markup as snippets/busy-overlay.html). v-model
 
 ### Blade
 
-`<x-oc::busy-overlay>`
+#### `<x-oc::busy-overlay>`
 
 | Prop | Default |
 | --- | --- |
@@ -250,8 +250,18 @@ Modal "please wait" overlay (same markup as snippets/busy-overlay.html). v-model
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`dialog`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dialog) | ✓ 37 | ✓ 79 | ✓ 98 | ✓ 15.4 | ✓ 24 | ✓ 37 | ✓ 98 | ✓ 15.4 | ✓ 3.0 | ✓ 24 |
-| `dialog closedby` | ✓ 134 | ✓ 134 | ✓ 141 | ◷ Preview | ✓ 119 | ✓ 134 | ✓ 141 | ✕ | ✓ 29.0 | ✓ 88 |
+| `dialog closedby` | ✓ 134 | ✓ 134 | ✓ 141 | ✓ 27.3 | ✓ 119 | ✓ 134 | ✓ 141 | ✓ 27.3 | ✓ 29.0 | ✓ 88 |
 | [`::backdrop`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::backdrop) | ✓ 37 (earlier ◐ -webkit- 32) | ✓ 79 | ✓ 47 | ✓ 15.4 | ✓ 24 (earlier ◐ -webkit- 19) | ✓ 37 (earlier ◐ -webkit- 32) | ✓ 47 | ✓ 15.4 | ✓ 3.0 (earlier ◐ -webkit- 2.0) | ✓ 24 (earlier ◐ -webkit- 19) |
+
+Notes:
+
+- dialog closedby, Chrome: Before Chrome 154, touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 425579196.
+- dialog closedby, Edge: Before Edge 154, touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 425579196.
+- dialog closedby, Firefox: Touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 2022750.
+- dialog closedby, Opera: Before Opera 138, touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 425579196.
+- dialog closedby, Chrome Android: Before Chrome Android 154, touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 425579196.
+- dialog closedby, Firefox Android: Touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 2022750.
+- dialog closedby, Opera Android: Before Opera Android 103, touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 425579196.
 
 - ✓ Supported
 - ◐ Partial support

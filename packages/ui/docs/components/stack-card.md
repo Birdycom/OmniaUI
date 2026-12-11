@@ -277,7 +277,7 @@ Stacked deck card for playlists / courses (same markup as snippets/stack-card.ht
 
 ### Blade
 
-`<x-oc::stack-card>`
+#### `<x-oc::stack-card>`
 
 | Prop | Default |
 | --- | --- |

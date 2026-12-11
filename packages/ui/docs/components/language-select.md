@@ -837,7 +837,7 @@ Compact language / currency switcher. v-model = selected value. Slot `icon` repl
 
 ### Blade
 
-`<x-oc::language-menu>`
+#### `<x-oc::language-menu>`
 
 | Prop | Default |
 | --- | --- |

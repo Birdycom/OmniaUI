@@ -521,7 +521,7 @@ Stat list (0.18.0): a score or cost breakdown, label / value rows in tabular num
 
 ### Blade
 
-`<x-oc::definition-list>`
+#### `<x-oc::definition-list>`
 
 | Prop | Default |
 | --- | --- |

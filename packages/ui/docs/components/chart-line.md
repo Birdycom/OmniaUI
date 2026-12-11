@@ -760,7 +760,7 @@ Line / area chart in inline SVG (same markup as snippets/chart-line.html); toolt
 
 ### Blade
 
-`<x-oc::chart-line>`
+#### `<x-oc::chart-line>`
 
 | Prop | Default |
 | --- | --- |

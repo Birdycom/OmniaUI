@@ -452,7 +452,7 @@ Large clickable card with icon, title and description. Renders <a> with `href`, 
 
 ### Blade
 
-`<x-oc::launcher-card>`
+#### `<x-oc::launcher-card>`
 
 | Prop | Default |
 | --- | --- |

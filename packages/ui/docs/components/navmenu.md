@@ -288,7 +288,7 @@ The <ul class="oc-navmenu"> of the navigation menu, without the surrounding <nav
 
 ### Blade
 
-`<x-oc::navmenu>`
+#### `<x-oc::navmenu>`
 
 | Prop | Default |
 | --- | --- |

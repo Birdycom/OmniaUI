@@ -236,7 +236,7 @@ Pagination. v-model = current page (1-based), `pages` = page count. Links point 
 
 ### Blade
 
-`<x-oc::pagination>`
+#### `<x-oc::pagination>`
 
 | Prop | Default |
 | --- | --- |

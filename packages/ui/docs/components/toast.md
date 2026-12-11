@@ -382,7 +382,7 @@ Fixed stack that renders the useToast() queue. Mount once near the app root. Cla
 
 ### Blade
 
-`<x-oc::toast>`
+#### `<x-oc::toast>`
 
 | Prop | Default |
 | --- | --- |

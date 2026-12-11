@@ -231,7 +231,7 @@ Thin page-top loading bar. `active` shows it; when `active` turns false the bar 
 
 ### Blade
 
-`<x-oc::top-progress>`
+#### `<x-oc::top-progress>`
 
 | Prop | Default |
 | --- | --- |

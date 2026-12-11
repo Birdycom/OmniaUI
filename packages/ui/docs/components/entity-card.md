@@ -313,7 +313,7 @@ Framed media cell + detail column (same markup as snippets/entity-card.html). Pr
 
 ### Blade
 
-`<x-oc::entity-card>`
+#### `<x-oc::entity-card>`
 
 | Prop | Default |
 | --- | --- |

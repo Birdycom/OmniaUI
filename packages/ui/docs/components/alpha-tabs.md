@@ -351,7 +351,7 @@ All + A-Z letter filter. v-model = current letter ("all" by default). With `href
 
 ### Blade
 
-`<x-oc::alpha-tabs>`
+#### `<x-oc::alpha-tabs>`
 
 | Prop | Default |
 | --- | --- |
@@ -372,13 +372,12 @@ Scroll snapping and the thin scrollbar are enhancements; the bar scrolls in ever
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`scroll-snap-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-type) | ✓ 69 | ✓ 79 | ✓ 99 | ✓ 11 (earlier ◐ -webkit- 9) | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 11 (earlier ◐ -webkit- 9) | ✓ 10.0 | ✓ 48 |
 | [`scrollbar-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scrollbar-width) | ✓ 121 | ✓ 121 | ✓ 64 | ✓ 18.2 | ✓ 107 | ✓ 121 | ✓ 64 | ✓ 18.2 | ✓ 25.0 | ✓ 81 |
-| [`overscroll-behavior-x`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior-x) | ✓ 144 | ✓ 18 | ✓ 150 | ◐ 16 | ✓ 128 | ✓ 144 | ✓ 150 | ◐ 16 | ◐ 8.0 | ✓ 95 |
+| [`overscroll-behavior-x`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior-x) | ✓ 144 | ✓ 18 | ✓ 150 | ◐ 16 | ✓ 128 | ✓ 144 | ✓ 150 | ◐ 16 | ✓ 31.0 | ✓ 95 |
 
 Notes:
 
 - overscroll-behavior-x, Safari: partial implementation; The property has no effect on scroll containers that have no scrollable overflow.
 - overscroll-behavior-x, Safari iOS: partial implementation; The property has no effect on scroll containers that have no scrollable overflow.
-- overscroll-behavior-x, Samsung Internet: partial implementation; The property has no effect on scroll containers that have no scrollable overflow.
 
 - ✓ Supported
 - ◐ Partial support

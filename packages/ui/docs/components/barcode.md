@@ -596,7 +596,7 @@ EAN-13, EAN-8, UPC-A or Code 128 as SVG; shows the reason when the value cannot 
 
 ### Blade
 
-`<x-oc::barcode>`
+#### `<x-oc::barcode>`
 
 | Prop | Default |
 | --- | --- |

@@ -415,7 +415,7 @@ Phone field: dial code select + national number. v-model = full value without sp
 
 ### Blade
 
-`<x-oc::phone-input>`
+#### `<x-oc::phone-input>`
 
 | Prop | Default |
 | --- | --- |

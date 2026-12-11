@@ -381,7 +381,7 @@ Responsive grid for a row of stat cards (equal height). Put OcStatCard inside. C
 
 ### Blade
 
-`<x-oc::stat-card>`
+#### `<x-oc::stat-card>`
 
 | Prop | Default |
 | --- | --- |

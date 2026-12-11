@@ -392,7 +392,7 @@ The CSS calendar (.oc-calendar) as a component (0.17.0). mode 'single' (v-model:
 
 ### Blade
 
-`<x-oc::calendar>`
+#### `<x-oc::calendar>`
 
 | Prop | Default |
 | --- | --- |

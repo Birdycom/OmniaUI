@@ -227,7 +227,7 @@ A customer logo in its own colors and ratio, never filtered. plate="auto" (defau
 
 ### Blade
 
-`<x-oc::logo>`
+#### `<x-oc::logo>`
 
 | Prop | Default |
 | --- | --- |

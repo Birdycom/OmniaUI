@@ -684,7 +684,7 @@ One-time code field drawn as separate cells on a single real input. v-model: the
 
 ### Blade
 
-`<x-oc::otp-input>`
+#### `<x-oc::otp-input>`
 
 | Prop | Default |
 | --- | --- |

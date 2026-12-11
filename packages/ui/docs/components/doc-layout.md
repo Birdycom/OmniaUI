@@ -293,7 +293,7 @@ Document page with a side column (slot `aside`, e.g. a table of contents) next t
 
 ### Blade
 
-`<x-oc::doc-layout>`
+#### `<x-oc::doc-layout>`
 
 | Prop | Default |
 | --- | --- |

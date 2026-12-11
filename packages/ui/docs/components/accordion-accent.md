@@ -416,7 +416,7 @@ Accent accordion: separate item cards with a colored start edge. Put OcAccordion
 
 ### Blade
 
-`<x-oc::accordion-accent>`
+#### `<x-oc::accordion-accent>`
 
 | Prop | Default |
 | --- | --- |

@@ -425,7 +425,7 @@ Usage line: label, percentage and amount, a colored bar (warn from 75, critical 
 
 ### Blade
 
-`<x-oc::meter-list>`
+#### `<x-oc::meter-list>`
 
 | Prop | Default |
 | --- | --- |

@@ -291,7 +291,7 @@ Chat composer (same markup as snippets/chat-composer.html). v-model = text. Emit
 
 ### Blade
 
-`<x-oc::chat-composer>`
+#### `<x-oc::chat-composer>`
 
 | Prop | Default |
 | --- | --- |

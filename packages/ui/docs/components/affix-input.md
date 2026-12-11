@@ -313,7 +313,7 @@ Input with a symbol inside the frame. variant: currency (€), percent (%) or em
 
 ### Blade
 
-`<x-oc::affix-input>`
+#### `<x-oc::affix-input>`
 
 | Prop | Default |
 | --- | --- |

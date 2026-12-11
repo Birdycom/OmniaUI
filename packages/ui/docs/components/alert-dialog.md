@@ -292,7 +292,7 @@ Confirmation modal with a status icon. v-model:open. Emits `confirm` / `cancel` 
 
 ### Blade
 
-`<x-oc::alert-dialog>`
+#### `<x-oc::alert-dialog>`
 
 | Prop | Default |
 | --- | --- |

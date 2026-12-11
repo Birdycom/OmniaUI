@@ -615,7 +615,7 @@ One button that switches between light and dark (0.17.0). v-model: 'light' | 'da
 
 ### Blade
 
-`<x-oc::header-settings>`
+#### `<x-oc::header-settings>`
 
 | Prop | Default |
 | --- | --- |

@@ -430,7 +430,7 @@ Square thumbnail of a pasted screenshot (snippets/attachment.html). removeLabel 
 
 ### Blade
 
-`<x-oc::attachment>`
+#### `<x-oc::attachment>`
 
 | Prop | Default |
 | --- | --- |

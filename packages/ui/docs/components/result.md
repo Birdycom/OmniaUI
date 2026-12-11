@@ -284,7 +284,7 @@ Outcome of an action in place of the form (snippets/result.html). icon = webicon
 
 ### Blade
 
-`<x-oc::result>`
+#### `<x-oc::result>`
 
 | Prop | Default |
 | --- | --- |

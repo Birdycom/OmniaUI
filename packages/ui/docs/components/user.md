@@ -140,7 +140,7 @@ Avatar with name and e-mail (truncating). `initials` (default: from `name`) or `
 
 ### Blade
 
-`<x-oc::user>`
+#### `<x-oc::user>`
 
 | Prop | Default |
 | --- | --- |

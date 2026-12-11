@@ -1983,7 +1983,7 @@ Button. Renders <a> when `href` is set, otherwise <button>; `as` (or `is`) rende
 
 ### Blade
 
-`<x-oc::button>`
+#### `<x-oc::button>`
 
 | Prop | Default |
 | --- | --- |

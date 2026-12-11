@@ -238,7 +238,7 @@ Native date input with a calendar icon zone and the ISO week. v-model is the YYY
 
 ### Blade
 
-`<x-oc::date-field>`
+#### `<x-oc::date-field>`
 
 | Prop | Default |
 | --- | --- |

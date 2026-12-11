@@ -281,7 +281,7 @@ Text that is always visible (default slot) and extra text behind a "Show more" t
 
 ### Blade
 
-`<x-oc::expandable-table>`
+#### `<x-oc::expandable-table>`
 
 | Prop | Default |
 | --- | --- |

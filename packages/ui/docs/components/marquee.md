@@ -204,7 +204,7 @@ Endless strip; pauses on hover / focus, stands still with reduced motion. The it
 
 ### Blade
 
-`<x-oc::marquee>`
+#### `<x-oc::marquee>`
 
 | Prop | Default |
 | --- | --- |

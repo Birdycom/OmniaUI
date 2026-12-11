@@ -635,7 +635,7 @@ Collapsible form section. Slots: icon, status, default (the fields). Same `name`
 
 ### Blade
 
-`<x-oc::form-section>`
+#### `<x-oc::form-section>`
 
 | Prop | Default |
 | --- | --- |

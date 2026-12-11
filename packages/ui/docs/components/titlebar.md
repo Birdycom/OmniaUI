@@ -373,7 +373,7 @@ Column around the title bar and the body, so the bar sees the body scroll. Class
 
 ### Blade
 
-`<x-oc::titlebar>`
+#### `<x-oc::titlebar>`
 
 | Prop | Default |
 | --- | --- |

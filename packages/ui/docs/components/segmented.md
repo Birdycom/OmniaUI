@@ -135,7 +135,7 @@ Radio group as a pill switcher. v-model = selected value. Classes: .oc-segmented
 
 ### Blade
 
-`<x-oc::segmented>`
+#### `<x-oc::segmented>`
 
 | Prop | Default |
 | --- | --- |

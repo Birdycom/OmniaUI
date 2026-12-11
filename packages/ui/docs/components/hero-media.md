@@ -340,7 +340,7 @@ Hero over the full width with a video or photo behind the text (.oc-hero-media).
 
 ### Blade
 
-`<x-oc::hero-media>`
+#### `<x-oc::hero-media>`
 
 | Prop | Default |
 | --- | --- |

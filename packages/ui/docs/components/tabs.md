@@ -972,7 +972,7 @@ Tab of the compound OcTabs (0.17.0): button.oc-tab-trigger[role=tab] that select
 
 ### Blade
 
-`<x-oc::tabs>`
+#### `<x-oc::tabs>`
 
 | Prop | Default |
 | --- | --- |

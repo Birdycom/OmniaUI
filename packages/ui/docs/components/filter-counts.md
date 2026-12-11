@@ -297,7 +297,7 @@ View filter tiles with counts (Active / Deleted / All). v-model = selected value
 
 ### Blade
 
-`<x-oc::filter-counts>`
+#### `<x-oc::filter-counts>`
 
 | Prop | Default |
 | --- | --- |

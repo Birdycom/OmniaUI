@@ -439,7 +439,7 @@ Row actions cell. Two modes: - no `menuLabel`: the default slot holds icon actio
 
 ### Blade
 
-`<x-oc::table>`
+#### `<x-oc::table>`
 
 | Prop | Default |
 | --- | --- |

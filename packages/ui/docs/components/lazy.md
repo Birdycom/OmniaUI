@@ -474,7 +474,7 @@ An image that keeps its place, shows a shimmer (or a blurred preview) and fades 
 
 ### Blade
 
-`<x-oc::lazy-image>`
+#### `<x-oc::lazy-image>`
 
 | Prop | Default |
 | --- | --- |

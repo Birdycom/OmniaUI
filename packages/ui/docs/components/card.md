@@ -1207,7 +1207,7 @@ A small link in the primary color for a card footer ("Manage members"). Class: .
 
 ### Blade
 
-`<x-oc::card>`
+#### `<x-oc::card>`
 
 | Prop | Default |
 | --- | --- |

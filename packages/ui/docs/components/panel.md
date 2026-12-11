@@ -230,7 +230,7 @@ Framed panel for a form, a call to action or a feature (same markup as snippets/
 
 ### Blade
 
-`<x-oc::panel>`
+#### `<x-oc::panel>`
 
 | Prop | Default |
 | --- | --- |
@@ -241,6 +241,7 @@ Framed panel for a form, a call to action or a feature (same markup as snippets/
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`scroll-margin-top`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-margin-top) | ✓ 69 | ✓ 79 | ✓ 68 | ✓ 14.1 (earlier ◐ 11) | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 14.5 (earlier ◐ 11) | ✓ 10.0 | ✓ 48 |
+| `corner` | ✓ 160 | ✓ 160 | ✕ | ✕ | ✓ 143 | ✓ 160 | ✕ | ✕ | ✕ | ✕ |
 
 - ✓ Supported
 - ◐ Partial support

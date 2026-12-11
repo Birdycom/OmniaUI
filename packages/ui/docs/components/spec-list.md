@@ -242,7 +242,7 @@ Technical specifications in named groups (same markup as snippets/spec-list.html
 
 ### Blade
 
-`<x-oc::spec-list>`
+#### `<x-oc::spec-list>`
 
 | Prop | Default |
 | --- | --- |

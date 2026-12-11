@@ -523,7 +523,7 @@ Progress bar. `value` of `max` (default 100). Classes: .oc-progress(--sm/--xs/--
 
 ### Blade
 
-`<x-oc::progress>`
+#### `<x-oc::progress>`
 
 | Prop | Default |
 | --- | --- |

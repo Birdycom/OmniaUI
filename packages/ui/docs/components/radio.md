@@ -369,7 +369,7 @@ Radio group (fieldset). v-model = value of the checked radio. Pass `options` or 
 
 ### Blade
 
-`<x-oc::radio>`
+#### `<x-oc::radio>`
 
 | Prop | Default |
 | --- | --- |

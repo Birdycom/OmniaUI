@@ -247,7 +247,7 @@ Bottom sheet on a native <dialog class="oc-drawer"> (same markup as packages/ui/
 
 ### Blade
 
-`<x-oc::drawer>`
+#### `<x-oc::drawer>`
 
 | Prop | Default |
 | --- | --- |

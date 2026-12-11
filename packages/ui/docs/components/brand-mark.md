@@ -281,7 +281,7 @@ Logo from an icon and text (snippets/brand-mark.html). Slot icon: an <svg class=
 
 ### Blade
 
-`<x-oc::brand-mark>`
+#### `<x-oc::brand-mark>`
 
 | Prop | Default |
 | --- | --- |

@@ -920,7 +920,7 @@ Site bar with brand, menu (.oc-navmenu--site), actions and a burger menu without
 
 ### Blade
 
-`<x-oc::topbar>`
+#### `<x-oc::topbar>`
 
 | Prop | Default |
 | --- | --- |

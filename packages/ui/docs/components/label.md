@@ -293,7 +293,7 @@ Form label. `for` links it to a control. Classes: .oc-label(--required/--inline/
 
 ### Blade
 
-`<x-oc::label>`
+#### `<x-oc::label>`
 
 | Prop | Default |
 | --- | --- |

@@ -182,7 +182,7 @@ Product photos with thumbnails (same markup as snippets/gallery.html), CSS only:
 
 ### Blade
 
-`<x-oc::gallery>`
+#### `<x-oc::gallery>`
 
 | Prop | Default |
 | --- | --- |

@@ -369,7 +369,7 @@ Section card in three parts (section-block page): header (title, badges, descrip
 
 ### Blade
 
-`<x-oc::section-block>`
+#### `<x-oc::section-block>`
 
 | Prop | Default |
 | --- | --- |

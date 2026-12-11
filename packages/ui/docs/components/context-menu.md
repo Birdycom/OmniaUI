@@ -241,7 +241,7 @@ Dropdown menu at the pointer for a right-click area (same markup as packages/ui/
 
 ### Blade
 
-`<x-oc::context-menu>`
+#### `<x-oc::context-menu>`
 
 | Prop | Default |
 | --- | --- |

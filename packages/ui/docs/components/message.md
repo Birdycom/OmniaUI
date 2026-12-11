@@ -343,7 +343,7 @@ Column of messages and dividers (snippets/message.html). items: (MessageData | {
 
 ### Blade
 
-`<x-oc::message>`
+#### `<x-oc::message>`
 
 | Prop | Default |
 | --- | --- |

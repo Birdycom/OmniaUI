@@ -309,7 +309,7 @@ Trigger button with a calendar in a popover (same markup as packages/ui/snippets
 
 ### Blade
 
-`<x-oc::date-picker>`
+#### `<x-oc::date-picker>`
 
 | Prop | Default |
 | --- | --- |

@@ -247,7 +247,7 @@ Loading skeleton. Classes: .oc-skeleton--circle/rect/text/title
 
 ### Blade
 
-`<x-oc::skeleton>`
+#### `<x-oc::skeleton>`
 
 | Prop | Default |
 | --- | --- |

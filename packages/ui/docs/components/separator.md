@@ -314,7 +314,7 @@ Divider. Default = <hr>. `vertical` = inline separator for flex rows. `label` (o
 
 ### Blade
 
-`<x-oc::separator>`
+#### `<x-oc::separator>`
 
 | Prop | Default |
 | --- | --- |

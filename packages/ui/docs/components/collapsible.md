@@ -349,7 +349,7 @@ Card-style details/summary section. v-model:open. Slots: icon, title, default (c
 
 ### Blade
 
-`<x-oc::collapsible>`
+#### `<x-oc::collapsible>`
 
 | Prop | Default |
 | --- | --- |

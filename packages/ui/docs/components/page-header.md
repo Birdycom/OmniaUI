@@ -291,7 +291,7 @@ Title row of an app page (size container: actions sit next to the title from a 3
 
 ### Blade
 
-`<x-oc::page-header>`
+#### `<x-oc::page-header>`
 
 | Prop | Default |
 | --- | --- |

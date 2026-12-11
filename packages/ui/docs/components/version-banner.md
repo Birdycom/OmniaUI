@@ -276,7 +276,7 @@ Also accepts the attributes of `HTMLAttributes<HTMLDivElement>`.
 
 ### Blade
 
-`<x-oc::version-banner>`
+#### `<x-oc::version-banner>`
 
 | Prop | Default |
 | --- | --- |

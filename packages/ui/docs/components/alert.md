@@ -455,7 +455,7 @@ Alert. Classes: .oc-alert--info/success/warning/danger, --inline (compact, under
 
 ### Blade
 
-`<x-oc::alert>`
+#### `<x-oc::alert>`
 
 | Prop | Default |
 | --- | --- |

@@ -276,7 +276,7 @@ Key / value product facts (variant of the definition list). Pass `items`, or you
 
 ### Blade
 
-`<x-oc::fact-list>`
+#### `<x-oc::fact-list>`
 
 | Prop | Default |
 | --- | --- |

@@ -323,7 +323,7 @@ Compact media row (same markup as snippets/media-row.html). Put rows in <ul clas
 
 ### Blade
 
-`<x-oc::media-row>`
+#### `<x-oc::media-row>`
 
 | Prop | Default |
 | --- | --- |

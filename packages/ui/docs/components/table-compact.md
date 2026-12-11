@@ -360,7 +360,7 @@ Small striped table for inside cards. Pass `columns` + `rows` (+ `footer` total 
 
 ### Blade
 
-`<x-oc::table-compact>`
+#### `<x-oc::table-compact>`
 
 | Prop | Default |
 | --- | --- |

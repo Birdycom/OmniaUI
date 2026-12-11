@@ -189,7 +189,7 @@ Chips with remove buttons and a free-text input with suggestions. v-model: strin
 
 ### Blade
 
-`<x-oc::tag-input>`
+#### `<x-oc::tag-input>`
 
 | Prop | Default |
 | --- | --- |

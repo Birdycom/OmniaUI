@@ -664,7 +664,7 @@ Rich text (0.18.0): a small editor for mail texts and signatures. Pass the engin
 
 ### Blade
 
-`<x-oc::rich-text>`
+#### `<x-oc::rich-text>`
 
 | Prop | Default |
 | --- | --- |

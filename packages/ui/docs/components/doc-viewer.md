@@ -217,7 +217,7 @@ PDF, video or image cards with a full-screen view (same markup as snippets/doc-v
 
 ### Blade
 
-`<x-oc::doc-viewer>`
+#### `<x-oc::doc-viewer>`
 
 | Prop | Default |
 | --- | --- |
@@ -239,12 +239,19 @@ PDF, video or image cards with a full-screen view (same markup as snippets/doc-v
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`dialog`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dialog) | ✓ 37 | ✓ 79 | ✓ 98 | ✓ 15.4 | ✓ 24 | ✓ 37 | ✓ 98 | ✓ 15.4 | ✓ 3.0 | ✓ 24 |
 | `button command` | ✓ 135 | ✓ 135 | ✓ 144 | ✓ 26.2 | ✓ 120 | ✓ 135 | ✓ 144 | ✓ 26.2 | ✓ 29.0 | ✓ 89 |
-| `dialog closedby` | ✓ 134 | ✓ 134 | ✓ 141 | ◷ Preview | ✓ 119 | ✓ 134 | ✓ 141 | ✕ | ✓ 29.0 | ✓ 88 |
+| `dialog closedby` | ✓ 134 | ✓ 134 | ✓ 141 | ✓ 27.3 | ✓ 119 | ✓ 134 | ✓ 141 | ✓ 27.3 | ✓ 29.0 | ✓ 88 |
 | [`aspect-ratio`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/aspect-ratio) | ✓ 88 | ✓ 88 | ✓ 89 | ✓ 15 | ✓ 74 | ✓ 88 | ✓ 89 | ✓ 15 | ✓ 15.0 | ✓ 63 |
 | [`backdrop-filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backdrop-filter) | ✓ 76 | ✓ 79 | ✓ 103 | ✓ 18 (earlier ◐ -webkit- 9) | ✓ 63 | ✓ 76 | ✓ 103 | ✓ 18 (earlier ◐ -webkit- 9) | ✓ 12.0 | ✓ 54 |
 
 Notes:
 
+- dialog closedby, Chrome: Before Chrome 154, touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 425579196.
+- dialog closedby, Edge: Before Edge 154, touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 425579196.
+- dialog closedby, Firefox: Touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 2022750.
+- dialog closedby, Opera: Before Opera 138, touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 425579196.
+- dialog closedby, Chrome Android: Before Chrome Android 154, touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 425579196.
+- dialog closedby, Firefox Android: Touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 2022750.
+- dialog closedby, Opera Android: Before Opera Android 103, touch events on the backdrop with closedby="any" propagate to elements behind the dialog instead of being cancelled. See bug 425579196.
 - backdrop-filter, Firefox: Before Firefox 123, the property was not supported on systems with unknown GPU vendor (see bug 1868737).
 - backdrop-filter, Firefox Android: Before Firefox for Android 123, the property was not supported on systems with unknown GPU vendor (see bug 1868737).
 

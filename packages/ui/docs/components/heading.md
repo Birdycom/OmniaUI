@@ -150,7 +150,7 @@ Page or section title with a muted description. Classes: .oc-heading(--sm). `as`
 
 ### Blade
 
-`<x-oc::heading>`
+#### `<x-oc::heading>`
 
 | Prop | Default |
 | --- | --- |

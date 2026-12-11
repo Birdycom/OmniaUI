@@ -274,7 +274,7 @@ Native color picker next to a hex text input, kept in sync. v-model: color strin
 
 ### Blade
 
-`<x-oc::color-field>`
+#### `<x-oc::color-field>`
 
 | Prop | Default |
 | --- | --- |

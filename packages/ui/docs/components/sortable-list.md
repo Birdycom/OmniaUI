@@ -229,7 +229,7 @@ Sortable list (0.18.0): reorder with a finger, pen or mouse (pointer events, wor
 
 ### Blade
 
-`<x-oc::sortable-list>`
+#### `<x-oc::sortable-list>`
 
 | Prop | Default |
 | --- | --- |

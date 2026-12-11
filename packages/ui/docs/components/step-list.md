@@ -189,7 +189,7 @@ Compact numbered list of steps (snippets/step-list.html). items = the steps as t
 
 ### Blade
 
-`<x-oc::step-list>`
+#### `<x-oc::step-list>`
 
 | Prop | Default |
 | --- | --- |

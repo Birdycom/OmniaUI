@@ -243,7 +243,7 @@ Time left (.oc-countdown): inline, a pill or large digits (variant), optionally 
 
 ### Blade
 
-`<x-oc::countdown>`
+#### `<x-oc::countdown>`
 
 | Prop | Default |
 | --- | --- |

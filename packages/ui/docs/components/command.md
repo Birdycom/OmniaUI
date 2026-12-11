@@ -767,7 +767,7 @@ Command palette / searchable list. Filtering, aria-selected and keyboard navigat
 
 ### Blade
 
-`<x-oc::command>`
+#### `<x-oc::command>`
 
 | Prop | Default |
 | --- | --- |

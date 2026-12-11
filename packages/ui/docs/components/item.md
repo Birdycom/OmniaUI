@@ -359,7 +359,7 @@ Divider between items in an OcItemGroup. Class: .oc-item-separator
 
 ### Blade
 
-`<x-oc::item>`
+#### `<x-oc::item>`
 
 | Prop | Default |
 | --- | --- |

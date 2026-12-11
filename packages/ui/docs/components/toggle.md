@@ -432,7 +432,7 @@ Connected toggles. v-model = array of pressed values (type "multiple", checkbox 
 
 ### Blade
 
-`<x-oc::toggle>`
+#### `<x-oc::toggle>`
 
 | Prop | Default |
 | --- | --- |

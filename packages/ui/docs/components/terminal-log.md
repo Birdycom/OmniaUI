@@ -302,7 +302,7 @@ Dark console window (same markup as snippets/terminal-log.html). Props: lines ({
 
 ### Blade
 
-`<x-oc::terminal-log>`
+#### `<x-oc::terminal-log>`
 
 | Prop | Default |
 | --- | --- |

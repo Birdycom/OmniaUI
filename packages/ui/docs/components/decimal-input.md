@@ -542,7 +542,7 @@ Locale decimal field (1.234,56). v-model: number | null. Formats on blur with In
 
 ### Blade
 
-`<x-oc::decimal-input>`
+#### `<x-oc::decimal-input>`
 
 | Prop | Default |
 | --- | --- |

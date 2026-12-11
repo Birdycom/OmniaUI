@@ -310,7 +310,7 @@ Name card: name, rename pencil (when renamable), meta, amount and an actions slo
 
 ### Blade
 
-`<x-oc::name-card>`
+#### `<x-oc::name-card>`
 
 | Prop | Default |
 | --- | --- |

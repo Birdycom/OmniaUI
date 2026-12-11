@@ -602,7 +602,7 @@ A live state light; --working pulses. With `label` the dot stands alone (role="i
 
 ### Blade
 
-`<x-oc::save-status>`
+#### `<x-oc::save-status>`
 
 | Prop | Default |
 | --- | --- |

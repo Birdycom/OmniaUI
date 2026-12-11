@@ -388,7 +388,7 @@ Diagonal band across a corner of its parent (same markup as snippets/ribbon.html
 
 ### Blade
 
-`<x-oc::ribbon>`
+#### `<x-oc::ribbon>`
 
 | Prop | Default |
 | --- | --- |

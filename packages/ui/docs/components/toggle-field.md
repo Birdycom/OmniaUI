@@ -360,7 +360,7 @@ Settings row: title, description and a switch. v-model: boolean. Slots `label` /
 
 ### Blade
 
-`<x-oc::toggle-field>`
+#### `<x-oc::toggle-field>`
 
 | Prop | Default |
 | --- | --- |

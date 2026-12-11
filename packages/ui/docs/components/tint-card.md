@@ -510,7 +510,7 @@ Link card tinted in one color, with a large drifting webicon in the corner (snip
 
 ### Blade
 
-`<x-oc::tint-card>`
+#### `<x-oc::tint-card>`
 
 | Prop | Default |
 | --- | --- |
@@ -530,6 +530,7 @@ Link card tinted in one color, with a large drifting webicon in the corner (snip
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`background`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| `corner` | ✓ 160 | ✓ 160 | ✕ | ✕ | ✓ 143 | ✓ 160 | ✕ | ✕ | ✕ | ✕ |
 | [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
 | [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
 

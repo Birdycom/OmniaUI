@@ -602,7 +602,7 @@ Trigger of the compound OcPopover (0.17.0): an outline OcButton with popovertarg
 
 ### Blade
 
-`<x-oc::popover>`
+#### `<x-oc::popover>`
 
 | Prop | Default |
 | --- | --- |

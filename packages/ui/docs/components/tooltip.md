@@ -809,7 +809,7 @@ Shared settings for the tooltips inside it (0.17.0): a display: contents wrapper
 
 ### Blade
 
-`<x-oc::tooltip>`
+#### `<x-oc::tooltip>`
 
 | Prop | Default |
 | --- | --- |

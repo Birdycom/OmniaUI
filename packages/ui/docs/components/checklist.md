@@ -340,7 +340,7 @@ Rule / step list with met and unmet states. Classes: .oc-checklist(--card), .oc-
 
 ### Blade
 
-`<x-oc::checklist>`
+#### `<x-oc::checklist>`
 
 | Prop | Default |
 | --- | --- |

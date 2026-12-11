@@ -297,7 +297,7 @@ Horizontal menu bar built from popover dropdown menus (same markup as packages/u
 
 ### Blade
 
-`<x-oc::menubar>`
+#### `<x-oc::menubar>`
 
 | Prop | Default |
 | --- | --- |

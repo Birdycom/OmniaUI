@@ -297,7 +297,7 @@ Barcode / EAN field with a preview. v-model: string (digits only). Slot `preview
 
 ### Blade
 
-`<x-oc::barcode-input>`
+#### `<x-oc::barcode-input>`
 
 | Prop | Default |
 | --- | --- |

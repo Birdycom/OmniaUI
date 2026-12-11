@@ -280,7 +280,7 @@ Auto-fit grid of screenshots with captions (snippets/shot-grid.html). items: { s
 
 ### Blade
 
-`<x-oc::shot-grid>`
+#### `<x-oc::shot-grid>`
 
 | Prop | Default |
 | --- | --- |

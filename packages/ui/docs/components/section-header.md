@@ -308,7 +308,7 @@ Header for a content section (section-header page): title and badges on one row,
 
 ### Blade
 
-`<x-oc::section-block>`
+#### `<x-oc::section-block>`
 
 | Prop | Default |
 | --- | --- |

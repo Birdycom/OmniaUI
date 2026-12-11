@@ -168,7 +168,7 @@ Minus, number and plus in one frame (same markup as snippets/quantity.html). v-m
 
 ### Blade
 
-`<x-oc::quantity>`
+#### `<x-oc::quantity>`
 
 | Prop | Default |
 | --- | --- |

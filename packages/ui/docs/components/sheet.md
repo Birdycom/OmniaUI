@@ -799,7 +799,7 @@ Side panel on a native <dialog>. v-model:open. Slots: header (replaces title + d
 
 ### Blade
 
-`<x-oc::sheet>`
+#### `<x-oc::sheet>`
 
 | Prop | Default |
 | --- | --- |

@@ -488,7 +488,7 @@ Expandable card colored by risk level. v-model:open. Cards with the same `name` 
 
 ### Blade
 
-`<x-oc::severity-card>`
+#### `<x-oc::severity-card>`
 
 | Prop | Default |
 | --- | --- |

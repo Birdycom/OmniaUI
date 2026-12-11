@@ -173,7 +173,7 @@ A price with old price, discount, VAT note and the other amount (same markup as 
 
 ### Blade
 
-`<x-oc::price>`
+#### `<x-oc::price>`
 
 | Prop | Default |
 | --- | --- |

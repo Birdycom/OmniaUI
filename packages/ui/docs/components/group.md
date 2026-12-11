@@ -238,7 +238,7 @@ One section in a panel: title, a status on the right (aside, asideTone), a muted
 
 ### Blade
 
-`<x-oc::group>`
+#### `<x-oc::group>`
 
 | Prop | Default |
 | --- | --- |

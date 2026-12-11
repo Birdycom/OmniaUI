@@ -454,7 +454,7 @@ A webicon by name ("mdi:home", "flag:nl-4x3") as inline SVG in currentColor, fro
 
 ### Blade
 
-`<x-oc::webicon>`
+#### `<x-oc::webicon>`
 
 | Prop | Default |
 | --- | --- |

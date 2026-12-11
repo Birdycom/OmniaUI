@@ -574,7 +574,7 @@ An item that opens a nested menu on hover and focus (.oc-dropdown-sub > item + .
 
 ### Blade
 
-`<x-oc::dropdown>`
+#### `<x-oc::dropdown>`
 
 | Prop | Default |
 | --- | --- |

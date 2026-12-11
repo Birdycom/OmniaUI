@@ -240,7 +240,7 @@ A row of links under a card; external links get an arrow, github.com links the G
 
 ### Blade
 
-`<x-oc::link-row>`
+#### `<x-oc::link-row>`
 
 | Prop | Default |
 | --- | --- |

@@ -854,7 +854,7 @@ Light text over its positioned parent (put it last inside an element with class=
 
 ### Blade
 
-`<x-oc::watermark>`
+#### `<x-oc::watermark>`
 
 | Prop | Default |
 | --- | --- |

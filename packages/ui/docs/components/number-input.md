@@ -294,7 +294,7 @@ Number field with - / + buttons. v-model: number | null. Buttons disable themsel
 
 ### Blade
 
-`<x-oc::number-input>`
+#### `<x-oc::number-input>`
 
 | Prop | Default |
 | --- | --- |

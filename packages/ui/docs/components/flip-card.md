@@ -329,7 +329,7 @@ Also accepts the attributes of `HTMLAttributes<HTMLDivElement>`.
 
 ### Blade
 
-`<x-oc::flip-card>`
+#### `<x-oc::flip-card>`
 
 | Prop | Default |
 | --- | --- |

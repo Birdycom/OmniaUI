@@ -90,7 +90,8 @@ export function apiSection(name, repo) {
   }
   if (blade) {
     content += `<h3 class="oc-section-content__title" id="api-blade">Blade</h3>`;
-    content += `<p class="oc-section-content__desc"><code>&lt;${esc(blade.tag)}&gt;</code></p>`;
+    // Same h4 title as the React and Vue components and the Blade parts below, so every tag lines up as a title.
+    content += `<h4 class="oc-section-content__title"><code>&lt;${esc(blade.tag)}&gt;</code></h4>`;
     if (blade.props && blade.props.length)
       content += table(["Prop", "Default"], blade.props.map((p) => `<tr>${nameCell(p.name, false)}${defaultCell(p.default)}</tr>`));
     for (const part of blade.parts ?? []) {

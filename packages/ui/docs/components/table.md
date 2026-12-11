@@ -668,7 +668,7 @@ Data table: sortable header (v-model:sort), row selection (v-model:selected), ro
 
 ### Blade
 
-`<x-oc::table>`
+#### `<x-oc::table>`
 
 | Prop | Default |
 | --- | --- |

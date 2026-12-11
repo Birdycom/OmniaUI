@@ -377,7 +377,7 @@ Table row with a drag grip. Styling only: listen to @dragstart / @dragover / @dr
 
 ### Blade
 
-`<x-oc::sortable-row>`
+#### `<x-oc::sortable-row>`
 
 | Prop | Default |
 | --- | --- |

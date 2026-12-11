@@ -971,7 +971,7 @@ Wrapper that gives a sheet with a cut edge (torn, zigzag, holes) a shadow that f
 
 ### Blade
 
-`<x-oc::paper>`
+#### `<x-oc::paper>`
 
 | Prop | Default |
 | --- | --- |

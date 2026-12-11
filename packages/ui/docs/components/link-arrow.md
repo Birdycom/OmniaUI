@@ -230,7 +230,7 @@ Text link with a moving arrow. Classes: .oc-link-arrow + --back/--external, --ac
 
 ### Blade
 
-`<x-oc::link-arrow>`
+#### `<x-oc::link-arrow>`
 
 | Prop | Default |
 | --- | --- |

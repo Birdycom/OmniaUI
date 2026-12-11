@@ -153,7 +153,7 @@ Native select. v-model. Pass `options` (strings or { value, label }) or <option>
 
 ### Blade
 
-`<x-oc::select>`
+#### `<x-oc::select>`
 
 | Prop | Default |
 | --- | --- |

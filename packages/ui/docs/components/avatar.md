@@ -323,7 +323,7 @@ Overlapping avatars. Put <OcAvatar> elements in the default slot.
 
 ### Blade
 
-`<x-oc::avatar>`
+#### `<x-oc::avatar>`
 
 | Prop | Default |
 | --- | --- |

@@ -252,7 +252,7 @@ A small measured value ("57 °C") in tabular numbers. level: cool (default), war
 
 ### Blade
 
-`<x-oc::reading>`
+#### `<x-oc::reading>`
 
 | Prop | Default |
 | --- | --- |

@@ -215,7 +215,7 @@ Live preview with its code, stacked or in Preview / Code tabs (snippets/demo-pan
 
 ### Blade
 
-`<x-oc::demo-panel>`
+#### `<x-oc::demo-panel>`
 
 | Prop | Default |
 | --- | --- |

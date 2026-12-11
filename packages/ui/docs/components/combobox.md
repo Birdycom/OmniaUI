@@ -1061,7 +1061,7 @@ Combobox: an input with a filtered listbox. v-model = chosen value. Typing filte
 
 ### Blade
 
-`<x-oc::combobox>`
+#### `<x-oc::combobox>`
 
 | Prop | Default |
 | --- | --- |

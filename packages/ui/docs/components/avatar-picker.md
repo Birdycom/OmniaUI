@@ -260,7 +260,7 @@ Avatar or logo picker with a preview, Upload and Remove, and drag and drop. Emit
 
 ### Blade
 
-`<x-oc::avatar-picker>`
+#### `<x-oc::avatar-picker>`
 
 | Prop | Default |
 | --- | --- |

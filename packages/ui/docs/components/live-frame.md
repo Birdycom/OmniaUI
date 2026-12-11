@@ -595,7 +595,7 @@ A live page at a virtual size (default 1280x720), scaled down to the frame width
 
 ### Blade
 
-`<x-oc::live-frame>`
+#### `<x-oc::live-frame>`
 
 | Prop | Default |
 | --- | --- |

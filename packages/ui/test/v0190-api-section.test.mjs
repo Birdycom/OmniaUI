@@ -75,3 +75,18 @@ test("Blade parts: the views in the component folder get their own heading and p
   assert.match(part, /<code>popover<\/code>/, "the popover prop of the container is listed");
   assert.ok(!/x-oc::badge\./.test(apiSection("badge", root)), "no folder, no parts");
 });
+
+test("two-column ref tables (Blade prop / default) share one first-column width on a phone", () => {
+  const css = fs.readFileSync(path.join(root, "packages/ui/src/components.css"), "utf8");
+  assert.match(css, /@media \(max-width: 40rem\) \{\s*\.oc-table-ref th:first-child:nth-last-child\(2\) \{ width: 50%; \}/);
+  const blade = apiSection("toast", root).split('id="api-blade"')[1];
+  assert.match(blade, /<thead><tr><th class="w-perc-1\/4">Prop<\/th><th>Default<\/th><\/tr><\/thead>/, "Blade tables have exactly two columns");
+});
+
+test("Blade: the main tag gets the same h4 title as its parts and the React and Vue components", () => {
+  for (const name of ["toast", "badge"]) {
+    const blade = apiSection(name, root).split('id="api-blade"')[1].split('id="api-events"')[0];
+    assert.match(blade, new RegExp(`^>Blade</h3><h4 class="oc-section-content__title"><code>&lt;x-oc::${name}&gt;</code></h4>`), name);
+    assert.ok(!/<p class="oc-section-content__desc"><code>&lt;x-oc::/.test(blade), `${name}: no tag as a plain paragraph`);
+  }
+});

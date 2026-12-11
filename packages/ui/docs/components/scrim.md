@@ -322,7 +322,7 @@ A calm fade over a picture so text on it stays readable. Put it inside a positio
 
 ### Blade
 
-`<x-oc::scrim>`
+#### `<x-oc::scrim>`
 
 | Prop | Default |
 | --- | --- |

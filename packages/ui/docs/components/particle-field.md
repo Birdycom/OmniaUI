@@ -161,7 +161,7 @@ Background canvas with drifting points and lines; one still frame with reduced m
 
 ### Blade
 
-`<x-oc::particle-field>`
+#### `<x-oc::particle-field>`
 
 | Prop | Default |
 | --- | --- |

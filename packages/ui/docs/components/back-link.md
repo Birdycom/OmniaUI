@@ -422,7 +422,7 @@ Outline link that names its destination (Back to Products). fallbackHref: where 
 
 ### Blade
 
-`<x-oc::back-link>`
+#### `<x-oc::back-link>`
 
 | Prop | Default |
 | --- | --- |

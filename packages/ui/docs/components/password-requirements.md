@@ -300,7 +300,7 @@ Live password rule checklist. Pass the password; each rule turns green (--met) w
 
 ### Blade
 
-`<x-oc::password-requirements>`
+#### `<x-oc::password-requirements>`
 
 | Prop | Default |
 | --- | --- |

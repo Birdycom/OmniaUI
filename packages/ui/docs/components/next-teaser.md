@@ -242,7 +242,7 @@ Also accepts the attributes of `AnchorHTMLAttributes<HTMLAnchorElement>`.
 
 ### Blade
 
-`<x-oc::next-teaser>`
+#### `<x-oc::next-teaser>`
 
 | Prop | Default |
 | --- | --- |

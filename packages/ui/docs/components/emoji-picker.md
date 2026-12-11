@@ -307,7 +307,7 @@ Emoji picker on the popover attribute (same markup as snippets/emoji-picker.html
 
 ### Blade
 
-`<x-oc::emoji-picker>`
+#### `<x-oc::emoji-picker>`
 
 | Prop | Default |
 | --- | --- |

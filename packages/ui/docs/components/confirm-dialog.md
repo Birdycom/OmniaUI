@@ -425,7 +425,7 @@ Confirm variant of the alert dialog. v-model:open. Emits `confirm`, `cancel`, `d
 
 ### Blade
 
-`<x-oc::confirm-dialog>`
+#### `<x-oc::confirm-dialog>`
 
 | Prop | Default |
 | --- | --- |

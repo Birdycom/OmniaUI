@@ -292,7 +292,7 @@ Pick one color from swatches. v-model = selected value. Classes: .oc-color-selec
 
 ### Blade
 
-`<x-oc::color-select>`
+#### `<x-oc::color-select>`
 
 | Prop | Default |
 | --- | --- |

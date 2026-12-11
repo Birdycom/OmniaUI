@@ -1045,7 +1045,7 @@ Modal on a native <dialog> opened with showModal(). v-model:open controls it; Es
 
 ### Blade
 
-`<x-oc::dialog>`
+#### `<x-oc::dialog>`
 
 | Prop | Default |
 | --- | --- |

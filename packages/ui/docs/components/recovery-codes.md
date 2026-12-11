@@ -303,7 +303,7 @@ Warning panel with a code grid plus "copy all" and "download .txt" actions (hand
 
 ### Blade
 
-`<x-oc::recovery-codes>`
+#### `<x-oc::recovery-codes>`
 
 | Prop | Default |
 | --- | --- |

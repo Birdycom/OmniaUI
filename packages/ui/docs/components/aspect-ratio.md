@@ -337,7 +337,7 @@ Aspect-ratio box. `ratio` is a preset (square | photo | portrait | wide), a numb
 
 ### Blade
 
-`<x-oc::aspect-ratio>`
+#### `<x-oc::aspect-ratio>`
 
 | Prop | Default |
 | --- | --- |

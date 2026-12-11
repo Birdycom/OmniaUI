@@ -377,7 +377,7 @@ Also accepts the attributes of `Omit<InputHTMLAttributes<HTMLInputElement>, "val
 
 ### Blade
 
-`<x-oc::time-input>`
+#### `<x-oc::time-input>`
 
 | Prop | Default |
 | --- | --- |

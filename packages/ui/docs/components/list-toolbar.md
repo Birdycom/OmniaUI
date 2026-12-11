@@ -382,7 +382,7 @@ Toolbar above a list. v-model:view picks the view ("cards", "table" or "list"); 
 
 ### Blade
 
-`<x-oc::list-toolbar>`
+#### `<x-oc::list-toolbar>`
 
 | Prop | Default |
 | --- | --- |

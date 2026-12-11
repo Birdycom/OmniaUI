@@ -756,7 +756,7 @@ One accordion section (details/summary). v-model:open; default slot = content, `
 
 ### Blade
 
-`<x-oc::accordion>`
+#### `<x-oc::accordion>`
 
 | Prop | Default |
 | --- | --- |

@@ -1444,7 +1444,7 @@ Opens or collapses the sidebar of the OcSidebarProvider (0.17.0). label: accessi
 
 ### Blade
 
-`<x-oc::sidebar>`
+#### `<x-oc::sidebar>`
 
 | Prop | Default |
 | --- | --- |

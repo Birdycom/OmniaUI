@@ -240,7 +240,7 @@ Technology pills. Pass `items` (strings or { label, icon }), or your own li.oc-s
 
 ### Blade
 
-`<x-oc::stack-list>`
+#### `<x-oc::stack-list>`
 
 | Prop | Default |
 | --- | --- |

@@ -1783,7 +1783,7 @@ Name cell of a data table: avatar (initials or image), name with a badge (slot) 
 
 ### Blade
 
-`<x-oc::data-table>`
+#### `<x-oc::data-table>`
 
 | Prop | Default |
 | --- | --- |

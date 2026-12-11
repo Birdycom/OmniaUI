@@ -341,7 +341,7 @@ Lists for a company site (snippets/icon-list.html). items: { icon? (webicon name
 
 ### Blade
 
-`<x-oc::icon-list>`
+#### `<x-oc::icon-list>`
 
 | Prop | Default |
 | --- | --- |

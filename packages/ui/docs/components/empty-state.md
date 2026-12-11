@@ -267,7 +267,7 @@ Icon, title, text and actions for lists without data. Slots: icon, title, defaul
 
 ### Blade
 
-`<x-oc::empty-state>`
+#### `<x-oc::empty-state>`
 
 | Prop | Default |
 | --- | --- |

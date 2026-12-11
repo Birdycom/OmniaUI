@@ -292,7 +292,7 @@ A QR code or barcode (default slot) on its own white plate with a caption on the
 
 ### Blade
 
-`<x-oc::code-plate>`
+#### `<x-oc::code-plate>`
 
 | Prop | Default |
 | --- | --- |

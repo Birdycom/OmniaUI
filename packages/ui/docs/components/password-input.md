@@ -181,7 +181,7 @@ Password field with show/hide button (aria-pressed reflects the state). v-model.
 
 ### Blade
 
-`<x-oc::password-input>`
+#### `<x-oc::password-input>`
 
 | Prop | Default |
 | --- | --- |

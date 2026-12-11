@@ -534,7 +534,7 @@ Plan card with a CSS-only monthly / yearly switch (radio + :has). Slots: cta, fe
 
 ### Blade
 
-`<x-oc::price-card>`
+#### `<x-oc::price-card>`
 
 | Prop | Default |
 | --- | --- |

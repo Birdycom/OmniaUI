@@ -277,7 +277,7 @@ Animated number (@property). Starts when scrolled into view unless `onView` is f
 
 ### Blade
 
-`<x-oc::counter>`
+#### `<x-oc::counter>`
 
 | Prop | Default |
 | --- | --- |

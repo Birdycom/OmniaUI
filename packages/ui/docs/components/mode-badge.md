@@ -406,7 +406,7 @@ Test / live at a glance in fixed colors. Props: mode (test | live | both | stagi
 
 ### Blade
 
-`<x-oc::env-frame>`
+#### `<x-oc::env-frame>`
 
 | Prop | Default |
 | --- | --- |

@@ -317,7 +317,7 @@ Five radio buttons drawn as stars (same markup as snippets/rating.html); v-model
 
 ### Blade
 
-`<x-oc::rating>`
+#### `<x-oc::rating>`
 
 | Prop | Default |
 | --- | --- |

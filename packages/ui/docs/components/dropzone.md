@@ -174,7 +174,7 @@ File upload target: a label around a real file input. v-model: File[]. .is-drago
 
 ### Blade
 
-`<x-oc::dropzone>`
+#### `<x-oc::dropzone>`
 
 | Prop | Default |
 | --- | --- |

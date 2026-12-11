@@ -325,7 +325,7 @@ Portfolio card with a browser-like preview. Without `image` the preview is a sof
 
 ### Blade
 
-`<x-oc::project-card>`
+#### `<x-oc::project-card>`
 
 | Prop | Default |
 | --- | --- |

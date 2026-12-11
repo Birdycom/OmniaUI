@@ -382,7 +382,7 @@ The dropdown menu as a surface of its own (a tray menu). Items: OcDropdownItem (
 
 ### Blade
 
-`<x-oc::menu-static>`
+#### `<x-oc::menu-static>`
 
 | Prop | Default |
 | --- | --- |

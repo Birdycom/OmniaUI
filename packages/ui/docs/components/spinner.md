@@ -247,7 +247,7 @@ Loading ring (inherits currentColor). With a `label` it is a role=status; withou
 
 ### Blade
 
-`<x-oc::spinner>`
+#### `<x-oc::spinner>`
 
 | Prop | Default |
 | --- | --- |

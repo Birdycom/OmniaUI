@@ -310,7 +310,7 @@ Zoom / pan viewport (same markup as snippets/image-zoom.html). v-model:zoom = cu
 
 ### Blade
 
-`<x-oc::image-zoom>`
+#### `<x-oc::image-zoom>`
 
 | Prop | Default |
 | --- | --- |
@@ -327,7 +327,7 @@ Zoom / pan viewport (same markup as snippets/image-zoom.html). v-model:zoom = cu
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`:has`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | ✓ 105 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 91 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 20.0 | ✓ 72 |
 | [`aspect-ratio`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/aspect-ratio) | ✓ 88 | ✓ 88 | ✓ 89 | ✓ 15 | ✓ 74 | ✓ 88 | ✓ 89 | ✓ 15 | ✓ 15.0 | ✓ 63 |
-| [`overscroll-behavior`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior) | ✓ 144 | ✓ 18 | ✓ 150 | ◐ 16 | ✓ 128 | ✓ 144 | ✓ 150 | ◐ 16 | ◐ 8.0 | ✓ 95 |
+| [`overscroll-behavior`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior) | ✓ 144 | ✓ 18 | ✓ 150 | ◐ 16 | ✓ 128 | ✓ 144 | ✓ 150 | ◐ 16 | ✓ 31.0 | ✓ 95 |
 | [`scrollbar-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scrollbar-width) | ✓ 121 | ✓ 121 | ✓ 64 | ✓ 18.2 | ✓ 107 | ✓ 121 | ✓ 64 | ✓ 18.2 | ✓ 25.0 | ✓ 81 |
 | [`object-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-fit) | ✓ 32 | ✓ 79 | ✓ 36 | ✓ 10 | ✓ 19 | ✓ 32 | ✓ 36 | ✓ 10 | ✓ 2.0 | ✓ 19 |
 
@@ -335,7 +335,6 @@ Notes:
 
 - overscroll-behavior, Safari: partial implementation; The property has no effect on scroll containers that have no scrollable overflow.
 - overscroll-behavior, Safari iOS: partial implementation; The property has no effect on scroll containers that have no scrollable overflow.
-- overscroll-behavior, Samsung Internet: partial implementation; The property has no effect on scroll containers that have no scrollable overflow.
 
 - ✓ Supported
 - ◐ Partial support

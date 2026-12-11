@@ -331,7 +331,7 @@ Video feed card (same markup as snippets/media-card.html). Props: title, href (t
 
 ### Blade
 
-`<x-oc::media-card>`
+#### `<x-oc::media-card>`
 
 | Prop | Default |
 | --- | --- |

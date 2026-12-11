@@ -323,7 +323,7 @@ Window frame around code with a copy button (same markup as packages/ui/snippets
 
 ### Blade
 
-`<x-oc::code-window>`
+#### `<x-oc::code-window>`
 
 | Prop | Default |
 | --- | --- |

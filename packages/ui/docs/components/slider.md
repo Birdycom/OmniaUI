@@ -332,7 +332,7 @@ Native range input. v-model: number. Keeps --oc-slider-progress in sync (the fil
 
 ### Blade
 
-`<x-oc::slider>`
+#### `<x-oc::slider>`
 
 | Prop | Default |
 | --- | --- |

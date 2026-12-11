@@ -301,7 +301,7 @@ Vertical timeline. Pass `items`, or put your own li.oc-timeline__item elements i
 
 ### Blade
 
-`<x-oc::timeline>`
+#### `<x-oc::timeline>`
 
 | Prop | Default |
 | --- | --- |

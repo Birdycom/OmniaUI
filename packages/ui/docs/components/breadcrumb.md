@@ -779,7 +779,7 @@ Compound breadcrumb (0.17.1): an explicit separator (.oc-breadcrumb-separator), 
 
 ### Blade
 
-`<x-oc::breadcrumb>`
+#### `<x-oc::breadcrumb>`
 
 | Prop | Default |
 | --- | --- |

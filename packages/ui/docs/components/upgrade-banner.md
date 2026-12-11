@@ -359,7 +359,7 @@ Free-plan limits callout. `dismissible` adds an X that emits `dismiss` (your app
 
 ### Blade
 
-`<x-oc::upgrade-banner>`
+#### `<x-oc::upgrade-banner>`
 
 | Prop | Default |
 | --- | --- |

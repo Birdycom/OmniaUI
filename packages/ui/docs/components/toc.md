@@ -206,7 +206,7 @@ Also accepts the attributes of `Omit<HTMLAttributes<HTMLElement>, "title">`.
 
 ### Blade
 
-`<x-oc::toc>`
+#### `<x-oc::toc>`
 
 | Prop | Default |
 | --- | --- |

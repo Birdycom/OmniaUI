@@ -598,7 +598,7 @@ Scrolling conversation (same markup as snippets/message-thread.html). Like the s
 
 ### Blade
 
-`<x-oc::message-thread>`
+#### `<x-oc::message-thread>`
 
 | Prop | Default |
 | --- | --- |

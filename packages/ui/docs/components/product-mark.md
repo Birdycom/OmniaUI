@@ -236,7 +236,7 @@ Squircle app-icon tile in the accent gradient. Slot: glyph, <img alt=""> or SVG.
 
 ### Blade
 
-`<x-oc::product-mark>`
+#### `<x-oc::product-mark>`
 
 | Prop | Default |
 | --- | --- |

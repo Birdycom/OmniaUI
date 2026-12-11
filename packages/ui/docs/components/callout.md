@@ -186,7 +186,7 @@ Small card with a text on the left (default slot) and an action on the right (sl
 
 ### Blade
 
-`<x-oc::callout>`
+#### `<x-oc::callout>`
 
 ## Browser support
 

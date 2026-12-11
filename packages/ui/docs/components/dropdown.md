@@ -1029,7 +1029,7 @@ Divider inside a dropdown menu.
 
 ### Blade
 
-`<x-oc::dropdown>`
+#### `<x-oc::dropdown>`
 
 | Prop | Default |
 | --- | --- |

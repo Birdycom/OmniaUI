@@ -1052,7 +1052,7 @@ The small "since v0.17.0" pill next to a title. kind: version (since which versi
 
 ### Blade
 
-`<x-oc::badge>`
+#### `<x-oc::badge>`
 
 | Prop | Default |
 | --- | --- |

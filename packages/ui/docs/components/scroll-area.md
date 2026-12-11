@@ -483,7 +483,7 @@ Bounded scroll region (focusable, role=region) with themed scrollbar. `label` = 
 
 ### Blade
 
-`<x-oc::scroll-area>`
+#### `<x-oc::scroll-area>`
 
 | Prop | Default |
 | --- | --- |

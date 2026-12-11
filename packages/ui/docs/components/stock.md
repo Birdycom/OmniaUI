@@ -186,7 +186,7 @@ Stock status with a colored dot (same markup as snippets/stock.html). Default sl
 
 ### Blade
 
-`<x-oc::stock>`
+#### `<x-oc::stock>`
 
 | Prop | Default |
 | --- | --- |
