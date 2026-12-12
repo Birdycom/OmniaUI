@@ -44,7 +44,7 @@
 .oc-btn:where([data-module], [data-module] *):not(:where(
   .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
   .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain,
-  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
+  .oc-btn--soft, .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
   [class*="bg-"]
 )) {
   background: var(--oc-module, var(--oc-primary));
@@ -52,7 +52,7 @@
 .oc-btn:where([data-module], [data-module] *):not(:where(
   .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
   .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain,
-  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
+  .oc-btn--soft, .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
   [class*="text-"]
 )) {
   color: var(--oc-module-fg, var(--oc-primary-foreground));
@@ -60,13 +60,17 @@
 :where(.oc-btn:where([data-module], [data-module] *):not(:where(
   .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
   .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain,
-  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info
+  .oc-btn--soft, .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info
 ))):not(x-oc-btn):not(y-oc-btn) {
   background: var(--oc-module, var(--oc-primary));
   color: var(--oc-module-fg, var(--oc-primary-foreground));
 }
 .oc-btn--link:where([data-module], [data-module] *) { color: var(--oc-module, var(--oc-primary)); }
 .oc-btn--soft-primary:where([data-module], [data-module] *) { --oc-btn-tone: var(--oc-module, var(--oc-primary)); }
+/* Soft gradient (0.19.0): only with data-module on the button itself (module prop); inside a module area the neutral
+   gradient keeps its own look. A tone class (--soft-success and so on) next to it still wins;
+   only --soft-primary follows the module (rule above), as primary does everywhere else. */
+.oc-btn--soft:where([data-module]):not(:where([class*="oc-btn--soft-"])) { --oc-btn-tone: var(--oc-module, var(--oc-primary)); }
 
 /* Badge: only a badge that carries data-module itself (solid) or variant="module" (soft tint, module text). */
 .oc-badge[data-module]:not(:where(

@@ -7,7 +7,7 @@ Themeable building blocks with the `oc-` prefix. Native HTML does the behaviour:
 - **189**components
 - **184**free
 - **5**Pro
-- **9**updated in v0.19.0
+- **10**updated in v0.19.0
 - **12**categories
 - **4**flavours: HTML, React, Vue, Blade (Livewire uses Blade)
 - **4**guides
@@ -29,7 +29,7 @@ npx omniaui list components
 
 Buttons, toggles and the controls people press.
 
-[**Button**Buttons in primary, secondary, outline, ghost, link, destructive and success variants, with sizes, icons, a loading state, toggles and groups._omniaui add button__16 demos_](./components/button.md) [**Button group**Button group: joined buttons with shared borders, side by side or stacked, with a text cell for a count. The text cell is not a button._omniaui add button-group__2 demos_](./components/button-group.md) [**Kbd**Kbd: a keyboard key and a shortcut group such as Ctrl K, with or without a plus between the keys. Used in text, in buttons and next to menu items._omniaui add kbd__2 demos_](./components/kbd.md) [**Segmented control**A radio group drawn as a pill switcher for a single choice. :has() highlights the active segment; arrow keys and form submission work natively._omniaui add segmented__1 demo_](./components/segmented.md) [**Toggle and toggle group**Toggle: a button that stays pressed, on a checkbox, radio or aria-pressed. Icon toggles, joined or spaced groups, single choice and three sizes._omniaui add toggle__3 demos_](./components/toggle.md)
+[**Button**_Updated_Buttons in primary, secondary, outline, ghost, link, destructive and success variants, with sizes, icons, a loading state, toggles and groups._omniaui add button__18 demos_](./components/button.md) [**Button group**Button group: joined buttons with shared borders, side by side or stacked, with a text cell for a count. The text cell is not a button._omniaui add button-group__2 demos_](./components/button-group.md) [**Kbd**Kbd: a keyboard key and a shortcut group such as Ctrl K, with or without a plus between the keys. Used in text, in buttons and next to menu items._omniaui add kbd__2 demos_](./components/kbd.md) [**Segmented control**A radio group drawn as a pill switcher for a single choice. :has() highlights the active segment; arrow keys and form submission work natively._omniaui add segmented__1 demo_](./components/segmented.md) [**Toggle and toggle group**Toggle: a button that stays pressed, on a checkbox, radio or aria-pressed. Icon toggles, joined or spaced groups, single choice and three sizes._omniaui add toggle__3 demos_](./components/toggle.md)
 
 ## Forms
 

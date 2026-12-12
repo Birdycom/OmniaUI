@@ -56,10 +56,12 @@
    by hand. Add .oc-btn--pill for round ends.
    0.18.1: both ends of the fill are capped at a lightness of 0.5 (oklch), so white text keeps at least 4.5:1 on any accent
    and in dark mode too (a light brand color gave 2.3:1, the glow call to action 3.7:1). A dark accent stays as it is.
+   0.19.0: the end is 0.1 darker than the start (and leans further towards --oc-accent-to): with both ends at 0.5 most
+   accents gave two equal ends and the gradient looked like a flat fill. White text: the start is the lightest point.
    --oc-btn-gradient-from / --oc-btn-gradient-to set the ends by hand (then --oc-btn-gradient-ink is yours to check). */
 .oc-btn--gradient {
   --oc-btn-gradient-from: oklab(from var(--oc-accent-from) min(l, 0.5) a b);
-  --oc-btn-gradient-to: oklab(from color-mix(in oklch, var(--oc-accent-from) 72%, var(--oc-accent-to)) min(l, 0.5) a b);
+  --oc-btn-gradient-to: oklab(from color-mix(in oklch, var(--oc-accent-from) 45%, var(--oc-accent-to)) calc(min(l, 0.5) - 0.1) a b);
   border-color: transparent;
   /* border-box: the gradient also runs under the transparent 1px border of .oc-btn; from the padding box it would
      repeat in that border and show a thin stripe of the other end's color on both sides. */
@@ -70,13 +72,8 @@
   .oc-btn--gradient { color: var(--oc-btn-gradient-ink, contrast-color(var(--oc-btn-gradient-from))); }
 }
 .oc-btn--gradient:hover { filter: brightness(0.93); opacity: 1; }
-/* Glass button: the quiet companion of the gradient button, a soft translucent surface with a clear edge. */
-.oc-btn--glass {
-  border-color: var(--oc-border-strong);
-  background: var(--oc-surface);
-  color: var(--oc-foreground);
-}
-.oc-btn--glass:hover { background: var(--oc-surface-strong); }
+/* Glass button (.oc-btn--glass): 0.19.0 draws the same glass as the liquid sheet and the glass bar, from the shared
+   --oc-liquid-* tokens in parts/media-glass-liquid.css (one place to tune it). */
 
 /* Link with an arrow that moves on hover */
 .oc-link-arrow {

@@ -4,7 +4,7 @@
  * button classes ('a', 'span', RouterLink …; disabled/loading then become aria-disabled, other attributes such as `to`
  * fall through). iconStart / iconEnd: webicon names before / after the label (or slots `icon-start` / `icon-end`).
  * Classes: .oc-btn + --secondary/--outline/--ghost/--link/--destructive/--success/--gradient/--glass/--neon,
- * --soft-primary/-success/-warning/-destructive/-info (row actions), --plain (icon only, no surface),
+ * --soft (0.19.0: calm vertical gradient, light and dark; tone = its colour, or module / --oc-btn-tone), --soft-primary/-success/-warning/-destructive/-info (row actions), --plain (icon only, no surface),
  * --xs/--sm/--lg, --icon, --pill, --inline (link button inside running text). `loading` sets aria-busy (spinner).
  * inherit (0.17.1): with outline/ghost on a dark or coloured band, label, border and hover follow the text colour around it.
  * module (0.17.0): data-module (blue, green, purple, gold, cyan, pink, red, orange, teal, slate, or your own name).
@@ -19,8 +19,10 @@ const props = withDefaults(
   defineProps<{
     variant?:
       | 'default' | 'secondary' | 'outline' | 'ghost' | 'link' | 'destructive' | 'success' | 'gradient' | 'glass' | 'neon'
-      | 'soft-primary' | 'soft-success' | 'soft-warning' | 'soft-destructive' | 'soft-info' | 'plain'
+      | 'soft' | 'soft-primary' | 'soft-success' | 'soft-warning' | 'soft-destructive' | 'soft-info' | 'plain'
     size?: 'xs' | 'sm' | 'md' | 'lg'
+    /** 0.19.0: with variant 'soft': colour of the gradient (.oc-btn--soft-{tone}). Own colour: the variable --oc-btn-tone. */
+    tone?: 'primary' | 'success' | 'warning' | 'destructive' | 'info'
     icon?: boolean
     pill?: boolean
     inline?: boolean
@@ -76,6 +78,7 @@ const bind = computed(() => {
 const classes = computed(() => [
   'oc-btn',
   props.variant !== 'default' && `oc-btn--${props.variant}`,
+  props.variant === 'soft' && props.tone && `oc-btn--soft-${props.tone}`,
   props.size !== 'md' && `oc-btn--${props.size}`,
   props.icon && 'oc-btn--icon',
   props.pill && 'oc-btn--pill',

@@ -103,10 +103,11 @@ test("footer bottom bar reaches 4.5:1 on the darkest end of the footer gradient 
 });
 
 // --- 2. gradient button -------------------------------------------------------------------------------------------
-test("gradient button: both ends capped at lightness 0.5, white text 4.5:1 on every accent in light and dark", () => {
+test("gradient button: start capped at lightness 0.5, end 0.1 deeper; white text 4.5:1 on every accent in light and dark", () => {
   // 0.19.0: oklab (same colour, no hue to lose on a near-neutral accent)
   assert.match(showcase, /--oc-btn-gradient-from: oklab\(from var\(--oc-accent-from\) min\(l, 0\.5\) a b\);/);
-  assert.match(showcase, /--oc-btn-gradient-to: oklab\(from color-mix\(in oklch, var\(--oc-accent-from\) 72%, var\(--oc-accent-to\)\) min\(l, 0\.5\) a b\);/);
+  // 0.19.0: the end 0.1 deeper and further towards --oc-accent-to, so the shift shows (both at 0.5 looked flat)
+  assert.match(showcase, /--oc-btn-gradient-to: oklab\(from color-mix\(in oklch, var\(--oc-accent-from\) 45%, var\(--oc-accent-to\)\) calc\(min\(l, 0\.5\) - 0\.1\) a b\);/);
   const cap = (col) => ({ ...col, l: Math.min(col.l, 0.5) });
   const accents = { brand: { from: themeToken("brand-1"), to: themeToken("brand-2") } };
   for (const m of showcase.matchAll(/\.oc-accent--(\w+) \{ --oc-accent-from: light-dark\(var\(--color-([a-z]+-\d+)\), var\(--color-([a-z]+-\d+)\)\); --oc-accent-to: light-dark\(var\(--color-([a-z]+-\d+)\), var\(--color-([a-z]+-\d+)\)\); \}/g)) {
@@ -117,7 +118,9 @@ test("gradient button: both ends capped at lightness 0.5, white text 4.5:1 on ev
   for (const [name, a] of Object.entries(accents)) {
     for (const mode of ["light", "dark"]) {
       const from = cap(a.from[mode]);
-      const to = cap(mixOklch(a.from[mode], a.to[mode], 0.72));
+      const mixed = mixOklch(a.from[mode], a.to[mode], 0.45);
+      const to = { ...mixed, l: Math.min(mixed.l, 0.5) - 0.1 };
+      assert.ok(from.l - to.l >= 0.05, `${name} ${mode}: the two ends differ (${from.l.toFixed(2)} / ${to.l.toFixed(2)})`);
       assert.ok(ratio(WHITE, linearRgb(from)) >= 4.5, `${name} ${mode}: start ${ratio(WHITE, linearRgb(from)).toFixed(2)}`);
       assert.ok(ratio(WHITE, linearRgb(to)) >= 4.5, `${name} ${mode}: end ${ratio(WHITE, linearRgb(to)).toFixed(2)}`);
       worstOld = Math.min(worstOld, ratio(WHITE, linearRgb(a.from[mode])));

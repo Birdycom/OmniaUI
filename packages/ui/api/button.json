@@ -16,13 +16,19 @@
      "name": "variant",
      "type": "ButtonVariant",
      "required": false,
-     "description": "Visual variant (`default` = primary)."
+     "description": "Visual variant (`default` = primary). 0.19.0: `soft`, a calm vertical gradient for light and dark mode."
     },
     {
      "name": "size",
      "type": "ButtonSize",
      "required": false,
      "description": "`md` is the default size and adds no class."
+    },
+    {
+     "name": "tone",
+     "type": "ButtonTone",
+     "required": false,
+     "description": "0.19.0: with variant=\"soft\": the colour of the gradient (`.oc-btn--soft-{tone}`). Omnia colour families: `module`; your own colour: the variable `--oc-btn-tone`."
     },
     {
      "name": "icon",
@@ -87,11 +93,11 @@
  "vue": [
   {
    "component": "OcButton",
-   "description": "Button. Renders <a> when `href` is set, otherwise <button>; `as` (or `is`) renders another tag or component with the button classes ('a', 'span', RouterLink …; disabled/loading then become aria-disabled, other attributes such as `to` fall through). iconStart / iconEnd: webicon names before / after the label (or slots `icon-start` / `icon-end`). Classes: .oc-btn + --secondary/--outline/--ghost/--link/--destructive/--success/--gradient/--glass/--neon, --soft-primary/-success/-warning/-destructive/-info (row actions), --plain (icon only, no surface), --xs/--sm/--lg, --icon, --pill, --inline (link button inside running text). `loading` sets aria-busy (spinner). inherit (0.17.1): with outline/ghost on a dark or coloured band, label, border and hover follow the text colour around it. module (0.17.0): data-module (blue, green, purple, gold, cyan, pink, red, orange, teal, slate, or your own name). float (0.17.0): small icons rise behind the label (.oc-btn--float): 'hearts' or a webicon name ('mdi:star', any registered one).",
+   "description": "Button. Renders <a> when `href` is set, otherwise <button>; `as` (or `is`) renders another tag or component with the button classes ('a', 'span', RouterLink …; disabled/loading then become aria-disabled, other attributes such as `to` fall through). iconStart / iconEnd: webicon names before / after the label (or slots `icon-start` / `icon-end`). Classes: .oc-btn + --secondary/--outline/--ghost/--link/--destructive/--success/--gradient/--glass/--neon, --soft (0.19.0: calm vertical gradient, light and dark; tone = its colour, or module / --oc-btn-tone), --soft-primary/-success/-warning/-destructive/-info (row actions), --plain (icon only, no surface), --xs/--sm/--lg, --icon, --pill, --inline (link button inside running text). `loading` sets aria-busy (spinner). inherit (0.17.1): with outline/ghost on a dark or coloured band, label, border and hover follow the text colour around it. module (0.17.0): data-module (blue, green, purple, gold, cyan, pink, red, orange, teal, slate, or your own name). float (0.17.0): small icons rise behind the label (.oc-btn--float): 'hearts' or a webicon name ('mdi:star', any registered one).",
    "props": [
     {
      "name": "variant",
-     "type": "| 'default' | 'secondary' | 'outline' | 'ghost' | 'link' | 'destructive' | 'success' | 'gradient' | 'glass' | 'neon' | 'soft-primary' | 'soft-success' | 'soft-warning' | 'soft-destructive' | 'soft-info' | 'plain'",
+     "type": "| 'default' | 'secondary' | 'outline' | 'ghost' | 'link' | 'destructive' | 'success' | 'gradient' | 'glass' | 'neon' | 'soft' | 'soft-primary' | 'soft-success' | 'soft-warning' | 'soft-destructive' | 'soft-info' | 'plain'",
      "required": false,
      "description": "",
      "default": "'default'"
@@ -102,6 +108,12 @@
      "required": false,
      "description": "",
      "default": "'md'"
+    },
+    {
+     "name": "tone",
+     "type": "'primary' | 'success' | 'warning' | 'destructive' | 'info'",
+     "required": false,
+     "description": "0.19.0: with variant 'soft': colour of the gradient (.oc-btn--soft-{tone}). Own colour: the variable --oc-btn-tone."
     },
     {
      "name": "icon",
@@ -207,6 +219,10 @@
    },
    {
     "name": "size",
+    "default": "null"
+   },
+   {
+    "name": "tone",
     "default": "null"
    },
    {

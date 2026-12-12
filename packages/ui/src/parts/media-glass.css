@@ -74,11 +74,12 @@
 }
 /* Lens (glass-lens.js, Chromium only): the script builds an SVG filter with a displacement map the exact size of the
    sheet and sets --oc-glass-lens: url(#oc-lens-WxH) and data-oc-lens. The middle of the map is neutral, so only the
-   edge bends what is behind it; the backdrop stays almost sharp. Other browsers (html.oc-no-lens) keep frosted glass. */
-:is(.oc-glass, .oc-glass-bar)[data-oc-lens]::after {
+   edge bends what is behind it; the backdrop stays almost sharp. Other browsers (html.oc-no-lens) keep frosted glass.
+   0.19.0: the glass button (.oc-btn--glass) is the same glass, so it takes the lens too. */
+:is(.oc-glass, .oc-glass-bar, .oc-btn--glass)[data-oc-lens]::after {
   backdrop-filter: var(--oc-glass-lens) blur(var(--oc-glass-lens-blur)) saturate(160%);
 }
-.oc-no-lens :is(.oc-glass, .oc-glass-bar)[data-oc-lens]::after { backdrop-filter: blur(var(--oc-glass-blur)) saturate(160%); }
+.oc-no-lens :is(.oc-glass, .oc-glass-bar, .oc-btn--glass)[data-oc-lens]::after { backdrop-filter: blur(var(--oc-glass-blur)) saturate(160%); }
 .oc-lens-defs { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; pointer-events: none; }
 
 /* Panel: a layer inside a sheet (a group of settings, a meter, a list): a second, lighter pane of glass with its own
@@ -119,7 +120,7 @@
     --oc-glass-panel-strong: var(--oc-muted);
   }
   .oc-glass::after,
-  :is(.oc-glass, .oc-glass-bar)[data-oc-lens]::after { backdrop-filter: none; background-image: none; }
+  :is(.oc-glass, .oc-glass-bar, .oc-btn--glass)[data-oc-lens]::after { backdrop-filter: none; background-image: none; }
 }
 /* No backdrop-filter (older browsers, some embedded web views): an unblurred see-through sheet is unreadable, so the
    tint turns nearly solid. */

@@ -352,7 +352,7 @@ flex-direction: column;
 .oc-btn:not(:where(
   .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
   .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain, .oc-btn--toggle,
-  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
+  .oc-btn--soft, .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
   [class*="bg-"]
 )):hover {
   background-color: color-mix(in oklab, var(--oc-module, var(--oc-primary)) var(--oc-btn-hover-mix, 100%), var(--oc-btn-hover-tint, var(--oc-foreground)));
@@ -512,14 +512,15 @@ flex-direction: column;
 .oc-btn > iconify-icon { font-size: 1.15em; flex-shrink: 0; }
 
 /* Soft — tinted background in a tone, for row actions (edit, view, delete …) and quiet secondary actions.
-   --soft-primary | --soft-success | --soft-warning | --soft-destructive | --soft-info */
-.oc-btn[class*="oc-btn--soft-"] {
+   --soft-primary | --soft-success | --soft-warning | --soft-destructive | --soft-info
+   Next to .oc-btn--soft (0.19.0) a tone class only gives its colour to the gradient (the :where() adds no specificity). */
+.oc-btn[class*="oc-btn--soft-"]:not(:where(.oc-btn--soft)) {
   background: light-dark(oklab(from var(--oc-btn-tone) l a b / 0.12), oklab(from var(--oc-btn-tone) l a b / 0.22));
   /* Light mode: never lighter than L 0.45, so the label reads at 4.5:1 on its own tint (warning, success). */
   color: light-dark(oklab(from var(--oc-btn-tone) min(l, 0.45) a b), var(--oc-btn-tone));
   border-color: transparent;
 }
-.oc-btn[class*="oc-btn--soft-"]:hover {
+.oc-btn[class*="oc-btn--soft-"]:not(:where(.oc-btn--soft)):hover {
   background: light-dark(oklab(from var(--oc-btn-tone) l a b / 0.2), oklab(from var(--oc-btn-tone) l a b / 0.32));
   opacity: 1;
 }
@@ -528,6 +529,57 @@ flex-direction: column;
 .oc-btn--soft-warning { --oc-btn-tone: var(--oc-warning); }
 .oc-btn--soft-destructive { --oc-btn-tone: var(--oc-destructive); }
 .oc-btn--soft-info { --oc-btn-tone: var(--oc-info, light-dark(var(--color-deepskyblue-70), var(--color-skyblue-50))); }
+
+/* Soft (0.19.0) — a calm vertical gradient with a thin edge, no glow and no lift. Without a tone it is neutral: white-2 to
+   mistblue-20 in light mode, black-40 to black-20 in dark mode.
+   Colour, from the quickest to the most by hand:
+   - a tone class next to it: .oc-btn--soft-primary | -success | -warning | -destructive | -info (React/Vue/Blade: tone);
+   - a module colour on the button: data-module="green" (module prop: blue, green, purple, gold, cyan, pink, red, orange,
+     teal, slate or your own name);
+   - one variable, your own colour: --oc-btn-tone (e.g. var(--color-purple-60)). Both ends of the gradient, the edge and
+     the label are mixed from it per theme; the label stays at 4.5:1 or more, also pressed (light: the deep end at L 0.85 or more, the label at L 0.38 at most, dark: L 0.9 at least, chroma capped so the
+     colour stays inside sRGB and is not clipped to a lighter or darker one);
+   - two variables, your own ends: --oc-btn-soft-from / --oc-btn-soft-to, each best a light-dark() pair; then
+     --oc-btn-soft-ink (label) and --oc-btn-soft-edge are yours to check too.
+   The --oc-btn-soft-tint-* values hold var(--oc-btn-tone) without a fallback: without a tone they are invalid and the
+   var() chains below fall back to the neutral tokens.
+   Base: one gradient whose stops are light-dark() colours (every browser with light-dark()). Where light-dark() also takes
+   images, a light-dark() of two gradients replaces it inside @supports: a var() in that declaration would otherwise make
+   it invalid at computed time in older browsers and wipe out the fallback. Both give the same picture.
+   Hover and pressed mix the ends 8% / 14% towards the label colour: deeper in light mode, lighter in dark mode. */
+.oc-btn--soft {
+  --oc-btn-soft-tint-lf: color-mix(in oklab, var(--oc-btn-tone) 8%, var(--color-white-2));
+  --oc-btn-soft-tint-lt: oklch(from color-mix(in oklab, var(--oc-btn-tone) 24%, var(--color-white-2)) max(l, 0.85) c h);
+  --oc-btn-soft-tint-df: color-mix(in oklab, var(--oc-btn-tone) 14%, var(--color-black-40));
+  --oc-btn-soft-tint-dt: color-mix(in oklab, var(--oc-btn-tone) 24%, var(--color-black-30));
+  --oc-btn-soft-tint-edge: light-dark(color-mix(in oklab, var(--oc-btn-tone) 40%, var(--color-white-2)), color-mix(in oklab, var(--oc-btn-tone) 45%, var(--color-black-30)));
+  --oc-btn-soft-tint-ink: light-dark(oklch(from var(--oc-btn-tone) min(l, 0.38) min(c, 0.11) h), oklch(from var(--oc-btn-tone) max(l, 0.9) min(c, 0.05) h));
+  --oc-btn-soft-lf: var(--oc-btn-soft-from, var(--oc-btn-soft-tint-lf, var(--color-white-2)));
+  --oc-btn-soft-lt: var(--oc-btn-soft-to, var(--oc-btn-soft-tint-lt, var(--color-mistblue-20)));
+  --oc-btn-soft-df: var(--oc-btn-soft-from, var(--oc-btn-soft-tint-df, var(--color-black-40)));
+  --oc-btn-soft-dt: var(--oc-btn-soft-to, var(--oc-btn-soft-tint-dt, var(--color-black-20)));
+  --oc-btn-soft-fg: var(--oc-btn-soft-ink, var(--oc-btn-soft-tint-ink, light-dark(var(--color-black-40), var(--color-white-2))));
+  --oc-btn-soft-shade: 0%;
+  border-color: var(--oc-btn-soft-edge, var(--oc-btn-soft-tint-edge, light-dark(var(--color-mistblue-40), var(--color-black-10))));
+  /* border-box: the gradient also runs under the 1px edge, so no stripe of the other end shows at the sides. */
+  background: linear-gradient(
+    color-mix(in oklab, light-dark(var(--oc-btn-soft-lf), var(--oc-btn-soft-df)), var(--oc-btn-soft-fg) var(--oc-btn-soft-shade)),
+    color-mix(in oklab, light-dark(var(--oc-btn-soft-lt), var(--oc-btn-soft-dt)), var(--oc-btn-soft-fg) var(--oc-btn-soft-shade))
+  ) border-box;
+  color: var(--oc-btn-soft-fg);
+}
+@supports (background-image: light-dark(linear-gradient(white, white), linear-gradient(black, black))) {
+  .oc-btn--soft {
+    background-image: light-dark(
+      linear-gradient(color-mix(in oklab, var(--oc-btn-soft-lf), var(--oc-btn-soft-fg) var(--oc-btn-soft-shade)), color-mix(in oklab, var(--oc-btn-soft-lt), var(--oc-btn-soft-fg) var(--oc-btn-soft-shade))),
+      linear-gradient(color-mix(in oklab, var(--oc-btn-soft-df), var(--oc-btn-soft-fg) var(--oc-btn-soft-shade)), color-mix(in oklab, var(--oc-btn-soft-dt), var(--oc-btn-soft-fg) var(--oc-btn-soft-shade)))
+    );
+  }
+}
+.oc-btn--soft:hover,
+.oc-btn--soft[aria-expanded="true"] { --oc-btn-soft-shade: 8%; opacity: 1; }
+.oc-btn--soft:active,
+.oc-btn--soft[aria-pressed="true"] { --oc-btn-soft-shade: 14%; }
 
 /* Plain — only the icon: no surface, no padding; muted until hovered (menus, toolbars, inline actions). */
 .oc-btn--plain {

@@ -2,7 +2,7 @@
 // Map: browser check (Chromium only) -> displacement map (SVG data URI, size of the sheet) -> filter store (one hidden
 //      <svg>, one <filter> per size, counted) -> bind one sheet (ResizeObserver, --oc-glass-lens, data-oc-lens) ->
 //      init every sheet -> drag (optional: data-oc-glass-drag, pointer + keyboard, clamped to its area) -> boot
-// The lens of the glass (.oc-glass, .oc-glass-bar; parts/media-glass.css): the backdrop stays sharp and bends at the
+// The lens of the glass (.oc-glass, .oc-glass-bar, 0.19.0 also the glass button .oc-btn--glass; parts/media-glass.css): the backdrop stays sharp and bends at the
 // edge, as through a thick piece of glass. Recipe: a map the exact size of the sheet with red running left to right and
 // blue top to bottom (screen-blended), and a blurred purple (half red, half blue = no shift) rectangle over the middle,
 // so only the edge moves; an SVG filter feImage + feDisplacementMap reads it, backdrop-filter: url(#…) applies it.
@@ -34,7 +34,7 @@ export const LENS_SCALE = -80;
 /** Sheets the auto-start (and initGlassLens) gives a lens. */
 /** Never a lens: a desktop window (the OS draws the blur), Pro's own lens, or switched off. */
 const SKIP = ".oc-glass--flat, .oc-glass--lens, [data-oc-glass-lens=\"off\"]";
-export const LENS_SELECTOR = `:is(.oc-glass, .oc-glass-bar, [data-oc-glass-lens]):not(${SKIP})`;
+export const LENS_SELECTOR = `:is(.oc-glass, .oc-glass-bar, .oc-btn--glass, [data-oc-glass-lens]):not(${SKIP})`;
 
 /** True in Chromium browsers, the only ones that apply an SVG filter in backdrop-filter. */
 export function supportsGlassLens(nav = typeof navigator === "undefined" ? undefined : navigator) {

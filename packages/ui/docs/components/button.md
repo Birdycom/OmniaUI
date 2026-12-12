@@ -755,6 +755,486 @@ class QuoteActions extends Component
 </div>
 ```
 
+### Soft gradient
+
+`--soft` is the neutral member of the soft family: a calm vertical gradient from the OmniaCSS colour tokens, white-2 to mistblue-20 in light mode and black-40 to black-20 in dark mode, picked with [`light-dark()` with images](https://omniacss.eu/docs/colors/functions#light-dark-images). Browsers that do not take images in `light-dark()` yet get the same gradient from `light-dark()` colour stops. Hover, pressed, focus, disabled and loading work as on every button, in every size and as an icon button. Below the same buttons in a `.scheme-light` and a `.scheme-dark` area.
+
+#### Button - soft gradient
+
+HTML:
+
+```html
+<div class="scheme-light d-grid gap-0.7">
+  <!-- sizes -->
+  <div class="d-flex flex-wrap align-items-center gap-0.5">
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--xs">Extra small</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--sm">Small</button>
+    <button type="button" class="oc-btn oc-btn--soft">Medium</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--lg">Large</button>
+  </div>
+  <!-- icon, icon only, loading and disabled -->
+  <div class="d-flex flex-wrap align-items-center gap-0.5">
+    <button type="button" class="oc-btn oc-btn--soft"><iconify-icon icon="mdi:plus" aria-hidden="true"></iconify-icon>New customer</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--icon" aria-label="Add to favorites"><iconify-icon icon="mdi:star-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft" aria-busy="true" disabled>Saving</button>
+    <button type="button" class="oc-btn oc-btn--soft" disabled>Archived</button>
+  </div>
+</div>
+
+<!-- the same buttons; light-dark() picks the dark gradient here -->
+<div class="scheme-dark d-grid gap-0.7">
+  <!-- sizes -->
+  <div class="d-flex flex-wrap align-items-center gap-0.5">
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--xs">Extra small</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--sm">Small</button>
+    <button type="button" class="oc-btn oc-btn--soft">Medium</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--lg">Large</button>
+  </div>
+  <!-- icon, icon only, loading and disabled -->
+  <div class="d-flex flex-wrap align-items-center gap-0.5">
+    <button type="button" class="oc-btn oc-btn--soft"><iconify-icon icon="mdi:plus" aria-hidden="true"></iconify-icon>New customer</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--icon" aria-label="Add to favorites"><iconify-icon icon="mdi:star-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft" aria-busy="true" disabled>Saving</button>
+    <button type="button" class="oc-btn oc-btn--soft" disabled>Archived</button>
+  </div>
+</div>
+```
+
+React:
+
+```tsx
+import { Button, Webicon } from "@birdycom/omniaui-react";
+
+function SoftButtons() {
+  return (
+    <>
+      <Button variant="soft" size="xs">Extra small</Button>
+      <Button variant="soft" size="sm">Small</Button>
+      <Button variant="soft">Medium</Button>
+      <Button variant="soft" size="lg">Large</Button>
+      <Button variant="soft" iconStart="mdi:plus">New customer</Button>
+      <Button variant="soft" icon aria-label="Add to favorites"><Webicon name="mdi:star-outline" /></Button>
+      <Button variant="soft" loading>Saving</Button>
+      <Button variant="soft" disabled>Archived</Button>
+    </>
+  );
+}
+
+export function Example() {
+  return (
+    <>
+      <div className="scheme-light"><SoftButtons /></div>
+      <div className="scheme-dark"><SoftButtons /></div>
+    </>
+  );
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { OcButton, OcWebicon } from '@birdycom/omniaui-vue'
+
+const schemes = ['scheme-light', 'scheme-dark']
+</script>
+
+<template>
+  <div v-for="scheme in schemes" :key="scheme" :class="scheme">
+    <OcButton variant="soft" size="xs">Extra small</OcButton>
+    <OcButton variant="soft" size="sm">Small</OcButton>
+    <OcButton variant="soft">Medium</OcButton>
+    <OcButton variant="soft" size="lg">Large</OcButton>
+    <OcButton variant="soft" icon-start="mdi:plus">New customer</OcButton>
+    <OcButton variant="soft" icon aria-label="Add to favorites"><OcWebicon name="mdi:star-outline" /></OcButton>
+    <OcButton variant="soft" loading>Saving</OcButton>
+    <OcButton variant="soft" disabled>Archived</OcButton>
+  </div>
+</template>
+```
+
+Blade:
+
+```blade
+@foreach (['scheme-light', 'scheme-dark'] as $scheme)
+    <div class="{{ $scheme }}">
+        <x-oc::button variant="soft" size="xs">Extra small</x-oc::button>
+        <x-oc::button variant="soft" size="sm">Small</x-oc::button>
+        <x-oc::button variant="soft">Medium</x-oc::button>
+        <x-oc::button variant="soft" size="lg">Large</x-oc::button>
+        <x-oc::button variant="soft" icon-start="mdi:plus">New customer</x-oc::button>
+        <x-oc::button variant="soft" icon aria-label="Add to favorites"><x-oc::webicon name="mdi:star-outline" /></x-oc::button>
+        <x-oc::button variant="soft" loading>Saving</x-oc::button>
+        <x-oc::button variant="soft" disabled>Archived</x-oc::button>
+    </div>
+@endforeach
+```
+
+Livewire:
+
+```livewire
+<?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class SoftButtons extends Component
+{
+    public bool $saving = true;
+
+    public bool $archived = true;
+
+    public function addCustomer(): void
+    {
+        // …
+    }
+
+    public function render()
+    {
+        return view('livewire.soft-buttons');
+    }
+}
+
+{{-- resources/views/livewire/soft-buttons.blade.php --}}
+<div>
+    @foreach (['scheme-light', 'scheme-dark'] as $scheme)
+        <div class="{{ $scheme }}">
+            <x-oc::button variant="soft" size="xs">Extra small</x-oc::button>
+            <x-oc::button variant="soft" size="sm">Small</x-oc::button>
+            <x-oc::button variant="soft">Medium</x-oc::button>
+            <x-oc::button variant="soft" size="lg">Large</x-oc::button>
+            <x-oc::button variant="soft" icon-start="mdi:plus" wire:click="addCustomer">New customer</x-oc::button>
+            <x-oc::button variant="soft" icon aria-label="Add to favorites"><x-oc::webicon name="mdi:star-outline" /></x-oc::button>
+            <x-oc::button variant="soft" :loading="$saving">Saving</x-oc::button>
+            <x-oc::button variant="soft" :disabled="$archived">Archived</x-oc::button>
+        </div>
+    @endforeach
+</div>
+```
+
+In colour: a `tone` (`.oc-btn--soft-primary`, `-success`, `-warning`, `-destructive`, `-info` next to `.oc-btn--soft`), a [module colour](./module-color.md) on the button (`data-module`, any Omnia colour family) or your own colour in one variable, `--oc-btn-tone`, set on one class of your own (below: `.brand-soft`). Both ends of the gradient, the edge and the label are mixed from it per theme; the label keeps at least 4.5:1. For both ends by hand: `--oc-btn-soft-from` and `--oc-btn-soft-to`, each a `light-dark()` pair.
+
+#### Button - soft gradient colours
+
+HTML:
+
+```html
+<div class="scheme-light d-grid gap-0.7">
+  <!-- text -->
+  <div class="d-flex flex-wrap align-items-center gap-0.5">
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-primary">Primary</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success">Success</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-warning">Warning</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive">Destructive</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-info">Info</button>
+    <button type="button" class="oc-btn oc-btn--soft" data-module="teal">Module teal</button>
+    <button type="button" class="oc-btn oc-btn--soft" data-module="purple">Module purple</button>
+    <!-- your own colour: one class that sets one variable (see the style below) -->
+    <button type="button" class="oc-btn oc-btn--soft brand-soft">Own colour</button>
+  </div>
+  <!-- icon before or after the label -->
+  <div class="d-flex flex-wrap align-items-center gap-0.5">
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-primary"><iconify-icon icon="mdi:content-save-outline" aria-hidden="true"></iconify-icon>Save</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success"><iconify-icon icon="mdi:check" aria-hidden="true"></iconify-icon>Approve</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-warning"><iconify-icon icon="mdi:alert-outline" aria-hidden="true"></iconify-icon>Review</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive"><iconify-icon icon="mdi:delete-outline" aria-hidden="true"></iconify-icon>Delete</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-info">Details<iconify-icon icon="mdi:chevron-right" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft" data-module="teal">Open team<iconify-icon icon="mdi:open-in-new" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft" data-module="purple">Share<iconify-icon icon="mdi:share-variant-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft brand-soft">Continue<iconify-icon icon="mdi:arrow-right" aria-hidden="true"></iconify-icon></button>
+  </div>
+  <!-- icon only: always an aria-label -->
+  <div class="d-flex flex-wrap align-items-center gap-0.5">
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-primary oc-btn--icon" aria-label="Save"><iconify-icon icon="mdi:content-save-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success oc-btn--icon" aria-label="Approve"><iconify-icon icon="mdi:check" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-warning oc-btn--icon" aria-label="Review"><iconify-icon icon="mdi:alert-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive oc-btn--icon" aria-label="Delete"><iconify-icon icon="mdi:delete-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-info oc-btn--icon" aria-label="Details"><iconify-icon icon="mdi:information-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--icon" data-module="teal" aria-label="Open team"><iconify-icon icon="mdi:account-group-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--icon" data-module="purple" aria-label="Share"><iconify-icon icon="mdi:share-variant-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft brand-soft oc-btn--icon" aria-label="Add to favourites"><iconify-icon icon="mdi:heart-outline" aria-hidden="true"></iconify-icon></button>
+  </div>
+  <!-- loading (the first icon makes way for the spinner) and disabled -->
+  <div class="d-flex flex-wrap align-items-center gap-0.5">
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive" aria-busy="true" disabled><iconify-icon icon="mdi:delete-outline" aria-hidden="true"></iconify-icon>Deleting</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success" disabled><iconify-icon icon="mdi:check" aria-hidden="true"></iconify-icon>Approved</button>
+    <button type="button" class="oc-btn oc-btn--soft" data-module="teal" disabled>Open team<iconify-icon icon="mdi:open-in-new" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft brand-soft oc-btn--icon" aria-label="Add to favourites" disabled><iconify-icon icon="mdi:heart-outline" aria-hidden="true"></iconify-icon></button>
+  </div>
+</div>
+
+<!-- the same buttons; light-dark() picks the dark ends here -->
+<div class="scheme-dark d-grid gap-0.7">
+  <!-- text -->
+  <div class="d-flex flex-wrap align-items-center gap-0.5">
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-primary">Primary</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success">Success</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-warning">Warning</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive">Destructive</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-info">Info</button>
+    <button type="button" class="oc-btn oc-btn--soft" data-module="teal">Module teal</button>
+    <button type="button" class="oc-btn oc-btn--soft" data-module="purple">Module purple</button>
+    <button type="button" class="oc-btn oc-btn--soft brand-soft">Own colour</button>
+  </div>
+  <!-- icon before or after the label -->
+  <div class="d-flex flex-wrap align-items-center gap-0.5">
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-primary"><iconify-icon icon="mdi:content-save-outline" aria-hidden="true"></iconify-icon>Save</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success"><iconify-icon icon="mdi:check" aria-hidden="true"></iconify-icon>Approve</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-warning"><iconify-icon icon="mdi:alert-outline" aria-hidden="true"></iconify-icon>Review</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive"><iconify-icon icon="mdi:delete-outline" aria-hidden="true"></iconify-icon>Delete</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-info">Details<iconify-icon icon="mdi:chevron-right" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft" data-module="teal">Open team<iconify-icon icon="mdi:open-in-new" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft" data-module="purple">Share<iconify-icon icon="mdi:share-variant-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft brand-soft">Continue<iconify-icon icon="mdi:arrow-right" aria-hidden="true"></iconify-icon></button>
+  </div>
+  <!-- icon only: always an aria-label -->
+  <div class="d-flex flex-wrap align-items-center gap-0.5">
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-primary oc-btn--icon" aria-label="Save"><iconify-icon icon="mdi:content-save-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success oc-btn--icon" aria-label="Approve"><iconify-icon icon="mdi:check" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-warning oc-btn--icon" aria-label="Review"><iconify-icon icon="mdi:alert-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive oc-btn--icon" aria-label="Delete"><iconify-icon icon="mdi:delete-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-info oc-btn--icon" aria-label="Details"><iconify-icon icon="mdi:information-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--icon" data-module="teal" aria-label="Open team"><iconify-icon icon="mdi:account-group-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--icon" data-module="purple" aria-label="Share"><iconify-icon icon="mdi:share-variant-outline" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft brand-soft oc-btn--icon" aria-label="Add to favourites"><iconify-icon icon="mdi:heart-outline" aria-hidden="true"></iconify-icon></button>
+  </div>
+  <!-- loading (the first icon makes way for the spinner) and disabled -->
+  <div class="d-flex flex-wrap align-items-center gap-0.5">
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive" aria-busy="true" disabled><iconify-icon icon="mdi:delete-outline" aria-hidden="true"></iconify-icon>Deleting</button>
+    <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success" disabled><iconify-icon icon="mdi:check" aria-hidden="true"></iconify-icon>Approved</button>
+    <button type="button" class="oc-btn oc-btn--soft" data-module="teal" disabled>Open team<iconify-icon icon="mdi:open-in-new" aria-hidden="true"></iconify-icon></button>
+    <button type="button" class="oc-btn oc-btn--soft brand-soft oc-btn--icon" aria-label="Add to favourites" disabled><iconify-icon icon="mdi:heart-outline" aria-hidden="true"></iconify-icon></button>
+  </div>
+</div>
+
+<style>
+  /* your own colour: one variable on one class */
+  .brand-soft { --oc-btn-tone: var(--color-coral-60); }
+</style>
+```
+
+React:
+
+```tsx
+import { Button, Webicon } from "@birdycom/omniaui-react";
+
+// your own colour, in your CSS: .brand-soft { --oc-btn-tone: var(--color-coral-60); }
+
+function SoftColours() {
+  return (
+    <>
+      {/* text */}
+      <Button variant="soft" tone="primary">Primary</Button>
+      <Button variant="soft" tone="success">Success</Button>
+      <Button variant="soft" tone="warning">Warning</Button>
+      <Button variant="soft" tone="destructive">Destructive</Button>
+      <Button variant="soft" tone="info">Info</Button>
+      <Button variant="soft" module="teal">Module teal</Button>
+      <Button variant="soft" module="purple">Module purple</Button>
+      <Button variant="soft" className="brand-soft">Own colour</Button>
+      {/* icon before or after the label */}
+      <Button variant="soft" tone="primary" iconStart="mdi:content-save-outline">Save</Button>
+      <Button variant="soft" tone="success" iconStart="mdi:check">Approve</Button>
+      <Button variant="soft" tone="warning" iconStart="mdi:alert-outline">Review</Button>
+      <Button variant="soft" tone="destructive" iconStart="mdi:delete-outline">Delete</Button>
+      <Button variant="soft" tone="info" iconEnd="mdi:chevron-right">Details</Button>
+      <Button variant="soft" module="teal" iconEnd="mdi:open-in-new">Open team</Button>
+      <Button variant="soft" module="purple" iconEnd="mdi:share-variant-outline">Share</Button>
+      <Button variant="soft" className="brand-soft" iconEnd="mdi:arrow-right">Continue</Button>
+      {/* icon only: always an aria-label */}
+      <Button variant="soft" tone="primary" icon aria-label="Save"><Webicon name="mdi:content-save-outline" /></Button>
+      <Button variant="soft" tone="success" icon aria-label="Approve"><Webicon name="mdi:check" /></Button>
+      <Button variant="soft" tone="warning" icon aria-label="Review"><Webicon name="mdi:alert-outline" /></Button>
+      <Button variant="soft" tone="destructive" icon aria-label="Delete"><Webicon name="mdi:delete-outline" /></Button>
+      <Button variant="soft" tone="info" icon aria-label="Details"><Webicon name="mdi:information-outline" /></Button>
+      <Button variant="soft" module="teal" icon aria-label="Open team"><Webicon name="mdi:account-group-outline" /></Button>
+      <Button variant="soft" module="purple" icon aria-label="Share"><Webicon name="mdi:share-variant-outline" /></Button>
+      <Button variant="soft" className="brand-soft" icon aria-label="Add to favourites"><Webicon name="mdi:heart-outline" /></Button>
+      {/* loading (the first icon makes way for the spinner) and disabled */}
+      <Button variant="soft" tone="destructive" iconStart="mdi:delete-outline" loading>Deleting</Button>
+      <Button variant="soft" tone="success" iconStart="mdi:check" disabled>Approved</Button>
+      <Button variant="soft" module="teal" iconEnd="mdi:open-in-new" disabled>Open team</Button>
+      <Button variant="soft" className="brand-soft" icon aria-label="Add to favourites" disabled><Webicon name="mdi:heart-outline" /></Button>
+    </>
+  );
+}
+
+export function Example() {
+  return (
+    <>
+      <div className="scheme-light"><SoftColours /></div>
+      <div className="scheme-dark"><SoftColours /></div>
+    </>
+  );
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { OcButton, OcWebicon } from '@birdycom/omniaui-vue'
+
+const schemes = ['scheme-light', 'scheme-dark']
+</script>
+
+<template>
+  <div v-for="scheme in schemes" :key="scheme" :class="scheme">
+    <!-- text -->
+    <OcButton variant="soft" tone="primary">Primary</OcButton>
+    <OcButton variant="soft" tone="success">Success</OcButton>
+    <OcButton variant="soft" tone="warning">Warning</OcButton>
+    <OcButton variant="soft" tone="destructive">Destructive</OcButton>
+    <OcButton variant="soft" tone="info">Info</OcButton>
+    <OcButton variant="soft" module="teal">Module teal</OcButton>
+    <OcButton variant="soft" module="purple">Module purple</OcButton>
+    <OcButton variant="soft" class="brand-soft">Own colour</OcButton>
+    <!-- icon before or after the label -->
+    <OcButton variant="soft" tone="primary" icon-start="mdi:content-save-outline">Save</OcButton>
+    <OcButton variant="soft" tone="success" icon-start="mdi:check">Approve</OcButton>
+    <OcButton variant="soft" tone="warning" icon-start="mdi:alert-outline">Review</OcButton>
+    <OcButton variant="soft" tone="destructive" icon-start="mdi:delete-outline">Delete</OcButton>
+    <OcButton variant="soft" tone="info" icon-end="mdi:chevron-right">Details</OcButton>
+    <OcButton variant="soft" module="teal" icon-end="mdi:open-in-new">Open team</OcButton>
+    <OcButton variant="soft" module="purple" icon-end="mdi:share-variant-outline">Share</OcButton>
+    <OcButton variant="soft" class="brand-soft" icon-end="mdi:arrow-right">Continue</OcButton>
+    <!-- icon only: always an aria-label -->
+    <OcButton variant="soft" tone="primary" icon aria-label="Save"><OcWebicon name="mdi:content-save-outline" /></OcButton>
+    <OcButton variant="soft" tone="success" icon aria-label="Approve"><OcWebicon name="mdi:check" /></OcButton>
+    <OcButton variant="soft" tone="warning" icon aria-label="Review"><OcWebicon name="mdi:alert-outline" /></OcButton>
+    <OcButton variant="soft" tone="destructive" icon aria-label="Delete"><OcWebicon name="mdi:delete-outline" /></OcButton>
+    <OcButton variant="soft" tone="info" icon aria-label="Details"><OcWebicon name="mdi:information-outline" /></OcButton>
+    <OcButton variant="soft" module="teal" icon aria-label="Open team"><OcWebicon name="mdi:account-group-outline" /></OcButton>
+    <OcButton variant="soft" module="purple" icon aria-label="Share"><OcWebicon name="mdi:share-variant-outline" /></OcButton>
+    <OcButton variant="soft" class="brand-soft" icon aria-label="Add to favourites"><OcWebicon name="mdi:heart-outline" /></OcButton>
+    <!-- loading (the first icon makes way for the spinner) and disabled -->
+    <OcButton variant="soft" tone="destructive" icon-start="mdi:delete-outline" loading>Deleting</OcButton>
+    <OcButton variant="soft" tone="success" icon-start="mdi:check" disabled>Approved</OcButton>
+    <OcButton variant="soft" module="teal" icon-end="mdi:open-in-new" disabled>Open team</OcButton>
+    <OcButton variant="soft" class="brand-soft" icon aria-label="Add to favourites" disabled><OcWebicon name="mdi:heart-outline" /></OcButton>
+  </div>
+</template>
+
+<style>
+/* your own colour: one variable on one class */
+.brand-soft { --oc-btn-tone: var(--color-coral-60); }
+</style>
+```
+
+Blade:
+
+```blade
+@foreach (['scheme-light', 'scheme-dark'] as $scheme)
+    <div class="{{ $scheme }}">
+        {{-- text --}}
+        <x-oc::button variant="soft" tone="primary">Primary</x-oc::button>
+        <x-oc::button variant="soft" tone="success">Success</x-oc::button>
+        <x-oc::button variant="soft" tone="warning">Warning</x-oc::button>
+        <x-oc::button variant="soft" tone="destructive">Destructive</x-oc::button>
+        <x-oc::button variant="soft" tone="info">Info</x-oc::button>
+        <x-oc::button variant="soft" module="teal">Module teal</x-oc::button>
+        <x-oc::button variant="soft" module="purple">Module purple</x-oc::button>
+        <x-oc::button variant="soft" class="brand-soft">Own colour</x-oc::button>
+        {{-- icon before or after the label --}}
+        <x-oc::button variant="soft" tone="primary" icon-start="mdi:content-save-outline">Save</x-oc::button>
+        <x-oc::button variant="soft" tone="success" icon-start="mdi:check">Approve</x-oc::button>
+        <x-oc::button variant="soft" tone="warning" icon-start="mdi:alert-outline">Review</x-oc::button>
+        <x-oc::button variant="soft" tone="destructive" icon-start="mdi:delete-outline">Delete</x-oc::button>
+        <x-oc::button variant="soft" tone="info" icon-end="mdi:chevron-right">Details</x-oc::button>
+        <x-oc::button variant="soft" module="teal" icon-end="mdi:open-in-new">Open team</x-oc::button>
+        <x-oc::button variant="soft" module="purple" icon-end="mdi:share-variant-outline">Share</x-oc::button>
+        <x-oc::button variant="soft" class="brand-soft" icon-end="mdi:arrow-right">Continue</x-oc::button>
+        {{-- icon only: always an aria-label --}}
+        <x-oc::button variant="soft" tone="primary" icon aria-label="Save"><x-oc::webicon name="mdi:content-save-outline" /></x-oc::button>
+        <x-oc::button variant="soft" tone="success" icon aria-label="Approve"><x-oc::webicon name="mdi:check" /></x-oc::button>
+        <x-oc::button variant="soft" tone="warning" icon aria-label="Review"><x-oc::webicon name="mdi:alert-outline" /></x-oc::button>
+        <x-oc::button variant="soft" tone="destructive" icon aria-label="Delete"><x-oc::webicon name="mdi:delete-outline" /></x-oc::button>
+        <x-oc::button variant="soft" tone="info" icon aria-label="Details"><x-oc::webicon name="mdi:information-outline" /></x-oc::button>
+        <x-oc::button variant="soft" module="teal" icon aria-label="Open team"><x-oc::webicon name="mdi:account-group-outline" /></x-oc::button>
+        <x-oc::button variant="soft" module="purple" icon aria-label="Share"><x-oc::webicon name="mdi:share-variant-outline" /></x-oc::button>
+        <x-oc::button variant="soft" class="brand-soft" icon aria-label="Add to favourites"><x-oc::webicon name="mdi:heart-outline" /></x-oc::button>
+        {{-- loading (the first icon makes way for the spinner) and disabled --}}
+        <x-oc::button variant="soft" tone="destructive" icon-start="mdi:delete-outline" loading>Deleting</x-oc::button>
+        <x-oc::button variant="soft" tone="success" icon-start="mdi:check" disabled>Approved</x-oc::button>
+        <x-oc::button variant="soft" module="teal" icon-end="mdi:open-in-new" disabled>Open team</x-oc::button>
+        <x-oc::button variant="soft" class="brand-soft" icon aria-label="Add to favourites" disabled><x-oc::webicon name="mdi:heart-outline" /></x-oc::button>
+    </div>
+@endforeach
+
+<style>
+    /* your own colour: one variable on one class */
+    .brand-soft { --oc-btn-tone: var(--color-coral-60); }
+</style>
+```
+
+Livewire:
+
+```livewire
+<?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class SoftColours extends Component
+{
+    public bool $deleting = true;
+
+    public bool $approved = true;
+
+    public function render()
+    {
+        return view('livewire.soft-colours');
+    }
+}
+
+{{-- resources/views/livewire/soft-colours.blade.php --}}
+<div>
+    @foreach (['scheme-light', 'scheme-dark'] as $scheme)
+        <div class="{{ $scheme }}">
+            {{-- text --}}
+            <x-oc::button variant="soft" tone="primary">Primary</x-oc::button>
+            <x-oc::button variant="soft" tone="success">Success</x-oc::button>
+            <x-oc::button variant="soft" tone="warning">Warning</x-oc::button>
+            <x-oc::button variant="soft" tone="destructive">Destructive</x-oc::button>
+            <x-oc::button variant="soft" tone="info">Info</x-oc::button>
+            <x-oc::button variant="soft" module="teal">Module teal</x-oc::button>
+            <x-oc::button variant="soft" module="purple">Module purple</x-oc::button>
+            <x-oc::button variant="soft" class="brand-soft">Own colour</x-oc::button>
+            {{-- icon before or after the label --}}
+            <x-oc::button variant="soft" tone="primary" icon-start="mdi:content-save-outline">Save</x-oc::button>
+            <x-oc::button variant="soft" tone="success" icon-start="mdi:check">Approve</x-oc::button>
+            <x-oc::button variant="soft" tone="warning" icon-start="mdi:alert-outline">Review</x-oc::button>
+            <x-oc::button variant="soft" tone="destructive" icon-start="mdi:delete-outline">Delete</x-oc::button>
+            <x-oc::button variant="soft" tone="info" icon-end="mdi:chevron-right">Details</x-oc::button>
+            <x-oc::button variant="soft" module="teal" icon-end="mdi:open-in-new">Open team</x-oc::button>
+            <x-oc::button variant="soft" module="purple" icon-end="mdi:share-variant-outline">Share</x-oc::button>
+            <x-oc::button variant="soft" class="brand-soft" icon-end="mdi:arrow-right">Continue</x-oc::button>
+            {{-- icon only: always an aria-label --}}
+            <x-oc::button variant="soft" tone="primary" icon aria-label="Save"><x-oc::webicon name="mdi:content-save-outline" /></x-oc::button>
+            <x-oc::button variant="soft" tone="success" icon aria-label="Approve"><x-oc::webicon name="mdi:check" /></x-oc::button>
+            <x-oc::button variant="soft" tone="warning" icon aria-label="Review"><x-oc::webicon name="mdi:alert-outline" /></x-oc::button>
+            <x-oc::button variant="soft" tone="destructive" icon aria-label="Delete"><x-oc::webicon name="mdi:delete-outline" /></x-oc::button>
+            <x-oc::button variant="soft" tone="info" icon aria-label="Details"><x-oc::webicon name="mdi:information-outline" /></x-oc::button>
+            <x-oc::button variant="soft" module="teal" icon aria-label="Open team"><x-oc::webicon name="mdi:account-group-outline" /></x-oc::button>
+            <x-oc::button variant="soft" module="purple" icon aria-label="Share"><x-oc::webicon name="mdi:share-variant-outline" /></x-oc::button>
+            <x-oc::button variant="soft" class="brand-soft" icon aria-label="Add to favourites"><x-oc::webicon name="mdi:heart-outline" /></x-oc::button>
+            {{-- loading (the first icon makes way for the spinner) and disabled --}}
+            <x-oc::button variant="soft" tone="destructive" icon-start="mdi:delete-outline" :loading="$deleting">Deleting</x-oc::button>
+            <x-oc::button variant="soft" tone="success" icon-start="mdi:check" :disabled="$approved">Approved</x-oc::button>
+            <x-oc::button variant="soft" module="teal" icon-end="mdi:open-in-new" :disabled="$approved">Open team</x-oc::button>
+            <x-oc::button variant="soft" class="brand-soft" icon aria-label="Add to favourites" :disabled="$approved"><x-oc::webicon name="mdi:heart-outline" /></x-oc::button>
+        </div>
+    @endforeach
+
+    <style>
+        /* your own colour: one variable on one class */
+        .brand-soft { --oc-btn-tone: var(--color-coral-60); }
+    </style>
+</div>
+```
+
 ### Plain icon
 
 `--plain`: only the icon, no surface and no padding, muted until hovered (or while its menu is open, `aria-expanded="true"`). For icons in a card header, a tree row or next to a field.
@@ -917,46 +1397,47 @@ class ButtonDisabled extends Component
 
 ### Gradient, glass and pill
 
-For landing pages. `--gradient` fills the button with a calm shift inside one accent color; put `.oc-accent--green`, `--orange` … on the button or on a parent to change that color, and the text turns dark or light by itself. `--glass` is its quiet companion: a soft surface with a clear edge. `--pill` rounds the ends of any button, also these two. All buttons in a row have the same height, so they line up.
+For landing pages. `--gradient` fills the button with a calm shift inside one accent colour, from the accent to a deeper tone of it (compare it with the flat default); put `.oc-accent--green`, `--orange`, `--violet` … on the button or on a parent to change that colour, and the text turns dark or light by itself. `--glass` is the same liquid glass as the [glass menu bar](./glass.md#liquid) (one set of `--oc-liquid-*` tokens: tint, blur and saturation, edge, light inside the edge and shadow): put it on a photo or a coloured band, it blurs what lies behind it. `--pill` rounds the ends of any button, also these two. All buttons in a row have the same height, so they line up.
 
 #### Button - showcase
 
 HTML:
 
 ```html
-<div class="d-grid gap-1">
-  <div class="d-flex flex-wrap gap-0.5 align-items-center">
-    <a class="oc-btn oc-btn--gradient" tabindex="0">Get started</a>
-    <a class="oc-btn oc-btn--glass" tabindex="0">Read the docs</a>
-    <button type="button" class="oc-btn oc-btn--gradient oc-accent--green">Green accent</button>
-    <button type="button" class="oc-btn oc-btn--gradient oc-accent--orange">Orange accent</button>
-  </div>
-  <div class="d-flex flex-wrap gap-0.5 align-items-center">
-    <button type="button" class="oc-btn oc-btn--pill">Pill</button>
-    <button type="button" class="oc-btn oc-btn--pill">
-      <iconify-icon icon="mdi:plus" aria-hidden="true"></iconify-icon>
-      New project
-    </button>
-    <button type="button" class="oc-btn oc-btn--pill oc-btn--outline">
-      <iconify-icon icon="mdi:calendar-outline" aria-hidden="true"></iconify-icon>
-      Book a demo
-    </button>
-    <button type="button" class="oc-btn oc-btn--pill oc-btn--secondary">
-      Continue
-      <iconify-icon icon="mdi:arrow-right" aria-hidden="true"></iconify-icon>
-    </button>
-    <a class="oc-btn oc-btn--pill oc-btn--gradient" tabindex="0">
-      <iconify-icon icon="mdi:rocket-launch-outline" aria-hidden="true"></iconify-icon>
-      Launch
+<!-- gradient next to the flat default -->
+<button type="button" class="oc-btn">Default</button>
+<a class="oc-btn oc-btn--gradient" href="/signup">Get started</a>
+
+<!-- another accent on the button (or on a parent) -->
+<button type="button" class="oc-btn oc-btn--gradient oc-accent--green">Green</button>
+<button type="button" class="oc-btn oc-btn--gradient oc-accent--orange">Orange</button>
+<button type="button" class="oc-btn oc-btn--gradient oc-accent--violet">Violet</button>
+
+<!-- glass on a photo: it blurs what lies behind it -->
+<div class="relative overflow-hidden d-flex align-items-start justify-center p-1">
+  <img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="" aria-hidden="true">
+  <div class="relative d-flex flex-wrap align-items-center justify-center gap-0.5">
+    <a class="oc-btn oc-btn--glass" href="/docs">Read the docs</a>
+    <a class="oc-btn oc-btn--glass oc-btn--pill" href="/video">
+      <iconify-icon icon="mdi:play-circle-outline" aria-hidden="true"></iconify-icon>
+      Watch the video
     </a>
-    <button type="button" class="oc-btn oc-btn--pill oc-btn--icon oc-btn--outline" aria-label="Share">
-      <iconify-icon icon="mdi:share-variant-outline" aria-hidden="true"></iconify-icon>
-    </button>
-    <button type="button" class="oc-btn oc-btn--pill oc-btn--icon" aria-label="Add">
-      <iconify-icon icon="mdi:plus" aria-hidden="true"></iconify-icon>
-    </button>
   </div>
 </div>
+
+<!-- pill: round ends on any variant -->
+<button type="button" class="oc-btn oc-btn--pill">
+  <iconify-icon icon="mdi:plus" aria-hidden="true"></iconify-icon>
+  New project
+</button>
+<button type="button" class="oc-btn oc-btn--pill oc-btn--outline">Book a demo</button>
+<a class="oc-btn oc-btn--pill oc-btn--gradient" href="/launch">
+  <iconify-icon icon="mdi:rocket-launch-outline" aria-hidden="true"></iconify-icon>
+  Launch
+</a>
+<button type="button" class="oc-btn oc-btn--pill oc-btn--icon oc-btn--outline" aria-label="Share">
+  <iconify-icon icon="mdi:share-variant-outline" aria-hidden="true"></iconify-icon>
+</button>
 ```
 
 React:
@@ -967,21 +1448,25 @@ import { Button, ButtonLink, Webicon } from "@birdycom/omniaui-react";
 export function Example() {
   return (
     <>
-      <div className="d-flex flex-wrap gap-0.5 align-items-center">
-        <ButtonLink variant="gradient" href="/signup">Get started</ButtonLink>
-        <ButtonLink variant="glass" href="/docs">Read the docs</ButtonLink>
-        <Button variant="gradient" className="oc-accent--green">Green accent</Button>
-        <Button variant="gradient" className="oc-accent--orange">Orange accent</Button>
+      <Button>Default</Button>
+      <ButtonLink variant="gradient" href="/signup">Get started</ButtonLink>
+
+      <Button variant="gradient" className="oc-accent--green">Green</Button>
+      <Button variant="gradient" className="oc-accent--orange">Orange</Button>
+      <Button variant="gradient" className="oc-accent--violet">Violet</Button>
+
+      <div className="relative overflow-hidden d-flex align-items-start justify-center p-1">
+        <img className="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="" aria-hidden="true" />
+        <div className="relative d-flex flex-wrap align-items-center justify-center gap-0.5">
+          <ButtonLink variant="glass" href="/docs">Read the docs</ButtonLink>
+          <ButtonLink variant="glass" pill href="/video"><Webicon name="mdi:play-circle-outline" />Watch the video</ButtonLink>
+        </div>
       </div>
-      <div className="d-flex flex-wrap gap-0.5 align-items-center">
-        <Button pill>Pill</Button>
-        <Button pill><Webicon name="mdi:plus" />New project</Button>
-        <Button variant="outline" pill><Webicon name="mdi:calendar-outline" />Book a demo</Button>
-        <Button variant="secondary" pill>Continue<Webicon name="mdi:arrow-right" /></Button>
-        <ButtonLink variant="gradient" pill href="/launch"><Webicon name="mdi:rocket-launch-outline" />Launch</ButtonLink>
-        <Button variant="outline" icon pill aria-label="Share"><Webicon name="mdi:share-variant-outline" /></Button>
-        <Button icon pill aria-label="Add"><Webicon name="mdi:plus" /></Button>
-      </div>
+
+      <Button pill><Webicon name="mdi:plus" />New project</Button>
+      <Button variant="outline" pill>Book a demo</Button>
+      <ButtonLink variant="gradient" pill href="/launch"><Webicon name="mdi:rocket-launch-outline" />Launch</ButtonLink>
+      <Button variant="outline" icon pill aria-label="Share"><Webicon name="mdi:share-variant-outline" /></Button>
     </>
   );
 }
@@ -991,46 +1476,54 @@ Vue:
 
 ```vue
 <script setup lang="ts">
-import { OcButton, OcWebicon } from '@birdycom/omniaui-vue';
+import { OcButton, OcWebicon } from '@birdycom/omniaui-vue'
 </script>
 
 <template>
-  <div class="d-flex flex-wrap gap-0.5 align-items-center">
-    <OcButton variant="gradient" href="/signup">Get started</OcButton>
-    <OcButton variant="glass" href="/docs">Read the docs</OcButton>
-    <OcButton variant="gradient" class="oc-accent--green">Green accent</OcButton>
-    <OcButton variant="gradient" class="oc-accent--orange">Orange accent</OcButton>
+  <OcButton>Default</OcButton>
+  <OcButton variant="gradient" href="/signup">Get started</OcButton>
+
+  <OcButton variant="gradient" class="oc-accent--green">Green</OcButton>
+  <OcButton variant="gradient" class="oc-accent--orange">Orange</OcButton>
+  <OcButton variant="gradient" class="oc-accent--violet">Violet</OcButton>
+
+  <div class="relative overflow-hidden d-flex align-items-start justify-center p-1">
+    <img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="" aria-hidden="true">
+    <div class="relative d-flex flex-wrap align-items-center justify-center gap-0.5">
+      <OcButton variant="glass" href="/docs">Read the docs</OcButton>
+      <OcButton variant="glass" pill href="/video"><OcWebicon name="mdi:play-circle-outline" />Watch the video</OcButton>
+    </div>
   </div>
-  <div class="d-flex flex-wrap gap-0.5 align-items-center">
-    <OcButton pill>Pill</OcButton>
-    <OcButton pill><OcWebicon name="mdi:plus" />New project</OcButton>
-    <OcButton variant="outline" pill><OcWebicon name="mdi:calendar-outline" />Book a demo</OcButton>
-    <OcButton variant="secondary" pill>Continue<OcWebicon name="mdi:arrow-right" /></OcButton>
-    <OcButton variant="gradient" pill href="/launch"><OcWebicon name="mdi:rocket-launch-outline" />Launch</OcButton>
-    <OcButton variant="outline" icon pill aria-label="Share"><OcWebicon name="mdi:share-variant-outline" /></OcButton>
-    <OcButton icon pill aria-label="Add"><OcWebicon name="mdi:plus" /></OcButton>
-  </div>
+
+  <OcButton pill><OcWebicon name="mdi:plus" />New project</OcButton>
+  <OcButton variant="outline" pill>Book a demo</OcButton>
+  <OcButton variant="gradient" pill href="/launch"><OcWebicon name="mdi:rocket-launch-outline" />Launch</OcButton>
+  <OcButton variant="outline" icon pill aria-label="Share"><OcWebicon name="mdi:share-variant-outline" /></OcButton>
 </template>
 ```
 
 Blade:
 
 ```blade
-<div class="d-flex flex-wrap gap-0.5 align-items-center">
-    <x-oc::button variant="gradient" href="/signup">Get started</x-oc::button>
-    <x-oc::button variant="glass" href="/docs">Read the docs</x-oc::button>
-    <x-oc::button variant="gradient" class="oc-accent--green">Green accent</x-oc::button>
-    <x-oc::button variant="gradient" class="oc-accent--orange">Orange accent</x-oc::button>
+<x-oc::button>Default</x-oc::button>
+<x-oc::button variant="gradient" href="/signup">Get started</x-oc::button>
+
+<x-oc::button variant="gradient" class="oc-accent--green">Green</x-oc::button>
+<x-oc::button variant="gradient" class="oc-accent--orange">Orange</x-oc::button>
+<x-oc::button variant="gradient" class="oc-accent--violet">Violet</x-oc::button>
+
+<div class="relative overflow-hidden d-flex align-items-start justify-center p-1">
+    <img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="" aria-hidden="true">
+    <div class="relative d-flex flex-wrap align-items-center justify-center gap-0.5">
+        <x-oc::button variant="glass" href="/docs">Read the docs</x-oc::button>
+        <x-oc::button variant="glass" href="/video" class="oc-btn--pill"><x-oc::webicon name="mdi:play-circle-outline" />Watch the video</x-oc::button>
+    </div>
 </div>
-<div class="d-flex flex-wrap gap-0.5 align-items-center">
-    <x-oc::button class="oc-btn--pill">Pill</x-oc::button>
-    <x-oc::button class="oc-btn--pill"><x-oc::webicon name="mdi:plus" />New project</x-oc::button>
-    <x-oc::button variant="outline" class="oc-btn--pill"><x-oc::webicon name="mdi:calendar-outline" />Book a demo</x-oc::button>
-    <x-oc::button variant="secondary" class="oc-btn--pill">Continue<x-oc::webicon name="mdi:arrow-right" /></x-oc::button>
-    <x-oc::button variant="gradient" href="/launch" class="oc-btn--pill"><x-oc::webicon name="mdi:rocket-launch-outline" />Launch</x-oc::button>
-    <x-oc::button variant="outline" icon class="oc-btn--pill" aria-label="Share"><x-oc::webicon name="mdi:share-variant-outline" /></x-oc::button>
-    <x-oc::button icon class="oc-btn--pill" aria-label="Add"><x-oc::webicon name="mdi:plus" /></x-oc::button>
-</div>
+
+<x-oc::button class="oc-btn--pill"><x-oc::webicon name="mdi:plus" />New project</x-oc::button>
+<x-oc::button variant="outline" class="oc-btn--pill">Book a demo</x-oc::button>
+<x-oc::button variant="gradient" href="/launch" class="oc-btn--pill"><x-oc::webicon name="mdi:rocket-launch-outline" />Launch</x-oc::button>
+<x-oc::button variant="outline" icon class="oc-btn--pill" aria-label="Share"><x-oc::webicon name="mdi:share-variant-outline" /></x-oc::button>
 ```
 
 Livewire:
@@ -1044,6 +1537,11 @@ use Livewire\Component;
 
 class ButtonShowcase extends Component
 {
+    public function newProject(): void
+    {
+        // …
+    }
+
     public function render()
     {
         return view('livewire.button-showcase');
@@ -1052,21 +1550,25 @@ class ButtonShowcase extends Component
 
 {{-- resources/views/livewire/button-showcase.blade.php --}}
 <div>
-    <div class="d-flex flex-wrap gap-0.5 align-items-center">
-        <x-oc::button variant="gradient" href="/signup">Get started</x-oc::button>
-        <x-oc::button variant="glass" href="/docs">Read the docs</x-oc::button>
-        <x-oc::button variant="gradient" class="oc-accent--green">Green accent</x-oc::button>
-        <x-oc::button variant="gradient" class="oc-accent--orange">Orange accent</x-oc::button>
+    <x-oc::button>Default</x-oc::button>
+    <x-oc::button variant="gradient" href="/signup">Get started</x-oc::button>
+
+    <x-oc::button variant="gradient" class="oc-accent--green">Green</x-oc::button>
+    <x-oc::button variant="gradient" class="oc-accent--orange">Orange</x-oc::button>
+    <x-oc::button variant="gradient" class="oc-accent--violet">Violet</x-oc::button>
+
+    <div class="relative overflow-hidden d-flex align-items-start justify-center p-1">
+        <img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="" aria-hidden="true">
+        <div class="relative d-flex flex-wrap align-items-center justify-center gap-0.5">
+            <x-oc::button variant="glass" href="/docs">Read the docs</x-oc::button>
+            <x-oc::button variant="glass" href="/video" class="oc-btn--pill"><x-oc::webicon name="mdi:play-circle-outline" />Watch the video</x-oc::button>
+        </div>
     </div>
-    <div class="d-flex flex-wrap gap-0.5 align-items-center">
-        <x-oc::button class="oc-btn--pill">Pill</x-oc::button>
-        <x-oc::button class="oc-btn--pill"><x-oc::webicon name="mdi:plus" />New project</x-oc::button>
-        <x-oc::button variant="outline" class="oc-btn--pill"><x-oc::webicon name="mdi:calendar-outline" />Book a demo</x-oc::button>
-        <x-oc::button variant="secondary" class="oc-btn--pill">Continue<x-oc::webicon name="mdi:arrow-right" /></x-oc::button>
-        <x-oc::button variant="gradient" href="/launch" class="oc-btn--pill"><x-oc::webicon name="mdi:rocket-launch-outline" />Launch</x-oc::button>
-        <x-oc::button variant="outline" icon class="oc-btn--pill" aria-label="Share"><x-oc::webicon name="mdi:share-variant-outline" /></x-oc::button>
-        <x-oc::button icon class="oc-btn--pill" aria-label="Add"><x-oc::webicon name="mdi:plus" /></x-oc::button>
-    </div>
+
+    <x-oc::button class="oc-btn--pill" wire:click="newProject"><x-oc::webicon name="mdi:plus" />New project</x-oc::button>
+    <x-oc::button variant="outline" class="oc-btn--pill">Book a demo</x-oc::button>
+    <x-oc::button variant="gradient" href="/launch" class="oc-btn--pill"><x-oc::webicon name="mdi:rocket-launch-outline" />Launch</x-oc::button>
+    <x-oc::button variant="outline" icon class="oc-btn--pill" aria-label="Share"><x-oc::webicon name="mdi:share-variant-outline" /></x-oc::button>
 </div>
 ```
 
@@ -1875,7 +2377,7 @@ Styles live in `packages/ui/src/components.css`. Colors are theme tokens, so eve
 | `.oc-btn--secondary` / `--outline` / `--ghost` / `--link` | Muted fill / border only / no frame / looks like a text link. |
 | `.oc-btn--destructive` / `--success` | Danger and confirm actions. |
 | `.oc-btn--gradient` | A calm shift inside one accent color (`--oc-accent-from`, a little of `--oc-accent-to`), in the normal button shape. The text color follows the fill, or set `--oc-btn-gradient-ink`. |
-| `.oc-btn--glass` | Soft surface with a clear edge: the secondary button next to a gradient button. |
+| `.oc-btn--glass` | The liquid glass of `.oc-glass-bar` (same `--oc-liquid-*` tokens) on a button: the secondary button next to a gradient button, on a photo or a coloured band. |
 | `.oc-btn--pill` | Round ends, on any button. |
 | `.oc-btn--xs` / `--sm` / `--lg` | Sizes around the default. |
 | `.oc-btn--inline` | With `--link`: a button inside running text, no padding or height, the size of the text. |
@@ -1883,6 +2385,7 @@ Styles live in `packages/ui/src/components.css`. Colors are theme tokens, so eve
 | `<iconify-icon>` / `<svg>` inside | A webicon before or after the label, sized to the text (1.15em). |
 | `iconStart` / `iconEnd` (Blade `icon-start` / `icon-end`) | A webicon name before or after the label (React also takes a node; Vue also the slots `icon-start` / `icon-end`). On `Button` and `ButtonLink`. |
 | `as` (Vue also `is`) | Render the button classes on another element or component: `as="a"` with `href`, a router link. `disabled` and `loading` then set `aria-disabled`. |
+| `.oc-btn--soft` | 0.19.0: neutral soft surface, a calm vertical gradient (white-2 to mistblue-20, dark: black-40 to black-20) through `light-dark()`. In colour with a tone class next to it (`.oc-btn--soft-success` …, prop `tone`), `data-module` or the variable `--oc-btn-tone`; own ends: `--oc-btn-soft-from` / `--oc-btn-soft-to`. |
 | `.oc-btn--soft-primary` / `-success` / `-warning` / `-destructive` / `-info` | Tinted surface in a tone: row actions (edit, view, archive, delete, load) and quiet actions. |
 | `.oc-btn--plain` | Only the icon: no surface or padding, muted, the primary color on hover and with `aria-expanded="true"`. |
 | `aria-busy="true"` | Loading: a spinner before the label (replaces a leading icon), not clickable. React, Vue and Blade: `loading`. |
@@ -1936,8 +2439,9 @@ Props, events and slots of the wrappers, generated from `packages/ui/api/button.
 | Prop | Type | Description |
 | --- | --- | --- |
 | `asChild` | `boolean` | 0.17.2: put the button classes and props on your only child instead of a `<button>` (`<Button asChild><Link to="/x">Open</Link></Button>`). Handlers are chained, classes joined; disabled/loading become `aria-disabled` on a non-button child. `as` keeps working. |
-| `variant` | `ButtonVariant` | Visual variant (`default` = primary). |
+| `variant` | `ButtonVariant` | Visual variant (`default` = primary). 0.19.0: `soft`, a calm vertical gradient for light and dark mode. |
 | `size` | `ButtonSize` | `md` is the default size and adds no class. |
+| `tone` | `ButtonTone` | 0.19.0: with variant="soft": the colour of the gradient (`.oc-btn--soft-{tone}`). Omnia colour families: `module`; your own colour: the variable `--oc-btn-tone`. |
 | `icon` | `boolean` | Square icon-only button. |
 | `pill` | `boolean` | Fully rounded pill shape. |
 | `inline` | `boolean` | Inside running text (with variant="link"): no padding or height, the size of the text around it. |
@@ -1954,12 +2458,13 @@ Also accepts the attributes of `ButtonHTMLAttributes<HTMLButtonElement>`.
 
 #### `<OcButton>`
 
-Button. Renders <a> when `href` is set, otherwise <button>; `as` (or `is`) renders another tag or component with the button classes ('a', 'span', RouterLink …; disabled/loading then become aria-disabled, other attributes such as `to` fall through). iconStart / iconEnd: webicon names before / after the label (or slots `icon-start` / `icon-end`). Classes: .oc-btn + --secondary/--outline/--ghost/--link/--destructive/--success/--gradient/--glass/--neon, --soft-primary/-success/-warning/-destructive/-info (row actions), --plain (icon only, no surface), --xs/--sm/--lg, --icon, --pill, --inline (link button inside running text). `loading` sets aria-busy (spinner). inherit (0.17.1): with outline/ghost on a dark or coloured band, label, border and hover follow the text colour around it. module (0.17.0): data-module (blue, green, purple, gold, cyan, pink, red, orange, teal, slate, or your own name). float (0.17.0): small icons rise behind the label (.oc-btn--float): 'hearts' or a webicon name ('mdi:star', any registered one).
+Button. Renders <a> when `href` is set, otherwise <button>; `as` (or `is`) renders another tag or component with the button classes ('a', 'span', RouterLink …; disabled/loading then become aria-disabled, other attributes such as `to` fall through). iconStart / iconEnd: webicon names before / after the label (or slots `icon-start` / `icon-end`). Classes: .oc-btn + --secondary/--outline/--ghost/--link/--destructive/--success/--gradient/--glass/--neon, --soft (0.19.0: calm vertical gradient, light and dark; tone = its colour, or module / --oc-btn-tone), --soft-primary/-success/-warning/-destructive/-info (row actions), --plain (icon only, no surface), --xs/--sm/--lg, --icon, --pill, --inline (link button inside running text). `loading` sets aria-busy (spinner). inherit (0.17.1): with outline/ghost on a dark or coloured band, label, border and hover follow the text colour around it. module (0.17.0): data-module (blue, green, purple, gold, cyan, pink, red, orange, teal, slate, or your own name). float (0.17.0): small icons rise behind the label (.oc-btn--float): 'hearts' or a webicon name ('mdi:star', any registered one).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `\| 'default' \| 'secondary' \| 'outline' \| 'ghost' \| 'link' \| 'destructive' \| 'success' \| 'gradient' \| 'glass' \| 'neon' \| 'soft-primary' \| 'soft-success' \| 'soft-warning' \| 'soft-destructive' \| 'soft-info' \| 'plain'` | `'default'` |  |
+| `variant` | `\| 'default' \| 'secondary' \| 'outline' \| 'ghost' \| 'link' \| 'destructive' \| 'success' \| 'gradient' \| 'glass' \| 'neon' \| 'soft' \| 'soft-primary' \| 'soft-success' \| 'soft-warning' \| 'soft-destructive' \| 'soft-info' \| 'plain'` | `'default'` |  |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` |  |
+| `tone` | `'primary' \| 'success' \| 'warning' \| 'destructive' \| 'info'` | — | 0.19.0: with variant 'soft': colour of the gradient (.oc-btn--soft-{tone}). Own colour: the variable --oc-btn-tone. |
 | `icon` | `boolean` | — |  |
 | `pill` | `boolean` | — |  |
 | `inline` | `boolean` | — |  |
@@ -1989,6 +2494,7 @@ Button. Renders <a> when `href` is set, otherwise <button>; `as` (or `is`) rende
 | --- | --- |
 | `variant` | `'primary'` |
 | `size` | `null` |
+| `tone` | `null` |
 | `icon` | `false` |
 | `href` | `null` |
 | `type` | `'button'` |
