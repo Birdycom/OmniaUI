@@ -65,8 +65,26 @@ test("one glass: the glass button, the liquid sheet, the bar and the glass heade
   const { LENS_SELECTOR } = await import("../src/glass-lens.js");
   assert.match(LENS_SELECTOR, /\.oc-glass, \.oc-glass-bar, \.oc-btn--glass,/);
   assert.match(await read("parts/media-glass.css"), /:is\(\.oc-glass, \.oc-glass-bar, \.oc-btn--glass\)\[data-oc-lens\]::after \{/);
-  // hover only swaps the tint token
-  assert.match(liquid, /\.oc-btn--glass:hover,\n\.oc-btn--glass\[aria-expanded="true"\] \{ --oc-liquid-tint: var\(--oc-liquid-tint-hover\); opacity: 1; \}/);
+  // hover only swaps the tint token; opacity: 1 only for a button that is not disabled
+  assert.match(liquid, /\.oc-btn--glass:hover,\n\.oc-btn--glass\[aria-expanded="true"\] \{ --oc-liquid-tint: var\(--oc-liquid-tint-hover\); \}\n\.oc-btn--glass:is\(:hover, \[aria-expanded="true"\]\):not\(:disabled, \[disabled\], \[aria-disabled="true"\]\) \{ opacity: 1; \}/);
+});
+
+test("glass edge: a contrast line outside the rim, so the glass button shows its edge on a plain page", async () => {
+  const liquid = await read("parts/media-glass-liquid.css");
+  // the line is one token pair on :root, mixed where the glass is drawn
+  const root = rule(liquid, ":root");
+  for (const t of ["--oc-liquid-line-strength", "--oc-liquid-line"]) {
+    assert.ok(decl(root, t), t);
+    assert.equal(liquid.split(`\n  ${t}:`).length - 1, 1, `${t} defined once`);
+  }
+  assert.equal(decl(root, "--oc-liquid-line"), "light-dark(oklch(0% 0 0deg), oklch(100% 0 0deg))");
+  assert.ok(!decl(root, "--oc-liquid-line").includes("var(--oc-foreground)"), "no foreground var in the line token");
+  // enough contrast against the page
+  assert.ok(parseFloat(decl(root, "--oc-liquid-line-strength")) >= 45, "the line is at least 45%");
+  // the shared rule draws it as a 1px ring outside the border, not under the white specular rim
+  const i = liquid.indexOf("\n.oc-btn--glass {");
+  assert.ok(i >= 0, "shared rule found");
+  assert.ok(liquid.slice(i, liquid.indexOf("}", i)).includes("box-shadow: 0 0 0 1px color-mix(in oklab, var(--oc-liquid-line) var(--oc-liquid-line-strength), transparent), var(--oc-liquid-shadow);"));
 });
 
 test("pill rounds the ends; every accent preset has its own pair of colours", async () => {

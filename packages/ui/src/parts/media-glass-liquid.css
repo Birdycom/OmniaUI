@@ -15,6 +15,11 @@
   --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.62), oklch(18% 0.02 260deg / 0.58));
   --oc-liquid-tint-hover: light-dark(oklch(100% 0 0deg / 0.74), oklch(26% 0.02 260deg / 0.66));
   --oc-liquid-edge: light-dark(oklch(100% 0 0deg / 0.55), oklch(100% 0 0deg / 0.22));
+  /* A contrast line around the glass, outside the white rim, so the edge still shows on a plain or light background
+     (3:1 or more against the page in light and dark). 0% hides it. The colour is mixed where the glass is drawn,
+     so a dark section and a strength on one button count. */
+  --oc-liquid-line-strength: 50%;
+  --oc-liquid-line: light-dark(oklch(0% 0 0deg), oklch(100% 0 0deg));
   --oc-liquid-blur: 10px;
   --oc-liquid-boost: saturate(1.9) brightness(1.1) contrast(1.05);
   /* The whole filter, for other glass that reads it (OmniaCSS .glass). It resolves here on :root, so tune the glass
@@ -38,7 +43,7 @@
   isolation: isolate;
   background: none;
   border: 1px solid var(--oc-liquid-edge);
-  box-shadow: var(--oc-liquid-shadow);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--oc-liquid-line) var(--oc-liquid-line-strength), transparent), var(--oc-liquid-shadow);
 }
 /* The lens itself sits on ::after behind the content (not on the element: backdrop-filter there would trap a
    position: fixed tooltip inside). Light enters at the top left and leaves at the bottom right; a soft glow runs
@@ -81,7 +86,8 @@
    foreground. Hover makes the tint a little denser. Put it on a photo or a coloured band: it blurs what lies behind it. */
 .oc-btn--glass { color: var(--oc-foreground); }
 .oc-btn--glass:hover,
-.oc-btn--glass[aria-expanded="true"] { --oc-liquid-tint: var(--oc-liquid-tint-hover); opacity: 1; }
+.oc-btn--glass[aria-expanded="true"] { --oc-liquid-tint: var(--oc-liquid-tint-hover); }
+.oc-btn--glass:is(:hover, [aria-expanded="true"]):not(:disabled, [disabled], [aria-disabled="true"]) { opacity: 1; }
 
 /* Menu bar: a pill of items, each an icon over a short label (the shared glass tokens above). */
 .oc-glass-bar {

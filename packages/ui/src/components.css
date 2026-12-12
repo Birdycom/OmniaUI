@@ -398,7 +398,7 @@ flex-direction: column;
   color: var(--oc-foreground);
 }
 
-.oc-btn--outline:hover {
+.oc-btn--outline:hover:not(:disabled, [disabled], [aria-disabled="true"]) {
   background: var(--oc-accent);
   color: var(--oc-accent-foreground);
   opacity: 1;
@@ -411,7 +411,7 @@ flex-direction: column;
   color: var(--oc-foreground);
 }
 
-.oc-btn--ghost:hover {
+.oc-btn--ghost:hover:not(:disabled, [disabled], [aria-disabled="true"]) {
   background: var(--oc-accent);
   color: var(--oc-accent-foreground);
   opacity: 1;
@@ -438,7 +438,7 @@ flex-direction: column;
   text-underline-offset: 4px;
 }
 
-.oc-btn--link:hover {
+.oc-btn--link:hover:not(:disabled, [disabled], [aria-disabled="true"]) {
   text-decoration: underline;
   opacity: 1;
 }
@@ -520,7 +520,7 @@ flex-direction: column;
   color: light-dark(oklab(from var(--oc-btn-tone) min(l, 0.45) a b), var(--oc-btn-tone));
   border-color: transparent;
 }
-.oc-btn[class*="oc-btn--soft-"]:not(:where(.oc-btn--soft)):hover {
+.oc-btn[class*="oc-btn--soft-"]:not(:where(.oc-btn--soft)):hover:not(:disabled, [disabled], [aria-disabled="true"]) {
   background: light-dark(oklab(from var(--oc-btn-tone) l a b / 0.2), oklab(from var(--oc-btn-tone) l a b / 0.32));
   opacity: 1;
 }
@@ -577,7 +577,8 @@ flex-direction: column;
   }
 }
 .oc-btn--soft:hover,
-.oc-btn--soft[aria-expanded="true"] { --oc-btn-soft-shade: 8%; opacity: 1; }
+.oc-btn--soft[aria-expanded="true"] { --oc-btn-soft-shade: 8%; }
+.oc-btn--soft:is(:hover, [aria-expanded="true"]):not(:disabled, [disabled], [aria-disabled="true"]) { opacity: 1; }
 .oc-btn--soft:active,
 .oc-btn--soft[aria-pressed="true"] { --oc-btn-soft-shade: 14%; }
 
@@ -589,7 +590,8 @@ flex-direction: column;
   color: var(--oc-muted-foreground);
 }
 .oc-btn--plain:hover,
-.oc-btn--plain[aria-expanded="true"] { color: var(--oc-primary); opacity: 1; }
+.oc-btn--plain[aria-expanded="true"] { color: var(--oc-primary); }
+.oc-btn--plain:is(:hover, [aria-expanded="true"]):not(:disabled, [disabled], [aria-disabled="true"]) { opacity: 1; }
 
 /* Loading — aria-busy="true": a spinner in front of the label (it replaces a leading icon); not clickable. */
 .oc-btn[aria-busy="true"] { pointer-events: none; }

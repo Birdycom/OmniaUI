@@ -420,7 +420,7 @@ class GlassWidget extends Component
 
 ### Liquid glass menu bar
 
-`.oc-glass-bar`: a floating pill with a strong blur, extra colour from the backdrop, light inside the edge and a specular rim. The current item sits in a raised bubble (`aria-current`, `aria-pressed` or a checked radio). Next to it a round button (`--round`); `--icons` for a tool bar. `.oc-glass--liquid` gives any glass sheet the same look, and the [glass button](./button.md#showcase-buttons) (`.oc-btn--glass`) is made of the same glass: one set of `--oc-liquid-*` tokens. CSS only; with "reduce transparency" it becomes a solid bar.
+`.oc-glass-bar`: a floating pill with a strong blur, extra colour from the backdrop, light inside the edge, a specular rim and a thin contrast line around it, so it keeps an edge on a plain page. The current item sits in a raised bubble (`aria-current`, `aria-pressed` or a checked radio). Next to it a round button (`--round`); `--icons` for a tool bar. `.oc-glass--liquid` gives any glass sheet the same look, and the [glass button](./button.md#showcase-buttons) (`.oc-btn--glass`) is made of the same glass: one set of `--oc-liquid-*` tokens. CSS only; with "reduce transparency" it becomes a solid bar.
 
 #### Glass - liquid menu bar
 
@@ -798,6 +798,7 @@ Styles live in `packages/ui/src/parts/media-glass.css`.
 | `.oc-glass-bar--light` | White icons and labels for a dark or colourful backdrop |
 | `.oc-glass-stage` / `--landscape` | Moving colour background to show glass on (stops with reduced motion) / a still landscape: sky, sun and hills (night in dark mode) |
 | `--oc-liquid-tint / -edge / -blur / -boost` | Tint, edge colour, blur and colour boost (saturate, brightness, contrast) of the liquid glass; with `-inner`, `-shadow` and `-rim` one set of tokens for the sheet, the bar, the glass header and the glass button (`.oc-btn--glass`). Set them on `:root`, a parent or one sheet. `--oc-liquid-filter` is the whole filter for other glass that reads it (OmniaCSS `.glass`); change the glass through `-blur` and `-boost` |
+| `--oc-liquid-line` / `--oc-liquid-line-strength` | A 1px contrast line just outside the edge (black in light mode, white in dark mode, mixed at 50%), so the sheet, the bar and the glass button keep a visible edge on a plain or light page (3:1 or more). Lower the strength to soften it; `0%` hides it |
 | `prefers-reduced-transparency` | Solid surfaces and no blur when the person asks for less transparency |
 | `@supports not (backdrop-filter)` | Without backdrop-filter the sheet turns nearly solid, so text stays readable |
 

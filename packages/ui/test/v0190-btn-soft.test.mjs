@@ -58,7 +58,7 @@ test(".oc-btn--soft: one variable colours it (--oc-btn-tone without fallback: un
   assert.doesNotMatch(r, /var\(--oc-btn-tone,/, "no fallback on --oc-btn-tone");
   // a tone class next to --soft only gives its colour: the tinted row-action look steps aside
   has(css, '.oc-btn[class*="oc-btn--soft-"]:not(:where(.oc-btn--soft)) {');
-  has(css, '.oc-btn[class*="oc-btn--soft-"]:not(:where(.oc-btn--soft)):hover {');
+  has(css, '.oc-btn[class*="oc-btn--soft-"]:not(:where(.oc-btn--soft)):hover:not(:disabled, [disabled], [aria-disabled="true"]) {');
   const mod = await read("parts/app-module-color.css");
   has(mod, '.oc-btn--soft:where([data-module]):not(:where([class*="oc-btn--soft-"])) { --oc-btn-tone: var(--oc-module, var(--oc-primary)); }');
 });
@@ -76,7 +76,7 @@ test(".oc-btn--soft: light-dark() with images only behind @supports, so older br
 
 test(".oc-btn--soft: hover and pressed mix the ends towards the label; opacity stays 1", async () => {
   const css = await read("components.css");
-  has(css, '.oc-btn--soft:hover,\n.oc-btn--soft[aria-expanded="true"] { --oc-btn-soft-shade: 8%; opacity: 1; }');
+  has(css, '.oc-btn--soft:hover,\n.oc-btn--soft[aria-expanded="true"] { --oc-btn-soft-shade: 8%; }\n.oc-btn--soft:is(:hover, [aria-expanded="true"]):not(:disabled, [disabled], [aria-disabled="true"]) { opacity: 1; }');
   has(css, '.oc-btn--soft:active,\n.oc-btn--soft[aria-pressed="true"] { --oc-btn-soft-shade: 14%; }');
 });
 

@@ -1397,7 +1397,7 @@ class ButtonDisabled extends Component
 
 ### Gradient, glass and pill
 
-For landing pages. `--gradient` fills the button with a calm shift inside one accent colour, from the accent to a deeper tone of it (compare it with the flat default); put `.oc-accent--green`, `--orange`, `--violet` … on the button or on a parent to change that colour, and the text turns dark or light by itself. `--glass` is the same liquid glass as the [glass menu bar](./glass.md#liquid) (one set of `--oc-liquid-*` tokens: tint, blur and saturation, edge, light inside the edge and shadow): put it on a photo or a coloured band, it blurs what lies behind it. `--pill` rounds the ends of any button, also these two. All buttons in a row have the same height, so they line up.
+For landing pages. `--gradient` fills the button with a calm shift inside one accent colour, from the accent to a deeper tone of it (compare it with the flat default); put `.oc-accent--green`, `--orange`, `--violet` … on the button or on a parent to change that colour, and the text turns dark or light by itself. `--glass` is the same liquid glass as the [glass menu bar](./glass.md#liquid) (one set of `--oc-liquid-*` tokens: tint, blur and saturation, edge, light inside the edge, a contrast line and shadow; the line keeps its edge visible on a plain page too): put it on a photo or a coloured band, it blurs what lies behind it. `--pill` rounds the ends of any button, also these two. All buttons in a row have the same height, so they line up.
 
 #### Button - showcase
 
@@ -2377,7 +2377,7 @@ Styles live in `packages/ui/src/components.css`. Colors are theme tokens, so eve
 | `.oc-btn--secondary` / `--outline` / `--ghost` / `--link` | Muted fill / border only / no frame / looks like a text link. |
 | `.oc-btn--destructive` / `--success` | Danger and confirm actions. |
 | `.oc-btn--gradient` | A calm shift inside one accent color (`--oc-accent-from`, a little of `--oc-accent-to`), in the normal button shape. The text color follows the fill, or set `--oc-btn-gradient-ink`. |
-| `.oc-btn--glass` | The liquid glass of `.oc-glass-bar` (same `--oc-liquid-*` tokens) on a button: the secondary button next to a gradient button, on a photo or a coloured band. |
+| `.oc-btn--glass` | The liquid glass of `.oc-glass-bar` (same `--oc-liquid-*` tokens) on a button: the secondary button next to a gradient button, on a photo or a coloured band. A thin contrast line (`--oc-liquid-line-strength`) keeps the edge visible on a plain or light background. |
 | `.oc-btn--pill` | Round ends, on any button. |
 | `.oc-btn--xs` / `--sm` / `--lg` | Sizes around the default. |
 | `.oc-btn--inline` | With `--link`: a button inside running text, no padding or height, the size of the text. |
