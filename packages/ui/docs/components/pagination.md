@@ -1,6 +1,6 @@
 # Pagination
 
-Source: https://omniaui.eu/ui/components/pagination (version 0.18.1)
+Source: https://omniaui.eu/ui/components/pagination (version 0.19.0)
 
 Page numbers for a long list or table. Plain links (`?page=2`), so every page has its own URL and works without JavaScript; the current page is marked with `aria-current="page"`. [All components](../components.md).
 

@@ -1,6 +1,6 @@
 # Avatar picker
 
-Source: https://omniaui.eu/ui/components/avatar-picker (version 0.18.1)
+Source: https://omniaui.eu/ui/components/avatar-picker (version 0.19.0)
 
 Pick a profile picture or a company logo: the preview (initials until there is an image), Upload and Remove, and dropping an image on it. The file input is a real `<input type="file">` inside the preview, so the form sends the file; `form-extras.js` shows the preview. [All components](../components.md).
 

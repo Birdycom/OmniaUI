@@ -1,6 +1,6 @@
 # Checklist
 
-Source: https://omniaui.eu/ui/components/checklist (version 0.18.1)
+Source: https://omniaui.eu/ui/components/checklist (version 0.19.0)
 
 Compact rule list (password requirements) or a card variant with rows that hold actions (onboarding). State per item: `.is-done` or `aria-checked="true"`. Add a visually hidden text for screen readers if the state changes live. [All components](../components.md).
 

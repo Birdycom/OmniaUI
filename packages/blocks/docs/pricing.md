@@ -1,6 +1,6 @@
 # Pricing Block
 
-Source: https://omniaui.eu/ui/blocks/pricing (version 0.18.1)
+Source: https://omniaui.eu/ui/blocks/pricing (version 0.19.0)
 
 Pricing card grid with plan name, price, features and CTA. Use `.oc-block-pricing-card--featured` for the recommended plan. [Stock and purchasing](./blocks.md).
 

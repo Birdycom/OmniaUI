@@ -1,6 +1,6 @@
 # Sample Block
 
-Source: https://omniaui.eu/ui/components/sample (version 0.18.1)
+Source: https://omniaui.eu/ui/components/sample (version 0.19.0)
 
 A small layout for documentation: `.oc-preview` places labelled samples next to or under each other, such as corner sizes (border-radius) or font sizes. Each item can hold anything (a box, a line of text, an image); colors and sizes come from OmniaCSS utilities.
 

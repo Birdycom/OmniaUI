@@ -1,6 +1,6 @@
 # Media card
 
-Source: https://omniaui.eu/ui/components/media-card (version 0.18.1)
+Source: https://omniaui.eu/ui/components/media-card (version 0.19.0)
 
 A feed card for a video: a [Media thumb](./media-thumb.md), the channel avatar, a two-line title, meta text and an overflow menu. The title link covers the whole card, so the card is one big click target; the menu opens a [Dropdown](./dropdown.md) with the popover attribute. [All components](../components.md).
 

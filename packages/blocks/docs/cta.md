@@ -1,6 +1,6 @@
 # Call to Action Block
 
-Source: https://omniaui.eu/ui/blocks/cta (version 0.18.1)
+Source: https://omniaui.eu/ui/blocks/cta (version 0.19.0)
 
 A closing panel with a headline, one line of text and one or two buttons. [All blocks](./blocks.md).
 

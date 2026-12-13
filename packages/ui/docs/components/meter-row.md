@@ -1,6 +1,6 @@
 # Meter row
 
-Source: https://omniaui.eu/ui/components/meter-row (version 0.18.1)
+Source: https://omniaui.eu/ui/components/meter-row (version 0.19.0)
 
 How much of a limit is used: a label, the amount as text, a bar that turns orange and red near the limit, and when it resets. One row per limit, or a list of them. [All components](../components.md).
 

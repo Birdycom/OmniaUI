@@ -1,6 +1,6 @@
 # Profile header
 
-Source: https://omniaui.eu/ui/blocks/profile-header (version 0.18.1)
+Source: https://omniaui.eu/ui/blocks/profile-header (version 0.19.0)
 
 The top of a channel or profile page: a banner, an avatar that overlaps the banner edge, name, meta line, bio, actions and a tab bar of links. Install with `npx omniaui add profile-header`. [All blocks](./blocks.md).
 

@@ -1,6 +1,6 @@
 # Page sections
 
-Source: https://omniaui.eu/ui/components/page-sections (version 0.18.1)
+Source: https://omniaui.eu/ui/components/page-sections (version 0.19.0)
 
 The small layout pieces every company site repeats, on top of `.oc-section-pad` and `.oc-display`: the larger header of an inner page, the head of a section with a _see all_ row under it, a row of buttons, a group title with the number of items, a band over the full width and a meta line (version · date). [All components](../components.md).
 

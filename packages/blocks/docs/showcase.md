@@ -1,6 +1,6 @@
 # Showcase (portfolio)
 
-Source: https://omniaui.eu/ui/blocks/showcase (version 0.18.1)
+Source: https://omniaui.eu/ui/blocks/showcase (version 0.19.0)
 
 Portfolio cards with a browser frame around the screenshot - for case studies and client work. Install with `npx omniaui add showcase`. [All blocks](./blocks.md).
 

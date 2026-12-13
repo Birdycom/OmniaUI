@@ -1,6 +1,6 @@
 # Forms & Inputs
 
-Source: https://omniaui.eu/ui/components/forms (version 0.18.1)
+Source: https://omniaui.eu/ui/components/forms (version 0.19.0)
 
 Compose forms with the `.oc-field` wrapper: a label, the control and an optional description or error. `.oc-input-group` adds a prefix or suffix. For the separate controls see [Native select](./native-select.md), [Radio](./radio.md) and [Toggle field](./toggle-field.md). This page is a guide; add the controls it uses with `npx omniaui add form-field input input-group select textarea checkbox switch` (HTML, or with `-f react`, `-f vue` or `-f blade`).
 

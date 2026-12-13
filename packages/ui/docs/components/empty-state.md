@@ -1,6 +1,6 @@
 # Empty state
 
-Source: https://omniaui.eu/ui/components/empty-state (version 0.18.1)
+Source: https://omniaui.eu/ui/components/empty-state (version 0.19.0)
 
 Shown inside a table cell, card or panel when there is nothing to list yet. [All components](../components.md).
 

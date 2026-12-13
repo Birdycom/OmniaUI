@@ -2533,13 +2533,15 @@ select {
 /* Backdrop filter utilities */
 
 /* Glass (frosted glass): a translucent tint, a faint edge in the same tint and a blurred, more saturated backdrop.
-   Tune: --oc-glass-tint (white), --oc-glass-alpha (0.12), --oc-glass-backdrop (blur(14px) saturate(1.4)).
+   Tune: --oc-glass-tint (white), --oc-glass-alpha (0.12), --oc-glass-backdrop. The backdrop filter is the shared glass
+   token --oc-liquid-filter (OmniaUI: the liquid sheet, the glass bar and the glass button) when it is set, otherwise
+   blur(14px) saturate(1.4). The tint stays its own: a light frost that lets a colourful band show through.
    Needs something colorful behind it; without backdrop-filter support it stays a readable tinted panel. */
 .glass {
   border: 1px solid oklab(from var(--oc-glass-tint, var(--color-white-50)) l a b/0.35);
   background-color: oklab(from var(--oc-glass-tint, var(--color-white-50)) l a b/var(--oc-glass-alpha, 0.12));
-  backdrop-filter: var(--oc-glass-backdrop, blur(14px) saturate(1.4));
-  -webkit-backdrop-filter: var(--oc-glass-backdrop, blur(14px) saturate(1.4));
+  backdrop-filter: var(--oc-glass-backdrop, var(--oc-liquid-filter, blur(14px) saturate(1.4)));
+  -webkit-backdrop-filter: var(--oc-glass-backdrop, var(--oc-liquid-filter, blur(14px) saturate(1.4)));
 }
 
 /* Transition property — with a default duration and easing as longhands, so .duration-*, .ease-* and .delay-* (below) override them */
@@ -2645,6 +2647,7 @@ select {
 
 /* Scroll markers — CSS-only carousel navigation dots */
 
+/* The markers as one tab stop with arrow-key navigation (Chrome 154+); older Chromium keeps plain link markers. */
 /* Default look of the generated dots (Omnia colors); the active one follows the scroll position. */
 
 /* Scroll buttons — CSS-only previous/next arrows on a scroll container (::scroll-button()) */
@@ -2916,9 +2919,21 @@ select {
 
 /* Animation range */
 
+/* 0.19.0: the scroll range name (Chrome 147+): the whole scroll range, or only before the element enters / after it left */
+
 /* Named scroll and view timelines */
 
 /* Timeline scope — expose a named timeline to siblings/descendants */
+
+/* 0.19.0: scroll-triggered animations (experimental, Chrome 146+). A time-based animation that plays when the
+   element scrolls into view (and backwards when it leaves). Only inside @supports: other browsers show the
+   element without animation. timeline-trigger names the trigger, animation-trigger says what it does. */
+@supports (timeline-trigger: none) {
+  /* entry 0% exit 100% (the whole cover range): also works for an element taller than its scroller, which is never
+     completely in view (entry 100% exit 0% never fired there). */
+  /* Preset: fade in when the element scrolls into view, fade out again once it has left. Fill forwards, never
+     backwards: an element whose trigger does not fire stays visible instead of hidden at opacity 0. */
+}
 /* Linear gradients — direction */
 
 /* Linear gradient in a perceptual color space (smoother mid tones) */
@@ -3444,6 +3459,7 @@ select {
 
 /* Gap decoration shorthands and longhands */
 
+/* 0.19.0: the other rule-visibility-items values (Chrome 149+) */
 /* Multi-column wrapping into rows */
 
 /* Logical per-corner shapes */
@@ -3452,6 +3468,12 @@ select {
 
 /* 0.18.0: whether an underline breaks around descenders (g, j, p, y) */
 
+/* 0.19.0: flex-wrap: balance spreads the items evenly over the lines (Chrome 150+).
+   Without support the classes fall back to plain wrap; flex-line-count sets the minimum number of lines. */
+/* 0.19.0: scroll-axis-lock — none lets a scroller move diagonally instead of locking to one axis (Chrome 153+) */
+/* 0.19.0: frame-sizing — an <iframe> takes the size of its content (Chrome 154+; the embedded page opts in with
+   <meta name="responsive-embedded-sizing">) */
+/* 0.19.0: border-shape — border and background follow a basic shape (Chrome 147+) */
 /* Stagger — each child waits (index - 1) × --oc-stagger before its transition or animation starts */
 
 /* Fan — rotate siblings around the middle one, like cards in a hand (set on each child) */

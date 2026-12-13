@@ -1,6 +1,6 @@
 # Tint card [Free + Pro](https://omniaui.eu/ui/pro)
 
-Source: https://omniaui.eu/ui/components/tint-card (version 0.18.1)
+Source: https://omniaui.eu/ui/components/tint-card (version 0.19.0)
 
 A card that is a link, tinted in one color, with a large outline webicon that sticks out of the bottom corner. The icon drifts slowly (every card in a row on its own beat) and tilts and grows when you point at the card; the arrow chip fills with the color and the arrow flies out and back in. For a row of services, training modules or product areas. Pure CSS; light and dark mode work without extra classes, and "reduce motion" stops every movement. [All components](../components.md).
 

@@ -1,6 +1,6 @@
 # Step view
 
-Source: https://omniaui.eu/ui/blocks/step-view (version 0.18.1)
+Source: https://omniaui.eu/ui/blocks/step-view (version 0.19.0)
 
 One step of a route, a tour or a course as the visitor sees it: a picture, the title and place, the text, what to do here, the content blocks the writer added (tip, note, link, countdown) and a question. The blocks are free components (collapsible, alert, button, radio cards); the block puts them in one calm reading column. Install with `npx omniaui add step-view`. [All blocks](./blocks.md).
 

@@ -1,6 +1,6 @@
 # Collapsible section
 
-Source: https://omniaui.eu/ui/components/collapsible (version 0.18.1)
+Source: https://omniaui.eu/ui/components/collapsible (version 0.19.0)
 
 A native `<details>` that looks like a card. Use `open` for the default state. Unlike the accordion, sections are independent. [All components](../components.md).
 

@@ -1,6 +1,6 @@
 # Security notices
 
-Source: https://omniaui.eu/ui/security (version 0.18.1)
+Source: https://omniaui.eu/ui/security (version 0.19.0)
 
 When we find a serious security problem in OmniaUI or OmniaUI Pro, it is listed here with the affected versions and the fix. Every OmniaUI Pro customer, also those whose subscription has ended, gets an email as well.
 

@@ -1,6 +1,6 @@
 # Site header [Free + Pro](https://omniaui.eu/ui/pro)
 
-Source: https://omniaui.eu/ui/blocks/site-header (version 0.18.1)
+Source: https://omniaui.eu/ui/blocks/site-header (version 0.19.0)
 
 Sticky header that turns into frosted glass once you scroll (scroll-driven animation) with a gradient call-to-action, in several styles: centred with actions, a mega menu with photos, dark, floating and glass. On small screens the menu opens as a native popover - no JavaScript. Install with `npx omniaui add site-header --kind block`. [All blocks](./blocks.md).
 

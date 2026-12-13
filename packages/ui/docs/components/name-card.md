@@ -1,6 +1,6 @@
 # Name card
 
-Source: https://omniaui.eu/ui/components/name-card (version 0.18.1)
+Source: https://omniaui.eu/ui/components/name-card (version 0.19.0)
 
 A collapsible card for one part of a quote or a plan: the name with a pencil to rename it, an optional amount and a delete button in the header, the content below. Native `<details>`; the small script adds the inline rename. [All components](../components.md).
 

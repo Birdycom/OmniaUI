@@ -1,6 +1,6 @@
 # Aspect ratio
 
-Source: https://omniaui.eu/ui/components/aspect-ratio (version 0.18.1)
+Source: https://omniaui.eu/ui/components/aspect-ratio (version 0.19.0)
 
 A box that keeps a fixed ratio for images, video and embeds, with presets and a custom property. For a one-off use the `aspect-*` utilities; this component adds the clipping, background and fill behaviour. [All components](../components.md).
 

@@ -1,6 +1,6 @@
 # Native select
 
-Source: https://omniaui.eu/ui/components/native-select (version 0.18.1)
+Source: https://omniaui.eu/ui/components/native-select (version 0.19.0)
 
 The real `<select>`, themed. `.oc-select` styles the closed control in every browser; add `.oc-select--custom` and browsers with `appearance: base-select` also theme the picker popup (rounded panel, hover color, check mark) while keeping all native behaviour. [All components](../components.md).
 

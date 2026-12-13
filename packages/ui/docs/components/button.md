@@ -1,6 +1,6 @@
 # Button
 
-Source: https://omniaui.eu/ui/components/button (version 0.18.1)
+Source: https://omniaui.eu/ui/components/button (version 0.19.0)
 
 The base class `.oc-btn` with a variant and an optional size. Works on `<button>`, `<a>` and `<label>`, with a webicon before the label, as a square icon button, as a soft row action or busy with a spinner.
 

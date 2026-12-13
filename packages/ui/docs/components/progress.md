@@ -1,6 +1,6 @@
 # Progress
 
-Source: https://omniaui.eu/ui/components/progress (version 0.18.1)
+Source: https://omniaui.eu/ui/components/progress (version 0.19.0)
 
 A bar that shows how far a task is: an upload, a quota or the steps of a form. Give it `role="progressbar"` with the values, so screen readers read the percentage. For a bar at the top of the page while it loads, see [top progress](./top-progress.md). [All components](../components.md).
 

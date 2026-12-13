@@ -1,6 +1,6 @@
 # Color field
 
-Source: https://omniaui.eu/ui/components/color-field (version 0.18.1)
+Source: https://omniaui.eu/ui/components/color-field (version 0.19.0)
 
 The native `<input type="color">` plus a text field for the value. Keeping both in sync is the wrapper's job. [All components](../components.md).
 

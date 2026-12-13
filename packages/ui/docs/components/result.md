@@ -1,6 +1,6 @@
 # Result
 
-Source: https://omniaui.eu/ui/components/result (version 0.18.1)
+Source: https://omniaui.eu/ui/components/result (version 0.19.0)
 
 After a form is sent, the result takes its place: an icon tile, a title, a short text and one or two buttons (_Send another message_). Give it `role="status"` and `tabindex="-1"` and move the focus to it, so a screen reader reads it. [All components](../components.md).
 

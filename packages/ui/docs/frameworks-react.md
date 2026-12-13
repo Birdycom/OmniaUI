@@ -1,6 +1,6 @@
 # React
 
-Source: https://omniaui.eu/ui/frameworks-react (version 0.18.1)
+Source: https://omniaui.eu/ui/frameworks-react (version 0.19.0)
 
 `@birdycom/omniaui-react` wraps every component and block in a typed React function component. The markup and classes are exactly the ones in the HTML snippets; the CSS packages own all styling. Props map to modifiers (`variant`, `size`, boolean flags), slots become `children` and named props (`title`, `description`, `actions`, `footer`). Works with React 18 and 19, including server components (interactive files carry `"use client"`).
 
