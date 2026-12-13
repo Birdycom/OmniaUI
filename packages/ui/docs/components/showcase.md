@@ -1018,19 +1018,19 @@ class ShowcaseBackdropInsideASection extends Component
 
 `.oc-split--lead` gives the text column more room, `--media` the image column. `.oc-split__media` centers an image or a large tile and puts it first on a phone, where an `.oc-icon-tile--xl` shrinks to 7rem. In an `.oc-panel` the split works the same.
 
-#### Split with a product mark
+#### Split with a picture
 
 HTML:
 
 ```html
-<div class="oc-panel oc-panel--glow oc-panel--glow-end w-full">
+<div class="oc-panel w-full">
   <div class="oc-split oc-split--lead">
     <div>
       <p class="oc-eyebrow">Product 1</p>
       <h3 class="oc-display oc-display--md">Plan every shift in one view</h3>
       <p class="oc-lead">Schedules, leave and hours for the whole team.</p>
     </div>
-    <div class="oc-split__media"><span class="oc-icon-tile oc-icon-tile--xl oc-accent--green" aria-hidden="true">◆</span></div>
+    <div class="oc-split__media"><img src="/img/blocks/dashboard-01.jpg" alt="Planning overview with shifts per team" class="w-full rounded-md" width="640" height="400"></div>
   </div>
 </div>
 ```
@@ -1040,14 +1040,14 @@ React:
 ```tsx
 export function Example() {
   return (
-    <div className="oc-panel oc-panel--glow oc-panel--glow-end w-full">
+    <div className="oc-panel w-full">
       <div className="oc-split oc-split--lead">
         <div>
           <p className="oc-eyebrow">Product 1</p>
           <h3 className="oc-display oc-display--md">Plan every shift in one view</h3>
           <p className="oc-lead">Schedules, leave and hours for the whole team.</p>
         </div>
-        <div className="oc-split__media"><span className="oc-icon-tile oc-icon-tile--xl oc-accent--green" aria-hidden="true">◆</span></div>
+        <div className="oc-split__media"><img src="/img/blocks/dashboard-01.jpg" alt="Planning overview with shifts per team" className="w-full rounded-md" width="640" height="400" /></div>
       </div>
     </div>
   );
@@ -1058,14 +1058,14 @@ Vue:
 
 ```vue
 <template>
-  <div class="oc-panel oc-panel--glow oc-panel--glow-end w-full">
+  <div class="oc-panel w-full">
     <div class="oc-split oc-split--lead">
       <div>
         <p class="oc-eyebrow">Product 1</p>
         <h3 class="oc-display oc-display--md">Plan every shift in one view</h3>
         <p class="oc-lead">Schedules, leave and hours for the whole team.</p>
       </div>
-      <div class="oc-split__media"><span class="oc-icon-tile oc-icon-tile--xl oc-accent--green" aria-hidden="true">◆</span></div>
+      <div class="oc-split__media"><img src="/img/blocks/dashboard-01.jpg" alt="Planning overview with shifts per team" class="w-full rounded-md" width="640" height="400"></div>
     </div>
   </div>
 </template>
@@ -1074,14 +1074,14 @@ Vue:
 Blade:
 
 ```blade
-<div class="oc-panel oc-panel--glow oc-panel--glow-end w-full">
+<div class="oc-panel w-full">
   <div class="oc-split oc-split--lead">
     <div>
       <p class="oc-eyebrow">Product 1</p>
       <h3 class="oc-display oc-display--md">Plan every shift in one view</h3>
       <p class="oc-lead">Schedules, leave and hours for the whole team.</p>
     </div>
-    <div class="oc-split__media"><span class="oc-icon-tile oc-icon-tile--xl oc-accent--green" aria-hidden="true">&#9670;</span></div>
+    <div class="oc-split__media"><img src="/img/blocks/dashboard-01.jpg" alt="Planning overview with shifts per team" class="w-full rounded-md" width="640" height="400"></div>
   </div>
 </div>
 ```
@@ -1104,14 +1104,14 @@ class ShowcaseSplitWithAProductMark extends Component
 }
 
 {{-- resources/views/livewire/showcase-split-with-a-product-mark.blade.php --}}
-<div class="oc-panel oc-panel--glow oc-panel--glow-end w-full">
+<div class="oc-panel w-full">
   <div class="oc-split oc-split--lead">
     <div>
       <p class="oc-eyebrow">Product 1</p>
       <h3 class="oc-display oc-display--md">Plan every shift in one view</h3>
       <p class="oc-lead">Schedules, leave and hours for the whole team.</p>
     </div>
-    <div class="oc-split__media"><span class="oc-icon-tile oc-icon-tile--xl oc-accent--green" aria-hidden="true">&#9670;</span></div>
+    <div class="oc-split__media"><img src="/img/blocks/dashboard-01.jpg" alt="Planning overview with shifts per team" class="w-full rounded-md" width="640" height="400"></div>
   </div>
 </div>
 ```
