@@ -103,7 +103,7 @@ class ProductBack extends Component
           <p class="oc-section-content__desc">React <code>onBack</code>: a plain click runs your own back action (close a panel, <code>navigate(-1)</code>) instead of following the link; Ctrl/Cmd/Shift and middle click still open the <code>href</code> in a new tab. <code>as</code> renders your router link with the back-link classes (<code>to</code> and other props fall through). Vue: <code>@back</code> and <code>as</code> (<code>RouterLink</code>). Plain HTML and Blade: with <code>oc-back-link.js</code> a click on a <code>[data-oc-back]</code> link first fires a cancelable <code>oc-back</code> event; call <code>preventDefault()</code> in a listener to run your own action.</p><p class="oc-section-content__desc" id="blade-no-callback"><strong>Blade has no callback prop.</strong> A Blade component is rendered on the server and cannot hold a JavaScript function, so <code>&lt;x-oc::back-link&gt;</code> has no <code>onBack</code>. Listen for the <code>oc-back</code> event instead: with Alpine (included in Livewire) <code>x-on:oc-back.prevent="panelOpen = false"</code> cancels the navigation and runs your expression (see the Blade tab). The event only fires on a link with <code>fallback-href</code> (that adds <code>data-oc-back</code>) and with <code>oc-back-link.js</code> on the page. In Livewire you can also skip the event and put <code>wire:click.prevent</code> on a plain link, as in the Livewire tab.</p>
           <oc-demo title="Back link - own back action">
 <div class="grid gap-0.7 w-full">
-  <a class="oc-back-link" href="/customers" data-oc-back id="back-to-customers">Back to Customers</a>
+  <a class="oc-back-link" href="#customers" data-oc-back id="back-to-customers">Back to Customers</a>
   <div class="oc-card" id="customer-panel"><div class="oc-card-content">Customer 1 · info@company1.example</div></div>
 </div>
 <script type="module" src="/js/oc-back-link.js"></script>
@@ -114,7 +114,7 @@ class ProductBack extends Component
   });
 </script>
 <oc-code lang="html">&lt;div class="grid gap-0.7 w-full"&gt;
-  &lt;a class="oc-back-link" href="/customers" data-oc-back id="back-to-customers"&gt;Back to Customers&lt;/a&gt;
+  &lt;a class="oc-back-link" href="#customers" data-oc-back id="back-to-customers"&gt;Back to Customers&lt;/a&gt;
   &lt;div class="oc-card" id="customer-panel"&gt;&lt;div class="oc-card-content"&gt;Customer 1 · info@company1.example&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;script type="module" src="/js/oc-back-link.js"&gt;&lt;/script&gt;

@@ -156,7 +156,7 @@ HTML:
 
 ```html
 <div class="grid gap-0.7 w-full">
-  <a class="oc-back-link" href="/customers" data-oc-back id="back-to-customers">Back to Customers</a>
+  <a class="oc-back-link" href="#customers" data-oc-back id="back-to-customers">Back to Customers</a>
   <div class="oc-card" id="customer-panel"><div class="oc-card-content">Customer 1 · info@company1.example</div></div>
 </div>
 <script type="module" src="/js/oc-back-link.js"></script>
