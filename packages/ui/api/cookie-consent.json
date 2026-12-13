@@ -1,0 +1,276 @@
+{
+ "name": "cookie-consent",
+ "description": "Cookie banner with categories on popover=\"manual\"; a small script remembers the choice",
+ "react": [
+  {
+   "component": "CookieConsent",
+   "description": "`aside.oc-cookie-consent[popover=manual]` plus an optional `[data-oc-consent-open]` button.",
+   "props": [
+    {
+     "name": "categories",
+     "type": "CookieCategory[]",
+     "required": false,
+     "description": "0.18.1: no demo categories. Without categories there is nothing to accept on top of the necessary cookies: no \"Customize\" panel and one button (`okLabel`, stores only the necessary cookies) instead of \"Only necessary\" / \"Save choice\" / \"Accept all\"."
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "text",
+     "type": "ReactNode",
+     "required": false,
+     "description": "The text paragraph (put your policy link in it). No paragraph without `text` or `policyHref`."
+    },
+    {
+     "name": "policyHref",
+     "type": "string",
+     "required": false,
+     "description": "Policy link; shown as its own paragraph (`policyLabel`) when there is no `text`."
+    },
+    {
+     "name": "policyLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Text of that policy link (default \"Read the cookie policy\")."
+    },
+    {
+     "name": "customizeLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "necessaryLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "selectedLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "allLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "okLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": "0.18.1: text of the single button without categories (default \"OK\"; stores only the necessary cookies)."
+    },
+    {
+     "name": "openLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Text of the \"Cookie settings\" button that opens the banner again; null hides it."
+    },
+    {
+     "name": "bar",
+     "type": "boolean",
+     "required": false,
+     "description": "Full-width bar at the bottom (`--bar`)."
+    },
+    {
+     "name": "manual",
+     "type": "boolean",
+     "required": false,
+     "description": "Never open by itself (`data-oc-consent-manual`)."
+    },
+    {
+     "name": "storageKey",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onConsent",
+     "type": "(choice: ConsentChoice) => void",
+     "required": false,
+     "description": "Called with the stored choice on load and after every choice."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcCookieConsent",
+   "description": "Cookie banner on popover=\"manual\" (same markup as snippets/cookie-consent.html). Like the snippet script it shows itself when no choice is stored, saves { necessary, <categories>, date } in localStorage and fires \"oc-consent\" on document. Emits: consent (the choice, also on load when one is stored). Slot: text (replaces the paragraph content). Classes: .oc-cookie-consent(--bar) __title __text __prefs __category __category-name __category-text __actions 0.18.1: policyHref goes through safeHref; a javascript:, vbscript: or data: href counts as none (no paragraph).",
+   "props": [
+    {
+     "name": "categories",
+     "type": "CookieCategory[]",
+     "required": false,
+     "description": "0.18.1: no demo categories. Without them there is no \"Customize\" panel and one button (okLabel, stores only the necessary cookies) instead of \"Only necessary\" / \"Save choice\" / \"Accept all\".",
+     "default": "() => []"
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'We use cookies'"
+    },
+    {
+     "name": "policyHref",
+     "type": "string",
+     "required": false,
+     "description": "Policy link, shown as its own paragraph (policyLabel) when the text slot is empty."
+    },
+    {
+     "name": "policyLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Read the cookie policy'"
+    },
+    {
+     "name": "customizeLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Customize'"
+    },
+    {
+     "name": "necessaryLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Only necessary'"
+    },
+    {
+     "name": "selectedLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Save choice'"
+    },
+    {
+     "name": "allLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Accept all'"
+    },
+    {
+     "name": "okLabel",
+     "type": "string",
+     "required": false,
+     "description": "0.18.1: text of the single button without categories (default \"OK\").",
+     "default": "'OK'"
+    },
+    {
+     "name": "openLabel",
+     "type": "string",
+     "required": false,
+     "description": "Text of the \"Cookie settings\" button; empty string hides it.",
+     "default": "'Cookie settings'"
+    },
+    {
+     "name": "bar",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "manual",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "storageKey",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'oc-consent'"
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'oc-cookie-consent'"
+    }
+   ],
+   "emits": [
+    {
+     "name": "consent",
+     "args": "choice: ConsentChoice"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "text"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::cookie-consent",
+  "props": [
+   {
+    "name": "id",
+    "default": "'oc-cookie-consent'"
+   },
+   {
+    "name": "categories",
+    "default": "[]"
+   },
+   {
+    "name": "title",
+    "default": "'We use cookies'"
+   },
+   {
+    "name": "policyHref",
+    "default": "null"
+   },
+   {
+    "name": "policyLabel",
+    "default": "'Read the cookie policy'"
+   },
+   {
+    "name": "customizeLabel",
+    "default": "'Customize'"
+   },
+   {
+    "name": "necessaryLabel",
+    "default": "'Only necessary'"
+   },
+   {
+    "name": "selectedLabel",
+    "default": "'Save choice'"
+   },
+   {
+    "name": "allLabel",
+    "default": "'Accept all'"
+   },
+   {
+    "name": "okLabel",
+    "default": "'OK'"
+   },
+   {
+    "name": "openLabel",
+    "default": "'Cookie settings'"
+   },
+   {
+    "name": "bar",
+    "default": "false"
+   },
+   {
+    "name": "manual",
+    "default": "false"
+   }
+  ]
+ },
+ "events": []
+}

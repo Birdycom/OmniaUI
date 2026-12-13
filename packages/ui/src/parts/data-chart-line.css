@@ -50,6 +50,8 @@
   /* one 1px line at the top of each row tile (a repeating gradient with calc(% - px) stops renders as solid bands in Firefox) */
   background: linear-gradient(to bottom, var(--oc-chart-grid, var(--oc-border)) 1px, transparent 1px) 0 0 / 100% calc(100% / var(--oc-chart-line-rows)) repeat-y;
 }
+/* 0.19.0: the plot is a size container, so the tooltip can be at most as wide as the plot (100cqi) and stays inside it. */
+.oc-chart-line__plot { container-type: inline-size; }
 .oc-chart-line__svg { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
 
 /* ---- Series: one g per series, colored by position ---- */
@@ -131,7 +133,7 @@
   border: 1px solid var(--oc-border);
   border-radius: var(--oc-radius);
   background: var(--oc-popover, var(--oc-card));
-  box-shadow: 0 8px 24px oklch(from var(--color-black-60) l c h / 0.14);
+  box-shadow: 0 8px 24px oklab(from var(--color-black-60) l a b / 0.14);
   color: var(--oc-popover-foreground, var(--oc-foreground));
   white-space: nowrap;
   pointer-events: none;
@@ -141,6 +143,14 @@
   transition: opacity var(--oc-transition-fast), visibility var(--oc-transition-fast);
 }
 .oc-chart-line__tip > strong { font-weight: 650; }
+/* 0.19.0: on a chart narrower than the tooltip, the tooltip takes the plot width and its text goes to a second line,
+   instead of running past the plot (where the clip of the columns cut it off). The column that is pointed at or focused
+   lies above the other columns (each column is its own stacking layer, because of its translate), so the dots of the
+   next columns no longer cover the tooltip text. */
+.oc-chart-line__tip { min-inline-size: min(8.5rem, 100cqi); max-inline-size: 100cqi; }
+.oc-chart-line__tip > strong { white-space: normal; overflow-wrap: anywhere; }
+.oc-chart-line__row { flex-wrap: wrap; }
+.oc-chart-line__col:is(:hover, :focus-visible) { z-index: 1; }
 .oc-chart-line__row { display: flex; align-items: center; gap: 0.45rem; color: var(--oc-muted-foreground); }
 .oc-chart-line__row::before { content: ""; inline-size: 0.6rem; block-size: 0.6rem; flex: none; border-radius: 2px; background: var(--oc-chart-color, var(--oc-chart-1)); }
 .oc-chart-line__row > b { margin-inline-start: auto; padding-inline-start: 1rem; color: var(--oc-foreground); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -177,7 +187,22 @@
 .oc-chart-line--spark .oc-chart-line__body { grid-template-columns: minmax(0, 1fr); }
 .oc-chart-line--spark :is(.oc-chart-line__y, .oc-chart-line__x, .oc-chart-legend) { display: none; }
 .oc-chart-line--spark .oc-chart-line__plot { border: 0; background: none; }
-.oc-chart-line--spark .oc-chart-line__tip { inset-block-start: auto; inset-block-end: calc(100% + 0.4rem); min-inline-size: 0; }
+/* 0.19.0: in a sparkline the tooltip is one compact box inside the 3rem plot, centred on it, instead of above it: a stat
+   card clips (overflow: hidden) whatever sticks out above the plot. Label and value stay on one line. */
+.oc-chart-line--spark .oc-chart-line__tip {
+  inset-block-start: 50%;
+  inset-block-end: auto;
+  min-inline-size: 0;
+  inline-size: max-content;
+  max-inline-size: 100cqi;
+  gap: 0.1rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  translate: calc(var(--x) / (var(--n) - 1) * -100%) -50%;
+}
+.oc-chart-line--spark .oc-chart-line__row { flex-wrap: nowrap; }
+.oc-chart-line--spark .oc-chart-line__row > b { padding-inline-start: 0.5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .oc-chart-line__dot, .oc-chart-line__tip { transition: none; }

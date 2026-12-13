@@ -133,13 +133,13 @@ describe("Command JSX children (0.18.0)", () => {
     expect(items[1].getAttribute("aria-selected")).toBe("true");
     fireEvent.keyDown(input, { key: "ArrowUp" });
     fireEvent.keyDown(input, { key: "Enter" });
-    expect(onNew).toHaveBeenCalledWith({ id: "new", label: "New invoice", shortcut: "Ctrl N" });
-    expect(onSelect).toHaveBeenCalledWith({ id: "new", label: "New invoice", shortcut: "Ctrl N" });
+    expect(onNew).toHaveBeenCalledWith({ id: "new", label: "New invoice", shortcut: "Ctrl N" }, { reason: "select", source: "user" });
+    expect(onSelect).toHaveBeenCalledWith({ id: "new", label: "New invoice", shortcut: "Ctrl N" }, { reason: "select", source: "user" });
 
     fireEvent.change(input, { target: { value: "overview" } });
     expect([...container.querySelectorAll<HTMLElement>(".oc-command-item")].filter((i) => !i.hidden).map((i) => i.textContent)).toEqual(["All invoices"]);
     fireEvent.click(container.querySelectorAll(".oc-command-item")[1]);
-    expect(onSelect).toHaveBeenLastCalledWith({ id: "list", label: "All invoices", keywords: ["overview"] });
+    expect(onSelect).toHaveBeenLastCalledWith({ id: "list", label: "All invoices", keywords: ["overview"] }, { reason: "select", source: "user" });
   });
 
   it("finds items in fragments, .map() and helper calls, but not inside an own wrapper component (docs: Items in your own component)", () => {

@@ -1,8 +1,11 @@
 "use client";
 
-import { createContext, forwardRef, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { Children, createContext, forwardRef, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { createPortal } from "react-dom";
+import { attrs, cx } from "../utils";
+import { useMergedRef } from "../hooks";
+import { onModalChange, topModalDialog } from "../../../ui/src/modal-order.js";
 
 export type ToastVariant = "success" | "error" | "warning" | "info";
 
@@ -49,18 +52,61 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   );
 });
 
-/** `.oc-toast-container` (fixed bottom right; `top` or `static` for in-flow). */
-export const ToastContainer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement> & { top?: boolean; static?: boolean }>(function ToastContainer(
-  { top, static: isStatic, className, ...rest },
+/**
+ * `.oc-toast-container` (fixed bottom right; `top` or `static` for in-flow).
+ * 0.19.0: on popover="manual" in the top layer, above an open modal dialog. A modal dialog makes everything outside it
+ * inert, also a popover drawn above it, so while one is open the container is portalled into the modal dialog opened
+ * last (not the last one in the page): the toasts stay clickable (dismiss, action). Every dialog that opens or closes
+ * moves it again, also while a toast is showing; with no modal dialog open it goes back to its own place.
+ */
+export const ToastContainer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement> & { top?: boolean; static?: boolean; children?: ReactNode }>(function ToastContainer(
+  { top, static: isStatic, className, children, ...rest },
   ref,
 ) {
-  return (
+  const box = useRef<HTMLDivElement>(null);
+  const merged = useMergedRef(box, ref);
+  const [host, setHost] = useState<HTMLDialogElement | null>(null);
+
+  // A dialog opening or closing (in any order) runs the placement below again.
+  const [dialogs, setDialogs] = useState(0);
+  useEffect(() => {
+    if (isStatic || typeof document === "undefined") return;
+    return onModalChange(() => setDialogs((n) => n + 1));
+  }, [isStatic]);
+
+  // 0.19.0: re-show on every change so the container ends up on top of the top layer (above a modal dialog opened earlier).
+  const count = Children.count(children);
+  useEffect(() => {
+    if (isStatic) return;
+    const next = count > 0 && typeof document !== "undefined" ? topModalDialog() : null;
+    if (next !== host) {
+      setHost(next); // the render after this moves the container; this effect then runs again and shows it
+      return;
+    }
+    const el = box.current;
+    if (!el) return;
+    const isOpen = () => {
+      try { return el.matches(":popover-open"); } catch { return false; } // jsdom has no :popover-open
+    };
+    if (count > 0) {
+      if (isOpen()) el.hidePopover?.();
+      el.showPopover?.();
+    } else if (isOpen()) {
+      el.hidePopover?.();
+    }
+  }, [isStatic, count, host, dialogs]);
+
+  const node = (
     <div
-      ref={ref}
+      ref={merged}
       className={cx("oc-toast-container", top && "oc-toast-container--top", isStatic && "oc-toast-container--static", className)}
+      {...attrs({ popover: isStatic ? undefined : "manual" })}
       {...rest}
-    />
+    >
+      {children}
+    </div>
   );
+  return host && !isStatic ? createPortal(node, host) : node;
 });
 
 export interface ToastOptions {

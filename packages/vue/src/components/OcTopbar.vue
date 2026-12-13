@@ -57,7 +57,8 @@ const toggleId = useUid('oc-topbar')
       <slot>
         <ul class="oc-navmenu oc-navmenu--site">
           <li v-for="l in links" :key="l.href + l.label">
-            <a class="oc-navmenu-link" :href="safeHref(l.href)" :aria-current="l.current ? 'page' : undefined" :aria-label="l.icon ? l.label : undefined"><OcWebicon v-if="l.icon" :name="l.icon" class="oc-navmenu-icon" bare fallback="iconify" /><template v-else>{{ l.label }}</template></a>
+            <!-- 0.19.0: a link without a safe href is text (span), like Blade; never an anchor without href. -->
+            <component :is="safeHref(l.href) ? 'a' : 'span'" class="oc-navmenu-link" :href="safeHref(l.href)" :aria-current="l.current ? 'page' : undefined" :aria-label="l.icon ? l.label : undefined" :role="!safeHref(l.href) && l.icon ? 'img' : undefined"><OcWebicon v-if="l.icon" :name="l.icon" class="oc-navmenu-icon" bare fallback="iconify" /><template v-else>{{ l.label }}</template></component>
           </li>
         </ul>
       </slot>

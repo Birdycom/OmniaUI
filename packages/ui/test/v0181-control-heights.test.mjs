@@ -146,3 +146,8 @@ test("data-table toolbar, compact forms, date and quantity fields use the same s
 test("the icon button is border-box, so the square is the outer size with or without a reset", () => {
   assert.equal(block(css, ".oc-btn--icon")["box-sizing"], "border-box");
 });
+
+test("input and select derive their default padding from --oc-control-md (a re-themed scale moves them)", () => {
+  assert.match(input.padding, /var\(--oc-control-md\)/, "input: default padding from the scale");
+  assert.match(select.padding, /var\(--oc-control-md\)/, "select: default padding from the scale");
+});

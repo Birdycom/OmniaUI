@@ -7,6 +7,22 @@
 // page (aria-current) is in that menu, the More button gets aria-current="page". The label of a built More button comes
 // from data-more-label on the nav (default "More").
 // Event on the nav: oc-nav-overflow, detail { visible, hidden }.
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 const DOTS =
   "M16 12a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2";
@@ -121,8 +137,7 @@ export function bindNavOverflow(nav) {
     const gap = parseFloat(view?.getComputedStyle(list).columnGap ?? "") || 0;
     const visible = fitNavItems(items.map((el) => el.offsetWidth), nav.clientWidth, more.offsetWidth, gap);
     const hidden = applyNavOverflow(list, more, visible);
-    const Ev = view?.CustomEvent ?? CustomEvent;
-    nav.dispatchEvent(new Ev("oc-nav-overflow", { bubbles: true, detail: { visible, hidden } }));
+    emitOcEvent(nav, "oc-nav-overflow", { visible, hidden }, { reason: "resize", source: "system" });
   };
   measure();
   const RO = view?.ResizeObserver ?? globalThis.ResizeObserver;

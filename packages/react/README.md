@@ -19,4 +19,8 @@ import { Button, Modal, ModalClose, ToastProvider, useToast } from "@birdycom/om
 - Icons by name: `<Webicon name="mdi:home" size="md" />` draws the OmniaCSS webicons (MDI, MDI Light, Material Symbols, SVG Spinners, Flags, VSCode Icons) as inline SVG, without a network call. Register the icons you use once: `npx omniaui webicons --scan src --out src/webicons.json`, then `addWebicons(icons)` (or `registerWebicons(set)` with an `@iconify-json/<set>` file). Components with an icon or flag prop draw it the same way.
 - `src/` is published too: copy a file into your project to own the code. `manifest.json` lists `{ name, kind, file, snippet }` for every item.
 
+## Docs for agents and offline use
+
+The docs ship with the CSS packages, not here: `node_modules/@birdycom/omniaui/llms.txt` (components, with `api.json`: props, events and slots of every React and Vue wrapper) and `node_modules/@birdycom/omniaui-blocks/llms.txt` (blocks). `npx omniaui agents` adds the OmniaUI skill and a short block in `AGENTS.md`.
+
 MIT

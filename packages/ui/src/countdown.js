@@ -7,6 +7,22 @@
 // starting time), data-oc-countdown-low the seconds from which it turns orange (default 20% of the total, at most 60).
 // The script writes the time into .oc-countdown-time, --oc-countdown-left and data-state (low, done).
 // Event on the element: oc-countdown-end, once, when the time is up.
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 /** 90 -> "1:30", 3725 -> "1:02:05", never below 0. */
 export function formatCountdown(seconds) {
@@ -47,7 +63,7 @@ export function bindCountdown(el) {
     if (s.state === "done" && !ended) {
       ended = true;
       clearInterval(timer);
-      el.dispatchEvent(new CustomEvent("oc-countdown-end", { bubbles: true }));
+      emitOcEvent(el, "oc-countdown-end", null, { reason: "timer", source: "system" });
     }
   };
   const timer = setInterval(tick, 250);

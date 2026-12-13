@@ -28,8 +28,7 @@ const open = computed({
   set: (v: boolean) => (ctx ? ctx.setOpen(v) : (fallback.value = v)),
 })
 const el = ref<HTMLDialogElement | null>(null)
-const { onClose } = useDialog(open, el)
-const close = () => (open.value = false)
+const { onClose, close } = useDialog(open, el, (v, d) => (ctx ? ctx.setOpen(v, d) : (fallback.value = v)))
 function onClick(e: MouseEvent) {
   if (props.closedby === 'any' && e.target === e.currentTarget) close()
 }
@@ -47,7 +46,7 @@ function onClick(e: MouseEvent) {
     @close="onClose"
   >
     <div :class="['oc-modal-content', size !== 'md' && `oc-modal-content--${size}`, scroll && 'oc-modal-content--scroll', contentClass]">
-      <button v-if="closeButton" :class="['oc-modal-close', closeRound && 'oc-close--round']" type="button" :aria-label="closeLabel" @click="close">&times;</button>
+      <button v-if="closeButton" :class="['oc-modal-close', closeRound && 'oc-close--round']" type="button" :aria-label="closeLabel" @click="close()">&times;</button>
       <slot :close="close" />
     </div>
   </dialog>

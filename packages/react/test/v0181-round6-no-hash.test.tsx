@@ -31,6 +31,12 @@ describe("no dead links without a safe href", () => {
     expect(container.querySelector("span.oc-topbar-brand")).not.toBeNull();
     expect(render(<Topbar brand="Company 1" brandHref="/" />).container.querySelector('a.oc-topbar-brand[href="/"]')).not.toBeNull();
   });
+  it("Topbar: a link without a safe href is a span (0.19.0)", () => {
+    const { container } = render(<Topbar brand="Company 1" links={[{ label: "Link 1", href: BAD, current: true }, { label: "Link 2", href: "" }, { label: "Link 3", href: "/three" }]} />);
+    check(container.innerHTML, ["Link 1", "Link 2"]);
+    expect(container.querySelector('span.oc-navmenu-link[aria-current="page"]')?.textContent).toBe("Link 1");
+    expect(container.querySelector('a.oc-navmenu-link[href="/three"]')).not.toBeNull();
+  });
   it("BlockFooter: a link without a safe href is text", () => {
     const { container } = render(<BlockFooter columns={[{ title: "Column 1", links: [{ label: "Link 1", href: BAD }, { label: "Link 2" } as never, { label: "Link 3", href: "/three" }] }]} />);
     check(container.innerHTML, ["Link 1", "Link 2"]);

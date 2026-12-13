@@ -21,7 +21,7 @@ const bind = computed(() => ({
   'aria-haspopup': 'dialog',
   'aria-expanded': ctx?.open.value ? 'true' : 'false',
   'aria-controls': ctx?.contentId,
-  onClick: (e: MouseEvent) => { if (!e.defaultPrevented) ctx?.setOpen(true) },
+  onClick: (e: MouseEvent) => { if (!e.defaultPrevented) ctx?.setOpen(true, { reason: 'open', source: 'user' }) },
 }))
 </script>
 

@@ -122,7 +122,9 @@
     --color-frostblue-100: oklch(94.4944183522% 0.0261716615 274.1116392236deg);
     --color-mistblue-2: oklch(90.4506254655% 0.048311305 270.8933734327deg);
     --color-mistblue-10: oklch(86.544063156% 0.0518462786 270.8933734327deg);
+    --color-mistblue-20: oklch(84.8078132406% 0.0530246031 270.8933734327deg);
     --color-mistblue-30: oklch(83.0715633253% 0.0542029276 270.8933734327deg);
+    --color-mistblue-40: oklch(81.3353134099% 0.0553812521 270.8933734327deg);
     --color-mistblue-70: oklch(68.9012509311% 0.0725595766 270.8933734327deg);
     --color-mistblue-80: oklch(64.2034383676% 0.0793812521 270.8933734327deg);
     --color-mistblue-95: oklch(53.2418757195% 0.0930246031 270.8933734327deg);
@@ -163,6 +165,7 @@
     --color-gray-50: oklch(62.3878557285% 0 none);
     --color-gray-60: oklch(56.3878557285% 0.008 none);
     --color-black-2: oklch(56% 0 none);
+    --color-black-10: oklch(38% 0 none);
     --color-black-20: oklch(30% 0 none);
     --color-black-30: oklch(22% 0 none);
     --color-black-40: oklch(14% 0 none);
@@ -187,6 +190,7 @@
     --color-pink-80: oklch(71.154552969% 0.093129477 7.0854893498deg);
     --color-pink-95: oklch(59.0062146572% 0.1061877971 7.0854893498deg);
     --color-mediumvioletred-70: oklch(48.6962936025% 0.2287866172 349.686838497deg);
+    --color-coral-60: oklch(69.1006090629% 0.1726344752 40.2466624971deg);
     --color-darkorange-30: oklch(80.5424516541% 0.1647853333 58.2826808398deg);
     --color-darkorange-50: oklch(76.5511596857% 0.171949913 58.2826808398deg);
     --color-darkorange-80: oklch(61.544628662% 0.1923676231 58.2826808398deg);
@@ -304,6 +308,7 @@
     --color-gray-60: oklch(56.3878557285% 0.008 none);
     --color-slategray-70: oklch(52.1403653772% 0.0456876939 248.3482690344deg);
     --color-black-2: oklch(56% 0 none);
+    --color-black-10: oklch(38% 0 none);
     --color-black-20: oklch(30% 0 none);
     --color-black-30: oklch(22% 0 none);
     --color-black-40: oklch(14% 0 none);
@@ -631,6 +636,9 @@ select {
   font-family: "Lucida Console", Courier, monospace;
 }
 
+/* 0.19.0: .font-mono, the Tailwind name, follows the theme token --oc-font-mono (set it once and every .font-mono and
+   every OmniaUI code part follows); without a theme the system monospace. .font-monospace keeps its own fixed stack. */
+
 /* The font size property */
 
 .font-0\.7 {
@@ -835,6 +843,10 @@ select {
 
 /* Same as .wrap-break-word, under the name many projects already use. */
 
+.wrap-anywhere {
+  overflow-wrap: anywhere;
+}
+
 /* Hyphens */
 
 /* Content helpers */
@@ -971,6 +983,9 @@ select {
 .mt-0\.35 {
   margin-top: 0.35rem;
 }
+
+/* 0.19.0: negative margins, the mirror of the positive scale: .-mt-2 = margin-top: -2rem. Pull an element up over the
+   one before (a card that overlaps a hero), or let a full-bleed image reach past the padding of its parent. */
 
 /* The Padding property */
 .p-0 {
@@ -1205,6 +1220,9 @@ select {
 
 /* The Min-width property */
 /* Constrains the minimum width of an element. */
+.min-w-0 {
+  min-width: 0;
+}
 
 .min-w-48 {
   min-width: 12rem;
@@ -1623,6 +1641,10 @@ select {
 /* Overflow axis utilities */
 .overflow-x-auto {
   overflow-x: auto;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
 }
 
 /* Overscroll behavior utilities */
@@ -2458,7 +2480,7 @@ select {
 /* Box shadow */
 
 .shadow {
-  box-shadow: 0 1px 3px 0 light-dark(oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.12), oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.65)), 0 1px 2px -1px light-dark(oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.1), oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.55)), 0 0 0 1px light-dark(transparent, oklch(from var(--color-white-50) l c h / 0.2));
+  box-shadow: 0 1px 3px 0 light-dark(oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.12), oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.65)), 0 1px 2px -1px light-dark(oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.1), oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.55)), 0 0 0 1px light-dark(transparent, oklab(from var(--color-white-50) l a b / 0.2));
 }
 
 /* Colored shadows: set the shadow color (Omnia palette) for any .shadow-* class — clearly visible on dark backgrounds */
@@ -2485,7 +2507,7 @@ select {
 /* Text shadow */
 
 .text-shadow {
-  text-shadow: 0 1px 2px oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h/0.35);
+  text-shadow: 0 1px 2px oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b/0.35);
 }
 
 /* Neon text: the same three layers of light as .shadow-neon, around the letters */
@@ -2511,13 +2533,15 @@ select {
 /* Backdrop filter utilities */
 
 /* Glass (frosted glass): a translucent tint, a faint edge in the same tint and a blurred, more saturated backdrop.
-   Tune: --oc-glass-tint (white), --oc-glass-alpha (0.12), --oc-glass-backdrop (blur(14px) saturate(1.4)).
+   Tune: --oc-glass-tint (white), --oc-glass-alpha (0.12), --oc-glass-backdrop. The backdrop filter is the shared glass
+   token --oc-liquid-filter (OmniaUI: the liquid sheet, the glass bar and the glass button) when it is set, otherwise
+   blur(14px) saturate(1.4). The tint stays its own: a light frost that lets a colourful band show through.
    Needs something colorful behind it; without backdrop-filter support it stays a readable tinted panel. */
 .glass {
-  border: 1px solid oklch(from var(--oc-glass-tint, var(--color-white-50)) l c h/0.35);
-  background-color: oklch(from var(--oc-glass-tint, var(--color-white-50)) l c h/var(--oc-glass-alpha, 0.12));
-  backdrop-filter: var(--oc-glass-backdrop, blur(14px) saturate(1.4));
-  -webkit-backdrop-filter: var(--oc-glass-backdrop, blur(14px) saturate(1.4));
+  border: 1px solid oklab(from var(--oc-glass-tint, var(--color-white-50)) l a b/0.35);
+  background-color: oklab(from var(--oc-glass-tint, var(--color-white-50)) l a b/var(--oc-glass-alpha, 0.12));
+  backdrop-filter: var(--oc-glass-backdrop, var(--oc-liquid-filter, blur(14px) saturate(1.4)));
+  -webkit-backdrop-filter: var(--oc-glass-backdrop, var(--oc-liquid-filter, blur(14px) saturate(1.4)));
 }
 
 /* Transition property — with a default duration and easing as longhands, so .duration-*, .ease-* and .delay-* (below) override them */
@@ -2537,6 +2561,8 @@ select {
 /* Showcase presets. .animate-wave and .animate-beat are written as longhands, so they combine with
    .animate-delay-stagger (one delay per child from sibling-index()) and with .animate-duration-* / .animate-ease-*. */
 /* Float: drift to --oc-float-x / -y and grow to --oc-float-scale, then back (--oc-float-duration, 6s) */
+
+/* 0.19.0: a calm float for a hero image or a card: 6px up and back, no drift sideways, no scale. Works on its own or next to .animate-float. */
 
 /* Typing: one step per character, then deletes again; the end border is the blinking caret. Set --oc-typing-chars
    to the number of characters and use a monospace font (the width is counted in ch). The width includes the caret
@@ -2621,6 +2647,7 @@ select {
 
 /* Scroll markers — CSS-only carousel navigation dots */
 
+/* The markers as one tab stop with arrow-key navigation (Chrome 154+); older Chromium keeps plain link markers. */
 /* Default look of the generated dots (Omnia colors); the active one follows the scroll position. */
 
 /* Scroll buttons — CSS-only previous/next arrows on a scroll container (::scroll-button()) */
@@ -2814,7 +2841,7 @@ select {
 }
 
 .scrollbar-omnia {
-  --oc-scrollbar-thumb: light-dark(oklch(from var(--color-vividblue-95) l c h / 0.45), oklch(from var(--color-vividblue-60) l c h / 0.45));
+  --oc-scrollbar-thumb: light-dark(oklab(from var(--color-vividblue-95) l a b / 0.45), oklab(from var(--color-vividblue-60) l a b / 0.45));
   --oc-scrollbar-track: transparent;
   scrollbar-color: var(--oc-scrollbar-thumb) var(--oc-scrollbar-track);
 }
@@ -2892,9 +2919,21 @@ select {
 
 /* Animation range */
 
+/* 0.19.0: the scroll range name (Chrome 147+): the whole scroll range, or only before the element enters / after it left */
+
 /* Named scroll and view timelines */
 
 /* Timeline scope — expose a named timeline to siblings/descendants */
+
+/* 0.19.0: scroll-triggered animations (experimental, Chrome 146+). A time-based animation that plays when the
+   element scrolls into view (and backwards when it leaves). Only inside @supports: other browsers show the
+   element without animation. timeline-trigger names the trigger, animation-trigger says what it does. */
+@supports (timeline-trigger: none) {
+  /* entry 0% exit 100% (the whole cover range): also works for an element taller than its scroller, which is never
+     completely in view (entry 100% exit 0% never fired there). */
+  /* Preset: fade in when the element scrolls into view, fade out again once it has left. Fill forwards, never
+     backwards: an element whose trigger does not fire stays visible instead of hidden at opacity 0. */
+}
 /* Linear gradients — direction */
 
 /* Linear gradient in a perceptual color space (smoother mid tones) */
@@ -3118,7 +3157,18 @@ select {
 
 /* Small / large / dynamic viewport units (svh = toolbars shown, lvh = toolbars hidden, dvh = follows them) */
 
+.min-h-svh {
+  min-height: 100svh;
+}
+
 /* 0.18.0: a tenth of the viewport height in each unit (the units demo: vh, svh, lvh, dvh side by side) */
+
+/* 0.19.0: parts and multiples of a viewport height in each unit: .h-{n}svh, .min-h-{n}svh (and lvh, dvh) for n = 25, 50,
+   75, 200, 300. A half screen, or a hero that runs over two or three screens with sticky media. */
+
+.h-50svh {
+  height: 50svh;
+}
 
 /* Logical size scale: inline-size-{n} / block-size-{n} (n * 0.25rem) */
 
@@ -3409,6 +3459,7 @@ select {
 
 /* Gap decoration shorthands and longhands */
 
+/* 0.19.0: the other rule-visibility-items values (Chrome 149+) */
 /* Multi-column wrapping into rows */
 
 /* Logical per-corner shapes */
@@ -3417,6 +3468,12 @@ select {
 
 /* 0.18.0: whether an underline breaks around descenders (g, j, p, y) */
 
+/* 0.19.0: flex-wrap: balance spreads the items evenly over the lines (Chrome 150+).
+   Without support the classes fall back to plain wrap; flex-line-count sets the minimum number of lines. */
+/* 0.19.0: scroll-axis-lock — none lets a scroller move diagonally instead of locking to one axis (Chrome 153+) */
+/* 0.19.0: frame-sizing — an <iframe> takes the size of its content (Chrome 154+; the embedded page opts in with
+   <meta name="responsive-embedded-sizing">) */
+/* 0.19.0: border-shape — border and background follow a basic shape (Chrome 147+) */
 /* Stagger — each child waits (index - 1) × --oc-stagger before its transition or animation starts */
 
 /* Fan — rotate siblings around the middle one, like cards in a hand (set on each child) */
@@ -3448,6 +3505,9 @@ select {
 
 /* End Accessibility utilities */
 @media (min-width: 50rem) {
+  .md\:hidden {
+    display: none;
+  }
   .md\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

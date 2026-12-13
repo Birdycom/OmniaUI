@@ -82,7 +82,7 @@ describe("app UX components", () => {
     expect(container.querySelector(".oc-alert-dialog--confirm")).toHaveClass("oc-alert-dialog--error");
     fireEvent.submit(container.querySelector("form")!);
     expect(onConfirm).toHaveBeenCalled();
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(onOpenChange).toHaveBeenCalledWith(false, { reason: "close", source: "user" });
   });
 
   it("ConfirmDialog adds the typed field", () => {

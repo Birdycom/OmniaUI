@@ -70,7 +70,7 @@ test("nav-overflow.js: builds a More item, hides what does not fit and copies it
   assert.deepEqual([...menu.querySelectorAll("a.oc-dropdown-item")].map((a) => [a.textContent, a.getAttribute("href")]), [["Segments", "/s"], ["Reports", "/r"]]);
   assert.equal(button.getAttribute("aria-current"), "page");
   assert.equal(nav.querySelector('a[href="/s"]').getAttribute("tabindex"), "-1");
-  assert.deepEqual(detail, { visible: 2, hidden: 2 });
+  assert.deepEqual(detail, { visible: 2, hidden: 2, reason: "resize", source: "system", cancel: detail.cancel });
   // Wide enough: all links back, More hidden, menu empty.
   resize(1000);
   assert.equal(nav.querySelectorAll("li[data-oc-hidden]:not([data-oc-nav-more])").length, 0);

@@ -27,6 +27,12 @@ describe('no dead links without a safe href', () => {
     check(w.html(), ['Company 1'])
     expect(w.find('span.oc-topbar-brand').exists()).toBe(true)
   })
+  it('OcTopbar: a link without a safe href is a span (0.19.0)', () => {
+    const w = mount(OcTopbar, { props: { brand: 'Company 1', links: [{ label: 'Link 1', href: BAD, current: true }, { label: 'Link 2', href: '' }, { label: 'Link 3', href: '/three' }] } as never })
+    check(w.html(), ['Link 1', 'Link 2'])
+    expect(w.find('span.oc-navmenu-link[aria-current="page"]').text()).toBe('Link 1')
+    expect(w.find('a.oc-navmenu-link[href="/three"]').exists()).toBe(true)
+  })
   it('OcBlockFooter: a link without a safe href is text', () => {
     const w = mount(OcBlockFooter, { props: { columns: [{ title: 'Column 1', links: [{ label: 'Link 1', href: BAD }, { label: 'Link 2' }, { label: 'Link 3', href: '/three' }] }] } as never })
     check(w.html(), ['Link 1', 'Link 2'])

@@ -57,7 +57,7 @@ export const Drawer = forwardRef<HTMLDialogElement, DrawerProps>(function Drawer
           {...triggerProps}
           onClick={(e) => {
             triggerProps?.onClick?.(e);
-            if (!e.defaultPrevented) dlg.setOpen(true);
+            if (!e.defaultPrevented) dlg.setOpen(true, { reason: "open", source: "user" });
           }}
         >
           {trigger}

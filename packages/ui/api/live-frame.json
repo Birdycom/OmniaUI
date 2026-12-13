@@ -1,0 +1,189 @@
+{
+ "name": "live-frame",
+ "description": "A live page at a virtual size such as 1280x720, scaled down to the frame width without JavaScript",
+ "react": [
+  {
+   "component": "LiveFrame",
+   "description": "`.oc-live-frame`: a live page at a virtual size, scaled down to the frame width in pure CSS.",
+   "props": [
+    {
+     "name": "src",
+     "type": "string",
+     "required": false,
+     "description": "Page to show in an iframe. Leave empty and pass children (an <img>, <video>, or .oc-live-frame__content). With both, the children come after the iframe (a watermark or a badge on top of the page)."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the iframe."
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "required": false,
+     "description": "Virtual size in px: the page is laid out at this size and scaled to the frame width."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "static",
+     "type": "boolean",
+     "required": false,
+     "description": "A picture of a page: clicks and scrolling pass through."
+    },
+    {
+     "name": "inBrowserFrame",
+     "type": "boolean",
+     "required": false,
+     "description": "Put the frame in the view slot of an OmniaUI browser frame (adds .oc-browser-frame__view)."
+    },
+    {
+     "name": "inert",
+     "type": "boolean",
+     "required": false,
+     "description": "Only to look at: the iframe gets `inert` (no focus, no clicks, hidden from screen readers)."
+    },
+    {
+     "name": "device",
+     "type": "\"phone\" | \"tv\" | \"laptop\"",
+     "required": false,
+     "description": "A phone, television or laptop bezel around the page (the laptop with a base). Phone defaults to 390 x 844, tv to 1280 x 720, laptop to 1440 x 900."
+    },
+    {
+     "name": "frameRef",
+     "type": "Ref<HTMLIFrameElement>",
+     "required": false,
+     "description": "Ref to the iframe (for postMessage)."
+    },
+    {
+     "name": "onFrameLoad",
+     "type": "(event: SyntheticEvent<HTMLIFrameElement>) => void",
+     "required": false,
+     "description": "The iframe has loaded."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "HTMLAttributes<HTMLDivElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcLiveFrame",
+   "description": "A live page at a virtual size (default 1280x720), scaled down to the frame width in pure CSS. Without src the slot goes in (an <img>, <video> or .oc-live-frame__content); with src the slot comes after the iframe (a watermark on top). Classes: .oc-live-frame, --static, --phone, --tv, --laptop, .oc-browser-frame__view. inert: only to look at (no focus, no clicks, hidden from screen readers). device: \"phone\" (390 x 844 unless width/height are set), \"tv\" or \"laptop\" (1440 x 900, with a base). Event frame-load; exposed ref `frame` (postMessage).",
+   "props": [
+    {
+     "name": "src",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "''"
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "static",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "inert",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "device",
+     "type": "'phone' | 'tv' | 'laptop'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "inBrowserFrame",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    {
+     "name": "frame-load",
+     "args": "event: Event"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::live-frame",
+  "props": [
+   {
+    "name": "src",
+    "default": "null"
+   },
+   {
+    "name": "title",
+    "default": "''"
+   },
+   {
+    "name": "width",
+    "default": "null"
+   },
+   {
+    "name": "height",
+    "default": "null"
+   },
+   {
+    "name": "static",
+    "default": "false"
+   },
+   {
+    "name": "inBrowserFrame",
+    "default": "false"
+   },
+   {
+    "name": "inert",
+    "default": "false"
+   },
+   {
+    "name": "device",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

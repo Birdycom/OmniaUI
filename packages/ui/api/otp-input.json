@@ -1,0 +1,214 @@
+{
+ "name": "otp-input",
+ "description": "One-time code field drawn as separate cells on a single real input",
+ "react": [
+  {
+   "component": "OtpInput",
+   "description": "`<input class=\"oc-otp\">`: separate cells drawn on a single real input.",
+   "props": [
+    {
+     "name": "length",
+     "type": "number",
+     "required": false,
+     "description": "Code length (default 6)."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onComplete",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": "Called once when `length` characters have been entered. Runs AFTER the value update has rendered (an effect), so a controlled parent (`form.setData`) already holds the full code when it submits from here. 0.17.1: also when a controlled `value` arrives complete from outside (a code from a link or the server), on mount too; once per distinct code."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "description": "Error state (`aria-invalid`)."
+    },
+    {
+     "name": "alphanumeric",
+     "type": "boolean",
+     "required": false,
+     "description": "Allow letters as well as digits."
+    },
+    {
+     "name": "fit",
+     "type": "boolean",
+     "required": false,
+     "description": "The cells shrink with the room the parent gives (an 8-character code on a phone)."
+    },
+    {
+     "name": "group",
+     "type": "number",
+     "required": false,
+     "description": "A divider after every n cells (4: \"ABCD EFGH\")."
+    },
+    {
+     "name": "block",
+     "type": "boolean",
+     "required": false,
+     "description": "0.18.0: full width of the parent, the cells share it (`oc-otp--block`)."
+    },
+    {
+     "name": "size",
+     "type": "\"md\" | \"lg\"",
+     "required": false,
+     "description": "0.18.0: `lg` = larger digits (`oc-otp--lg`)."
+    },
+    {
+     "name": "tiles",
+     "type": "boolean",
+     "required": false,
+     "description": "0.18.0: a tile per character with a bar under it (`oc-otp--tiles`)."
+    }
+   ],
+   "inherits": [
+    "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"onChange\" | \"type\" | \"maxLength\" | \"size\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcOtpInput",
+   "description": "One-time code field drawn as separate cells on a single real input. v-model: the code string. `length` sets maxlength and --oc-otp-length. `invalid` sets aria-invalid. Emits `complete` with the code when it reaches `length`, after the v-model update has rendered (flush: 'post'), so a parent that submits from @complete already holds the full code. `fit`: cells shrink with the parent; `group`: a divider after every n cells (4: \"ABCD EFGH\"). 0.17.1: `complete` also fires when the v-model arrives complete from outside (also on mount), once per distinct code; the cell the caret is in is marked while the field has focus (bindOtp of form-extras.js). 0.18.0: `block` (full width, the cells share it), `size=\"lg\"` (larger digits), `tiles` (a tile per character with a bar under it).",
+   "props": [
+    {
+     "name": "length",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "6"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "numeric",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "fit",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "group",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "block",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "tiles",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [
+    {
+     "name": "complete",
+     "args": "code: string"
+    }
+   ],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "string",
+     "default": "''"
+    }
+   ],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::otp-input",
+  "props": [
+   {
+    "name": "length",
+    "default": "6"
+   },
+   {
+    "name": "label",
+    "default": "null"
+   },
+   {
+    "name": "description",
+    "default": "null"
+   },
+   {
+    "name": "id",
+    "default": "null"
+   },
+   {
+    "name": "name",
+    "default": "'code'"
+   },
+   {
+    "name": "error",
+    "default": "false"
+   },
+   {
+    "name": "fit",
+    "default": "false"
+   },
+   {
+    "name": "group",
+    "default": "null"
+   },
+   {
+    "name": "alphanumeric",
+    "default": "false"
+   },
+   {
+    "name": "block",
+    "default": "false"
+   },
+   {
+    "name": "size",
+    "default": "'md'"
+   },
+   {
+    "name": "tiles",
+    "default": "false"
+   }
+  ]
+ },
+ "events": []
+}

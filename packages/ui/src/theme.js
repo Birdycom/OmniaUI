@@ -10,6 +10,22 @@
 // Switches inside .oc-theme-scope theme only their own element and are left alone. A toggle or set button inside a
 // .oc-theme-scope sets data-theme on that scope only (no <html>, no storage); the scope gets an "oc-theme-change" event.
 // Against a flash of the wrong theme on load: put THEME_HEAD_SCRIPT inline in <head>, before the stylesheets.
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 const VALUES = ["system", "light", "dark"];
 
@@ -73,30 +89,30 @@ export function initTheme(doc = document, { storageKey = "oc-theme", darkClass =
   const radios = () => [...doc.querySelectorAll(".oc-theme-switch input[type=radio]")]
     .filter((input) => !input.closest(".oc-theme-scope") && (!name || input.name === name));
   const unscoped = (selector) => [...doc.querySelectorAll(selector)].filter((el) => !el.closest(".oc-theme-scope"));
-  const sync = () => {
+  const sync = (how = { reason: "change", source: "system" }) => {
     const shown = applyTheme(root, choice, { darkClass, prefersDark: !!media?.matches });
     for (const input of radios()) input.checked = input.value === choice;
     for (const button of unscoped("[data-oc-theme-toggle]")) button.setAttribute("aria-pressed", shown === "dark" ? "true" : "false");
     for (const button of unscoped("[data-oc-theme-set]")) button.setAttribute("aria-pressed", button.getAttribute("data-oc-theme-set") === choice ? "true" : "false");
-    root.dispatchEvent(new win.CustomEvent("oc-theme-change", { detail: { choice, theme: shown } }));
+    emitOcEvent(root, "oc-theme-change", { choice, theme: shown }, { ...how, bubbles: false });
   };
-  const set = (value) => {
+  const set = (value, source = "api") => {
     choice = normalizeTheme(value);
     writeTheme(storage, choice, storageKey);
-    sync();
+    sync({ reason: "select", source });
   };
 
   const onChange = (event) => {
     const input = event.target;
-    if (input?.matches?.(".oc-theme-switch input[type=radio]") && radios().includes(input) && input.checked) set(input.value);
+    if (input?.matches?.(".oc-theme-switch input[type=radio]") && radios().includes(input) && input.checked) set(input.value, "user");
   };
   const onClick = (event) => {
     const toggle = event.target.closest?.("[data-oc-theme-toggle]");
     const one = toggle ? null : event.target.closest?.("[data-oc-theme-set]");
     const scope = (toggle || one)?.closest?.(".oc-theme-scope");
     if (scope) return setScope(scope, toggle ? null : one.getAttribute("data-oc-theme-set"));
-    if (toggle) return set(effectiveTheme(choice, !!media?.matches) === "dark" ? "light" : "dark");
-    if (one) set(one.getAttribute("data-oc-theme-set"));
+    if (toggle) return set(effectiveTheme(choice, !!media?.matches) === "dark" ? "light" : "dark", "user");
+    if (one) set(one.getAttribute("data-oc-theme-set"), "user");
   };
   // A button inside a .oc-theme-scope (a demo box, a preview) themes only that scope.
   const setScope = (scope, value) => {
@@ -108,7 +124,7 @@ export function initTheme(doc = document, { storageKey = "oc-theme", darkClass =
     const own = (el) => el.closest(".oc-theme-scope") === scope;
     for (const button of scope.querySelectorAll("[data-oc-theme-toggle]")) if (own(button)) button.setAttribute("aria-pressed", shown === "dark" ? "true" : "false");
     for (const button of scope.querySelectorAll("[data-oc-theme-set]")) if (own(button)) button.setAttribute("aria-pressed", button.getAttribute("data-oc-theme-set") === pick ? "true" : "false");
-    scope.dispatchEvent(new win.CustomEvent("oc-theme-change", { detail: { choice: pick, theme: shown, scope: true } }));
+    emitOcEvent(scope, "oc-theme-change", { choice: pick, theme: shown, scope: true }, { reason: "select", source: "user", bubbles: false });
   };
   // Another tab changed the choice, or the operating system switched while the choice is "system".
   const onStorage = (event) => { if (event.key === storageKey) { choice = readTheme(storage, storageKey); sync(); } };

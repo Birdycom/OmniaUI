@@ -86,8 +86,8 @@ test("scrollbar: the four tokens drive the bar, with the old look as default", a
   assert.match(part, /\.oc-scrollbar::-webkit-scrollbar \{ width: var\(--oc-scrollbar-size, 8px\); height: var\(--oc-scrollbar-size, 8px\); \}/);
   assert.match(part, /\.oc-scrollbar--thin::-webkit-scrollbar \{ width: var\(--oc-scrollbar-size, 5px\);/);
   assert.match(part, /background: var\(--oc-scrollbar-track, transparent\)/);
-  assert.match(part, /background: var\(--oc-scrollbar-thumb, var\(--oc-muted, oklch\(from var\(--color-gray-30\) l c h \/ 0\.3\)\)\)/);
-  assert.match(part, /background: var\(--oc-scrollbar-thumb-hover, var\(--oc-muted-foreground, oklch\(from var\(--color-gray-30\) l c h \/ 0\.5\)\)\)/);
+  assert.match(part, /background: var\(--oc-scrollbar-thumb, var\(--oc-muted, oklab\(from var\(--color-gray-30\) l a b \/ 0\.3\)\)\)/);
+  assert.match(part, /background: var\(--oc-scrollbar-thumb-hover, var\(--oc-muted-foreground, oklab\(from var\(--color-gray-30\) l a b \/ 0\.5\)\)\)/);
   assert.match(part, /scrollbar-color: var\(--oc-scrollbar-thumb, [^;]+\) var\(--oc-scrollbar-track, transparent\);/);
   // Tokens are read with a fallback, never set on .oc-scrollbar itself, so a parent or :root can set them.
   assert.doesNotMatch(part, /--oc-scrollbar-[a-z-]+:\s*[^,)]+;/);

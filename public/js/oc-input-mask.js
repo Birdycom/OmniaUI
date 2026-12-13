@@ -9,6 +9,22 @@
 // .oc-field-error[data-oc-validation] (made when missing, removed again when the value is valid). A server error that is
 // already in the field is left alone.
 // Event on the input: oc-input-validate { valid, value, type }.
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 /** Length of an IBAN per country (ISO 3166 code). */
 export const IBAN_LENGTHS = {
@@ -185,7 +201,7 @@ export function bindInputMask(input) {
     if (!valid) input.setAttribute("aria-invalid", "true");
     input.classList.toggle("oc-input--error", !valid);
     showMessage(input, valid, input.dataset.ocValidationMessage);
-    input.dispatchEvent(new (input.ownerDocument.defaultView ?? globalThis).CustomEvent("oc-input-validate", { bubbles: true, detail: { valid, value: input.value, type } }));
+    emitOcEvent(input, "oc-input-validate", { valid, value: input.value, type }, { reason: "input", source: "user" });
     return valid;
   };
   const onInput = () => {

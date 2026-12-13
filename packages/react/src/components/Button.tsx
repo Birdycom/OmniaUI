@@ -7,14 +7,21 @@ import { Webicon } from "./Webicon";
 
 export type ButtonVariant =
   | "default" | "secondary" | "outline" | "ghost" | "link" | "destructive" | "success" | "gradient" | "glass" | "neon"
-  | "soft-primary" | "soft-success" | "soft-warning" | "soft-destructive" | "soft-info" | "plain";
+  | "soft" | "soft-primary" | "soft-success" | "soft-warning" | "soft-destructive" | "soft-info" | "plain";
 export type ButtonSize = "xs" | "sm" | "md" | "lg";
+/** 0.19.0: colour of the `soft` gradient (adds `.oc-btn--soft-{tone}` next to `.oc-btn--soft`). */
+export type ButtonTone = "primary" | "success" | "warning" | "destructive" | "info";
 
 interface ButtonStyleProps {
-  /** Visual variant (`default` = primary). */
+  /** Visual variant (`default` = primary). 0.19.0: `soft`, a calm vertical gradient for light and dark mode. */
   variant?: ButtonVariant;
   /** `md` is the default size and adds no class. */
   size?: ButtonSize;
+  /**
+   * 0.19.0: with variant="soft": the colour of the gradient (`.oc-btn--soft-{tone}`). Omnia colour families: `module`;
+   * your own colour: the variable `--oc-btn-tone`.
+   */
+  tone?: ButtonTone;
   /** Square icon-only button. */
   icon?: boolean;
   /** Fully rounded pill shape. */
@@ -38,10 +45,11 @@ interface LoadingProp {
 }
 
 /** The class string of a button; reuse it on your own elements (router links etc.). */
-export function buttonClass({ variant = "default", size = "md", icon, pill, inline, inherit, float, className }: Omit<ButtonStyleProps, "module"> & { className?: string }) {
+export function buttonClass({ variant = "default", size = "md", tone, icon, pill, inline, inherit, float, className }: Omit<ButtonStyleProps, "module"> & { className?: string }) {
   return cx(
     "oc-btn",
     variant !== "default" && `oc-btn--${variant}`,
+    variant === "soft" && tone && `oc-btn--soft-${tone}`,
     size !== "md" && `oc-btn--${size}`,
     icon && "oc-btn--icon",
     pill && "oc-btn--pill",
@@ -109,14 +117,14 @@ export interface ButtonComponent {
  * `asChild` (0.17.2) merges the button classes and props into your only child instead (Radix-style).
  */
 export const Button = forwardRef<HTMLElement, ButtonProps & { as?: ElementType }>(function Button(
-  { as, asChild, variant, size, icon, pill, inline, inherit, module, float, loading, disabled, iconStart, iconEnd, className, style, children, ...rest },
+  { as, asChild, variant, size, tone, icon, pill, inline, inherit, module, float, loading, disabled, iconStart, iconEnd, className, style, children, ...rest },
   ref,
 ) {
   if (asChild) {
     const off = disabled || loading;
     const extra = floatAndModule(float, module, style);
     const merged = mergeIntoChild(children, {
-      className: buttonClass({ variant, size, icon, pill, inline, inherit, float, className }), "aria-busy": loading || undefined,
+      className: buttonClass({ variant, size, tone, icon, pill, inline, inherit, float, className }), "aria-busy": loading || undefined,
       ...extra.attrs, ...(off ? { "aria-disabled": true } : {}), ...rest,
     }, ref);
     if (!merged) return null;
@@ -130,7 +138,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps & { as?: ElementType }
   const extra = floatAndModule(float, module, style);
   return createElement(
     Tag,
-    { ref, className: buttonClass({ variant, size, icon, pill, inline, inherit, float, className }), "aria-busy": loading || undefined, ...extra.attrs, ...state, ...rest },
+    { ref, className: buttonClass({ variant, size, tone, icon, pill, inline, inherit, float, className }), "aria-busy": loading || undefined, ...extra.attrs, ...state, ...rest },
     extra.layer,
     buttonIcon(iconStart),
     children,
@@ -142,12 +150,12 @@ export interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement>
 
 /** An anchor styled as a button. */
 export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(function ButtonLink(
-  { variant, size, icon, pill, inline, inherit, module, float, loading, iconStart, iconEnd, className, style, children, ...rest },
+  { variant, size, tone, icon, pill, inline, inherit, module, float, loading, iconStart, iconEnd, className, style, children, ...rest },
   ref,
 ) {
   const extra = floatAndModule(float, module, style);
   return (
-    <a ref={ref} className={buttonClass({ variant, size, icon, pill, inline, inherit, float, className })} aria-busy={loading || undefined} {...extra.attrs} {...rest}>
+    <a ref={ref} className={buttonClass({ variant, size, tone, icon, pill, inline, inherit, float, className })} aria-busy={loading || undefined} {...extra.attrs} {...rest}>
       {extra.layer}
       {buttonIcon(iconStart)}
       {children}

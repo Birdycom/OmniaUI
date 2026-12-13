@@ -48,3 +48,7 @@ npm run generate -w @birdycom/omniaui-vue   # rewrite src/index.ts and manifest.
 npm run build -w @birdycom/omniaui-vue      # generate + vite library build + .d.ts
 npm test -w @birdycom/omniaui-vue           # vitest + @vue/test-utils (jsdom)
 ```
+
+## Docs for agents and offline use
+
+The docs ship with the CSS packages, not here: `node_modules/@birdycom/omniaui/llms.txt` (components, with `api.json`: props, events and slots of every React and Vue wrapper) and `node_modules/@birdycom/omniaui-blocks/llms.txt` (blocks). `npx omniaui agents` adds the OmniaUI skill and a short block in `AGENTS.md`.

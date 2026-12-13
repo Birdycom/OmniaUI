@@ -62,7 +62,7 @@ export const AlertDialog = forwardRef<HTMLDialogElement, AlertDialogProps>(funct
       <DialogContext.Provider value={{ close: dlg.close }}>
         <div className={`oc-modal-content oc-modal-content--sm oc-alert-dialog oc-alert-dialog--${type}`}>
           {(closeButton ?? (closeRound || closeClassName != null)) && (
-            <button className={cx("oc-alert-dialog-close", closeRound && "oc-close--round", closeClassName)} type="button" aria-label={closeLabel} onClick={dlg.close}>&times;</button>
+            <button className={cx("oc-alert-dialog-close", closeRound && "oc-close--round", closeClassName)} type="button" aria-label={closeLabel} onClick={() => dlg.close()}>&times;</button>
           )}
           <span className="oc-alert-dialog-icon" aria-hidden="true">{icon ?? GLYPHS[type]}</span>
           <h2 className="oc-modal-title" id={`${id}-title`}>{title}</h2>

@@ -43,12 +43,12 @@ test("info badge, alert and toast use --oc-info (with the same fallback as the o
   const badge = css.slice(css.indexOf(".oc-badge--info {"), css.indexOf("}", css.indexOf(".oc-badge--info {")));
   assert.ok(badge.includes(`--oc-badge-info: ${INFO_FALLBACK};`));
   // darker text in light mode (4.5:1 on its tint), the tone itself in dark mode
-  assert.match(badge, /color: light-dark\(oklch\(from var\(--oc-badge-info\) min\(l, 0\.42\) c h\), var\(--oc-badge-info\)\);/);
+  assert.match(badge, /color: light-dark\(oklab\(from var\(--oc-badge-info\) min\(l, 0\.42\) a b\), var\(--oc-badge-info\)\);/);
   assert.doesNotMatch(badge, /--oc-primary/);
   const alert = css.slice(css.indexOf(".oc-alert--info {"), css.indexOf("}", css.indexOf(".oc-alert--info {")));
   assert.ok(alert.includes(`--oc-alert-tone: ${INFO_FALLBACK};`));
   assert.ok(css.includes(`.oc-toast--info { --oc-toast-color: ${INFO_FALLBACK}; }`));
-  assert.match(css, /\.oc-toast--info \.oc-toast-icon \{ color: light-dark\(oklch\(from var\(--oc-toast-color\) min\(l, 0\.45\) c h\)/);
+  assert.match(css, /\.oc-toast--info \.oc-toast-icon \{ color: light-dark\(oklab\(from var\(--oc-toast-color\) min\(l, 0\.45\) a b\)/);
 });
 
 test("theme images follow the class .light / .dark too, also inside a scope", async () => {

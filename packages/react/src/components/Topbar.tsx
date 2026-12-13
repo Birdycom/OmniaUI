@@ -74,15 +74,23 @@ export const Topbar = forwardRef<HTMLElement, TopbarProps>(function Topbar(
       <nav className="oc-topbar-nav" aria-label={navLabel}>
         {children ?? (
           <ul className="oc-navmenu oc-navmenu--site">
-            {links.map((l, i) => (
-              <li key={i}>
-                <a className="oc-navmenu-link" href={safeHref(l.href)} aria-current={l.current ? "page" : undefined} aria-label={l.ariaLabel ?? (l.icon != null && typeof l.label === "string" ? l.label : undefined)}>
-                  {l.icon != null
-                    ? (typeof l.icon === "string" && l.icon.includes(":") ? <Webicon name={l.icon} className="oc-navmenu-icon" bare fallback="iconify" /> : l.icon)
-                    : l.label}
-                </a>
-              </li>
-            ))}
+            {links.map((l, i) => {
+              const href = safeHref(l.href);
+              const ariaLabel = l.ariaLabel ?? (l.icon != null && typeof l.label === "string" ? l.label : undefined);
+              const content = l.icon != null
+                ? (typeof l.icon === "string" && l.icon.includes(":") ? <Webicon name={l.icon} className="oc-navmenu-icon" bare fallback="iconify" /> : l.icon)
+                : l.label;
+              return (
+                <li key={i}>
+                  {/* 0.19.0: a link without a safe href is text (span), like Blade; never an anchor without href. */}
+                  {href != null ? (
+                    <a className="oc-navmenu-link" href={href} aria-current={l.current ? "page" : undefined} aria-label={ariaLabel}>{content}</a>
+                  ) : (
+                    <span className="oc-navmenu-link" aria-current={l.current ? "page" : undefined} aria-label={ariaLabel} role={l.icon != null && ariaLabel != null ? "img" : undefined}>{content}</span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
       </nav>

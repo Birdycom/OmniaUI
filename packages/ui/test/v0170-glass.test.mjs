@@ -22,7 +22,7 @@ const block = (css, selector) => {
 };
 /** Light and dark alpha of a sheet token: light-dark(oklch(<white or from var(--oc-background) l c h> / a), oklch(… / b)). */
 const alpha = (css, token) => {
-  const tint = "oklch\\((?:100% 0 0deg|from var\\(--oc-background\\) l c h) / ([\\d.]+)\\)";
+  const tint = "ok(?:lch|lab)\\((?:100% 0 0deg|from var\\(--oc-background\\) l a b) / ([\\d.]+)\\)";
   const m = css.match(new RegExp(`${token}: light-dark\\(${tint}, ${tint}\\)`));
   assert.ok(m, `missing ${token}`);
   return [Number(m[1]), Number(m[2])];
@@ -57,8 +57,8 @@ test("glass: the recipe: see-through white fill, thickness from inset light only
 
 test("glass: the lens hook: [data-oc-lens] swaps the blur for the SVG filter, html.oc-no-lens keeps frosted glass", async () => {
   const css = await read("parts/media-glass.css");
-  assert.match(block(css, ":is(.oc-glass, .oc-glass-bar)[data-oc-lens]::after"), /backdrop-filter: var\(--oc-glass-lens\) blur\(var\(--oc-glass-lens-blur\)\) saturate\(160%\);/);
-  assert.match(css, /\.oc-no-lens :is\(\.oc-glass, \.oc-glass-bar\)\[data-oc-lens\]::after \{ backdrop-filter: blur\(var\(--oc-glass-blur\)\) saturate\(160%\); \}/);
+  assert.match(block(css, ":is(.oc-glass, .oc-glass-bar, .oc-btn--glass)[data-oc-lens]::after"), /backdrop-filter: var\(--oc-glass-lens\) blur\(var\(--oc-glass-lens-blur\)\) saturate\(160%\);/);
+  assert.match(css, /\.oc-no-lens :is\(\.oc-glass, \.oc-glass-bar, \.oc-btn--glass\)\[data-oc-lens\]::after \{ backdrop-filter: blur\(var\(--oc-glass-blur\)\) saturate\(160%\); \}/);
   // flat comes after the lens rule with the same weight: never a lens on a desktop window
   assert.ok(css.indexOf(".oc-glass.oc-glass--flat::after { backdrop-filter: none; }") > css.indexOf("[data-oc-lens]::after {"));
 });
@@ -101,7 +101,7 @@ test("glass: reduce transparency gives solid surfaces and no blur or lens", asyn
   const rt = block(css, "@media (prefers-reduced-transparency: reduce)");
   assert.match(rt, /\.oc-glass\.oc-glass--clear,\s*\.oc-glass\.oc-glass--frost,\s*\.oc-glass\.oc-glass--strong \{/);
   assert.match(rt, /--oc-glass-sheet: var\(--oc-background\);/);
-  assert.match(rt, /\.oc-glass::after,\n {2}:is\(\.oc-glass, \.oc-glass-bar\)\[data-oc-lens\]::after \{ backdrop-filter: none; background-image: none; \}/);
+  assert.match(rt, /\.oc-glass::after,\n {2}:is\(\.oc-glass, \.oc-glass-bar, \.oc-btn--glass\)\[data-oc-lens\]::after \{ backdrop-filter: none; background-image: none; \}/);
 });
 
 test("glass: Firefox puts the frosted filter on the sheet, --flat keeps none", async () => {
@@ -318,7 +318,7 @@ test("glass drag: the pointer moves the sheet with translate, clamped inside its
   // after the pointer is up, moving does nothing
   fire(card, "pointermove", 0, 0);
   assert.equal(card.style.translate, "140px 160px");
-  assert.deepEqual(moves.at(-1), { x: 140, y: 160 });
+  assert.deepEqual(moves.at(-1), { x: 140, y: 160, reason: "move", source: "user", cancel: moves.at(-1).cancel });
   // a new drag starts from where the sheet is
   fire(card, "pointerdown", 300, 300);
   fire(card, "pointermove", 290, 280);

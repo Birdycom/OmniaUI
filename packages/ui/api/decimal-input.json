@@ -1,0 +1,223 @@
+{
+ "name": "decimal-input",
+ "description": "Text field for locale decimals like 1.234,56, with an optional unit",
+ "react": [
+  {
+   "component": "DecimalInput",
+   "description": "`.oc-decimal-input`: free typing, formatted on blur, value reported as a number rounded to `decimals` (0.18.0: half away from zero; `integer` for whole numbers, `allowNegative={false}` without a minus sign).",
+   "props": [
+    {
+     "name": "value",
+     "type": "number | null",
+     "required": false,
+     "description": "The number; null = empty."
+    },
+    {
+     "name": "defaultValue",
+     "type": "number | null",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number | null) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "BCP 47 locale for separators, e.g. \"nl-BE\" (1.234,56) or \"en-US\" (1,234.56)."
+    },
+    {
+     "name": "decimals",
+     "type": "number",
+     "required": false,
+     "description": "Fixed number of decimals shown after blur (default 2, or the decimals of `currency`)."
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "required": false,
+     "description": "Unit text inside the frame (m², kg)."
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "description": "0.17.1: ISO currency code (\"EUR\", \"USD\"): its symbol inside the frame (before or after the value, as the locale writes it: € 1.234,56 in nl-BE, 1.234,56 € in fr-BE) and the decimals of that currency unless `decimals` is set."
+    },
+    {
+     "name": "percent",
+     "type": "boolean",
+     "required": false,
+     "description": "0.17.1: a percentage: \"%\" after the value. The value is the number you see (21 = 21 %), not a fraction."
+    },
+    {
+     "name": "groupClassName",
+     "type": "string",
+     "required": false,
+     "description": "Class for the frame around the field (with `unit`, `currency` or `percent`); `className` goes to the input."
+    },
+    {
+     "name": "alignStart",
+     "type": "boolean",
+     "required": false,
+     "description": "Left-aligned digits."
+    },
+    {
+     "name": "error",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "allowNegative",
+     "type": "boolean",
+     "required": false,
+     "description": "0.18.0: a minus sign may be typed (default true); false drops it while typing."
+    },
+    {
+     "name": "integer",
+     "type": "boolean",
+     "required": false,
+     "description": "0.18.0: whole numbers only: 0 decimals, no decimal mark, the numeric keypad on a phone (inputMode numeric)."
+    }
+   ],
+   "inherits": [
+    "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcDecimalInput",
+   "description": "Locale decimal field (1.234,56). v-model: number | null. Formats on blur with Intl.NumberFormat. Same markup as packages/ui/snippets/decimal-input.html. All attributes (also class) go to the input. currency (0.17.1): ISO code (\"EUR\"): its symbol inside the frame, before or after the value as the locale writes it (€ 1.234,56 in nl-BE), and the decimals of that currency unless `decimals` is set. percent (0.17.1): \"%\" after the value (the value is the number you see: 21 = 21 %). groupClass: class for the frame. 0.18.0: the value is rounded to `decimals` (half away from zero: 1.005 -> 1.01); allowNegative (default true; false drops the minus sign), integer (whole numbers: 0 decimals, no decimal mark, inputmode numeric).",
+   "props": [
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'nl-BE'"
+    },
+    {
+     "name": "decimals",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "percent",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "groupClass",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "alignStart",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "allowNegative",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "integer",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "number | null",
+     "default": "null"
+    }
+   ],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::decimal-input",
+  "props": [
+   {
+    "name": "unit",
+    "default": "null"
+   },
+   {
+    "name": "start",
+    "default": "false"
+   },
+   {
+    "name": "error",
+    "default": "false"
+   },
+   {
+    "name": "pattern",
+    "default": "null"
+   },
+   {
+    "name": "locale",
+    "default": "'nl-BE'"
+   },
+   {
+    "name": "decimals",
+    "default": "null"
+   },
+   {
+    "name": "currency",
+    "default": "null"
+   },
+   {
+    "name": "percent",
+    "default": "false"
+   },
+   {
+    "name": "groupClass",
+    "default": "null"
+   },
+   {
+    "name": "allowNegative",
+    "default": "true"
+   },
+   {
+    "name": "integer",
+    "default": "false"
+   }
+  ]
+ },
+ "events": []
+}

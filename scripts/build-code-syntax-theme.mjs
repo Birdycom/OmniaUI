@@ -85,7 +85,7 @@ const cssVars = Object.entries(vars)
 const newRootBlock = ':root {\n' + cssVars +
   '\n\n  /* oc-code-block: line numbers and tab size (match editor: 2 spaces) */' +
   '\n  --oc-code-block-tab-size: 2;' +
-  '\n  --oc-code-block-line-number-color: oklch(from var(--color-white-2) l c h / 0.25);\n}';
+  '\n  --oc-code-block-line-number-color: oklab(from var(--color-white-2) l a b / 0.25);\n}';
 
 let css = fs.readFileSync(cssPath, 'utf8');
 /* Match :root { ... } where closing brace is at start of line */

@@ -20,6 +20,9 @@ export interface CommandGroupData {
   items: CommandItemData[];
 }
 
+/** 0.19.0: why onSelect / onQueryChange fired. Same words as detail.reason / detail.source of the oc-* events. */
+export interface CommandChangeDetails { reason: "select" | "input" | "clear"; source: "user" | "api" | "system" }
+
 export interface CommandItemProps {
   /** Id reported to `onSelect` (default: the label). */
   value?: string;
@@ -31,7 +34,7 @@ export interface CommandItemProps {
   /** Extra search terms. */
   keywords?: string[];
   /** Called with the item when this row is chosen (before the `onSelect` of the Command). */
-  onSelect?: (item: CommandItemData) => void;
+  onSelect?: (item: CommandItemData, details: CommandChangeDetails) => void;
   /** What the row shows (text, an icon and text …). */
   children?: ReactNode;
 }
@@ -55,7 +58,7 @@ export function CommandGroup(_props: CommandGroupProps): ReactElement | null {
   return null;
 }
 
-type Row = CommandItemData & { content?: ReactNode; onPick?: (item: CommandItemData) => void };
+type Row = CommandItemData & { content?: ReactNode; onPick?: (item: CommandItemData, details: CommandChangeDetails) => void };
 type Section = { label?: string; items: Row[] };
 
 /** The plain text of a node (for the search label of a JSX row). */
@@ -142,8 +145,8 @@ export interface CommandProps extends Omit<HTMLAttributes<HTMLDivElement>, "onSe
   emptyText?: ReactNode;
   /** Search value (controlled). */
   query?: string;
-  onQueryChange?: (query: string) => void;
-  onSelect?: (item: CommandItemData) => void;
+  onQueryChange?: (query: string, details: CommandChangeDetails) => void;
+  onSelect?: (item: CommandItemData, details: CommandChangeDetails) => void;
   /** 0.18.1: accessible name of the search input (default "Search commands"); an `aria-label` on the Command goes there too. */
   label?: string;
 }
@@ -166,6 +169,7 @@ const matches = (item: CommandItemData, q: string) =>
  * Command palette. The list is filtered by the search input (non-matching rows get `hidden`),
  * the active row carries `aria-selected="true"`; arrow keys move it and Enter selects.
  * Rows come from `groups` and/or `<CommandGroup>` / `<CommandItem>` children (0.18.0).
+ * 0.19.0: onSelect and onQueryChange get a second argument { reason, source }.
  */
 export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command(
   { groups: groupData, children, placeholder = "Type a command or search...", emptyText = "No results found.", query, onQueryChange, onSelect, label, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledby, className, ...rest },
@@ -190,10 +194,11 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
   }, [groups]);
   const choose = (item: Row) => {
     // Data rows go out as they came in (same object); JSX rows without their render-only fields.
-    if (!("onPick" in item)) return onSelect?.(item);
+    const details: CommandChangeDetails = { reason: "select", source: "user" };
+    if (!("onPick" in item)) return onSelect?.(item, details);
     const { content: _content, onPick, ...data } = item;
-    onPick?.(data);
-    onSelect?.(data);
+    onPick?.(data, details);
+    onSelect?.(data, details);
   };
 
   const visible = useMemo(
@@ -250,7 +255,7 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
         onChange={(e) => {
           setInnerQuery(e.target.value);
           setActiveId(null);
-          onQueryChange?.(e.target.value);
+          onQueryChange?.(e.target.value, { reason: e.target.value ? "input" : "clear", source: "user" });
         }}
         onKeyDown={onKeyDown}
       />

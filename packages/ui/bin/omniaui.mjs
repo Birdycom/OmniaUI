@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // File: packages/ui/bin/omniaui.mjs
 // OmniaUI CLI — copy components and blocks into your project (css | vue | react | blade), list the registry.
-// Map: args -> commands (add | list | copy-js | webicons | help | version) -> lib/add.mjs (lib/catalog.mjs, lib/project.mjs),
-//      lib/copy-js.mjs, lib/webicons.mjs
+// Map: args -> commands (add | list | copy-js | webicons | agents | help | version) -> lib/add.mjs (lib/catalog.mjs, lib/project.mjs),
+//      lib/copy-js.mjs, lib/webicons.mjs, lib/agents.mjs
 // Author: Serge Cools | Framework: OmniaUI (on OmniaCSS)
 //
 // These commands used to be "omniacss add/list" (moved here in October 2026). The CSS build stays in
@@ -12,7 +12,9 @@ import { parseArgs } from "node:util";
 import { cmdAdd, cmdList } from "./lib/add.mjs";
 import { cmdCopyJs } from "./lib/copy-js.mjs";
 import { cmdWebicons } from "./lib/webicons.mjs";
+import { installAgents } from "./lib/agents.mjs";
 import { readJson } from "./lib/project.mjs";
+import { fileURLToPath } from "node:url";
 
 const HELP = `
 OmniaUI CLI
@@ -29,6 +31,10 @@ OmniaUI CLI
                                         a small JSON file with only the webicons you use (mdi:, mdi-light:, material-symbols:,
                                         svg-spinners:, flag:, vscode-icons:), read from @iconify-json/<set> in node_modules;
                                         no network. React/Vue: addWebicons(json). Blade: config omniacss.webicons.files
+  omniaui agents [--skills-dir <dir>] [--remove] [--dry-run]
+                                        install the OmniaUI skill in .agents/skills/omniaui and an OmniaUI block in
+                                        AGENTS.md (between markers; the rest of the file and other instruction files
+                                        stay untouched); --skills-dir adds another skills folder
 
 Options:
   -f, --framework <fw>   css | vue | react | blade (default: "framework" in omnia.config.json, else detected
@@ -42,6 +48,8 @@ Options:
       --force            overwrite existing files
       --dry-run          show what would be copied
       --import           print the import line for the npm package, copy nothing
+      --skills-dir <dir> agents: another skills folder next to .agents/skills (repeatable)
+      --remove           agents: remove the skill folder and the block from AGENTS.md
 
 Blocks need @birdycom/omniaui-blocks, wrappers @birdycom/omniaui-vue / -react, Blade birdycom/omniaui-laravel.
 Build only the CSS you use with the OmniaCSS CLI: npx omniacss build
@@ -60,6 +68,8 @@ async function main() {
       all: { type: "boolean" },
       force: { type: "boolean" },
       "dry-run": { type: "boolean" },
+      "skills-dir": { type: "string", multiple: true },
+      remove: { type: "boolean" },
       import: { type: "boolean" },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
@@ -75,8 +85,27 @@ async function main() {
     case "list": return cmdList(rest[0], values);
     case "copy-js": return cmdCopyJs(rest, values);
     case "webicons": return cmdWebicons(rest, values);
+    case "agents": return cmdAgents(values);
     default: console.log(HELP);
   }
+}
+
+/** `omniaui agents`: the OmniaUI skill in .agents/skills/omniaui (+ --skills-dir folders) and the block in AGENTS.md. */
+async function cmdAgents(values) {
+  const { version } = await readJson(new URL("../package.json", import.meta.url));
+  const skillSource = fileURLToPath(new URL("../skills/omniaui/", import.meta.url));
+  const body = `## OmniaUI ${version}
+
+This project uses OmniaUI (CSS-first components on native HTML, with React, Vue and Blade wrappers) on OmniaCSS utilities.
+Before you write or change UI:
+
+- Read \`node_modules/@birdycom/omniaui/llms.txt\` (offline docs of this version) and the skill \`.agents/skills/omniaui/SKILL.md\`.
+- Props, events and slots of every component: \`node_modules/@birdycom/omniaui/api.json\` and \`api/<name>.json\`.
+- Use the OmniaUI components and classes (\`oc-*\`) and OmniaCSS utilities; not Tailwind, no own CSS where OmniaUI has a part.
+- Icons: only Omnia webicons (\`mdi:…\`, \`material-symbols:…\`); no other icon libraries.
+- No \`style="…"\` attributes; use a class or a data variable.`;
+  const skillDirs = [...new Set([".agents/skills", ...(values["skills-dir"] || [])])];
+  await installAgents({ cwd: process.cwd(), product: "omniaui", skillSource, body, skillDirs, dryRun: values["dry-run"], remove: values.remove });
 }
 
 main().catch((err) => {

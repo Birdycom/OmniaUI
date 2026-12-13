@@ -88,3 +88,22 @@
 
 /* 0.18.0 modifiers (no style attribute needed): a lower hero (24rem). */
 .oc-hero-media--min-24 { --oc-hero-media-min: 24rem; }
+
+/* 0.19.0: sticky media. The photo or video stays on screen while the content scrolls over it, for a hero that runs over
+   several screen heights (--oc-hero-media-span, default 200svh). overflow: clip instead of hidden, so the section is
+   no scroll box and position: sticky works against the page. The scrim (::before) covers the whole section. Put
+   blocks of min-h-svh in the content to give every step its own screen. */
+.oc-hero-media--sticky {
+  overflow: clip;
+  align-items: start;
+  min-block-size: var(--oc-hero-media-span, 200svh);
+}
+.oc-hero-media--sticky > .oc-hero-media__media {
+  grid-area: 1 / 1;
+  position: sticky;
+  inset: auto;
+  inset-block-start: 0;
+  block-size: 100svh;
+}
+.oc-hero-media--sticky > .oc-hero-media__content { grid-area: 1 / 1; align-content: start; }
+.oc-hero-media--sticky::before { position: absolute; }

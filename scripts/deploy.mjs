@@ -45,7 +45,7 @@ const omniacssUrl = env.DEPLOY_OMNIACSS_URL || "https://omniacss.eu";
 
 // Local-only files: source maps (devtools only) and the Herd router (Apache uses .htaccess below).
 const SKIP = [/\.map$/, /^index\.php$/];
-const TEXT = /\.(html|js|json|css|xml|txt|svg)$/;
+const TEXT = /\.(html|js|json|css|xml|txt|svg|md)$/;
 
 async function collect() {
   const files = new Map(); // remote path -> local path
@@ -102,6 +102,7 @@ Options -Indexes
 DirectorySlash Off
 AddType application/manifest+json .webmanifest
 AddType image/x-icon .ico
+AddType "text/markdown; charset=utf-8" .md
 # Unknown addresses get the "not found" page (public/404.html, noindex) with status 404.
 ErrorDocument 404 /404.html
 

@@ -15,7 +15,7 @@
 // Browser support blocks written anywhere in the page are collected and moved there; pages without one get one
 // derived from what they document, and pages without a source footer get a generated one.
 //
-// Map: parse -> demos -> code blocks -> browser support + source footer -> compat -> expandable tables -> headings -> serialize
+// Map: parse -> demos -> code blocks -> browser support + source footer -> compat -> expandable tables -> page actions -> headings -> serialize
 
 import { parseHTML } from "linkedom";
 import { inlineIcons } from "./inline-icons.mjs";
@@ -25,6 +25,8 @@ import path from "node:path";
 import { compatTable, hasCompat, mdnLink, supportSummary } from "./compat.mjs";
 import { REPO, CONTENT } from "./site.mjs";
 import { proLabel } from "./pro.mjs";
+import { apiSection, proApiSection } from "./api-section.mjs";
+import { isMarkdownPage } from "../../../../scripts/lib/page-md.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/&amp;|&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
 
@@ -326,7 +328,22 @@ function uiPageExtras(body, route, document) {
   const h1 = body.querySelector(".oc-hero-title");
   if (label && h1 && !h1.querySelector(".ocd-pro-label")) h1.insertAdjacentHTML("beforeend", ` <a class="ocd-pro-label" href="../pro.html" data-ocd-pro="${label}">${label}</a>`);
   const demos = body.querySelectorAll(".oc-demo");
-  if (demos.length && [...demos].every((d) => d.classList.contains("oc-demo--pro"))) return;
+  if (demos.length && [...demos].every((d) => d.classList.contains("oc-demo--pro"))) {
+    // Pro-only pages: name and description only, after the last section.
+    if (m[1] === "components" && !body.querySelector("#api")) {
+      const html = proApiSection(m[2], REPO);
+      if (html) {
+        const tpl = document.createElement("template");
+        tpl.innerHTML = html;
+        const last = [...body.children].filter((el) => el.localName === "section").at(-1);
+        if (last) last.after(tpl.content); else body.append(tpl.content);
+        const footer = pageFooter(body);
+        const api = body.querySelector("#api");
+        if (footer && api && footer.closest("section") !== api) api.append(footer);
+      }
+    }
+    return;
+  }
   const [, kind, slug] = m;
   const f = uiSourceFiles(kind, slug);
   const sections = () => [...body.children].filter((el) => el.localName === "section");
@@ -347,6 +364,20 @@ function uiPageExtras(body, route, document) {
   const ref = sections().find((el) => el.id === "reference");
   const fw = sections().find((el) => el.id === "frameworks");
   if (ref && fw && ref.nextElementSibling !== fw) ref.after(fw);
+  // API reference: right after the framework wrappers, else after the reference, else last.
+  if (kind === "components" && !body.querySelector("#api")) {
+    const html = apiSection(slug, REPO);
+    if (html) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      const anchor = sections().find((el) => el.id === "frameworks") ?? sections().find((el) => el.id === "reference");
+      if (anchor) anchor.after(tpl.content); else body.append(tpl.content);
+      // The source footer stays in the last section: move it into the API section when that one is now last.
+      const footer = pageFooter(body);
+      const last = sections().at(-1);
+      if (footer && last?.id === "api" && footer.closest("section") !== last) last.append(footer);
+    }
+  }
   if (!pageFooter(body)) {
     const rows = [[f.css, "Styles"], ...f.snippets.map((s) => [s, "Copy-paste markup"])];
     if (f.react || f.vue) rows.push([[f.react?.file, f.vue?.file].filter(Boolean).join("</code> / <code>"), "Wrappers"]);
@@ -361,7 +392,7 @@ function uiPageExtras(body, route, document) {
 const pageFooter = (body) => [...body.querySelectorAll(".oc-section-footer")].find((f) => !f.closest(".oc-demo"));
 const isBrowserSupportHeading = (el) => !!el && /^h[23]$/.test(el.localName) && /^browser support$/i.test(el.textContent.trim());
 
-export function transform(content, route = "") {
+export function transform(content, route = "", { head = "" } = {}) {
   const { document } = parseHTML(`<!doctype html><html><head></head><body>${content}</body></html>`);
   const body = document.body;
 
@@ -449,6 +480,22 @@ export function transform(content, route = "") {
   // 2b. OmniaUI component and block pages: add "Framework wrappers" and the source footer when the page has none,
   //     from the files that exist (React, Vue, Blade, snippet, CSS part). Pro block pages are skipped (closed code).
   uiPageExtras(body, route, document);
+
+  // 2c. Page actions: "Copy page" and "Copy prompt" under the page title, on the pages that get a .md twin
+  //     (scripts/lib/page-md.mjs: ui/**, docs/** and release-notes.html). The buttons copy the Markdown URL and a
+  //     prompt that points at it (public/js/oc-docs-v2.js); data-md-skip keeps them out of the Markdown twin.
+  //     Same test as the build of the twins (isMarkdownPage): no buttons on moved (noindex) or redirect pages. head = the
+  //     robots/refresh tags of the page (ContentPage.astro). data-md-href is the twin's own path, so a folder page opened
+  //     without its trailing slash still finds its index.md.
+  const plainRoute = route.replace(/^\//, "");
+  if (isMarkdownPage(plainRoute, head)) {
+    const heroText = body.querySelector(".oc-hero-text");
+    const anchor = heroText || body.querySelector(".oc-hero-title, h1");
+    if (anchor && !body.querySelector(".ocd-page-actions")) {
+      const md = "/" + plainRoute.replace(/\.html$/, ".md");
+      anchor.insertAdjacentHTML("afterend", `<div class="oc-btn-group ocd-page-actions mt-1" role="group" aria-label="Page as Markdown" data-md-skip><button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-copy-page data-md-href="${md}">Copy page</button><button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-copy-prompt data-md-href="${md}">Copy prompt</button></div>`);
+    }
+  }
 
   // 3. Browser support + source footer.
   const parts = route.replace(/\.html$/, "").split("/");

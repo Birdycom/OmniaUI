@@ -212,9 +212,9 @@ describe("0.17.0 W1 drawer, code window, date picker, carousel", () => {
     expect(d.querySelector("p.oc-drawer-description")!.textContent).toBe("Set your daily activity goal.");
     expect(d.querySelector(".oc-drawer-body")!.textContent).toBe("Body");
     fireEvent.click(trigger);
-    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    expect(onOpenChange).toHaveBeenLastCalledWith(true, { reason: "open", source: "user" });
     fireEvent.click(d.querySelector(".oc-drawer-footer button")!);
-    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    expect(onOpenChange).toHaveBeenLastCalledWith(false, { reason: "close", source: "user" });
   });
 
   it("drawer center modifier", () => {

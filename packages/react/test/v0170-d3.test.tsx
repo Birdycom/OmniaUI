@@ -134,14 +134,14 @@ describe("compound Dialog", () => {
     expect(trigger.getAttribute("aria-haspopup")).toBe("dialog");
     fireEvent.click(trigger);
     expect(dialog.hasAttribute("open")).toBe(true);
-    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    expect(onOpenChange).toHaveBeenLastCalledWith(true, { reason: "open", source: "user" });
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
     const title = screen.getByText("Edit customer");
     expect(dialog.getAttribute("aria-labelledby")).toBe(title.id);
     expect(dialog.getAttribute("aria-describedby")).toBe(screen.getByText("Customer 1").id);
     fireEvent.click(screen.getByText("Cancel"));
     expect(dialog.hasAttribute("open")).toBe(false);
-    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    expect(onOpenChange).toHaveBeenLastCalledWith(false, { reason: "close", source: "user" });
   });
 
   it("controlled open; native close reports false; corner close button", () => {

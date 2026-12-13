@@ -1,0 +1,271 @@
+{
+ "name": "price-card",
+ "description": "Plan card with a monthly / yearly toggle (radio + :has), discount badge and included / excluded features",
+ "react": [
+  {
+   "component": "PriceCard",
+   "description": "`<article class=\"oc-price-card\">`: plan card with a CSS-only monthly / yearly (/ lifetime) switch.",
+   "props": [
+    {
+     "name": "name",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "discount",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Badge such as \"Save 20%\"."
+    },
+    {
+     "name": "monthly",
+     "type": "PriceCardPrice",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "yearly",
+     "type": "PriceCardPrice",
+     "required": false,
+     "description": "Without a yearly price the toggle is not rendered."
+    },
+    {
+     "name": "lifetime",
+     "type": "PriceCardPrice",
+     "required": false,
+     "description": "Optional third option, e.g. a one-time price. Needs `yearly`."
+    },
+    {
+     "name": "defaultPeriod",
+     "type": "\"monthly\" | \"yearly\" | \"lifetime\"",
+     "required": false,
+     "description": "Period that is selected first (uncontrolled radio)."
+    },
+    {
+     "name": "features",
+     "type": "PriceCardFeature[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "cta",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Call to action, e.g. <a className=\"oc-btn oc-price-card__cta\">."
+    },
+    {
+     "name": "featured",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "monthlyLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Labels of the toggle."
+    },
+    {
+     "name": "yearlyLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lifetimeLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "group",
+     "type": "string",
+     "required": false,
+     "description": "Radio group name of the switch (generated when omitted)."
+    },
+    {
+     "name": "groupLabel",
+     "type": "string",
+     "required": false,
+     "description": "`aria-label` of the switch (default \"Billing period\"), e.g. \"Billing period, Starter\" when there are several cards."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcPriceCard",
+   "description": "Plan card with a CSS-only monthly / yearly switch (radio + :has). Slots: cta, features (replaces the list items). Classes: .oc-price-card (--featured), __head, __name, __discount, __desc, __toggle, __price(--monthly/--yearly), __amount, __period, __was, __note, __features, __feature(--excluded), __cta",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "discount",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "monthly",
+     "type": "PriceCardPrice",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "yearly",
+     "type": "PriceCardPrice",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lifetime",
+     "type": "PriceCardPrice",
+     "required": false,
+     "description": "Optional third option, e.g. a one-time price. Needs `yearly`."
+    },
+    {
+     "name": "defaultPeriod",
+     "type": "'monthly' | 'yearly' | 'lifetime'",
+     "required": false,
+     "description": "",
+     "default": "'monthly'"
+    },
+    {
+     "name": "features",
+     "type": "PriceCardFeature[]",
+     "required": false,
+     "description": "",
+     "default": "() => []"
+    },
+    {
+     "name": "featured",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "monthlyLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Monthly'"
+    },
+    {
+     "name": "yearlyLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Yearly'"
+    },
+    {
+     "name": "lifetimeLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Lifetime'"
+    },
+    {
+     "name": "group",
+     "type": "string",
+     "required": false,
+     "description": "Radio group name of the switch (generated when omitted)."
+    },
+    {
+     "name": "groupLabel",
+     "type": "string",
+     "required": false,
+     "description": "aria-label of the switch (default \"Billing period\").",
+     "default": "'Billing period'"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "features",
+    "cta"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::price-card",
+  "props": [
+   {
+    "name": "name",
+    "default": "''"
+   },
+   {
+    "name": "description",
+    "default": "null"
+   },
+   {
+    "name": "discount",
+    "default": "null"
+   },
+   {
+    "name": "monthly",
+    "default": "[]"
+   },
+   {
+    "name": "yearly",
+    "default": "null"
+   },
+   {
+    "name": "lifetime",
+    "default": "null"
+   },
+   {
+    "name": "defaultPeriod",
+    "default": "'monthly'"
+   },
+   {
+    "name": "features",
+    "default": "[]"
+   },
+   {
+    "name": "featured",
+    "default": "false"
+   },
+   {
+    "name": "group",
+    "default": "null"
+   },
+   {
+    "name": "groupLabel",
+    "default": "'Billing period'"
+   },
+   {
+    "name": "monthlyLabel",
+    "default": "'Monthly'"
+   },
+   {
+    "name": "yearlyLabel",
+    "default": "'Yearly'"
+   },
+   {
+    "name": "lifetimeLabel",
+    "default": "'Lifetime'"
+   }
+  ]
+ },
+ "events": []
+}

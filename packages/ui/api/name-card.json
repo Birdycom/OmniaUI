@@ -1,0 +1,149 @@
+{
+ "name": "name-card",
+ "description": "Collapsible card with a name, rename pencil, amount and delete button; nests for titles and parts",
+ "react": [
+  {
+   "component": "NameCard",
+   "description": "`<details class=\"oc-name-card\">`: name, rename pencil, amount and actions in the header; children are the content.",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "amount",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Amount on the right (already formatted, e.g. \"€ 1.940,00\")."
+    },
+    {
+     "name": "meta",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Quiet extra after the name (\"6 articles\")."
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Buttons on the right (e.g. a soft destructive delete)."
+    },
+    {
+     "name": "onRename",
+     "type": "(name: string) => void",
+     "required": false,
+     "description": "Show the rename pencil; onRename gets the new name."
+    },
+    {
+     "name": "renamable",
+     "type": "boolean",
+     "required": false,
+     "description": "Show the rename pencil also without `onRename` (listen to the `oc-namecard-rename` event yourself, or for a demo)."
+    },
+    {
+     "name": "total",
+     "type": "boolean",
+     "required": false,
+     "description": "Amount in the primary color (a total)."
+    }
+   ],
+   "inherits": [
+    "Omit<DetailsHTMLAttributes<HTMLDetailsElement>, \"title\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcNameCard",
+   "description": "Name card: name, rename pencil (when renamable), meta, amount and an actions slot; default slot = content. Emits rename.",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "amount",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "meta",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "renamable",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "total",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    {
+     "name": "rename",
+     "args": "name: string"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "actions",
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::name-card",
+  "props": [
+   {
+    "name": "name",
+    "default": "''"
+   },
+   {
+    "name": "amount",
+    "default": "null"
+   },
+   {
+    "name": "meta",
+    "default": "null"
+   },
+   {
+    "name": "renamable",
+    "default": "false"
+   },
+   {
+    "name": "total",
+    "default": "false"
+   },
+   {
+    "name": "open",
+    "default": "false"
+   },
+   {
+    "name": "actions",
+    "default": "null"
+   }
+  ]
+ },
+ "events": []
+}

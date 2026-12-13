@@ -1,0 +1,282 @@
+{
+ "name": "theme-switch",
+ "description": "System / light / dark switch — CSS only (color-scheme + :has())",
+ "react": [
+  {
+   "component": "HeaderSettings",
+   "description": "`.oc-header-settings`: language and theme together in the header, ghost buttons with tooltips under them.",
+   "props": [
+    {
+     "name": "languages",
+     "type": "LanguageMenuOption[]",
+     "required": false,
+     "description": "The languages (leave out for no language menu); flags come from the codes."
+    },
+    {
+     "name": "language",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onLanguageChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "languageLabel",
+     "type": "string",
+     "required": false,
+     "description": "Word for \"Language\" (tooltip and menu)."
+    },
+    {
+     "name": "theme",
+     "type": "\"light\" | \"dark\"",
+     "required": false,
+     "description": "The theme (leave out for no theme button)."
+    },
+    {
+     "name": "onThemeChange",
+     "type": "(theme: \"light\" | \"dark\") => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "themeLabels",
+     "type": "ThemeToggleProps[\"labels\"]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Name of the group for a screen reader (default \"Settings\")."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false,
+     "description": "More buttons after the two (help, account)."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\">"
+   ]
+  },
+  {
+   "component": "ThemeSwitch",
+   "description": "`.oc-theme-switch` radio group. The CSS applies `color-scheme` through `:has()`, so no state is needed; `onChange` lets you persist the choice.",
+   "props": [
+    {
+     "name": "value",
+     "type": "ThemeMode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "ThemeMode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onChange",
+     "type": "(mode: ThemeMode) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "modes",
+     "type": "ThemeMode[]",
+     "required": false,
+     "description": "Which modes to offer (default all three)."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "Radio group name (generated when omitted)."
+    },
+    {
+     "name": "as",
+     "type": "\"fieldset\" | \"div\"",
+     "required": false,
+     "description": "Render a `div role=\"radiogroup\"` (compact app bars) instead of a `fieldset`."
+    },
+    {
+     "name": "icons",
+     "type": "boolean | \"text\"",
+     "required": false,
+     "description": "Monitor / sun / moon webicons (inline SVG, built in): `true` shows only the icons (`--icons`, text for screen readers and as tooltip), `\"text\"` shows icon and text."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"onChange\" | \"defaultValue\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcHeaderSettings",
+   "description": "Language and theme of an app header as one group of round ghost buttons with tooltips (0.17.0). v-model:language, v-model:theme. Default slot: more buttons after the two.",
+   "props": [
+    {
+     "name": "languages",
+     "type": "LanguageMenuItem[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "languageLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Language'"
+    },
+    {
+     "name": "themeLabels",
+     "type": "{ toDark?: string; toLight?: string }",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Settings'"
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "language",
+     "type": "string"
+    },
+    {
+     "name": "theme",
+     "type": "'light' | 'dark'"
+    }
+   ],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcThemeSwitch",
+   "description": "System / light / dark switch (CSS only: color-scheme + :has()). v-model: 'system' | 'light' | 'dark'. `options` limits the choices; `as=\"div\"` renders a role=\"radiogroup\" div instead of a fieldset. `icons`: monitor / sun / moon webicons (inline SVG, built in); `true` = icons only (text for screen readers), `'text'` = icon + text.",
+   "props": [
+    {
+     "name": "options",
+     "type": "Theme[]",
+     "required": false,
+     "description": "",
+     "default": "() => ['system', 'light', 'dark']"
+    },
+    {
+     "name": "as",
+     "type": "'fieldset' | 'div'",
+     "required": false,
+     "description": "",
+     "default": "'fieldset'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Color theme'"
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "icons",
+     "type": "boolean | 'text'",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "Theme",
+     "default": "'system'"
+    }
+   ],
+   "slots": []
+  },
+  {
+   "component": "OcThemeToggle",
+   "description": "One button that switches between light and dark (0.17.0). v-model: 'light' | 'dark'. aria-pressed is true in dark; the tooltip says what a click does. text: icon and that text in the button instead of a tooltip.",
+   "props": [
+    {
+     "name": "ghost",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "labels",
+     "type": "{ toDark?: string; toLight?: string }",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "text",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "'light' | 'dark'",
+     "default": "'light'"
+    }
+   ],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::header-settings",
+  "props": [
+   {
+    "name": "languages",
+    "default": "[]"
+   },
+   {
+    "name": "language",
+    "default": "null"
+   },
+   {
+    "name": "languageLabel",
+    "default": "'Language'"
+   },
+   {
+    "name": "theme",
+    "default": "true"
+   },
+   {
+    "name": "themeLabels",
+    "default": "[]"
+   },
+   {
+    "name": "label",
+    "default": "'Settings'"
+   }
+  ]
+ },
+ "events": []
+}

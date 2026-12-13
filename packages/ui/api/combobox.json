@@ -1,0 +1,504 @@
+{
+ "name": "combobox",
+ "description": "Combobox: input + listbox styling (filtering and selection are wrapper responsibility)",
+ "react": [
+  {
+   "component": "Combobox",
+   "description": "`.oc-combobox`: a field with a filtered list of options, optionally with an icon per option.",
+   "props": [
+    {
+     "name": "valueType",
+     "type": "\"string\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "options",
+     "type": "ComboboxOption[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the field and the list (default \"Choose\")."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Icon in the field while nothing is chosen (only drawn when the options have icons or this is set)."
+    },
+    {
+     "name": "emptyText",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Text when nothing matches (default \"No results\")."
+    },
+    {
+     "name": "wrapperClassName",
+     "type": "string",
+     "required": false,
+     "description": "Class for the wrapper (`className` goes to the input)."
+    },
+    {
+     "name": "onSearch",
+     "type": "(query: string) => void",
+     "required": false,
+     "description": "Server search: called (debounced) with what is typed; the list is not filtered locally, pass the results as `options`."
+    },
+    {
+     "name": "searchDelay",
+     "type": "number",
+     "required": false,
+     "description": "Delay before onSearch in ms (default 250)."
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "required": false,
+     "description": "Results are on their way: a loading row and aria-busy on the list."
+    },
+    {
+     "name": "loadingText",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Text of the loading row (default \"Loading...\")."
+    },
+    {
+     "name": "selected",
+     "type": "ComboboxOption | null",
+     "required": false,
+     "description": "The chosen option when it is not in `options` (server search): gives the field its label and icon."
+    },
+    {
+     "name": "clearLabel",
+     "type": "string",
+     "required": false,
+     "description": "A first row that clears the choice (`.oc-combobox-clear`), with this text."
+    },
+    {
+     "name": "manageHref",
+     "type": "string",
+     "required": false,
+     "description": "A manage link in a footer under the list (`.oc-combobox-footer`)."
+    },
+    {
+     "name": "manageLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Text of the manage link (default \"Manage\")."
+    },
+    {
+     "name": "onManage",
+     "type": "() => void",
+     "required": false,
+     "description": "Called when the manage link is used (with or without manageHref)."
+    },
+    {
+     "name": "allowCustomFromSearch",
+     "type": "boolean",
+     "required": false,
+     "description": "Offer what was typed as a choice when no option matches exactly (`.oc-combobox-custom`)."
+    },
+    {
+     "name": "customLabel",
+     "type": "string",
+     "required": false,
+     "description": "Text of that row; {query} is replaced (default 'Use \"{query}\"')."
+    },
+    {
+     "name": "onCustom",
+     "type": "(query: string) => void",
+     "required": false,
+     "description": "Called with the typed text when the custom row is chosen (in string mode onChange gets it too)."
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "required": false,
+     "description": "Float the list (fixed under the field) so a scrolling or clipping parent cannot cut it off. 0.18.0: shown in the top layer (popover=\"manual\") where the browser has popovers, so it works inside a modal Dialog, Sheet or Drawer; otherwise rendered in document.body."
+    },
+    {
+     "name": "variant",
+     "type": "\"ledger\"",
+     "required": false,
+     "description": "Compact bookkeeping look (`oc-combobox--ledger`)."
+    },
+    {
+     "name": "module",
+     "type": "string",
+     "required": false,
+     "description": "Module colour name: sets `data-module`."
+    },
+    {
+     "name": "triggerVariant",
+     "type": "\"default\" | \"ghost\"",
+     "required": false,
+     "description": "0.17.2: `ghost` = a trigger for a header bar (`oc-combobox--ghost`): no border, shadow or margin, muted text that gets fuller on hover, with a light background."
+    },
+    {
+     "name": "size",
+     "type": "\"full\" | \"header\"",
+     "required": false,
+     "description": "0.17.2: `full` (default) fills its box; `header` is compact (`oc-combobox--header`): 36px high, as wide as its label (6.5rem to 14rem). A header combobox renders its list in document.body unless `portal={false}`."
+    },
+    {
+     "name": "iconOnly",
+     "type": "boolean",
+     "required": false,
+     "description": "0.17.2, with size=\"header\": a square 36x36 button without label or chevron (`oc-combobox--icon-only`). It shows `triggerLabel`, else the icon, image or emoji of the chosen option, else a dots icon. Give it a `triggerAriaLabel`."
+    },
+    {
+     "name": "triggerLabel",
+     "type": "string",
+     "required": false,
+     "description": "0.17.2: a short code shown in an icon-only trigger (\"NL\", \"EUR\")."
+    },
+    {
+     "name": "triggerAriaLabel",
+     "type": "string",
+     "required": false,
+     "description": "0.17.2: aria-label of the field (default: `label`). Needed for an icon-only trigger."
+    }
+   ],
+   "inherits": [
+    "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"onChange\" | \"size\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcCombobox",
+   "description": "Combobox: an input with a filtered listbox. v-model = chosen value. Typing filters, arrow keys move the active option, Enter or a click chooses, Escape closes. `icon` per option (a webicon name such as \"mdi:github\" or \"flag:nl-4x3\") draws an icon in front of the option and of the chosen value. Slot `option` (scoped: { option }) replaces a label. Same markup as packages/ui/snippets/combobox.html. Catalog mode (0.17.0, all optional): valueType=\"number\" (v-model gets numbers; the clear row gives null), `@search` (debounced by searchDelay; no local filter, pass the results as options) + `loading` + `selected` (the chosen option when it is not in options), `clearLabel` (first row that clears), `manageHref` / `manageLabel` / `@manage` (footer link outside the listbox), `allowCustomFromSearch` + `customLabel` + `@custom` (take what was typed), `portal` (floating list; 0.18.0: in the top layer as popover=\"manual\" where the browser has popovers, so it works inside a modal OcDialog, OcSheet or OcDrawer; otherwise teleported to document.body), options with `description`, `image` or `emoji`, `variant=\"ledger\"`, `module`. Header trigger (0.17.2): trigger-variant=\"ghost\" (no border, shadow or margin; muted text, fuller on hover with a light background), size=\"full\" (default) | \"header\" (36px high, 6.5rem to 14rem wide; the list goes to document.body unless :portal=\"false\"), icon-only (with header: a square 36x36 button that shows trigger-label, else the icon / image / emoji of the chosen option, else a dots icon), trigger-aria-label (aria-label of the field; default: label).",
+   "props": [
+    {
+     "name": "options",
+     "type": "ComboboxItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "aria-label of the field and the list",
+     "default": "'Choose'"
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "icon",
+     "type": "string",
+     "required": false,
+     "description": "Icon in the field while nothing is chosen"
+    },
+    {
+     "name": "emptyText",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'No results'"
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "Name of a hidden input with the value, for forms"
+    },
+    {
+     "name": "valueType",
+     "type": "'string' | 'number'",
+     "required": false,
+     "description": "\"number\": v-model gets numbers",
+     "default": "'string'"
+    },
+    {
+     "name": "onSearch",
+     "type": "(query: string) => void",
+     "required": false,
+     "description": "Server search (bind with"
+    },
+    {
+     "name": "searchDelay",
+     "type": "number",
+     "required": false,
+     "description": "Debounce of",
+     "default": "250"
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "loadingText",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Loading...'"
+    },
+    {
+     "name": "selected",
+     "type": "ComboboxItem | null",
+     "required": false,
+     "description": "The chosen option when it is not in options"
+    },
+    {
+     "name": "clearLabel",
+     "type": "string",
+     "required": false,
+     "description": "Text of a first row that clears the choice"
+    },
+    {
+     "name": "manageHref",
+     "type": "string",
+     "required": false,
+     "description": "Manage link in a footer under the list"
+    },
+    {
+     "name": "manageLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Manage'"
+    },
+    {
+     "name": "onManage",
+     "type": "() => void",
+     "required": false,
+     "description": "Bind with"
+    },
+    {
+     "name": "allowCustomFromSearch",
+     "type": "boolean",
+     "required": false,
+     "description": "Offer what was typed when nothing matches exactly"
+    },
+    {
+     "name": "customLabel",
+     "type": "string",
+     "required": false,
+     "description": "Text of that row; {query} is replaced",
+     "default": "'Use \"{query}\"'"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "required": false,
+     "description": "Float the list (top layer where the browser has popovers, else document.body)",
+     "default": "undefined"
+    },
+    {
+     "name": "variant",
+     "type": "'ledger'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "module",
+     "type": "string",
+     "required": false,
+     "description": "Module colour name: data-module"
+    },
+    {
+     "name": "triggerVariant",
+     "type": "'default' | 'ghost'",
+     "required": false,
+     "description": "0.17.2: ghost = a trigger for a header bar"
+    },
+    {
+     "name": "size",
+     "type": "'full' | 'header'",
+     "required": false,
+     "description": "0.17.2: full (default) or header (compact, 36px)",
+     "default": "'full'"
+    },
+    {
+     "name": "iconOnly",
+     "type": "boolean",
+     "required": false,
+     "description": "0.17.2, with size=\"header\": a square icon-only trigger"
+    },
+    {
+     "name": "triggerLabel",
+     "type": "string",
+     "required": false,
+     "description": "0.17.2: short code in an icon-only trigger (\"NL\")"
+    },
+    {
+     "name": "triggerAriaLabel",
+     "type": "string",
+     "required": false,
+     "description": "0.17.2: aria-label of the field (default: label)"
+    }
+   ],
+   "emits": [
+    {
+     "name": "custom",
+     "args": "query: string"
+    }
+   ],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "any"
+    }
+   ],
+   "slots": [
+    "option"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::combobox",
+  "props": [
+   {
+    "name": "options",
+    "default": "[]"
+   },
+   {
+    "name": "value",
+    "default": "null"
+   },
+   {
+    "name": "name",
+    "default": "null"
+   },
+   {
+    "name": "label",
+    "default": "'Choose'"
+   },
+   {
+    "name": "placeholder",
+    "default": "null"
+   },
+   {
+    "name": "icon",
+    "default": "null"
+   },
+   {
+    "name": "empty",
+    "default": "'No results'"
+   },
+   {
+    "name": "id",
+    "default": "null"
+   },
+   {
+    "name": "valueType",
+    "default": "'string'"
+   },
+   {
+    "name": "search",
+    "default": "null"
+   },
+   {
+    "name": "searchUrl",
+    "default": "null"
+   },
+   {
+    "name": "searchDelay",
+    "default": "null"
+   },
+   {
+    "name": "loadingText",
+    "default": "null"
+   },
+   {
+    "name": "selected",
+    "default": "null"
+   },
+   {
+    "name": "clearLabel",
+    "default": "null"
+   },
+   {
+    "name": "manageHref",
+    "default": "null"
+   },
+   {
+    "name": "manageLabel",
+    "default": "'Manage'"
+   },
+   {
+    "name": "allowCustomFromSearch",
+    "default": "false"
+   },
+   {
+    "name": "customLabel",
+    "default": "'Use \"{query}\"'"
+   },
+   {
+    "name": "portal",
+    "default": "null"
+   },
+   {
+    "name": "variant",
+    "default": "null"
+   },
+   {
+    "name": "module",
+    "default": "null"
+   },
+   {
+    "name": "triggerVariant",
+    "default": "null"
+   },
+   {
+    "name": "size",
+    "default": "'full'"
+   },
+   {
+    "name": "iconOnly",
+    "default": "false"
+   },
+   {
+    "name": "triggerLabel",
+    "default": "null"
+   },
+   {
+    "name": "triggerAriaLabel",
+    "default": "null"
+   }
+  ]
+ },
+ "events": [
+  {
+   "name": "oc-combobox-change",
+   "module": "combobox"
+  },
+  {
+   "name": "oc-combobox-manage",
+   "module": "combobox"
+  },
+  {
+   "name": "oc-combobox-search",
+   "module": "combobox"
+  }
+ ]
+}

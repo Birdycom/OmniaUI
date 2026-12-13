@@ -1,24 +1,49 @@
 /* File: packages/ui/src/parts/media-glass-liquid.css
-   Map: liquid sheet (.oc-glass--liquid: clear tint, strong blur + saturation, inner light, specular rim) -> menu bar
-   (.oc-glass-bar: items with icon and label, the current one in a raised bubble) -> icon-only and round button -> fallbacks
+   Map: shared tokens (one glass for sheet, bar, header and button) -> liquid sheet (.oc-glass--liquid: tint, strong blur
+   + saturation, inner light, specular rim) -> glass button (.oc-btn--glass) -> menu bar (.oc-glass-bar: items with icon
+   and label, the current one in a raised bubble) -> icon-only and round button -> fallbacks
    Liquid glass in the style of recent desktop and phone systems, in CSS only: the backdrop is blurred and brightened,
    the edge catches light. Put it over a photo or colourful content; on a plain page it looks like a soft card.
    With glass-lens.js in Chromium the liquid sheet and the bar get the lens too (see media-glass.css). */
 
+/* 0.19.0: one glass. The liquid sheet, the menu bar, the glass site header and the glass button (.oc-btn--glass) all
+   draw the same glass from these tokens; tune the effect here (or on any parent). Before, the bar had a denser tint than
+   the sheet and the button was a separate 4% surface without blur, so they looked like three different materials.
+   Tint under the text: dense enough that small labels (bar items, buttons) keep 4.5:1 over a busy photo; a dark tint
+   in dark mode, since light text on a lit-up colour shape did not read. */
+:root {
+  --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.62), oklch(18% 0.02 260deg / 0.58));
+  --oc-liquid-tint-hover: light-dark(oklch(100% 0 0deg / 0.74), oklch(26% 0.02 260deg / 0.66));
+  --oc-liquid-edge: light-dark(oklch(100% 0 0deg / 0.55), oklch(100% 0 0deg / 0.22));
+  /* A contrast line around the glass, outside the white rim, so the edge still shows on a plain or light background
+     (3:1 or more against the page in light and dark). 0% hides it. The colour is mixed where the glass is drawn,
+     so a dark section and a strength on one button count. */
+  --oc-liquid-line-strength: 50%;
+  --oc-liquid-line: light-dark(oklch(0% 0 0deg), oklch(100% 0 0deg));
+  --oc-liquid-blur: 10px;
+  --oc-liquid-boost: saturate(1.9) brightness(1.1) contrast(1.05);
+  /* The whole filter, for other glass that reads it (OmniaCSS .glass). It resolves here on :root, so tune the glass
+     with --oc-liquid-blur and --oc-liquid-boost (on :root, a parent or one sheet; --clear and --frost set the blur). */
+  --oc-liquid-filter: blur(var(--oc-liquid-blur)) var(--oc-liquid-boost);
+  --oc-liquid-shadow: 0 10px 30px -10px oklch(0% 0 0deg / 0.35);
+  --oc-liquid-inner:
+    inset 2px 2px 1px -2px oklch(100% 0 0deg / 0.95),
+    inset -2px -2px 1px -2px oklch(100% 0 0deg / 0.7),
+    inset 0 0 10px 1px oklch(100% 0 0deg / 0.22),
+    inset 0 -8px 16px -12px oklch(100% 0 0deg / 0.35);
+  --oc-liquid-rim: linear-gradient(135deg, oklch(100% 0 0deg / 1), oklch(100% 0 0deg / 0.15) 25%, oklch(100% 0 0deg / 0) 50%, oklch(100% 0 0deg / 0.15) 75%, oklch(100% 0 0deg / 0.8));
+}
+
 .oc-glass.oc-glass--liquid,
 .oc-glass--liquid,
 .oc-glass-bar,
-.oc-site-header--glass .oc-site-header__inner {
-  /* Tint under the text (2/12): dense enough that small text keeps 4.5:1 over a bright, colourful backdrop;
-     a dark tint in dark mode, since light text on a lit-up colour shape did not read. */
-  --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.5), oklch(18% 0.02 260deg / 0.55));
-  --oc-liquid-edge: light-dark(oklch(100% 0 0deg / 0.55), oklch(100% 0 0deg / 0.22));
-  --oc-liquid-blur: 5px;
+.oc-site-header--glass .oc-site-header__inner,
+.oc-btn--glass {
   position: relative;
   isolation: isolate;
   background: none;
   border: 1px solid var(--oc-liquid-edge);
-  box-shadow: 0 10px 30px -10px oklch(0% 0 0deg / 0.35);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--oc-liquid-line) var(--oc-liquid-line-strength), transparent), var(--oc-liquid-shadow);
 }
 /* The lens itself sits on ::after behind the content (not on the element: backdrop-filter there would trap a
    position: fixed tooltip inside). Light enters at the top left and leaves at the bottom right; a soft glow runs
@@ -26,43 +51,46 @@
 .oc-glass.oc-glass--liquid::after,
 .oc-glass--liquid::after,
 .oc-glass-bar::after,
-.oc-site-header--glass .oc-site-header__inner::after {
+.oc-site-header--glass .oc-site-header__inner::after,
+.oc-btn--glass::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
   background: var(--oc-liquid-tint);
-  box-shadow:
-    inset 2px 2px 1px -2px oklch(100% 0 0deg / 0.95),
-    inset -2px -2px 1px -2px oklch(100% 0 0deg / 0.7),
-    inset 0 0 10px 1px oklch(100% 0 0deg / 0.22),
-    inset 0 -8px 16px -12px oklch(100% 0 0deg / 0.35);
-  backdrop-filter: blur(var(--oc-liquid-blur)) saturate(1.9) brightness(1.1) contrast(1.05);
+  box-shadow: var(--oc-liquid-inner);
+  -webkit-backdrop-filter: blur(var(--oc-liquid-blur)) var(--oc-liquid-boost);
+  backdrop-filter: blur(var(--oc-liquid-blur)) var(--oc-liquid-boost);
   pointer-events: none;
 }
-/* Specular rim: bright on the top-left and bottom-right edge, only on the border ring. */
+/* Specular rim: bright on the top-left and bottom-right edge, only on the border ring. A busy glass button keeps its
+   ::before for the spinner. */
 .oc-glass--liquid::before,
 .oc-glass-bar::before,
-.oc-site-header--glass .oc-site-header__inner::before {
+.oc-site-header--glass .oc-site-header__inner::before,
+.oc-btn--glass:not([aria-busy="true"])::before {
   content: "";
   position: absolute;
   inset: -1px;
   z-index: 1;
   padding: 1.5px;
   border-radius: inherit;
-  background: linear-gradient(135deg, oklch(100% 0 0deg / 1), oklch(100% 0 0deg / 0.15) 25%, oklch(100% 0 0deg / 0) 50%, oklch(100% 0 0deg / 0.15) 75%, oklch(100% 0 0deg / 0.8));
+  background: var(--oc-liquid-rim);
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   pointer-events: none;
 }
 
-/* Menu bar: a pill of items, each an icon over a short label. Small labels need a calmer backdrop than a sheet with
-   large text: in light mode the bar takes a denser white tint and a stronger blur, so icons and labels stay readable
-   over a busy photo (the dark tint is unchanged: light text on a darkened photo already reads well). */
+/* Glass button: the same glass as the bar and the sheet (tokens above), in the button shape; the label in the page
+   foreground. Hover makes the tint a little denser. Put it on a photo or a coloured band: it blurs what lies behind it. */
+.oc-btn--glass { color: var(--oc-foreground); }
+.oc-btn--glass:hover,
+.oc-btn--glass[aria-expanded="true"] { --oc-liquid-tint: var(--oc-liquid-tint-hover); }
+.oc-btn--glass:is(:hover, [aria-expanded="true"]):not(:disabled, [disabled], [aria-disabled="true"]) { opacity: 1; }
+
+/* Menu bar: a pill of items, each an icon over a short label (the shared glass tokens above). */
 .oc-glass-bar {
-  --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.62), oklch(18% 0.02 260deg / 0.58));
-  --oc-liquid-blur: 10px;
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
@@ -117,24 +145,26 @@
 
 /* Less transparency asked for, or no backdrop-filter: a solid bar that still reads as one. */
 @media (prefers-reduced-transparency: reduce) {
-  .oc-glass--liquid, .oc-glass-bar { --oc-liquid-tint: var(--oc-card); }
-  .oc-glass--liquid::after, .oc-glass-bar::after { backdrop-filter: none; }
+  :root, .oc-glass--liquid, .oc-glass-bar, .oc-btn--glass { --oc-liquid-tint: var(--oc-card); --oc-liquid-tint-hover: var(--oc-muted); }
+  .oc-glass--liquid::after, .oc-glass-bar::after, .oc-btn--glass::after { backdrop-filter: none; }
 }
 @supports not (backdrop-filter: blur(1px)) {
-  .oc-glass--liquid, .oc-glass-bar { --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.85), oklch(25% 0.02 260deg / 0.9)); }
+  :root, .oc-glass--liquid, .oc-glass-bar, .oc-btn--glass { --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.85), oklch(25% 0.02 260deg / 0.9)); }
 }
 /* Firefox (no backdrop root): the lens filter moves from ::after to the sheet itself, see media-glass.css. */
 @supports (-moz-appearance: none) {
   .oc-glass.oc-glass--liquid,
   .oc-glass--liquid,
   .oc-glass-bar,
-  .oc-site-header--glass .oc-site-header__inner { backdrop-filter: blur(var(--oc-liquid-blur)) saturate(1.9) brightness(1.1) contrast(1.05); }
+  .oc-site-header--glass .oc-site-header__inner,
+  .oc-btn--glass { backdrop-filter: blur(var(--oc-liquid-blur)) var(--oc-liquid-boost); }
   .oc-glass.oc-glass--liquid::after,
   .oc-glass--liquid::after,
   .oc-glass-bar::after,
-  .oc-site-header--glass .oc-site-header__inner::after { backdrop-filter: none; }
+  .oc-site-header--glass .oc-site-header__inner::after,
+  .oc-btn--glass::after { backdrop-filter: none; }
   @media (prefers-reduced-transparency: reduce) {
-    .oc-glass.oc-glass--liquid, .oc-glass--liquid, .oc-glass-bar, .oc-site-header--glass .oc-site-header__inner { backdrop-filter: none; }
+    .oc-glass.oc-glass--liquid, .oc-glass--liquid, .oc-glass-bar, .oc-site-header--glass .oc-site-header__inner, .oc-btn--glass { backdrop-filter: none; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

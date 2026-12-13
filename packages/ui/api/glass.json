@@ -1,0 +1,230 @@
+{
+ "name": "glass",
+ "description": "See-through glass sheet and panels with a light top edge, for widgets and panels over a photo, a gradient or the desktop",
+ "react": [
+  {
+   "component": "Glass",
+   "description": "`.oc-glass`: see-through sheet with a light top edge; .oc-card inside becomes a glass panel.",
+   "props": [
+    {
+     "name": "strong",
+     "type": "boolean",
+     "required": false,
+     "description": "More opaque, for text-heavy content."
+    },
+    {
+     "name": "flat",
+     "type": "boolean",
+     "required": false,
+     "description": "Desktop window where the OS draws the blur: no own blur, no drop shadow."
+    },
+    {
+     "name": "liquid",
+     "type": "boolean",
+     "required": false,
+     "description": "Liquid glass: clear tint, strong blur and saturation, specular rim."
+    },
+    {
+     "name": "lens",
+     "type": "boolean",
+     "required": false,
+     "description": "The lens: in Chromium the backdrop bends at the edge (glass-lens.js); elsewhere frosted glass. Default true."
+    },
+    {
+     "name": "draggable",
+     "type": "boolean",
+     "required": false,
+     "description": "People can move the sheet over its backdrop: mouse, touch, arrow keys (Shift: further), Home back; it stays inside its parent (or the closest [data-oc-glass-drag-area]). Not the native HTML drag-and-drop attribute."
+    },
+    {
+     "name": "as",
+     "type": "\"div\" | \"section\" | \"aside\" | \"article\" | \"main\"",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"draggable\">"
+   ]
+  },
+  {
+   "component": "GlassBar",
+   "description": "`.oc-glass-bar`: a floating liquid glass menu bar; the current item sits in a raised bubble.",
+   "props": [
+    {
+     "name": "items",
+     "type": "(GlassBarItem | GlassBarSep)[]",
+     "required": true,
+     "description": "Items, and `{ sep: true }` where a divider goes."
+    },
+    {
+     "name": "icons",
+     "type": "boolean",
+     "required": false,
+     "description": "Icons only (the label becomes the accessible name)."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the bar."
+    },
+    {
+     "name": "lens",
+     "type": "boolean",
+     "required": false,
+     "description": "The lens: in Chromium the backdrop bends at the edge (glass-lens.js); elsewhere frosted glass. Default true."
+    }
+   ],
+   "inherits": [
+    "HTMLAttributes<HTMLElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcGlass",
+   "description": "See-through glass sheet with a light top edge; .oc-card inside becomes a glass panel. Classes: .oc-glass + --strong, --flat (desktop window where the OS draws the blur), --liquid (liquid glass). lens (default true): in Chromium the backdrop bends at the edge (glass-lens.js); elsewhere frosted glass. draggable: people can move the sheet over its backdrop (mouse, touch, arrow keys, Home), inside its parent.",
+   "props": [
+    {
+     "name": "strong",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "flat",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "liquid",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lens",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "draggable",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "as",
+     "type": "'div' | 'section' | 'aside' | 'article' | 'main'",
+     "required": false,
+     "description": "",
+     "default": "'div'"
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcGlassBar",
+   "description": "Liquid glass menu bar: items with an icon and a label; the current item sits in a raised bubble. Slots: icon-<index> (the icon of an item). Emits select(index) for items without href. A `{ sep: true }` entry draws a thin divider (.oc-glass-bar__sep); it counts in the index like an item. lens (default true): in Chromium the backdrop bends at the edge (glass-lens.js); elsewhere frosted glass.",
+   "props": [
+    {
+     "name": "items",
+     "type": "(GlassBarItem | { sep: true })[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "icons",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Main'"
+    },
+    {
+     "name": "lens",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    }
+   ],
+   "emits": [
+    {
+     "name": "select",
+     "args": "index: number"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "`icon-${i}`"
+   ]
+  },
+  {
+   "component": "OcGlassPanel",
+   "description": "A lighter layer inside a glass sheet. Classes: .oc-glass-panel(--strong)",
+   "props": [
+    {
+     "name": "strong",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::glass",
+  "props": [
+   {
+    "name": "strong",
+    "default": "false"
+   },
+   {
+    "name": "flat",
+    "default": "false"
+   },
+   {
+    "name": "liquid",
+    "default": "false"
+   },
+   {
+    "name": "lens",
+    "default": "true"
+   },
+   {
+    "name": "draggable",
+    "default": "false"
+   },
+   {
+    "name": "as",
+    "default": "'div'"
+   }
+  ]
+ },
+ "events": [
+  {
+   "name": "oc-glass-move",
+   "module": "glass-lens"
+  }
+ ]
+}

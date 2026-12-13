@@ -96,6 +96,89 @@ class DeleteProject extends Component
     &lt;/x-oc::wire.alert-dialog&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
+          <h3 class="oc-section-content__title mt-2" id="open-change-details">Why it closed: onOpenChange(open, details) <span class="oc-badge-version">v0.19.0</span></h3>
+          <p class="oc-section-content__desc">0.19.0: <code>onOpenChange(open, details)</code> in React and the <code>open-change</code> event of <code>OcConfirmDialog</code> in Vue say why the confirm dialog closed: <code>details.reason</code> is <code>"close"</code> (a close button), <code>"escape"</code> or <code>"backdrop"</code> (a click outside), <code>details.source</code> is <code>"user"</code> or <code>"api"</code>. The second argument is optional, so existing handlers keep working. In plain HTML the script in the HTML tab reads the same reasons from the dialog events.</p>
+          <oc-demo title="Confirm dialog - open-change details">
+<div class="grid gap-0.7 justify-items-start">
+  <button class="oc-btn" type="button" command="show-modal" commandfor="oc-confirm-dialog-why">Archive Company 1</button>
+  <p class="oc-text-muted m-0" id="oc-confirm-dialog-why-log" role="status">Close the dialog with Escape, a click outside, the cross or a button: the reason shows here.</p>
+</div>
+
+<dialog class="oc-modal" id="oc-confirm-dialog-why" closedby="any" aria-labelledby="oc-confirm-dialog-why-title" aria-describedby="oc-confirm-dialog-why-text">
+  <div class="oc-modal-content oc-alert-dialog oc-alert-dialog--question oc-alert-dialog--confirm">
+    <button class="oc-alert-dialog-close" type="button" command="close" commandfor="oc-confirm-dialog-why" aria-label="Close">×</button>
+    <span class="oc-alert-dialog-icon" aria-hidden="true">?</span>
+    <h2 class="oc-modal-title" id="oc-confirm-dialog-why-title">Archive Company 1?</h2>
+    <form class="oc-alert-dialog-form" method="dialog">
+      <div class="oc-modal-body" id="oc-confirm-dialog-why-text">Its customers and invoices move to the archive. You can restore them later.</div>
+      <div class="oc-modal-footer">
+        <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-confirm-dialog-why">Cancel</button>
+        <button class="oc-btn oc-alert-dialog-confirm" type="submit" value="confirm">Archive</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+<script>
+  {
+    // Plain HTML: the dialog events give the same reasons as onOpenChange(open, details) in React and Vue.
+    const dialog = document.getElementById("oc-confirm-dialog-why");
+    const log = document.getElementById("oc-confirm-dialog-why-log");
+    let reason = "close";
+    dialog.addEventListener("keydown", (event) => { if (event.key === "Escape") reason = "escape"; });
+    dialog.addEventListener("pointerdown", (event) => { if (event.target === dialog) reason = "backdrop"; });
+    // A press on the dialog itself (its edge) that leaves it open is no backdrop click: forget it.
+    dialog.addEventListener("pointerup", () => setTimeout(() => { if (dialog.open) reason = "close"; }));
+    dialog.addEventListener("close", () => {
+      log.textContent = `open-change: false, reason "${reason}", source "user"`;
+      reason = "close";
+    });
+  }
+</script>
+<oc-code lang="tsx">import { useState } from "react";
+import { Button, ConfirmDialog } from "@birdycom/omniaui-react";
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  const [log, setLog] = useState("");
+  return (
+    &lt;div className="grid gap-0.7 justify-items-start"&gt;
+      &lt;Button onClick={() =&gt; setOpen(true)}&gt;Archive Company 1&lt;/Button&gt;
+      &lt;p className="oc-text-muted m-0" role="status"&gt;{log}&lt;/p&gt;
+      &lt;ConfirmDialog
+        open={open}
+        onOpenChange={(next, details) =&gt; {
+          setOpen(next);
+          setLog(`open-change: ${next}, reason "${details.reason}", source "${details.source}"`);
+        }}
+        type="question"
+        title="Archive Company 1?"
+        message="Its customers and invoices move to the archive. You can restore them later."
+        confirmLabel="Archive"
+      /&gt;
+    &lt;/div&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcButton, OcConfirmDialog } from "@birdycom/omniaui-vue";
+import { ref } from "vue";
+
+const open = ref(false);
+const log = ref("");
+function report(next: boolean, details: { reason: string; source: string }) {
+  log.value = `open-change: ${next}, reason "${details.reason}", source "${details.source}"`;
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="grid gap-0.7 justify-items-start"&gt;
+    &lt;OcButton @click="open = true"&gt;Archive Company 1&lt;/OcButton&gt;
+    &lt;p class="oc-text-muted m-0" role="status"&gt;{{ log }}&lt;/p&gt;
+    &lt;OcConfirmDialog v-model:open="open" type="question" title="Archive Company 1?"
+      message="Its customers and invoices move to the archive. You can restore them later."
+      confirm-label="Archive" @open-change="report" /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</oc-code>
+          </oc-demo>
 
           <h3 id="discard">Three buttons: discard, cancel, save</h3>
           <p class="desc">For unsaved changes. <code>.oc-alert-dialog-discard</code> goes to the start of the footer. Each submit button has a <code>value</code>; read <code>dialog.returnValue</code> after the <code>close</code> event to know which one was pressed. On narrow screens the buttons stack, with the main action on top. Press Leave page and pick one of the three buttons; each one closes the dialog with its own <code>returnValue</code>.</p>

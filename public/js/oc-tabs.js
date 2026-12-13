@@ -7,6 +7,22 @@
 // the enabled tabs (Left/Right, Up/Down in a .oc-tab-list--vertical list), Home and End go to the first and last.
 // Event on the tab list: oc-tabs-change, detail { index, tab, panel }.
 // 0.18.0: a tab list that scrolls sideways (narrow screen) scrolls the selected tab into view, also on start.
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 const TAB = '[role="tab"]';
 
@@ -65,7 +81,7 @@ export function bindTabs(list) {
     }
     if (focus) tab.focus({ preventScroll: true });
     revealTab(tab);
-    list.dispatchEvent(new CustomEvent("oc-tabs-change", { bubbles: true, detail: { index: all.indexOf(tab), tab, panel: panelOf(tab) } }));
+    emitOcEvent(list, "oc-tabs-change", { index: all.indexOf(tab), tab, panel: panelOf(tab) }, { reason: "select", source: "user" });
   };
 
   const onClick = (e) => {
@@ -104,6 +120,8 @@ export function bindTabs(list) {
 
 /** Starts every [data-oc-tabs] tab list under `scope`. */
 export function initTabs(scope = document) {
+  // 0.19.0: link tabs (no JS needed): a narrow row of a[aria-current="page"] links scrolls the current one into view.
+  for (const a of scope.querySelectorAll(".oc-tab-list > a[aria-current=\"page\"]")) revealTab(a, false);
   return [...scope.querySelectorAll("[data-oc-tabs]")].map(bindTabs);
 }
 

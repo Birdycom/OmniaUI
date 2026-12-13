@@ -60,7 +60,7 @@ export const Sheet = forwardRef<HTMLDialogElement, SheetProps>(function Sheet(
     >
       <DialogContext.Provider value={{ close: dlg.close }}>
         <div className={cx("oc-sheet-content", wide && "oc-sheet-content--wide")}>
-          <button className={cx("oc-sheet-close", closeRound && "oc-close--round", closeClassName)} type="button" aria-label={closeLabel} onClick={dlg.close}>&times;</button>
+          <button className={cx("oc-sheet-close", closeRound && "oc-close--round", closeClassName)} type="button" aria-label={closeLabel} onClick={() => dlg.close()}>&times;</button>
           {(title != null || description != null) && (
             <div className="oc-sheet-header">
               {title != null && <h2 className="oc-sheet-title" id={titleId}>{title}</h2>}

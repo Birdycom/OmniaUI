@@ -13,6 +13,22 @@
 // Selection is kept by key over pages: oc-datatable-selection { keys } on every change.
 // Column chooser: checkboxes [data-oc-visible-col="key"] fire oc-datatable-columns { visible } (the app renders the columns).
 // 0.18.1: a row link (data-oc-href) opens only when safeRowHref allows it (no javascript:, vbscript: or data: URL).
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 /** Page numbers with ellipses, a window around the current page (current and last are 1-based). */
 export function pageItems(current, last) {
@@ -227,10 +243,10 @@ export function bindDataTable(root) {
   // Server mode: every row in the page is a match (the server filtered them).
   const matched = () => (server() ? rows() : rows().filter((row) => rowPasses(row.dataset.ocStatus, filter, textOf(row), query) && passesColumns(row)));
 
-  function emit(name, detail) {
-    root.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+  function emit(name, detail, options) {
+    emitOcEvent(root, name, detail, options);
   }
-  const emitSelection = () => emit("oc-datatable-selection", { keys: [...selected] });
+  const emitSelection = () => emit("oc-datatable-selection", { keys: [...selected] }, { reason: "select", source: "user" });
 
   /** Server mode: the state the app asked for, read from the markup (sort header, trash pill, page, rows per page). */
   function readServerState() {
@@ -257,7 +273,7 @@ export function bindDataTable(root) {
       search: search ? search.value.trim() : "",
       trashed: filter,
       filters: Object.fromEntries(colFilters),
-    });
+    }, { source: "user" });
   }
 
   /** Server mode: the rows stay as they are; only the summary, pager, empty text, cards and checks follow the state. */
@@ -498,7 +514,7 @@ export function bindDataTable(root) {
     if (target.matches?.("[data-oc-visible-col]")) {
       // Column chooser: the app shows the columns (React/Vue/Livewire render only the visible ones).
       const visible = [...root.querySelectorAll("[data-oc-visible-col]")].filter((box) => box.checked).map((box) => box.dataset.ocVisibleCol);
-      emit("oc-datatable-columns", { visible, key: target.dataset.ocVisibleCol, checked: target.checked });
+      emit("oc-datatable-columns", { visible, key: target.dataset.ocVisibleCol, checked: target.checked }, { reason: "toggle", source: "user" });
     }
     if (target.matches?.("[data-col]")) {
       const cols = {};
@@ -524,14 +540,14 @@ export function bindDataTable(root) {
     }
     if (target.matches?.("[data-oc-file]")) {
       const file = target.files?.[0];
-      if (file) emit("oc-datatable-import", { file });
+      if (file) emit("oc-datatable-import", { file }, { reason: "upload", source: "user" });
       target.value = "";
     }
   });
 
   root.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && event.target === search) {
-      emit("oc-datatable-search", { query: search.value });
+      emit("oc-datatable-search", { query: search.value }, { reason: "search", source: "user" });
       // Server mode: Enter does not wait for the typing delay.
       if (server() && searchTimer) {
         clearTimeout(searchTimer);
@@ -580,7 +596,7 @@ export function bindDataTable(root) {
       const row = rowBtn.closest("[data-oc-row]");
       if (!row) return;
       const action = rowBtn.dataset.ocRowAction;
-      emit("oc-datatable-row", { action, key: row.dataset.ocKey });
+      emit("oc-datatable-row", { action, key: row.dataset.ocKey }, { reason: "action", source: "user" });
       if (live && action === "restore") row.dataset.ocStatus = "active";
       if (live && action === "delete") { selected.delete(row.dataset.ocKey); row.remove(); }
       apply();
@@ -648,7 +664,7 @@ export function bindDataTable(root) {
       if (action === "clear") { selected.clear(); paintChecks(); emitSelection(); return; }
       if (action === "export") { exportCsv(selected); return; }
       liveAction(action);
-      emit("oc-datatable-bulk", { action, keys });
+      emit("oc-datatable-bulk", { action, keys }, { reason: "bulk", source: "user" });
       return;
     }
     // Row click opens data-oc-href, except when the click is on a control inside the row.

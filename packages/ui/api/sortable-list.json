@@ -1,0 +1,206 @@
+{
+ "name": "sortable-list",
+ "description": "A list you reorder with a finger, pen or mouse (pointer events) or the keyboard (Space + arrows)",
+ "react": [
+  {
+   "component": "SortableList",
+   "description": "`ul|ol.oc-sortable-list`: reorder by drag (pointer events, touch) or keyboard (Space + arrows); controlled through `onReorder`.",
+   "props": [
+    {
+     "name": "items",
+     "type": "readonly T[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "getKey",
+     "type": "(item: T, index: number) => string",
+     "required": false,
+     "description": "Stable key per item (default `item.id`, else the string of the item)."
+    },
+    {
+     "name": "renderItem",
+     "type": "(item: T, index: number) => ReactNode",
+     "required": false,
+     "description": "Content of a row (default the string of the item)."
+    },
+    {
+     "name": "getLabel",
+     "type": "(item: T) => string",
+     "required": false,
+     "description": "Text for the grip and the announcements (default the string of the item, or `item.label`)."
+    },
+    {
+     "name": "onReorder",
+     "type": "(items: T[], move: { from: number; to: number }) => void",
+     "required": true,
+     "description": "The new order, after a drag, a keyboard move or an arrow button."
+    },
+    {
+     "name": "ordered",
+     "type": "boolean",
+     "required": false,
+     "description": "`ol` with positions (1., 2., ...) instead of `ul`."
+    },
+    {
+     "name": "arrows",
+     "type": "boolean",
+     "required": false,
+     "description": "Up / down buttons in every row, for people who do not drag."
+    },
+    {
+     "name": "gripLabel",
+     "type": "(label: string) => string",
+     "required": false,
+     "description": "Grip name; default \"Move {label}\"."
+    },
+    {
+     "name": "messages",
+     "type": "SortableListMessages",
+     "required": false,
+     "description": "Texts of the live region; {label}, {pos} and {count} are filled in."
+    },
+    {
+     "name": "upLabel",
+     "type": "string",
+     "required": false,
+     "description": "Names of the arrow buttons."
+    },
+    {
+     "name": "downLabel",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"children\" | \"onChange\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcSortableList",
+   "description": "Sortable list (0.18.0): reorder with a finger, pen or mouse (pointer events, works on a tablet) or the keyboard (Space to pick up, arrows to move, Space to drop, Escape to cancel), announced in a live region. v-model:items gets the new order; @reorder gets { items, from, to }. Slot `item` ({ item, index }) for the content of a row. `ordered`: ol with positions; `arrows`: up / down buttons. Classes: .oc-sortable-list, li.oc-sortable-item, .oc-sortable-row-grip, .oc-sortable-item__body, .oc-sortable-item__arrows, .oc-sortable-item--grabbed / --dragging, .oc-dropline, .oc-drag-ghost",
+   "props": [
+    {
+     "name": "items",
+     "type": "T[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "getKey",
+     "type": "(item: T, index: number) => string",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "getLabel",
+     "type": "(item: T) => string",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "ordered",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "arrows",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "gripLabel",
+     "type": "(label: string) => string",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "messages",
+     "type": "{ grabbed?: string; moved?: string; dropped?: string; cancelled?: string }",
+     "required": false,
+     "description": "",
+     "default": "undefined"
+    },
+    {
+     "name": "upLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Move up'"
+    },
+    {
+     "name": "downLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Move down'"
+    }
+   ],
+   "emits": [
+    {
+     "name": "update:items",
+     "args": "items: T[]"
+    },
+    {
+     "name": "reorder",
+     "args": "move: { items: T[]; from: number; to: number }"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "item"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::sortable-list",
+  "props": [
+   {
+    "name": "items",
+    "default": "[]"
+   },
+   {
+    "name": "ordered",
+    "default": "false"
+   },
+   {
+    "name": "arrows",
+    "default": "false"
+   },
+   {
+    "name": "name",
+    "default": "null"
+   },
+   {
+    "name": "reorder",
+    "default": "null"
+   },
+   {
+    "name": "grip",
+    "default": "'Move :label'"
+   },
+   {
+    "name": "upLabel",
+    "default": "'Move up'"
+   },
+   {
+    "name": "downLabel",
+    "default": "'Move down'"
+   }
+  ]
+ },
+ "events": [
+  {
+   "name": "oc-reorder",
+   "module": "sortable-list"
+  }
+ ]
+}

@@ -10,6 +10,22 @@
 // Event on the root: oc-calendar-change { mode, date } or { mode, start, end }.
 // 0.18.1: isIsoDate / isIsoMonth / safeLocale / dateFormat for the React and Vue calendars; a bad page lang falls back
 // to English.
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 const DAY = "button.oc-calendar-day[data-date]";
 
@@ -162,7 +178,7 @@ export function bindCalendar(root) {
     else end = iso;
     paint();
     const detail = mode === "single" ? { mode, date: start } : { mode, start, end };
-    root.dispatchEvent(new CustomEvent("oc-calendar-change", { bubbles: true, detail }));
+    emitOcEvent(root, "oc-calendar-change", detail, { reason: "select", source: "user" });
   };
 
   const onClick = (e) => {

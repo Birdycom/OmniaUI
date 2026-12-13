@@ -1,0 +1,255 @@
+{
+ "name": "calendar",
+ "description": "Calendar: month grid markup with selected, today, range and outside-day states",
+ "react": [
+  {
+   "component": "Calendar",
+   "description": "`.oc-calendar`: a month to pick a day or a range from, with the keyboard too.",
+   "props": [
+    {
+     "name": "mode",
+     "type": "\"single\" | \"range\"",
+     "required": false,
+     "description": "\"single\" (default): one day. \"range\": a start and an end day."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "The picked day (\"2026-10-20\"), single mode."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onChange",
+     "type": "(date: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "range",
+     "type": "CalendarRange",
+     "required": false,
+     "description": "The picked range, range mode."
+    },
+    {
+     "name": "defaultRange",
+     "type": "CalendarRange",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onRangeChange",
+     "type": "(range: CalendarRange) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "month",
+     "type": "string",
+     "required": false,
+     "description": "The month shown (\"2026-10\"); default: the month of the value, else of today."
+    },
+    {
+     "name": "defaultMonth",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onMonthChange",
+     "type": "(month: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "min",
+     "type": "string",
+     "required": false,
+     "description": "First and last day that can be picked."
+    },
+    {
+     "name": "max",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "isDisabled",
+     "type": "(date: string) => boolean",
+     "required": false,
+     "description": "Days that cannot be picked (a holiday, a full day)."
+    },
+    {
+     "name": "today",
+     "type": "string",
+     "required": false,
+     "description": "Today (\"2026-10-14\"); default: the real today."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "Language of the month and day names (default: the page)."
+    },
+    {
+     "name": "weekStart",
+     "type": "0 | 1",
+     "required": false,
+     "description": "1 = Monday first (default), 0 = Sunday first."
+    },
+    {
+     "name": "labels",
+     "type": "{ previous?: string; next?: string }",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcCalendar",
+   "description": "The CSS calendar (.oc-calendar) as a component (0.17.0). mode 'single' (v-model: '2026-10-20') or 'range' (v-model:range: { start, end }); v-model:month ('2026-10'); min, max, isDisabled(date); today; locale; weekStart (1 = Monday). Arrow keys move a day or a week (into the next month too), Home / End the week, PageUp / PageDown a month. 0.18.1: v-model, range, today, month, min and max only count as a real '2026-10-20' / '2026-10' (anything else is ignored, today falls back to the real today); locale 'nl_BE' works as 'nl-BE', a bad locale falls back to English.",
+   "props": [
+    {
+     "name": "mode",
+     "type": "'single' | 'range'",
+     "required": false,
+     "description": "",
+     "default": "'single'"
+    },
+    {
+     "name": "min",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "max",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "isDisabled",
+     "type": "(date: string) => boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "today",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "weekStart",
+     "type": "0 | 1",
+     "required": false,
+     "description": "",
+     "default": "1"
+    },
+    {
+     "name": "labels",
+     "type": "{ previous?: string; next?: string }",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "string | undefined"
+    },
+    {
+     "name": "range",
+     "type": "CalendarRange",
+     "default": "() => ({})"
+    },
+    {
+     "name": "month",
+     "type": "string | undefined"
+    }
+   ],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::calendar",
+  "props": [
+   {
+    "name": "month",
+    "default": "null"
+   },
+   {
+    "name": "value",
+    "default": "null"
+   },
+   {
+    "name": "start",
+    "default": "null"
+   },
+   {
+    "name": "end",
+    "default": "null"
+   },
+   {
+    "name": "mode",
+    "default": "'single'"
+   },
+   {
+    "name": "min",
+    "default": "null"
+   },
+   {
+    "name": "max",
+    "default": "null"
+   },
+   {
+    "name": "today",
+    "default": "null"
+   },
+   {
+    "name": "name",
+    "default": "null"
+   },
+   {
+    "name": "nav",
+    "default": "true"
+   },
+   {
+    "name": "locale",
+    "default": "null"
+   },
+   {
+    "name": "prevMonth",
+    "default": "null"
+   },
+   {
+    "name": "nextMonth",
+    "default": "null"
+   }
+  ]
+ },
+ "events": [
+  {
+   "name": "oc-calendar-change",
+   "module": "calendar"
+  }
+ ]
+}

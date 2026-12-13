@@ -6,9 +6,10 @@
  * (command="show-modal", so it also opens before hydration); slot `trigger` (scoped: { id, open }) replaces it.
  * Slots: header (replaces title + description), default (body), footer (scoped: { close }).
  * Classes: .oc-drawer(--center), -content, -handle, -header, -title, -description, -body, -footer
+ * 0.19.0: open-change (open, details) reports why the dialog opened or closed.
  */
 import { ref, useAttrs } from 'vue'
-import { useDialog } from '../composables/useDialog'
+import { useDialog, type OpenChangeDetails } from '../composables/useDialog'
 import { useUid } from '../composables/useUid'
 
 defineOptions({ inheritAttrs: false })
@@ -24,14 +25,14 @@ withDefaults(
   }>(),
   { closedby: 'any' },
 )
+const emit = defineEmits<{ 'open-change': [open: boolean, details: OpenChangeDetails] }>()
 const attrs = useAttrs()
 const open = defineModel<boolean>('open', { default: false })
 const el = ref<HTMLDialogElement | null>(null)
-const { onClose } = useDialog(open, el)
+const { onClose, close } = useDialog(open, el, (v, d) => { open.value = v; emit('open-change', v, d) })
 const id = (attrs.id as string | undefined) ?? useUid('oc-drawer')
-const close = () => (open.value = false)
 const show = () => (open.value = true)
-defineExpose({ close, show })
+defineExpose({ close: () => close({ reason: 'close', source: 'api' }), show })
 </script>
 
 <template>
@@ -56,7 +57,7 @@ defineExpose({ close, show })
         </slot>
       </div>
       <div v-if="$slots.default" class="oc-drawer-body"><slot /></div>
-      <div v-if="$slots.footer" class="oc-drawer-footer"><slot name="footer" :close="close" /></div>
+      <div v-if="$slots.footer" class="oc-drawer-footer"><slot name="footer" :close="() => close()" /></div>
     </div>
   </dialog>
 </template>

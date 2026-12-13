@@ -1,0 +1,154 @@
+{
+ "name": "status-dot",
+ "description": "A small live state light for a job, agent, sync or server, with the state in text next to it",
+ "react": [
+  {
+   "component": "StatusDot",
+   "description": "`<span class=\"oc-status-dot oc-status-dot--{tone}\">`: a live state light; --working pulses.",
+   "props": [
+    {
+     "name": "tone",
+     "type": "StatusTone",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Says the state when the dot stands alone (role=\"img\"); without it the dot is aria-hidden."
+    }
+   ],
+   "inherits": [
+    "HTMLAttributes<HTMLSpanElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcSaveStatus",
+   "description": "Save state of an editor (0.17.0): saving | saved | dirty | error | offline, with its dot, announced politely. `labels` for another language (a label may hold {count}), `savedAt` shows the time of the last save on the right. 0.18.0 sync indicator: states queued (with `count`) and online; `compact` shows only the dot (text for screen readers + an Omnia tooltip).",
+   "props": [
+    {
+     "name": "state",
+     "type": "SaveState",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Record<SaveState, string>>",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "savedAt",
+     "type": "Date | string | number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "count",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "compact",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": []
+  },
+  {
+   "component": "OcStatus",
+   "description": "Status row: dot + one line of state text (slot, cuts off with …) + optional meta on the right. Classes: .oc-status, .oc-status__text, .oc-status__meta",
+   "props": [
+    {
+     "name": "tone",
+     "type": "'default' | 'working' | 'waiting' | 'done' | 'error' | 'idle'",
+     "required": false,
+     "description": "",
+     "default": "'default'"
+    },
+    {
+     "name": "meta",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default",
+    "meta"
+   ]
+  },
+  {
+   "component": "OcStatusDot",
+   "description": "A live state light; --working pulses. With `label` the dot stands alone (role=\"img\"), without it is decoration. Classes: .oc-status-dot + --working/--waiting/--done/--error/--idle, --sm/--lg",
+   "props": [
+    {
+     "name": "tone",
+     "type": "'default' | 'working' | 'waiting' | 'done' | 'error' | 'idle'",
+     "required": false,
+     "description": "",
+     "default": "'default'"
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md' | 'lg'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::save-status",
+  "props": [
+   {
+    "name": "state",
+    "default": "'saved'"
+   },
+   {
+    "name": "labels",
+    "default": "[]"
+   },
+   {
+    "name": "savedAt",
+    "default": "null"
+   },
+   {
+    "name": "count",
+    "default": "null"
+   },
+   {
+    "name": "compact",
+    "default": "false"
+   }
+  ]
+ },
+ "events": []
+}

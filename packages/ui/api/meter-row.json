@@ -1,0 +1,161 @@
+{
+ "name": "meter-row",
+ "description": "Usage line with a label, the amount as text, a colored bar and when it resets",
+ "react": [
+  {
+   "component": "MeterRow",
+   "description": "Usage line: label, percentage and amount, a colored bar and the reset line (`.oc-meter-row`).",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "percent",
+     "type": "number",
+     "required": true,
+     "description": "0–100."
+    },
+    {
+     "name": "value",
+     "type": "ReactNode",
+     "required": false,
+     "description": "The amount as text after the percentage (\"31k / 50k tokens\")."
+    },
+    {
+     "name": "reset",
+     "type": "ReactNode",
+     "required": false,
+     "description": "When it resets (\"Resets in 2 h\")."
+    },
+    {
+     "name": "level",
+     "type": "\"ok\" | \"warn\" | \"critical\"",
+     "required": false,
+     "description": "Color; default from the percentage: warn from 75, critical from 90."
+    },
+    {
+     "name": "sub",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Muted second reading under the bar (\"VRAM 2.7 / 8.0 GB\")."
+    },
+    {
+     "name": "subPercent",
+     "type": "number",
+     "required": false,
+     "description": "0–100: a thin bar after the sub-line text."
+    },
+    {
+     "name": "subLevel",
+     "type": "\"warn\" | \"critical\"",
+     "required": false,
+     "description": "Color of the thin bar (default muted)."
+    }
+   ],
+   "inherits": [
+    "HTMLAttributes<HTMLDivElement>"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcMeterList",
+   "description": "Stack of meter rows. variant: compact (tighter, thinner bar), dense (small widget or tray window, no transition), live (no width transition). `live` adds --live next to another variant (e.g. compact + live). Put OcMeterRow inside. Classes: .oc-meter-list(--compact|--dense|--live)",
+   "props": [
+    {
+     "name": "variant",
+     "type": "'compact' | 'dense' | 'live'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "live",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "default"
+   ]
+  },
+  {
+   "component": "OcMeterRow",
+   "description": "Usage line: label, percentage and amount, a colored bar (warn from 75, critical from 90), a sub-line (sub, subPercent) and the reset line. Slot `value`: rich amount after the percentage (replaces the value prop, e.g. a link or <strong>).",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "percent",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "reset",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "level",
+     "type": "'ok' | 'warn' | 'critical'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "sub",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "subPercent",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "subLevel",
+     "type": "'warn' | 'critical'",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [],
+   "slots": [
+    "value"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::meter-list",
+  "props": [
+   {
+    "name": "variant",
+    "default": "null"
+   },
+   {
+    "name": "live",
+    "default": "false"
+   }
+  ]
+ },
+ "events": []
+}

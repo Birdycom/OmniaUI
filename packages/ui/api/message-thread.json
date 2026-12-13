@@ -1,0 +1,437 @@
+{
+ "name": "message-thread",
+ "description": "Scrolling conversation: header with subject, people, status and actions menu, messages that start at the bottom, composer and a sending overlay",
+ "react": [
+  {
+   "component": "MessageThread",
+   "description": "`section.oc-message-thread`: header, scrolling messages (newest at the bottom), composer and sending overlay.",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "project",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Bold first part of the meta line, e.g. the project."
+    },
+    {
+     "name": "meta",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "participants",
+     "type": "ThreadParticipant[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "status",
+     "type": "{ label: ReactNode; variant?: string } | null",
+     "required": false,
+     "description": "Badge in the header, e.g. { label: \"Urgent\", variant: \"destructive\" }."
+    },
+    {
+     "name": "menu",
+     "type": "ThreadMenuItem[] | null",
+     "required": false,
+     "description": "Actions menu; null hides the button."
+    },
+    {
+     "name": "onMenu",
+     "type": "(name: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "messages",
+     "type": "MessageListItem[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "scrollLabel",
+     "type": "string",
+     "required": false,
+     "description": "aria-label of the scroll area (default \"Messages\")."
+    },
+    {
+     "name": "live",
+     "type": "boolean",
+     "required": false,
+     "description": "aria-live=\"polite\" on the scroll area (default true)."
+    },
+    {
+     "name": "busy",
+     "type": "boolean",
+     "required": false,
+     "description": "Show the sending overlay (aria-busy)."
+    },
+    {
+     "name": "busyTitle",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Overlay title; null leaves the overlay out."
+    },
+    {
+     "name": "busyText",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "composer",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the default composer form."
+    },
+    {
+     "name": "note",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Text instead of a composer, e.g. for a closed conversation."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "composerLabel",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "inline",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tools",
+     "type": "Array<\"attach\" | \"emoji\">",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onTool",
+     "type": "(tool: \"attach\" | \"emoji\") => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSend",
+     "type": "(text: string) => void | Promise<void>",
+     "required": false,
+     "description": "Called with the text; the bubble is appended when it resolves (not when it throws)."
+    },
+    {
+     "name": "manual",
+     "type": "boolean",
+     "required": false,
+     "description": "Append sent messages yourself through `messages` (default false = append here)."
+    },
+    {
+     "name": "me",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Avatar of new outgoing messages (default: the last outgoing avatar, else \"Me\")."
+    },
+    {
+     "name": "back",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Element at the start of the header, e.g. a back link."
+    },
+    {
+     "name": "plain",
+     "type": "boolean",
+     "required": false,
+     "description": "No wallpaper (`--plain`)."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcMessageThread",
+   "description": "Scrolling conversation (same markup as snippets/message-thread.html). Like the snippet script, a sent text is appended as an outgoing bubble after the @send handler (prop onSend, may return a Promise) resolves; aria-busy shows the overlay meanwhile. Ctrl/Cmd + Enter sends. `manual` = you append messages yourself. Emits: menu(name), tool(name). 0.18.0: no demo content without props (no messages, title, meta, participants, status or menu; the section is then labelled \"Conversation\"); the composer, busy and hint texts stay. Slots: back (start of the header), composer (replaces the form). Classes: .oc-message-thread(--plain) __header __heading __title __meta __people __actions __icon-btn __scroll __footer __note __busy",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "project",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "meta",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "participants",
+     "type": "ThreadParticipant[]",
+     "required": false,
+     "description": "",
+     "default": "() => []"
+    },
+    {
+     "name": "status",
+     "type": "{ label: string; variant?: string } | null",
+     "required": false,
+     "description": "",
+     "default": "null"
+    },
+    {
+     "name": "menu",
+     "type": "ThreadMenuItem[] | null",
+     "required": false,
+     "description": "",
+     "default": "null"
+    },
+    {
+     "name": "messages",
+     "type": "MessageListItem[]",
+     "required": false,
+     "description": "",
+     "default": "() => []"
+    },
+    {
+     "name": "scrollLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Messages'"
+    },
+    {
+     "name": "live",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "busy",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "busyTitle",
+     "type": "string",
+     "required": false,
+     "description": "Overlay title; empty string leaves the overlay out.",
+     "default": "'Sending message…'"
+    },
+    {
+     "name": "busyText",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Please wait, do not close this conversation.'"
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Type your reply…'"
+    },
+    {
+     "name": "composerLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Reply'"
+    },
+    {
+     "name": "inline",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tools",
+     "type": "Array<'attach' | 'emoji'>",
+     "required": false,
+     "description": "",
+     "default": "() => ['attach', 'emoji']"
+    },
+    {
+     "name": "hint",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Ctrl + Enter to send'"
+    },
+    {
+     "name": "manual",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "me",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "plain",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSend",
+     "type": "(text: string) => void | Promise<void>",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [
+    {
+     "name": "menu",
+     "args": "name: string"
+    },
+    {
+     "name": "tool",
+     "args": "name: 'attach' | 'emoji'"
+    }
+   ],
+   "models": [],
+   "slots": [
+    "back",
+    "composer"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::message-thread",
+  "props": [
+   {
+    "name": "id"
+   },
+   {
+    "name": "title",
+    "default": "null"
+   },
+   {
+    "name": "project",
+    "default": "null"
+   },
+   {
+    "name": "meta",
+    "default": "null"
+   },
+   {
+    "name": "participants",
+    "default": "[]"
+   },
+   {
+    "name": "status",
+    "default": "[]"
+   },
+   {
+    "name": "menu",
+    "default": "[]"
+   },
+   {
+    "name": "messages",
+    "default": "[]"
+   },
+   {
+    "name": "scrollLabel",
+    "default": "'Messages'"
+   },
+   {
+    "name": "live",
+    "default": "true"
+   },
+   {
+    "name": "busy",
+    "default": "false"
+   },
+   {
+    "name": "busyTitle",
+    "default": "'Sending message…'"
+   },
+   {
+    "name": "busyText",
+    "default": "'Please wait, do not close this conversation.'"
+   },
+   {
+    "name": "note",
+    "default": "null"
+   },
+   {
+    "name": "action",
+    "default": "'#'"
+   },
+   {
+    "name": "method",
+    "default": "null"
+   },
+   {
+    "name": "placeholder",
+    "default": "'Type your reply…'"
+   },
+   {
+    "name": "composerLabel",
+    "default": "'Reply'"
+   },
+   {
+    "name": "inline",
+    "default": "false"
+   },
+   {
+    "name": "tools",
+    "default": "['attach', 'emoji']"
+   },
+   {
+    "name": "hint",
+    "default": "'Ctrl + Enter to send'"
+   },
+   {
+    "name": "plain",
+    "default": "false"
+   }
+  ]
+ },
+ "events": []
+}

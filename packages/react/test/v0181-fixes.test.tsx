@@ -137,7 +137,7 @@ describe("useDialog: controlled open", () => {
     const dialog = container.querySelector("dialog")!;
     expect(dialog.open).toBe(true);
     act(() => dialog.close()); // what Escape or a backdrop click does natively
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(onOpenChange).toHaveBeenCalledWith(false, { reason: "close", source: "api" });
     expect(dialog.open).toBe(true);
   });
 

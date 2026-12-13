@@ -117,7 +117,7 @@ test("theme.js: a toggle inside .oc-theme-scope sets data-theme on the scope onl
   assert.equal(theme.get(), "system");
   assert.equal(doc.getElementById("demo").getAttribute("aria-pressed"), "true");
   assert.equal(doc.getElementById("page").getAttribute("aria-pressed"), "false");
-  assert.deepEqual({ ...scopeEvent }, { choice: "dark", theme: "dark", scope: true });
+  assert.deepEqual({ ...scopeEvent }, { choice: "dark", theme: "dark", scope: true, reason: "select", source: "user", cancel: scopeEvent.cancel });
   assert.equal(rootEvents, 0);
 
   doc.getElementById("set").click();

@@ -1,0 +1,174 @@
+{
+ "name": "alpha-tabs",
+ "description": "All + A-Z letter filter bar for long lists; scrolls sideways on small screens",
+ "react": [
+  {
+   "component": "AlphaTabs",
+   "description": "`nav.oc-alpha-tabs`: All + A-Z letter filter.",
+   "props": [
+    {
+     "name": "letters",
+     "type": "string[]",
+     "required": false,
+     "description": "Letters to show (default A-Z)."
+    },
+    {
+     "name": "available",
+     "type": "string[]",
+     "required": false,
+     "description": "Letters that have entries; the others are disabled. Default: all letters."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "Current letter, or \"all\"."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onChange",
+     "type": "(letter: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "href",
+     "type": "(letter: string) => string",
+     "required": false,
+     "description": "Build a link per letter, e.g. `(l) => \"?letter=\" + l`."
+    },
+    {
+     "name": "allLabel",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "wrap",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "\"sm\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "plain",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLElement>, \"onChange\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcAlphaTabs",
+   "description": "All + A-Z letter filter. v-model = current letter (\"all\" by default). With `href` (e.g. \"?letter={letter}\") the items are links; otherwise buttons that update v-model. Classes: nav.oc-alpha-tabs(--wrap/--sm/--plain), .oc-alpha-tabs-item(--all), aria-current, aria-disabled",
+   "props": [
+    {
+     "name": "letters",
+     "type": "string[]",
+     "required": false,
+     "description": "",
+     "default": "() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')"
+    },
+    {
+     "name": "available",
+     "type": "string[]",
+     "required": false,
+     "description": "Letters with entries; the others are disabled. Default: all."
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": "Link pattern; \"{letter}\" is replaced, e.g. \"?letter={letter}\"."
+    },
+    {
+     "name": "allLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'All'"
+    },
+    {
+     "name": "wrap",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "'sm'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "plain",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "string",
+     "default": "'all'"
+    }
+   ],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::alpha-tabs",
+  "props": [
+   {
+    "name": "current",
+    "default": "'all'"
+   },
+   {
+    "name": "available",
+    "default": "null"
+   },
+   {
+    "name": "href",
+    "default": "'?letter={letter}'"
+   },
+   {
+    "name": "letters",
+    "default": "range('A', 'Z')"
+   },
+   {
+    "name": "all",
+    "default": "'All'"
+   },
+   {
+    "name": "wrap",
+    "default": "false"
+   },
+   {
+    "name": "size",
+    "default": "null"
+   },
+   {
+    "name": "plain",
+    "default": "false"
+   }
+  ]
+ },
+ "events": []
+}

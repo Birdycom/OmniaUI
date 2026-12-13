@@ -143,7 +143,7 @@ describe("Modal", () => {
     const dialog = container.querySelector("dialog") as HTMLDialogElement;
     expect(dialog.open).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Cancel", hidden: true }));
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(onOpenChange).toHaveBeenCalledWith(false, { reason: "close", source: "user" });
     expect(dialog.open).toBe(false);
   });
 
@@ -221,7 +221,7 @@ describe("wrapper logic", () => {
     expect(screen.getByText("New invoice", { exact: false })).toHaveAttribute("hidden");
     expect(screen.getByText("Open contacts")).toHaveAttribute("aria-selected", "true");
     fireEvent.keyDown(input, { key: "Enter" });
-    expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: "con" }));
+    expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: "con" }), { reason: "select", source: "user" });
     fireEvent.change(input, { target: { value: "zzz" } });
     expect(document.querySelector(".oc-command-empty")).not.toHaveAttribute("hidden");
   });

@@ -105,10 +105,10 @@ class HeroMediaPhoto extends Component
           </oc-demo>
 
           <h3 class="oc-section-content__title mt-2" id="video">Video with a poster, text centered <span class="oc-badge-version">v0.17.0</span></h3>
-          <p class="oc-section-content__desc">For a video the components write a muted, looping <code>&lt;video&gt;</code> with <code>playsinline</code> and <code>aria-hidden="true"</code>, and put the file in <code>&lt;source media="(prefers-reduced-motion: no-preference)"&gt;</code>. With reduced motion no source matches, the video never loads and the <code>poster</code> stays as a still picture. <code>scrim="full"</code> darkens the whole picture, <code>align="center"</code> centers the text. The preview has no video file, so you see the poster.</p>
+          <p class="oc-section-content__desc">For a video the components write a muted, looping <code>&lt;video&gt;</code> with <code>playsinline</code> and <code>aria-hidden="true"</code>, and put the file in <code>&lt;source media="(prefers-reduced-motion: no-preference)"&gt;</code>. With reduced motion no source matches, the video never loads and the <code>poster</code> stays as a still picture. <code>scrim="full"</code> darkens the whole picture, <code>align="center"</code> centers the text. The preview plays a short looping clip; with reduced motion you see the poster.</p>
           <oc-demo title="Hero media - video">
 <section class="oc-hero-media oc-hero-media--scrim oc-hero-media--center w-full oc-hero-media--min-24">
-  <video class="oc-hero-media__media" poster="/img/blocks/otp-split-photo.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <video class="oc-hero-media__media" poster="/media/hero-loop.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="/media/hero-loop.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)"></video>
   <div class="oc-hero-media__content">
     <p class="oc-eyebrow">Customer 1</p>
     <h2 class="oc-display oc-display--md">Every order on time</h2>
@@ -119,7 +119,7 @@ class HeroMediaPhoto extends Component
   </div>
 </section>
 <oc-code lang="html">&lt;section class="oc-hero-media oc-hero-media--scrim oc-hero-media--center w-full oc-hero-media--min-24"&gt;
-  &lt;video class="oc-hero-media__media" poster="/img/blocks/otp-split-photo.webp" muted="" loop="" playsinline="" preload="none" aria-hidden="true"&gt;&lt;/video&gt;
+  &lt;video class="oc-hero-media__media" poster="/media/hero-loop.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-hidden="true"&gt;&lt;source src="/media/hero-loop.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)"&gt;&lt;/video&gt;
   &lt;div class="oc-hero-media__content"&gt;
     &lt;p class="oc-eyebrow"&gt;Customer 1&lt;/p&gt;
     &lt;h2 class="oc-display oc-display--md"&gt;Every order on time&lt;/h2&gt;
@@ -131,7 +131,7 @@ class HeroMediaPhoto extends Component
 
 export function Example() {
   return (
-    &lt;HeroMedia src="/media/hero-loop.webm" poster="/media/hero-loop.webp" scrim="full" align="center"&gt;
+    &lt;HeroMedia src="/media/hero-loop.webm" poster="/media/hero-loop.jpg" scrim="full" align="center"&gt;
       &lt;p className="oc-eyebrow"&gt;Customer 1&lt;/p&gt;
       &lt;h1 className="oc-display oc-display--md"&gt;Every order on time&lt;/h1&gt;
       &lt;p className="oc-lead"&gt;From the first quote to the last invoice, in one place.&lt;/p&gt;
@@ -146,7 +146,7 @@ import { OcHeroMedia } from "@birdycom/omniaui-vue";
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;OcHeroMedia src="/media/hero-loop.webm" poster="/media/hero-loop.webp" scrim="full" align="center"&gt;
+  &lt;OcHeroMedia src="/media/hero-loop.webm" poster="/media/hero-loop.jpg" scrim="full" align="center"&gt;
     &lt;p class="oc-eyebrow"&gt;Customer 1&lt;/p&gt;
     &lt;h1 class="oc-display oc-display--md"&gt;Every order on time&lt;/h1&gt;
     &lt;p class="oc-lead"&gt;From the first quote to the last invoice, in one place.&lt;/p&gt;
@@ -155,7 +155,7 @@ import { OcHeroMedia } from "@birdycom/omniaui-vue";
     &lt;/div&gt;
   &lt;/OcHeroMedia&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;x-oc::hero-media src="/media/hero-loop.webm" poster="/media/hero-loop.webp" scrim="full" align="center"&gt;
+<oc-code lang="blade">&lt;x-oc::hero-media src="/media/hero-loop.webm" poster="/media/hero-loop.jpg" scrim="full" align="center"&gt;
     &lt;p class="oc-eyebrow"&gt;Customer 1&lt;/p&gt;
     &lt;h1 class="oc-display oc-display--md"&gt;Every order on time&lt;/h1&gt;
     &lt;p class="oc-lead"&gt;From the first quote to the last invoice, in one place.&lt;/p&gt;
@@ -179,7 +179,7 @@ class HeroMediaVideo extends Component
 
 {{-- resources/views/livewire/hero-media-video.blade.php --}}
 &lt;div&gt;
-    &lt;x-oc::hero-media src="/media/hero-loop.webm" poster="/media/hero-loop.webp" scrim="full" align="center"&gt;
+    &lt;x-oc::hero-media src="/media/hero-loop.webm" poster="/media/hero-loop.jpg" scrim="full" align="center"&gt;
         &lt;p class="oc-eyebrow"&gt;Customer 1&lt;/p&gt;
         &lt;h1 class="oc-display oc-display--md"&gt;Every order on time&lt;/h1&gt;
         &lt;p class="oc-lead"&gt;From the first quote to the last invoice, in one place.&lt;/p&gt;
@@ -187,6 +187,46 @@ class HeroMediaVideo extends Component
             &lt;a class="oc-btn" href="/contact"&gt;Start a project&lt;/a&gt;
         &lt;/div&gt;
     &lt;/x-oc::hero-media&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
+
+          <h3 class="oc-section-content__title mt-2" id="sticky">Sticky photo, text that scrolls over it <span class="oc-badge-version">v0.19.0</span></h3>
+          <p class="oc-section-content__desc">With <code>.oc-hero-media--sticky</code> the photo stays on screen while the text scrolls over it. The section runs over <code>--oc-hero-media-span</code> screen heights (default <code>200svh</code>); give every step its own screen with a <code>min-h-svh</code> block in the content.</p>
+          <oc-demo title="Hero media - sticky">
+<div class="h-50svh overflow-y-auto">
+<section class="oc-hero-media oc-hero-media--scrim oc-hero-media--sticky w-full">
+  <img class="oc-hero-media__media" src="/img/blocks/hero-sticky-dashboard.jpg" alt="">
+  <div class="oc-hero-media__content">
+    <div class="min-h-svh flex flex-col justify-center">
+      <p class="oc-eyebrow">Company 1</p>
+      <h2 class="oc-display oc-display--md">Step 1: we listen</h2>
+      <p class="oc-lead">We start with your process, so the software fits the way your team already works.</p>
+    </div>
+    <div class="min-h-svh flex flex-col justify-center">
+      <p class="oc-eyebrow">Company 1</p>
+      <h2 class="oc-display oc-display--md">Step 2: we build</h2>
+      <p class="oc-lead">We build in short steps and show you progress along the way.</p>
+    </div>
+  </div>
+</section>
+</div>
+<oc-code lang="html">&lt;!-- Here in a scroll box of half a screen; on a page the section scrolls with the page and needs no box --&gt;
+&lt;div class="h-50svh overflow-y-auto"&gt;
+&lt;section class="oc-hero-media oc-hero-media--scrim oc-hero-media--sticky w-full"&gt;
+  &lt;img class="oc-hero-media__media" src="/img/blocks/hero-sticky-dashboard.jpg" alt=""&gt;
+  &lt;div class="oc-hero-media__content"&gt;
+    &lt;div class="min-h-svh flex flex-col justify-center"&gt;
+      &lt;p class="oc-eyebrow"&gt;Company 1&lt;/p&gt;
+      &lt;h2 class="oc-display oc-display--md"&gt;Step 1: we listen&lt;/h2&gt;
+      &lt;p class="oc-lead"&gt;We start with your process, so the software fits the way your team already works.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="min-h-svh flex flex-col justify-center"&gt;
+      &lt;p class="oc-eyebrow"&gt;Company 1&lt;/p&gt;
+      &lt;h2 class="oc-display oc-display--md"&gt;Step 2: we build&lt;/h2&gt;
+      &lt;p class="oc-lead"&gt;We build in short steps and show you progress along the way.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
 &lt;/div&gt;</oc-code>
           </oc-demo>
         </div>

@@ -3,9 +3,10 @@
  * Confirmation modal with a status icon. v-model:open. Emits `confirm` / `cancel` (both close the dialog).
  * Slots: icon, title, default (message), footer (scoped: { close }).
  * Classes: .oc-alert-dialog(--success/--error/--warning/--info/--question), .oc-alert-dialog-icon
+ * 0.19.0: open-change (open, details) reports why the dialog opened or closed.
  */
 import { computed, ref } from 'vue'
-import { useDialog } from '../composables/useDialog'
+import { useDialog, type OpenChangeDetails } from '../composables/useDialog'
 import { useUid } from '../composables/useUid'
 
 const props = withDefaults(
@@ -29,16 +30,15 @@ const props = withDefaults(
   }>(),
   { type: 'warning', confirmLabel: 'Confirm', cancelLabel: 'Cancel', closeLabel: 'Close' },
 )
-const emit = defineEmits<{ confirm: []; cancel: []; discard: [] }>()
+const emit = defineEmits<{ confirm: []; cancel: []; discard: []; 'open-change': [open: boolean, details: OpenChangeDetails] }>()
 const open = defineModel<boolean>('open', { default: false })
 const el = ref<HTMLDialogElement | null>(null)
-const { onClose } = useDialog(open, el)
+const { onClose, close } = useDialog(open, el, (v, d) => { open.value = v; emit('open-change', v, d) })
 const titleId = useUid('oc-alert-dialog-title')
 const textId = `${titleId}-text`
 
 const glyphs = { success: '✓', error: '×', warning: '!', info: 'i', question: '?' } as const
 const variant = computed(() => props.confirmVariant ?? (props.type === 'warning' || props.type === 'error' ? 'destructive' : 'default'))
-const close = () => (open.value = false)
 
 function confirm() {
   emit('confirm')
@@ -70,7 +70,7 @@ function discard() {
       <h2 :id="titleId" class="oc-modal-title"><slot name="title">{{ title }}</slot></h2>
       <div :id="textId" class="oc-modal-body"><slot>{{ message }}</slot></div>
       <div class="oc-modal-footer">
-        <slot name="footer" :close="close" :confirm="confirm" :cancel="cancel" :discard="discard">
+        <slot name="footer" :close="() => close()" :confirm="confirm" :cancel="cancel" :discard="discard">
           <button v-if="discardLabel" class="oc-btn oc-btn--ghost oc-alert-dialog-discard" type="button" @click="discard">{{ discardLabel }}</button>
           <button class="oc-btn oc-btn--outline" type="button" @click="cancel">{{ cancelLabel }}</button>
           <button :class="['oc-btn', variant !== 'default' && `oc-btn--${variant}`]" type="button" @click="confirm">{{ confirmLabel }}</button>

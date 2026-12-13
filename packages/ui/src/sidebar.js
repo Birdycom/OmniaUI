@@ -12,6 +12,22 @@
 // data-oc-shortcut (Ctrl/Cmd + key, default "b", "" = none), data-state="collapsed" (start collapsed).
 // Below the breakpoint the sidebar opens over the page (.oc-sidebar--overlay) and starts closed; Escape or a click outside
 // closes it. Every change fires oc-sidebar-change { collapsed, mobile } on the provider.
+// 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+
+// <oc-event>
+/** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
+function emitOcEvent(target, name, detail, { reason = "change", source = "user", cancelable = false, bubbles = true } = {}) {
+  const win = target.ownerDocument?.defaultView ?? globalThis;
+  let event;
+  const cancel = () => {
+    if (event.cancelable) event.preventDefault();
+    else win.console?.warn?.(`${name} cannot be cancelled; cancel() does nothing here.`);
+  };
+  event = new win.CustomEvent(name, { bubbles, cancelable, detail: { reason, source, ...detail, cancel } });
+  target.dispatchEvent(event);
+  return event;
+}
+// </oc-event>
 
 const controllers = new WeakMap();
 
@@ -83,7 +99,7 @@ export function bindSidebarProvider(root) {
     controller.isMobile = mobile;
   }
 
-  function setCollapsed(next) {
+  function setCollapsed(next, how = { reason: "toggle", source: "api" }) {
     const before = state();
     if (mobile) openMobile = !next;
     else {
@@ -91,42 +107,42 @@ export function bindSidebarProvider(root) {
       writeState(storeName, storage, desktop);
     }
     paint();
-    if (before !== state()) root.dispatchEvent(new CustomEvent("oc-sidebar-change", { bubbles: true, detail: { collapsed: state(), mobile } }));
+    if (before !== state()) emitOcEvent(root, "oc-sidebar-change", { collapsed: state(), mobile }, how);
   }
 
-  const controller = { collapsed: false, isMobile: false, setCollapsed, toggle: () => setCollapsed(!state()) };
+  const controller = { collapsed: false, isMobile: false, setCollapsed, toggle: (how) => setCollapsed(!state(), how) };
 
   root.addEventListener("click", (event) => {
     const hit = event.target.closest?.("[data-oc-sidebar-trigger], [data-oc-sidebar-rail]");
     if (!hit || !own(hit)) return;
     event.preventDefault();
-    controller.toggle();
+    controller.toggle({ reason: "toggle", source: "user" });
   });
 
   // Mobile overlay: Escape and a click outside the sidebar close it.
   document.addEventListener("keydown", (event) => {
     if (!root.isConnected) return;
     if (event.key === "Escape" && mobile && openMobile) {
-      setCollapsed(true);
+      setCollapsed(true, { reason: "close", source: "user" });
       return;
     }
     if (!shortcut || !(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== shortcut.toLowerCase()) return;
     if (event.target?.isContentEditable) return;
     event.preventDefault();
-    controller.toggle();
+    controller.toggle({ reason: "toggle", source: "user" });
   });
   document.addEventListener("pointerdown", (event) => {
     if (!mobile || !openMobile || !root.isConnected) return;
     const t = event.target;
     if (t?.closest?.(".oc-sidebar") || t?.closest?.("[data-oc-sidebar-trigger], [data-oc-sidebar-rail]")) return;
-    setCollapsed(true);
+    setCollapsed(true, { reason: "close", source: "user" });
   });
 
   mq?.addEventListener?.("change", () => {
     mobile = mq.matches;
     openMobile = false;
     paint();
-    root.dispatchEvent(new CustomEvent("oc-sidebar-change", { bubbles: true, detail: { collapsed: state(), mobile } }));
+    emitOcEvent(root, "oc-sidebar-change", { collapsed: state(), mobile }, { reason: "resize", source: "system" });
   });
 
   controllers.set(root, controller);

@@ -3,6 +3,7 @@
  * Command palette / searchable list. Filtering, aria-selected and keyboard navigation
  * (ArrowUp/ArrowDown/Enter) are handled here (the CSS only styles the markup).
  * v-model:query is the search text. Emits `select` with the chosen item.
+ * Emits select (item, details) and query-change (query, details) (0.19.0: details = { reason, source }).
  * Classes: .oc-command, -input, -list, -group-label, -item, -shortcut, -separator, -empty
  * 0.18.0: the rows can also come from the default slot: <OcCommandGroup label="…"><OcCommandItem value="…">…</OcCommandItem>
  * </OcCommandGroup> (after `items`); an OcCommandItem shows its own slot content and may have its own @select.
@@ -21,6 +22,9 @@ export interface CommandItem {
   shortcut?: string
   disabled?: boolean
 }
+
+/** 0.19.0: why select / query-change fired. Same words as detail.reason / detail.source of the oc-* events. */
+export interface CommandChangeDetails { reason: 'select' | 'input' | 'clear'; source: 'user' | 'api' | 'system' }
 
 const props = withDefaults(
   defineProps<{
@@ -43,10 +47,13 @@ const labelledBy = computed(() => (attrs['aria-labelledby'] ?? attrs.ariaLabelle
 const inputLabel = computed(() =>
   labelledBy.value ? undefined : props.label || ((attrs['aria-label'] ?? attrs.ariaLabel) as string | undefined) || 'Search commands',
 )
-const emit = defineEmits<{ select: [item: CommandItem] }>()
+const emit = defineEmits<{
+  select: [item: CommandItem, details: CommandChangeDetails]
+  'query-change': [query: string, details: CommandChangeDetails]
+}>()
 const query = defineModel<string>('query', { default: '' })
 
-type Row = CommandItem & { content?: () => unknown; onPick?: (item: CommandItem) => void }
+type Row = CommandItem & { content?: () => unknown; onPick?: (item: CommandItem, details: CommandChangeDetails) => void }
 const slots = useSlots()
 
 /** Text of slot vnodes (the searched label of a slotted row). */
@@ -208,10 +215,17 @@ function move(step: 1 | -1) {
 
 function choose(item: Row) {
   if (item.disabled) return
-  if (!('onPick' in item)) return emit('select', item)
+  const details: CommandChangeDetails = { reason: 'select', source: 'user' }
+  if (!('onPick' in item)) return emit('select', item, details)
   const { content: _content, onPick, ...data } = item
-  onPick?.(data)
-  emit('select', data)
+  onPick?.(data, details)
+  emit('select', data, details)
+}
+
+/** 0.19.0: the search text changed; v-model keeps the value, this only reports why. */
+function onQueryInput(e: Event) {
+  const v = (e.target as HTMLInputElement).value
+  emit('query-change', v, { reason: v ? 'input' : 'clear', source: 'user' })
 }
 
 function onKeydown(e: KeyboardEvent) {
@@ -246,6 +260,7 @@ function onKeydown(e: KeyboardEvent) {
       :placeholder="placeholder"
       :aria-label="inputLabel"
       :aria-labelledby="labelledBy"
+      @input="onQueryInput"
       @keydown="onKeydown"
     />
     <ul :id="listId" ref="listEl" class="oc-command-list" role="listbox">

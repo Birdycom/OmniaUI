@@ -16,8 +16,8 @@
   --oc-paper-c: 0.013;
   --oc-paper-color: oklch(from var(--oc-paper-tint) var(--oc-paper-l) var(--oc-paper-c) h);
   --oc-paper-ink: oklch(from var(--oc-paper-tint) 0.24 0.02 h);
-  --oc-paper-rule: oklch(from var(--color-vividblue-60) 0.62 c h / 0.32);
-  --oc-paper-margin-color: oklch(from var(--color-red-50) l c h / 0.5);
+  --oc-paper-rule: oklab(from var(--color-vividblue-60) 0.62 a b / 0.32);
+  --oc-paper-margin-color: oklab(from var(--color-red-50) l a b / 0.5);
   --oc-paper-line: 1.75rem;
   /* Fine grain: dark gray specks. */
   --oc-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .36 0 0 0 0 .36 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -55,8 +55,8 @@
   --oc-card: var(--color-white-50);
   --oc-popover: var(--color-white-50);
   --oc-popover-foreground: var(--oc-foreground);
-  --oc-surface: oklch(from var(--color-stormblue-50) l c h / 0.04);
-  --oc-surface-strong: oklch(from var(--color-stormblue-50) l c h / 0.08);
+  --oc-surface: oklab(from var(--color-stormblue-50) l a b / 0.04);
+  --oc-surface-strong: oklab(from var(--color-stormblue-50) l a b / 0.08);
   --oc-primary: var(--oc-paper-primary, var(--color-vividblue-95));
   --oc-primary-foreground: var(--oc-paper-primary-foreground, var(--color-white-50));
   --oc-secondary: var(--oc-muted);
@@ -118,12 +118,12 @@
   padding: var(--oc-paper-pad, 1.75rem);
   border-radius: var(--oc-paper-radius, 2px);
   box-shadow:
-    0 1px 2px oklch(from var(--color-black-60) l c h / 0.12),
-    0 14px 28px -18px oklch(from var(--color-black-60) l c h / 0.35);
+    0 1px 2px oklab(from var(--color-black-60) l a b / 0.12),
+    0 14px 28px -18px oklab(from var(--color-black-60) l a b / 0.35);
 }
 /* Lift: the shadow for a sheet with a cut edge (a mask also cuts a box-shadow). Put it on a wrapper; the sheet fills
    the wrapper, so sheets in one row of a grid are equally high. */
-.oc-paper-lift { display: grid; filter: drop-shadow(0 1px 1px oklch(from var(--color-black-60) l c h / 0.14)) drop-shadow(0 10px 14px oklch(from var(--color-black-60) l c h / 0.16)); }
+.oc-paper-lift { display: grid; filter: drop-shadow(0 1px 1px oklab(from var(--color-black-60) l a b / 0.14)) drop-shadow(0 10px 14px oklab(from var(--color-black-60) l a b / 0.16)); }
 .oc-paper-lift > .oc-paper--sheet { box-shadow: none; }
 
 /* Writing paper. The text takes the height of a line, so every row of text sits on a rule. */
@@ -152,7 +152,7 @@
   --oc-paper-rule-size: var(--oc-paper-grid, 1.25rem) var(--oc-paper-grid, 1.25rem);
 }
 .oc-paper--dots {
-  --oc-paper-layer-rule: radial-gradient(circle at center, oklch(from var(--oc-paper-ink) l c h / 0.3) 1px, transparent 1.5px);
+  --oc-paper-layer-rule: radial-gradient(circle at center, oklab(from var(--oc-paper-ink) l a b / 0.3) 1px, transparent 1.5px);
   --oc-paper-rule-size: var(--oc-paper-grid, 1.25rem) var(--oc-paper-grid, 1.25rem);
 }
 
@@ -163,9 +163,9 @@
   --oc-paper-mm: 1mm;
   --oc-paper-mm-color: oklch(from var(--color-orange-60) 0.62 0.15 h);
   background-image:
-    conic-gradient(from 90deg at 1px 1px, transparent 25%, oklch(from var(--oc-paper-mm-color) l c h / 0.85) 0),
-    conic-gradient(from 90deg at 1px 1px, transparent 25%, oklch(from var(--oc-paper-mm-color) l c h / 0.42) 0),
-    conic-gradient(from 90deg at 1px 1px, transparent 25%, oklch(from var(--oc-paper-mm-color) l c h / 0.2) 0),
+    conic-gradient(from 90deg at 1px 1px, transparent 25%, oklab(from var(--oc-paper-mm-color) l a b / 0.85) 0),
+    conic-gradient(from 90deg at 1px 1px, transparent 25%, oklab(from var(--oc-paper-mm-color) l a b / 0.42) 0),
+    conic-gradient(from 90deg at 1px 1px, transparent 25%, oklab(from var(--oc-paper-mm-color) l a b / 0.2) 0),
     var(--oc-paper-grain);
   background-size:
     calc(var(--oc-paper-mm) * 10) calc(var(--oc-paper-mm) * 10),
@@ -235,19 +235,19 @@
   inset-inline-end: 0;
   inline-size: var(--oc-paper-fold);
   block-size: var(--oc-paper-fold);
-  background: linear-gradient(to top right, oklch(from var(--oc-paper-color) calc(l - 0.07) c h) 50%, transparent 50%);
-  filter: drop-shadow(-1px 1px 1px oklch(from var(--color-black-60) l c h / 0.25));
+  background: linear-gradient(to top right, oklab(from var(--oc-paper-color) calc(l - 0.07) a b) 50%, transparent 50%);
+  filter: drop-shadow(-1px 1px 1px oklab(from var(--color-black-60) l a b / 0.25));
 }
 .oc-paper--fold:dir(rtl) { clip-path: polygon(var(--oc-paper-fold) 0, 100% 0, 100% 100%, 0 100%, 0 var(--oc-paper-fold)); }
-.oc-paper--fold:dir(rtl)::after { background: linear-gradient(to top left, oklch(from var(--oc-paper-color) calc(l - 0.07) c h) 50%, transparent 50%); }
+.oc-paper--fold:dir(rtl)::after { background: linear-gradient(to top left, oklab(from var(--oc-paper-color) calc(l - 0.07) a b) 50%, transparent 50%); }
 /* Stack: two more sheets under this one. */
 .oc-paper--stack {
-  --oc-paper-edge: oklch(from var(--color-black-60) l c h / 0.22);
+  --oc-paper-edge: oklab(from var(--color-black-60) l a b / 0.22);
   box-shadow:
     0 1px 1px var(--oc-paper-edge),
-    0 5px 0 -2px oklch(from var(--oc-paper-color) calc(l - 0.02) c h),
+    0 5px 0 -2px oklab(from var(--oc-paper-color) calc(l - 0.02) a b),
     0 6px 1px -2px var(--oc-paper-edge),
-    0 10px 0 -4px oklch(from var(--oc-paper-color) calc(l - 0.04) c h),
+    0 10px 0 -4px oklab(from var(--oc-paper-color) calc(l - 0.04) a b),
     0 11px 1px -4px var(--oc-paper-edge);
 }
 

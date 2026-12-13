@@ -1,0 +1,192 @@
+{
+ "name": "chat-composer",
+ "description": "Chat message field with a toolbar and a send button in one frame",
+ "react": [
+  {
+   "component": "ChatComposer",
+   "description": "`form.oc-chat-composer`: growing textarea + toolbar + send button.",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSend",
+     "type": "(text: string) => void",
+     "required": false,
+     "description": "Called with the trimmed text on submit; the field is cleared afterwards."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Accessible label of the field (visually hidden)."
+    },
+    {
+     "name": "tools",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Tool buttons (`.oc-chat-composer__tool`), e.g. attach or an EmojiPicker."
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "inline",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "sendOnEnter",
+     "type": "boolean",
+     "required": false,
+     "description": "Enter sends, Shift+Enter adds a new line. Default true."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Omit<FormHTMLAttributes<HTMLFormElement>, \"onChange\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcChatComposer",
+   "description": "Chat composer (same markup as snippets/chat-composer.html). v-model = text. Emits send(text) on submit (then clears the field). Enter sends, Shift+Enter adds a line (sendOnEnter, default true). Props: placeholder, label, hint, inline, disabled. Slot: tools (.oc-chat-composer__tool buttons). Classes: .oc-chat-composer(--inline), __input, __bar, __tools, __tool, __hint, __send",
+   "props": [
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Write a message…'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Message'"
+    },
+    {
+     "name": "hint",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "inline",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "sendOnEnter",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "action",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [
+    {
+     "name": "send",
+     "args": "text: string"
+    }
+   ],
+   "models": [
+    {
+     "name": "modelValue",
+     "type": "string",
+     "default": "''"
+    }
+   ],
+   "slots": [
+    "tools"
+   ]
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::chat-composer",
+  "props": [
+   {
+    "name": "action",
+    "default": "'#'"
+   },
+   {
+    "name": "method",
+    "default": "'post'"
+   },
+   {
+    "name": "name",
+    "default": "'message'"
+   },
+   {
+    "name": "id",
+    "default": "null"
+   },
+   {
+    "name": "placeholder",
+    "default": "'Write a message…'"
+   },
+   {
+    "name": "label",
+    "default": "'Message'"
+   },
+   {
+    "name": "hint",
+    "default": "null"
+   },
+   {
+    "name": "inline",
+    "default": "false"
+   },
+   {
+    "name": "disabled",
+    "default": "false"
+   }
+  ]
+ },
+ "events": []
+}

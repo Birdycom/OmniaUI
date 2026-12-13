@@ -70,7 +70,7 @@ export const ConfirmDialog = forwardRef<HTMLDialogElement, ConfirmDialogProps>(f
       onClose={dlg.onClose}
     >
       <div className={`oc-modal-content oc-alert-dialog oc-alert-dialog--${type} oc-alert-dialog--confirm`}>
-        <button className={cx("oc-alert-dialog-close", closeRound && "oc-close--round", closeClassName)} type="button" aria-label={closeLabel} onClick={dlg.close}>×</button>
+        <button className={cx("oc-alert-dialog-close", closeRound && "oc-close--round", closeClassName)} type="button" aria-label={closeLabel} onClick={() => dlg.close()}>×</button>
         <span className="oc-alert-dialog-icon" aria-hidden="true">{icon ?? GLYPHS[type]}</span>
         <h2 className="oc-modal-title" id={`${id}-title`}>{title}</h2>
         <form className="oc-alert-dialog-form" onSubmit={submit}>
@@ -87,7 +87,7 @@ export const ConfirmDialog = forwardRef<HTMLDialogElement, ConfirmDialogProps>(f
                 {discardLabel}
               </button>
             )}
-            <button className="oc-btn oc-btn--outline" type="button" onClick={dlg.close}>{cancelLabel}</button>
+            <button className="oc-btn oc-btn--outline" type="button" onClick={() => dlg.close()}>{cancelLabel}</button>
             <button className={cx("oc-btn", destructive && "oc-btn--destructive", "oc-alert-dialog-confirm")} type="submit" value="confirm">
               {confirmLabel}
             </button>

@@ -126,6 +126,8 @@ async function main() {
   // 0.18.0: rich text editor ([data-oc-rich-text]). Its engine (squire-rte, MIT) and sanitizer (DOMPurify) are optional peers an app
   // installs itself; the docs demo loads local copies from the root devDependencies (no CDN).
   await fs.copyFile(r("packages/ui/src/rich-text.js"), r("public/js/oc-rich-text.js"));
+  // 0.19.0: agent bridge (data-agent opt-in, snapshot/query/act, optional WebMCP tools); the docs page ui/agents.html loads it.
+  await fs.copyFile(r("packages/ui/src/agent.js"), r("public/js/oc-agent.js"));
   await fs.mkdir(r("public/js/vendor"), { recursive: true });
   // 0.18.0: without their .map files, so without the sourceMappingURL comment (no 404 in the devtools)
   for (const [from, to] of [["node_modules/squire-rte/dist/squire.js", "public/js/vendor/squire.js"], ["node_modules/dompurify/dist/purify.min.js", "public/js/vendor/purify.min.js"]]) {

@@ -1,0 +1,180 @@
+{
+ "name": "countdown",
+ "description": "Time left for a task, a round or a reservation: inline, a pill or large digits, with an optional shrinking bar; orange when little time is left",
+ "react": [
+  {
+   "component": "Countdown",
+   "description": "`.oc-countdown`: time left, ticking every 250ms; `data-state` low / done; `onEnd` once at zero.",
+   "props": [
+    {
+     "name": "until",
+     "type": "Date | string | number",
+     "required": false,
+     "description": "End time (a Date, an ISO string or a timestamp in ms)."
+    },
+    {
+     "name": "seconds",
+     "type": "number",
+     "required": false,
+     "description": "Or a duration in seconds, counted from when the component appears."
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": false,
+     "description": "Full time in seconds, for the bar (default: the time left at the start)."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "required": false,
+     "description": "Seconds from which it turns orange (default: 20% of the total, at most 60)."
+    },
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Text before the time, also the accessible name (\"Time left\")."
+    },
+    {
+     "name": "variant",
+     "type": "\"inline\" | \"pill\" | \"display\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "bar",
+     "type": "boolean",
+     "required": false,
+     "description": "A bar under the time that shrinks from full to empty."
+    },
+    {
+     "name": "paused",
+     "type": "boolean",
+     "required": false,
+     "description": "Stop the clock (the time stays)."
+    },
+    {
+     "name": "onEnd",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "format",
+     "type": "(secondsLeft: number) => string",
+     "required": false,
+     "description": "Your own text for the time."
+    }
+   ],
+   "inherits": [
+    "Omit<HTMLAttributes<HTMLDivElement>, \"children\">"
+   ]
+  }
+ ],
+ "vue": [
+  {
+   "component": "OcCountdown",
+   "description": "Time left (.oc-countdown): inline, a pill or large digits (variant), optionally with a shrinking bar. `until` (Date, ISO string or ms) or `seconds` from mount; `total` for the bar, `low` for the orange state. role=\"timer\". Emits `end` once at zero.",
+   "props": [
+    {
+     "name": "until",
+     "type": "Date | string | number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "seconds",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Time left'"
+    },
+    {
+     "name": "variant",
+     "type": "'inline' | 'pill' | 'display'",
+     "required": false,
+     "description": "",
+     "default": "'inline'"
+    },
+    {
+     "name": "bar",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "paused",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "emits": [
+    {
+     "name": "end",
+     "args": ""
+    }
+   ],
+   "models": [],
+   "slots": []
+  }
+ ],
+ "blade": {
+  "tag": "x-oc::countdown",
+  "props": [
+   {
+    "name": "until",
+    "default": "null"
+   },
+   {
+    "name": "seconds",
+    "default": "null"
+   },
+   {
+    "name": "total",
+    "default": "null"
+   },
+   {
+    "name": "low",
+    "default": "null"
+   },
+   {
+    "name": "label",
+    "default": "'Time left'"
+   },
+   {
+    "name": "variant",
+    "default": "'inline'"
+   },
+   {
+    "name": "bar",
+    "default": "false"
+   }
+  ]
+ },
+ "events": [
+  {
+   "name": "oc-countdown-end",
+   "module": "countdown"
+  }
+ ]
+}

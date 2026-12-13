@@ -31,6 +31,8 @@ for (const f of list("blocks")) {
 
 const exportsList = [
   `export * from "./hooks";`,
+  // 0.19.0: useAgentBridge, the hook around the agent bridge (packages/ui/src/agent.js).
+  `export * from "./agentBridge";`,
   // attrs/mod/callAll are also used by the OmniaUI Pro blocks (@birdycom/omniaui-pro-react).
   `export { attrs, callAll, cx, mod } from "./utils";`,
   ...list("components").map((f) => `export * from "./components/${f.replace(/\.tsx$/, "")}";`),
