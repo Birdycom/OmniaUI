@@ -21,7 +21,7 @@ HTML:
     <li class="oc-command-group-label" role="presentation">Suggestions</li>
     <li class="oc-command-item" id="oc-command-1-1" role="option" aria-selected="true">New invoice <span class="oc-command-shortcut">Ctrl N</span></li>
     <li class="oc-command-item" id="oc-command-1-2" role="option">Open contacts</li>
-    <li class="oc-command-separator" role="separator"></li>
+    <li class="oc-command-separator" role="presentation" aria-hidden="true"></li>
     <li class="oc-command-group-label" role="presentation">Settings</li>
     <li class="oc-command-item" id="oc-command-1-3" role="option">Appearance</li>
     <li class="oc-command-item" id="oc-command-1-4" role="option" aria-disabled="true">Billing</li>
@@ -264,7 +264,7 @@ HTML:
     <li class="oc-command-group-label" role="presentation">Invoices</li>
     <li class="oc-command-item" id="oc-command-2-1" role="option" aria-selected="true"><span><strong>New</strong> invoice</span> <span class="oc-command-shortcut">Ctrl N</span></li>
     <li class="oc-command-item" id="oc-command-2-2" role="option">All invoices</li>
-    <li class="oc-command-separator" role="separator"></li>
+    <li class="oc-command-separator" role="presentation" aria-hidden="true"></li>
     <li class="oc-command-group-label" role="presentation">Customers</li>
     <li class="oc-command-item" id="oc-command-2-3" role="option">Customer 1</li>
     <li class="oc-command-item" id="oc-command-2-4" role="option">Customer 2</li>
@@ -406,7 +406,7 @@ HTML:
       <ul class="oc-command-list" role="listbox" id="oc-command-4-list">
         <li class="oc-command-group-label" role="presentation">Invoices</li>
         <li class="oc-command-item" id="oc-command-4-1" role="option" aria-selected="true">New invoice</li>
-        <li class="oc-command-separator" role="separator"></li>
+        <li class="oc-command-separator" role="presentation" aria-hidden="true"></li>
         <li class="oc-command-group-label" role="presentation">Customers</li>
         <li class="oc-command-item" id="oc-command-4-2" role="option">Customer 1</li>
         <li class="oc-command-item" id="oc-command-4-3" role="option">Customer 2</li>

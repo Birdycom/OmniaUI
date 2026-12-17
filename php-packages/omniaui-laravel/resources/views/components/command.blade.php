@@ -52,7 +52,7 @@
             @if (! empty($item['group']))
                 <li class="oc-command-group-label" role="presentation">{{ $item['group'] }}</li>
             @elseif (! empty($item['separator']))
-                <li class="oc-command-separator" role="separator"></li>
+                <li class="oc-command-separator" role="presentation" aria-hidden="true"></li>
             @else
                 <li class="oc-command-item" id="{{ $item['_id'] }}" role="option" @if (! empty($item['selected'])) aria-selected="true" @endif @if (! empty($item['disabled'])) aria-disabled="true" @endif>{{ $item['label'] ?? '' }}@if (! empty($item['shortcut'])) <span class="oc-command-shortcut">{{ $item['shortcut'] }}</span>@endif</li>
             @endif
