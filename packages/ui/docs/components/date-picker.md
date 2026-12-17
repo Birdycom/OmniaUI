@@ -44,7 +44,7 @@ HTML:
 <script>
 // Date picker demo: renders the month in the popover, steps months, picks a day (updates the trigger, closes the popover)
 // and handles the calendar keys. Fires "oc-datepicker-change" ({ value: "YYYY-MM-DD" }) on the trigger.
-(() => {
+((init) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init()))(() => {
   const pad = (n) => String(n).padStart(2, "0");
   const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -55,6 +55,7 @@ HTML:
   };
   const long = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const month = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" });
+  const numeric = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
 
   for (const trigger of document.querySelectorAll(".oc-date-picker-trigger[popovertarget]")) {
     const pop = document.getElementById(trigger.getAttribute("popovertarget"));
@@ -97,7 +98,7 @@ HTML:
 
     const pick = (date) => {
       selected = active = date;
-      label.textContent = long.format(date);
+      label.textContent = (trigger.hasAttribute("data-numeric") ? numeric : long).format(date);
       trigger.removeAttribute("data-empty");
       render(false);
       pop.hidePopover();
@@ -129,7 +130,7 @@ HTML:
       render(true);
     });
   }
-})();
+});
 </script>
 ```
 
