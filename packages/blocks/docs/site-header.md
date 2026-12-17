@@ -1,6 +1,6 @@
 # Site header [Free + Pro](https://omniaui.eu/ui/pro)
 
-Source: https://omniaui.eu/ui/blocks/site-header (version 0.19.0)
+Source: https://omniaui.eu/ui/blocks/site-header (version 0.19.1)
 
 Sticky header that turns into frosted glass once you scroll (scroll-driven animation) with a gradient call-to-action, in several styles: centred with actions, a mega menu with photos, dark, floating and glass. On small screens the menu opens as a native popover - no JavaScript. Install with `npx omniaui add site-header --kind block`. [All blocks](./blocks.md).
 
@@ -1026,7 +1026,7 @@ class SiteHeaderFloating extends Component
 HTML:
 
 ```html
-            <div class="oc-block-stage min-block-size-80">
+            <div class="oc-block-stage min-block-size-20">
 <img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy">
 <header class="oc-site-header oc-site-header--glass oc-site-header--container">
   <div class="oc-container oc-site-header__inner">
@@ -1051,7 +1051,7 @@ import { BlockSiteHeader, ButtonLink } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <div className="oc-block-stage min-block-size-80">
+    <div className="oc-block-stage min-block-size-20">
       <img className="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy" />
       <BlockSiteHeader
         container
@@ -1085,7 +1085,7 @@ const links = [
 </script>
 
 <template>
-  <div class="oc-block-stage min-block-size-80">
+  <div class="oc-block-stage min-block-size-20">
     <img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy">
     <OcBlockSiteHeader container variant="glass" :items="links">
       <template #brand><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9670;</span>Company 1</template>
@@ -1098,7 +1098,7 @@ const links = [
 Blade:
 
 ```blade
-<div class="oc-block-stage min-block-size-80">
+<div class="oc-block-stage min-block-size-20">
     <img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy">
     <x-oc::block.site-header class="oc-site-header--container" variant="glass" nav-id="site-nav-glass">
         <x-slot:brand><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9670;</span>Company 1</x-slot:brand>
@@ -1147,7 +1147,7 @@ class SiteHeaderGlassOverAPhoto extends Component
 
 {{-- resources/views/livewire/site-header-glass-over-a-photo.blade.php --}}
 <div>
-    <div class="oc-block-stage min-block-size-80">
+    <div class="oc-block-stage min-block-size-20">
         <img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy">
         <x-oc::block.site-header class="oc-site-header--container" variant="glass" nav-id="site-nav-glass">
             <x-slot:brand><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9670;</span>Company 1</x-slot:brand>

@@ -1,6 +1,6 @@
 # Sortable list
 
-Source: https://omniaui.eu/ui/components/sortable-list (version 0.19.0)
+Source: https://omniaui.eu/ui/components/sortable-list (version 0.19.1)
 
 A list whose items you put in order: drag the grip with a finger, pen or mouse (pointer events, so it works on a tablet), or pick an item up with Space and move it with the arrow keys. A drop line shows where it lands, every move is announced, and the list reports the new order. [All components](../components.md).
 

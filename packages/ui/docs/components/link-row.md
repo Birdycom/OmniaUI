@@ -1,6 +1,6 @@
 # Link row
 
-Source: https://omniaui.eu/ui/components/link-row (version 0.19.0)
+Source: https://omniaui.eu/ui/components/link-row (version 0.19.1)
 
 A row of links under a feature or product card: the docs, a store page, the source. Links to another site get an arrow by themselves, links to GitHub the GitHub mark, links on your own site no icon. Plain CSS. For one "Read more" link see the [link arrow](./link-arrow.md). [All components](../components.md).
 
@@ -13,7 +13,7 @@ Under a product card. The icons come from the href: no extra markup. The links i
 HTML:
 
 ```html
-<article class="oc-card w-full max-inline-size-120">
+<article class="oc-card w-full max-inline-size-30">
   <div class="oc-card-header">
     <h3 class="oc-card-title">App 1</h3>
     <p class="oc-card-description">Plan shifts and leave for a team of any size.</p>
@@ -37,7 +37,7 @@ const links = [{ href: "#", label: "Documentation" }, { href: "https://store.exa
 
 export function Example() {
   return (
-    <Card className="w-full max-inline-size-120">
+    <Card className="w-full max-inline-size-30">
       <CardHeader>
         <CardTitle>App 1</CardTitle>
         <CardDescription>Plan shifts and leave for a team of any size.</CardDescription>
@@ -60,7 +60,7 @@ const links = [{ href: '#', label: 'Documentation' }, { href: 'https://store.exa
 </script>
 
 <template>
-  <OcCard class="w-full max-inline-size-120" title="App 1" description="Plan shifts and leave for a team of any size.">
+  <OcCard class="w-full max-inline-size-30" title="App 1" description="Plan shifts and leave for a team of any size.">
     <OcLinkRow :links="links" />
   </OcCard>
 </template>
@@ -69,7 +69,7 @@ const links = [{ href: '#', label: 'Documentation' }, { href: 'https://store.exa
 Blade:
 
 ```blade
-<x-oc::card class="w-full max-inline-size-120" title="App 1" description="Plan shifts and leave for a team of any size.">
+<x-oc::card class="w-full max-inline-size-30" title="App 1" description="Plan shifts and leave for a team of any size.">
     <x-oc::link-row :links="[['href' => '#', 'label' => 'Documentation'], ['href' => 'https://store.example/app-1', 'label' => 'Store page'], ['href' => 'https://github.com/company1/app-1', 'label' => 'Source']]" />
 </x-oc::card>
 ```
@@ -93,7 +93,7 @@ class AppCardLinks extends Component
 
 {{-- resources/views/livewire/app-card-links.blade.php --}}
 <div>
-    <x-oc::card class="w-full max-inline-size-120" title="App 1" description="Plan shifts and leave for a team of any size.">
+    <x-oc::card class="w-full max-inline-size-30" title="App 1" description="Plan shifts and leave for a team of any size.">
         <x-oc::link-row :links="[['href' => '#', 'label' => 'Documentation'], ['href' => 'https://store.example/app-1', 'label' => 'Store page'], ['href' => 'https://github.com/company1/app-1', 'label' => 'Source']]" />
     </x-oc::card>
 </div>

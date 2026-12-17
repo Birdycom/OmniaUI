@@ -275,6 +275,75 @@ class UserTable extends Component
 &lt;/div&gt;</oc-code>
           </oc-demo>
 
+          <h3 class="oc-section-content__title mt-2" id="footer-row">Footer row <span class="oc-badge-version">v0.19.1</span></h3>
+          <p class="oc-section-content__desc">A <code>&lt;tfoot&gt;</code> row for totals. It reads as the end of the table and follows the column alignment: a cell with <code>data-numeric</code> lines up with the figures above it. In the Vue table pass <code>footer</code> (one value per column key); the other layers write the <code>tfoot</code> themselves.</p>
+          <oc-demo title="Footer row">
+            <div class="oc-table-wrap">
+              <table class="oc-table">
+                <thead>
+                  <tr><th>Item</th><th data-numeric>Quantity</th><th data-numeric>Amount</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Item 1</td><td data-numeric>2</td><td data-numeric>€ 40,00</td></tr>
+                  <tr><td>Item 2</td><td data-numeric>5</td><td data-numeric>€ 125,50</td></tr>
+                  <tr><td>Item 3</td><td data-numeric>1</td><td data-numeric>€ 9,95</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><th scope="row">Total</th><td data-numeric>8</td><td data-numeric>€ 175,45</td></tr>
+                </tfoot>
+              </table>
+            </div>
+<oc-code lang="tsx">&lt;Table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th data-numeric&gt;Quantity&lt;/th&gt;&lt;th data-numeric&gt;Amount&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Item 1&lt;/td&gt;&lt;td data-numeric&gt;2&lt;/td&gt;&lt;td data-numeric&gt;€ 40,00&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Item 2&lt;/td&gt;&lt;td data-numeric&gt;5&lt;/td&gt;&lt;td data-numeric&gt;€ 125,50&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Item 3&lt;/td&gt;&lt;td data-numeric&gt;1&lt;/td&gt;&lt;td data-numeric&gt;€ 9,95&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;Total&lt;/th&gt;&lt;td data-numeric&gt;8&lt;/td&gt;&lt;td data-numeric&gt;€ 175,45&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/Table&gt;</oc-code>
+<oc-code lang="vue">&lt;!-- footer: one value per column key; numeric columns line up on the right --&gt;
+&lt;OcTable :columns="[
+  { key: 'item', label: 'Item' },
+  { key: 'qty', label: 'Quantity', numeric: true },
+  { key: 'amount', label: 'Amount', numeric: true },
+]" :rows="[
+  { id: 1, item: 'Item 1', qty: 2, amount: '€ 40,00' },
+  { id: 2, item: 'Item 2', qty: 5, amount: '€ 125,50' },
+  { id: 3, item: 'Item 3', qty: 1, amount: '€ 9,95' },
+]" :footer="{ item: 'Total', qty: 8, amount: '€ 175,45' }" /&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th data-numeric&gt;Quantity&lt;/th&gt;&lt;th data-numeric&gt;Amount&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Item 1&lt;/td&gt;&lt;td data-numeric&gt;2&lt;/td&gt;&lt;td data-numeric&gt;€ 40,00&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Item 2&lt;/td&gt;&lt;td data-numeric&gt;5&lt;/td&gt;&lt;td data-numeric&gt;€ 125,50&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Item 3&lt;/td&gt;&lt;td data-numeric&gt;1&lt;/td&gt;&lt;td data-numeric&gt;€ 9,95&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;&lt;th scope="row"&gt;Total&lt;/th&gt;&lt;td data-numeric&gt;8&lt;/td&gt;&lt;td data-numeric&gt;€ 175,45&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/x-oc::table&gt;</oc-code>
+<oc-code lang="livewire">&lt;x-oc::table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th data-numeric&gt;Quantity&lt;/th&gt;&lt;th data-numeric&gt;Amount&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        @foreach ($lines as $line)
+            &lt;tr wire:key="line-{{ $line['id'] }}"&gt;&lt;td&gt;{{ $line['item'] }}&lt;/td&gt;&lt;td data-numeric&gt;{{ $line['qty'] }}&lt;/td&gt;&lt;td data-numeric&gt;{{ $line['amount'] }}&lt;/td&gt;&lt;/tr&gt;
+        @endforeach
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;&lt;th scope="row"&gt;Total&lt;/th&gt;&lt;td data-numeric&gt;{{ $totalQty }}&lt;/td&gt;&lt;td data-numeric&gt;{{ $totalAmount }}&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/x-oc::table&gt;</oc-code>
+          </oc-demo>
+
           <h3 class="oc-section-content__title mt-2" id="auto-hide">Columns by their content, fewer on a narrow screen <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc"><code>.oc-table--auto</code> sizes the columns by what is in them: the actions stay narrow and the name gets the room (the default <code>fixed</code> layout shares the width equally). <code>data-hide-below="md"</code> on a <code>th</code> and its <code>td</code>s hides that column when the table area is narrower than 32rem (<code>sm</code> 24rem, <code>lg</code> 48rem); such a table gets narrower instead of scrolling; it measures the table, not the window, so it also works in a side panel. <code>.oc-table-action-label</code> next to an action icon shows the text on a wide table and only the icon on a narrow one (or always with <code>.oc-table-actions--compact</code>); the title stays as tooltip. Use the tablet and phone buttons above the demo.</p>
           <oc-demo title="Table - auto widths and hidden columns">

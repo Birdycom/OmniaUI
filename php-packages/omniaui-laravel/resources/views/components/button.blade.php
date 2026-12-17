@@ -5,8 +5,10 @@
      icon-start / icon-end (webicon names before / after the label), as (tag: a with href, span, label, summary …;
      disabled/loading then become aria-disabled), module (0.17.0: data-module, blue|green|purple|gold|cyan|pink|red|orange|teal|slate
      or your own name), float (0.17.0: small icons rise behind the label, .oc-btn--float: 'hearts' or a webicon name such as
-     'mdi:star'), inherit (0.17.1: outline/ghost on a dark or coloured band follows the text colour around it). Slot: label. --}}
+     'mdi:star'), inherit (0.17.1: outline/ghost on a dark or coloured band follows the text colour around it).
+      0.19.1: href via Href::safe (empty or unsafe = no href attribute). Slot: label. --}}
 @props(['variant' => 'primary', 'size' => null, 'tone' => null, 'icon' => false, 'href' => null, 'type' => 'button', 'inline' => false, 'inherit' => false, 'loading' => false, 'iconStart' => null, 'iconEnd' => null, 'as' => null, 'module' => null, 'float' => null])
+@php $href = \Omniacss\Laravel\Href::safe($href); @endphp
 @php
     $classes = [
         'oc-btn',

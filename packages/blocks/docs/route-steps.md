@@ -1,6 +1,6 @@
 # Route steps
 
-Source: https://omniaui.eu/ui/blocks/route-steps (version 0.19.0)
+Source: https://omniaui.eu/ui/blocks/route-steps (version 0.19.1)
 
 The ordered list of the steps of a route, a tour or a course in an editor: stops, stations, lessons or tasks. The order numbers are a CSS counter, so they follow the order after every move by themselves. Steps that do not count (intro, photo task, finish) show an icon instead of a number. Install with `npx omniaui add route-steps`. [All blocks](./blocks.md).
 
@@ -440,7 +440,7 @@ A step with problems gets a red status (`statusTone: "destructive"`) and the mes
 HTML:
 
 ```html
-<section class="oc-block-route-steps oc-block-route-steps--locked max-inline-size-120" aria-labelledby="oc-rsteps-live-title">
+<section class="oc-block-route-steps oc-block-route-steps--locked max-inline-size-30" aria-labelledby="oc-rsteps-live-title">
   <div class="oc-block-route-steps-head">
     <h2 class="oc-block-route-steps-title" id="oc-rsteps-live-title">Steps of Route 1</h2>
     <span class="oc-block-route-steps-count">3 steps</span>
@@ -486,7 +486,7 @@ import { Badge, BlockRouteSteps } from "@birdycom/omniaui-react";
   locked={round.live}
   lockedLabel="Order locked during the live round"
   search={false}
-  className="max-inline-size-120"
+  className="max-inline-size-30"
   steps={[
     { id: "l1", name: "Old gate", meta: ["Question", "20 points"], badges: [<Badge key="counts" variant="outline">Counts</Badge>, <Badge key="team" variant="outline">Team</Badge>],
       status: "2 problems", statusTone: "destructive", statusTooltip: "No location set. The photo is missing." },
@@ -516,7 +516,7 @@ const steps: RouteStep[] = [
 
 <template>
   <OcBlockRouteSteps title="Steps of Route 1" count="3 steps" :locked="live" locked-label="Order locked during the live round"
-    :search="false" :actions="false" :steps="steps" class="max-inline-size-120" />
+    :search="false" :actions="false" :steps="steps" class="max-inline-size-30" />
 </template>
 ```
 
@@ -524,7 +524,7 @@ Blade:
 
 ```blade
 <x-oc::block.route-steps title="Steps of Route 1" count="3 steps" locked locked-label="Order locked during the live round"
-    :search="false" :actions="false" title-id="oc-rsteps-live-title" class="max-inline-size-120"
+    :search="false" :actions="false" title-id="oc-rsteps-live-title" class="max-inline-size-30"
     :steps="[
         ['id' => 'l1', 'name' => 'Old gate', 'meta' => ['Question', '20 points'], 'badges' => ['Counts', 'Team'],
             'status' => '2 problems', 'statusTone' => 'destructive', 'statusTooltip' => 'No location set. The photo is missing.'],
@@ -576,7 +576,7 @@ class RouteStepsProblemsAndLocked extends Component
 {{-- resources/views/livewire/route-steps-problems-and-locked.blade.php --}}
 <div>
     <x-oc::block.route-steps title="Steps of Route 1" :count="count($steps).' steps'" :locked="$live" locked-label="Order locked during the live round"
-        :search="false" :actions="false" :selected="$current" title-id="oc-rsteps-live-title" class="max-inline-size-120" :steps="$this->rows()" />
+        :search="false" :actions="false" :selected="$current" title-id="oc-rsteps-live-title" class="max-inline-size-30" :steps="$this->rows()" />
 </div>
 ```
 

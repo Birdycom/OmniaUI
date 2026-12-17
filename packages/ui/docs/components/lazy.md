@@ -1,6 +1,6 @@
 # Lazy loading
 
-Source: https://omniaui.eu/ui/components/lazy (version 0.19.0)
+Source: https://omniaui.eu/ui/components/lazy (version 0.19.1)
 
 Long pages stay fast when the browser only fetches what you will see. `.oc-lazy` keeps the place of an image (no jump in the layout), shows a shimmer or a tiny blurred preview, and fades the photo in once it is loaded (`loading="lazy"` does the waiting, `lazy.js` only marks it loaded). `.oc-lazy-section` lets the browser skip laying out and drawing a section until it comes near the screen. [All components](../components.md).
 

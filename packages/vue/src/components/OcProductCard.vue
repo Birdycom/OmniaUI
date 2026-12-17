@@ -5,7 +5,8 @@
  * Props: name, href (a link; else an article), tagline, summary (or the default slot), more, badge ("New"), accent,
  * headingLevel, fly (.oc-reveal--fly, started with fly.js), flyX (own --oc-fly-x). Slot: top (row above the name).
  */
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { safeHref } from '../href'
 import { initFly } from '../../../ui/src/fly.js'
 
 const props = withDefaults(
@@ -23,6 +24,8 @@ const props = withDefaults(
   }>(),
   { headingLevel: 3 },
 )
+// 0.19.1: href goes through safeHref (no javascript: link)
+const safe = computed(() => safeHref(props.href))
 const el = ref<HTMLElement | null>(null)
 let stop: (() => void) | undefined
 
@@ -37,9 +40,9 @@ onBeforeUnmount(() => stop?.())
 
 <template>
   <component
-    :is="href !== undefined ? 'a' : 'article'"
+    :is="safe !== undefined ? 'a' : 'article'"
     ref="el"
-    :href="href"
+    :href="safe"
     :class="['oc-product-card', fly && 'oc-reveal--fly', accent && `oc-accent--${accent}`]"
     :style="flyX ? { '--oc-fly-x': flyX } : undefined"
   >

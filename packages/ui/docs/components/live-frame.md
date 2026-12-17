@@ -1,6 +1,6 @@
 # Live frame
 
-Source: https://omniaui.eu/ui/components/live-frame (version 0.19.0)
+Source: https://omniaui.eu/ui/components/live-frame (version 0.19.1)
 
 Show a real page in a small box: the page is laid out at a virtual size such as 1280x720 and scaled down to the width of the frame, so it looks like a screenshot that is still alive. Pure CSS, no script and no resize listener. On its own or in the [browser frame](./browser-frame.md). [All components](../components.md).
 
@@ -86,10 +86,10 @@ HTML:
 
 ```html
 <div class="flex flex-wrap gap-1 w-full">
-  <div class="oc-live-frame oc-live-frame--static rounded-lg oc-live-frame--grow-1.6 min-inline-size-40" style="--oc-live-w: 1680; --oc-live-h: 1050">
+  <div class="oc-live-frame oc-live-frame--static rounded-lg oc-live-frame--grow-1.6 min-inline-size-10" style="--oc-live-w: 1680; --oc-live-h: 1050">
     <iframe src="/samples/company-1.html" title="Company 1, wide screen" loading="lazy" scrolling="no" tabindex="-1"></iframe>
   </div>
-  <div class="oc-live-frame oc-live-frame--static rounded-lg oc-live-frame--grow-0.75 min-inline-size-40" style="--oc-live-w: 768; --oc-live-h: 1024">
+  <div class="oc-live-frame oc-live-frame--static rounded-lg oc-live-frame--grow-0.75 min-inline-size-10" style="--oc-live-w: 768; --oc-live-h: 1024">
     <iframe src="/samples/company-1.html" title="Company 1, tablet" loading="lazy" scrolling="no" tabindex="-1"></iframe>
   </div>
 </div>
@@ -99,8 +99,8 @@ React:
 
 ```tsx
 <div className="flex flex-wrap gap-1 w-full">
-  <LiveFrame static width={1680} height={1050} className="rounded-lg flex-1.6 min-inline-size-40" src="/samples/company-1.html" title="Company 1, wide screen" />
-  <LiveFrame static width={768} height={1024} className="rounded-lg flex-0.75 min-inline-size-40" src="/samples/company-1.html" title="Company 1, tablet" />
+  <LiveFrame static width={1680} height={1050} className="rounded-lg flex-1.6 min-inline-size-10" src="/samples/company-1.html" title="Company 1, wide screen" />
+  <LiveFrame static width={768} height={1024} className="rounded-lg flex-0.75 min-inline-size-10" src="/samples/company-1.html" title="Company 1, tablet" />
 </div>
 ```
 
@@ -108,8 +108,8 @@ Vue:
 
 ```vue
 <div class="flex flex-wrap gap-1 w-full">
-  <OcLiveFrame static :width="1680" :height="1050" class="rounded-lg flex-1.6 min-inline-size-40" src="/samples/company-1.html" title="Company 1, wide screen" />
-  <OcLiveFrame static :width="768" :height="1024" class="rounded-lg flex-0.75 min-inline-size-40" src="/samples/company-1.html" title="Company 1, tablet" />
+  <OcLiveFrame static :width="1680" :height="1050" class="rounded-lg flex-1.6 min-inline-size-10" src="/samples/company-1.html" title="Company 1, wide screen" />
+  <OcLiveFrame static :width="768" :height="1024" class="rounded-lg flex-0.75 min-inline-size-10" src="/samples/company-1.html" title="Company 1, tablet" />
 </div>
 ```
 
@@ -117,8 +117,8 @@ Blade:
 
 ```blade
 <div class="flex flex-wrap gap-1 w-full">
-    <x-oc::live-frame static :width="1680" :height="1050" class="rounded-lg flex-1.6 min-inline-size-40" src="/samples/company-1.html" title="Company 1, wide screen" />
-    <x-oc::live-frame static :width="768" :height="1024" class="rounded-lg flex-0.75 min-inline-size-40" src="/samples/company-1.html" title="Company 1, tablet" />
+    <x-oc::live-frame static :width="1680" :height="1050" class="rounded-lg flex-1.6 min-inline-size-10" src="/samples/company-1.html" title="Company 1, wide screen" />
+    <x-oc::live-frame static :width="768" :height="1024" class="rounded-lg flex-0.75 min-inline-size-10" src="/samples/company-1.html" title="Company 1, tablet" />
 </div>
 ```
 
@@ -151,7 +151,7 @@ class ScreenSizes extends Component
 {{-- resources/views/livewire/screen-sizes.blade.php --}}
 <div class="flex flex-wrap gap-1 w-full">
     @foreach ($sizes as $size)
-        <x-oc::live-frame static :width="$size['width']" :height="$size['height']" :class="'rounded-lg min-inline-size-40 '.$size['grow']" :src="$page" :title="$size['title']" />
+        <x-oc::live-frame static :width="$size['width']" :height="$size['height']" :class="'rounded-lg min-inline-size-10 '.$size['grow']" :src="$page" :title="$size['title']" />
     @endforeach
 </div>
 ```
@@ -248,7 +248,7 @@ class DevicePreview extends Component
 HTML:
 
 ```html
-<figure class="m-0 grid gap-1 w-full m-inline-auto max-inline-size-160">
+<figure class="m-0 grid gap-1 w-full m-inline-auto max-inline-size-40">
   <div class="oc-live-frame oc-live-frame--laptop" style="--oc-live-w: 1440; --oc-live-h: 900">
     <iframe src="/samples/company-1.html" title="Company 1 on a laptop" loading="lazy" scrolling="no" tabindex="-1" inert aria-hidden="true"></iframe>
   </div>
@@ -294,7 +294,7 @@ class LaptopPreview extends Component
 }
 
 {{-- resources/views/livewire/laptop-preview.blade.php --}}
-<figure class="m-0 grid gap-1 w-full m-inline-auto max-inline-size-160">
+<figure class="m-0 grid gap-1 w-full m-inline-auto max-inline-size-40">
     <x-oc::live-frame device="laptop" inert :src="$page" title="Company 1 on a laptop" />
     <figcaption class="text-center">Laptop, 1440 x 900</figcaption>
 </figure>

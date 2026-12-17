@@ -1,6 +1,6 @@
 # Contact grid
 
-Source: https://omniaui.eu/ui/blocks/contact-grid (version 0.19.0)
+Source: https://omniaui.eu/ui/blocks/contact-grid (version 0.19.1)
 
 Contact information as a grid of cards: e-mail, phone, office address and opening hours. The icon stands in front of the title, on the same line, in the accent color of the card (no tile). Install with `npx omniaui add contact-grid`. [All blocks](./blocks.md).
 

@@ -44,7 +44,8 @@ withDefaults(
     <div class="oc-container oc-split">
       <div>
         <p v-if="eyebrow" class="oc-eyebrow">{{ eyebrow }}</p>
-        <component :is="headingLevel === 2 ? 'h2' : 'h1'" class="oc-display">
+        <!-- 0.19.1: no empty heading without a title -->
+        <component :is="headingLevel === 2 ? 'h2' : 'h1'" v-if="title || highlight || titleEnd || $slots.title" class="oc-display">
           <slot name="title">{{ title }} <span v-if="highlight" class="oc-text-gradient">{{ highlight }}</span>{{ titleEnd }}</slot>
         </component>
         <p v-if="lead || $slots.lead" class="oc-lead"><slot name="lead">{{ lead }}</slot></p>

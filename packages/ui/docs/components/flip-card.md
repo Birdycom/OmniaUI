@@ -1,6 +1,6 @@
 # Flip card
 
-Source: https://omniaui.eu/ui/components/flip-card (version 0.19.0)
+Source: https://omniaui.eu/ui/components/flip-card (version 0.19.1)
 
 A card with a front and a back that turns over in 3D: flash cards, "reveal the answer", product details. It flips on a **checkbox** (click or Space), on **hover and focus**, or with the `.is-flipped` class. With reduced motion the faces simply cross-fade. No JavaScript. [All components](../components.md).
 
@@ -13,7 +13,7 @@ Click the card (or Tab to it and press Space).
 HTML:
 
 ```html
-<div class="oc-flip-card max-inline-size-72">
+<div class="oc-flip-card max-inline-size-18">
   <input type="checkbox" class="oc-flip-card__toggle" id="oc-flip-demo">
   <div class="oc-flip-card__inner">
     <div class="oc-flip-card__face oc-flip-card__face--front">
@@ -41,7 +41,7 @@ export function Example() {
       frontLabel="Show answer"
       backLabel="Back to question"
       front={<>
-        <p className="oc-flip-card__text max-inline-size-72">Translate</p>
+        <p className="oc-flip-card__text max-inline-size-18">Translate</p>
         <h3 className="oc-flip-card__title">la mariposa</h3>
       </>}
       back={<>
@@ -64,7 +64,7 @@ const flipped = ref(false);
 </script>
 
 <template>
-  <OcFlipCard v-model:flipped="flipped" front-label="Show answer" back-label="Back to question" class="max-inline-size-72">
+  <OcFlipCard v-model:flipped="flipped" front-label="Show answer" back-label="Back to question" class="max-inline-size-18">
     <template #front>
       <p class="oc-flip-card__text">Translate</p>
       <h3 class="oc-flip-card__title">la mariposa</h3>
@@ -80,7 +80,7 @@ const flipped = ref(false);
 Blade:
 
 ```blade
-<x-oc::flip-card id="oc-flip-demo" front-label="Show answer" back-label="Back to question" class="max-inline-size-72">
+<x-oc::flip-card id="oc-flip-demo" front-label="Show answer" back-label="Back to question" class="max-inline-size-18">
     <x-slot:front>
         <p class="oc-flip-card__text">Translate</p>
         <h3 class="oc-flip-card__title">la mariposa</h3>
@@ -111,7 +111,7 @@ class FlipCardCheckboxToggle extends Component
 
 {{-- resources/views/livewire/flip-card-checkbox-toggle.blade.php --}}
 <div>
-    <x-oc::flip-card id="oc-flip-demo" front-label="Show answer" back-label="Back to question" class="max-inline-size-72">
+    <x-oc::flip-card id="oc-flip-demo" front-label="Show answer" back-label="Back to question" class="max-inline-size-18">
         <x-slot:front>
             <p class="oc-flip-card__text">Translate</p>
             <h3 class="oc-flip-card__title">la mariposa</h3>

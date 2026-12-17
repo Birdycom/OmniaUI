@@ -1,6 +1,6 @@
 # Panel
 
-Source: https://omniaui.eu/ui/components/panel (version 0.19.0)
+Source: https://omniaui.eu/ui/components/panel (version 0.19.1)
 
 A panel frames one important part of a page: a contact form, a call to action, a feature with a list. It has the card background, the strong border and a large radius, and keeps room above it when a link jumps to it (`#form`). `--glow` adds a soft radial light in a corner. [All components](../components.md).
 
@@ -17,7 +17,7 @@ A framed block with a soft light in one corner, for the one form or message that
 HTML:
 
 ```html
-<div class="oc-panel oc-panel--glow inline-size-cap-136">
+<div class="oc-panel oc-panel--glow inline-size-cap-34">
   <h2 class="mh-0 font-1.35 mb-0.5 mt-0">Send us a message</h2>
   <p class="oc-text-muted m-0">We usually answer within one working day.</p>
 </div>
@@ -30,7 +30,7 @@ import { Panel } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <Panel glow="start" className="inline-size-cap-136">
+    <Panel glow="start" className="inline-size-cap-34">
       <h2 className="mh-0 font-1.35 mb-0.5 mt-0">Send us a message</h2>
       <p className="oc-text-muted m-0">We usually answer within one working day.</p>
     </Panel>
@@ -46,7 +46,7 @@ import { OcPanel } from '@birdycom/omniaui-vue'
 </script>
 
 <template>
-  <OcPanel glow="start" class="inline-size-cap-136">
+  <OcPanel glow="start" class="inline-size-cap-34">
     <h2 class="mh-0 font-1.35 mb-0.5 mt-0">Send us a message</h2>
     <p class="oc-text-muted m-0">We usually answer within one working day.</p>
   </OcPanel>
@@ -56,7 +56,7 @@ import { OcPanel } from '@birdycom/omniaui-vue'
 Blade:
 
 ```blade
-<x-oc::panel glow="start" class="inline-size-cap-136">
+<x-oc::panel glow="start" class="inline-size-cap-34">
   <h2 class="mh-0 font-1.35 mb-0.5 mt-0">Send us a message</h2>
   <p class="oc-text-muted m-0">We usually answer within one working day.</p>
 </x-oc::panel>
@@ -81,7 +81,7 @@ class PanelPanelWithAGlow extends Component
 
 {{-- resources/views/livewire/panel-panel-with-a-glow.blade.php --}}
 <div>
-    <x-oc::panel glow="start" class="inline-size-cap-136">
+    <x-oc::panel glow="start" class="inline-size-cap-34">
       <h2 class="mh-0 font-1.35 mb-0.5 mt-0">Send us a message</h2>
       <p class="oc-text-muted m-0">We usually answer within one working day.</p>
     </x-oc::panel>

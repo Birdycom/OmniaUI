@@ -434,10 +434,12 @@ export const SidebarMenuButton = forwardRef<HTMLAnchorElement, SidebarMenuButton
     "aria-current": current ? ("page" as const) : undefined,
     "aria-disabled": disabled ? true : undefined,
   };
-  if (href === undefined) {
+  // 0.19.1: no href="#"
+  const safe = safeHref(href);
+  if (safe === undefined) {
     return <button type="button" {...props} {...(rest as object)}>{content}</button>;
   }
-  return <a ref={ref} href={safeHref(href) ?? "#"} {...props} {...rest}>{content}</a>;
+  return <a ref={ref} href={safe} {...props} {...rest}>{content}</a>;
 });
 
 export interface SidebarCollapsibleProps extends Omit<HTMLAttributes<HTMLDetailsElement>, "title" | "onToggle"> {

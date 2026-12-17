@@ -1,6 +1,6 @@
 # Rich text
 
-Source: https://omniaui.eu/ui/components/rich-text (version 0.19.0)
+Source: https://omniaui.eu/ui/components/rich-text (version 0.19.1)
 
 A small editor for mail texts, templates and signatures: bold, italic, underline, bulleted and numbered lists, links, images, clear formatting, undo and redo. Text pasted from Outlook or Word keeps its tables, colours and fonts; everything that comes in is sanitized. Template tokens such as `{customer}` stay plain text. [All components](../components.md).
 
@@ -24,7 +24,7 @@ HTML:
 
 <form method="post" action="/templates/1">
   <!-- the script draws the toolbar when the markup has none; the full markup is the snippet rich-text.html -->
-  <div class="inline-size-full max-inline-size-160">
+  <div class="inline-size-full max-inline-size-40">
     <div class="oc-rich-text" id="rt-mail" data-oc-rich-text="" data-placeholder="Write your message">
       <div class="oc-rich-text__toolbar" role="toolbar" aria-label="Formatting" aria-controls="rt-mail-content">
         <div class="oc-toggle-group oc-toggle-group--spaced" role="group">
@@ -104,7 +104,7 @@ export function MailText() {
   );
 
   return (
-    <div className="inline-size-full max-inline-size-160">
+    <div className="inline-size-full max-inline-size-40">
       <form method="post" action="/templates/1">
         <RichText
           engine={Squire}
@@ -137,7 +137,7 @@ const body = ref(
 </script>
 
 <template>
-  <div class="inline-size-full max-inline-size-160">
+  <div class="inline-size-full max-inline-size-40">
     <form method="post" action="/templates/1">
       <OcRichText
         v-model="body"
@@ -216,7 +216,7 @@ HTML:
 <script type="module" src="/js/oc-purify.js"></script>
 <script type="module" src="/js/oc-rich-text.js"></script>
 
-<div class="inline-size-full max-inline-size-160">
+<div class="inline-size-full max-inline-size-40">
 <div class="oc-rich-text oc-rich-text--paper oc-rich-text--min-h-7" id="rt-signature" data-oc-rich-text data-name="signature" data-oc-upload-url="/signature-images">
   <div class="oc-rich-text__toolbar" role="toolbar" aria-label="Formatting" aria-controls="rt-signature-content">
     <div class="oc-toggle-group oc-toggle-group--spaced" role="group"><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="bold" aria-pressed="false" aria-label="Bold" data-tooltip="Bold (Ctrl+B)"><iconify-icon icon="mdi:format-bold" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="italic" aria-pressed="false" aria-label="Italic" data-tooltip="Italic (Ctrl+I)"><iconify-icon icon="mdi:format-italic" aria-hidden="true"></iconify-icon></button><button type="button" class="oc-toggle oc-toggle--sm oc-toggle--icon oc-tooltip oc-tooltip--bottom" data-oc-rt="underline" aria-pressed="false" aria-label="Underline" data-tooltip="Underline (Ctrl+U)"><iconify-icon icon="mdi:format-underline" aria-hidden="true"></iconify-icon></button></div>

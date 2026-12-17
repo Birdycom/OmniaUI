@@ -5,7 +5,10 @@
  * Classes: .oc-item(--outline/--muted/--sm/--interactive), -media(--icon/--image), -content, -title, -description,
  * -actions, -header, -footer
  */
-withDefaults(
+import { computed } from 'vue'
+import { safeHref } from '../href'
+
+const props = withDefaults(
   defineProps<{
     variant?: 'default' | 'outline' | 'muted'
     size?: 'sm' | 'md'
@@ -18,12 +21,14 @@ withDefaults(
   }>(),
   { variant: 'default', size: 'md' },
 )
+// 0.19.1: href goes through safeHref (no javascript: link)
+const safe = computed(() => safeHref(props.href))
 </script>
 
 <template>
   <component
-    :is="href ? 'a' : 'div'"
-    :href="href"
+    :is="safe ? 'a' : 'div'"
+    :href="safe"
     :class="['oc-item', variant !== 'default' && `oc-item--${variant}`, size === 'sm' && 'oc-item--sm', interactive && 'oc-item--interactive']"
   >
     <div v-if="$slots.header" class="oc-item-header"><slot name="header" /></div>

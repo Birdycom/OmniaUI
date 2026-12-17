@@ -1,6 +1,6 @@
 # Message thread
 
-Source: https://omniaui.eu/ui/components/message-thread (version 0.19.0)
+Source: https://omniaui.eu/ui/components/message-thread (version 0.19.1)
 
 One conversation in a frame: a header with the subject, the people, a status badge and an actions menu; a scroll area on a subtle wallpaper that opens at the newest message; the [chat composer](./chat-composer.md) pinned at the bottom; and a "Sending" overlay. The scroll position, the menu and the layout need no JavaScript. Install with `npx omniaui add message-thread`. [All components](../components.md).
 
@@ -15,7 +15,7 @@ A whole conversation: header with an actions menu, scrolling messages and a repl
 HTML:
 
 ```html
-<section class="oc-message-thread inline-size-full max-inline-size-160" aria-labelledby="oc-thread-demo-title">
+<section class="oc-message-thread inline-size-full max-inline-size-40" aria-labelledby="oc-thread-demo-title">
   <header class="oc-message-thread__header">
     <div class="oc-message-thread__heading">
       <h3 class="oc-message-thread__title" id="oc-thread-demo-title">Kitchen worktop: which finish?</h3>
@@ -162,7 +162,7 @@ export function Example() {
   return (
     <MessageThread
       id="oc-thread-demo"
-      className="inline-size-full max-inline-size-160"
+      className="inline-size-full max-inline-size-40"
       title="Kitchen worktop: which finish?"
       project="Project 1"
       meta="Customer 1 → Customer 6 · 14 Oct 2026"
@@ -219,7 +219,7 @@ async function sendMessage(text: string) {
 <template>
   <OcMessageThread
     id="oc-thread-demo"
-    class="inline-size-full max-inline-size-160"
+    class="inline-size-full max-inline-size-40"
     title="Kitchen worktop: which finish?"
     project="Project 1"
     meta="Customer 1 → Customer 6 · 14 Oct 2026"
@@ -252,7 +252,7 @@ Blade:
         ['sender' => 'Customer 1', 'avatar' => 'C1', 'time' => '10:02', 'datetime' => '2026-10-24T10:02', 'text' => 'Client signed. Can you confirm the edge profile before 16:00?'],
     ];
 @endphp
-<x-oc::message-thread id="oc-thread-demo" class="inline-size-full max-inline-size-160"
+<x-oc::message-thread id="oc-thread-demo" class="inline-size-full max-inline-size-40"
     title="Kitchen worktop: which finish?"
     project="Project 1"
     meta="Customer 1 → Customer 6 · 14 Oct 2026"
@@ -310,7 +310,7 @@ class MessageThread extends Component
 
 {{-- resources/views/livewire/message-thread.blade.php --}}
 <div>
-    <x-oc::message-thread id="oc-thread-demo" class="inline-size-full max-inline-size-160"
+    <x-oc::message-thread id="oc-thread-demo" class="inline-size-full max-inline-size-40"
         title="Kitchen worktop: which finish?"
         project="Project 1"
         meta="Customer 1 → Customer 6 · 14 Oct 2026"

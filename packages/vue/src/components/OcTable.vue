@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * Data table: sortable header (v-model:sort), row selection (v-model:selected), row actions, empty state,
- * density modifiers. Slots: `cell-<key>` (scoped: { row, value }), `actions` (scoped: { row }), `empty`.
+ * density modifiers. Slots: `cell-<key>` (scoped: { row, value }), `actions` (scoped: { row }), `empty`,
+ * `footer-<key>` (0.19.1: one per column key, with the `footer` prop for a totals row).
  * Free slot (0.17.0): without `columns` the default slot is the inside of the table (your own thead / tbody / rows,
  * e.g. OcSortableRow), with the same wrapper and modifiers.
  * Classes: .oc-table-wrap > .oc-table(--striped/--compact/--borderless/--sticky), .oc-table-sort,
@@ -38,6 +39,8 @@ const props = withDefaults(
     selectAllLabel?: string
     /** 'auto': columns sized by their content. */
     layout?: 'fixed' | 'auto'
+    /** Footer row (totals): one value per column key, rendered in a <tfoot> that follows the column alignment (numeric columns right). Slots footer-<key> override a cell. */
+    footer?: Record<string, any>
   }>(),
   { columns: () => [], rows: () => [], rowKey: 'id', actionsLabel: 'Actions', selectAllLabel: 'Select all' },
 )
@@ -120,6 +123,15 @@ function rowLabel(row: Record<string, any>) {
           <td :colspan="colspan"><slot name="empty" :row="{}" /></td>
         </tr>
       </tbody>
+      <tfoot v-if="footer">
+        <tr>
+          <td v-if="selectable"></td>
+          <td v-for="col in columns" :key="col.key" :data-numeric="col.numeric ? '' : undefined" :data-hide-below="col.hideBelow">
+            <slot :name="`footer-${col.key}`" :value="footer[col.key]">{{ footer[col.key] }}</slot>
+          </td>
+          <td v-if="hasActions"></td>
+        </tr>
+      </tfoot>
       </template>
     </table>
   </div>

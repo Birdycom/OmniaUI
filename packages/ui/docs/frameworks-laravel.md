@@ -1,6 +1,6 @@
 # Laravel
 
-Source: https://omniaui.eu/ui/frameworks-laravel (version 0.19.0)
+Source: https://omniaui.eu/ui/frameworks-laravel (version 0.19.1)
 
 `birdycom/omniaui-laravel` turns every component and block into an anonymous Blade component under the prefix `oc`: `<x-oc::button variant="primary">`, `<x-oc::block.app-shell>`. The markup and classes are exactly the ones in the HTML snippets; the CSS packages own all styling and dark mode (`light-dark()`), so there are no colors in PHP. Props map to modifiers, slots become `$slot` and named slots, and `$attributes` is merged onto the root element. [React](./frameworks-react.md) and [Vue](./frameworks-vue.md) have their own wrappers.
 

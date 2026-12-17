@@ -1,6 +1,6 @@
 # Icons
 
-Source: https://omniaui.eu/ui/webicons (version 0.19.0)
+Source: https://omniaui.eu/ui/webicons (version 0.19.1)
 
 The OmniaCSS webicons are six **Iconify** sets: **MDI** (the main set), **MDI Light**, **Material Symbols**, **SVG Spinners**, **Flags** and **VSCode Icons**, about 25,000 icons. Each `<iconify-icon>` draws one icon as SVG: no icon font and no full set in the bundle (the starter kits bundle only the icons they use). Search them below, browse the [catalog](https://omniaui.eu/ui/icons/catalog) by category, and see [Settings](https://omniaui.eu/ui/icons/settings) for sizes and colors.
 
@@ -32,10 +32,10 @@ One icon to show the pattern. Browse more in the [catalog](https://omniaui.eu/ui
 HTML:
 
 ```html
-<iconify-icon icon="mdi:home" class="size-8" height="unset" aria-hidden="true"></iconify-icon>
+<iconify-icon icon="mdi:home" class="size-2" height="unset" aria-hidden="true"></iconify-icon>
 <code>icon="mdi:home"</code>
 +
-<code>class="size-8" height="unset"</code>
+<code>class="size-2" height="unset"</code>
 ```
 
 ### Plain HTML and the framework components

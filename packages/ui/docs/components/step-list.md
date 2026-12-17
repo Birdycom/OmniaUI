@@ -1,6 +1,6 @@
 # Step list
 
-Source: https://omniaui.eu/ui/components/step-list (version 0.19.0)
+Source: https://omniaui.eu/ui/components/step-list (version 0.19.1)
 
 A compact numbered list of steps for inside a card or a disclosure: how to remove a finding, the steps per service, what a scan does. One row per step, the number on the left, the text on the right. Inside a [severity card](./severity-card.md) the numbers take its color. For the large process section of a website, use the steps in [Showcase](./showcase.md) (`.oc-steps`). [All components](../components.md).
 
@@ -15,7 +15,7 @@ Plain HTML and CSS. The markup is also available as the snippet `packages/ui/sni
 HTML:
 
 ```html
-<div class="gap-1 grid inline-size-cap-120">
+<div class="gap-1 grid inline-size-cap-30">
   <ol class="oc-step-list">
     <li>Sign in to the account of Service 1.</li>
     <li>Open <strong>Settings</strong> and choose <strong>Privacy</strong>.</li>
@@ -44,7 +44,7 @@ import { SeverityCard, StepList } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <div className="gap-1 grid inline-size-cap-120">
+    <div className="gap-1 grid inline-size-cap-30">
       <StepList>
         <li>Sign in to the account of Service 1.</li>
         <li>Open <strong>Settings</strong> and choose <strong>Privacy</strong>.</li>
@@ -69,7 +69,7 @@ import { OcSeverityCard, OcStepList } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <div class="gap-1 grid inline-size-cap-120">
+  <div class="gap-1 grid inline-size-cap-30">
     <OcStepList>
       <li>Sign in to the account of Service 1.</li>
       <li>Open <strong>Settings</strong> and choose <strong>Privacy</strong>.</li>
@@ -85,7 +85,7 @@ import { OcSeverityCard, OcStepList } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<div class="gap-1 grid inline-size-cap-120">
+<div class="gap-1 grid inline-size-cap-30">
     <x-oc::step-list>
         <li>Sign in to the account of Service 1.</li>
         <li>Open <strong>Settings</strong> and choose <strong>Privacy</strong>.</li>
@@ -115,7 +115,7 @@ class StepList extends Component
 }
 
 {{-- resources/views/livewire/step-list.blade.php --}}
-<div class="gap-1 grid inline-size-cap-120">
+<div class="gap-1 grid inline-size-cap-30">
     <x-oc::step-list>
         <li>Sign in to the account of Service 1.</li>
         <li>Open <strong>Settings</strong> and choose <strong>Privacy</strong>.</li>

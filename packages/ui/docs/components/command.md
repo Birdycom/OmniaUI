@@ -1,6 +1,6 @@
 # Command
 
-Source: https://omniaui.eu/ui/components/command (version 0.19.0)
+Source: https://omniaui.eu/ui/components/command (version 0.19.1)
 
 Styling for a search field plus grouped, selectable results. Put it in a `dialog.oc-modal` for a palette. Filtering and `aria-selected` are driven by the wrapper component (set `hidden` on non-matching items). [All components](../components.md).
 
@@ -15,13 +15,13 @@ The look of a command palette: a search field and grouped results, with the sele
 HTML:
 
 ```html
-<div class="oc-command inline-size-cap-88">
+<div class="oc-command inline-size-cap-22">
   <input class="oc-command-input" type="search" role="combobox" aria-expanded="true" aria-controls="oc-command-1-list" aria-autocomplete="list" aria-activedescendant="oc-command-1-1" placeholder="Type a command or search..." aria-label="Search commands">
   <ul class="oc-command-list" role="listbox" id="oc-command-1-list">
     <li class="oc-command-group-label" role="presentation">Suggestions</li>
     <li class="oc-command-item" id="oc-command-1-1" role="option" aria-selected="true">New invoice <span class="oc-command-shortcut">Ctrl N</span></li>
     <li class="oc-command-item" id="oc-command-1-2" role="option">Open contacts</li>
-    <li class="oc-command-separator" role="separator"></li>
+    <li class="oc-command-separator" role="presentation" aria-hidden="true"></li>
     <li class="oc-command-group-label" role="presentation">Settings</li>
     <li class="oc-command-item" id="oc-command-1-3" role="option">Appearance</li>
     <li class="oc-command-item" id="oc-command-1-4" role="option" aria-disabled="true">Billing</li>
@@ -130,7 +130,7 @@ class Command extends Component
 HTML:
 
 ```html
-<div class="grid gap-0.7 inline-size-cap-88">
+<div class="grid gap-0.7 inline-size-cap-22">
   <div class="oc-command" id="oc-command-why">
     <input class="oc-command-input" type="search" role="combobox" aria-expanded="true" aria-controls="oc-command-why-list" aria-autocomplete="list" aria-activedescendant="oc-command-why-1" placeholder="Search customers..." aria-label="Search customers">
     <ul class="oc-command-list" role="listbox" id="oc-command-why-list">
@@ -203,7 +203,7 @@ const groups = [
 export function Example() {
   const [log, setLog] = useState("");
   return (
-    <div className="grid gap-0.7 inline-size-cap-88">
+    <div className="grid gap-0.7 inline-size-cap-22">
       <Command
         groups={groups}
         placeholder="Search customers..."
@@ -241,7 +241,7 @@ function onSelect(item: { label: string }, details: Details) {
 </script>
 
 <template>
-  <div class="grid gap-0.7 inline-size-cap-88">
+  <div class="grid gap-0.7 inline-size-cap-22">
     <OcCommand v-model:query="query" :items="items" placeholder="Search customers..." label="Search customers"
       @query-change="onQuery" @select="onSelect" />
     <p class="oc-text-muted m-0" role="status">{{ log }}</p>
@@ -258,13 +258,13 @@ Next to the `groups` / `items` data, the rows can be written as children: `<Comm
 HTML:
 
 ```html
-<div class="oc-command inline-size-cap-96">
+<div class="oc-command inline-size-cap-24">
   <input class="oc-command-input" type="search" role="combobox" aria-expanded="true" aria-controls="oc-command-2-list" aria-autocomplete="list" aria-activedescendant="oc-command-2-1" placeholder="Type a command or search..." aria-label="Search commands">
   <ul class="oc-command-list" role="listbox" id="oc-command-2-list">
     <li class="oc-command-group-label" role="presentation">Invoices</li>
     <li class="oc-command-item" id="oc-command-2-1" role="option" aria-selected="true"><span><strong>New</strong> invoice</span> <span class="oc-command-shortcut">Ctrl N</span></li>
     <li class="oc-command-item" id="oc-command-2-2" role="option">All invoices</li>
-    <li class="oc-command-separator" role="separator"></li>
+    <li class="oc-command-separator" role="presentation" aria-hidden="true"></li>
     <li class="oc-command-group-label" role="presentation">Customers</li>
     <li class="oc-command-item" id="oc-command-2-3" role="option">Customer 1</li>
     <li class="oc-command-item" id="oc-command-2-4" role="option">Customer 2</li>
@@ -406,7 +406,7 @@ HTML:
       <ul class="oc-command-list" role="listbox" id="oc-command-4-list">
         <li class="oc-command-group-label" role="presentation">Invoices</li>
         <li class="oc-command-item" id="oc-command-4-1" role="option" aria-selected="true">New invoice</li>
-        <li class="oc-command-separator" role="separator"></li>
+        <li class="oc-command-separator" role="presentation" aria-hidden="true"></li>
         <li class="oc-command-group-label" role="presentation">Customers</li>
         <li class="oc-command-item" id="oc-command-4-2" role="option">Customer 1</li>
         <li class="oc-command-item" id="oc-command-4-3" role="option">Customer 2</li>

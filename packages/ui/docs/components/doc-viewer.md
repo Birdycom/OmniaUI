@@ -1,6 +1,6 @@
 # Document viewer
 
-Source: https://omniaui.eu/ui/components/doc-viewer (version 0.19.0)
+Source: https://omniaui.eu/ui/components/doc-viewer (version 0.19.1)
 
 A PDF, video or image shown inline in a card with a label, and a full-screen view on a native `<dialog>`. The expand button (or the whole preview) opens it with invoker commands, so no JavaScript is needed. Install with `npx omniaui add doc-viewer`. [All components](../components.md).
 

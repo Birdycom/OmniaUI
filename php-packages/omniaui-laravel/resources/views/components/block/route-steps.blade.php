@@ -129,8 +129,13 @@
 </section>
 @once
     <script>
+      // 0.19.1: bound on DOMContentLoaded, so a second block further down the page works too.
       // Optional: filter, select, move (menu, drag, keyboard on the grip), duplicate and remove steps in every .oc-block-route-steps.
+      (() => {
+      const bind = () => {
       document.querySelectorAll(".oc-block-route-steps").forEach((root) => {
+        if (root.dataset.ocBound) return;
+        root.dataset.ocBound = "1";
         const list = root.querySelector(".oc-block-route-steps-list");
         const items = () => [...list.children];
         const label = (li) => li.querySelector(".oc-block-route-steps-name")?.textContent.trim() || "Step";
@@ -235,5 +240,8 @@
         });
         list.addEventListener("dragend", () => { clear(); dragged?.classList.remove("is-dragging"); if (dragged) dragged.draggable = false; dragged = null; });
       });
+      };
+      document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", bind) : bind();
+      })();
     </script>
 @endonce

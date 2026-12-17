@@ -1,6 +1,6 @@
 # Cookie consent
 
-Source: https://omniaui.eu/ui/components/cookie-consent (version 0.19.0)
+Source: https://omniaui.eu/ui/components/cookie-consent (version 0.19.1)
 
 A cookie banner with categories (necessary, statistics, marketing) on `popover="manual"`: it sits in the top layer, never blocks the page and slides in from the corner. "Customize" is a native `<details>` with the switch component. A small script remembers the choice and tells your page with an `oc-consent` event. Install with `npx omniaui add cookie-consent`. [All components](../components.md).
 

@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface LauncherCardProps extends Omit<AnchorHTMLAttributes<HTMLElement>, "title"> {
   /** Tinted icon tile content (inline SVG). */
@@ -40,7 +40,9 @@ export const LauncherCard = forwardRef<HTMLElement, LauncherCardProps>(function 
   if (disabled) {
     return <span ref={ref} {...common} aria-disabled="true">{content}</span>;
   }
-  if (href === undefined && onClick) {
+  // 0.19.1: href goes through safeHref (no javascript: link)
+  const safe = safeHref(href);
+  if (safe === undefined && onClick) {
     return (
       <button ref={ref as React.Ref<HTMLButtonElement>} type="button" {...common} onClick={onClick as never}>
         {content}
@@ -48,7 +50,7 @@ export const LauncherCard = forwardRef<HTMLElement, LauncherCardProps>(function 
     );
   }
   return (
-    <a ref={ref as React.Ref<HTMLAnchorElement>} href={href} {...common} onClick={onClick} {...rest}>
+    <a ref={ref as React.Ref<HTMLAnchorElement>} href={safe} {...common} onClick={onClick} {...rest}>
       {content}
     </a>
   );

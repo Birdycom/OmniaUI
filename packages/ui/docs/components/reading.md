@@ -1,6 +1,6 @@
 # Reading
 
-Source: https://omniaui.eu/ui/components/reading (version 0.19.0)
+Source: https://omniaui.eu/ui/components/reading (version 0.19.1)
 
 A small measured value (`57 °C`, `1.2 GHz`) in tabular numbers, as a pill next to another value. The level colors it: cool (muted), warm (warning) or hot (destructive). Your code picks the level, for example warm from 70 °C and hot from 85 °C. [All components](../components.md).
 
@@ -94,7 +94,7 @@ A reading next to the percentage in a meter row.
 HTML:
 
 ```html
-<div class="oc-meter-list inline-size-cap-104">
+<div class="oc-meter-list inline-size-cap-26">
   <div class="oc-meter-row" style="--oc-meter: 38%">
     <span class="oc-meter-row__label">CPU</span>
     <span class="oc-meter-row__value"><strong>38%</strong><span class="oc-reading">57 °C</span></span>
@@ -115,7 +115,7 @@ import { MeterList, MeterRow, Reading } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <MeterList className="inline-size-cap-104">
+    <MeterList className="inline-size-cap-26">
       {/* the value goes after the percentage, e.g. "38% · 57 °C" */}
       <MeterRow label="CPU" percent={38} value={<Reading>57 °C</Reading>} />
       <MeterRow label="GPU" percent={84} value={<Reading level="hot">86 °C</Reading>} />
@@ -132,7 +132,7 @@ import { OcMeterList, OcMeterRow, OcReading } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <OcMeterList class="inline-size-cap-104">
+  <OcMeterList class="inline-size-cap-26">
     <!-- the value slot goes after the percentage, e.g. "38% · 57 °C" -->
     <OcMeterRow label="CPU" :percent="38">
       <template #value><OcReading>57 °C</OcReading></template>
@@ -147,7 +147,7 @@ import { OcMeterList, OcMeterRow, OcReading } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<x-oc::meter-list class="inline-size-cap-104">
+<x-oc::meter-list class="inline-size-cap-26">
     {{-- the value slot goes after the percentage, e.g. "38% · 57 °C" --}}
     <x-oc::meter-row label="CPU" :percent="38">
         <x-slot:value><x-oc::reading>57 °C</x-oc::reading></x-slot:value>
@@ -182,7 +182,7 @@ class ReadingInAMeterRow extends Component
 }
 
 {{-- resources/views/livewire/reading-in-a-meter-row.blade.php --}}
-<x-oc::meter-list class="inline-size-cap-104">
+<x-oc::meter-list class="inline-size-cap-26">
     {{-- the value slot goes after the percentage, e.g. "38% · 57 °C" --}}
     @foreach ($chips as $chip)
         <x-oc::meter-row wire:key="chip-{{ $chip['label'] }}" :label="$chip['label']" :percent="$chip['percent']">

@@ -39,7 +39,7 @@
 <script>
 // Date picker demo: renders the month in the popover, steps months, picks a day (updates the trigger, closes the popover)
 // and handles the calendar keys. Fires "oc-datepicker-change" ({ value: "YYYY-MM-DD" }) on the trigger.
-(() => {
+((init) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init()))(() => {
   const pad = (n) => String(n).padStart(2, "0");
   const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -50,6 +50,7 @@
   };
   const long = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const month = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" });
+  const numeric = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
 
   for (const trigger of document.querySelectorAll(".oc-date-picker-trigger[popovertarget]")) {
     const pop = document.getElementById(trigger.getAttribute("popovertarget"));
@@ -92,7 +93,7 @@
 
     const pick = (date) => {
       selected = active = date;
-      label.textContent = long.format(date);
+      label.textContent = (trigger.hasAttribute("data-numeric") ? numeric : long).format(date);
       trigger.removeAttribute("data-empty");
       render(false);
       pop.hidePopover();
@@ -124,7 +125,7 @@
       render(true);
     });
   }
-})();
+});
 </script>
 <oc-code lang="tsx">import { useState } from "react";
 import { DatePicker, Input } from "@birdycom/omniaui-react";
@@ -182,6 +183,54 @@ class DeliveryDate extends Component
     &lt;/div&gt;
     &lt;x-oc::input type="date" wire:model.live="date" aria-label="Date (native)" /&gt;
 &lt;/div&gt;</oc-code>
+          </oc-demo>
+
+          <h3 id="numeric" class="oc-section-content__title mt-2">Day, month, year in every language <span class="oc-badge-version">v0.19.1</span></h3>
+          <p class="oc-section-content__desc">A native <code>type="date"</code> shows the date in the browser language: 12/31/2026 in an English browser. <code>numeric</code> always writes it day first (<code>nl</code> becomes 31/12/2026, <code>en</code> becomes 31/12/2026 too); a language with a region (<code>en-US</code>) stays as it is. The value that goes into the form stays <code>2026-12-31</code>.</p>
+          <oc-demo title="Date picker - numeric" hint="The trigger shows the picked day; the calendar opens as in the demo above.">
+<div class="gap-1 flex flex-wrap align-items-center">
+  <button class="oc-btn oc-btn--outline oc-date-picker-trigger" type="button" popovertarget="oc-dp-pop-numeric" aria-haspopup="dialog" data-numeric>
+    <span>31/12/2026</span> <svg data-icon="mdi:calendar-blank-outline" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.11 0 2-.89 2-2V5a2 2 0 0 0-2-2m0 16H5V9h14zm0-12H5V5h14z"/></svg>
+  </button>
+  <div class="oc-popover oc-popover--calendar" id="oc-dp-pop-numeric" popover="">
+    <div class="oc-calendar" role="group" aria-label="December 2026">
+      <div class="oc-calendar-header">
+        <button class="oc-calendar-nav" type="button" aria-label="Previous month"><svg data-icon="mdi:chevron-left" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M15.41 16.58L10.83 12l4.58-4.59L14 6l-6 6l6 6z"/></svg></button>
+        <h3 class="oc-calendar-title" aria-live="polite">December 2026</h3>
+        <button class="oc-calendar-nav" type="button" aria-label="Next month"><svg data-icon="mdi:chevron-right" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"/></svg></button>
+      </div>
+      <table class="oc-calendar-grid" role="grid" aria-label="December 2026">
+        <thead><tr><th class="oc-calendar-weekday" scope="col" abbr="Monday">Mo</th><th class="oc-calendar-weekday" scope="col" abbr="Tuesday">Tu</th><th class="oc-calendar-weekday" scope="col" abbr="Wednesday">We</th><th class="oc-calendar-weekday" scope="col" abbr="Thursday">Th</th><th class="oc-calendar-weekday" scope="col" abbr="Friday">Fr</th><th class="oc-calendar-weekday" scope="col" abbr="Saturday">Sa</th><th class="oc-calendar-weekday" scope="col" abbr="Sunday">Su</th></tr></thead>
+        <tbody><tr><td><button class="oc-calendar-day" type="button" data-date="2026-12-31" aria-selected="true">31</button></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<oc-code lang="html">&lt;button class="oc-btn oc-btn--outline oc-date-picker-trigger" type="button" popovertarget="oc-dp-pop" aria-haspopup="dialog" data-numeric&gt;
+  &lt;span&gt;31/12/2026&lt;/span&gt; &lt;svg data-icon="mdi:calendar-blank-outline" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"&gt;&lt;path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5a2 2 0 0 0-2-2m0 16H5V8h14z"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;!-- the popover with the calendar is the same as in the demo above --&gt;</oc-code>
+<oc-code lang="tsx">import { useState } from "react";
+import { DatePicker } from "@birdycom/omniaui-react";
+
+export function Example() {
+  const [date, setDate] = useState("2026-12-31");
+  return &lt;DatePicker numeric locale="nl" value={date} onChange={setDate} name="date" /&gt;;
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from 'vue'
+import { OcDatePicker } from '@birdycom/omniaui-vue'
+
+const date = ref('2026-12-31')
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcDatePicker v-model="date" numeric locale="nl" name="date" /&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::date-picker numeric locale="nl" name="date" value="2026-12-31" /&gt;
+&lt;script type="module" src="/js/oc-calendar.js"&gt;&lt;/script&gt;</oc-code>
+<oc-code lang="livewire">&lt;x-oc::date-picker numeric locale="nl" name="date" :value="$date" /&gt;
+{{-- the picked day arrives as 2026-12-31 in the form field "date" --}}</oc-code>
           </oc-demo>
         </div>
       </section><section class="oc-docs-section" id="reference">

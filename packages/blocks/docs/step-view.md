@@ -1,6 +1,6 @@
 # Step view
 
-Source: https://omniaui.eu/ui/blocks/step-view (version 0.19.0)
+Source: https://omniaui.eu/ui/blocks/step-view (version 0.19.1)
 
 One step of a route, a tour or a course as the visitor sees it: a picture, the title and place, the text, what to do here, the content blocks the writer added (tip, note, link, countdown) and a question. The blocks are free components (collapsible, alert, button, radio cards); the block puts them in one calm reading column. Install with `npx omniaui add step-view`. [All blocks](./blocks.md).
 
@@ -426,7 +426,7 @@ Once the answer is checked, `data-result="correct"` or `"wrong"` on an answer ca
 HTML:
 
 ```html
-<div class="inline-size-cap-112">
+<div class="inline-size-cap-28">
   <div class="oc-block-step-view-question" data-answered>
     <span class="oc-block-step-view-kicker">Question · 20 points</span>
     <p class="oc-block-step-view-ask" id="oc-stepview-done-ask">In which year was the town hall built?</p>

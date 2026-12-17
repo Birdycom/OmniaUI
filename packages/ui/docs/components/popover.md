@@ -1,6 +1,6 @@
 # Popover
 
-Source: https://omniaui.eu/ui/components/popover (version 0.19.0)
+Source: https://omniaui.eu/ui/components/popover (version 0.19.1)
 
 Free-form content in the top layer, tethered to its trigger. For lists of actions use the dropdown component. [All components](../components.md).
 
@@ -216,7 +216,7 @@ class CustomerFilters extends Component
 HTML:
 
 ```html
-<button class="oc-btn oc-btn--outline inline-size-64 oc-btn--between" type="button" popovertarget="oc-popover-match" aria-controls="oc-popover-match" aria-haspopup="dialog">Customer 1 <span aria-hidden="true">▾</span></button>
+<button class="oc-btn oc-btn--outline inline-size-16 oc-btn--between" type="button" popovertarget="oc-popover-match" aria-controls="oc-popover-match" aria-haspopup="dialog">Customer 1 <span aria-hidden="true">▾</span></button>
 <div class="oc-popover" id="oc-popover-match" role="dialog" data-side="bottom" data-align="start" data-match-width="" popover="">
   <h3 class="oc-popover-title">Customer 1</h3>
   <p class="oc-popover-text">info@company1.example</p>
@@ -232,7 +232,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@birdycom/omniaui-react
 export function Example() {
   return (
     <Popover>
-      <PopoverTrigger className="justify-between inline-size-64">Customer 1</PopoverTrigger>
+      <PopoverTrigger className="justify-between inline-size-16">Customer 1</PopoverTrigger>
       <PopoverContent matchTriggerWidth lazy title="Customer 1">
         <p className="oc-popover-text">info@company1.example</p>
         <p className="oc-popover-text">Company 1, 3 open invoices</p>
@@ -251,7 +251,7 @@ import { OcPopover, OcPopoverContent, OcPopoverTrigger } from '@birdycom/omniaui
 
 <template>
   <OcPopover id="oc-popover-match">
-    <OcPopoverTrigger class="justify-between inline-size-64">Customer 1</OcPopoverTrigger>
+    <OcPopoverTrigger class="justify-between inline-size-16">Customer 1</OcPopoverTrigger>
     <OcPopoverContent match-trigger-width lazy title="Customer 1">
       <p class="oc-popover-text">info@company1.example</p>
       <p class="oc-popover-text">Company 1, 3 open invoices</p>
@@ -264,7 +264,7 @@ Blade:
 
 ```blade
 <x-oc::popover id="oc-popover-match">
-    <x-oc::popover.trigger class="justify-between inline-size-64">Customer 1</x-oc::popover.trigger>
+    <x-oc::popover.trigger class="justify-between inline-size-16">Customer 1</x-oc::popover.trigger>
     <x-oc::popover.content match-trigger-width title="Customer 1">
         <p class="oc-popover-text">info@company1.example</p>
         <p class="oc-popover-text">Company 1, 3 open invoices</p>
@@ -294,7 +294,7 @@ class CustomerCard extends Component
 {{-- resources/views/livewire/customer-card.blade.php --}}
 <div>
     <x-oc::popover id="oc-popover-match" model="cardOpen">
-        <x-oc::popover.trigger class="justify-between inline-size-64">Customer 1</x-oc::popover.trigger>
+        <x-oc::popover.trigger class="justify-between inline-size-16">Customer 1</x-oc::popover.trigger>
         <x-oc::popover.content match-trigger-width title="Customer 1">
             @if ($cardOpen)
                 <p class="oc-popover-text">info@company1.example</p>

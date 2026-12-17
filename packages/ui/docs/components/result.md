@@ -1,6 +1,6 @@
 # Result
 
-Source: https://omniaui.eu/ui/components/result (version 0.19.0)
+Source: https://omniaui.eu/ui/components/result (version 0.19.1)
 
 After a form is sent, the result takes its place: an icon tile, a title, a short text and one or two buttons (_Send another message_). Give it `role="status"` and `tabindex="-1"` and move the focus to it, so a screen reader reads it. [All components](../components.md).
 
@@ -17,7 +17,7 @@ The page after a form was sent: an icon, a title, what happens next and a way ba
 HTML:
 
 ```html
-<div class="oc-panel inline-size-cap-136">
+<div class="oc-panel inline-size-cap-34">
   <div class="oc-result" role="status" tabindex="-1">
     <span class="oc-icon-tile oc-icon-tile--sm oc-accent--green" aria-hidden="true"><iconify-icon icon="mdi:check"></iconify-icon></span>
     <h2 class="oc-result__title">Thank you, your message was sent</h2>
@@ -32,7 +32,7 @@ HTML:
 React:
 
 ```tsx
-<Panel className="inline-size-cap-136">
+<Panel className="inline-size-cap-34">
   <Result
     icon="mdi:check"
     accent="green"
@@ -47,7 +47,7 @@ React:
 Vue:
 
 ```vue
-<OcPanel class="inline-size-cap-136">
+<OcPanel class="inline-size-cap-34">
   <OcResult icon="mdi:check" accent="green" title="Thank you, your message was sent">
     You will get a confirmation by e-mail.<br>Urgent? Call us on <a href="tel:+3230000000">+32 3 000 00 00</a>.
     <template #actions>
@@ -60,7 +60,7 @@ Vue:
 Blade:
 
 ```blade
-<x-oc::panel class="inline-size-cap-136">
+<x-oc::panel class="inline-size-cap-34">
     <x-oc::result icon="mdi:check" accent="green" title="Thank you, your message was sent">
         You will get a confirmation by e-mail.<br>Urgent? Call us on <a href="tel:+3230000000">+32 3 000 00 00</a>.
         <x-slot:actions>
@@ -96,7 +96,7 @@ class ContactSent extends Component
 
 {{-- resources/views/livewire/contact-sent.blade.php --}}
 <div>
-    <x-oc::panel class="inline-size-cap-136">
+    <x-oc::panel class="inline-size-cap-34">
         @if ($sent)
             <x-oc::result icon="mdi:check" accent="green" title="Thank you, your message was sent">
                 You will get a confirmation by e-mail.<br>Urgent? Call us on <a href="tel:+3230000000">+32 3 000 00 00</a>.
@@ -120,7 +120,7 @@ The same in the middle, for a page on its own.
 HTML:
 
 ```html
-<div class="oc-panel inline-size-cap-136">
+<div class="oc-panel inline-size-cap-34">
   <div class="oc-result oc-result--center" role="status" tabindex="-1">
     <span class="oc-icon-tile oc-icon-tile--sm oc-accent--orange" aria-hidden="true"><iconify-icon icon="mdi:clock-outline"></iconify-icon></span>
     <h2 class="oc-result__title">Your request is waiting for approval</h2>
@@ -136,7 +136,7 @@ HTML:
 React:
 
 ```tsx
-<Panel className="inline-size-cap-136">
+<Panel className="inline-size-cap-34">
   <Result
     center
     icon="mdi:clock-outline"
@@ -155,7 +155,7 @@ React:
 Vue:
 
 ```vue
-<OcPanel class="inline-size-cap-136">
+<OcPanel class="inline-size-cap-34">
   <OcResult center icon="mdi:clock-outline" accent="orange" title="Your request is waiting for approval">
     Customer 1 gets an e-mail as soon as it is approved.
     <template #actions>
@@ -169,7 +169,7 @@ Vue:
 Blade:
 
 ```blade
-<x-oc::panel class="inline-size-cap-136">
+<x-oc::panel class="inline-size-cap-34">
     <x-oc::result center icon="mdi:clock-outline" accent="orange" title="Your request is waiting for approval">
         Customer 1 gets an e-mail as soon as it is approved.
         <x-slot:actions>
@@ -203,7 +203,7 @@ class RequestPending extends Component
 
 {{-- resources/views/livewire/request-pending.blade.php --}}
 <div>
-    <x-oc::panel class="inline-size-cap-136">
+    <x-oc::panel class="inline-size-cap-34">
         <x-oc::result center icon="mdi:clock-outline" accent="orange" title="Your request is waiting for approval">
             {{ $customer }} gets an e-mail as soon as it is approved.
             <x-slot:actions>

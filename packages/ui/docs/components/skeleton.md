@@ -1,6 +1,6 @@
 # Skeleton
 
-Source: https://omniaui.eu/ui/components/skeleton (version 0.19.0)
+Source: https://omniaui.eu/ui/components/skeleton (version 0.19.1)
 
 Grey placeholder shapes with a soft shimmer, shown while the real content loads, so the page does not jump. Mark the loading area with `aria-busy="true"`. The shimmer stops for people who prefer reduced motion. [All components](../components.md).
 
@@ -13,7 +13,7 @@ Plain HTML and CSS. The markup is also available as the snippet `packages/ui/sni
 HTML:
 
 ```html
-<div aria-busy="true" aria-label="Loading" class="gap-0.8 flex inline-size-cap-112 align-items-flex-start">
+<div aria-busy="true" aria-label="Loading" class="gap-0.8 flex inline-size-cap-28 align-items-flex-start">
   <div class="oc-skeleton oc-skeleton--circle"></div>
   <div class="flex-1">
     <div class="oc-skeleton oc-skeleton--title"></div>
@@ -30,7 +30,7 @@ import { Skeleton } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <div aria-busy="true" aria-label="Loading" className="gap-0.8 flex inline-size-cap-112 align-items-flex-start">
+    <div aria-busy="true" aria-label="Loading" className="gap-0.8 flex inline-size-cap-28 align-items-flex-start">
       <Skeleton variant="circle" />
       <div className="flex-1">
         <Skeleton variant="title" />
@@ -50,7 +50,7 @@ import { OcSkeleton } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <div aria-busy="true" aria-label="Loading" class="gap-0.8 flex inline-size-cap-112 align-items-flex-start">
+  <div aria-busy="true" aria-label="Loading" class="gap-0.8 flex inline-size-cap-28 align-items-flex-start">
     <OcSkeleton variant="circle" />
     <div class="flex-1">
       <OcSkeleton variant="title" />
@@ -64,7 +64,7 @@ import { OcSkeleton } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<div aria-busy="true" aria-label="Loading" class="gap-0.8 flex inline-size-cap-112 align-items-flex-start">
+<div aria-busy="true" aria-label="Loading" class="gap-0.8 flex inline-size-cap-28 align-items-flex-start">
     <x-oc::skeleton shape="circle" />
     <div class="flex-1">
         <x-oc::skeleton shape="title" />
@@ -93,7 +93,7 @@ class Skeleton extends Component
 
 {{-- resources/views/livewire/skeleton.blade.php --}}
 <div>
-    <div aria-busy="true" aria-label="Loading" class="gap-0.8 flex inline-size-cap-112 align-items-flex-start">
+    <div aria-busy="true" aria-label="Loading" class="gap-0.8 flex inline-size-cap-28 align-items-flex-start">
         <x-oc::skeleton shape="circle" />
         <div class="flex-1">
             <x-oc::skeleton shape="title" />
@@ -113,7 +113,7 @@ class Skeleton extends Component
 HTML:
 
 ```html
-<div class="oc-card oc-card--p-1 inline-size-cap-72" aria-busy="true" aria-label="Loading">
+<div class="oc-card oc-card--p-1 inline-size-cap-18" aria-busy="true" aria-label="Loading">
   <div class="oc-skeleton oc-skeleton--rect"></div>
   <div class="oc-skeleton oc-skeleton--title mt-0.7"></div>
   <div class="oc-skeleton oc-skeleton--text"></div>
@@ -128,7 +128,7 @@ import { Card, CardContent, Skeleton } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <Card aria-busy="true" aria-label="Loading" className="inline-size-cap-72">
+    <Card aria-busy="true" aria-label="Loading" className="inline-size-cap-18">
       <CardContent>
         <Skeleton variant="rect" />
         <Skeleton variant="title" className="mt-0.7" />
@@ -148,7 +148,7 @@ import { OcCard, OcSkeleton } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <OcCard aria-busy="true" aria-label="Loading" class="inline-size-cap-72">
+  <OcCard aria-busy="true" aria-label="Loading" class="inline-size-cap-18">
     <OcSkeleton variant="rect" />
     <OcSkeleton variant="title" class="mt-0.7" />
     <OcSkeleton />
@@ -160,7 +160,7 @@ import { OcCard, OcSkeleton } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<x-oc::card aria-busy="true" aria-label="Loading" class="inline-size-cap-72">
+<x-oc::card aria-busy="true" aria-label="Loading" class="inline-size-cap-18">
     <x-oc::skeleton shape="rect" />
     <x-oc::skeleton shape="title" class="mt-0.7" />
     <x-oc::skeleton />
@@ -187,7 +187,7 @@ class SkeletonCard extends Component
 
 {{-- resources/views/livewire/skeleton-card.blade.php --}}
 <div>
-    <x-oc::card aria-busy="true" aria-label="Loading" class="inline-size-cap-72">
+    <x-oc::card aria-busy="true" aria-label="Loading" class="inline-size-cap-18">
         <x-oc::skeleton shape="rect" />
         <x-oc::skeleton shape="title" class="mt-0.7" />
         <x-oc::skeleton />

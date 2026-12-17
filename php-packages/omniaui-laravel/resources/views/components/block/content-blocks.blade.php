@@ -49,8 +49,13 @@
 </section>
 @once
     <script>
+      // 0.19.1: bound on DOMContentLoaded, so a second block further down the page works too.
       // Optional: move (buttons, drag, keyboard on the grip), remove and add blocks in every .oc-block-content-blocks.
+      (() => {
+      const bind = () => {
       document.querySelectorAll(".oc-block-content-blocks").forEach((root) => {
+        if (root.dataset.ocBound) return;
+        root.dataset.ocBound = "1";
         const list = root.querySelector("ol.oc-block-content-blocks-list");
         const items = () => [...list.children];
         const label = (li) => li.querySelector(".oc-block-content-blocks-type")?.textContent.trim() || "Block";
@@ -132,5 +137,8 @@
         });
         list.addEventListener("dragend", () => { clear(); dragged?.classList.remove("is-dragging"); if (dragged) dragged.draggable = false; dragged = null; });
       });
+      };
+      document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", bind) : bind();
+      })();
     </script>
 @endonce

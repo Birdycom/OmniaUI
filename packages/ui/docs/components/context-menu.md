@@ -1,6 +1,6 @@
 # Context menu
 
-Source: https://omniaui.eu/ui/components/context-menu (version 0.19.0)
+Source: https://omniaui.eu/ui/components/context-menu (version 0.19.1)
 
 A dropdown menu opened at the pointer on right-click (or long-press / the menu key). The look is the dropdown menu; opening it at the cursor needs a few lines of script, shown below and optional to reuse. [All components](../components.md).
 

@@ -1,6 +1,6 @@
 # Tree
 
-Source: https://omniaui.eu/ui/components/tree (version 0.19.0)
+Source: https://omniaui.eu/ui/components/tree (version 0.19.1)
 
 A nested list of folders and items. Folders are native `<details>`, so they open and close without JavaScript. Long names scroll sideways (or end in an ellipsis with `--ellipsis`), while the action column stays pinned to the end edge with `position: sticky`. [All components](../components.md).
 
@@ -17,7 +17,7 @@ The box is 18rem high (`--oc-tree-height`) and scrolls. `.oc-tree--ellipsis` (pr
 HTML:
 
 ```html
-<div class="oc-tree oc-tree--ellipsis max-inline-size-88 oc-tree--h-18" aria-label="Projects">
+<div class="oc-tree oc-tree--ellipsis max-inline-size-22 oc-tree--h-18" aria-label="Projects">
   <div class="oc-tree-row oc-tree-head"><span class="oc-tree-label oc-tooltip" data-tooltip="All projects">All projects</span><span class="oc-tree-actions"><button class="oc-btn oc-btn--ghost oc-btn--xs" type="button">New</button></span></div>
   <ul class="oc-tree-list">
     <li>
@@ -58,7 +58,7 @@ export function Example() {
   return (
     <Tree
       aria-label="Projects"
-      className="max-inline-size-88 oc-tree--h-18"
+      className="max-inline-size-22 oc-tree--h-18"
       head="All projects"
       ellipsis
       headActions={<Button type="button" variant="ghost" size="xs">New</Button>}
@@ -109,7 +109,7 @@ function onAction(action: OcTreeAction, item: OcTreeItem) {
 </script>
 
 <template>
-  <OcTree :items="items" head="All projects" ellipsis aria-label="Projects" class="max-inline-size-88 oc-tree--h-18" @action="onAction">
+  <OcTree :items="items" head="All projects" ellipsis aria-label="Projects" class="max-inline-size-22 oc-tree--h-18" @action="onAction">
     <template #head-actions><OcButton variant="ghost" size="xs">New</OcButton></template>
   </OcTree>
   <p class="oc-note" aria-live="polite">{{ status }}</p>
@@ -119,7 +119,7 @@ function onAction(action: OcTreeAction, item: OcTreeItem) {
 Blade:
 
 ```blade
-<x-oc::tree head="All projects" ellipsis aria-label="Projects" class="max-inline-size-88 oc-tree--h-18" :items="[
+<x-oc::tree head="All projects" ellipsis aria-label="Projects" class="max-inline-size-22 oc-tree--h-18" :items="[
     [
         'label' => 'Kitchen renovation - Main street 12', 'icon' => 'mdi:folder-outline', 'count' => 2, 'open' => true,
         'actions' => [['label' => 'Add to Kitchen renovation', 'text' => '+']],
@@ -189,7 +189,7 @@ class Tree extends Component
 
 {{-- resources/views/livewire/tree.blade.php --}}
 <div>
-    <x-oc::tree head="All projects" ellipsis aria-label="Projects" class="max-inline-size-88 oc-tree--h-18" :items="$this->items()">
+    <x-oc::tree head="All projects" ellipsis aria-label="Projects" class="max-inline-size-22 oc-tree--h-18" :items="$this->items()">
         <x-oc::button variant="ghost" size="xs" wire:click="newProject">New</x-oc::button>
     </x-oc::tree>
     <p class="oc-note" aria-live="polite">{{ $status }}</p>

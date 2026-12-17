@@ -1,6 +1,6 @@
 # Media thumb
 
-Source: https://omniaui.eu/ui/components/media-thumb (version 0.19.0)
+Source: https://omniaui.eu/ui/components/media-thumb (version 0.19.1)
 
 A 16:9 video preview tile: the picture, a duration badge in the corner and a thin watch-progress bar on the bottom edge. The bar is a native `<progress>`. It is the building block of [Media card](./media-card.md), [Media row](./media-row.md) and [Stack card](./stack-card.md). [All components](../components.md).
 
@@ -103,7 +103,7 @@ HTML:
 ```html
 <a class="oc-media-thumb inline-size-full" href="#states" aria-label="Live: city council"><div class="oc-media-art oc-media-art--5"></div><span class="oc-media-thumb__badge oc-media-thumb__badge--live">LIVE</span></a>
 <a class="oc-media-thumb is-watched inline-size-full" href="#states" aria-label="Watched: bread at home, 8 minutes"><div class="oc-media-art oc-media-art--6"></div><span class="oc-media-thumb__duration">8:15</span><progress class="oc-media-thumb__progress" value="100" max="100" aria-label="Watched">100%</progress></a>
-<a class="oc-media-thumb oc-media-thumb--square inline-size-36" href="#states" aria-label="Album cover"><div class="oc-media-art oc-media-art--2"></div><span class="oc-media-thumb__duration">42:10</span></a>
+<a class="oc-media-thumb oc-media-thumb--square inline-size-9" href="#states" aria-label="Album cover"><div class="oc-media-art oc-media-art--2"></div><span class="oc-media-thumb__duration">42:10</span></a>
 <a class="oc-media-thumb oc-media-thumb--portrait w-6.5" href="#states" aria-label="Short clip, 30 seconds"><div class="oc-media-art oc-media-art--4"></div><span class="oc-media-thumb__duration">0:30</span></a>
 ```
 
@@ -117,7 +117,7 @@ export function Example() {
     <>
       <MediaThumb href="#states" art={5} badge="LIVE" live aria-label="Live: city council" className="inline-size-full" />
       <MediaThumb href="#states" art={6} duration="8:15" progress={100} watched aria-label="Watched: bread at home, 8 minutes" className="inline-size-full" />
-      <MediaThumb href="#states" art={2} ratio="square" duration="42:10" aria-label="Album cover" className="inline-size-36" />
+      <MediaThumb href="#states" art={2} ratio="square" duration="42:10" aria-label="Album cover" className="inline-size-9" />
       <MediaThumb href="#states" art={4} ratio="portrait" duration="0:30" aria-label="Short clip, 30 seconds" className="w-6.5" />
     </>
   );
@@ -134,7 +134,7 @@ import { OcMediaThumb } from "@birdycom/omniaui-vue";
 <template>
   <OcMediaThumb href="#states" :art="5" badge="LIVE" live aria-label="Live: city council" class="inline-size-full" />
   <OcMediaThumb href="#states" :art="6" duration="8:15" :progress="100" watched aria-label="Watched: bread at home, 8 minutes" class="inline-size-full" />
-  <OcMediaThumb href="#states" :art="2" ratio="square" duration="42:10" aria-label="Album cover" class="inline-size-36" />
+  <OcMediaThumb href="#states" :art="2" ratio="square" duration="42:10" aria-label="Album cover" class="inline-size-9" />
   <OcMediaThumb href="#states" :art="4" ratio="portrait" duration="0:30" aria-label="Short clip, 30 seconds" class="w-6.5" />
 </template>
 ```
@@ -144,7 +144,7 @@ Blade:
 ```blade
 <x-oc::media-thumb href="#states" :art="5" badge="LIVE" live aria-label="Live: city council" class="inline-size-full" />
 <x-oc::media-thumb href="#states" :art="6" duration="8:15" :progress="100" watched aria-label="Watched: bread at home, 8 minutes" class="inline-size-full" />
-<x-oc::media-thumb href="#states" :art="2" ratio="square" duration="42:10" aria-label="Album cover" class="inline-size-36" />
+<x-oc::media-thumb href="#states" :art="2" ratio="square" duration="42:10" aria-label="Album cover" class="inline-size-9" />
 <x-oc::media-thumb href="#states" :art="4" ratio="portrait" duration="0:30" aria-label="Short clip, 30 seconds" class="w-6.5" />
 ```
 
@@ -169,7 +169,7 @@ class MediaThumbVariants extends Component
 <div>
     <x-oc::media-thumb href="#states" :art="5" badge="LIVE" live aria-label="Live: city council" class="inline-size-full" />
     <x-oc::media-thumb href="#states" :art="6" duration="8:15" :progress="100" watched aria-label="Watched: bread at home, 8 minutes" class="inline-size-full" />
-    <x-oc::media-thumb href="#states" :art="2" ratio="square" duration="42:10" aria-label="Album cover" class="inline-size-36" />
+    <x-oc::media-thumb href="#states" :art="2" ratio="square" duration="42:10" aria-label="Album cover" class="inline-size-9" />
     <x-oc::media-thumb href="#states" :art="4" ratio="portrait" duration="0:30" aria-label="Short clip, 30 seconds" class="w-6.5" />
 </div>
 ```

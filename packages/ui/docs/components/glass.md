@@ -1,6 +1,6 @@
 # Glass
 
-Source: https://omniaui.eu/ui/components/glass (version 0.19.0)
+Source: https://omniaui.eu/ui/components/glass (version 0.19.1)
 
 See-through surfaces in the "liquid glass" style: a see-through sheet with light inside its edge and a soft shadow, and lighter panels inside it. In Chrome and Edge the small script `oc-glass-lens.js` turns it into a real lens: the backdrop stays sharp and bends along the edge; other browsers show frosted glass. For a widget or a floating panel over a photo or a gradient, and for a desktop window (Electron, Tauri) with Windows acrylic or macOS vibrancy behind a transparent page. Cards inside a sheet turn into glass panels by themselves. With "reduce transparency" switched on, the surfaces turn solid. [All components](../components.md).
 
@@ -17,7 +17,7 @@ The lens over a landscape, then a usage widget over a photo: the sheet, a panel 
 HTML:
 
 ```html
-<div class="oc-glass-stage oc-glass-stage--landscape relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-104">
+<div class="oc-glass-stage oc-glass-stage--landscape relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-26">
   <div class="oc-glass p-1 grid gap-0.5 w-full max-inline-size-xs m-block-start-4" data-oc-glass-drag="">
     <div class="flex align-items-center justify-between gap-0.5"><strong>City 1</strong><span class="font-0.8">Today</span></div>
     <div class="flex align-items-center gap-0.5"><iconify-icon icon="mdi:weather-partly-cloudy" aria-hidden="true" class="oc-glass-icon--2"></iconify-icon><span class="font-semibold font-2.5 lineheight-none">21°</span></div>
@@ -41,7 +41,7 @@ const tabs = [
 
 export function Example() {
   return (
-    <div className="oc-glass-stage oc-glass-stage--landscape relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-104">
+    <div className="oc-glass-stage oc-glass-stage--landscape relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-26">
       <Glass draggable className="p-1 grid gap-0.5 w-full max-inline-size-xs m-block-start-4">
         <div className="flex align-items-center justify-between gap-0.5"><strong>City 1</strong><span className="font-0.8">Today</span></div>
         <div className="flex align-items-center gap-0.5">
@@ -71,7 +71,7 @@ const tabs = [
 </script>
 
 <template>
-  <div class="oc-glass-stage oc-glass-stage--landscape relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-104">
+  <div class="oc-glass-stage oc-glass-stage--landscape relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-26">
     <OcGlass draggable class="p-1 grid gap-0.5 w-full max-inline-size-xs m-block-start-4">
       <div class="flex align-items-center justify-between gap-0.5"><strong>City 1</strong><span class="font-0.8">Today</span></div>
       <div class="flex align-items-center gap-0.5">
@@ -94,7 +94,7 @@ Blade:
 ```blade
 {{-- Once in the layout (the lens and the drag): npx omniaui copy-js glass-lens, then --}}
 {{-- <script type="module" src="/js/oc-glass-lens.js"></script> --}}
-<div class="oc-glass-stage oc-glass-stage--landscape relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-104">
+<div class="oc-glass-stage oc-glass-stage--landscape relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-26">
     <x-oc::glass draggable class="p-1 grid gap-0.5 w-full max-inline-size-xs m-block-start-4">
         <div class="flex align-items-center justify-between gap-0.5"><strong>City 1</strong><span class="font-0.8">Today</span></div>
         <div class="flex align-items-center gap-0.5">
@@ -136,7 +136,7 @@ class WeatherCard extends Component
 
 {{-- resources/views/livewire/weather-card.blade.php --}}
 {{-- oc-glass-lens.js (loaded once in the layout) sizes the lens and moves the card; wire:ignore.self keeps their attributes when Livewire morphs --}}
-<div class="oc-glass-stage oc-glass-stage--landscape relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-104">
+<div class="oc-glass-stage oc-glass-stage--landscape relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-26">
     <x-oc::glass wire:ignore.self draggable class="p-1 grid gap-0.5 w-full max-inline-size-xs m-block-start-4">
         <div class="flex align-items-center justify-between gap-0.5"><strong>{{ $city }}</strong><span class="font-0.8">Today</span></div>
         <div class="flex align-items-center gap-0.5">
@@ -162,9 +162,9 @@ class WeatherCard extends Component
 HTML:
 
 ```html
-<div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-104">
+<div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-26">
   <img class="absolute inset-0 w-full h-full object-cover object-y-40" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools">
-  <div class="oc-glass oc-glass--frost p-1 grid gap-0.7 w-full max-inline-size-88" data-oc-glass-drag="">
+  <div class="oc-glass oc-glass--frost p-1 grid gap-0.7 w-full max-inline-size-22" data-oc-glass-drag="">
     <div class="flex align-items-center justify-between gap-0.5"><strong>Usage today</strong><span class="oc-badge oc-badge--outline">Pro plan</span></div>
     <div class="oc-glass-panel p-0.7 grid gap-0.5">
       <div class="flex justify-between font-0.8"><span>Session</span><span class="font-num-tabular">34%</span></div>
@@ -186,9 +186,9 @@ import { Badge, Card, Glass, GlassPanel, Progress, Status } from "@birdycom/omni
 
 export function Example() {
   return (
-    <div className="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-104">
+    <div className="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-26">
       <img className="absolute inset-0 w-full h-full object-cover object-y-40" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" />
-      <Glass draggable className="oc-glass--frost p-1 grid gap-0.7 w-full max-inline-size-88">
+      <Glass draggable className="oc-glass--frost p-1 grid gap-0.7 w-full max-inline-size-22">
         <div className="flex align-items-center justify-between gap-0.5"><strong>Usage today</strong><Badge variant="outline">Pro plan</Badge></div>
         <GlassPanel className="p-0.7 grid gap-0.5">
           <div className="flex justify-between font-0.8"><span>Session</span><span className="font-num-tabular">34%</span></div>
@@ -213,9 +213,9 @@ import { OcBadge, OcCard, OcGlass, OcGlassPanel, OcProgress, OcStatus } from '@b
 </script>
 
 <template>
-  <div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-104">
+  <div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-26">
     <img class="absolute inset-0 w-full h-full object-cover object-y-40" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" />
-    <OcGlass draggable class="oc-glass--frost p-1 grid gap-0.7 w-full max-inline-size-88">
+    <OcGlass draggable class="oc-glass--frost p-1 grid gap-0.7 w-full max-inline-size-22">
       <div class="flex align-items-center justify-between gap-0.5"><strong>Usage today</strong><OcBadge variant="outline">Pro plan</OcBadge></div>
       <OcGlassPanel class="p-0.7 grid gap-0.5">
         <div class="flex justify-between font-0.8"><span>Session</span><span class="font-num-tabular">34%</span></div>
@@ -235,9 +235,9 @@ Blade:
 
 ```blade
 {{-- /js/oc-glass-lens.js once in the layout (the lens and the drag) --}}
-<div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-104">
+<div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-26">
     <img class="absolute inset-0 w-full h-full object-cover object-y-40" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools">
-    <x-oc::glass draggable class="oc-glass--frost p-1 grid gap-0.7 w-full max-inline-size-88">
+    <x-oc::glass draggable class="oc-glass--frost p-1 grid gap-0.7 w-full max-inline-size-22">
         <div class="flex align-items-center justify-between gap-0.5"><strong>Usage today</strong><x-oc::badge variant="outline">Pro plan</x-oc::badge></div>
         <x-oc::glass-panel class="p-0.7 grid gap-0.5">
             <div class="flex justify-between font-0.8"><span>Session</span><span class="font-num-tabular">34%</span></div>
@@ -273,9 +273,9 @@ class UsageCard extends Component
 
 {{-- resources/views/livewire/usage-card.blade.php --}}
 {{-- /js/oc-glass-lens.js once in the layout; wire:ignore.self keeps the lens and the drag when Livewire morphs --}}
-<div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-104">
+<div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-26">
     <img class="absolute inset-0 w-full h-full object-cover object-y-40" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools">
-    <x-oc::glass wire:ignore.self draggable class="oc-glass--frost p-1 grid gap-0.7 w-full max-inline-size-88">
+    <x-oc::glass wire:ignore.self draggable class="oc-glass--frost p-1 grid gap-0.7 w-full max-inline-size-22">
         <div class="flex align-items-center justify-between gap-0.5"><strong>Usage today</strong><x-oc::badge variant="outline">Pro plan</x-oc::badge></div>
         <x-oc::glass-panel class="p-0.7 grid gap-0.5">
             <div class="flex justify-between font-0.8"><span>Session</span><span class="font-num-tabular">{{ $session }}%</span></div>
@@ -299,8 +299,8 @@ In a frameless Electron or Tauri window the OS draws the blur (acrylic, vibrancy
 HTML:
 
 ```html
-<div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-80 oc-demo-bg--dusk">
-  <div class="oc-glass oc-glass--flat oc-titlebar-window w-full max-inline-size-88 block-size-64">
+<div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-20 oc-demo-bg--dusk">
+  <div class="oc-glass oc-glass--flat oc-titlebar-window w-full max-inline-size-22 block-size-16">
     <header class="oc-titlebar">
       <div class="oc-titlebar__main"><span class="oc-titlebar__title">Widget</span><span class="oc-titlebar__subtitle">Overview</span></div>
       <div class="oc-titlebar__actions"><button type="button" class="oc-titlebar__btn oc-titlebar__btn--close" aria-label="Close"><svg data-icon="mdi:close" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z" /></svg></button></div>
@@ -323,9 +323,9 @@ import { Glass, GlassPanel, Titlebar, TitlebarBody, TitlebarButton, Webicon } fr
 export function Example({ onClose }: { onClose: () => void }) {
   return (
     <div
-      className="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-80 oc-demo-bg--dusk"
+      className="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-20 oc-demo-bg--dusk"
     >
-      <Glass flat className="oc-titlebar-window w-full max-inline-size-88 block-size-64">
+      <Glass flat className="oc-titlebar-window w-full max-inline-size-22 block-size-16">
         <Titlebar title="Widget" subtitle="Overview">
           <TitlebarButton label="Close" close onClick={onClose}><Webicon name="mdi:close" /></TitlebarButton>
         </Titlebar>
@@ -351,8 +351,8 @@ const emit = defineEmits<{ close: [] }>()
 </script>
 
 <template>
-  <div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-80 oc-demo-bg--dusk">
-    <OcGlass flat class="oc-titlebar-window w-full max-inline-size-88 block-size-64">
+  <div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-20 oc-demo-bg--dusk">
+    <OcGlass flat class="oc-titlebar-window w-full max-inline-size-22 block-size-16">
       <OcTitlebar title="Widget" subtitle="Overview">
         <OcTitlebarButton label="Close" close @click="emit('close')"><OcWebicon name="mdi:close" /></OcTitlebarButton>
       </OcTitlebar>
@@ -370,8 +370,8 @@ const emit = defineEmits<{ close: [] }>()
 Blade:
 
 ```blade
-<div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-80 oc-demo-bg--dusk">
-    <x-oc::glass flat class="oc-titlebar-window w-full max-inline-size-88 block-size-64">
+<div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-20 oc-demo-bg--dusk">
+    <x-oc::glass flat class="oc-titlebar-window w-full max-inline-size-22 block-size-16">
         <x-oc::titlebar title="Widget" subtitle="Overview">
             <x-oc::titlebar-button label="Close" close><x-oc::webicon name="mdi:close" /></x-oc::titlebar-button>
         </x-oc::titlebar>
@@ -403,8 +403,8 @@ class GlassWidget extends Component
 }
 
 {{-- resources/views/livewire/glass-widget.blade.php --}}
-<div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-80 oc-demo-bg--dusk">
-    <x-oc::glass flat class="oc-titlebar-window w-full max-inline-size-88 block-size-64">
+<div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-20 oc-demo-bg--dusk">
+    <x-oc::glass flat class="oc-titlebar-window w-full max-inline-size-22 block-size-16">
         <x-oc::titlebar title="Widget" subtitle="Overview">
             <x-oc::titlebar-button label="Close" close><x-oc::webicon name="mdi:close" /></x-oc::titlebar-button>
         </x-oc::titlebar>
@@ -427,10 +427,10 @@ class GlassWidget extends Component
 HTML:
 
 ```html
-<div class="oc-glass-stage relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-96">
+<div class="oc-glass-stage relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-24">
   <img class="absolute inset-0 h-full object-cover oc-demo-photo--w-58" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy">
   <nav class="oc-glass-bar oc-glass-bar--icons" aria-label="Tools"><label class="oc-glass-bar__item oc-tooltip" data-tooltip="Draw"><input type="radio" name="oc-glass-demo-tools" aria-label="Draw" checked><iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></iconify-icon></label><label class="oc-glass-bar__item oc-tooltip" data-tooltip="Text"><input type="radio" name="oc-glass-demo-tools" aria-label="Text"><iconify-icon icon="mdi:format-text" aria-hidden="true"></iconify-icon></label><label class="oc-glass-bar__item oc-tooltip" data-tooltip="Shapes"><input type="radio" name="oc-glass-demo-tools" aria-label="Shapes"><iconify-icon icon="mdi:shape-outline" aria-hidden="true"></iconify-icon></label><label class="oc-glass-bar__item oc-tooltip" data-tooltip="Images"><input type="radio" name="oc-glass-demo-tools" aria-label="Images"><iconify-icon icon="mdi:image-outline" aria-hidden="true"></iconify-icon></label><span class="oc-glass-bar__sep" aria-hidden="true"></span><label class="oc-glass-bar__item oc-tooltip" data-tooltip="Share"><input type="radio" name="oc-glass-demo-tools" aria-label="Share"><iconify-icon icon="mdi:share-variant-outline" aria-hidden="true"></iconify-icon></label></nav>
-  <div class="oc-glass oc-glass--liquid p-1 grid gap-0.5 oc-glass--radius-22 max-inline-size-72">
+  <div class="oc-glass oc-glass--liquid p-1 grid gap-0.5 oc-glass--radius-22 max-inline-size-18">
     <strong>Now playing</strong>
     <span class="font-0.8">Track 1 · Artist 1</span>
   </div>
@@ -467,11 +467,11 @@ export function Example() {
   const [section, setSection] = useState(0);
   const toolItems = tools.map((t, i) => ({ ...t, current: i === tool, onClick: () => setTool(i) }));
   return (
-    <div className="oc-glass-stage relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-96">
+    <div className="oc-glass-stage relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-24">
       <img className="absolute inset-0 h-full object-cover oc-demo-photo--w-58" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy" />
       {/* { sep: true } draws the divider before Share */}
       <GlassBar icons label="Tools" items={[...toolItems.slice(0, 4), { sep: true }, toolItems[4]]} />
-      <Glass liquid className="p-1 grid gap-0.5 oc-glass--radius-22 max-inline-size-72">
+      <Glass liquid className="p-1 grid gap-0.5 oc-glass--radius-22 max-inline-size-18">
         <strong>Now playing</strong>
         <span className="font-0.8">Track 1 · Artist 1</span>
       </Glass>
@@ -512,7 +512,7 @@ const items = computed(() => sections.map((s, i) => ({ ...s, current: i === sect
 </script>
 
 <template>
-  <div class="oc-glass-stage relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-96">
+  <div class="oc-glass-stage relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-24">
     <img class="absolute inset-0 h-full object-cover oc-demo-photo--w-58" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy" />
     <OcGlassBar icons label="Tools" :items="toolItems" @select="tool = $event">
       <template #icon-0><OcWebicon name="mdi:pencil-outline" bare /></template>
@@ -521,7 +521,7 @@ const items = computed(() => sections.map((s, i) => ({ ...s, current: i === sect
       <template #icon-3><OcWebicon name="mdi:image-outline" bare /></template>
       <template #icon-5><OcWebicon name="mdi:share-variant-outline" bare /></template>
     </OcGlassBar>
-    <OcGlass liquid class="p-1 grid gap-0.5 oc-glass--radius-22 max-inline-size-72">
+    <OcGlass liquid class="p-1 grid gap-0.5 oc-glass--radius-22 max-inline-size-18">
       <strong>Now playing</strong>
       <span class="font-0.8">Track 1 · Artist 1</span>
     </OcGlass>
@@ -541,7 +541,7 @@ const items = computed(() => sections.map((s, i) => ({ ...s, current: i === sect
 Blade:
 
 ```blade
-<div class="oc-glass-stage relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-96">
+<div class="oc-glass-stage relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-24">
     <img class="absolute inset-0 h-full object-cover oc-demo-photo--w-58" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy">
     {{-- ['sep' => true] draws the divider before Share --}}
     <x-oc::glass-bar icons label="Tools" :items="[
@@ -552,7 +552,7 @@ Blade:
         ['sep' => true],
         ['label' => 'Share', 'icon' => 'mdi:share-variant-outline', 'href' => '?tool=share'],
     ]" />
-    <x-oc::glass liquid class="p-1 grid gap-0.5 oc-glass--radius-22 max-inline-size-72">
+    <x-oc::glass liquid class="p-1 grid gap-0.5 oc-glass--radius-22 max-inline-size-18">
         <strong>Now playing</strong>
         <span class="font-0.8">Track 1 · Artist 1</span>
     </x-oc::glass>
@@ -621,11 +621,11 @@ class MediaBars extends Component
 }
 
 {{-- resources/views/livewire/media-bars.blade.php --}}
-<div class="oc-glass-stage relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-96">
+<div class="oc-glass-stage relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-24">
     <img class="absolute inset-0 h-full object-cover oc-demo-photo--w-58" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy">
     {{-- ['sep' => true] draws the divider before Share; the links set ?tool= --}}
     <x-oc::glass-bar icons label="Tools" :items="$this->toolItems()" />
-    <x-oc::glass liquid class="p-1 grid gap-0.5 oc-glass--radius-22 max-inline-size-72">
+    <x-oc::glass liquid class="p-1 grid gap-0.5 oc-glass--radius-22 max-inline-size-18">
         <strong>Now playing</strong>
         <span class="font-0.8">Track 1 · Artist 1</span>
     </x-oc::glass>

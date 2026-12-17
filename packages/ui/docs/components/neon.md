@@ -1,6 +1,6 @@
 # Neon border and button
 
-Source: https://omniaui.eu/ui/components/neon (version 0.19.0)
+Source: https://omniaui.eu/ui/components/neon (version 0.19.1)
 
 A border that slowly glows from one accent color to the other, for the one form or card that matters on a page, and a button with a neon gradient. The colors are `--oc-accent-from` and `--oc-accent-to` (the brand colors, or an `.oc-accent--*` preset). [All components](../components.md).
 
@@ -17,7 +17,7 @@ Watch the border: its glow moves slowly from one accent color to the other. Hove
 HTML:
 
 ```html
-<form class="oc-card oc-glow-border oc-card--p-1.25 gap-0.7 grid inline-size-cap-96" onsubmit="return false">
+<form class="oc-card oc-glow-border oc-card--p-1.25 gap-0.7 grid inline-size-cap-24" onsubmit="return false">
   <label class="oc-field"><span class="oc-field-label">Email address</span><input class="oc-input" type="email" placeholder="info@company1.example"></label>
   <button type="submit" class="oc-btn oc-btn--neon">START SCAN</button>
 </form>
@@ -38,7 +38,7 @@ export function Example() {
 
   return (
     <form
-      className="oc-card oc-glow-border oc-card--p-1.25 gap-0.7 grid inline-size-cap-96"
+      className="oc-card oc-glow-border oc-card--p-1.25 gap-0.7 grid inline-size-cap-24"
       onSubmit={(e) => { e.preventDefault(); startScan(email); }}
     >
       <label className="oc-field">
@@ -66,7 +66,7 @@ function startScan() {
 </script>
 
 <template>
-  <form class="oc-card oc-glow-border oc-card--p-1.25 gap-0.7 grid inline-size-cap-96" @submit.prevent="startScan">
+  <form class="oc-card oc-glow-border oc-card--p-1.25 gap-0.7 grid inline-size-cap-24" @submit.prevent="startScan">
     <label class="oc-field">
       <span class="oc-field-label">Email address</span>
       <OcInput v-model="email" type="email" placeholder="info@company1.example" />
@@ -79,7 +79,7 @@ function startScan() {
 Blade:
 
 ```blade
-<form class="oc-card oc-glow-border oc-card--p-1.25 gap-0.7 grid inline-size-cap-96" method="post" action="{{ route('newsletter.subscribe') }}">
+<form class="oc-card oc-glow-border oc-card--p-1.25 gap-0.7 grid inline-size-cap-24" method="post" action="{{ route('newsletter.subscribe') }}">
     @csrf
     <label class="oc-field">
         <span class="oc-field-label">Email address</span>
@@ -117,7 +117,7 @@ class NeonBorderAndButtonGlowingForm extends Component
 }
 
 {{-- resources/views/livewire/neon-border-and-button-glowing-form.blade.php --}}
-<form class="oc-card oc-glow-border oc-card--p-1.25 gap-0.7 grid inline-size-cap-96" wire:submit="startScan">
+<form class="oc-card oc-glow-border oc-card--p-1.25 gap-0.7 grid inline-size-cap-24" wire:submit="startScan">
     <label class="oc-field">
         <span class="oc-field-label">Email address</span>
         <x-oc::wire.input model="email" type="email" placeholder="info@company1.example" />

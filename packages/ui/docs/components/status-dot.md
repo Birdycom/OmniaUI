@@ -1,6 +1,6 @@
 # Status dot
 
-Source: https://omniaui.eu/ui/components/status-dot (version 0.19.0)
+Source: https://omniaui.eu/ui/components/status-dot (version 0.19.1)
 
 A small light that shows the live state of a job, an AI agent, a sync or a server: working (a ring pulses), waiting, done, error or idle. Always with the state in words next to it; the dot only adds the color. Plain CSS. For a version notice see the [version banner](./version-banner.md). [All components](../components.md).
 
@@ -13,7 +13,7 @@ Status rows: the text cuts off with … in a narrow card, the time stays on the 
 HTML:
 
 ```html
-<div class="grid gap-0.5 inline-size-cap-88">
+<div class="grid gap-0.5 inline-size-cap-22">
   <p class="oc-status"><span class="oc-status-dot oc-status-dot--working" aria-hidden="true"></span><span class="oc-status__text">Working · Reading src/styles/theme.css and three other files</span><span class="oc-status__meta">2:14</span></p>
   <p class="oc-status"><span class="oc-status-dot oc-status-dot--waiting" aria-hidden="true"></span><span class="oc-status__text">Waiting for your answer</span></p>
   <p class="oc-status"><span class="oc-status-dot oc-status-dot--done" aria-hidden="true"></span><span class="oc-status__text">Done · 3 files changed</span><span class="oc-status__meta">12 min</span></p>
@@ -29,7 +29,7 @@ import { Status } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <div className="grid gap-0.5 inline-size-cap-88">
+    <div className="grid gap-0.5 inline-size-cap-22">
       <Status tone="working" meta="2:14">Working · Reading src/styles/theme.css and three other files</Status>
       <Status tone="waiting">Waiting for your answer</Status>
       <Status tone="done" meta="12 min">Done · 3 files changed</Status>
@@ -48,7 +48,7 @@ import { OcStatus } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <div class="grid gap-0.5 inline-size-cap-88">
+  <div class="grid gap-0.5 inline-size-cap-22">
     <OcStatus tone="working" meta="2:14">Working · Reading src/styles/theme.css and three other files</OcStatus>
     <OcStatus tone="waiting">Waiting for your answer</OcStatus>
     <OcStatus tone="done" meta="12 min">Done · 3 files changed</OcStatus>
@@ -61,7 +61,7 @@ import { OcStatus } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<div class="grid gap-0.5 inline-size-cap-88">
+<div class="grid gap-0.5 inline-size-cap-22">
     <x-oc::status tone="working" meta="2:14">Working · Reading src/styles/theme.css and three other files</x-oc::status>
     <x-oc::status tone="waiting">Waiting for your answer</x-oc::status>
     <x-oc::status tone="done" meta="12 min">Done · 3 files changed</x-oc::status>
@@ -88,7 +88,7 @@ class StatusDotStatusRows extends Component
 }
 
 {{-- resources/views/livewire/status-dot-status-rows.blade.php --}}
-<div class="grid gap-0.5 inline-size-cap-88">
+<div class="grid gap-0.5 inline-size-cap-22">
     <x-oc::status tone="working" meta="2:14">Working · Reading src/styles/theme.css and three other files</x-oc::status>
     <x-oc::status tone="waiting">Waiting for your answer</x-oc::status>
     <x-oc::status tone="done" meta="12 min">Done · 3 files changed</x-oc::status>
@@ -106,7 +106,7 @@ class StatusDotStatusRows extends Component
 HTML:
 
 ```html
-<div class="grid gap-1 inline-size-cap-96">
+<div class="grid gap-1 inline-size-cap-24">
   <div class="flex align-items-center gap-1">
     <span class="oc-status-dot oc-status-dot--done oc-status-dot--sm" role="img" aria-label="Online"></span>
     <span class="oc-status-dot oc-status-dot--done" role="img" aria-label="Online"></span>
@@ -128,7 +128,7 @@ import type { CSSProperties } from "react";
 
 export function Example() {
   return (
-    <div className="grid gap-1 inline-size-cap-96">
+    <div className="grid gap-1 inline-size-cap-24">
       <div className="flex align-items-center gap-1">
         <StatusDot tone="done" size="sm" label="Online" />
         <StatusDot tone="done" label="Online" />
@@ -152,7 +152,7 @@ import { OcBadge, OcStatus, OcStatusDot } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <div class="grid gap-1 inline-size-cap-96">
+  <div class="grid gap-1 inline-size-cap-24">
     <div class="flex align-items-center gap-1">
       <OcStatusDot tone="done" size="sm" label="Online" />
       <OcStatusDot tone="done" label="Online" />
@@ -170,7 +170,7 @@ import { OcBadge, OcStatus, OcStatusDot } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<div class="grid gap-1 inline-size-cap-96">
+<div class="grid gap-1 inline-size-cap-24">
     <div class="flex align-items-center gap-1">
         <x-oc::status-dot tone="done" size="sm" label="Online" />
         <x-oc::status-dot tone="done" label="Online" />
@@ -202,7 +202,7 @@ class StatusDotSizesAndInACard extends Component
 }
 
 {{-- resources/views/livewire/status-dot-sizes-and-in-a-card.blade.php --}}
-<div class="grid gap-1 inline-size-cap-96">
+<div class="grid gap-1 inline-size-cap-24">
     <div class="flex align-items-center gap-1">
         <x-oc::status-dot tone="done" size="sm" label="Online" />
         <x-oc::status-dot tone="done" label="Online" />
@@ -225,7 +225,7 @@ class StatusDotSizesAndInACard extends Component
 HTML:
 
 ```html
-<div class="grid gap-1 inline-size-cap-96">
+<div class="grid gap-1 inline-size-cap-24">
   <div class="flex align-items-center gap-0.5 flex-wrap">
     <span class="oc-badge oc-badge--status" data-status="working"><span class="oc-status-dot oc-status-dot--working oc-status-dot--sm" aria-hidden="true"></span>Working</span>
     <span class="oc-badge oc-badge--status" data-status="waiting">Waiting</span>
@@ -250,7 +250,7 @@ import { StatusDot } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <div className="grid gap-1 inline-size-cap-96">
+    <div className="grid gap-1 inline-size-cap-24">
       <div className="flex align-items-center gap-0.5 flex-wrap">
         <span className="oc-badge oc-badge--status" data-status="working"><StatusDot tone="working" size="sm" />Working</span>
         <span className="oc-badge oc-badge--status" data-status="waiting">Waiting</span>
@@ -278,7 +278,7 @@ import { OcStatusDot } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <div class="grid gap-1 inline-size-cap-96">
+  <div class="grid gap-1 inline-size-cap-24">
     <div class="flex align-items-center gap-0.5 flex-wrap">
       <span class="oc-badge oc-badge--status" data-status="working"><OcStatusDot tone="working" size="sm" />Working</span>
       <span class="oc-badge oc-badge--status" data-status="waiting">Waiting</span>
@@ -300,7 +300,7 @@ import { OcStatusDot } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<div class="grid gap-1 inline-size-cap-96">
+<div class="grid gap-1 inline-size-cap-24">
     <div class="flex align-items-center gap-0.5 flex-wrap">
         <span class="oc-badge oc-badge--status" data-status="working"><x-oc::status-dot tone="working" size="sm" />Working</span>
         <span class="oc-badge oc-badge--status" data-status="waiting">Waiting</span>
@@ -336,7 +336,7 @@ class StatusDotStatusBadgeAndStatusList extends Component
 }
 
 {{-- resources/views/livewire/status-dot-status-badge-and-status-list.blade.php --}}
-<div class="grid gap-1 inline-size-cap-96">
+<div class="grid gap-1 inline-size-cap-24">
     <div class="flex align-items-center gap-0.5 flex-wrap">
         <span class="oc-badge oc-badge--status" data-status="working"><x-oc::status-dot tone="working" size="sm" />Working</span>
         <span class="oc-badge oc-badge--status" data-status="waiting">Waiting</span>
@@ -363,7 +363,7 @@ The same row, ready for the five states of an editor: saving (the dot pulses), s
 HTML:
 
 ```html
-<div class="gap-0.7 grid inline-size-cap-96">
+<div class="gap-0.7 grid inline-size-cap-24">
   <p class="oc-status" role="status" aria-live="polite" data-state="saving"><span class="oc-status-dot oc-status-dot--working" aria-hidden="true"></span><span class="oc-status__text">Saving…</span></p>
   <p class="oc-status" role="status" aria-live="polite" data-state="saved"><span class="oc-status-dot oc-status-dot--done" aria-hidden="true"></span><span class="oc-status__text">Saved</span><span class="oc-status__meta">12:04</span></p>
   <p class="oc-status" role="status" aria-live="polite" data-state="dirty"><span class="oc-status-dot oc-status-dot--waiting" aria-hidden="true"></span><span class="oc-status__text">Unsaved changes</span></p>
@@ -419,7 +419,7 @@ class StatusDotStatusSaveStatus extends Component
 }
 
 {{-- resources/views/livewire/status-dot-status-save-status.blade.php --}}
-<div class="gap-0.7 grid inline-size-cap-96">
+<div class="gap-0.7 grid inline-size-cap-24">
     <x-oc::input wire:model.live.debounce.800ms="title" wire:dirty.class="is-dirty" aria-label="Title" />
     <span wire:dirty wire:target="title"><x-oc::save-status state="dirty" /></span>
     <span wire:loading wire:target="title"><x-oc::save-status state="saving" /></span>

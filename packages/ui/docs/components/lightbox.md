@@ -1,6 +1,6 @@
 # Lightbox
 
-Source: https://omniaui.eu/ui/components/lightbox (version 0.19.0)
+Source: https://omniaui.eu/ui/components/lightbox (version 0.19.1)
 
 A full-screen image viewer on a native `<dialog>`: dark blurred backdrop, previous / next, a "2 / 5" counter and a caption. Thumbnails open it with invoker commands, the photos sit in a scroll-snap track and the arrows are plain links, so it works **without JavaScript**. [All components](../components.md).
 
@@ -140,7 +140,7 @@ class AlbumViewer extends Component
 HTML:
 
 ```html
-<button type="button" class="oc-lightbox-thumb inline-size-56" command="show-modal" commandfor="oc-lightbox-one" aria-label="Enlarge: Studio lamp"><span class="oc-media-art oc-media-art--3"></span></button>
+<button type="button" class="oc-lightbox-thumb inline-size-14" command="show-modal" commandfor="oc-lightbox-one" aria-label="Enlarge: Studio lamp"><span class="oc-media-art oc-media-art--3"></span></button>
 <dialog class="oc-lightbox oc-lightbox--single" id="oc-lightbox-one" closedby="any" aria-label="Studio lamp">
   <div class="oc-lightbox__bar">
     <h2 class="oc-lightbox__title">Studio lamp</h2>
@@ -158,7 +158,7 @@ HTML:
 React:
 
 ```tsx
-<div className="inline-size-56">
+<div className="inline-size-14">
   <Lightbox title="Studio lamp" aria-label="Studio lamp" images={[
     { src: "/photos/studio-lamp.jpg", alt: "Studio lamp", caption: "Brushed brass, 42 cm" },
   ]} />
@@ -168,7 +168,7 @@ React:
 Vue:
 
 ```vue
-<div class="inline-size-56">
+<div class="inline-size-14">
   <OcLightbox title="Studio lamp" label="Studio lamp" :images="[
     { src: '/photos/studio-lamp.jpg', alt: 'Studio lamp', caption: 'Brushed brass, 42 cm' },
   ]" />
@@ -178,7 +178,7 @@ Vue:
 Blade:
 
 ```blade
-<div class="inline-size-56">
+<div class="inline-size-14">
     <x-oc::lightbox id="studio-lamp" title="Studio lamp" label="Studio lamp" :images="[
         ['src' => '/photos/studio-lamp.jpg', 'alt' => 'Studio lamp', 'caption' => 'Brushed brass, 42 cm'],
     ]" />
@@ -209,7 +209,7 @@ class ProductPhoto extends Component
 }
 
 {{-- resources/views/livewire/product-photo.blade.php --}}
-<div class="inline-size-56" wire:ignore>
+<div class="inline-size-14" wire:ignore>
     <x-oc::lightbox id="product-photo" :title="$name" :label="$name" :images="[['src' => $photo, 'alt' => $name, 'caption' => $details]]" />
 </div>
 ```

@@ -1,6 +1,6 @@
 # Ribbon
 
-Source: https://omniaui.eu/ui/components/ribbon (version 0.19.0)
+Source: https://omniaui.eu/ui/components/ribbon (version 0.19.1)
 
 A diagonal band across one corner, for a status that must stand out: _Paid_ on an invoice, _New_ or _Sale_ on a product. You choose the corner (top or bottom, start or end), the tone and the size. CSS only; the box it sits in clips it. [All components](../components.md).
 
@@ -99,7 +99,7 @@ A large _Paid_ ribbon on an invoice: the status reads at a glance, and the date 
 HTML:
 
 ```html
-<article class="oc-card oc-card--p-1.5 gap-1 grid inline-size-full max-inline-size-120">
+<article class="oc-card oc-card--p-1.5 gap-1 grid inline-size-full max-inline-size-30">
   <span class="oc-ribbon oc-ribbon--success oc-ribbon--lg">Paid</span>
   <header class="gap-0.2 grid">
     <span class="oc-text-muted font-0.81">Invoice</span>
@@ -121,7 +121,7 @@ import { Card, Ribbon } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <Card className="p-1.5 gap-1 grid inline-size-full max-inline-size-120">
+    <Card className="p-1.5 gap-1 grid inline-size-full max-inline-size-30">
       <Ribbon tone="success" size="lg">Paid</Ribbon>
       <header className="gap-0.2 grid">
         <span className="oc-text-muted font-0.81">Invoice</span>{" "}
@@ -146,7 +146,7 @@ import { OcRibbon } from '@birdycom/omniaui-vue'
 </script>
 
 <template>
-  <article class="oc-card oc-card--p-1.5 gap-1 grid inline-size-full max-inline-size-120">
+  <article class="oc-card oc-card--p-1.5 gap-1 grid inline-size-full max-inline-size-30">
     <OcRibbon tone="success" size="lg">Paid</OcRibbon>
     <header class="gap-0.2 grid">
       <span class="oc-text-muted font-0.81">Invoice</span>
@@ -165,7 +165,7 @@ import { OcRibbon } from '@birdycom/omniaui-vue'
 Blade:
 
 ```blade
-<article class="oc-card oc-card--p-1.5 gap-1 grid inline-size-full max-inline-size-120">
+<article class="oc-card oc-card--p-1.5 gap-1 grid inline-size-full max-inline-size-30">
   <x-oc::ribbon tone="success" size="lg">Paid</x-oc::ribbon>
   <header class="gap-0.2 grid">
     <span class="oc-text-muted font-0.81">Invoice</span>
@@ -198,7 +198,7 @@ class RibbonOnADocument extends Component
 }
 
 {{-- resources/views/livewire/ribbon-on-a-document.blade.php --}}
-<article class="oc-card oc-card--p-1.5 gap-1 grid inline-size-full max-inline-size-120">
+<article class="oc-card oc-card--p-1.5 gap-1 grid inline-size-full max-inline-size-30">
   <x-oc::ribbon tone="success" size="lg">Paid</x-oc::ribbon>
   <header class="gap-0.2 grid">
     <span class="oc-text-muted font-0.81">Invoice</span>

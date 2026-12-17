@@ -1,6 +1,6 @@
 # Launcher card
 
-Source: https://omniaui.eu/ui/components/launcher-card (version 0.19.0)
+Source: https://omniaui.eu/ui/components/launcher-card (version 0.19.1)
 
 Use an `<a>` for navigation or a `<button>` for in-page switching. The active section uses `aria-current="true"`, a module you cannot open `aria-disabled="true"`. [All components](../components.md).
 
@@ -456,7 +456,7 @@ Large clickable card with icon, title and description. Renders <a> with `href`, 
 
 | Prop | Default |
 | --- | --- |
-| `href` | `'#'` |
+| `href` | `null` |
 | `title` | `null` |
 | `description` | `null` |
 | `active` | `false` |

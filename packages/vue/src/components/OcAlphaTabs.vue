@@ -6,6 +6,8 @@
  * Classes: nav.oc-alpha-tabs(--wrap/--sm/--plain), .oc-alpha-tabs-item(--all), aria-current, aria-disabled
  */
 import { computed } from 'vue'
+// 0.19.1: href goes through safeHref (no javascript: link)
+import { safeHref } from '../href'
 
 const props = withDefaults(
   defineProps<{
@@ -28,7 +30,7 @@ const items = computed(() => [
   ...props.letters.map((l) => ({ key: l, label: l, all: false })),
 ])
 const isDisabled = (key: string) => key !== 'all' && props.available !== undefined && !props.available.includes(key)
-const link = (key: string) => props.href?.replace('{letter}', key)
+const link = (key: string) => safeHref(props.href?.replace('{letter}', key))
 </script>
 
 <template>

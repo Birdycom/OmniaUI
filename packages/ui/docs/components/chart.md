@@ -1,6 +1,6 @@
 # Chart tokens
 
-Source: https://omniaui.eu/ui/components/chart (version 0.19.0)
+Source: https://omniaui.eu/ui/components/chart (version 0.19.1)
 
 Five categorical series colors from the Omnia palette, defined once with `light-dark()` as `--oc-chart-1` to `--oc-chart-5`, plus helpers for a legend, simple CSS bars and a pie/donut. Use the tokens as `fill`/`stroke` in SVG charts or in any chart library. [All components](../components.md).
 
@@ -129,7 +129,7 @@ Tokens work as paint in inline SVG, so charts follow light and dark mode automat
 HTML:
 
 ```html
-<div class="gap-0.7 grid inline-size-cap-160">
+<div class="gap-0.7 grid inline-size-cap-40">
   <svg viewBox="0 0 220 80" class="inline-size-full block-size-auto" role="img" aria-label="Line chart with three series">
     <path d="M0 78 H220" stroke="var(--oc-chart-grid)" />
     <path d="M0 60 L40 45 L80 50 L120 25 L160 30 L220 10" fill="none" stroke="var(--oc-chart-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
@@ -147,7 +147,7 @@ React:
 ```tsx
 export function Example() {
   return (
-    <div className="gap-0.7 grid inline-size-cap-160">
+    <div className="gap-0.7 grid inline-size-cap-40">
       <svg viewBox="0 0 220 80" className="inline-size-full block-size-auto" role="img" aria-label="Line chart with three series">
         <path d="M0 78 H220" stroke="var(--oc-chart-grid)" />
         <path d="M0 60 L40 45 L80 50 L120 25 L160 30 L220 10" fill="none" stroke="var(--oc-chart-1)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
@@ -166,7 +166,7 @@ Vue:
 
 ```vue
 <template>
-  <div class="gap-0.7 grid inline-size-cap-160">
+  <div class="gap-0.7 grid inline-size-cap-40">
     <svg viewBox="0 0 220 80" class="inline-size-full block-size-auto" role="img" aria-label="Line chart with three series">
       <path d="M0 78 H220" stroke="var(--oc-chart-grid)" />
       <path d="M0 60 L40 45 L80 50 L120 25 L160 30 L220 10" fill="none" stroke="var(--oc-chart-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
@@ -183,7 +183,7 @@ Vue:
 Blade:
 
 ```blade
-<div class="gap-0.7 grid inline-size-cap-160">
+<div class="gap-0.7 grid inline-size-cap-40">
   <svg viewBox="0 0 220 80" class="inline-size-full block-size-auto" role="img" aria-label="Line chart with three series">
     <path d="M0 78 H220" stroke="var(--oc-chart-grid)" />
     <path d="M0 60 L40 45 L80 50 L120 25 L160 30 L220 10" fill="none" stroke="var(--oc-chart-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
@@ -214,7 +214,7 @@ class ChartInSvg extends Component
 }
 
 {{-- resources/views/livewire/chart-in-svg.blade.php --}}
-<div class="gap-0.7 grid inline-size-cap-160">
+<div class="gap-0.7 grid inline-size-cap-40">
   <svg viewBox="0 0 220 80" class="inline-size-full block-size-auto" role="img" aria-label="Line chart with three series">
     <path d="M0 78 H220" stroke="var(--oc-chart-grid)" />
     <path d="M0 60 L40 45 L80 50 L120 25 L160 30 L220 10" fill="none" stroke="var(--oc-chart-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />

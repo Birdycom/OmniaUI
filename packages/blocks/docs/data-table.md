@@ -1,6 +1,6 @@
 # Data table
 
-Source: https://omniaui.eu/ui/blocks/data-table (version 0.19.0)
+Source: https://omniaui.eu/ui/blocks/data-table (version 0.19.1)
 
 The list page pattern: a card that holds a toolbar (search, status pills), a sortable table with selection and row actions, and a footer with the entry count, page size and pages. With `data-table.js` it works in the browser (try search, the pills, sorting, selecting and deleting); server side (Livewire) the same look renders links instead. Type tabs, filter selects, rich name cells and cards: the [Data table component](https://omniaui.eu/ui/components/data-table). [All blocks](./blocks.md).
 

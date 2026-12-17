@@ -1,6 +1,6 @@
 # Combobox
 
-Source: https://omniaui.eu/ui/components/combobox (version 0.19.0)
+Source: https://omniaui.eu/ui/components/combobox (version 0.19.1)
 
 An input with a listbox of suggestions, with or without an icon in front of each option. The CSS draws the field, the chevron and the list, and opens the list while the wrapper has focus. Filtering, keyboard selection and the ARIA bookkeeping come from the React, Vue or Blade component, or from the small script `oc-combobox.js`. [All components](../components.md).
 
@@ -266,6 +266,68 @@ class PaymentDetails extends Component
 </div>
 ```
 
+### Two columns: code and description
+
+For lists where the first part is a code (an account number of 3 or 4 digits, a country code): `.oc-combobox--columns` on the wrapper puts the label on a fixed width on the left and the description beside it. Set the width with `--oc-combobox-code-width` (default `5rem`). In React, Vue and Blade pass `columns`.
+
+#### Combobox - two columns
+
+HTML:
+
+```html
+<div class="oc-combobox oc-combobox--columns" data-oc-combobox>
+  <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-account" aria-autocomplete="list" placeholder="Account" aria-label="Account">
+  <input type="hidden" name="account" value="">
+  <ul class="oc-combobox-list" id="oc-cb-account" role="listbox" aria-label="Accounts">
+    <li class="oc-combobox-option" role="option" tabindex="-1" data-value="100"><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">100</span><span class="oc-combobox-option-description">Capital</span></span></li>
+    <li class="oc-combobox-option" role="option" tabindex="-1" data-value="440"><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">440</span><span class="oc-combobox-option-description">Suppliers</span></span></li>
+    <li class="oc-combobox-option" role="option" tabindex="-1" data-value="4000"><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">4000</span><span class="oc-combobox-option-description">Customers</span></span></li>
+    <li class="oc-combobox-option" role="option" tabindex="-1" data-value="6040"><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">6040</span><span class="oc-combobox-option-description">Purchases of goods for resale</span></span></li>
+    <li class="oc-combobox-empty" role="presentation" hidden>No results</li>
+  </ul>
+</div>
+```
+
+React:
+
+```tsx
+const accounts = [
+  { value: "100", label: "100", description: "Capital" },
+  { value: "440", label: "440", description: "Suppliers" },
+  { value: "4000", label: "4000", description: "Customers" },
+  { value: "6040", label: "6040", description: "Purchases of goods for resale" },
+];
+const [account, setAccount] = useState("");
+
+<Combobox columns options={accounts} value={account} onChange={setAccount} label="Account" placeholder="Account" name="account" />
+```
+
+Vue:
+
+```vue
+<OcCombobox v-model="account" columns :options="accounts" label="Account" placeholder="Account" name="account" />
+<!-- accounts: [{ value: '100', label: '100', description: 'Capital' }, …] -->
+```
+
+Blade:
+
+```blade
+<x-oc::combobox columns name="account" label="Account" placeholder="Account" :options="[
+    '100' => ['label' => '100', 'description' => 'Capital'],
+    '440' => ['label' => '440', 'description' => 'Suppliers'],
+    '4000' => ['label' => '4000', 'description' => 'Customers'],
+    '6040' => ['label' => '6040', 'description' => 'Purchases of goods for resale'],
+]" />
+<script type="module" src="/js/oc-combobox.js"></script>
+```
+
+Livewire:
+
+```livewire
+<x-oc::combobox columns name="account" label="Account" placeholder="Account" wire:model="account" :options="$accounts" />
+{{-- $accounts in the component: ['100' => ['label' => '100', 'description' => 'Capital'], …] --}}
+```
+
 ### Catalog mode
 
 For long lists that live on the server: customers, products, ledger codes. The customer field searches while you type (here a fake server that answers after 300 ms; the list shows a loading row meanwhile and an older answer never overwrites a newer one), gives numeric ids, starts with a row that clears the choice and ends with a _Manage customers_ link outside the listbox. It sits in a small scrolling box and uses `portal`: the list moves to `document.body` so the box does not cut it off. The unit field is local, uses emoji and the ledger look, and offers what you typed when nothing matches exactly (type week). Options can have a `description`, an `image` or an `emoji`.
@@ -276,7 +338,7 @@ HTML:
 
 ```html
 <div class="flex flex-wrap gap-2 w-full">
-  <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26">
+  <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-20 max-block-size-6.5">
     <div class="oc-combobox oc-combobox--full" id="cb-catalog-customer" data-oc-combobox data-oc-search="event" data-oc-value-type="number" data-oc-portal>
       <span class="oc-combobox-icon" aria-hidden="true"><img class="oc-combobox-option-image" src="/img/samples/logo-company-1.svg" alt=""></span>
       <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="cb-catalog-customer-list" aria-autocomplete="list" aria-label="Customer" placeholder="Search customers" value="Company 1">
@@ -351,7 +413,7 @@ export function InvoiceLine({ searchCustomers }: { searchCustomers: (query: stri
 
   return (
     <div className="flex flex-wrap gap-2 w-full">
-      <div className="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26">
+      <div className="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-20 max-block-size-6.5">
         <Combobox
           label="Customer"
           placeholder="Search customers"
@@ -421,7 +483,7 @@ async function search(query: string) {
 
 <template>
   <div class="flex flex-wrap gap-2 w-full">
-    <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26">
+    <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-20 max-block-size-6.5">
       <OcCombobox
         v-model="customerId"
         value-type="number"
@@ -449,7 +511,7 @@ Blade:
 ```blade
 {{-- search-url: the script fetches /customers/search?q=... and expects JSON [{ value, label, description, image }] --}}
 <div class="flex flex-wrap gap-2 w-full">
-    <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26">
+    <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-20 max-block-size-6.5">
         <x-oc::combobox
             name="customer_id"
             label="Customer"
@@ -519,7 +581,7 @@ class InvoiceLine extends Component
 
 {{-- resources/views/livewire/invoice-line.blade.php --}}
 <div class="flex flex-wrap gap-2 w-full">
-    <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26">
+    <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-20 max-block-size-6.5">
         {{-- model: the property that gets the choice (like wire:model.live); search: the method above --}}
         <x-oc::wire.combobox
             model="customerId"
@@ -1003,6 +1065,7 @@ Props, events and slots of the wrappers, generated from `packages/ui/api/combobo
 | `onCustom` | `(query: string) => void` | Called with the typed text when the custom row is chosen (in string mode onChange gets it too). |
 | `portal` | `boolean` | Float the list (fixed under the field) so a scrolling or clipping parent cannot cut it off. 0.18.0: shown in the top layer (popover="manual") where the browser has popovers, so it works inside a modal Dialog, Sheet or Drawer; otherwise rendered in document.body. |
 | `variant` | `"ledger"` | Compact bookkeeping look (`oc-combobox--ledger`). |
+| `columns` | `boolean` | Two columns in the list: the label (a code) on a fixed width, the description beside it (`oc-combobox--columns`, 0.19.1). |
 | `module` | `string` | Module colour name: sets `data-module`. |
 | `triggerVariant` | `"default" \| "ghost"` | 0.17.2: `ghost` = a trigger for a header bar (`oc-combobox--ghost`): no border, shadow or margin, muted text that gets fuller on hover, with a light background. |
 | `size` | `"full" \| "header"` | 0.17.2: `full` (default) fills its box; `header` is compact (`oc-combobox--header`): 36px high, as wide as its label (6.5rem to 14rem). A header combobox renders its list in document.body unless `portal={false}`. |
@@ -1016,7 +1079,7 @@ Also accepts the attributes of `Omit<InputHTMLAttributes<HTMLInputElement>, "val
 
 #### `<OcCombobox>`
 
-Combobox: an input with a filtered listbox. v-model = chosen value. Typing filters, arrow keys move the active option, Enter or a click chooses, Escape closes. `icon` per option (a webicon name such as "mdi:github" or "flag:nl-4x3") draws an icon in front of the option and of the chosen value. Slot `option` (scoped: { option }) replaces a label. Same markup as packages/ui/snippets/combobox.html. Catalog mode (0.17.0, all optional): valueType="number" (v-model gets numbers; the clear row gives null), `@search` (debounced by searchDelay; no local filter, pass the results as options) + `loading` + `selected` (the chosen option when it is not in options), `clearLabel` (first row that clears), `manageHref` / `manageLabel` / `@manage` (footer link outside the listbox), `allowCustomFromSearch` + `customLabel` + `@custom` (take what was typed), `portal` (floating list; 0.18.0: in the top layer as popover="manual" where the browser has popovers, so it works inside a modal OcDialog, OcSheet or OcDrawer; otherwise teleported to document.body), options with `description`, `image` or `emoji`, `variant="ledger"`, `module`. Header trigger (0.17.2): trigger-variant="ghost" (no border, shadow or margin; muted text, fuller on hover with a light background), size="full" (default) | "header" (36px high, 6.5rem to 14rem wide; the list goes to document.body unless :portal="false"), icon-only (with header: a square 36x36 button that shows trigger-label, else the icon / image / emoji of the chosen option, else a dots icon), trigger-aria-label (aria-label of the field; default: label).
+Combobox: an input with a filtered listbox. v-model = chosen value. Typing filters, arrow keys move the active option, Enter or a click chooses, Escape closes. `icon` per option (a webicon name such as "mdi:github" or "flag:nl-4x3") draws an icon in front of the option and of the chosen value. Slot `option` (scoped: { option }) replaces a label. Same markup as packages/ui/snippets/combobox.html. Catalog mode (0.17.0, all optional): valueType="number" (v-model gets numbers; the clear row gives null), `@search` (debounced by searchDelay; no local filter, pass the results as options) + `loading` + `selected` (the chosen option when it is not in options), `clearLabel` (first row that clears), `manageHref` / `manageLabel` / `@manage` (footer link outside the listbox), `allowCustomFromSearch` + `customLabel` + `@custom` (take what was typed), `portal` (floating list; 0.18.0: in the top layer as popover="manual" where the browser has popovers, so it works inside a modal OcDialog, OcSheet or OcDrawer; otherwise teleported to document.body), options with `description`, `image` or `emoji`, `variant="ledger"`, `columns` (0.19.1: two columns in the list: the label (a code) on a fixed width, the description beside it), `module`. Header trigger (0.17.2): trigger-variant="ghost" (no border, shadow or margin; muted text, fuller on hover with a light background), size="full" (default) | "header" (36px high, 6.5rem to 14rem wide; the list goes to document.body unless :portal="false"), icon-only (with header: a square 36x36 button that shows trigger-label, else the icon / image / emoji of the chosen option, else a dots icon), trigger-aria-label (aria-label of the field; default: label).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -1040,6 +1103,7 @@ Combobox: an input with a filtered listbox. v-model = chosen value. Typing filte
 | `customLabel` | `string` | `'Use "{query}"'` | Text of that row; {query} is replaced |
 | `portal` | `boolean` | `undefined` | Float the list (top layer where the browser has popovers, else document.body) |
 | `variant` | `'ledger'` | — |  |
+| `columns` | `boolean` | — | 0.19.1: two columns in the list: the label (a code) on a fixed width, the description beside it |
 | `module` | `string` | — | Module colour name: data-module |
 | `triggerVariant` | `'default' \| 'ghost'` | — | 0.17.2: ghost = a trigger for a header bar |
 | `size` | `'full' \| 'header'` | `'full'` | 0.17.2: full (default) or header (compact, 36px) |
@@ -1086,6 +1150,7 @@ Combobox: an input with a filtered listbox. v-model = chosen value. Typing filte
 | `customLabel` | `'Use "{query}"'` |
 | `portal` | `null` |
 | `variant` | `null` |
+| `columns` | `false` |
 | `module` | `null` |
 | `triggerVariant` | `null` |
 | `size` | `'full'` |

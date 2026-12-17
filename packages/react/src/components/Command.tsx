@@ -264,7 +264,7 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
           const anyVisible = group.items.some((i) => matches(i, q));
           return [
             gi > 0 && (
-              <li key={`sep-${gi}`} className="oc-command-separator" role="separator" hidden={!anyVisible} />
+              <li key={`sep-${gi}`} className="oc-command-separator" role="presentation" aria-hidden="true" hidden={!anyVisible} />
             ),
             group.label && (
               <li key={`label-${gi}`} className="oc-command-group-label" role="presentation" hidden={!anyVisible}>{group.label}</li>

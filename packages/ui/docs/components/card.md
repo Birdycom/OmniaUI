@@ -1,6 +1,6 @@
 # Card
 
-Source: https://omniaui.eu/ui/components/card (version 0.19.0)
+Source: https://omniaui.eu/ui/components/card (version 0.19.1)
 
 A surface that groups related content: a header with title and description, the content and a footer with actions. Every part is optional. Use `.oc-card--sm` for compact cards in lists and dashboards.
 
@@ -15,7 +15,7 @@ A card with a header, content and a footer: here a small form. The parts set the
 HTML:
 
 ```html
-<div class="oc-card inline-size-cap-96">
+<div class="oc-card inline-size-cap-24">
   <div class="oc-card-header">
     <h3 class="oc-card-title">Create project</h3>
     <p class="oc-card-description">Deploy your new project in one click.</p>
@@ -48,7 +48,7 @@ export function Example() {
   const [framework, setFramework] = useState("Laravel");
 
   return (
-    <Card className="inline-size-cap-96">
+    <Card className="inline-size-cap-24">
       <CardHeader>
         <CardTitle>Create project</CardTitle>
         <CardDescription>Deploy your new project in one click.</CardDescription>
@@ -82,7 +82,7 @@ const framework = ref("Laravel");
 </script>
 
 <template>
-  <OcCard title="Create project" description="Deploy your new project in one click." class="inline-size-cap-96">
+  <OcCard title="Create project" description="Deploy your new project in one click." class="inline-size-cap-24">
     <OcFormField label="Name" for="card-project-name">
       <OcInput id="card-project-name" v-model="name" placeholder="My project" />
     </OcFormField>
@@ -100,7 +100,7 @@ const framework = ref("Laravel");
 Blade:
 
 ```blade
-<x-oc::card title="Create project" description="Deploy your new project in one click." class="inline-size-cap-96">
+<x-oc::card title="Create project" description="Deploy your new project in one click." class="inline-size-cap-24">
     <x-oc::form-field label="Name" for="card-project-name" name="name">
         <x-oc::input id="card-project-name" name="name" placeholder="My project" />
     </x-oc::form-field>
@@ -150,7 +150,7 @@ class Card extends Component
 }
 
 {{-- resources/views/livewire/card.blade.php --}}
-<x-oc::card title="Create project" description="Deploy your new project in one click." class="inline-size-cap-96">
+<x-oc::card title="Create project" description="Deploy your new project in one click." class="inline-size-cap-24">
     <x-oc::form-field label="Name" for="card-project-name" name="name">
         <x-oc::wire.input id="card-project-name" model="name" placeholder="My project" />
     </x-oc::form-field>
@@ -173,7 +173,7 @@ class Card extends Component
 HTML:
 
 ```html
-<div class="oc-card inline-size-cap-96">
+<div class="oc-card inline-size-cap-24">
   <div class="oc-card-header">
     <h3 class="oc-card-title">Team members</h3>
     <p class="oc-card-description">Invite colleagues to this project.</p>
@@ -195,7 +195,7 @@ import { Badge, Card, CardAction, CardContent, CardDescription, CardFooter, Card
 
 export function Example() {
   return (
-    <Card className="inline-size-cap-96">
+    <Card className="inline-size-cap-24">
       <CardHeader>
         <CardTitle>Team members</CardTitle>
         <CardDescription>Invite colleagues to this project.</CardDescription>
@@ -221,7 +221,7 @@ import { OcBadge, OcCard, OcCardLink } from "@birdycom/omniaui-vue";
 
 <template>
   <OcCard
-    class="inline-size-cap-96"
+    class="inline-size-cap-24"
     title="Team members"
     description="Invite colleagues to this project."
     text="User 1, User 2 and User 3 have access. Two seats are left on your plan."
@@ -237,7 +237,7 @@ import { OcBadge, OcCard, OcCardLink } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<x-oc::card class="inline-size-cap-96" title="Team members" description="Invite colleagues to this project."
+<x-oc::card class="inline-size-cap-24" title="Team members" description="Invite colleagues to this project."
     text="User 1, User 2 and User 3 have access. Two seats are left on your plan.">
     <x-slot:action><x-oc::badge variant="secondary">3 / 5</x-oc::badge></x-slot:action>
     <x-slot:footer>
@@ -264,7 +264,7 @@ class CardHeaderAction extends Component
 }
 
 {{-- resources/views/livewire/card-header-action.blade.php --}}
-<x-oc::card class="inline-size-cap-96" title="Team members" description="Invite colleagues to this project."
+<x-oc::card class="inline-size-cap-24" title="Team members" description="Invite colleagues to this project."
     text="User 1, User 2 and User 3 have access. Two seats are left on your plan.">
     <x-slot:action><x-oc::badge variant="secondary">3 / 5</x-oc::badge></x-slot:action>
     <x-slot:footer>

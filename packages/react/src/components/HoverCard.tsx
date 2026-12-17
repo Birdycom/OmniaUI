@@ -9,7 +9,7 @@ import { attrs, cx, safeHref } from "../utils";
 export interface HoverCardProps extends HTMLAttributes<HTMLDivElement> {
   /** Text of the default trigger link. */
   label?: ReactNode;
-  /** Target of the default trigger link (default "#"). */
+  /** Target of the default trigger link (0.19.1: no href="#"; without a safe href the trigger is a button). */
   href?: string;
   /** Own trigger instead of the link: give it `interestfor={id}` and class `oc-hover-card-trigger`. */
   trigger?: (id: string) => ReactNode;
@@ -24,7 +24,8 @@ export interface HoverCardProps extends HTMLAttributes<HTMLDivElement> {
  * content element (`.oc-hover-card-content`); children are the card content.
  */
 export const HoverCard = forwardRef<HTMLDivElement, HoverCardProps>(function HoverCard(
-  { label, href = "#", trigger, top, small, id, className, children, ...rest },
+  // 0.19.1: no href="#"
+  { label, href, trigger, top, small, id, className, children, ...rest },
   ref,
 ) {
   const auto = useId();

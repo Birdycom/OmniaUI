@@ -1,6 +1,6 @@
 # Watermark
 
-Source: https://omniaui.eu/ui/components/watermark (version 0.19.0)
+Source: https://omniaui.eu/ui/components/watermark (version 0.19.1)
 
 A light layer with large text such as _Concept_, _Draft_ or _Sample_ over an image, a card or a live frame. Clicks go straight through to what is underneath, and the text scales with the box. Plain CSS, no JavaScript. [All components](../components.md).
 
@@ -175,13 +175,13 @@ Four colors for the same stamp: grey, the brand color, red and white. Pick the o
 HTML:
 
 ```html
-<div class="relative p-0.7 round-theme overflow-hidden block-size-24 bg-card">
+<div class="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
   Quote 2026-014
   <br>
   Valid for 30 days.
   <span class="oc-watermark oc-watermark--straight" aria-hidden="true"><span>Draft</span></span>
 </div>
-<div class="relative p-0.7 round-theme overflow-hidden block-size-24 bg-card">
+<div class="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
   Quote 2026-014
   <br>
   Valid for 30 days.
@@ -189,7 +189,7 @@ HTML:
     <span>Draft</span>
   </span>
 </div>
-<div class="relative p-0.7 round-theme overflow-hidden block-size-24 bg-card">
+<div class="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
   Quote 2026-014
   <br>
   Valid for 30 days.
@@ -197,7 +197,7 @@ HTML:
     <span>Draft</span>
   </span>
 </div>
-<div class="relative p-0.7 round-theme overflow-hidden text-white-50 block-size-24 bg-duskblue-90">
+<div class="relative p-0.7 round-theme overflow-hidden text-white-50 block-size-6 bg-duskblue-90">
   Quote 2026-014
   <br>
   Valid for 30 days.
@@ -210,19 +210,19 @@ HTML:
 React:
 
 ```tsx
-<div className="relative p-0.7 round-theme overflow-hidden block-size-24 bg-card">
+<div className="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
   Quote 2026-014<br />Valid for 30 days.
   <Watermark text="Draft" variant="straight" />
 </div>
-<div className="relative p-0.7 round-theme overflow-hidden block-size-24 bg-card">
+<div className="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
   Quote 2026-014<br />Valid for 30 days.
   <Watermark text="Draft" variant="straight" tone="primary" />
 </div>
-<div className="relative p-0.7 round-theme overflow-hidden block-size-24 bg-card">
+<div className="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
   Quote 2026-014<br />Valid for 30 days.
   <Watermark text="Draft" variant="straight" tone="destructive" />
 </div>
-<div className="relative p-0.7 round-theme overflow-hidden text-white-50 block-size-24 bg-duskblue-90">
+<div className="relative p-0.7 round-theme overflow-hidden text-white-50 block-size-6 bg-duskblue-90">
   Quote 2026-014<br />Valid for 30 days.
   <Watermark text="Draft" variant="straight" tone="light" />
 </div>
@@ -231,19 +231,19 @@ React:
 Vue:
 
 ```vue
-<div class="relative p-0.7 round-theme overflow-hidden block-size-24 bg-card">
+<div class="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
   Quote 2026-014<br />Valid for 30 days.
   <OcWatermark text="Draft" variant="straight" />
 </div>
-<div class="relative p-0.7 round-theme overflow-hidden block-size-24 bg-card">
+<div class="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
   Quote 2026-014<br />Valid for 30 days.
   <OcWatermark text="Draft" variant="straight" tone="primary" />
 </div>
-<div class="relative p-0.7 round-theme overflow-hidden block-size-24 bg-card">
+<div class="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
   Quote 2026-014<br />Valid for 30 days.
   <OcWatermark text="Draft" variant="straight" tone="destructive" />
 </div>
-<div class="relative p-0.7 round-theme overflow-hidden text-white-50 block-size-24 bg-duskblue-90">
+<div class="relative p-0.7 round-theme overflow-hidden text-white-50 block-size-6 bg-duskblue-90">
   Quote 2026-014<br />Valid for 30 days.
   <OcWatermark text="Draft" variant="straight" tone="light" />
 </div>
@@ -252,19 +252,19 @@ Vue:
 Blade:
 
 ```blade
-<div class="relative p-0.7 round-theme overflow-hidden block-size-24 bg-card">
+<div class="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
   Quote 2026-014<br>Valid for 30 days.
   <x-oc::watermark text="Draft" variant="straight" />
 </div>
-<div class="relative p-0.7 round-theme overflow-hidden block-size-24 bg-card">
+<div class="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
   Quote 2026-014<br>Valid for 30 days.
   <x-oc::watermark text="Draft" variant="straight" tone="primary" />
 </div>
-<div class="relative p-0.7 round-theme overflow-hidden block-size-24 bg-card">
+<div class="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
   Quote 2026-014<br>Valid for 30 days.
   <x-oc::watermark text="Draft" variant="straight" tone="destructive" />
 </div>
-<div class="relative p-0.7 round-theme overflow-hidden text-white-50 block-size-24 bg-duskblue-90">
+<div class="relative p-0.7 round-theme overflow-hidden text-white-50 block-size-6 bg-duskblue-90">
   Quote 2026-014<br>Valid for 30 days.
   <x-oc::watermark text="Draft" variant="straight" tone="light" />
 </div>
@@ -293,7 +293,7 @@ class DraftStamps extends Component
 {{-- resources/views/livewire/draft-stamps.blade.php --}}
 <div>
     @foreach ($tones as $tone)
-        <div @class(['relative p-0.7 round-theme overflow-hidden block-size-24', 'bg-card' => $tone !== 'light', 'text-white-50 bg-duskblue-90' => $tone === 'light'])>
+        <div @class(['relative p-0.7 round-theme overflow-hidden block-size-6', 'bg-card' => $tone !== 'light', 'text-white-50 bg-duskblue-90' => $tone === 'light'])>
             Quote 2026-014<br>Valid for 30 days.
             <x-oc::watermark text="Draft" variant="straight" :tone="$tone" />
         </div>

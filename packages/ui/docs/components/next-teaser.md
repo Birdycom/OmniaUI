@@ -1,6 +1,6 @@
 # Next teaser
 
-Source: https://omniaui.eu/ui/components/next-teaser (version 0.19.0)
+Source: https://omniaui.eu/ui/components/next-teaser (version 0.19.1)
 
 A large link card at the end of a product or project page that points to the next one. A small label, the name with its product mark and a tagline with a moving arrow. [All components](../components.md).
 
@@ -246,7 +246,7 @@ Also accepts the attributes of `AnchorHTMLAttributes<HTMLAnchorElement>`.
 
 | Prop | Default |
 | --- | --- |
-| `href` | `'#'` |
+| `href` | `null` |
 | `label` | `'Next product'` |
 | `name` | `null` |
 | `tagline` | `null` |

@@ -1,6 +1,6 @@
 # Toast
 
-Source: https://omniaui.eu/ui/components/toast (version 0.19.0)
+Source: https://omniaui.eu/ui/components/toast (version 0.19.1)
 
 Notification cards stacked in a fixed corner container. Variants set the status color. `.oc-toast--auto` fades the toast out after `--oc-toast-duration` (default 6s) without JavaScript; a wrapper removes it from the DOM or on close. [All components](../components.md).
 

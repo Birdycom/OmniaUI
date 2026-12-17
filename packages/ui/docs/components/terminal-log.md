@@ -1,6 +1,6 @@
 # Terminal log
 
-Source: https://omniaui.eu/ui/components/terminal-log (version 0.19.0)
+Source: https://omniaui.eu/ui/components/terminal-log (version 0.19.1)
 
 A console window for live output: traffic-light title bar, a "Live" status dot, time-stamped lines with colored levels and a prompt with a blinking cursor. It is always dark, in both themes, thanks to `color-scheme: dark`. The cursor stops blinking with reduced motion. [All components](../components.md).
 
@@ -13,7 +13,7 @@ Plain HTML and CSS. Your app appends `.oc-terminal-log__line` elements; `role="l
 HTML:
 
 ```html
-<div class="oc-terminal-log max-inline-size-160">
+<div class="oc-terminal-log max-inline-size-40">
   <div class="oc-terminal-log__bar">
     <i></i><i></i><i></i>
     <span class="oc-terminal-log__title">scan — example.com</span>
@@ -51,7 +51,7 @@ export function Example() {
       lines={lines}
       prompt="waiting for next host"
       aria-label="Scan output"
-      className="max-inline-size-160"
+      className="max-inline-size-40"
     />
   );
 }
@@ -79,7 +79,7 @@ const lines = [
     :lines="[...lines]"
     prompt="waiting for next host"
     label="Scan output"
-    class="max-inline-size-160"
+    class="max-inline-size-40"
   />
 </template>
 ```
@@ -87,7 +87,7 @@ const lines = [
 Blade:
 
 ```blade
-<x-oc::terminal-log title="scan — example.com" status="Live" prompt="waiting for next host" label="Scan output" class="max-inline-size-160" :lines="[
+<x-oc::terminal-log title="scan — example.com" status="Live" prompt="waiting for next host" label="Scan output" class="max-inline-size-40" :lines="[
     ['time' => '09:41:02', 'level' => 'info', 'message' => 'Starting scan of https://example.com'],
     ['time' => '09:41:02', 'level' => 'debug', 'message' => 'Resolved 3 hosts, 14 paths queued'],
     ['time' => '09:41:04', 'level' => 'success', 'message' => 'TLS certificate valid for 82 days'],
@@ -115,7 +115,7 @@ class TerminalLogScanLog extends Component
 
 {{-- resources/views/livewire/terminal-log-scan-log.blade.php --}}
 <div>
-    <x-oc::terminal-log title="scan — example.com" status="Live" prompt="waiting for next host" label="Scan output" class="max-inline-size-160" :lines="[
+    <x-oc::terminal-log title="scan — example.com" status="Live" prompt="waiting for next host" label="Scan output" class="max-inline-size-40" :lines="[
         ['time' => '09:41:02', 'level' => 'info', 'message' => 'Starting scan of https://example.com'],
         ['time' => '09:41:02', 'level' => 'debug', 'message' => 'Resolved 3 hosts, 14 paths queued'],
         ['time' => '09:41:04', 'level' => 'success', 'message' => 'TLS certificate valid for 82 days'],

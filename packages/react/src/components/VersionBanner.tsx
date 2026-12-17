@@ -3,7 +3,7 @@
 // Renders nothing while `version` is empty. Your app sets `version` when it sees a newer build.
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface VersionBannerProps extends HTMLAttributes<HTMLDivElement> {
   /** The new version, e.g. "v0.6.0". Empty = no banner. */
@@ -26,6 +26,8 @@ export const VersionBanner = forwardRef<HTMLDivElement, VersionBannerProps>(func
   { version, text, short = "New version", actionLabel = "Reload", onReload, href = "", tone = "warning", floating, className, ...rest },
   ref,
 ) {
+  // 0.19.1: href goes through safeHref (no javascript: link)
+  const safe = safeHref(href);
   if (!version) return null;
   const cls = cx("oc-version-banner", tone !== "warning" && `oc-version-banner--${tone}`, floating && "oc-version-banner--floating", className);
   return (
@@ -36,7 +38,7 @@ export const VersionBanner = forwardRef<HTMLDivElement, VersionBannerProps>(func
       {onReload ? (
         <button className="oc-version-banner-action" type="button" onClick={onReload}>{actionLabel}</button>
       ) : (
-        <a className="oc-version-banner-action" href={href}>{actionLabel}</a>
+        <a className="oc-version-banner-action" href={safe}>{actionLabel}</a>
       )}
     </div>
   );

@@ -5,8 +5,10 @@
      or action-attributes (any attributes, e.g. ['x-on:click' => 'undo()'] or ['form' => 'undo-form', 'type' => 'submit']).
      0.18.1: attribute arrays (form, …Attributes, item attributes) go through Attrs::bag: values escaped (no
        attribute break-out with '"><script>'), names checked, href / src / action via Href::safe (no javascript:).
+      0.19.1: action-href via Href::safe (empty or unsafe = no href, the action stays a button).
 --}}
 @props(['variant' => 'info', 'title' => null, 'icon' => null, 'dismissible' => true, 'auto' => false, 'action' => null, 'actionClick' => null, 'actionHref' => null, 'actionAttributes' => []])
+@php $actionHref = \Omniacss\Laravel\Href::safe($actionHref); @endphp
 @php
     $glyph = $icon ?? match ($variant) {
         'success' => '✓',

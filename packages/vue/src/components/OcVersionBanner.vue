@@ -6,6 +6,9 @@
  * An empty `short` leaves the short text out (the long text then stays on narrow screens).
  * Slots: default (long text). Classes: .oc-version-banner(--info/--success/--floating), -dot, -text, -short, -action
  */
+import { computed } from 'vue'
+import { safeHref } from '../href'
+
 const props = withDefaults(
   defineProps<{
     version?: string | null
@@ -20,6 +23,8 @@ const props = withDefaults(
   }>(),
   { short: 'New version', actionLabel: 'Reload', tone: 'warning', version: null, href: '', onReload: undefined },
 )
+// 0.19.1: href goes through safeHref (no javascript: link)
+const safe = computed(() => safeHref(props.href))
 </script>
 
 <template>
@@ -32,6 +37,6 @@ const props = withDefaults(
     <span class="oc-version-banner-text"><slot>New version ({{ version }}) available - reload the page</slot></span>
     <span v-if="short" class="oc-version-banner-short">{{ short }}</span>
     <button v-if="props.onReload" class="oc-version-banner-action" type="button" @click="props.onReload()">{{ actionLabel }}</button>
-    <a v-else class="oc-version-banner-action" :href="href">{{ actionLabel }}</a>
+    <a v-else class="oc-version-banner-action" :href="safe">{{ actionLabel }}</a>
   </div>
 </template>

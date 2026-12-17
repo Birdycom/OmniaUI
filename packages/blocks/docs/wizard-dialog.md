@@ -1,6 +1,6 @@
 # Wizard dialog
 
-Source: https://omniaui.eu/ui/blocks/wizard-dialog (version 0.19.0)
+Source: https://omniaui.eu/ui/blocks/wizard-dialog (version 0.19.1)
 
 A `dialog.oc-modal` with the stepper as navigation rail. Show one `.oc-block-wizard-step` at a time (the wrapper sets `hidden` on the others). [All blocks](./blocks.md).
 

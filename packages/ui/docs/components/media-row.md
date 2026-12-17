@@ -1,6 +1,6 @@
 # Media row
 
-Source: https://omniaui.eu/ui/components/media-row (version 0.19.0)
+Source: https://omniaui.eu/ui/components/media-row (version 0.19.1)
 
 A compact horizontal media item: a small [Media thumb](./media-thumb.md), a two-line title and meta text, with an optional menu. Use it for "up next" sidebars, search results and playlists. The numbered playlist variant counts with CSS and marks the current item. [All components](../components.md).
 
@@ -15,7 +15,7 @@ A compact row for a side list: picture on the left, title and channel on the rig
 HTML:
 
 ```html
-<ul class="oc-media-row-list max-inline-size-104" aria-label="Up next">
+<ul class="oc-media-row-list max-inline-size-26" aria-label="Up next">
   <li class="oc-media-row">
     <div class="oc-media-thumb"><div class="oc-media-art oc-media-art--3"></div><span class="oc-media-thumb__duration">6:05</span></div>
     <div class="oc-media-row__text"><h3 class="oc-media-row__title"><a href="#demo">Ten knots every sailor should know</a></h3><p class="oc-media-row__meta">Harbour TV · 98K views</p></div>
@@ -45,7 +45,7 @@ const rows = [
 
 export function Example() {
   return (
-    <MediaRowList aria-label="Up next" className="max-inline-size-104">
+    <MediaRowList aria-label="Up next" className="max-inline-size-26">
       {rows.map((r) => (
         <MediaRow
           key={r.title}
@@ -77,7 +77,7 @@ const rows = [
 </script>
 
 <template>
-  <ul class="oc-media-row-list max-inline-size-104" aria-label="Up next">
+  <ul class="oc-media-row-list max-inline-size-26" aria-label="Up next">
     <OcMediaRow v-for="r in rows" :key="r.title" href="/watch" :title="r.title" :meta="r.meta" :thumb="r.thumb">
       <template #menu>
         <OcDropdownItem href="/queue">Add to queue</OcDropdownItem>
@@ -91,7 +91,7 @@ const rows = [
 Blade:
 
 ```blade
-<ul class="oc-media-row-list max-inline-size-104" aria-label="Up next">
+<ul class="oc-media-row-list max-inline-size-26" aria-label="Up next">
     <x-oc::media-row href="/watch" title="Ten knots every sailor should know" meta="Harbour TV · 98K views" :thumb="['art' => 3, 'duration' => '6:05']">
         <x-slot:menu>
             <a class="oc-dropdown-item" href="/queue">Add to queue</a>
@@ -125,7 +125,7 @@ class UpNext extends Component
 }
 
 {{-- resources/views/livewire/up-next.blade.php --}}
-<ul class="oc-media-row-list max-inline-size-104" aria-label="Up next">
+<ul class="oc-media-row-list max-inline-size-26" aria-label="Up next">
     <x-oc::media-row href="/watch" title="Ten knots every sailor should know" meta="Harbour TV · 98K views" :thumb="['art' => 3, 'duration' => '6:05']">
         <x-slot:menu>
             <a class="oc-dropdown-item" href="/queue">Add to queue</a>
@@ -150,7 +150,7 @@ class UpNext extends Component
 HTML:
 
 ```html
-<ol class="oc-media-row-list oc-media-row-list--numbered max-inline-size-104" aria-label="Playlist: Cabin build">
+<ol class="oc-media-row-list oc-media-row-list--numbered max-inline-size-26" aria-label="Playlist: Cabin build">
   <li class="oc-media-row">
     <div class="oc-media-thumb"><div class="oc-media-art"></div><span class="oc-media-thumb__duration">9:12</span><progress class="oc-media-thumb__progress" value="100" max="100" aria-label="Watched">100%</progress></div>
     <div class="oc-media-row__text"><h3 class="oc-media-row__title"><a href="#numbered">Part 1: clearing the site</a></h3><p class="oc-media-row__meta">North Studio</p></div>
@@ -179,7 +179,7 @@ const parts = [
 
 export function Example() {
   return (
-    <MediaRowList numbered aria-label="Playlist: Cabin build" className="max-inline-size-104">
+    <MediaRowList numbered aria-label="Playlist: Cabin build" className="max-inline-size-26">
       {parts.map((p) => <MediaRow key={p.title} href="/watch" {...p} />)}
     </MediaRowList>
   );
@@ -200,7 +200,7 @@ const parts = [
 </script>
 
 <template>
-  <ol class="oc-media-row-list oc-media-row-list--numbered max-inline-size-104" aria-label="Playlist: Cabin build">
+  <ol class="oc-media-row-list oc-media-row-list--numbered max-inline-size-26" aria-label="Playlist: Cabin build">
     <OcMediaRow v-for="p in parts" :key="p.title" href="/watch" :title="p.title" :meta="p.meta" :current="p.current" :thumb="p.thumb" />
   </ol>
 </template>
@@ -209,7 +209,7 @@ const parts = [
 Blade:
 
 ```blade
-<ol class="oc-media-row-list oc-media-row-list--numbered max-inline-size-104" aria-label="Playlist: Cabin build">
+<ol class="oc-media-row-list oc-media-row-list--numbered max-inline-size-26" aria-label="Playlist: Cabin build">
     <x-oc::media-row href="/watch" title="Part 1: clearing the site" meta="North Studio" :thumb="['duration' => '9:12', 'watched' => true]" />
     <x-oc::media-row href="/watch" title="Part 2: walls and windows" meta="North Studio" current :thumb="['art' => 2, 'duration' => '14:40', 'progress' => 30]" />
     <x-oc::media-row href="/watch" title="Part 3: the roof goes on" meta="North Studio" :thumb="['art' => 4, 'duration' => '18:32']" />
@@ -240,7 +240,7 @@ class Playlist extends Component
 }
 
 {{-- resources/views/livewire/playlist.blade.php --}}
-<ol class="oc-media-row-list oc-media-row-list--numbered max-inline-size-104" aria-label="Playlist: Cabin build">
+<ol class="oc-media-row-list oc-media-row-list--numbered max-inline-size-26" aria-label="Playlist: Cabin build">
     @foreach ($parts as $part)
         <x-oc::media-row href="/watch" :title="$part['title']" :meta="$part['meta']" :current="$part['current']" :thumb="$part['thumb']" />
     @endforeach

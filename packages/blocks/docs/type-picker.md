@@ -1,6 +1,6 @@
 # Type picker
 
-Source: https://omniaui.eu/ui/blocks/type-picker (version 0.19.0)
+Source: https://omniaui.eu/ui/blocks/type-picker (version 0.19.1)
 
 A gallery of the content types a user can add to a page, a step or a lesson. Every card is a label around a radio, so picking works with a click, a tap or the arrow keys without JavaScript, and each card shows a small real example of the block instead of grey bars. Install with `npx omniaui add type-picker`. [All blocks](./blocks.md).
 
@@ -290,7 +290,7 @@ The same picker in a 22rem panel, as in the side panel of an editor. The contain
 HTML:
 
 ```html
-<section class="oc-block-type-picker max-inline-size-88" aria-labelledby="oc-picker-title-panel">
+<section class="oc-block-type-picker max-inline-size-22" aria-labelledby="oc-picker-title-panel">
   <div class="oc-block-type-picker-head">
     <h2 class="oc-block-type-picker-title" id="oc-picker-title-panel">Add a block</h2>
     <p class="oc-block-type-picker-text">Pick what to add to Step 1 of Route 1. Click a card or use the arrow keys.</p>
@@ -453,7 +453,7 @@ export function Example({ onAdd, onCancel }: { onAdd: (type: string) => void; on
   const [type, setType] = useState("text");
   return (
     <BlockTypePicker
-      className="max-inline-size-88"
+      className="max-inline-size-22"
       title="Add a block"
       text="Pick what to add to Step 1 of Route 1. Click a card or use the arrow keys."
       categories={categories}
@@ -497,7 +497,7 @@ const emit = defineEmits<{ add: [type: string]; cancel: [] }>()
 <template>
   <OcBlockTypePicker
     v-model="type"
-    class="max-inline-size-88"
+    class="max-inline-size-22"
     title="Add a block"
     text="Pick what to add to Step 1 of Route 1. Click a card or use the arrow keys."
     :categories="categories"
@@ -527,7 +527,7 @@ Blade:
 ```blade
 <form method="post" action="/steps/1/blocks">
     @csrf
-    <x-oc::block.type-picker class="max-inline-size-88" :categories="[['value' => 'content', 'label' => 'Content'], ['value' => 'question', 'label' => 'Questions'], ['value' => 'media', 'label' => 'Media']]">
+    <x-oc::block.type-picker class="max-inline-size-22" :categories="[['value' => 'content', 'label' => 'Content'], ['value' => 'question', 'label' => 'Questions'], ['value' => 'media', 'label' => 'Media']]">
         <x-slot:title>Add a block</x-slot:title>
         <x-slot:text>Pick what to add to Step 1 of Route 1. Click a card or use the arrow keys.</x-slot:text>
         <legend class="oc-visually-hidden">Block type</legend>
@@ -625,7 +625,7 @@ class TypePickerPanel extends Component
 
 {{-- resources/views/livewire/type-picker-panel.blade.php --}}
 <div>
-    <x-oc::block.type-picker class="max-inline-size-88" :categories="[['value' => 'content', 'label' => 'Content'], ['value' => 'question', 'label' => 'Questions'], ['value' => 'media', 'label' => 'Media']]">
+    <x-oc::block.type-picker class="max-inline-size-22" :categories="[['value' => 'content', 'label' => 'Content'], ['value' => 'question', 'label' => 'Questions'], ['value' => 'media', 'label' => 'Media']]">
         <x-slot:title>Add a block</x-slot:title>
         <x-slot:text>Pick what to add to Step 1 of Route 1. Click a card or use the arrow keys.</x-slot:text>
         <legend class="oc-visually-hidden">Block type</legend>
@@ -701,7 +701,7 @@ In an editor drawer you do not pick and confirm: a click adds the block at once.
 HTML:
 
 ```html
-<section class="oc-block-type-picker oc-block-type-picker--action max-inline-size-104" aria-labelledby="oc-pick-title">
+<section class="oc-block-type-picker oc-block-type-picker--action max-inline-size-26" aria-labelledby="oc-pick-title">
   <div class="oc-block-type-picker-head">
     <h2 class="oc-block-type-picker-title" id="oc-pick-title">Add to Step 1</h2>
     <p class="oc-block-type-picker-text">Click a card to add it, or drag it into the step.</p>
@@ -774,7 +774,7 @@ export function Example({ onAdd }: { onAdd: (type: string) => void }) {
   return (
     <BlockTypePicker
       mode="action"
-      className="max-inline-size-104"
+      className="max-inline-size-26"
       title="Add to Step 1"
       text="Click a card to add it, or drag it into the step."
       search={false}
@@ -810,7 +810,7 @@ function dragStart(option: TypePickerOption, e: DragEvent) {
 <template>
   <OcBlockTypePicker
     mode="action"
-    class="max-inline-size-104"
+    class="max-inline-size-26"
     title="Add to Step 1"
     text="Click a card to add it, or drag it into the step."
     :search="false"
@@ -846,7 +846,7 @@ Blade:
     ];
 @endphp
 <x-oc::block.type-picker mode="action" draggable title="Add to Step 1" text="Click a card to add it, or drag it into the step."
-    :search="false" :options="$options" title-id="oc-pick-title" class="max-inline-size-104" />
+    :search="false" :options="$options" title-id="oc-pick-title" class="max-inline-size-26" />
 ```
 
 Livewire:
@@ -899,7 +899,7 @@ class TypePickerAction extends Component
 {{-- resources/views/livewire/type-picker-action.blade.php --}}
 <div>
     <x-oc::block.type-picker mode="action" draggable title="Add to Step 1" text="Click a card to add it, or drag it into the step."
-        :search="false" :options="$this->options()" title-id="oc-pick-title" class="max-inline-size-104" />
+        :search="false" :options="$this->options()" title-id="oc-pick-title" class="max-inline-size-26" />
 </div>
 ```
 

@@ -1,6 +1,6 @@
 # Barcode
 
-Source: https://omniaui.eu/ui/components/barcode (version 0.19.0)
+Source: https://omniaui.eu/ui/components/barcode (version 0.19.1)
 
 Shows a product or article code as a scannable barcode: EAN-13, EAN-8, UPC-A or Code 128, chosen from the value (or set), or a QR code. `barcode.js` draws it as SVG, with the digits under it and the check digit verified. Black on white in both themes, so scanners and printers read it. [All components](../components.md).
 
@@ -109,7 +109,7 @@ HTML:
   <figure class="oc-barcode oc-barcode--bare" data-value="5400000000010"></figure>
 </div>
 
-<div class="inline-size-32">
+<div class="inline-size-8">
   <figure class="oc-barcode" data-value="5400000000010"></figure>
 </div>
 
@@ -124,7 +124,7 @@ React:
   <Barcode value="5400000000010" variant="bare" />
 </div>
 
-<div className="inline-size-32">
+<div className="inline-size-8">
   <Barcode value="5400000000010" />
 </div>
 
@@ -139,7 +139,7 @@ Vue:
   <OcBarcode value="5400000000010" variant="bare" />
 </div>
 
-<div class="inline-size-32">
+<div class="inline-size-8">
   <OcBarcode value="5400000000010" />
 </div>
 
@@ -157,7 +157,7 @@ Blade:
     <x-oc::barcode value="5400000000010" variant="bare" />
 </div>
 
-<div class="inline-size-32">
+<div class="inline-size-8">
     <x-oc::barcode value="5400000000010" />
 </div>
 

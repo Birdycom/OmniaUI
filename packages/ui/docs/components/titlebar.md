@@ -1,6 +1,6 @@
 # Title bar
 
-Source: https://omniaui.eu/ui/components/titlebar (version 0.19.0)
+Source: https://omniaui.eu/ui/components/titlebar (version 0.19.1)
 
 The top bar of a frameless desktop window (Electron, Tauri) or a widget: a title, an optional subtitle and compact icon buttons. You move the window by dragging the bar; buttons, links and fields in it stay clickable. Once the body scrolls, the bar gets a hairline and a light surface, with a scroll-driven animation and no JavaScript. Pairs with [glass](./glass.md). [All components](../components.md).
 
@@ -13,7 +13,7 @@ Scroll the body: the bar gets its hairline. The close button turns red on hover.
 HTML:
 
 ```html
-<div class="oc-card oc-titlebar-window w-full p-0 overflow-hidden max-inline-size-sm block-size-64">
+<div class="oc-card oc-titlebar-window w-full p-0 overflow-hidden max-inline-size-sm block-size-16">
   <header class="oc-titlebar">
     <div class="oc-titlebar__main"><span class="oc-titlebar__title">App 1</span><span class="oc-titlebar__subtitle">Usage</span></div>
     <div class="oc-titlebar__actions">
@@ -38,7 +38,7 @@ import { Titlebar, TitlebarBody, TitlebarButton, TitlebarWindow, Webicon } from 
 export function Example() {
   // TitlebarWindow + TitlebarBody: the bar gets a hairline as soon as the body scrolls
   return (
-    <TitlebarWindow className="oc-card w-full p-0 overflow-hidden max-inline-size-sm block-size-64">
+    <TitlebarWindow className="oc-card w-full p-0 overflow-hidden max-inline-size-sm block-size-16">
       <Titlebar title="App 1" subtitle="Usage">
         <TitlebarButton label="Refresh"><Webicon name="mdi:refresh" /></TitlebarButton>
         <TitlebarButton label="Minimize"><Webicon name="mdi:window-minimize" /></TitlebarButton>
@@ -63,7 +63,7 @@ import { OcTitlebar, OcTitlebarBody, OcTitlebarButton, OcTitlebarWindow, OcWebic
 
 <template>
   <!-- OcTitlebarWindow + OcTitlebarBody: the bar gets a hairline as soon as the body scrolls -->
-  <OcTitlebarWindow class="oc-card w-full p-0 overflow-hidden max-inline-size-sm block-size-64">
+  <OcTitlebarWindow class="oc-card w-full p-0 overflow-hidden max-inline-size-sm block-size-16">
     <OcTitlebar title="App 1" subtitle="Usage">
       <OcTitlebarButton label="Refresh"><OcWebicon name="mdi:refresh" /></OcTitlebarButton>
       <OcTitlebarButton label="Minimize"><OcWebicon name="mdi:window-minimize" /></OcTitlebarButton>
@@ -81,7 +81,7 @@ import { OcTitlebar, OcTitlebarBody, OcTitlebarButton, OcTitlebarWindow, OcWebic
 Blade:
 
 ```blade
-<div class="oc-card oc-titlebar-window w-full p-0 overflow-hidden max-inline-size-sm block-size-64">
+<div class="oc-card oc-titlebar-window w-full p-0 overflow-hidden max-inline-size-sm block-size-16">
     <x-oc::titlebar title="App 1" subtitle="Usage">
         <x-oc::titlebar-button label="Refresh"><x-oc::webicon name="mdi:refresh" /></x-oc::titlebar-button>
         <x-oc::titlebar-button label="Minimize"><x-oc::webicon name="mdi:window-minimize" /></x-oc::titlebar-button>
@@ -114,7 +114,7 @@ class TitlebarTitleBarWindow extends Component
 
 {{-- resources/views/livewire/titlebar-title-bar-window.blade.php --}}
 <div>
-    <div class="oc-card oc-titlebar-window w-full p-0 overflow-hidden max-inline-size-sm block-size-64">
+    <div class="oc-card oc-titlebar-window w-full p-0 overflow-hidden max-inline-size-sm block-size-16">
         <x-oc::titlebar title="App 1" subtitle="Usage">
             <x-oc::titlebar-button label="Refresh"><x-oc::webicon name="mdi:refresh" /></x-oc::titlebar-button>
             <x-oc::titlebar-button label="Minimize"><x-oc::webicon name="mdi:window-minimize" /></x-oc::titlebar-button>

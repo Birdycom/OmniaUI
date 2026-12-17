@@ -7,7 +7,7 @@ import { forwardRef, useId } from "react";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { attrs, cx, safeHref } from "../utils";
 
-export type TableActionTone = "default" | "primary" | "success" | "destructive";
+export type TableActionTone = "default" | "primary" | "info" | "success" | "destructive";
 
 type IconActionProps = {
   /** Accessible name; also used as the hover title. */

@@ -1,6 +1,6 @@
 # Line and area chart
 
-Source: https://omniaui.eu/ui/components/chart-line (version 0.19.0)
+Source: https://omniaui.eu/ui/components/chart-line (version 0.19.1)
 
 Line, area and sparkline charts for the [chart](./chart.md) family, in inline SVG and CSS only. Hover a month (or Tab to it) to see a tooltip with every series, a cursor line and dots, the way dashboard charts do it, but without a chart library or a script. Colors are the `--oc-chart-1` to `--oc-chart-5` tokens, so light and dark mode work by themselves. Install with `npx omniaui add chart-line`. [All components](../components.md).
 
@@ -13,7 +13,7 @@ Two series with dots (`--dots`). Move the pointer over the chart, or tab through
 HTML:
 
 ```html
-<figure class="oc-chart-line oc-chart-line--dots max-inline-size-160">
+<figure class="oc-chart-line oc-chart-line--dots max-inline-size-40">
   <figcaption class="oc-chart-line__head">
     <span class="oc-chart-line__title">Visitors</span>
     <span class="oc-chart-line__sub">January – June 2026</span>
@@ -66,7 +66,7 @@ export function Example() {
       xLabels={["Jan", "Feb", "Mar", "Apr", "May", "Jun"]}
       label="Visitors per month"
       dots
-      className="max-inline-size-160"
+      className="max-inline-size-40"
     />
   );
 }
@@ -87,7 +87,7 @@ const xLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
 </script>
 
 <template>
-  <OcChartLine title="Visitors" sub="January – June 2026" :series="series" :labels="labels" :x-labels="xLabels" label="Visitors per month" dots class="max-inline-size-160" />
+  <OcChartLine title="Visitors" sub="January – June 2026" :series="series" :labels="labels" :x-labels="xLabels" label="Visitors per month" dots class="max-inline-size-40" />
 </template>
 ```
 
@@ -105,7 +105,7 @@ Blade:
     :x-labels="['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']"
     label="Visitors per month"
     dots
-    class="max-inline-size-160"
+    class="max-inline-size-40"
 />
 ```
 
@@ -139,7 +139,7 @@ class VisitorsChart extends Component
         :x-labels="['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']"
         label="Visitors per month"
         dots
-        class="max-inline-size-160"
+        class="max-inline-size-40"
     />
 </div>
 ```
@@ -153,7 +153,7 @@ Add `--area` to fill under each line. The second series is dashed (`.oc-chart-li
 HTML:
 
 ```html
-<figure class="oc-chart-line oc-chart-line--area max-inline-size-160">
+<figure class="oc-chart-line oc-chart-line--area max-inline-size-40">
   <figcaption class="oc-chart-line__head">
     <span class="oc-chart-line__title">Revenue per month</span>
     <span class="oc-chart-line__value">€ 24.0k</span>
@@ -213,7 +213,7 @@ export function Example() {
       dots={false}
       label="Data points"
       format={(v) => `€ ${v}k`}
-      className="max-inline-size-160"
+      className="max-inline-size-40"
     />
   );
 }
@@ -246,7 +246,7 @@ const xLabels = ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct']
     :rows="5"
     :dots="false"
     label="Data points"
-    class="max-inline-size-160"
+    class="max-inline-size-40"
   />
 </template>
 ```
@@ -269,7 +269,7 @@ Blade:
     :rows="5"
     :dots="false"
     label="Data points"
-    class="max-inline-size-160"
+    class="max-inline-size-40"
 />
 ```
 
@@ -306,7 +306,7 @@ class RevenueChart extends Component
         :rows="5"
         :dots="false"
         label="Data points"
-        class="max-inline-size-160"
+        class="max-inline-size-40"
     />
 </div>
 ```

@@ -1,6 +1,6 @@
 # Attachment
 
-Source: https://omniaui.eu/ui/components/attachment (version 0.19.0)
+Source: https://omniaui.eu/ui/components/attachment (version 0.19.1)
 
 A file chip or an image preview for chat messages and composers. The icon tile shows the extension and is tinted per type (PDF, document, sheet, archive, image); the chip shows the name, the size and, in a composer, a remove button. Upload progress and errors are states on the same chip. Install with `npx omniaui add attachment`. [All components](../components.md).
 
@@ -15,7 +15,7 @@ Hover a file chip or the picture: the frame lights up. In your app each one is a
 HTML:
 
 ```html
-<div class="gap-1.2 grid inline-size-full max-inline-size-160">
+<div class="gap-1.2 grid inline-size-full max-inline-size-40">
   <ul class="oc-attachment-list" aria-label="Files in this message">
     <li><a class="oc-attachment oc-attachment--pdf" href="/files/quote.pdf"><span class="oc-attachment__icon" aria-hidden="true">PDF</span><span class="oc-attachment__body"><span class="oc-attachment__name">Quote kitchen Project 1 v2.pdf</span><span class="oc-attachment__size">1.2 MB</span></span></a></li>
     <li><a class="oc-attachment oc-attachment--sheet" href="/files/measurements.xlsx"><span class="oc-attachment__icon" aria-hidden="true">XLS</span><span class="oc-attachment__body"><span class="oc-attachment__name">Measurements ground floor.xlsx</span><span class="oc-attachment__size">86 KB</span></span></a></li>
@@ -61,7 +61,7 @@ const files: AttachmentFile[] = [
 
 export function Example() {
   return (
-    <div className="gap-1.2 grid inline-size-full max-inline-size-160">
+    <div className="gap-1.2 grid inline-size-full max-inline-size-40">
       {/* the type (icon color) and the icon text come from the extension */}
       <AttachmentList items={files} aria-label="Files in this message" />
 
@@ -92,7 +92,7 @@ const files = [
 </script>
 
 <template>
-  <div class="gap-1.2 grid inline-size-full max-inline-size-160">
+  <div class="gap-1.2 grid inline-size-full max-inline-size-40">
     <!-- the type (icon color) and the icon text come from the extension -->
     <OcAttachmentList :items="files" label="Files in this message" />
 
@@ -110,7 +110,7 @@ const files = [
 Blade:
 
 ```blade
-<div class="gap-1.2 grid inline-size-full max-inline-size-160">
+<div class="gap-1.2 grid inline-size-full max-inline-size-40">
     {{-- the type (icon color) and the icon text come from the extension --}}
     <x-oc::attachment.list label="Files in this message" :items="[
         ['name' => 'Quote kitchen Project 1 v2.pdf', 'size' => '1.2 MB', 'href' => '/files/quote.pdf'],
@@ -148,7 +148,7 @@ class Attachment extends Component
 
 {{-- resources/views/livewire/attachment.blade.php --}}
 <div>
-    <div class="gap-1.2 grid inline-size-full max-inline-size-160">
+    <div class="gap-1.2 grid inline-size-full max-inline-size-40">
         {{-- the type (icon color) and the icon text come from the extension --}}
         <x-oc::attachment.list label="Files in this message" :items="[
             ['name' => 'Quote kitchen Project 1 v2.pdf', 'size' => '1.2 MB', 'href' => '/files/quote.pdf'],

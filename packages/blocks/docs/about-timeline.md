@@ -1,6 +1,6 @@
 # About with timeline
 
-Source: https://omniaui.eu/ui/blocks/about-timeline (version 0.19.0)
+Source: https://omniaui.eu/ui/blocks/about-timeline (version 0.19.1)
 
 An "About us" section: a picture with a floating badge next to the story of the company, ending in the [timeline](https://omniaui.eu/ui/components/timeline) component. Install with `npx omniaui add about-timeline`. [All blocks](./blocks.md).
 

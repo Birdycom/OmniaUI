@@ -1,6 +1,6 @@
 # Form section
 
-Source: https://omniaui.eu/ui/components/form-section (version 0.19.0)
+Source: https://omniaui.eu/ui/components/form-section (version 0.19.1)
 
 A long form in named parts that open and close. Native `<details>`: sections with the same `name` keep one open at a time. A section with an invalid field gets a red edge, also while it is closed, so an error is never hidden. [All components](../components.md).
 
@@ -15,7 +15,7 @@ Plain HTML and CSS. The markup is also available as the snippet `packages/ui/sni
 HTML:
 
 ```html
-<form class="inline-size-cap-176" onsubmit="event.preventDefault()">
+<form class="inline-size-cap-44" onsubmit="event.preventDefault()">
 <details class="oc-form-section" name="contact" open>
   <summary class="oc-form-section__summary">
     <span class="oc-form-section__icon"><iconify-icon icon="mdi:card-account-details-outline" aria-hidden="true"></iconify-icon></span>
@@ -57,7 +57,7 @@ HTML:
 React:
 
 ```tsx
-<form className="inline-size-cap-176" onSubmit={(e) => e.preventDefault()}>
+<form className="inline-size-cap-44" onSubmit={(e) => e.preventDefault()}>
   <FormSection name="contact" open title="General" hint="Name, VAT number and type"
     icon={<Webicon name="mdi:card-account-details-outline" />} status={<Badge variant="success">Complete</Badge>}>
     <FormField label="Name"><Input defaultValue="Company 1" /></FormField>
@@ -82,7 +82,7 @@ React:
 Vue:
 
 ```vue
-<form class="inline-size-cap-176" @submit.prevent>
+<form class="inline-size-cap-44" @submit.prevent>
   <OcFormSection name="contact" open title="General" hint="Name, VAT number and type">
     <template #icon><OcWebicon name="mdi:card-account-details-outline" /></template>
     <template #status><OcBadge variant="success">Complete</OcBadge></template>
@@ -110,7 +110,7 @@ Vue:
 Blade:
 
 ```blade
-<form method="POST" action="{{ route('profile.update') }}" class="inline-size-cap-176">
+<form method="POST" action="{{ route('profile.update') }}" class="inline-size-cap-44">
     @csrf
     <x-oc::form-section name="contact" open title="General" hint="Name, VAT number and type" icon="mdi:card-account-details-outline">
         <x-slot:status><x-oc::badge variant="success">Complete</x-oc::badge></x-slot:status>
@@ -193,7 +193,7 @@ class CompanyForm extends Component
 }
 
 {{-- resources/views/livewire/company-form.blade.php --}}
-<form wire:submit="save" class="inline-size-cap-176">
+<form wire:submit="save" class="inline-size-cap-44">
     @foreach (['general' => ['General', 'Name, VAT number and type', 'mdi:card-account-details-outline'], 'address' => ['Address', 'Invoice and delivery address', 'mdi:map-marker-outline'], 'contact' => ['Contact', 'E-mail and phone', 'mdi:email-outline']] as $key => [$title, $hint, $icon])
         <x-oc::form-section name="contact" :open="$loop->first" :title="$title" :hint="$hint" :icon="$icon"
             :invalid="$this->issues($key) ? 'error' : null" :issues="$this->issues($key) ?: null" wire:key="section-{{ $key }}">
@@ -217,7 +217,7 @@ The red edge above comes from the browser (`:user-invalid`, `aria-invalid`). Whe
 HTML:
 
 ```html
-<div class="inline-size-cap-176">
+<div class="inline-size-cap-44">
 <details class="oc-form-section" name="step" data-issue="error">
   <summary class="oc-form-section__summary">
     <span class="oc-form-section__icon"><iconify-icon icon="mdi:map-marker-outline" aria-hidden="true"></iconify-icon></span>
@@ -315,7 +315,7 @@ class StepForm extends Component
 }
 
 {{-- resources/views/livewire/step-form.blade.php --}}
-<div class="inline-size-cap-176">
+<div class="inline-size-cap-44">
     @php($locationErrors = collect(['latitude', 'longitude'])->filter(fn ($f) => $errors->has($f))->count())
     <x-oc::form-section name="step" title="Location" hint="Where the step starts" icon="mdi:map-marker-outline"
         :invalid="$locationErrors ? 'error' : null" :issues="$locationErrors ?: null">
@@ -343,7 +343,7 @@ class StepForm extends Component
 HTML:
 
 ```html
-<div class="inline-size-cap-144">
+<div class="inline-size-cap-36">
 <details class="oc-form-section oc-form-section--dense" open>
   <summary class="oc-form-section__summary">
     <span class="oc-form-section__icon"><iconify-icon icon="mdi:map-marker-outline" aria-hidden="true"></iconify-icon></span>
@@ -375,7 +375,7 @@ import { FormField, FormSection, Input, Webicon } from "@birdycom/omniaui-react"
 
 export function Example() {
   return (
-    <div className="inline-size-cap-144">
+    <div className="inline-size-cap-36">
       <FormSection title="Address" hint="Where we deliver" icon={<Webicon name="mdi:map-marker-outline" />} dense defaultOpen>
         <FormField label="Street"><Input defaultValue="Main street 1" /></FormField>
         <FormField label="City"><Input defaultValue="City 1" /></FormField>
@@ -458,7 +458,7 @@ class CustomerSheet extends Component
 HTML:
 
 ```html
-<div class="inline-size-cap-144">
+<div class="inline-size-cap-36">
   <details class="oc-form-section" data-module="teal" open>
     <summary class="oc-form-section__summary">
       <span class="oc-form-section__icon"><iconify-icon icon="mdi:truck-outline" aria-hidden="true"></iconify-icon></span>

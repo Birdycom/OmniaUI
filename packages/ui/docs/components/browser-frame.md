@@ -1,6 +1,6 @@
 # Browser frame
 
-Source: https://omniaui.eu/ui/components/browser-frame (version 0.19.0)
+Source: https://omniaui.eu/ui/components/browser-frame (version 0.19.1)
 
 Fake browser chrome (traffic lights, address pill) around a screenshot, a video or live HTML. Made for portfolio cards, product shots and docs. Variants: minimal, dark chrome and a 3D tilt that straightens on hover. [All components](../components.md).
 
@@ -344,7 +344,7 @@ React:
 import { BrowserFrame } from "@birdycom/omniaui-react";
 
 export function Example() {
-  return <BrowserFrame body src="/img/blocks/dashboard-01.jpg" alt="Dashboard with the figures of the day" className="inline-size-cap-96" />;
+  return <BrowserFrame body src="/img/blocks/dashboard-01.jpg" alt="Dashboard with the figures of the day" className="inline-size-cap-24" />;
 }
 ```
 

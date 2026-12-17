@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, "onChange"> {
   /** Current page (1-based). */
@@ -23,7 +23,8 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
         <a
           key={n}
           className="oc-pagination-item"
-          href={hrefFor(n)}
+          // 0.19.1: href goes through safeHref (no javascript: link)
+          href={safeHref(hrefFor(n))}
           aria-current={n === page ? "page" : undefined}
           onClick={
             onPageChange

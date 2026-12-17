@@ -1,6 +1,6 @@
 # Meter row
 
-Source: https://omniaui.eu/ui/components/meter-row (version 0.19.0)
+Source: https://omniaui.eu/ui/components/meter-row (version 0.19.1)
 
 How much of a limit is used: a label, the amount as text, a bar that turns orange and red near the limit, and when it resets. One row per limit, or a list of them. [All components](../components.md).
 
@@ -17,7 +17,7 @@ Label and value above a bar, and a reset line under it. The bar turns orange and
 HTML:
 
 ```html
-<div class="oc-meter-list inline-size-cap-112">
+<div class="oc-meter-list inline-size-cap-28">
   <div class="oc-meter-row" style="--oc-meter: 62%">
     <span class="oc-meter-row__label">Session (5 hours)</span>
     <span class="oc-meter-row__value"><strong>62%</strong> · 31k / 50k tokens</span>
@@ -53,7 +53,7 @@ const meters = [
 // The level (warn from 75%, critical from 90%) follows from the percentage.
 export function Example() {
   return (
-    <MeterList className="inline-size-cap-112">
+    <MeterList className="inline-size-cap-28">
       {meters.map((m) => (
         <MeterRow key={m.label} label={m.label} percent={m.percent} value={m.value} reset={<><Webicon name="mdi:timer-sand" />{m.reset}</>} />
       ))}
@@ -77,7 +77,7 @@ const meters = [
 
 <template>
   <!-- The level (warn from 75%, critical from 90%) follows from the percentage. -->
-  <OcMeterList class="inline-size-cap-112">
+  <OcMeterList class="inline-size-cap-28">
     <OcMeterRow v-for="m in meters" :key="m.label" :label="m.label" :percent="m.percent" :value="m.value" :reset="m.reset" />
   </OcMeterList>
 </template>
@@ -86,7 +86,7 @@ const meters = [
 Blade:
 
 ```blade
-<x-oc::meter-list class="inline-size-cap-112">
+<x-oc::meter-list class="inline-size-cap-28">
     <x-oc::meter-row label="Session (5 hours)" :percent="62" value="31k / 50k tokens" reset="Resets in 2 h 14 min" />
     <x-oc::meter-row label="Week" :percent="81" value="1.6M / 2M tokens" reset="Resets Monday 09:00" />
     <x-oc::meter-row label="Storage" :percent="96" value="9.6 / 10 GB" reset="Upgrade or clean up to keep syncing" />
@@ -117,7 +117,7 @@ class UsageMeters extends Component
 }
 
 {{-- resources/views/livewire/usage-meters.blade.php --}}
-<x-oc::meter-list class="inline-size-cap-112">
+<x-oc::meter-list class="inline-size-cap-28">
     @foreach ($meters as $meter)
         <x-oc::meter-row :label="$meter['label']" :percent="$meter['percent']" :value="$meter['value']" :reset="$meter['reset']" />
     @endforeach
@@ -133,7 +133,7 @@ A muted second reading under the bar with its own thin bar (`.oc-meter-row__sub`
 HTML:
 
 ```html
-<div class="oc-meter-list oc-meter-list--dense inline-size-cap-96">
+<div class="oc-meter-list oc-meter-list--dense inline-size-cap-24">
   <div class="oc-meter-row" style="--oc-meter: 34%">
     <span class="oc-meter-row__label">CPU</span>
     <span class="oc-meter-row__value"><strong>34%</strong><span class="oc-reading">52 °C</span></span>
@@ -161,7 +161,7 @@ import { MeterList, MeterRow, Reading } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <MeterList variant="dense" className="inline-size-cap-96">
+    <MeterList variant="dense" className="inline-size-cap-24">
       <MeterRow label="CPU" percent={34} value={<Reading>52 °C</Reading>} />
       <MeterRow label="GPU" percent={81} value={<Reading level="warm">74 °C</Reading>} sub="VRAM 2.7 / 8.0 GB" subPercent={34} />
       <MeterRow label="Memory" percent={58} value="18.6 / 32 GB" sub="Swap 1.2 / 4 GB" subPercent={30} />
@@ -178,7 +178,7 @@ import { OcMeterList, OcMeterRow, OcReading } from '@birdycom/omniaui-vue'
 </script>
 
 <template>
-  <OcMeterList variant="dense" class="inline-size-cap-96">
+  <OcMeterList variant="dense" class="inline-size-cap-24">
     <OcMeterRow label="CPU" :percent="34">
       <template #value><OcReading>52 °C</OcReading></template>
     </OcMeterRow>
@@ -193,7 +193,7 @@ import { OcMeterList, OcMeterRow, OcReading } from '@birdycom/omniaui-vue'
 Blade:
 
 ```blade
-<x-oc::meter-list variant="dense" class="inline-size-cap-96">
+<x-oc::meter-list variant="dense" class="inline-size-cap-24">
     <x-oc::meter-row label="CPU" :percent="34">
         <x-slot:value><x-oc::reading>52 °C</x-oc::reading></x-slot:value>
     </x-oc::meter-row>
@@ -229,7 +229,7 @@ class SystemMeters extends Component
 }
 
 {{-- resources/views/livewire/system-meters.blade.php --}}
-<x-oc::meter-list wire:poll.5s variant="dense" class="inline-size-cap-96">
+<x-oc::meter-list wire:poll.5s variant="dense" class="inline-size-cap-24">
     <x-oc::meter-row label="CPU" :percent="$cpu">
         <x-slot:value><x-oc::reading>52 °C</x-oc::reading></x-slot:value>
     </x-oc::meter-row>
@@ -249,7 +249,7 @@ The list has its own wrapper: `<MeterList>` in React, `<OcMeterList>` in Vue and
 HTML:
 
 ```html
-<div class="oc-meter-list oc-meter-list--compact oc-meter-list--live inline-size-cap-96">
+<div class="oc-meter-list oc-meter-list--compact oc-meter-list--live inline-size-cap-24">
   <div class="oc-meter-row" style="--oc-meter: 42%">
     <span class="oc-meter-row__label">Uploads</span>
     <span class="oc-meter-row__value"><strong>42%</strong> · 21 / 50 files</span>
@@ -270,7 +270,7 @@ import { MeterList, MeterRow } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <MeterList variant="compact" live className="inline-size-cap-96">
+    <MeterList variant="compact" live className="inline-size-cap-24">
       <MeterRow label="Uploads" percent={42} value="21 / 50 files" />
       <MeterRow label="Queue" percent={78} value="78 / 100 jobs" />
     </MeterList>
@@ -286,7 +286,7 @@ import { OcMeterList, OcMeterRow } from '@birdycom/omniaui-vue'
 </script>
 
 <template>
-  <OcMeterList variant="compact" live class="inline-size-cap-96">
+  <OcMeterList variant="compact" live class="inline-size-cap-24">
     <OcMeterRow label="Uploads" :percent="42" value="21 / 50 files" />
     <OcMeterRow label="Queue" :percent="78" value="78 / 100 jobs" />
   </OcMeterList>
@@ -296,7 +296,7 @@ import { OcMeterList, OcMeterRow } from '@birdycom/omniaui-vue'
 Blade:
 
 ```blade
-<x-oc::meter-list variant="compact" live class="inline-size-cap-96">
+<x-oc::meter-list variant="compact" live class="inline-size-cap-24">
     <x-oc::meter-row label="Uploads" :percent="42" value="21 / 50 files" />
     <x-oc::meter-row label="Queue" :percent="78" value="78 / 100 jobs" />
 </x-oc::meter-list>
@@ -325,7 +325,7 @@ class QueueMeters extends Component
 }
 
 {{-- resources/views/livewire/queue-meters.blade.php --}}
-<x-oc::meter-list wire:poll.5s variant="compact" live class="inline-size-cap-96">
+<x-oc::meter-list wire:poll.5s variant="compact" live class="inline-size-cap-24">
     <x-oc::meter-row label="Uploads" :percent="$uploads" value="{{ $uploads * 50 / 100 }} / 50 files" />
     <x-oc::meter-row label="Queue" :percent="$queue" value="{{ $queue }} / 100 jobs" />
 </x-oc::meter-list>

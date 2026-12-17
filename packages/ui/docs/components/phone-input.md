@@ -1,6 +1,6 @@
 # Phone input
 
-Source: https://omniaui.eu/ui/components/phone-input (version 0.19.0)
+Source: https://omniaui.eu/ui/components/phone-input (version 0.19.1)
 
 A country dial code (native `<select>`) and the national number (`type="tel"`) inside one frame. Mobile keyboards show digits, autofill fills the number, and the browser checks the `pattern`. The React and Vue wrappers add digit grouping and return one value like `+32470123456`. [All components](../components.md).
 
@@ -15,7 +15,7 @@ Pick a country code and type the number. The code and the number are one control
 HTML:
 
 ```html
-<div class="oc-field max-inline-size-88">
+<div class="oc-field max-inline-size-22">
   <label class="oc-field-label" for="oc-phone-demo">Mobile number</label>
   <div class="oc-phone-input">
     <select class="oc-phone-input-dial" name="phone_dial" aria-label="Country code">
@@ -35,7 +35,7 @@ React:
 ```tsx
 const [phone, setPhone] = useState("");
 
-<FormField label="Mobile number" description="Digits only; spaces are fine." className="max-inline-size-88">
+<FormField label="Mobile number" description="Digits only; spaces are fine." className="max-inline-size-22">
   <PhoneInput name="phone" value={phone} onChange={setPhone} defaultDial="+32" placeholder="470 12 34 56" pattern="[0-9 ]{8,14}" />
 </FormField>
 ```
@@ -51,7 +51,7 @@ const phone = ref('')
 </script>
 
 <template>
-  <OcFormField label="Mobile number" description="Digits only; spaces are fine." class="max-inline-size-88" v-slot="f">
+  <OcFormField label="Mobile number" description="Digits only; spaces are fine." class="max-inline-size-22" v-slot="f">
     <OcPhoneInput :id="f.id" v-model="phone" name="phone" default-dial="+32" placeholder="470 12 34 56" pattern="[0-9 ]{8,14}" :aria-describedby="f.describedBy" />
   </OcFormField>
 </template>
@@ -60,7 +60,7 @@ const phone = ref('')
 Blade:
 
 ```blade
-<x-oc::form-field label="Mobile number" for="phone" name="phone" description="Digits only; spaces are fine." class="max-inline-size-88">
+<x-oc::form-field label="Mobile number" for="phone" name="phone" description="Digits only; spaces are fine." class="max-inline-size-22">
     <x-oc::phone-input id="phone" name="phone" dial-name="phone_dial" :dial="old('phone_dial', '+32')" :value="old('phone')" placeholder="470 12 34 56" pattern="[0-9 ]{8,14}" />
 </x-oc::form-field>
 ```
@@ -98,7 +98,7 @@ class MobileNumber extends Component
 {{-- resources/views/livewire/mobile-number.blade.php --}}
 <form wire:submit="save">
     {{-- dial-model binds the country code (wire:model on the select); wire:model binds the number --}}
-    <x-oc::form-field label="Mobile number" for="phone" name="phone" description="Digits only; spaces are fine." class="max-inline-size-88">
+    <x-oc::form-field label="Mobile number" for="phone" name="phone" description="Digits only; spaces are fine." class="max-inline-size-22">
         <x-oc::phone-input id="phone" dial-model="dial" wire:model.blur="phone" :error="$errors->has('phone')" placeholder="470 12 34 56" />
     </x-oc::form-field>
 </form>
@@ -113,7 +113,7 @@ Set `aria-invalid="true"` on the number (server error), or let `:user-invalid` m
 HTML:
 
 ```html
-<div class="oc-field max-inline-size-88">
+<div class="oc-field max-inline-size-22">
   <label class="oc-field-label" for="oc-phone-error">Phone</label>
   <div class="oc-phone-input">
     <select class="oc-phone-input-dial" aria-label="Country code"><option>NL +31</option></select>
@@ -121,7 +121,7 @@ HTML:
   </div>
   <p class="oc-field-error" id="oc-phone-error-msg">This number is too short.</p>
 </div>
-<div class="oc-phone-input oc-phone-input--sm max-inline-size-64">
+<div class="oc-phone-input oc-phone-input--sm max-inline-size-16">
   <select class="oc-phone-input-dial" aria-label="Country code"><option>BE +32</option></select>
   <input class="oc-phone-input-number" type="tel" placeholder="470 12 34 56" aria-label="Phone (small)">
 </div>
@@ -130,28 +130,28 @@ HTML:
 React:
 
 ```tsx
-<FormField label="Phone" error="This number is too short." className="max-inline-size-88">
+<FormField label="Phone" error="This number is too short." className="max-inline-size-22">
   <PhoneInput defaultValue="+3112" defaultDial="+31" countries={[{ dial: "+31", label: "NL +31" }]} error />
 </FormField>
-<PhoneInput size="sm" className="max-inline-size-64" countries={[{ dial: "+32", label: "BE +32" }]} placeholder="470 12 34 56" aria-label="Phone (small)" />
+<PhoneInput size="sm" className="max-inline-size-16" countries={[{ dial: "+32", label: "BE +32" }]} placeholder="470 12 34 56" aria-label="Phone (small)" />
 ```
 
 Vue:
 
 ```vue
-<OcFormField label="Phone" error="This number is too short." class="max-inline-size-88" v-slot="f">
+<OcFormField label="Phone" error="This number is too short." class="max-inline-size-22" v-slot="f">
   <OcPhoneInput :id="f.id" model-value="+3112" :countries="[{ dial: '+31', label: 'NL +31' }]" error :aria-describedby="f.describedBy" />
 </OcFormField>
-<OcPhoneInput size="sm" class="max-inline-size-64" :countries="[{ dial: '+32', label: 'BE +32' }]" placeholder="470 12 34 56" aria-label="Phone (small)" />
+<OcPhoneInput size="sm" class="max-inline-size-16" :countries="[{ dial: '+32', label: 'BE +32' }]" placeholder="470 12 34 56" aria-label="Phone (small)" />
 ```
 
 Blade:
 
 ```blade
-<x-oc::form-field label="Phone" for="phone-error" error="This number is too short." class="max-inline-size-88">
+<x-oc::form-field label="Phone" for="phone-error" error="This number is too short." class="max-inline-size-22">
     <x-oc::phone-input id="phone-error" dial="+31" :countries="['+31' => 'NL +31']" value="12" error aria-describedby="phone-error-error" />
 </x-oc::form-field>
-<div class="max-inline-size-64">
+<div class="max-inline-size-16">
     <x-oc::phone-input size="sm" :countries="['+32' => 'BE +32']" placeholder="470 12 34 56" aria-label="Phone (small)" />
 </div>
 ```
@@ -197,10 +197,10 @@ class PhoneCheck extends Component
 
 {{-- resources/views/livewire/phone-check.blade.php --}}
 <div>
-    <x-oc::form-field label="Phone" for="phone" name="phone" class="max-inline-size-88">
+    <x-oc::form-field label="Phone" for="phone" name="phone" class="max-inline-size-22">
         <x-oc::phone-input id="phone" dial="+31" :countries="['+31' => 'NL +31']" wire:model.blur="phone" :error="$errors->has('phone')" />
     </x-oc::form-field>
-    <div class="max-inline-size-64">
+    <div class="max-inline-size-16">
         <x-oc::phone-input size="sm" :countries="['+32' => 'BE +32']" placeholder="470 12 34 56" aria-label="Phone (small)" />
     </div>
 </div>

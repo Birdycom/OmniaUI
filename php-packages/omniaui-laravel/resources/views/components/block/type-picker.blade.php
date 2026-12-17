@@ -141,8 +141,13 @@
 @endif
 @once
     <script>
+      // 0.19.1: bound on DOMContentLoaded, so a second block further down the page works too.
       // Optional: filter the cards of every .oc-block-type-picker by search text and category. Without it all cards stay visible.
+      (() => {
+      const bind = () => {
       document.querySelectorAll(".oc-block-type-picker").forEach((picker) => {
+        if (picker.dataset.ocBound) return;
+        picker.dataset.ocBound = "1";
         const filter = () => {
           const q = (picker.querySelector(".oc-block-type-picker-search")?.value || "").trim().toLowerCase();
           const cat = picker.querySelector(".oc-block-type-picker-cats input:checked")?.value || "all";
@@ -156,5 +161,8 @@
         };
         picker.addEventListener("input", (e) => { if (e.target.closest(".oc-block-type-picker-tools")) filter(); });
       });
+      };
+      document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", bind) : bind();
+      })();
     </script>
 @endonce

@@ -9,7 +9,7 @@
      (ms, default 250); selected (['value' => 42, 'label' => 'Company 42', ...]: label of a value that is not in options);
      clear-label (first row that clears); manage-href + manage-label (footer link outside the listbox); allow-custom-from-search
      + custom-label ('Use "{query}"'); portal (floating list; 0.18.0: in the top layer as popover="manual" where the browser has popovers, so it works
-     inside a modal dialog, sheet or drawer, else in document.body while open); variant ("ledger"); module (data-module).
+     inside a modal dialog, sheet or drawer, else in document.body while open); variant ("ledger"); columns (0.19.1: two columns in the list: the label (a code) on a fixed width, the description beside it); module (data-module).
      Header trigger (0.17.2): trigger-variant ("ghost": no border, shadow or margin, muted text that gets fuller on hover with
      a light background), size ("full" default | "header": 36px high, 6.5rem to 14rem wide; portal is on unless
      :portal="false"), icon-only (with size="header": a square 36x36 button that shows trigger-label, else the icon / image
@@ -20,7 +20,7 @@
     'options' => [], 'value' => null, 'name' => null, 'label' => 'Choose', 'placeholder' => null, 'icon' => null, 'empty' => 'No results', 'id' => null,
     'valueType' => 'string', 'search' => null, 'searchUrl' => null, 'searchDelay' => null, 'loadingText' => null, 'selected' => null,
     'clearLabel' => null, 'manageHref' => null, 'manageLabel' => 'Manage', 'allowCustomFromSearch' => false, 'customLabel' => 'Use "{query}"',
-    'portal' => null, 'variant' => null, 'module' => null,
+    'portal' => null, 'variant' => null, 'columns' => false, 'module' => null,
     'triggerVariant' => null, 'size' => 'full', 'iconOnly' => false, 'triggerLabel' => null, 'triggerAriaLabel' => null,
 ])
 @php($id = $id ?: 'oc-combobox-'.substr(md5(uniqid('', true)), 0, 6))
@@ -35,7 +35,7 @@
 @php($ledger = $variant === 'ledger')
 @php($manageHref = \Omniacss\Laravel\Href::safe($manageHref))
 @php($footer = $manageHref !== null)
-<div {{ $attributes->class(['oc-combobox', 'oc-combobox--ledger' => $ledger, 'oc-combobox--ghost' => $triggerVariant === 'ghost', 'oc-combobox--header' => $header, 'oc-combobox--icon-only' => $iconOnly])->merge(array_filter([
+<div {{ $attributes->class(['oc-combobox', 'oc-combobox--ledger' => $ledger, 'oc-combobox--columns' => $columns, 'oc-combobox--ghost' => $triggerVariant === 'ghost', 'oc-combobox--header' => $header, 'oc-combobox--icon-only' => $iconOnly])->merge(array_filter([
     'data-oc-search' => $search ?: null,
     'data-oc-search-url' => $searchUrl ?: null,
     'data-oc-search-delay' => $searchDelay,

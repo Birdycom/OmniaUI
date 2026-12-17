@@ -1,6 +1,6 @@
 # Decimal input
 
-Source: https://omniaui.eu/ui/components/decimal-input (version 0.19.0)
+Source: https://omniaui.eu/ui/components/decimal-input (version 0.19.1)
 
 A text field for numbers written the local way, like `1.234,56`. `type="number"` does not accept thousands separators, so this uses `type="text"` with `inputmode="decimal"` (numeric keyboard) and a `pattern`. The React and Vue wrappers format the value on blur with `Intl.NumberFormat` and give you a real number. [All components](../components.md).
 
@@ -13,7 +13,7 @@ Plain HTML and CSS. The markup is also available as the snippet `packages/ui/sni
 HTML:
 
 ```html
-<div class="oc-field max-inline-size-64">
+<div class="oc-field max-inline-size-16">
   <label class="oc-field-label" for="oc-decimal-demo">Amount</label>
   <input class="oc-input oc-decimal-input" id="oc-decimal-demo" name="amount" type="text" inputmode="decimal" value="1.234,56" pattern="[0-9.]*(,[0-9]{1,2})?">
 </div>
@@ -24,7 +24,7 @@ React:
 ```tsx
 const [amount, setAmount] = useState<number | null>(1234.56);
 
-<FormField label="Amount" className="max-inline-size-64">
+<FormField label="Amount" className="max-inline-size-16">
   <DecimalInput name="amount" locale="nl-BE" value={amount} onValueChange={setAmount} />
 </FormField>
 ```
@@ -40,7 +40,7 @@ const amount = ref<number | null>(1234.56)
 </script>
 
 <template>
-  <OcFormField label="Amount" class="max-inline-size-64" v-slot="f">
+  <OcFormField label="Amount" class="max-inline-size-16" v-slot="f">
     <OcDecimalInput :id="f.id" v-model="amount" name="amount" locale="nl-BE" />
   </OcFormField>
 </template>
@@ -49,7 +49,7 @@ const amount = ref<number | null>(1234.56)
 Blade:
 
 ```blade
-<x-oc::form-field label="Amount" for="amount" name="amount" class="max-inline-size-64">
+<x-oc::form-field label="Amount" for="amount" name="amount" class="max-inline-size-16">
     <x-oc::decimal-input id="amount" name="amount" :value="old('amount', number_format(1234.56, 2, ',', '.'))" />
 </x-oc::form-field>
 ```
@@ -83,7 +83,7 @@ class AmountField extends Component
 
 {{-- resources/views/livewire/amount-field.blade.php --}}
 <form wire:submit="save">
-    <x-oc::form-field label="Amount" for="amount" name="amount" class="max-inline-size-64">
+    <x-oc::form-field label="Amount" for="amount" name="amount" class="max-inline-size-16">
         <x-oc::decimal-input id="amount" wire:model.blur="amount" :error="$errors->has('amount')" />
     </x-oc::form-field>
 </form>

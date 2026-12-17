@@ -1,6 +1,6 @@
 # Hover card
 
-Source: https://omniaui.eu/ui/components/hover-card (version 0.19.0)
+Source: https://omniaui.eu/ui/components/hover-card (version 0.19.1)
 
 A rich preview that appears when the pointer rests on a link or the trigger gets keyboard focus. One markup, two engines: browsers with `interestfor` open the content as a real popover; all others show it with CSS `:hover` and `:focus-within`. Anchor positioning keeps it next to the trigger. [All components](../components.md).
 
@@ -167,7 +167,7 @@ Preview on hover or focus (`interestfor` + `popover`, with a CSS hover fallback)
 | Prop | Type | Description |
 | --- | --- | --- |
 | `label` | `ReactNode` | Text of the default trigger link. |
-| `href` | `string` | Target of the default trigger link (default "#"). |
+| `href` | `string` | Target of the default trigger link (0.19.1: no href="#"; without a safe href the trigger is a button). |
 | `trigger` | `(id: string) => ReactNode` | Own trigger instead of the link: give it `interestfor={id}` and class `oc-hover-card-trigger`. |
 | `top` | `boolean` | Open above the trigger (`oc-hover-card--top`). |
 | `small` | `boolean` | Narrow card (`oc-hover-card-content--sm`). |

@@ -1,6 +1,6 @@
 # Section block
 
-Source: https://omniaui.eu/ui/components/section-block (version 0.19.0)
+Source: https://omniaui.eu/ui/components/section-block (version 0.19.1)
 
 A section card in three parts: a **header** with title, badges and description, the **content** and an optional **footer**. Use it to group a topic on a page, such as a settings group or a documentation chapter. For the header on its own, see [Section header](./section-header.md).
 
@@ -17,7 +17,7 @@ Props for the header (`title`, `source`, `scss`, `file`, `version`, `description
 HTML:
 
 ```html
-<section class="oc-section oc-section--flush inline-size-cap-160">
+<section class="oc-section oc-section--flush inline-size-cap-40">
   <div class="oc-section-header">
     <h2 class="oc-section-header__title">Notifications</h2>
     <span class="oc-section-header__badge-source oc-badge-source">Settings</span>
@@ -48,7 +48,7 @@ export function Example() {
       description="Choose which e-mails you receive."
       footerTitle="Need more control?"
       footerDescription="Per-project settings live on each project page."
-      className="m-0 inline-size-cap-160"
+      className="m-0 inline-size-cap-40"
     >
       <p className="m-0">Weekly summary, new invoices and payment reminders are on.</p>
     </SectionBlock>
@@ -71,7 +71,7 @@ import { OcSectionBlock } from "@birdycom/omniaui-vue";
     description="Choose which e-mails you receive."
     footer-title="Need more control?"
     footer-description="Per-project settings live on each project page."
-    class="m-0 inline-size-cap-160"
+    class="m-0 inline-size-cap-40"
   >
     <p class="m-0">Weekly summary, new invoices and payment reminders are on.</p>
   </OcSectionBlock>
@@ -82,7 +82,7 @@ Blade:
 
 ```blade
 <x-oc::section-block title="Notifications" source="Settings" version="v1.2" description="Choose which e-mails you receive."
-    footer-title="Need more control?" footer-description="Per-project settings live on each project page." class="m-0 inline-size-cap-160">
+    footer-title="Need more control?" footer-description="Per-project settings live on each project page." class="m-0 inline-size-cap-40">
     <p class="m-0">Weekly summary, new invoices and payment reminders are on.</p>
 </x-oc::section-block>
 ```
@@ -106,7 +106,7 @@ class SectionBlock extends Component
 
 {{-- resources/views/livewire/section-block.blade.php --}}
 <x-oc::section-block title="Notifications" source="Settings" version="v1.2" description="Choose which e-mails you receive."
-    footer-title="Need more control?" footer-description="Per-project settings live on each project page." class="m-0 inline-size-cap-160">
+    footer-title="Need more control?" footer-description="Per-project settings live on each project page." class="m-0 inline-size-cap-40">
     <p class="m-0">Weekly summary, new invoices and payment reminders are on.</p>
 </x-oc::section-block>
 ```
@@ -120,7 +120,7 @@ Every part is optional: leave out the badges and the footer for a plain titled c
 HTML:
 
 ```html
-<section class="oc-section oc-section--flush inline-size-cap-160">
+<section class="oc-section oc-section--flush inline-size-cap-40">
   <div class="oc-section-header">
     <h2 class="oc-section-header__title">Billing</h2>
     <p class="oc-section-header__desc">Invoices, payment method and VAT number.</p>
@@ -138,7 +138,7 @@ import { SectionBlock } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <SectionBlock title="Billing" description="Invoices, payment method and VAT number." className="m-0 inline-size-cap-160">
+    <SectionBlock title="Billing" description="Invoices, payment method and VAT number." className="m-0 inline-size-cap-40">
       <p className="m-0">Next invoice: 1 November.</p>
     </SectionBlock>
   );
@@ -153,7 +153,7 @@ import { OcSectionBlock } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <OcSectionBlock title="Billing" description="Invoices, payment method and VAT number." class="m-0 inline-size-cap-160">
+  <OcSectionBlock title="Billing" description="Invoices, payment method and VAT number." class="m-0 inline-size-cap-40">
     <p class="m-0">Next invoice: 1 November.</p>
   </OcSectionBlock>
 </template>
@@ -162,7 +162,7 @@ import { OcSectionBlock } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<x-oc::section-block title="Billing" description="Invoices, payment method and VAT number." class="m-0 inline-size-cap-160">
+<x-oc::section-block title="Billing" description="Invoices, payment method and VAT number." class="m-0 inline-size-cap-40">
     <p class="m-0">Next invoice: 1 November.</p>
 </x-oc::section-block>
 ```
@@ -187,7 +187,7 @@ class SectionBlockHeaderAndContent extends Component
 }
 
 {{-- resources/views/livewire/section-block-header-and-content.blade.php --}}
-<x-oc::section-block title="Billing" description="Invoices, payment method and VAT number." class="m-0 inline-size-cap-160">
+<x-oc::section-block title="Billing" description="Invoices, payment method and VAT number." class="m-0 inline-size-cap-40">
     <p class="m-0">Next invoice: {{ $nextInvoice }}.</p>
 </x-oc::section-block>
 ```
@@ -201,7 +201,7 @@ The same structure with OmniaCSS utilities alone (border, padding, flex), when y
 HTML:
 
 ```html
-<section class="border border-solid round-3 border-border inline-size-cap-160">
+<section class="border border-solid round-3 border-border inline-size-cap-40">
   <div class="p-2 border-b border-solid border-border">
     <h2 class="m-0 font-clamp-1.2">Notifications</h2>
     <p class="mt-1 mb-0">Choose which e-mails you receive.</p>
@@ -217,7 +217,7 @@ React:
 ```tsx
 export function Example() {
   return (
-    <section className="border border-solid round-3 border-border inline-size-cap-160">
+    <section className="border border-solid round-3 border-border inline-size-cap-40">
       <div className="p-2 border-b border-solid border-border">
         <h2 className="m-0 font-clamp-1.2">Notifications</h2>
         <p className="mt-1 mb-0">Choose which e-mails you receive.</p>
@@ -234,7 +234,7 @@ Vue:
 
 ```vue
 <template>
-  <section class="border border-solid round-3 border-border inline-size-cap-160">
+  <section class="border border-solid round-3 border-border inline-size-cap-40">
     <div class="p-2 border-b border-solid border-border">
       <h2 class="m-0 font-clamp-1.2">Notifications</h2>
       <p class="mt-1 mb-0">Choose which e-mails you receive.</p>
@@ -249,7 +249,7 @@ Vue:
 Blade:
 
 ```blade
-<section class="border border-solid round-3 border-border inline-size-cap-160">
+<section class="border border-solid round-3 border-border inline-size-cap-40">
   <div class="p-2 border-b border-solid border-border">
     <h2 class="m-0 font-clamp-1.2">Notifications</h2>
     <p class="mt-1 mb-0">Choose which e-mails you receive.</p>
@@ -278,7 +278,7 @@ class SectionBlockUtilitiesOnly extends Component
 }
 
 {{-- resources/views/livewire/section-block-utilities-only.blade.php --}}
-<section class="border border-solid round-3 border-border inline-size-cap-160">
+<section class="border border-solid round-3 border-border inline-size-cap-40">
   <div class="p-2 border-b border-solid border-border">
     <h2 class="m-0 font-clamp-1.2">Notifications</h2>
     <p class="mt-1 mb-0">Choose which e-mails you receive.</p>

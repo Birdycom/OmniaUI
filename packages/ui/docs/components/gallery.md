@@ -1,6 +1,6 @@
 # Gallery
 
-Source: https://omniaui.eu/ui/components/gallery (version 0.19.0)
+Source: https://omniaui.eu/ui/components/gallery (version 0.19.1)
 
 One large photo and thumbnails to switch, as on a product page. Every thumbnail is a label with a radio, so clicks, arrow keys and screen readers work without a script; `:has()` shows the photo at the same position (up to eight). [All components](../components.md).
 
@@ -46,7 +46,7 @@ const images = [
 ];
 
 export function Example() {
-  return <Gallery images={images} label="Photos of Product 1" badge="-20%" side className="inline-size-cap-136" />;
+  return <Gallery images={images} label="Photos of Product 1" badge="-20%" side className="inline-size-cap-34" />;
 }
 ```
 

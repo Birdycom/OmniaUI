@@ -1,6 +1,6 @@
 # Tabs
 
-Source: https://omniaui.eu/ui/components/tabs (version 0.19.0)
+Source: https://omniaui.eu/ui/components/tabs (version 0.19.1)
 
 Switch between panels without JavaScript. A hidden radio input in every tab holds the state and `:has()` shows the panel at the same position, so the browser handles clicks, keyboard (arrow keys) and form state. Line tabs by default, with pill and vertical variants. [All components](../components.md).
 
@@ -694,7 +694,7 @@ A row of tabs that does not fit scrolls sideways, without a scroll bar, and the 
 HTML:
 
 ```html
-<div class="oc-tabset inline-size-cap-80">
+<div class="oc-tabset inline-size-cap-20">
   <div class="oc-tab-list" role="tablist">
     <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-scroll" checked> Overview</label>
     <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-scroll"> Teams</label>
@@ -719,7 +719,7 @@ import { Tabs } from "@birdycom/omniaui-react";
 
 export function RoundTabs() {
   return (
-    <div className="inline-size-cap-80">
+    <div className="inline-size-cap-20">
       <Tabs
         name="oc-tabs-scroll"
         tabs={[
@@ -755,7 +755,7 @@ const tabs = [
 </script>
 
 <template>
-  <OcTabs v-model="tab" name="oc-tabs-scroll" :tabs="tabs" class="inline-size-cap-80">
+  <OcTabs v-model="tab" name="oc-tabs-scroll" :tabs="tabs" class="inline-size-cap-20">
     <template #overview>The round at a glance.</template>
     <template #teams>Six teams, 18 players.</template>
     <template #questions>15 questions in 5 stops.</template>
@@ -769,7 +769,7 @@ const tabs = [
 Blade:
 
 ```blade
-<x-oc::tabs name="oc-tabs-scroll" :tabs="['Overview', 'Teams', 'Questions', 'Photos', 'Scores', 'Settings']" class="inline-size-cap-80">
+<x-oc::tabs name="oc-tabs-scroll" :tabs="['Overview', 'Teams', 'Questions', 'Photos', 'Scores', 'Settings']" class="inline-size-cap-20">
     <x-oc::tabs.panel>The round at a glance.</x-oc::tabs.panel>
     <x-oc::tabs.panel>Six teams, 18 players.</x-oc::tabs.panel>
     <x-oc::tabs.panel>15 questions in 5 stops.</x-oc::tabs.panel>
@@ -799,7 +799,7 @@ class RoundTabs extends Component
 }
 
 {{-- resources/views/livewire/round-tabs.blade.php --}}
-<div class="inline-size-cap-80">
+<div class="inline-size-cap-20">
     <x-oc::tabs name="oc-tabs-scroll" :tabs="$tabs">
         @foreach ($tabs as $tab)
             <x-oc::tabs.panel>{{ $tab }}</x-oc::tabs.panel>

@@ -7,6 +7,7 @@
  * module (0.17.0): data-module (blue, green, purple, gold, cyan, pink, red, orange, teal, slate, or your own name).
  */
 import { computed } from 'vue'
+import { safeHref } from '../href'
 
 const props = defineProps<{
   href?: string
@@ -18,14 +19,16 @@ const props = defineProps<{
   disabledFooter?: string
   module?: string
 }>()
-const tag = computed(() => (props.disabled ? 'span' : props.href ? 'a' : 'button'))
+// 0.19.1: href goes through safeHref (no javascript: link)
+const safe = computed(() => safeHref(props.href))
+const tag = computed(() => (props.disabled ? 'span' : safe.value ? 'a' : 'button'))
 </script>
 
 <template>
   <component
     :is="tag"
     class="oc-launcher"
-    :href="tag === 'a' ? href : undefined"
+    :href="tag === 'a' ? safe : undefined"
     :type="tag === 'button' ? 'button' : undefined"
     :aria-current="current ? 'true' : undefined"
     :aria-disabled="disabled ? 'true' : undefined"

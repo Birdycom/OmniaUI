@@ -78,6 +78,8 @@ interface ComboboxBaseProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   portal?: boolean;
   /** Compact bookkeeping look (`oc-combobox--ledger`). */
   variant?: "ledger";
+  /** Two columns in the list: the label (a code) on a fixed width, the description beside it (`oc-combobox--columns`, 0.19.1). */
+  columns?: boolean;
   /** Module colour name: sets `data-module`. */
   module?: string;
   /** 0.17.2: `ghost` = a trigger for a header bar (`oc-combobox--ghost`): no border, shadow or margin, muted text that gets
@@ -171,7 +173,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   {
     options, value, defaultValue, onChange, valueType = "string", label = "Choose", icon, emptyText = "No results", wrapperClassName,
     onSearch, searchDelay = 250, loading, loadingText = "Loading...", selected, clearLabel, manageHref, manageLabel = "Manage", onManage,
-    allowCustomFromSearch, customLabel = 'Use "{query}"', onCustom, portal: portalProp, variant, module,
+    allowCustomFromSearch, customLabel = 'Use "{query}"', onCustom, portal: portalProp, variant, columns, module,
     triggerVariant, size, iconOnly, triggerLabel, triggerAriaLabel,
     className, name, placeholder, id, ...rest
   },
@@ -400,8 +402,9 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     >
       {listbox}
       <div className="oc-combobox-footer">
+        {/* 0.19.1: no href="#" */}
         <a
-          href={safeHref(manageHref) ?? "#"}
+          href={safeHref(manageHref)}
           tabIndex={-1}
           onMouseDown={(e) => e.preventDefault()}
           onClick={(e) => { if (!safeHref(manageHref)) e.preventDefault(); onManage?.(); close(); }}
@@ -415,7 +418,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   return (
     <div
       ref={wrapRef}
-      className={cx("oc-combobox", variant === "ledger" && "oc-combobox--ledger", triggerVariant === "ghost" && "oc-combobox--ghost", header && "oc-combobox--header", iconOnlyOn && "oc-combobox--icon-only", wrapperClassName)}
+      className={cx("oc-combobox", variant === "ledger" && "oc-combobox--ledger", columns && "oc-combobox--columns", triggerVariant === "ghost" && "oc-combobox--ghost", header && "oc-combobox--header", iconOnlyOn && "oc-combobox--icon-only", wrapperClassName)}
       data-open={open ? "" : "false"}
       data-typing={text ? "" : undefined}
       data-module={module}
