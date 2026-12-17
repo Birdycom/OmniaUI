@@ -12,10 +12,8 @@ import type { Component } from 'vue'
 // 0.19.1: href goes through safeHref (no javascript: link)
 import { safeHref } from '../href'
 
-const props = withDefaults(
-  defineProps<{ href?: string; fallbackHref?: string; fallbackLabel?: string; as?: string | Component }>(),
-  { href: '#' },
-)
+// 0.19.1: no href="#"
+const props = defineProps<{ href?: string; fallbackHref?: string; fallbackLabel?: string; as?: string | Component }>()
 const emit = defineEmits<{ back: [] }>()
 const instance = getCurrentInstance()
 

@@ -392,7 +392,8 @@ const portalAttrs = computed(() => (usePortal.value ? { style: byCss.value ? und
           <li v-else-if="!shown.length && !showCustom" class="oc-combobox-empty" role="presentation">{{ emptyText }}</li>
         </ul>
         <div class="oc-combobox-footer">
-          <a :href="safeHref(manageHref) ?? '#'" tabindex="-1" @click="onManageClick">{{ manageLabel }}</a>
+          <!-- 0.19.1: no hash link without a safe href -->
+          <a :href="safeHref(manageHref)" tabindex="-1" @click="onManageClick">{{ manageLabel }}</a>
         </div>
       </div>
       <ul v-else ref="popup" :id="listId" :class="listClass" role="listbox" :aria-label="label" :aria-busy="loading || undefined" v-bind="portalAttrs" @mousedown.prevent>

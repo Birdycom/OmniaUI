@@ -31,3 +31,13 @@ describe('direct href props', () => {
     expect(mount(OcLinkCard as never, { props: { title: 'L', href: '/b' } } as never).find('a').attributes('href')).toBe('/b')
   })
 })
+
+describe('no href="#" leftovers (D23)', () => {
+  it('BackLink, HoverCard and SidebarMenuButton write no link to #', async () => {
+    const { OcHoverCard, OcSidebarMenuButton } = await import('../src')
+    for (const [c, props] of [[OcBackLink, {}], [OcHoverCard, { label: 'Hover' }], [OcSidebarMenuButton, { href: 'javascript:alert(1)' }]] as Array<[unknown, Record<string, unknown>]>) {
+      expect(mount(c as never, { props } as never).html()).not.toContain('href="#"')
+    }
+    expect(mount(OcHoverCard as never, { props: { label: 'Hover' } } as never).find('a').exists()).toBe(false)
+  })
+})

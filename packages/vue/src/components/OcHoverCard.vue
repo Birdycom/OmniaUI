@@ -18,7 +18,8 @@ const id = (attrs.id as string | undefined) ?? useUid('oc-hover-card')
 <template>
   <span :class="['oc-hover-card', top && 'oc-hover-card--top']">
     <slot name="trigger" :id="id">
-      <a v-if="safeHref(href ?? '#')" class="oc-hover-card-trigger" :href="safeHref(href ?? '#')" :interestfor="id">{{ label }}</a>
+      <!-- 0.19.1: no hash link without a safe href -->
+      <a v-if="safeHref(href)" class="oc-hover-card-trigger" :href="safeHref(href)" :interestfor="id">{{ label }}</a>
       <button v-else type="button" class="oc-hover-card-trigger oc-btn oc-btn--link p-0" :interestfor="id">{{ label }}</button>
     </slot>
     <div v-bind="attrs" :id="id" :class="['oc-hover-card-content', small && 'oc-hover-card-content--sm']" popover>

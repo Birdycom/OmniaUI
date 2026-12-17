@@ -27,7 +27,9 @@ const tip = computed(() => {
   const text = (slots.default?.() ?? []).map((n) => (typeof n.children === 'string' ? n.children : '')).join('').trim()
   return text || undefined
 })
-const tag = computed(() => (props.href ? 'a' : 'button'))
+// 0.19.1: no href="#"
+const safe = computed(() => safeHref(props.href))
+const tag = computed(() => (safe.value ? 'a' : 'button'))
 </script>
 
 <template>
@@ -35,7 +37,7 @@ const tag = computed(() => (props.href ? 'a' : 'button'))
     :is="tag"
     :class="['oc-sidebar-menu-button', large && 'oc-sidebar-menu-button--lg', active && 'is-active', tip && 'oc-tooltip oc-tooltip--right']"
     :data-tooltip="tip"
-    :href="tag === 'a' ? (safeHref(href) ?? '#') : undefined"
+    :href="tag === 'a' ? safe : undefined"
     :type="tag === 'button' ? 'button' : undefined"
     :aria-current="current ? 'page' : undefined"
     :aria-disabled="disabled ? 'true' : undefined"

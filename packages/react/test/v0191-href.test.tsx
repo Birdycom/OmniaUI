@@ -35,3 +35,18 @@ describe("direct href props", () => {
     expect(links(container).map((a) => a.getAttribute("href"))).toEqual(["/a", "/b", "/c", "/d"]);
   });
 });
+
+describe("no href=\"#\" leftovers (D23)", () => {
+  it("HoverCard without href and a SidebarMenuButton with a script href render buttons, not links to #", async () => {
+    const { HoverCard, SidebarMenuButton } = await import("../src");
+    const { container } = render(
+      <div>
+        <HoverCard label="Hover">Card</HoverCard>
+        <SidebarMenuButton href={EVIL}>Item</SidebarMenuButton>
+      </div>,
+    );
+    expect(container.innerHTML).not.toContain('href="#"');
+    expect(container.querySelectorAll("a[href]").length).toBe(0);
+    expect(container.querySelectorAll("button").length).toBeGreaterThanOrEqual(2);
+  });
+});

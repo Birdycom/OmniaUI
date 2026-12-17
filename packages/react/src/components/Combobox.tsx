@@ -402,8 +402,9 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     >
       {listbox}
       <div className="oc-combobox-footer">
+        {/* 0.19.1: no href="#" */}
         <a
-          href={safeHref(manageHref) ?? "#"}
+          href={safeHref(manageHref)}
           tabIndex={-1}
           onMouseDown={(e) => e.preventDefault()}
           onClick={(e) => { if (!safeHref(manageHref)) e.preventDefault(); onManage?.(); close(); }}

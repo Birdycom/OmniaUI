@@ -111,7 +111,7 @@ describe("0.17.0 W1 simple components", () => {
   });
 
   it("hover card wires interestfor to the popover", () => {
-    const { container } = render(<HoverCard label="Company 1" top small>Card</HoverCard>);
+    const { container } = render(<HoverCard label="Company 1" href="/a" top small>Card</HoverCard>);
     expect(container.firstElementChild!.className).toBe("oc-hover-card oc-hover-card--top");
     const a = container.querySelector("a.oc-hover-card-trigger")!;
     const c = container.querySelector(".oc-hover-card-content")!;
