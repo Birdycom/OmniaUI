@@ -209,6 +209,62 @@ class DeliveryDate extends Component
 </div>
 ```
 
+### Day, month, year in every language
+
+A native `type="date"` shows the date in the browser language: 12/31/2026 in an English browser. `numeric` always writes it day first (`nl` becomes 31/12/2026, `en` becomes 31/12/2026 too); a language with a region (`en-US`) stays as it is. The value that goes into the form stays `2026-12-31`.
+
+#### Date picker - numeric
+
+HTML:
+
+```html
+<button class="oc-btn oc-btn--outline oc-date-picker-trigger" type="button" popovertarget="oc-dp-pop" aria-haspopup="dialog" data-numeric>
+  <span>31/12/2026</span> <svg data-icon="mdi:calendar-blank-outline" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5a2 2 0 0 0-2-2m0 16H5V8h14z"></path></svg>
+</button>
+<!-- the popover with the calendar is the same as in the demo above -->
+```
+
+React:
+
+```tsx
+import { useState } from "react";
+import { DatePicker } from "@birdycom/omniaui-react";
+
+export function Example() {
+  const [date, setDate] = useState("2026-12-31");
+  return <DatePicker numeric locale="nl" value={date} onChange={setDate} name="date" />;
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { OcDatePicker } from '@birdycom/omniaui-vue'
+
+const date = ref('2026-12-31')
+</script>
+
+<template>
+  <OcDatePicker v-model="date" numeric locale="nl" name="date" />
+</template>
+```
+
+Blade:
+
+```blade
+<x-oc::date-picker numeric locale="nl" name="date" value="2026-12-31" />
+<script type="module" src="/js/oc-calendar.js"></script>
+```
+
+Livewire:
+
+```livewire
+<x-oc::date-picker numeric locale="nl" name="date" :value="$date" />
+{{-- the picked day arrives as 2026-12-31 in the form field "date" --}}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/components-extra.css`. Colors are theme tokens (`--oc-*`), so light and dark mode work without extra classes.
@@ -276,6 +332,7 @@ Trigger button with a calendar in a popover (`.oc-date-picker-trigger` + `.oc-po
 | `placeholder` | `ReactNode` | Text on the trigger while nothing is picked (default "Pick a date"). |
 | `locale` | `string` | Language of the date on the trigger and in the calendar (default: the page). |
 | `format` | `(date: string) => ReactNode` | How the trigger shows the date (default: 16 October 2026). |
+| `numeric` | `boolean` | Show the date as day/month/year (31/12/2026), whatever the browser language (0.19.1). |
 | `name` | `string` | A hidden input with the picked day, for a form. |
 | `min` | `string` |  |
 | `max` | `string` |  |
@@ -290,7 +347,7 @@ Also accepts the attributes of `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "v
 
 #### `<OcDatePicker>`
 
-Trigger button with a calendar in a popover (same markup as packages/ui/snippets/date-picker.html). v-model: '2026-10-16'. A pick closes the popover. placeholder (default "Pick a date"), locale, name (a hidden input for a form), min, max, isDisabled, today, weekStart. Attributes land on the trigger button. Classes: .oc-date-picker-trigger([data-empty]), .oc-popover.oc-popover--calendar 0.18.1: a v-model that is no real '2026-10-16' ('', 'abc') counts as nothing picked; a bad locale falls back to English.
+Trigger button with a calendar in a popover (same markup as packages/ui/snippets/date-picker.html). v-model: '2026-10-16'. A pick closes the popover. placeholder (default "Pick a date"), locale, name (a hidden input for a form), min, max, isDisabled, today, weekStart, numeric (0.19.1: day/month/year, 31/12/2026). Attributes land on the trigger button. Classes: .oc-date-picker-trigger([data-empty]), .oc-popover.oc-popover--calendar 0.18.1: a v-model that is no real '2026-10-16' ('', 'abc') counts as nothing picked; a bad locale falls back to English.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -302,6 +359,7 @@ Trigger button with a calendar in a popover (same markup as packages/ui/snippets
 | `isDisabled` | `(date: string) => boolean` | — |  |
 | `today` | `string` | — |  |
 | `weekStart` | `0 \| 1` | `1` |  |
+| `numeric` | `boolean` | — |  |
 
 | v-model | Type | Default |
 | --- | --- | --- |
@@ -321,6 +379,7 @@ Trigger button with a calendar in a popover (same markup as packages/ui/snippets
 | `today` | `null` |
 | `locale` | `null` |
 | `nav` | `true` |
+| `numeric` | `false` |
 | `id` | `null` |
 
 ## Browser support

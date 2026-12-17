@@ -12,7 +12,7 @@ import { useControllable } from "../hooks";
 import { Calendar } from "./Calendar";
 import type { CalendarProps } from "./Calendar";
 import { Webicon } from "./Webicon";
-import { dateFormat, isIsoDate } from "../../../ui/src/calendar.js";
+import { dateFormat, isIsoDate, numericDateFormat } from "../../../ui/src/calendar.js";
 
 export interface DatePickerProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "defaultValue" | "onChange"> {
   /** The picked day ("2026-10-16"). */
@@ -25,6 +25,8 @@ export interface DatePickerProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   locale?: string;
   /** How the trigger shows the date (default: 16 October 2026). */
   format?: (date: string) => ReactNode;
+  /** Show the date as day/month/year (31/12/2026), whatever the browser language (0.19.1). */
+  numeric?: boolean;
   /** A hidden input with the picked day, for a form. */
   name?: string;
   min?: string;
@@ -43,7 +45,7 @@ const calendarIcon = <Webicon name="mdi:calendar" size="sm" />;
 
 /** Trigger button with a calendar in a popover (`.oc-date-picker-trigger` + `.oc-popover--calendar`). A pick closes it. */
 export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(function DatePicker(
-  { value, defaultValue, onChange, placeholder = "Pick a date", locale, format, name, min, max, isDisabled, today, weekStart, calendarProps, id, className, ...rest },
+  { value, defaultValue, onChange, placeholder = "Pick a date", locale, format, numeric, name, min, max, isDisabled, today, weekStart, calendarProps, id, className, ...rest },
   ref,
 ) {
   const auto = useId().replace(/:/g, "");
@@ -67,7 +69,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
         {...(date ? {} : { "data-empty": "" })}
         {...rest}
       >
-        <span>{date ? (format ? format(date) : longDate(date, locale)) : placeholder}</span> {calendarIcon}
+        <span>{date ? (format ? format(date) : numeric ? numericDateFormat(locale).format(new Date(`${date}T12:00:00`)) : longDate(date, locale)) : placeholder}</span> {calendarIcon}
       </button>
       <div ref={pop} className="oc-popover oc-popover--calendar" id={popId} {...attrs({ popover: "" })}>
         <Calendar {...calendarProps} value={date} onChange={pick} locale={locale} min={min} max={max} isDisabled={isDisabled} today={today} weekStart={weekStart} />

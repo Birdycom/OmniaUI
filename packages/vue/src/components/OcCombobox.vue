@@ -13,7 +13,8 @@ import { safeHref } from '../href'
  * outside the listbox), `allowCustomFromSearch` + `customLabel` + `@custom` (take what was typed), `portal` (floating list;
  * 0.18.0: in the top layer as popover="manual" where the browser has popovers, so it works inside a modal OcDialog,
  * OcSheet or OcDrawer; otherwise teleported to document.body), options with `description`, `image` or `emoji`,
- * `variant="ledger"`, `module`.
+ * `variant="ledger"`, `columns` (0.19.1: two columns in the list: the label (a code) on a fixed width, the description
+ * beside it), `module`.
  * Header trigger (0.17.2): trigger-variant="ghost" (no border, shadow or margin; muted text, fuller on hover with a light
  * background), size="full" (default) | "header" (36px high, 6.5rem to 14rem wide; the list goes to document.body unless
  * :portal="false"), icon-only (with header: a square 36x36 button that shows trigger-label, else the icon / image / emoji
@@ -74,6 +75,8 @@ const props = withDefaults(
     /** Float the list (top layer where the browser has popovers, else document.body) */
     portal?: boolean
     variant?: 'ledger'
+    /** 0.19.1: two columns in the list: the label (a code) on a fixed width, the description beside it */
+    columns?: boolean
     /** Module colour name: data-module */
     module?: string
     /** 0.17.2: ghost = a trigger for a header bar */
@@ -336,7 +339,7 @@ const portalAttrs = computed(() => (usePortal.value ? { style: byCss.value ? und
 <template>
   <div
     ref="wrap"
-    :class="['oc-combobox', variant === 'ledger' && 'oc-combobox--ledger', triggerVariant === 'ghost' && 'oc-combobox--ghost', header && 'oc-combobox--header', iconOnlyOn && 'oc-combobox--icon-only']"
+    :class="['oc-combobox', variant === 'ledger' && 'oc-combobox--ledger', columns && 'oc-combobox--columns', triggerVariant === 'ghost' && 'oc-combobox--ghost', header && 'oc-combobox--header', iconOnlyOn && 'oc-combobox--icon-only']"
     :data-open="open ? '' : 'false'"
     :data-typing="text ? '' : undefined"
     :data-module="module"

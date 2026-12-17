@@ -11,6 +11,7 @@
 // 0.18.1: isIsoDate / isIsoMonth / safeLocale / dateFormat for the React and Vue calendars; a bad page lang falls back
 // to English.
 // 0.19.0: oc-* events carry detail.reason, detail.source and detail.cancel() (see events.js).
+// 0.19.1: numericDateFormat: the day-first numeric date (31/12/2026) for the numeric date picker.
 
 // <oc-event>
 /** 0.19.0: dispatch an oc-* CustomEvent; detail gets reason, source and cancel() (existing detail keys win). */
@@ -71,6 +72,15 @@ export function dateFormat(locale, options) {
   } catch {
     return new Intl.DateTimeFormat("en", options);
   }
+}
+
+/** 0.19.1: the numeric day-first format (31/12/2026) of a locale: "nl" becomes "nl-BE", "en" becomes "en-GB"; any other
+ *  locale (with a region or not) is used as it is. A bad locale falls back to "en-GB". */
+export function numericDateFormat(locale) {
+  const safe = safeLocale(locale);
+  const lang = safe === undefined ? undefined : safe.toLowerCase();
+  const tag = lang === "nl" ? "nl-BE" : lang === "en" ? "en-GB" : safe;
+  return dateFormat(tag ?? "en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
 /** The date `days` after (or before) an ISO date. */

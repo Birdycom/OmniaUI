@@ -316,6 +316,101 @@ class UserTable extends Component
 </div>
 ```
 
+### Footer row
+
+A `<tfoot>` row for totals. It reads as the end of the table and follows the column alignment: a cell with `data-numeric` lines up with the figures above it. In the Vue table pass `footer` (one value per column key); the other layers write the `tfoot` themselves.
+
+#### Footer row
+
+HTML:
+
+```html
+<div class="oc-table-wrap">
+  <table class="oc-table">
+    <thead>
+      <tr><th>Item</th><th data-numeric="">Quantity</th><th data-numeric="">Amount</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Item 1</td><td data-numeric="">2</td><td data-numeric="">€ 40,00</td></tr>
+      <tr><td>Item 2</td><td data-numeric="">5</td><td data-numeric="">€ 125,50</td></tr>
+      <tr><td>Item 3</td><td data-numeric="">1</td><td data-numeric="">€ 9,95</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><th scope="row">Total</th><td data-numeric="">8</td><td data-numeric="">€ 175,45</td></tr>
+    </tfoot>
+  </table>
+</div>
+```
+
+React:
+
+```tsx
+<Table>
+  <thead>
+    <tr><th>Item</th><th data-numeric>Quantity</th><th data-numeric>Amount</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Item 1</td><td data-numeric>2</td><td data-numeric>€ 40,00</td></tr>
+    <tr><td>Item 2</td><td data-numeric>5</td><td data-numeric>€ 125,50</td></tr>
+    <tr><td>Item 3</td><td data-numeric>1</td><td data-numeric>€ 9,95</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Total</th><td data-numeric>8</td><td data-numeric>€ 175,45</td></tr>
+  </tfoot>
+</Table>
+```
+
+Vue:
+
+```vue
+<!-- footer: one value per column key; numeric columns line up on the right -->
+<OcTable :columns="[
+  { key: 'item', label: 'Item' },
+  { key: 'qty', label: 'Quantity', numeric: true },
+  { key: 'amount', label: 'Amount', numeric: true },
+]" :rows="[
+  { id: 1, item: 'Item 1', qty: 2, amount: '€ 40,00' },
+  { id: 2, item: 'Item 2', qty: 5, amount: '€ 125,50' },
+  { id: 3, item: 'Item 3', qty: 1, amount: '€ 9,95' },
+]" :footer="{ item: 'Total', qty: 8, amount: '€ 175,45' }" />
+```
+
+Blade:
+
+```blade
+<x-oc::table>
+    <thead>
+        <tr><th>Item</th><th data-numeric>Quantity</th><th data-numeric>Amount</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Item 1</td><td data-numeric>2</td><td data-numeric>€ 40,00</td></tr>
+        <tr><td>Item 2</td><td data-numeric>5</td><td data-numeric>€ 125,50</td></tr>
+        <tr><td>Item 3</td><td data-numeric>1</td><td data-numeric>€ 9,95</td></tr>
+    </tbody>
+    <tfoot>
+        <tr><th scope="row">Total</th><td data-numeric>8</td><td data-numeric>€ 175,45</td></tr>
+    </tfoot>
+</x-oc::table>
+```
+
+Livewire:
+
+```livewire
+<x-oc::table>
+    <thead>
+        <tr><th>Item</th><th data-numeric>Quantity</th><th data-numeric>Amount</th></tr>
+    </thead>
+    <tbody>
+        @foreach ($lines as $line)
+            <tr wire:key="line-{{ $line['id'] }}"><td>{{ $line['item'] }}</td><td data-numeric>{{ $line['qty'] }}</td><td data-numeric>{{ $line['amount'] }}</td></tr>
+        @endforeach
+    </tbody>
+    <tfoot>
+        <tr><th scope="row">Total</th><td data-numeric>{{ $totalQty }}</td><td data-numeric>{{ $totalAmount }}</td></tr>
+    </tfoot>
+</x-oc::table>
+```
+
 ### Columns by their content, fewer on a narrow screen
 
 `.oc-table--auto` sizes the columns by what is in them: the actions stay narrow and the name gets the room (the default `fixed` layout shares the width equally). `data-hide-below="md"` on a `th` and its `td`s hides that column when the table area is narrower than 32rem (`sm` 24rem, `lg` 48rem); such a table gets narrower instead of scrolling; it measures the table, not the window, so it also works in a side panel. `.oc-table-action-label` next to an action icon shows the text on a wide table and only the icon on a narrow one (or always with `.oc-table-actions--compact`); the title stays as tooltip. Use the tablet and phone buttons above the demo.
@@ -637,7 +732,7 @@ Also accepts the attributes of `TableHTMLAttributes<HTMLTableElement>`.
 
 #### `<OcTable>`
 
-Data table: sortable header (v-model:sort), row selection (v-model:selected), row actions, empty state, density modifiers. Slots: `cell-<key>` (scoped: { row, value }), `actions` (scoped: { row }), `empty`. Free slot (0.17.0): without `columns` the default slot is the inside of the table (your own thead / tbody / rows, e.g. OcSortableRow), with the same wrapper and modifiers. Classes: .oc-table-wrap > .oc-table(--striped/--compact/--borderless/--sticky), .oc-table-sort, .oc-table-actions, .oc-table-empty; aria-sort / aria-selected / data-numeric attributes.
+Data table: sortable header (v-model:sort), row selection (v-model:selected), row actions, empty state, density modifiers. Slots: `cell-<key>` (scoped: { row, value }), `actions` (scoped: { row }), `empty`, `footer-<key>` (0.19.1: one per column key, with the `footer` prop for a totals row). Free slot (0.17.0): without `columns` the default slot is the inside of the table (your own thead / tbody / rows, e.g. OcSortableRow), with the same wrapper and modifiers. Classes: .oc-table-wrap > .oc-table(--striped/--compact/--borderless/--sticky), .oc-table-sort, .oc-table-actions, .oc-table-empty; aria-sort / aria-selected / data-numeric attributes.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -653,6 +748,7 @@ Data table: sortable header (v-model:sort), row selection (v-model:selected), ro
 | `actionsLabel` | `string` | `'Actions'` |  |
 | `selectAllLabel` | `string` | `'Select all'` |  |
 | `layout` | `'fixed' \| 'auto'` | — | 'auto': columns sized by their content. |
+| `footer` | `Record<string, any>` | — | Footer row (totals): one value per column key, rendered in a <tfoot> that follows the column alignment (numeric columns right). Slots footer-<key> override a cell. |
 
 | v-model | Type | Default |
 | --- | --- | --- |
@@ -665,6 +761,7 @@ Data table: sortable header (v-model:sort), row selection (v-model:selected), ro
 | `` `cell-${col.key}` `` |
 | `actions` |
 | `empty` |
+| `` `footer-${col.key}` `` |
 
 ### Blade
 

@@ -23,3 +23,6 @@ export function isIsoMonth(v: unknown): v is string;
 export function safeLocale(v: unknown): string | undefined;
 /** 0.18.1: an Intl.DateTimeFormat that never throws (a bad locale falls back to English). */
 export function dateFormat(locale: unknown, options?: Intl.DateTimeFormatOptions): Intl.DateTimeFormat;
+/** 0.19.1: the numeric day-first format (31/12/2026) of a locale: "nl" becomes "nl-BE", "en" becomes "en-GB"; any other
+ *  locale (with a region or not) is used as it is. A bad locale falls back to "en-GB". */
+export function numericDateFormat(locale: unknown): Intl.DateTimeFormat;

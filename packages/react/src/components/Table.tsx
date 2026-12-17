@@ -53,12 +53,13 @@ export const TableSort = forwardRef<HTMLAnchorElement, TableSortProps>(function 
 
 /** `td.oc-table-actions` */
 /** `compact`: icons only, the labels of `TableActionIcon showLabel` stay hidden. */
-export function TableActions({ className, compact, ...rest }: TdHTMLAttributes<HTMLTableCellElement> & { compact?: boolean }) {
-  return <td className={cx("oc-table-actions", compact && "oc-table-actions--compact", className)} {...rest} />;
+/** tinted: light tint at rest per tone (0.19.1); a stronger one on hover. */
+export function TableActions({ className, compact, tinted, ...rest }: TdHTMLAttributes<HTMLTableCellElement> & { compact?: boolean; tinted?: boolean }) {
+  return <td className={cx("oc-table-actions", compact && "oc-table-actions--compact", tinted && "oc-table-actions--tinted", className)} {...rest} />;
 }
 
 type RowActionProps = {
-  tone?: "default" | "destructive" | "primary" | "success";
+  tone?: "default" | "destructive" | "primary" | "success" | "info";
 } & (
   | (AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })
   | (ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined })

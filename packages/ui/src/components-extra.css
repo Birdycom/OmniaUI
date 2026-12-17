@@ -674,6 +674,18 @@ a.oc-item:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px
   margin-inline-end: 0.2rem;
 }
 .oc-combobox-option[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+/* 0.19.1: two columns: the label (a code, e.g. an account number) on a fixed width on the left, the description on the right.
+   Put .oc-combobox--columns on the wrapper; --oc-combobox-code-width sets the width of the first column (default 5rem). */
+.oc-combobox--columns .oc-combobox-option-text {
+  display: grid;
+  grid-template-columns: var(--oc-combobox-code-width, 5rem) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.75rem;
+  flex: 1;
+  min-inline-size: 0;
+}
+.oc-combobox--columns .oc-combobox-option-label { font-variant-numeric: tabular-nums; font-weight: 600; }
+.oc-combobox--columns .oc-combobox-option-description { margin: 0; overflow-wrap: anywhere; }
 .oc-combobox-option[hidden],
 .oc-combobox-empty[hidden] { display: none; }
 .oc-combobox-group { padding: 0.5rem 0.625rem 0.25rem; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--oc-muted-foreground); }

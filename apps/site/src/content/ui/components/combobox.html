@@ -246,6 +246,53 @@ class PaymentDetails extends Component
 &lt;/div&gt;</oc-code>
           </oc-demo>
 
+          <h3 class="oc-section-content__title mt-2" id="columns">Two columns: code and description <span class="oc-badge-version">v0.19.1</span></h3>
+          <p class="oc-section-content__desc">For lists where the first part is a code (an account number of 3 or 4 digits, a country code): <code>.oc-combobox--columns</code> on the wrapper puts the label on a fixed width on the left and the description beside it. Set the width with <code>--oc-combobox-code-width</code> (default <code>5rem</code>). In React, Vue and Blade pass <code>columns</code>.</p>
+          <oc-demo title="Combobox - two columns" size="tall" hint="Click the field or type a code or a word: the list opens below it.">
+<div class="oc-combobox oc-combobox--columns" data-oc-combobox>
+  <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-account" aria-autocomplete="list" placeholder="Account" aria-label="Account">
+  <input type="hidden" name="account" value="">
+  <ul class="oc-combobox-list" id="oc-cb-account" role="listbox" aria-label="Accounts">
+    <li class="oc-combobox-option" role="option" tabindex="-1" data-value="100"><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">100</span><span class="oc-combobox-option-description">Capital</span></span></li>
+    <li class="oc-combobox-option" role="option" tabindex="-1" data-value="440"><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">440</span><span class="oc-combobox-option-description">Suppliers</span></span></li>
+    <li class="oc-combobox-option" role="option" tabindex="-1" data-value="4000"><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">4000</span><span class="oc-combobox-option-description">Customers</span></span></li>
+    <li class="oc-combobox-option" role="option" tabindex="-1" data-value="6040"><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">6040</span><span class="oc-combobox-option-description">Purchases of goods for resale</span></span></li>
+    <li class="oc-combobox-empty" role="presentation" hidden>No results</li>
+  </ul>
+</div>
+<oc-code lang="html">&lt;div class="oc-combobox oc-combobox--columns" data-oc-combobox&gt;
+  &lt;input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-account" aria-autocomplete="list" placeholder="Account" aria-label="Account"&gt;
+  &lt;input type="hidden" name="account" value=""&gt;
+  &lt;ul class="oc-combobox-list" id="oc-cb-account" role="listbox" aria-label="Accounts"&gt;
+    &lt;li class="oc-combobox-option" role="option" tabindex="-1" data-value="100"&gt;&lt;span class="oc-combobox-option-text"&gt;&lt;span class="oc-combobox-option-label"&gt;100&lt;/span&gt;&lt;span class="oc-combobox-option-description"&gt;Capital&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="oc-combobox-option" role="option" tabindex="-1" data-value="440"&gt;&lt;span class="oc-combobox-option-text"&gt;&lt;span class="oc-combobox-option-label"&gt;440&lt;/span&gt;&lt;span class="oc-combobox-option-description"&gt;Suppliers&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="oc-combobox-option" role="option" tabindex="-1" data-value="4000"&gt;&lt;span class="oc-combobox-option-text"&gt;&lt;span class="oc-combobox-option-label"&gt;4000&lt;/span&gt;&lt;span class="oc-combobox-option-description"&gt;Customers&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="oc-combobox-option" role="option" tabindex="-1" data-value="6040"&gt;&lt;span class="oc-combobox-option-text"&gt;&lt;span class="oc-combobox-option-label"&gt;6040&lt;/span&gt;&lt;span class="oc-combobox-option-description"&gt;Purchases of goods for resale&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="oc-combobox-empty" role="presentation" hidden&gt;No results&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</oc-code>
+<oc-code lang="tsx">const accounts = [
+  { value: "100", label: "100", description: "Capital" },
+  { value: "440", label: "440", description: "Suppliers" },
+  { value: "4000", label: "4000", description: "Customers" },
+  { value: "6040", label: "6040", description: "Purchases of goods for resale" },
+];
+const [account, setAccount] = useState("");
+
+&lt;Combobox columns options={accounts} value={account} onChange={setAccount} label="Account" placeholder="Account" name="account" /&gt;</oc-code>
+<oc-code lang="vue">&lt;OcCombobox v-model="account" columns :options="accounts" label="Account" placeholder="Account" name="account" /&gt;
+&lt;!-- accounts: [{ value: '100', label: '100', description: 'Capital' }, …] --&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::combobox columns name="account" label="Account" placeholder="Account" :options="[
+    '100' =&gt; ['label' =&gt; '100', 'description' =&gt; 'Capital'],
+    '440' =&gt; ['label' =&gt; '440', 'description' =&gt; 'Suppliers'],
+    '4000' =&gt; ['label' =&gt; '4000', 'description' =&gt; 'Customers'],
+    '6040' =&gt; ['label' =&gt; '6040', 'description' =&gt; 'Purchases of goods for resale'],
+]" /&gt;
+&lt;script type="module" src="/js/oc-combobox.js"&gt;&lt;/script&gt;</oc-code>
+<oc-code lang="livewire">&lt;x-oc::combobox columns name="account" label="Account" placeholder="Account" wire:model="account" :options="$accounts" /&gt;
+{{-- $accounts in the component: ['100' =&gt; ['label' =&gt; '100', 'description' =&gt; 'Capital'], …] --}}</oc-code>
+          </oc-demo>
+
           <h3 class="oc-section-content__title mt-2" id="catalog">Catalog mode <span class="oc-badge-version">v0.17.0</span></h3>
           <p class="oc-section-content__desc">For long lists that live on the server: customers, products, ledger codes. The customer field searches while you type (here a fake server that answers after 300 ms; the list shows a loading row meanwhile and an older answer never overwrites a newer one), gives numeric ids, starts with a row that clears the choice and ends with a <em>Manage customers</em> link outside the listbox. It sits in a small scrolling box and uses <code>portal</code>: the list moves to <code>document.body</code> so the box does not cut it off. The unit field is local, uses emoji and the ledger look, and offers what you typed when nothing matches exactly (type <kbd>week</kbd>). Options can have a <code>description</code>, an <code>image</code> or an <code>emoji</code>.</p>
           <oc-demo title="Combobox - catalog mode" size="tall" hint="Click the field or type: the list opens below it, also outside the scrolling box.">

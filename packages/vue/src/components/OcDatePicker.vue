@@ -3,7 +3,8 @@
 /**
  * Trigger button with a calendar in a popover (same markup as packages/ui/snippets/date-picker.html).
  * v-model: '2026-10-16'. A pick closes the popover. placeholder (default "Pick a date"), locale, name (a hidden input
- * for a form), min, max, isDisabled, today, weekStart. Attributes land on the trigger button.
+ * for a form), min, max, isDisabled, today, weekStart, numeric (0.19.1: day/month/year, 31/12/2026). Attributes land on
+ * the trigger button.
  * Classes: .oc-date-picker-trigger([data-empty]), .oc-popover.oc-popover--calendar
  * 0.18.1: a v-model that is no real '2026-10-16' ('', 'abc') counts as nothing picked; a bad locale falls back to English.
  */
@@ -11,7 +12,7 @@ import { computed, ref, useAttrs } from 'vue'
 import { useUid } from '../composables/useUid'
 import OcCalendar from './OcCalendar.vue'
 import OcWebicon from './OcWebicon.vue'
-import { dateFormat, isIsoDate } from '../../../ui/src/calendar.js'
+import { dateFormat, isIsoDate, numericDateFormat } from '../../../ui/src/calendar.js'
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(
@@ -24,6 +25,7 @@ const props = withDefaults(
     isDisabled?: (date: string) => boolean
     today?: string
     weekStart?: 0 | 1
+    numeric?: boolean
   }>(),
   { placeholder: 'Pick a date', weekStart: 1 },
 )
@@ -34,7 +36,9 @@ const pop = ref<HTMLElement | null>(null)
 const date = computed(() => (isIsoDate(model.value) ? model.value : undefined))
 const text = computed(() =>
   date.value
-    ? dateFormat(props.locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${date.value}T12:00:00`))
+    ? props.numeric
+      ? numericDateFormat(props.locale).format(new Date(`${date.value}T12:00:00`))
+      : dateFormat(props.locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${date.value}T12:00:00`))
     : props.placeholder,
 )
 

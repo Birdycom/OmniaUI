@@ -63,7 +63,7 @@
  "vue": [
   {
    "component": "OcTable",
-   "description": "Data table: sortable header (v-model:sort), row selection (v-model:selected), row actions, empty state, density modifiers. Slots: `cell-<key>` (scoped: { row, value }), `actions` (scoped: { row }), `empty`. Free slot (0.17.0): without `columns` the default slot is the inside of the table (your own thead / tbody / rows, e.g. OcSortableRow), with the same wrapper and modifiers. Classes: .oc-table-wrap > .oc-table(--striped/--compact/--borderless/--sticky), .oc-table-sort, .oc-table-actions, .oc-table-empty; aria-sort / aria-selected / data-numeric attributes.",
+   "description": "Data table: sortable header (v-model:sort), row selection (v-model:selected), row actions, empty state, density modifiers. Slots: `cell-<key>` (scoped: { row, value }), `actions` (scoped: { row }), `empty`, `footer-<key>` (0.19.1: one per column key, with the `footer` prop for a totals row). Free slot (0.17.0): without `columns` the default slot is the inside of the table (your own thead / tbody / rows, e.g. OcSortableRow), with the same wrapper and modifiers. Classes: .oc-table-wrap > .oc-table(--striped/--compact/--borderless/--sticky), .oc-table-sort, .oc-table-actions, .oc-table-empty; aria-sort / aria-selected / data-numeric attributes.",
    "props": [
     {
      "name": "columns",
@@ -141,6 +141,12 @@
      "type": "'fixed' | 'auto'",
      "required": false,
      "description": "'auto': columns sized by their content."
+    },
+    {
+     "name": "footer",
+     "type": "Record<string, any>",
+     "required": false,
+     "description": "Footer row (totals): one value per column key, rendered in a <tfoot> that follows the column alignment (numeric columns right). Slots footer-<key> override a cell."
     }
    ],
    "emits": [],
@@ -160,12 +166,13 @@
     "default",
     "`cell-${col.key}`",
     "actions",
-    "empty"
+    "empty",
+    "`footer-${col.key}`"
    ]
   },
   {
    "component": "OcTableActions",
-   "description": "Row actions cell. Two modes: - no `menuLabel`: the default slot holds icon actions (`a` / `button` with class oc-table-actions-icon(--primary/--success/--destructive)). - with `menuLabel`: a three dots trigger opens a native popover; the default slot holds `.oc-dropdown-item`s. Classes: td.oc-table-actions(--icons), .oc-table-actions-icon, .oc-table-actions-more, .oc-dropdown-menu[popover]",
+   "description": "Row actions cell. Two modes: - no `menuLabel`: the default slot holds icon actions (`a` / `button` with class oc-table-actions-icon(--primary/--info/--success/--destructive)). - with `menuLabel`: a three dots trigger opens a native popover; the default slot holds `.oc-dropdown-item`s. Classes: td.oc-table-actions(--icons/--tinted), .oc-table-actions-icon, .oc-table-actions-more, .oc-dropdown-menu[popover]",
    "props": [
     {
      "name": "menuLabel",
@@ -178,6 +185,12 @@
      "type": "boolean",
      "required": false,
      "description": "Icons only: the labels (.oc-table-action-label) stay hidden."
+    },
+    {
+     "name": "tinted",
+     "type": "boolean",
+     "required": false,
+     "description": "0.19.1: light tint at rest per tone; a stronger one on hover."
     }
    ],
    "emits": [],

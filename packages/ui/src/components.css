@@ -2159,9 +2159,10 @@ a.oc-tab-trigger { display: inline-block; color: var(--oc-muted-foreground); tex
 .oc-table th,
 .oc-table td {
   padding: 0.5rem 0.75rem;
-  text-align: left;
   border: 1px solid var(--oc-border);
 }
+/* 0.19.1: zero specificity so text-right / text-center / data-numeric on a th or td win over the default, header and cells share one alignment */
+:where(.oc-table) :where(th, td) { text-align: start; }
 .oc-table th {
   background: var(--oc-muted);
   color: var(--oc-on-muted-foreground);
@@ -2173,6 +2174,16 @@ a.oc-tab-trigger { display: inline-block; color: var(--oc-muted-foreground); tex
 .oc-table thead th {
   border-block-end-width: 2px;
 }
+/* 0.19.1: footer row (totals). It reads as the end of the table and follows the column alignment: a td/th with data-numeric
+   (or .text-right) lines up with the figures above it. */
+.oc-table tfoot th,
+.oc-table tfoot td {
+  background: var(--oc-muted);
+  color: var(--oc-foreground);
+  font-weight: 600;
+  border-block-start-width: 2px;
+}
+.oc-table tfoot th[scope="row"] { text-align: start; }
 .oc-table caption {
   caption-side: top;
   padding-block-end: 0.5rem;
@@ -4338,6 +4349,7 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 .oc-table-row-action:hover { color: var(--oc-foreground); background: var(--oc-accent); }
 .oc-table-row-action--primary:hover { color: var(--oc-primary); background: oklab(from var(--oc-primary) l a b / 0.1); }
 .oc-table-row-action--success:hover { color: var(--oc-success); background: oklab(from var(--oc-success) l a b / 0.1); }
+.oc-table-row-action--info:hover { color: var(--oc-info); background: oklab(from var(--oc-info) l a b / 0.1); }
 .oc-table-row-action--destructive { color: var(--oc-destructive); }
 .oc-table-row-action--destructive:hover { background: oklab(from var(--oc-destructive) l a b / 0.1); }
 .oc-table-row-action:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }

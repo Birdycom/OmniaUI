@@ -104,5 +104,6 @@ test("agents page: snapshot window full width and focusable; badge only on the d
   const navFile = path.join(ROOT, "public/data/oc-components-nav.json");
   const nav = JSON.parse(fs.readFileSync(navFile, "utf8"));
   const agents = nav.leftSections[0].items.find((i) => i.id === "agents");
-  assert.equal(agents.new, "0.19.0", "AI agents has no New label in the sidebar");
+  // 0.19.1: the page was brought by 0.19.0; it is "new" only while 0.19.0 is the newest release named on any page
+  assert.ok(["0.19.0", undefined].includes(agents.new), "AI agents has a wrong New label in the sidebar");
 });

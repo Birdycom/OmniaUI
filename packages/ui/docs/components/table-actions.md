@@ -10,7 +10,7 @@ Plain HTML and CSS; each example shows its markup in the HTML tab.
 
 ### Icon actions
 
-Use icon actions when a row has two or three actions. Each icon needs an `aria-label` (screen readers) and a `title` (tooltip). The tone modifier only colors the hover state, except `--destructive`, which is always red. Snippet: `packages/ui/snippets/table-actions.html`.
+Use icon actions when a row has two or three actions. Each icon needs an `aria-label` (screen readers) and a `title` (tooltip). Put `oc-table-actions--tinted` on the cell for the standard look: a light tint at rest (view = `--success` green, edit = `--info` blue, delete = `--destructive` red), stronger on hover, under a column header that reads Actions. Snippet: `packages/ui/snippets/table-actions.html`.
 
 #### Icon actions
 
@@ -19,21 +19,21 @@ HTML:
 ```html
 <div class="oc-table-wrap">
   <table class="oc-table">
-    <thead><tr><th>Name</th><th>E-mail</th><th class="w-7"><span class="oc-visually-hidden">Actions</span></th></tr></thead>
+    <thead><tr><th>Name</th><th>E-mail</th><th class="oc-table-actions">Actions</th></tr></thead>
     <tbody>
       <tr>
         <td>Contact 1</td><td>info@contact1.example</td>
-        <td class="oc-table-actions oc-table-actions--icons">
-          <a class="oc-table-actions-icon oc-table-actions-icon--primary oc-tooltip" href="#demo" aria-label="View Contact 1" data-tooltip="View"><svg data-icon="mdi:eye-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9a3 3 0 0 1 3 3a3 3 0 0 1-3 3a3 3 0 0 1-3-3a3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5c-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0a9.821 9.821 0 0 0-17.64 0" /></svg></a>
-          <a class="oc-table-actions-icon oc-tooltip" href="#demo" aria-label="Edit Contact 1" data-tooltip="Edit"><svg data-icon="mdi:pencil-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a>
+        <td class="oc-table-actions oc-table-actions--icons oc-table-actions--tinted">
+          <a class="oc-table-actions-icon oc-table-actions-icon--success oc-tooltip" href="#demo" aria-label="View Contact 1" data-tooltip="View"><svg data-icon="mdi:eye-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9a3 3 0 0 1 3 3a3 3 0 0 1-3 3a3 3 0 0 1-3-3a3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5c-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0a9.821 9.821 0 0 0-17.64 0" /></svg></a>
+          <a class="oc-table-actions-icon oc-table-actions-icon--info oc-tooltip" href="#demo" aria-label="Edit Contact 1" data-tooltip="Edit"><svg data-icon="mdi:pencil-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a>
           <button class="oc-table-actions-icon oc-table-actions-icon--destructive oc-tooltip" type="button" aria-label="Delete Contact 1" data-tooltip="Delete"><svg data-icon="mdi:trash-can-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button>
         </td>
       </tr>
       <tr>
         <td>Contact 3</td><td>info@contact3.example</td>
-        <td class="oc-table-actions oc-table-actions--icons">
-          <a class="oc-table-actions-icon oc-table-actions-icon--primary oc-tooltip" href="#demo" aria-label="View Contact 3" data-tooltip="View"><svg data-icon="mdi:eye-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9a3 3 0 0 1 3 3a3 3 0 0 1-3 3a3 3 0 0 1-3-3a3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5c-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0a9.821 9.821 0 0 0-17.64 0" /></svg></a>
-          <a class="oc-table-actions-icon oc-tooltip" href="#demo" aria-label="Edit Contact 3" data-tooltip="Edit"><svg data-icon="mdi:pencil-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a>
+        <td class="oc-table-actions oc-table-actions--icons oc-table-actions--tinted">
+          <a class="oc-table-actions-icon oc-table-actions-icon--success oc-tooltip" href="#demo" aria-label="View Contact 3" data-tooltip="View"><svg data-icon="mdi:eye-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9a3 3 0 0 1 3 3a3 3 0 0 1-3 3a3 3 0 0 1-3-3a3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5c-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0a9.821 9.821 0 0 0-17.64 0" /></svg></a>
+          <a class="oc-table-actions-icon oc-table-actions-icon--info oc-tooltip" href="#demo" aria-label="Edit Contact 3" data-tooltip="Edit"><svg data-icon="mdi:pencil-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a>
           <button class="oc-table-actions-icon oc-table-actions-icon--destructive oc-tooltip" type="button" aria-label="Delete Contact 3" data-tooltip="Delete (locked)" disabled><svg data-icon="mdi:trash-can-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button>
         </td>
       </tr>
@@ -59,14 +59,14 @@ function remove(id: number) {
 export function Example() {
   return (
     <Table>
-      <thead><tr><th>Name</th><th>E-mail</th><th className="w-7"><span className="oc-visually-hidden">Actions</span></th></tr></thead>
+      <thead><tr><th>Name</th><th>E-mail</th><th className="oc-table-actions">Actions</th></tr></thead>
       <tbody>
         {contacts.map((c) => (
           <tr key={c.id}>
             <td>{c.name}</td><td>{c.email}</td>
-            <TableActions className="oc-table-actions--icons">
-              <TableActionIcon label={`View ${c.name}`} tone="primary" href={`/contacts/${c.id}`}><Webicon name="mdi:eye-outline" /></TableActionIcon>
-              <TableActionIcon label={`Edit ${c.name}`} href={`/contacts/${c.id}/edit`}><Webicon name="mdi:pencil-outline" /></TableActionIcon>
+            <TableActions tinted className="oc-table-actions--icons">
+              <TableActionIcon label={`View ${c.name}`} tone="success" href={`/contacts/${c.id}`}><Webicon name="mdi:eye-outline" /></TableActionIcon>
+              <TableActionIcon label={`Edit ${c.name}`} tone="info" href={`/contacts/${c.id}/edit`}><Webicon name="mdi:pencil-outline" /></TableActionIcon>
               <TableActionIcon label={`Delete ${c.name}`} tone="destructive" disabled={c.locked} onClick={() => remove(c.id)}><Webicon name="mdi:trash-can-outline" /></TableActionIcon>
             </TableActions>
           </tr>
@@ -96,13 +96,13 @@ function remove(id: number) {
 <template>
   <div class="oc-table-wrap">
     <table class="oc-table">
-      <thead><tr><th>Name</th><th>E-mail</th><th class="w-7"><span class="oc-visually-hidden">Actions</span></th></tr></thead>
+      <thead><tr><th>Name</th><th>E-mail</th><th class="oc-table-actions">Actions</th></tr></thead>
       <tbody>
         <tr v-for="c in contacts" :key="c.id">
           <td>{{ c.name }}</td><td>{{ c.email }}</td>
-          <OcTableActions>
-            <a class="oc-table-actions-icon oc-table-actions-icon--primary oc-tooltip" :href="`/contacts/${c.id}`" :aria-label="`View ${c.name}`" data-tooltip="View"><OcWebicon name="mdi:eye-outline" /></a>
-            <a class="oc-table-actions-icon oc-tooltip" :href="`/contacts/${c.id}/edit`" :aria-label="`Edit ${c.name}`" data-tooltip="Edit"><OcWebicon name="mdi:pencil-outline" /></a>
+          <OcTableActions tinted>
+            <a class="oc-table-actions-icon oc-table-actions-icon--success oc-tooltip" :href="`/contacts/${c.id}`" :aria-label="`View ${c.name}`" data-tooltip="View"><OcWebicon name="mdi:eye-outline" /></a>
+            <a class="oc-table-actions-icon oc-table-actions-icon--info oc-tooltip" :href="`/contacts/${c.id}/edit`" :aria-label="`Edit ${c.name}`" data-tooltip="Edit"><OcWebicon name="mdi:pencil-outline" /></a>
             <button class="oc-table-actions-icon oc-table-actions-icon--destructive oc-tooltip" type="button" :aria-label="`Delete ${c.name}`" data-tooltip="Delete" :disabled="c.locked" @click="remove(c.id)"><OcWebicon name="mdi:trash-can-outline" /></button>
           </OcTableActions>
         </tr>
@@ -116,21 +116,21 @@ Blade:
 
 ```blade
 <x-oc::table>
-    <thead><tr><th>Name</th><th>E-mail</th><th class="w-7"><span class="oc-visually-hidden">Actions</span></th></tr></thead>
+    <thead><tr><th>Name</th><th>E-mail</th><th class="oc-table-actions">Actions</th></tr></thead>
     <tbody>
         <tr>
             <td>Contact 1</td><td>info@contact1.example</td>
-            <x-oc::table-actions>
-                <a class="oc-table-actions-icon oc-table-actions-icon--primary oc-tooltip" href="#demo" aria-label="View Contact 1" data-tooltip="View"><x-oc::webicon name="mdi:eye-outline" /></a>
-                <a class="oc-table-actions-icon oc-tooltip" href="#demo" aria-label="Edit Contact 1" data-tooltip="Edit"><x-oc::webicon name="mdi:pencil-outline" /></a>
+            <x-oc::table-actions tinted>
+                <a class="oc-table-actions-icon oc-table-actions-icon--success oc-tooltip" href="#demo" aria-label="View Contact 1" data-tooltip="View"><x-oc::webicon name="mdi:eye-outline" /></a>
+                <a class="oc-table-actions-icon oc-table-actions-icon--info oc-tooltip" href="#demo" aria-label="Edit Contact 1" data-tooltip="Edit"><x-oc::webicon name="mdi:pencil-outline" /></a>
                 <button class="oc-table-actions-icon oc-table-actions-icon--destructive oc-tooltip" type="button" aria-label="Delete Contact 1" data-tooltip="Delete"><x-oc::webicon name="mdi:trash-can-outline" /></button>
             </x-oc::table-actions>
         </tr>
         <tr>
             <td>Contact 3</td><td>info@contact3.example</td>
-            <x-oc::table-actions>
-                <a class="oc-table-actions-icon oc-table-actions-icon--primary oc-tooltip" href="#demo" aria-label="View Contact 3" data-tooltip="View"><x-oc::webicon name="mdi:eye-outline" /></a>
-                <a class="oc-table-actions-icon oc-tooltip" href="#demo" aria-label="Edit Contact 3" data-tooltip="Edit"><x-oc::webicon name="mdi:pencil-outline" /></a>
+            <x-oc::table-actions tinted>
+                <a class="oc-table-actions-icon oc-table-actions-icon--success oc-tooltip" href="#demo" aria-label="View Contact 3" data-tooltip="View"><x-oc::webicon name="mdi:eye-outline" /></a>
+                <a class="oc-table-actions-icon oc-table-actions-icon--info oc-tooltip" href="#demo" aria-label="Edit Contact 3" data-tooltip="Edit"><x-oc::webicon name="mdi:pencil-outline" /></a>
                 <button class="oc-table-actions-icon oc-table-actions-icon--destructive oc-tooltip" type="button" aria-label="Delete Contact 3" data-tooltip="Delete (locked)" disabled><x-oc::webicon name="mdi:trash-can-outline" /></button>
             </x-oc::table-actions>
         </tr>
@@ -168,14 +168,14 @@ class TableActionsIconActions extends Component
 {{-- resources/views/livewire/table-actions-icon-actions.blade.php --}}
 <div>
     <x-oc::table>
-        <thead><tr><th>Name</th><th>E-mail</th><th class="w-7"><span class="oc-visually-hidden">Actions</span></th></tr></thead>
+        <thead><tr><th>Name</th><th>E-mail</th><th class="oc-table-actions">Actions</th></tr></thead>
         <tbody>
             @foreach ($contacts as $contact)
                 <tr wire:key="contact-{{ $contact['id'] }}">
                     <td>{{ $contact['name'] }}</td><td>{{ $contact['email'] }}</td>
-                    <x-oc::table-actions>
-                        <a class="oc-table-actions-icon oc-table-actions-icon--primary oc-tooltip" href="/contacts/{{ $contact['id'] }}" aria-label="View {{ $contact['name'] }}" data-tooltip="View"><x-oc::webicon name="mdi:eye-outline" /></a>
-                        <a class="oc-table-actions-icon oc-tooltip" href="/contacts/{{ $contact['id'] }}/edit" aria-label="Edit {{ $contact['name'] }}" data-tooltip="Edit"><x-oc::webicon name="mdi:pencil-outline" /></a>
+                    <x-oc::table-actions tinted>
+                        <a class="oc-table-actions-icon oc-table-actions-icon--success oc-tooltip" href="/contacts/{{ $contact['id'] }}" aria-label="View {{ $contact['name'] }}" data-tooltip="View"><x-oc::webicon name="mdi:eye-outline" /></a>
+                        <a class="oc-table-actions-icon oc-table-actions-icon--info oc-tooltip" href="/contacts/{{ $contact['id'] }}/edit" aria-label="Edit {{ $contact['name'] }}" data-tooltip="Edit"><x-oc::webicon name="mdi:pencil-outline" /></a>
                         <button class="oc-table-actions-icon oc-table-actions-icon--destructive oc-tooltip" type="button" aria-label="Delete {{ $contact['name'] }}" data-tooltip="Delete" @disabled($contact['locked']) wire:click="delete({{ $contact['id'] }})" wire:confirm="Delete {{ $contact['name'] }}?"><x-oc::webicon name="mdi:trash-can-outline" /></button>
                     </x-oc::table-actions>
                 </tr>
@@ -395,7 +395,7 @@ Also accepts the attributes of `TableHTMLAttributes<HTMLTableElement>`.
 
 #### `<OcTable>`
 
-Data table: sortable header (v-model:sort), row selection (v-model:selected), row actions, empty state, density modifiers. Slots: `cell-<key>` (scoped: { row, value }), `actions` (scoped: { row }), `empty`. Free slot (0.17.0): without `columns` the default slot is the inside of the table (your own thead / tbody / rows, e.g. OcSortableRow), with the same wrapper and modifiers. Classes: .oc-table-wrap > .oc-table(--striped/--compact/--borderless/--sticky), .oc-table-sort, .oc-table-actions, .oc-table-empty; aria-sort / aria-selected / data-numeric attributes.
+Data table: sortable header (v-model:sort), row selection (v-model:selected), row actions, empty state, density modifiers. Slots: `cell-<key>` (scoped: { row, value }), `actions` (scoped: { row }), `empty`, `footer-<key>` (0.19.1: one per column key, with the `footer` prop for a totals row). Free slot (0.17.0): without `columns` the default slot is the inside of the table (your own thead / tbody / rows, e.g. OcSortableRow), with the same wrapper and modifiers. Classes: .oc-table-wrap > .oc-table(--striped/--compact/--borderless/--sticky), .oc-table-sort, .oc-table-actions, .oc-table-empty; aria-sort / aria-selected / data-numeric attributes.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -411,6 +411,7 @@ Data table: sortable header (v-model:sort), row selection (v-model:selected), ro
 | `actionsLabel` | `string` | `'Actions'` |  |
 | `selectAllLabel` | `string` | `'Select all'` |  |
 | `layout` | `'fixed' \| 'auto'` | — | 'auto': columns sized by their content. |
+| `footer` | `Record<string, any>` | — | Footer row (totals): one value per column key, rendered in a <tfoot> that follows the column alignment (numeric columns right). Slots footer-<key> override a cell. |
 
 | v-model | Type | Default |
 | --- | --- | --- |
@@ -423,15 +424,17 @@ Data table: sortable header (v-model:sort), row selection (v-model:selected), ro
 | `` `cell-${col.key}` `` |
 | `actions` |
 | `empty` |
+| `` `footer-${col.key}` `` |
 
 #### `<OcTableActions>`
 
-Row actions cell. Two modes: - no `menuLabel`: the default slot holds icon actions (`a` / `button` with class oc-table-actions-icon(--primary/--success/--destructive)). - with `menuLabel`: a three dots trigger opens a native popover; the default slot holds `.oc-dropdown-item`s. Classes: td.oc-table-actions(--icons), .oc-table-actions-icon, .oc-table-actions-more, .oc-dropdown-menu[popover]
+Row actions cell. Two modes: - no `menuLabel`: the default slot holds icon actions (`a` / `button` with class oc-table-actions-icon(--primary/--info/--success/--destructive)). - with `menuLabel`: a three dots trigger opens a native popover; the default slot holds `.oc-dropdown-item`s. Classes: td.oc-table-actions(--icons/--tinted), .oc-table-actions-icon, .oc-table-actions-more, .oc-dropdown-menu[popover]
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `menuLabel` | `string` | — | Accessible name of the overflow trigger, e.g. "Actions for Ada". Turns on menu mode. |
 | `compact` | `boolean` | — | Icons only: the labels (.oc-table-action-label) stay hidden. |
+| `tinted` | `boolean` | — | 0.19.1: light tint at rest per tone; a stronger one on hover. |
 
 | Slot |
 | --- |
