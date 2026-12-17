@@ -1,6 +1,6 @@
 # Tabs
 
-Source: https://omniaui.eu/ui/components/tabs (version 0.19.0)
+Source: https://omniaui.eu/ui/components/tabs (version 0.19.1)
 
 Switch between panels without JavaScript. A hidden radio input in every tab holds the state and `:has()` shows the panel at the same position, so the browser handles clicks, keyboard (arrow keys) and form state. Line tabs by default, with pill and vertical variants. [All components](../components.md).
 

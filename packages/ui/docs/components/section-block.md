@@ -1,6 +1,6 @@
 # Section block
 
-Source: https://omniaui.eu/ui/components/section-block (version 0.19.0)
+Source: https://omniaui.eu/ui/components/section-block (version 0.19.1)
 
 A section card in three parts: a **header** with title, badges and description, the **content** and an optional **footer**. Use it to group a topic on a page, such as a settings group or a documentation chapter. For the header on its own, see [Section header](./section-header.md).
 

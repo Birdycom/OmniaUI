@@ -1,6 +1,6 @@
 # Attachment
 
-Source: https://omniaui.eu/ui/components/attachment (version 0.19.0)
+Source: https://omniaui.eu/ui/components/attachment (version 0.19.1)
 
 A file chip or an image preview for chat messages and composers. The icon tile shows the extension and is tinted per type (PDF, document, sheet, archive, image); the chip shows the name, the size and, in a composer, a remove button. Upload progress and errors are states on the same chip. Install with `npx omniaui add attachment`. [All components](../components.md).
 

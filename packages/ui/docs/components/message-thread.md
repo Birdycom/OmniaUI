@@ -1,6 +1,6 @@
 # Message thread
 
-Source: https://omniaui.eu/ui/components/message-thread (version 0.19.0)
+Source: https://omniaui.eu/ui/components/message-thread (version 0.19.1)
 
 One conversation in a frame: a header with the subject, the people, a status badge and an actions menu; a scroll area on a subtle wallpaper that opens at the newest message; the [chat composer](./chat-composer.md) pinned at the bottom; and a "Sending" overlay. The scroll position, the menu and the layout need no JavaScript. Install with `npx omniaui add message-thread`. [All components](../components.md).
 

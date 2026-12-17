@@ -1,6 +1,6 @@
 # Skeleton
 
-Source: https://omniaui.eu/ui/components/skeleton (version 0.19.0)
+Source: https://omniaui.eu/ui/components/skeleton (version 0.19.1)
 
 Grey placeholder shapes with a soft shimmer, shown while the real content loads, so the page does not jump. Mark the loading area with `aria-busy="true"`. The shimmer stops for people who prefer reduced motion. [All components](../components.md).
 

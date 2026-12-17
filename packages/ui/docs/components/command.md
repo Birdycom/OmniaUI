@@ -1,6 +1,6 @@
 # Command
 
-Source: https://omniaui.eu/ui/components/command (version 0.19.0)
+Source: https://omniaui.eu/ui/components/command (version 0.19.1)
 
 Styling for a search field plus grouped, selectable results. Put it in a `dialog.oc-modal` for a palette. Filtering and `aria-selected` are driven by the wrapper component (set `hidden` on non-matching items). [All components](../components.md).
 

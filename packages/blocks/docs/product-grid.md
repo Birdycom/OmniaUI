@@ -1,6 +1,6 @@
 # Product grid
 
-Source: https://omniaui.eu/ui/blocks/product-grid (version 0.19.0)
+Source: https://omniaui.eu/ui/blocks/product-grid (version 0.19.1)
 
 Grid of product cards. Every card can have its own accent color (.oc-accent--green, --orange, --violet, --cyan, ...): icon tile, tagline and hover border follow it. On hover the card lifts a few pixels after a short delay (0.3s ease, 0.08s), without a glow. Install with `npx omniaui add product-grid`. [All blocks](./blocks.md).
 

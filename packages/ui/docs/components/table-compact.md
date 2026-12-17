@@ -1,6 +1,6 @@
 # Table compact
 
-Source: https://omniaui.eu/ui/components/table-compact (version 0.19.0)
+Source: https://omniaui.eu/ui/components/table-compact (version 0.19.1)
 
 A variant of the [table](./table.md) for inside cards and side panels: small text, striped rows and no outer cell borders, because the card already gives the frame. Wrap a normal `table.oc-table` in `.oc-table-compact`. [All components](../components.md).
 

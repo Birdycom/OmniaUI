@@ -1,6 +1,6 @@
 # Lightbox
 
-Source: https://omniaui.eu/ui/components/lightbox (version 0.19.0)
+Source: https://omniaui.eu/ui/components/lightbox (version 0.19.1)
 
 A full-screen image viewer on a native `<dialog>`: dark blurred backdrop, previous / next, a "2 / 5" counter and a caption. Thumbnails open it with invoker commands, the photos sit in a scroll-snap track and the arrows are plain links, so it works **without JavaScript**. [All components](../components.md).
 

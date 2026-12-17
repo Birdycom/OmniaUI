@@ -1,6 +1,6 @@
 # Image zoom
 
-Source: https://omniaui.eu/ui/components/image-zoom (version 0.19.0)
+Source: https://omniaui.eu/ui/components/image-zoom (version 0.19.1)
 
 A fixed-ratio window around a large image. Pick a zoom level and pan by scrolling, dragging on touch or with the arrow keys. The levels are radio buttons read with `:has()`; the image simply gets wider than its window, so the browser's own scrolling does the panning. No JavaScript. [All components](../components.md).
 
