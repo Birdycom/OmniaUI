@@ -3,7 +3,7 @@
 // With `href` the card is a link, with `onClick` (or `button`) a button; otherwise a plain div.
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 /** `.oc-stat-card-grid`: responsive grid for a row of stat cards. */
 export const StatCardGrid = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(function StatCardGrid(
@@ -47,7 +47,9 @@ export function StatCard({ value, label, icon, trend, trendDirection = "up", ton
       </span>
     </>
   );
-  if (href !== undefined) return <a className={cls} href={href} {...rest}>{content}</a>;
+  // 0.19.1: href goes through safeHref (no javascript: link)
+  const safe = safeHref(href);
+  if (safe !== undefined) return <a className={cls} href={safe} {...rest}>{content}</a>;
   if (onClick || button) return <button className={cls} type="button" onClick={onClick} popoverTarget={popoverTarget} {...rest}>{content}</button>;
   return <div className={cls} {...rest}>{content}</div>;
 }

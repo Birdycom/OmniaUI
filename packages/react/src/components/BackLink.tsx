@@ -2,7 +2,7 @@
 
 import { createElement, forwardRef, useEffect, useState } from "react";
 import type { AnchorHTMLAttributes, ComponentPropsWithRef, ElementType, MouseEvent, ReactElement, ReactNode, RefAttributes } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 /** True when going back stays on this site: the referrer has this origin, or the tab has more than one history entry. */
 export function canGoBack(): boolean {
@@ -73,7 +73,8 @@ export const BackLink = forwardRef<HTMLAnchorElement, BackLinkProps>(function Ba
     event.preventDefault();
     window.history.back();
   };
-  const target = smart ? fallbackHref : href;
+  // 0.19.1: href goes through safeHref (no javascript: link)
+  const target = safeHref(smart ? fallbackHref : href);
   return createElement(
     as ?? "a",
     { ref, className: cx("oc-back-link", className), ...(target !== undefined ? { href: target } : {}), onClick: click, ...rest },

@@ -1,7 +1,7 @@
 // Same markup as packages/ui/snippets/item.html.
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 
 export interface ItemProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   variant?: "default" | "outline" | "muted";
@@ -31,11 +31,13 @@ export const Item = forwardRef<HTMLElement, ItemProps>(function Item(
   { variant = "default", size = "md", interactive, href, title, description, media, icon, image, actions, header, footer, className, children, ...rest },
   ref,
 ) {
-  const Tag = (href ? "a" : "div") as "div";
+  // 0.19.1: href goes through safeHref (no javascript: link)
+  const safe = safeHref(href);
+  const Tag = (safe ? "a" : "div") as "div";
   return (
     <Tag
       ref={ref as React.Ref<HTMLDivElement>}
-      {...(href ? { href } : {})}
+      {...(safe ? { href: safe } : {})}
       className={cx("oc-item", variant !== "default" && `oc-item--${variant}`, size === "sm" && "oc-item--sm", interactive && "oc-item--interactive", className)}
       {...rest}
     >

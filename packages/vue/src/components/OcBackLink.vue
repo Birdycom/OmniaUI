@@ -9,6 +9,8 @@
  */
 import { computed, getCurrentInstance, onMounted, ref } from 'vue'
 import type { Component } from 'vue'
+// 0.19.1: href goes through safeHref (no javascript: link)
+import { safeHref } from '../href'
 
 const props = withDefaults(
   defineProps<{ href?: string; fallbackHref?: string; fallbackLabel?: string; as?: string | Component }>(),
@@ -36,7 +38,7 @@ onMounted(() => {
 })
 const tag = computed(() => props.as ?? 'a')
 /** href only on a plain tag; a router component gets its own `to`. */
-const linkAttrs = computed(() => (typeof tag.value === 'string' ? { href: smart.value ? props.fallbackHref : props.href } : {}))
+const linkAttrs = computed(() => (typeof tag.value === 'string' ? { href: safeHref(smart.value ? props.fallbackHref : props.href) } : {}))
 
 function onClick(event: MouseEvent) {
   // Ctrl/Cmd/Shift/middle click: let the browser open the href in a new tab or window.

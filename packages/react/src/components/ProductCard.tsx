@@ -5,7 +5,7 @@
 
 import { forwardRef, useEffect, useRef } from "react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { useMergedRef } from "../hooks";
 import { initFly } from "../../../ui/src/fly.js";
 
@@ -64,8 +64,10 @@ export const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function Pr
       {more != null && <span className="oc-product-card__more">{more}</span>}
     </>
   );
-  if (href !== undefined) {
-    return <a ref={ref as never} className={cls} href={href} style={{ ...vars, ...style }} {...rest}>{body}</a>;
+  // 0.19.1: href goes through safeHref (no javascript: link)
+  const safe = safeHref(href);
+  if (safe !== undefined) {
+    return <a ref={ref as never} className={cls} href={safe} style={{ ...vars, ...style }} {...rest}>{body}</a>;
   }
   return <article ref={ref as never} className={cls} style={{ ...vars, ...style }} {...rest}>{body}</article>;
 });

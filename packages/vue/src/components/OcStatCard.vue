@@ -6,6 +6,7 @@
  * Classes: .oc-stat-card(--accent/--success/--warning/--stripe), -icon, -body, -value, -label, -trend(--up/--down)
  */
 import { computed } from 'vue'
+import { safeHref } from '../href'
 
 const props = withDefaults(
   defineProps<{
@@ -20,15 +21,17 @@ const props = withDefaults(
   }>(),
   { trendDirection: 'up', tone: 'default' },
 )
-const tag = computed(() => (props.href ? 'a' : props.button ? 'button' : 'div'))
+// 0.19.1: href goes through safeHref (no javascript: link)
+const safe = computed(() => safeHref(props.href))
+const tag = computed(() => (safe.value ? 'a' : props.button ? 'button' : 'div'))
 </script>
 
 <template>
   <component
     :is="tag"
     :class="['oc-stat-card', tone !== 'default' && `oc-stat-card--${tone}`, stripe && 'oc-stat-card--stripe']"
-    :href="href"
-    :type="button && !href ? 'button' : undefined"
+    :href="safe"
+    :type="button && !safe ? 'button' : undefined"
   >
     <span v-if="$slots.icon" class="oc-stat-card-icon" aria-hidden="true"><slot name="icon" /></span>
     <span class="oc-stat-card-body">

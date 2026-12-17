@@ -1,6 +1,8 @@
-{{-- OmniaCSS item (list row). Props: variant (outline|muted), size (sm), href (renders an <a>, interactive), title, description.
+{{-- OmniaCSS item (list row). Props: variant (outline|muted), size (sm), href (renders an <a>, interactive; 0.19.1: href via Href::safe,
+     empty or unsafe = no href), title, description.
      Slots: media (left; wrap in .oc-item-media), actions (right), header / footer (full-width rows), default = extra content inside .oc-item-content. --}}
 @props(['variant' => null, 'size' => null, 'href' => null, 'title' => null, 'description' => null])
+@php $href = \Omniacss\Laravel\Href::safe($href); @endphp
 @php
     $tag = $href ? 'a' : 'div';
     $classes = ['oc-item', 'oc-item--'.$variant => $variant, 'oc-item--'.$size => $size && $size !== 'md', 'oc-item--interactive' => $href];

@@ -5,7 +5,7 @@
 
 import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
-import { cx } from "../utils";
+import { cx, safeHref } from "../utils";
 import { useControllable } from "../hooks";
 
 const AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -41,8 +41,9 @@ export const AlphaTabs = forwardRef<HTMLElement, AlphaTabsProps>(function AlphaT
     const itemCls = cx("oc-alpha-tabs-item", extra);
     if (href) {
       // A disabled link has no href, so it cannot be followed.
+      // 0.19.1: href goes through safeHref (no javascript: link)
       return (
-        <a key={key} className={itemCls} href={disabled ? undefined : href(key)} aria-current={isCurrent ? "true" : undefined} aria-disabled={disabled ? "true" : undefined}>
+        <a key={key} className={itemCls} href={disabled ? undefined : safeHref(href(key))} aria-current={isCurrent ? "true" : undefined} aria-disabled={disabled ? "true" : undefined}>
           {label}
         </a>
       );

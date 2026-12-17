@@ -1,0 +1,37 @@
+// Regression (0.19.1): href props a developer passes directly go through safeHref (no javascript: link).
+import { render } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { AlphaTabs, BackLink, Item, LauncherCard, Pagination, ProductCard, StatCard, VersionBanner } from "../src";
+
+const EVIL = "javascript:alert(1)";
+const links = (el: HTMLElement) => Array.from(el.querySelectorAll("a"));
+
+describe("direct href props", () => {
+  it("drops a script href", () => {
+    const { container } = render(
+      <div>
+        <Item href={EVIL} title="Item" />
+        <ProductCard name="P" href={EVIL} />
+        <StatCard value="1" label="L" href={EVIL} />
+        <VersionBanner version="1.0" href={EVIL} />
+        <LauncherCard title="L" href={EVIL} />
+        <BackLink href={EVIL}>Back</BackLink>
+        <Pagination page={1} pageCount={2} hrefFor={() => EVIL} />
+        <AlphaTabs href={() => EVIL} />
+      </div>,
+    );
+    expect(container.innerHTML).not.toContain("javascript:");
+  });
+
+  it("keeps a normal href", () => {
+    const { container } = render(
+      <div>
+        <Item href="/a" title="Item" />
+        <ProductCard name="P" href="/b" />
+        <StatCard value="1" label="L" href="/c" />
+        <LauncherCard title="L" href="/d" />
+      </div>,
+    );
+    expect(links(container).map((a) => a.getAttribute("href"))).toEqual(["/a", "/b", "/c", "/d"]);
+  });
+});
