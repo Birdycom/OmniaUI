@@ -45,7 +45,8 @@ export const BlockHeroCode = forwardRef<HTMLElement, BlockHeroCodeProps>(functio
       <div className="oc-container oc-split">
         <div>
           {eyebrow != null && <p className="oc-eyebrow">{eyebrow}</p>}
-          <Heading className="oc-display">{title}</Heading>
+          {/* 0.19.1: no empty heading without a title */}
+          {title != null && title !== false && title !== "" && <Heading className="oc-display">{title}</Heading>}
           {lead != null && <p className="oc-lead">{lead}</p>}
           {actions != null && <div className="flex flex-wrap gap-1 mt-2">{actions}</div>}
         </div>

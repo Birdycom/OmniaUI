@@ -50,3 +50,11 @@ describe("no href=\"#\" leftovers (D23)", () => {
     expect(container.querySelectorAll("button").length).toBeGreaterThanOrEqual(2);
   });
 });
+
+describe("hero code without a title (D21)", () => {
+  it("writes no empty heading", async () => {
+    const { BlockHeroCode } = await import("../src");
+    const { container } = render(<BlockHeroCode title={undefined as never} lead="Lead" code="" />);
+    expect(container.querySelector("h1, h2")).toBeNull();
+  });
+});

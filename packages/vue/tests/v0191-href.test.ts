@@ -41,3 +41,12 @@ describe('no href="#" leftovers (D23)', () => {
     expect(mount(OcHoverCard as never, { props: { label: 'Hover' } } as never).find('a').exists()).toBe(false)
   })
 })
+
+describe('hero code without a title (D21)', () => {
+  it('writes no empty heading', async () => {
+    const { OcBlockHeroCode } = await import('../src')
+    const w = mount(OcBlockHeroCode as never, { props: { lead: 'Lead' } } as never)
+    expect(w.find('h1, h2').exists()).toBe(false)
+    expect(mount(OcBlockHeroCode as never, { props: { title: 'T' } } as never).find('h1').exists()).toBe(true)
+  })
+})
