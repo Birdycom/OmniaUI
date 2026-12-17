@@ -17,7 +17,7 @@ Use the round arrows, the dots under the slides, a swipe, or Tab to the slides a
 HTML:
 
 ```html
-<div class="oc-carousel block inline-size-cap-136">
+<div class="oc-carousel block inline-size-cap-34">
   <div class="oc-carousel-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Highlights">
     <div class="oc-carousel-item" id="oc-slide-1" role="group" aria-roledescription="slide" aria-label="1 of 4"><div class="oc-aspect oc-aspect--wide oc-aspect--center"><span class="oc-item-title font-1.7">Slide 1</span></div></div>
     <div class="oc-carousel-item" id="oc-slide-2" role="group" aria-roledescription="slide" aria-label="2 of 4"><div class="oc-aspect oc-aspect--wide oc-aspect--center"><span class="oc-item-title font-1.7">Slide 2</span></div></div>
@@ -43,7 +43,7 @@ const slides = ["Slide 1", "Slide 2", "Slide 3", "Slide 4"];
 
 export function Example() {
   return (
-    <Carousel label="Highlights" className="inline-size-cap-136">
+    <Carousel label="Highlights" className="inline-size-cap-34">
       {slides.map((title, i) => (
         <CarouselItem key={title} id={"slide-" + (i + 1)}>
           <AspectRatio ratio="wide" center><span className="oc-item-title font-1.7">{title}</span></AspectRatio>
@@ -65,7 +65,7 @@ const slides = ['Slide 1', 'Slide 2', 'Slide 3', 'Slide 4']
 </script>
 
 <template>
-  <OcCarousel label="Highlights" class="inline-size-cap-136">
+  <OcCarousel label="Highlights" class="inline-size-cap-34">
     <OcCarouselItem v-for="(title, i) in slides" :key="title" :id="'slide-' + (i + 1)">
       <OcAspectRatio ratio="wide" center><span class="oc-item-title font-1.7">{{ title }}</span></OcAspectRatio>
     </OcCarouselItem>
@@ -77,7 +77,7 @@ Blade:
 
 ```blade
 @php($slides = ['Slide 1', 'Slide 2', 'Slide 3', 'Slide 4'])
-<x-oc::carousel label="Highlights" class="inline-size-cap-136">
+<x-oc::carousel label="Highlights" class="inline-size-cap-34">
     @foreach ($slides as $i => $title)
         <x-oc::carousel.item id="slide-{{ $i + 1 }}">
             <x-oc::aspect-ratio ratio="wide" center><span class="oc-item-title font-1.7">{{ $title }}</span></x-oc::aspect-ratio>
@@ -108,7 +108,7 @@ class Highlights extends Component
 
 {{-- resources/views/livewire/highlights.blade.php --}}
 <div>
-    <x-oc::carousel label="Highlights" class="inline-size-cap-136">
+    <x-oc::carousel label="Highlights" class="inline-size-cap-34">
         @foreach ($slides as $i => $title)
             <x-oc::carousel.item id="slide-{{ $i + 1 }}" wire:key="slide-{{ $i }}">
                 <x-oc::aspect-ratio ratio="wide" center><span class="oc-item-title font-1.7">{{ $title }}</span></x-oc::aspect-ratio>
@@ -130,7 +130,7 @@ HTML:
 <!-- Once per page: the loop buttons need the carousel script (npx omniaui copy-js carousel) -->
 <script type="module" src="/js/oc-carousel.js"></script>
 
-<div class="oc-carousel oc-carousel--loop block inline-size-cap-136">
+<div class="oc-carousel oc-carousel--loop block inline-size-cap-34">
   <div class="oc-carousel-viewport" id="oc-loop-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Looping highlights">
     <div class="oc-carousel-item" id="oc-loop-slide-1" role="group" aria-roledescription="slide" aria-label="1 of 4"><div class="oc-aspect oc-aspect--wide oc-aspect--center"><span class="oc-item-title font-1.7">Slide 1</span></div></div>
     <div class="oc-carousel-item" id="oc-loop-slide-2" role="group" aria-roledescription="slide" aria-label="2 of 4"><div class="oc-aspect oc-aspect--wide oc-aspect--center"><span class="oc-item-title font-1.7">Slide 2</span></div></div>
@@ -158,7 +158,7 @@ const slides = ["Slide 1", "Slide 2", "Slide 3", "Slide 4 (next: back to 1)"];
 
 export function Example() {
   return (
-    <Carousel id="loop-carousel" loop label="Looping highlights" className="inline-size-cap-136">
+    <Carousel id="loop-carousel" loop label="Looping highlights" className="inline-size-cap-34">
       {slides.map((title) => (
         <AspectRatio key={title} ratio="wide" center><span className="oc-item-title font-1.7">{title}</span></AspectRatio>
       ))}
@@ -178,7 +178,7 @@ const slides = ['Slide 1', 'Slide 2', 'Slide 3', 'Slide 4 (next: back to 1)']
 </script>
 
 <template>
-  <OcCarousel id="loop-carousel" loop label="Looping highlights" class="inline-size-cap-136">
+  <OcCarousel id="loop-carousel" loop label="Looping highlights" class="inline-size-cap-34">
     <OcCarouselItem v-for="title in slides" :key="title">
       <OcAspectRatio ratio="wide" center><span class="oc-item-title font-1.7">{{ title }}</span></OcAspectRatio>
     </OcCarouselItem>
@@ -193,7 +193,7 @@ Blade:
 <script type="module" src="/js/oc-carousel.js"></script>
 
 @php($slides = ['Slide 1', 'Slide 2', 'Slide 3', 'Slide 4 (next: back to 1)'])
-<x-oc::carousel id="loop-carousel" loop label="Looping highlights" class="inline-size-cap-136">
+<x-oc::carousel id="loop-carousel" loop label="Looping highlights" class="inline-size-cap-34">
     @foreach ($slides as $i => $title)
         <x-oc::carousel.item id="loop-slide-{{ $i + 1 }}">
             <x-oc::aspect-ratio ratio="wide" center><span class="oc-item-title font-1.7">{{ $title }}</span></x-oc::aspect-ratio>
@@ -225,7 +225,7 @@ class LoopHighlights extends Component
 {{-- resources/views/livewire/loop-highlights.blade.php --}}
 {{-- once in the layout: <script type="module" src="/js/oc-carousel.js"></script> (npx omniaui copy-js carousel) --}}
 <div>
-    <x-oc::carousel id="loop-carousel" loop label="Looping highlights" class="inline-size-cap-136">
+    <x-oc::carousel id="loop-carousel" loop label="Looping highlights" class="inline-size-cap-34">
         @foreach ($slides as $i => $title)
             <x-oc::carousel.item id="loop-slide-{{ $i + 1 }}" wire:key="slide-{{ $i }}">
                 <x-oc::aspect-ratio ratio="wide" center><span class="oc-item-title font-1.7">{{ $title }}</span></x-oc::aspect-ratio>

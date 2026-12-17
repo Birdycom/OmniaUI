@@ -23,7 +23,7 @@ HTML:
 React:
 
 ```tsx
-<Progress value={60} aria-label="Upload" className="inline-size-cap-112" />
+<Progress value={60} aria-label="Upload" className="inline-size-cap-28" />
 ```
 
 Vue:

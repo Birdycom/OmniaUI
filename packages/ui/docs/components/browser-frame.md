@@ -344,7 +344,7 @@ React:
 import { BrowserFrame } from "@birdycom/omniaui-react";
 
 export function Example() {
-  return <BrowserFrame body src="/img/blocks/dashboard-01.jpg" alt="Dashboard with the figures of the day" className="inline-size-cap-96" />;
+  return <BrowserFrame body src="/img/blocks/dashboard-01.jpg" alt="Dashboard with the figures of the day" className="inline-size-cap-24" />;
 }
 ```
 

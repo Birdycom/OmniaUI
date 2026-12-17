@@ -254,7 +254,7 @@ class LanguageSelectGhost extends Component
 HTML:
 
 ```html
-<div class="round-theme border border-solid border-border pv-0.2 flex align-items-center justify-between inline-size-cap-80 pr-0.2 pl-0.7">
+<div class="round-theme border border-solid border-border pv-0.2 flex align-items-center justify-between inline-size-cap-20 pr-0.2 pl-0.7">
   <strong>App 1</strong>
   <label class="oc-language-select oc-language-select--ghost oc-language-select--code" data-code="NL">
     <select class="oc-language-select-control" aria-label="Language">
@@ -281,7 +281,7 @@ const languages = [
 
 export function Example() {
   return (
-    <div className="round-theme border border-solid border-border pv-0.2 flex align-items-center justify-between inline-size-cap-80 pr-0.2 pl-0.7">
+    <div className="round-theme border border-solid border-border pv-0.2 flex align-items-center justify-between inline-size-cap-20 pr-0.2 pl-0.7">
       <strong>App 1</strong>
       {/* closed it shows only the code of the chosen language ("NL") */}
       <LanguageSelect ghost code defaultValue="nl" options={languages} />
@@ -307,7 +307,7 @@ const locale = ref("nl");
 </script>
 
 <template>
-  <div class="round-theme border border-solid border-border pv-0.2 flex align-items-center justify-between inline-size-cap-80 pr-0.2 pl-0.7">
+  <div class="round-theme border border-solid border-border pv-0.2 flex align-items-center justify-between inline-size-cap-20 pr-0.2 pl-0.7">
     <strong>App 1</strong>
     <!-- closed it shows only the code of the chosen language ("NL") -->
     <OcLanguageSelect v-model="locale" ghost code :options="languages" />
@@ -318,7 +318,7 @@ const locale = ref("nl");
 Blade:
 
 ```blade
-<div class="round-theme border border-solid border-border pv-0.2 flex align-items-center justify-between inline-size-cap-80 pr-0.2 pl-0.7">
+<div class="round-theme border border-solid border-border pv-0.2 flex align-items-center justify-between inline-size-cap-20 pr-0.2 pl-0.7">
     <strong>App 1</strong>
     {{-- closed it shows only the code of the chosen language ("NL") --}}
     <x-oc::language-select ghost code value="nl" :options="['en' => 'English', 'nl' => 'Nederlands', 'fr' => 'Français', 'de' => 'Deutsch']" />
@@ -344,7 +344,7 @@ class LanguageSelectCode extends Component
 
 {{-- resources/views/livewire/language-select-code.blade.php --}}
 <div>
-    <div class="round-theme border border-solid border-border pv-0.2 flex align-items-center justify-between inline-size-cap-80 pr-0.2 pl-0.7">
+    <div class="round-theme border border-solid border-border pv-0.2 flex align-items-center justify-between inline-size-cap-20 pr-0.2 pl-0.7">
         <strong>App 1</strong>
         {{-- closed it shows only the code of the chosen language ("NL") --}}
         <x-oc::language-select ghost code value="nl" :options="['en' => 'English', 'nl' => 'Nederlands', 'fr' => 'Français', 'de' => 'Deutsch']" />

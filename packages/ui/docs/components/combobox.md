@@ -338,7 +338,7 @@ HTML:
 
 ```html
 <div class="flex flex-wrap gap-2 w-full">
-  <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26">
+  <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-20 max-block-size-6.5">
     <div class="oc-combobox oc-combobox--full" id="cb-catalog-customer" data-oc-combobox data-oc-search="event" data-oc-value-type="number" data-oc-portal>
       <span class="oc-combobox-icon" aria-hidden="true"><img class="oc-combobox-option-image" src="/img/samples/logo-company-1.svg" alt=""></span>
       <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="cb-catalog-customer-list" aria-autocomplete="list" aria-label="Customer" placeholder="Search customers" value="Company 1">
@@ -413,7 +413,7 @@ export function InvoiceLine({ searchCustomers }: { searchCustomers: (query: stri
 
   return (
     <div className="flex flex-wrap gap-2 w-full">
-      <div className="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26">
+      <div className="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-20 max-block-size-6.5">
         <Combobox
           label="Customer"
           placeholder="Search customers"
@@ -483,7 +483,7 @@ async function search(query: string) {
 
 <template>
   <div class="flex flex-wrap gap-2 w-full">
-    <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26">
+    <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-20 max-block-size-6.5">
       <OcCombobox
         v-model="customerId"
         value-type="number"
@@ -511,7 +511,7 @@ Blade:
 ```blade
 {{-- search-url: the script fetches /customers/search?q=... and expects JSON [{ value, label, description, image }] --}}
 <div class="flex flex-wrap gap-2 w-full">
-    <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26">
+    <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-20 max-block-size-6.5">
         <x-oc::combobox
             name="customer_id"
             label="Customer"
@@ -581,7 +581,7 @@ class InvoiceLine extends Component
 
 {{-- resources/views/livewire/invoice-line.blade.php --}}
 <div class="flex flex-wrap gap-2 w-full">
-    <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-80 max-block-size-26">
+    <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-20 max-block-size-6.5">
         {{-- model: the property that gets the choice (like wire:model.live); search: the method above --}}
         <x-oc::wire.combobox
             model="customerId"

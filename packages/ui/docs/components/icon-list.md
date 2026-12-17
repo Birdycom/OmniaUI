@@ -15,7 +15,7 @@ Plain HTML and CSS. The markup is also available as the snippet `packages/ui/sni
 HTML:
 
 ```html
-<ul class="oc-icon-list inline-size-cap-104">
+<ul class="oc-icon-list inline-size-cap-26">
   <li><iconify-icon icon="mdi:shield-lock-outline" aria-hidden="true"></iconify-icon>Internal tools behind a login</li>
   <li><iconify-icon icon="mdi:database-sync-outline" aria-hidden="true"></iconify-icon>Links between existing systems</li>
   <li><iconify-icon icon="mdi:file-document-outline" aria-hidden="true"></iconify-icon>Reports and exports</li>
@@ -34,7 +34,7 @@ const items = [
 ];
 
 export function Example() {
-  return <IconList items={items} className="inline-size-cap-104" />;
+  return <IconList items={items} className="inline-size-cap-26" />;
 }
 ```
 
@@ -52,14 +52,14 @@ const items = [
 </script>
 
 <template>
-  <OcIconList :items="items" class="inline-size-cap-104" />
+  <OcIconList :items="items" class="inline-size-cap-26" />
 </template>
 ```
 
 Blade:
 
 ```blade
-<x-oc::icon-list class="inline-size-cap-104" :items="[
+<x-oc::icon-list class="inline-size-cap-26" :items="[
     ['icon' => 'mdi:shield-lock-outline', 'text' => 'Internal tools behind a login'],
     ['icon' => 'mdi:database-sync-outline', 'text' => 'Links between existing systems'],
     ['icon' => 'mdi:file-document-outline', 'text' => 'Reports and exports'],
@@ -92,7 +92,7 @@ class IconListIconRows extends Component
 
 {{-- resources/views/livewire/icon-list-icon-rows.blade.php --}}
 <div>
-    <x-oc::icon-list class="inline-size-cap-104" :items="$items" />
+    <x-oc::icon-list class="inline-size-cap-26" :items="$items" />
 </div>
 ```
 
@@ -103,7 +103,7 @@ class IconListIconRows extends Component
 HTML:
 
 ```html
-<ul class="oc-icon-list oc-icon-list--points inline-size-cap-120">
+<ul class="oc-icon-list oc-icon-list--points inline-size-cap-30">
   <li><span class="oc-icon-tile oc-icon-tile--sm oc-accent--violet" aria-hidden="true"><iconify-icon icon="mdi:server-security"></iconify-icon></span><span class="oc-icon-list__title">Runs on your own server</span><span class="oc-icon-list__text">Your data does not leave the building.</span></li>
   <li><span class="oc-icon-tile oc-icon-tile--sm oc-accent--violet" aria-hidden="true"><iconify-icon icon="mdi:account-key-outline"></iconify-icon></span><span class="oc-icon-list__title">Only for your team</span><span class="oc-icon-list__text">Sign in with the accounts you already have.</span></li>
 </ul>
@@ -120,7 +120,7 @@ const items = [
 ];
 
 export function Example() {
-  return <IconList variant="points" accent="violet" items={items} className="inline-size-cap-120" />;
+  return <IconList variant="points" accent="violet" items={items} className="inline-size-cap-30" />;
 }
 ```
 
@@ -137,14 +137,14 @@ const items = [
 </script>
 
 <template>
-  <OcIconList variant="points" accent="violet" :items="items" class="inline-size-cap-120" />
+  <OcIconList variant="points" accent="violet" :items="items" class="inline-size-cap-30" />
 </template>
 ```
 
 Blade:
 
 ```blade
-<x-oc::icon-list variant="points" accent="violet" class="inline-size-cap-120" :items="[
+<x-oc::icon-list variant="points" accent="violet" class="inline-size-cap-30" :items="[
     ['icon' => 'mdi:server-security', 'title' => 'Runs on your own server', 'text' => 'Your data does not leave the building.'],
     ['icon' => 'mdi:account-key-outline', 'title' => 'Only for your team', 'text' => 'Sign in with the accounts you already have.'],
 ]" />
@@ -175,7 +175,7 @@ class IconListPoints extends Component
 
 {{-- resources/views/livewire/icon-list-points.blade.php --}}
 <div>
-    <x-oc::icon-list variant="points" accent="violet" class="inline-size-cap-120" :items="$points" />
+    <x-oc::icon-list variant="points" accent="violet" class="inline-size-cap-30" :items="$points" />
 </div>
 ```
 
@@ -188,7 +188,7 @@ class IconListPoints extends Component
 HTML:
 
 ```html
-<div class="oc-accent--green inline-size-cap-136">
+<div class="oc-accent--green inline-size-cap-34">
   <div class="oc-badge-row"><span class="oc-pill">Web app</span><span class="oc-pill">Since 2020</span></div>
   <p class="oc-tagline--accent">Plan every shift in one view</p>
   <ul class="oc-list--accent">
@@ -206,7 +206,7 @@ import { IconList } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <div className="oc-accent--green inline-size-cap-136">
+    <div className="oc-accent--green inline-size-cap-34">
       <IconList
         variant="accent"
         pills={["Web app", "Since 2020"]}
@@ -227,7 +227,7 @@ import { OcIconList } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <div class="oc-accent--green inline-size-cap-136">
+  <div class="oc-accent--green inline-size-cap-34">
     <OcIconList
       variant="accent"
       :pills="['Web app', 'Since 2020']"
@@ -242,7 +242,7 @@ import { OcIconList } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<div class="oc-accent--green inline-size-cap-136">
+<div class="oc-accent--green inline-size-cap-34">
     <x-oc::icon-list variant="accent" :pills="['Web app', 'Since 2020']" tagline="Plan every shift in one view"
         :items="['Drag a shift to another day.', 'Everyone sees their own schedule on the phone.']" note="The demo resets every hour." />
 </div>
@@ -269,7 +269,7 @@ class IconListAccentListBadgesAndTagline extends Component
 }
 
 {{-- resources/views/livewire/icon-list-accent-list-badges-and-tagline.blade.php --}}
-<div class="oc-accent--green inline-size-cap-136">
+<div class="oc-accent--green inline-size-cap-34">
     <x-oc::icon-list variant="accent" :pills="['Web app', 'Since 2020']" tagline="Plan every shift in one view" :items="$features" note="The demo resets every hour." />
 </div>
 ```

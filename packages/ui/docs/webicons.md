@@ -32,10 +32,10 @@ One icon to show the pattern. Browse more in the [catalog](https://omniaui.eu/ui
 HTML:
 
 ```html
-<iconify-icon icon="mdi:home" class="size-8" height="unset" aria-hidden="true"></iconify-icon>
+<iconify-icon icon="mdi:home" class="size-2" height="unset" aria-hidden="true"></iconify-icon>
 <code>icon="mdi:home"</code>
 +
-<code>class="size-8" height="unset"</code>
+<code>class="size-2" height="unset"</code>
 ```
 
 ### Plain HTML and the framework components

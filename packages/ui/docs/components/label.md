@@ -124,7 +124,7 @@ class ContactDetails extends Component
 HTML:
 
 ```html
-<div class="oc-form-group inline-size-cap-88">
+<div class="oc-form-group inline-size-cap-22">
   <label class="oc-label" for="oc-form-group-company">Company</label>
   <input class="oc-input" id="oc-form-group-company" type="text" value="Company 1">
   <p class="oc-helper">As it appears on the invoice.</p>
@@ -139,7 +139,7 @@ import { FormGroup, Input, Label } from "@birdycom/omniaui-react";
 // Legacy: prefer FormField (.oc-field) for new forms.
 export function Example() {
   return (
-    <FormGroup className="inline-size-cap-88">
+    <FormGroup className="inline-size-cap-22">
       <Label htmlFor="company">Company</Label>
       <Input id="company" defaultValue="Company 1" />
       <p className="oc-helper">As it appears on the invoice.</p>
@@ -160,7 +160,7 @@ const company = ref('Company 1')
 </script>
 
 <template>
-  <OcFormGroup class="inline-size-cap-88">
+  <OcFormGroup class="inline-size-cap-22">
     <OcLabel for="company">Company</OcLabel>
     <OcInput id="company" v-model="company" />
     <p class="oc-helper">As it appears on the invoice.</p>
@@ -172,7 +172,7 @@ Blade:
 
 ```blade
 {{-- Legacy: prefer <x-oc::form-field> (.oc-field) for new forms. --}}
-<x-oc::form-group class="inline-size-cap-88">
+<x-oc::form-group class="inline-size-cap-22">
     <x-oc::label for="company">Company</x-oc::label>
     <x-oc::input id="company" name="company" value="Company 1" />
     <p class="oc-helper">As it appears on the invoice.</p>
@@ -200,7 +200,7 @@ class CompanyName extends Component
 
 {{-- resources/views/livewire/company-name.blade.php --}}
 {{-- Legacy: prefer <x-oc::form-field> (.oc-field) for new forms. --}}
-<x-oc::form-group class="inline-size-cap-88">
+<x-oc::form-group class="inline-size-cap-22">
     <x-oc::label for="company">Company</x-oc::label>
     <x-oc::wire.input id="company" model="company" />
     <p class="oc-helper">As it appears on the invoice.</p>

@@ -426,7 +426,7 @@ Once the answer is checked, `data-result="correct"` or `"wrong"` on an answer ca
 HTML:
 
 ```html
-<div class="inline-size-cap-112">
+<div class="inline-size-cap-28">
   <div class="oc-block-step-view-question" data-answered>
     <span class="oc-block-step-view-kicker">Question · 20 points</span>
     <p class="oc-block-step-view-ask" id="oc-stepview-done-ask">In which year was the town hall built?</p>

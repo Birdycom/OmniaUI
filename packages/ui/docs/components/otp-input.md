@@ -85,7 +85,7 @@ An 8-character code is wide for a phone. `.oc-otp--fit` lets the cells shrink wi
 HTML:
 
 ```html
-<div class="oc-field inline-size-cap-80">
+<div class="oc-field inline-size-cap-20">
   <label class="oc-field-label" for="oc-otp-join">Join code</label>
   <input class="oc-otp oc-otp--fit oc-otp--group" id="oc-otp-join" name="join" type="text" inputmode="text" autocomplete="one-time-code" maxlength="8" style="--oc-otp-length: 8; --oc-otp-group: 4" value="K7QM">
   <p class="oc-field-description">The 8 characters on the poster, letters and digits.</p>
@@ -135,7 +135,7 @@ class JoinGame extends Component
 }
 
 {{-- resources/views/livewire/join-game.blade.php --}}
-<div class="inline-size-cap-80">
+<div class="inline-size-cap-20">
     <x-oc::wire.otp model="join" :length="8" complete="join" label="Join code" description="The 8 characters on the poster, letters and digits."
         class="oc-otp--fit oc-otp--group" style="--oc-otp-group: 4" inputmode="text" pattern="[A-Za-z0-9]*" />
 </div>

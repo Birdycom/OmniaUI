@@ -355,7 +355,7 @@ HTML:
 
 ```html
 <div class="gap-1 grid inline-size-full align-items-start grid-cols-fit-64">
-  <div class="round-theme border-solid border border-border gap-0.5 overflow-hidden grid max-inline-size-88">
+  <div class="round-theme border-solid border border-border gap-0.5 overflow-hidden grid max-inline-size-22">
     <header class="oc-block-appbar">
       <span class="oc-block-appbar-title">Invoices</span>
       <div class="oc-block-appbar-search oc-block-appbar-search--collapse">

@@ -17,7 +17,7 @@ Click a header to open or close a card. Click a pencil to rename: Enter or click
 HTML:
 
 ```html
-<div class="gap-0.5 grid inline-size-cap-160">
+<div class="gap-0.5 grid inline-size-cap-40">
 <details class="oc-name-card oc-name-card--total" open>
   <summary class="oc-name-card__head">
     <span class="oc-name-card__title">Kitchen – ground floor</span>
@@ -97,7 +97,7 @@ export function Example() {
   const rename = (id: string, name: string) => setParts(parts.map((p) => (p.id === id ? { ...p, name } : p)));
   const remove = (id: string) => setParts(parts.filter((p) => p.id !== id));
   return (
-    <div className="gap-0.5 grid inline-size-cap-160">
+    <div className="gap-0.5 grid inline-size-cap-40">
       <NameCard name="Kitchen – ground floor" amount="€ 8.480,00" total open renamable actions={<Button variant="soft-destructive" icon size="sm" aria-label="Delete Kitchen – ground floor" title="Delete"><Webicon name="mdi:trash-can-outline" /></Button>}>
         {parts.map((p) => (
           <NameCard
@@ -137,7 +137,7 @@ const remove = (id: string) => { parts.value = parts.value.filter((p) => p.id !=
 </script>
 
 <template>
-  <div class="gap-0.5 grid inline-size-cap-160">
+  <div class="gap-0.5 grid inline-size-cap-40">
     <OcNameCard name="Kitchen – ground floor" amount="€ 8.480,00" renamable total open>
       <template #actions><OcButton variant="soft-destructive" icon size="sm" aria-label="Delete Kitchen – ground floor" title="Delete"><OcWebicon name="mdi:trash-can-outline" /></OcButton></template>
       <OcNameCard v-for="p in parts" :key="p.id" :name="p.name" :meta="p.meta" :amount="p.amount" renamable @rename="rename(p.id, $event)">
@@ -157,7 +157,7 @@ Blade:
 
 ```blade
 {{-- The pencil needs form-extras.js (npx omniaui copy-js form-extras) --}}
-<div class="gap-0.5 grid inline-size-cap-160">
+<div class="gap-0.5 grid inline-size-cap-40">
     <x-oc::name-card name="Kitchen – ground floor" amount="€ 8.480,00" renamable total open>
         <x-slot:actions><x-oc::button variant="soft-destructive" icon size="sm" aria-label="Delete Kitchen – ground floor" title="Delete"><x-oc::webicon name="mdi:trash-can-outline" /></x-oc::button></x-slot:actions>
         <x-oc::name-card name="Base cabinets" meta="6 articles" amount="€ 4.180,00" renamable>
@@ -214,7 +214,7 @@ class RoomParts extends Component
 }
 
 {{-- resources/views/livewire/room-parts.blade.php --}}
-<div class="gap-0.5 grid inline-size-cap-160">
+<div class="gap-0.5 grid inline-size-cap-40">
     {{-- The pencil (form-extras.js) fires oc-namecard-rename with the new name --}}
     <x-oc::name-card name="Kitchen – ground floor" amount="€ 8.480,00" renamable total open>
         @foreach ($parts as $id => $part)

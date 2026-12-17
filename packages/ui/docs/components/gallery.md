@@ -46,7 +46,7 @@ const images = [
 ];
 
 export function Example() {
-  return <Gallery images={images} label="Photos of Product 1" badge="-20%" side className="inline-size-cap-136" />;
+  return <Gallery images={images} label="Photos of Product 1" badge="-20%" side className="inline-size-cap-34" />;
 }
 ```
 

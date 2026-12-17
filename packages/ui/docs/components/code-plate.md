@@ -16,15 +16,15 @@ HTML:
 
 ```html
 <div class="flex flex-wrap gap-2 w-full justify-center align-items-flex-start">
-<figure class="oc-code-plate inline-size-44" data-mode="test">
+<figure class="oc-code-plate inline-size-11" data-mode="test">
   <img src="/img/samples/qr-company-1-test.svg" alt="QR code to join the test round of Company 1" width="176" height="176">
   <figcaption class="oc-code-plate__caption">Test</figcaption>
 </figure>
-<figure class="oc-code-plate inline-size-44" data-mode="live">
+<figure class="oc-code-plate inline-size-11" data-mode="live">
   <img src="/img/samples/qr-company-1-live.svg" alt="QR code to join the live round of Company 1" width="176" height="176">
   <figcaption class="oc-code-plate__caption">Live</figcaption>
 </figure>
-<figure class="oc-code-plate inline-size-44" data-mode="both">
+<figure class="oc-code-plate inline-size-11" data-mode="both">
   <img src="/img/samples/qr-company-1-live.svg" alt="QR code to join Company 1, test and live round" width="176" height="176">
   <figcaption class="oc-code-plate__caption"><span>Test</span><span>Live</span></figcaption>
 </figure>
@@ -38,10 +38,10 @@ HTML:
 React:
 
 ```tsx
-<CodePlate mode="test" caption="Test" className="inline-size-44">
+<CodePlate mode="test" caption="Test" className="inline-size-11">
   <img src={qrTest} alt="QR code to join the test round of Company 1" />
 </CodePlate>
-<CodePlate mode="both" labels={{ test: "Test", live: "Live" }} className="inline-size-44">
+<CodePlate mode="both" labels={{ test: "Test", live: "Live" }} className="inline-size-11">
   <img src={qrShared} alt="QR code to join Company 1, test and live round" />
 </CodePlate>
 <CodePlate mode="live" caption="Live" size="sm" className="w-5.5">
@@ -52,19 +52,19 @@ React:
 Vue:
 
 ```vue
-<OcCodePlate mode="test" caption="Test" class="inline-size-44">
+<OcCodePlate mode="test" caption="Test" class="inline-size-11">
   <img :src="qrTest" alt="QR code to join the test round of Company 1" />
 </OcCodePlate>
-<OcCodePlate mode="both" class="inline-size-44"><img :src="qrShared" alt="QR code to join Company 1" /></OcCodePlate>
+<OcCodePlate mode="both" class="inline-size-11"><img :src="qrShared" alt="QR code to join Company 1" /></OcCodePlate>
 ```
 
 Blade:
 
 ```blade
-<x-oc::code-plate mode="test" caption="Test" class="inline-size-44">
+<x-oc::code-plate mode="test" caption="Test" class="inline-size-11">
     <img src="{{ $qrTest }}" alt="QR code to join the test round of Company 1">
 </x-oc::code-plate>
-<x-oc::code-plate mode="both" class="inline-size-44"><img src="{{ $qrShared }}" alt="QR code to join Company 1"></x-oc::code-plate>
+<x-oc::code-plate mode="both" class="inline-size-11"><img src="{{ $qrShared }}" alt="QR code to join Company 1"></x-oc::code-plate>
 ```
 
 Livewire:
@@ -90,14 +90,14 @@ class JoinCodes extends Component
 
 {{-- resources/views/livewire/join-codes.blade.php --}}
 <div class="flex flex-wrap gap-2 w-full justify-center align-items-flex-start">
-    <x-oc::code-plate mode="test" caption="Test" class="inline-size-44">
+    <x-oc::code-plate mode="test" caption="Test" class="inline-size-11">
         <img src="{{ $qrTest }}" alt="QR code to join the test round of Company 1" width="176" height="176">
     </x-oc::code-plate>
-    <x-oc::code-plate mode="live" caption="Live" class="inline-size-44">
+    <x-oc::code-plate mode="live" caption="Live" class="inline-size-11">
         <img src="{{ $qrLive }}" alt="QR code to join the live round of Company 1" width="176" height="176">
     </x-oc::code-plate>
     {{-- mode both without a caption shows the two words --}}
-    <x-oc::code-plate mode="both" class="inline-size-44">
+    <x-oc::code-plate mode="both" class="inline-size-11">
         <img src="{{ $qrLive }}" alt="QR code to join Company 1, test and live round" width="176" height="176">
     </x-oc::code-plate>
     <x-oc::code-plate mode="live" caption="Live" size="sm" class="w-5.5">
@@ -123,7 +123,7 @@ HTML:
       <span class="oc-badge oc-badge--outline">Now active</span>
     </div>
     <div class="oc-card-content grid justify-items-center">
-      <figure class="oc-code-plate inline-size-44" data-mode="test">
+      <figure class="oc-code-plate inline-size-11" data-mode="test">
         <img src="/img/samples/qr-company-1-test.svg" alt="QR code to join the test round of Company 1" width="176" height="176">
         <figcaption class="oc-code-plate__caption">Test</figcaption>
       </figure>
@@ -135,7 +135,7 @@ HTML:
       <p class="oc-card-band__title">Live round<small>For the players on the day.</small></p>
     </div>
     <div class="oc-card-content grid justify-items-center">
-      <figure class="oc-code-plate inline-size-44" data-mode="live">
+      <figure class="oc-code-plate inline-size-11" data-mode="live">
         <img src="/img/samples/qr-company-1-live.svg" alt="QR code to join the live round of Company 1" width="176" height="176">
         <figcaption class="oc-code-plate__caption">Live</figcaption>
       </figure>
@@ -150,7 +150,7 @@ React:
 <Card accent="test" className="oc-card--fill">
   <CardBand start={<ModeBadge mode="test" size="lg" />} title="Test round" description="Scan to try the route."><Badge variant="outline">Now active</Badge></CardBand>
   <CardContent className="grid justify-items-center" >
-    <CodePlate mode="test" caption="Test" className="inline-size-44"><img src={qrTest} alt="QR code to join the test round of Company 1" /></CodePlate>
+    <CodePlate mode="test" caption="Test" className="inline-size-11"><img src={qrTest} alt="QR code to join the test round of Company 1" /></CodePlate>
   </CardContent>
 </Card>
 ```
@@ -160,7 +160,7 @@ Vue:
 ```vue
 <OcCard accent="test" class="oc-card--fill">
   <template #band><OcCardBand title="Test round" description="Scan to try the route."><template #start><OcModeBadge mode="test" size="lg" /></template></OcCardBand></template>
-  <OcCodePlate mode="test" caption="Test" class="inline-size-44"><img :src="qrTest" alt="QR code to join the test round of Company 1" /></OcCodePlate>
+  <OcCodePlate mode="test" caption="Test" class="inline-size-11"><img :src="qrTest" alt="QR code to join the test round of Company 1" /></OcCodePlate>
 </OcCard>
 ```
 
@@ -169,7 +169,7 @@ Blade:
 ```blade
 <x-oc::card accent="test" class="oc-card--fill">
     <x-slot:band><x-oc::card-band title="Test round" description="Scan to try the route."><x-slot:start><x-oc::mode-badge mode="test" size="lg" /></x-slot:start></x-oc::card-band></x-slot:band>
-    <x-oc::code-plate mode="test" caption="Test" class="inline-size-44"><img src="{{ $qrTest }}" alt="QR code to join the test round of Company 1"></x-oc::code-plate>
+    <x-oc::code-plate mode="test" caption="Test" class="inline-size-11"><img src="{{ $qrTest }}" alt="QR code to join the test round of Company 1"></x-oc::code-plate>
 </x-oc::card>
 ```
 
@@ -206,7 +206,7 @@ class RoundCodes extends Component
             </x-oc::card-band>
         </x-slot:band>
         <div class="grid justify-items-center">
-            <x-oc::code-plate mode="test" caption="Test" class="inline-size-44"><img src="{{ $qrTest }}" alt="QR code to join the test round of Company 1" width="176" height="176"></x-oc::code-plate>
+            <x-oc::code-plate mode="test" caption="Test" class="inline-size-11"><img src="{{ $qrTest }}" alt="QR code to join the test round of Company 1" width="176" height="176"></x-oc::code-plate>
         </div>
     </x-oc::card>
     <x-oc::card accent="live" :inactive="$active !== 'live'" fill>
@@ -217,7 +217,7 @@ class RoundCodes extends Component
             </x-oc::card-band>
         </x-slot:band>
         <div class="grid justify-items-center">
-            <x-oc::code-plate mode="live" caption="Live" class="inline-size-44"><img src="{{ $qrLive }}" alt="QR code to join the live round of Company 1" width="176" height="176"></x-oc::code-plate>
+            <x-oc::code-plate mode="live" caption="Live" class="inline-size-11"><img src="{{ $qrLive }}" alt="QR code to join the live round of Company 1" width="176" height="176"></x-oc::code-plate>
         </div>
     </x-oc::card>
 </x-oc::card.grid>

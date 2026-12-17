@@ -456,7 +456,7 @@ Large clickable card with icon, title and description. Renders <a> with `href`, 
 
 | Prop | Default |
 | --- | --- |
-| `href` | `'#'` |
+| `href` | `null` |
 | `title` | `null` |
 | `description` | `null` |
 | `active` | `false` |

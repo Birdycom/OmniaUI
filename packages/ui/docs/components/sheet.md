@@ -286,7 +286,7 @@ HTML:
 ```html
 <div class="gap-1 grid inline-size-full">
   <button class="oc-btn oc-btn--outline justify-self-start" type="button" command="show-modal" commandfor="oc-sheet-glass">Open the glass menu</button>
-  <div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88">
+  <div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-22">
     <dialog class="oc-sheet oc-sheet--left oc-sheet--glass inset-y-0 absolute left-0 end-auto oc-sheet--inset-18" open aria-labelledby="oc-sheet-glass-preview-title">
       <div class="oc-sheet-content">
         <div class="oc-sheet-header">
@@ -355,7 +355,7 @@ export function SheetGlassInsetFooterPanelDemo() {
         <Button variant="outline" className="justify-self-start" command="show-modal" commandfor="oc-sheet-glass">
           Open the glass menu
         </Button>
-        <div className="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88">
+        <div className="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-22">
           <Sheet
             open
             side="left"
@@ -431,7 +431,7 @@ const open = ref(false)
     <OcButton variant="outline" class="justify-self-start" command="show-modal" commandfor="oc-sheet-glass">
       Open the glass menu
     </OcButton>
-    <div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88">
+    <div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-22">
       <OcSheet
         :open="true"
         side="left"
@@ -492,7 +492,7 @@ Blade:
     <x-oc::button variant="outline" class="justify-self-start" type="button" command="show-modal" commandfor="oc-sheet-glass">
         Open the glass menu
     </x-oc::button>
-    <div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88">
+    <div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-22">
         <x-oc::sheet id="oc-sheet-glass-preview" side="left" glass inset footer-panel title="Menu" description="Team 1, round 2 of 5" class="inset-y-0 absolute left-0 end-auto oc-sheet--inset-18" aria-labelledby="oc-sheet-glass-preview-title">
             <x-oc::collapsible plain open title="Settings">Language, sound and the size of the text.</x-oc::collapsible>
             <x-oc::collapsible plain title="Help">Call the organiser at any time.</x-oc::collapsible>
@@ -539,7 +539,7 @@ class GameMenu extends Component
     <x-oc::button variant="outline" class="justify-self-start" type="button" wire:click="openOcModal('menu')">
         Open the glass menu
     </x-oc::button>
-    <div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-88">
+    <div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-22">
         <x-oc::sheet id="oc-sheet-glass-preview" side="left" glass inset footer-panel title="Menu" description="Team 1, round 2 of 5" class="inset-y-0 absolute left-0 end-auto oc-sheet--inset-18" aria-labelledby="oc-sheet-glass-preview-title">
             <x-oc::collapsible plain open title="Settings">Language, sound and the size of the text.</x-oc::collapsible>
             <x-oc::collapsible plain title="Help">Call the organiser at any time.</x-oc::collapsible>

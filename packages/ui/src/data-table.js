@@ -683,7 +683,7 @@ export function bindDataTable(root) {
 
   // Column widths from all rows (every page, also the trash), measured before the first page is shown, so the header
   // does not jump when sorting or paging brings other rows. Pro column resizing sets its own widths. A column with a
-  // width of its own (style width, or an OmniaCSS width class such as .w-5 / .inline-size-20, 0.18.0) keeps it.
+  // width of its own (style width, or an OmniaCSS width class such as .w-5 / .inline-size-5, 0.18.0) keeps it.
   const ownWidth = (th) => th.style.width || th.style.getPropertyValue("--oc-col-width") || /(?:^|\s)(?:w|inline-size)-[\w.\\-]+(?=\s|$)/.test(th.className);
   for (const th of table.tHead.rows[0].cells) {
     const width = th.getBoundingClientRect().width;

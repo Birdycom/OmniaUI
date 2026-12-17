@@ -234,7 +234,7 @@ Text link with a moving arrow. Classes: .oc-link-arrow + --back/--external, --ac
 
 | Prop | Default |
 | --- | --- |
-| `href` | `'#'` |
+| `href` | `null` |
 | `direction` | `'forward'` |
 | `tone` | `'default'` |
 | `size` | `'default'` |

@@ -17,7 +17,7 @@ Drag the grip in the bottom corner of the sidebar to the left or the right; the 
 HTML:
 
 ```html
-<div class="oc-resizable inline-size-full block-size-44">
+<div class="oc-resizable inline-size-full block-size-11">
   <div class="oc-resizable-panel oc-resizable-panel--resizable"><strong>Sidebar</strong><br>Drag the corner grip to resize.</div>
   <div class="oc-resizable-panel"><strong>Content</strong><br>Takes the remaining space.</div>
 </div>
@@ -31,7 +31,7 @@ import { Resizable, ResizablePanel } from "@birdycom/omniaui-react";
 // CSS resize, no JavaScript: give the Resizable a block-size
 export function Example() {
   return (
-    <Resizable className="inline-size-full block-size-44">
+    <Resizable className="inline-size-full block-size-11">
       <ResizablePanel resizable><strong>Sidebar</strong><br />Drag the corner grip to resize.</ResizablePanel>
       <ResizablePanel><strong>Content</strong><br />Takes the remaining space.</ResizablePanel>
     </Resizable>
@@ -47,7 +47,7 @@ import { OcResizable, OcResizablePanel } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <OcResizable class="inline-size-full block-size-44">
+  <OcResizable class="inline-size-full block-size-11">
     <OcResizablePanel resizable><strong>Sidebar</strong><br />Drag the corner grip to resize.</OcResizablePanel>
     <OcResizablePanel><strong>Content</strong><br />Takes the remaining space.</OcResizablePanel>
   </OcResizable>
@@ -57,7 +57,7 @@ import { OcResizable, OcResizablePanel } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<x-oc::resizable class="inline-size-full block-size-44">
+<x-oc::resizable class="inline-size-full block-size-11">
     <x-oc::resizable.panel resizable><strong>Sidebar</strong><br>Drag the corner grip to resize.</x-oc::resizable.panel>
     <x-oc::resizable.panel><strong>Content</strong><br>Takes the remaining space.</x-oc::resizable.panel>
 </x-oc::resizable>
@@ -83,7 +83,7 @@ class Resizable extends Component
 {{-- resources/views/livewire/resizable.blade.php --}}
 {{-- CSS resize only: dragging the grip needs no round trip --}}
 <div>
-    <x-oc::resizable class="inline-size-full block-size-44">
+    <x-oc::resizable class="inline-size-full block-size-11">
         <x-oc::resizable.panel resizable><strong>Sidebar</strong><br>Drag the corner grip to resize.</x-oc::resizable.panel>
         <x-oc::resizable.panel><strong>Content</strong><br>Takes the remaining space.</x-oc::resizable.panel>
     </x-oc::resizable>
@@ -99,7 +99,7 @@ class Resizable extends Component
 HTML:
 
 ```html
-<div class="oc-resizable oc-resizable--vertical inline-size-cap-112 block-size-56">
+<div class="oc-resizable oc-resizable--vertical inline-size-cap-28 block-size-14">
   <div class="oc-resizable-panel oc-resizable-panel--resizable"><strong>Editor</strong><br>Drag the grip down or up.</div>
   <div class="oc-resizable-panel"><strong>Preview</strong><br>Takes the remaining height.</div>
 </div>
@@ -113,7 +113,7 @@ import { Resizable, ResizablePanel } from "@birdycom/omniaui-react";
 // CSS resize, no JavaScript: give the Resizable a block-size
 export function Example() {
   return (
-    <Resizable vertical className="inline-size-cap-112 block-size-56">
+    <Resizable vertical className="inline-size-cap-28 block-size-14">
       <ResizablePanel resizable><strong>Editor</strong><br />Drag the grip down or up.</ResizablePanel>
       <ResizablePanel><strong>Preview</strong><br />Takes the remaining height.</ResizablePanel>
     </Resizable>
@@ -129,7 +129,7 @@ import { OcResizable, OcResizablePanel } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <OcResizable vertical class="inline-size-cap-112 block-size-56">
+  <OcResizable vertical class="inline-size-cap-28 block-size-14">
     <OcResizablePanel resizable><strong>Editor</strong><br />Drag the grip down or up.</OcResizablePanel>
     <OcResizablePanel><strong>Preview</strong><br />Takes the remaining height.</OcResizablePanel>
   </OcResizable>
@@ -139,7 +139,7 @@ import { OcResizable, OcResizablePanel } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<x-oc::resizable vertical class="inline-size-cap-112 block-size-56">
+<x-oc::resizable vertical class="inline-size-cap-28 block-size-14">
     <x-oc::resizable.panel resizable><strong>Editor</strong><br>Drag the grip down or up.</x-oc::resizable.panel>
     <x-oc::resizable.panel><strong>Preview</strong><br>Takes the remaining height.</x-oc::resizable.panel>
 </x-oc::resizable>
@@ -165,7 +165,7 @@ class ResizableVertical extends Component
 {{-- resources/views/livewire/resizable-vertical.blade.php --}}
 {{-- CSS resize only: dragging the grip needs no round trip --}}
 <div>
-    <x-oc::resizable vertical class="inline-size-cap-112 block-size-56">
+    <x-oc::resizable vertical class="inline-size-cap-28 block-size-14">
         <x-oc::resizable.panel resizable><strong>Editor</strong><br>Drag the grip down or up.</x-oc::resizable.panel>
         <x-oc::resizable.panel><strong>Preview</strong><br>Takes the remaining height.</x-oc::resizable.panel>
     </x-oc::resizable>
@@ -181,7 +181,7 @@ class ResizableVertical extends Component
 HTML:
 
 ```html
-<div class="oc-resizable oc-resizable-box inline-size-64 block-size-28">
+<div class="oc-resizable oc-resizable-box inline-size-16 block-size-7">
   <div class="oc-resizable-panel">Resize me in both directions.</div>
 </div>
 ```
@@ -194,7 +194,7 @@ import { Resizable, ResizablePanel } from "@birdycom/omniaui-react";
 // CSS resize, no JavaScript: give the Resizable a block-size
 export function Example() {
   return (
-    <Resizable box className="inline-size-64 block-size-28">
+    <Resizable box className="inline-size-16 block-size-7">
       <ResizablePanel>Resize me in both directions.</ResizablePanel>
     </Resizable>
   );
@@ -209,7 +209,7 @@ import { OcResizable, OcResizablePanel } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <OcResizable box class="inline-size-64 block-size-28">
+  <OcResizable box class="inline-size-16 block-size-7">
     <OcResizablePanel>Resize me in both directions.</OcResizablePanel>
   </OcResizable>
 </template>
@@ -218,7 +218,7 @@ import { OcResizable, OcResizablePanel } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<x-oc::resizable box class="inline-size-64 block-size-28">
+<x-oc::resizable box class="inline-size-16 block-size-7">
     <x-oc::resizable.panel>Resize me in both directions.</x-oc::resizable.panel>
 </x-oc::resizable>
 ```
@@ -243,7 +243,7 @@ class ResizableFreeBox extends Component
 {{-- resources/views/livewire/resizable-free-box.blade.php --}}
 {{-- CSS resize only: dragging the grip needs no round trip --}}
 <div>
-    <x-oc::resizable box class="inline-size-64 block-size-28">
+    <x-oc::resizable box class="inline-size-16 block-size-7">
         <x-oc::resizable.panel>Resize me in both directions.</x-oc::resizable.panel>
     </x-oc::resizable>
 </div>

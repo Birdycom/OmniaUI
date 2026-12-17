@@ -13,7 +13,7 @@ Plain HTML and CSS. Connect every label to its control with `for` and `id`.
 HTML:
 
 ```html
-<div class="gap-1 grid inline-size-cap-96">
+<div class="gap-1 grid inline-size-cap-24">
   <div class="oc-field">
     <label class="oc-field-label" for="form-email">Email</label>
     <input class="oc-input" id="form-email" type="email" placeholder="name@example.com">
@@ -109,7 +109,7 @@ class SignIn extends Component
 HTML:
 
 ```html
-<div class="oc-field inline-size-cap-96">
+<div class="oc-field inline-size-cap-24">
   <label class="oc-field-label" for="form-username">Username</label>
   <input class="oc-input" id="form-username" aria-invalid="true" aria-describedby="form-username-error" value="anna">
   <span class="oc-field-error" id="form-username-error">This username is already taken.</span>
@@ -186,7 +186,7 @@ class Account extends Component
 HTML:
 
 ```html
-<div class="oc-input-group inline-size-cap-96">
+<div class="oc-input-group inline-size-cap-24">
   <span class="oc-input-addon">https://</span>
   <input class="oc-input" placeholder="example.com" aria-label="Website">
 </div>
@@ -249,7 +249,7 @@ The other controls share the same field wrapper and tokens.
 HTML:
 
 ```html
-<div class="gap-1 grid inline-size-cap-96">
+<div class="gap-1 grid inline-size-cap-24">
   <div class="oc-field">
     <label class="oc-field-label" for="form-country">Country</label>
     <select class="oc-select" id="form-country"><option>Belgium</option><option>Netherlands</option><option>Germany</option></select>
@@ -363,7 +363,7 @@ class Preferences extends Component
 HTML:
 
 ```html
-<div class="oc-field oc-field--horizontal inline-size-cap-112">
+<div class="oc-field oc-field--horizontal inline-size-cap-28">
   <label class="oc-field-label" for="form-key">API key</label>
   <input class="oc-input" id="form-key" value="sk-abc123…" readonly>
 </div>
@@ -429,7 +429,7 @@ class ApiKey extends Component
 HTML:
 
 ```html
-<form class="oc-form oc-form--filled inline-size-cap-136" action="#" onsubmit="return false" novalidate>
+<form class="oc-form oc-form--filled inline-size-cap-34" action="#" onsubmit="return false" novalidate>
   <div class="oc-honeypot" aria-hidden="true">
     <label for="filled-website">Leave this field empty</label>
     <input type="text" id="filled-website" name="website" tabindex="-1" autocomplete="off">
@@ -635,7 +635,7 @@ Set `aria-busy="true"` on the `.oc-form` while it sends: the submit button dims 
 HTML:
 
 ```html
-<form class="oc-form oc-form--filled inline-size-cap-136" aria-busy="true" action="#" onsubmit="return false">
+<form class="oc-form oc-form--filled inline-size-cap-34" aria-busy="true" action="#" onsubmit="return false">
   <div class="oc-field">
     <label class="oc-field-label" for="busy-email">E-mail</label>
     <input class="oc-input" type="email" id="busy-email" value="info@company1.example">
@@ -739,7 +739,7 @@ A field can carry more than a label: an info icon with a tooltip (`.oc-field-too
 HTML:
 
 ```html
-<div class="oc-field-group oc-field-group--row inline-size-cap-160">
+<div class="oc-field-group oc-field-group--row inline-size-cap-40">
   <div class="oc-field" data-error-key="email">
     <div class="oc-field-label-row">
       <label class="oc-field-label" for="fx-email">
@@ -817,7 +817,7 @@ const search = ref('')
 </script>
 
 <template>
-  <div class="oc-field-group oc-field-group--row inline-size-cap-160">
+  <div class="oc-field-group oc-field-group--row inline-size-cap-40">
     <OcFormField
       label="Email"
       required
@@ -864,7 +864,7 @@ Blade:
 
 ```blade
 {{-- error-key="email" shows $errors->first('email') and gives the message the id email-error --}}
-<div class="oc-field-group oc-field-group--row inline-size-cap-160">
+<div class="oc-field-group oc-field-group--row inline-size-cap-40">
     <x-oc::form-field label="Email" for="email" required tooltip="We send the invoice to this address." error-key="email" error="Fill in a valid e-mail address.">
         <x-oc::input id="email" name="email" type="email" value="info@company1" required aria-required="true" aria-invalid="true" aria-describedby="email-error" />
     </x-oc::form-field>
@@ -906,7 +906,7 @@ class InvoiceContact extends Component
 }
 
 {{-- resources/views/livewire/invoice-contact.blade.php --}}
-<div class="oc-field-group oc-field-group--row inline-size-cap-160">
+<div class="oc-field-group oc-field-group--row inline-size-cap-40">
     <x-oc::form-field label="Email" for="email" required tooltip="We send the invoice to this address." error-key="email">
         <x-oc::wire.input id="email" model="email" blur type="email" required aria-required="true" aria-describedby="email-error" />
     </x-oc::form-field>
@@ -928,7 +928,7 @@ An input can format while you type (`mask`: `iban`, `bic`, `vat`, `phone` or a p
 HTML:
 
 ```html
-<div class="oc-field-group oc-field-group--row inline-size-cap-160">
+<div class="oc-field-group oc-field-group--row inline-size-cap-40">
   <div class="oc-field">
     <label class="oc-field-label" for="mask-iban">IBAN</label>
     <input class="oc-input" id="mask-iban" name="iban" autocomplete="off" placeholder="BE68 5390 0754 7034" data-oc-mask="iban" data-oc-validate="iban" data-oc-validation-message="This is not a valid IBAN.">
@@ -1085,7 +1085,7 @@ HTML:
 
 ```html
 <div class="flex flex-wrap gap-2 w-full">
-  <div class="oc-field oc-field--ledger inline-size-28" data-module="green">
+  <div class="oc-field oc-field--ledger inline-size-7" data-module="green">
     <label class="oc-field-label" for="ledger-code">Code</label>
     <input class="oc-input" id="ledger-code" value="A-1001">
   </div>
@@ -1093,7 +1093,7 @@ HTML:
     <label class="oc-field-label" for="ledger-description">Description</label>
     <input class="oc-input" id="ledger-description" value="Consulting, November">
   </div>
-  <div class="oc-field oc-field--ledger inline-size-20" data-module="green">
+  <div class="oc-field oc-field--ledger inline-size-5" data-module="green">
     <label class="oc-field-label" for="ledger-qty">Qty</label>
     <input class="oc-input" id="ledger-qty" inputmode="decimal" value="12">
   </div>
@@ -1124,13 +1124,13 @@ export function InvoiceLineFields() {
   const set = (key: keyof typeof line) => (e: { target: { value: string } }) => setLine({ ...line, [key]: e.target.value });
   return (
     <div className="flex flex-wrap gap-2 w-full">
-      <FormField label="Code" variant="ledger" module="green" className="inline-size-28">
+      <FormField label="Code" variant="ledger" module="green" className="inline-size-7">
         <Input value={line.code} onChange={set("code")} />
       </FormField>
       <FormField label="Description" variant="ledger" module="green" className="grow shrink basis-12">
         <Input value={line.description} onChange={set("description")} />
       </FormField>
-      <FormField label="Qty" variant="ledger" module="green" className="inline-size-20">
+      <FormField label="Qty" variant="ledger" module="green" className="inline-size-5">
         <Input inputMode="decimal" value={line.qty} onChange={set("qty")} />
       </FormField>
       <FormField label="Unit" variant="ledger" module="green" className="w-6.5">
@@ -1161,13 +1161,13 @@ const line = reactive({ code: 'A-1001', description: 'Consulting, November', qty
 
 <template>
   <div class="flex flex-wrap gap-2 w-full">
-    <OcFormField label="Code" variant="ledger" module="green" class="inline-size-28" v-slot="f">
+    <OcFormField label="Code" variant="ledger" module="green" class="inline-size-7" v-slot="f">
       <OcInput :id="f.id" v-model="line.code" />
     </OcFormField>
     <OcFormField label="Description" variant="ledger" module="green" class="grow shrink basis-12" v-slot="f">
       <OcInput :id="f.id" v-model="line.description" />
     </OcFormField>
-    <OcFormField label="Qty" variant="ledger" module="green" class="inline-size-20" v-slot="f">
+    <OcFormField label="Qty" variant="ledger" module="green" class="inline-size-5" v-slot="f">
       <OcInput :id="f.id" v-model="line.qty" inputmode="decimal" />
     </OcFormField>
     <OcFormField label="Unit" variant="ledger" module="green" class="w-6.5" v-slot="f">
@@ -1187,13 +1187,13 @@ Blade:
 
 ```blade
 <div class="flex flex-wrap gap-2 w-full">
-    <x-oc::form-field label="Code" for="code" variant="ledger" module="green" class="inline-size-28">
+    <x-oc::form-field label="Code" for="code" variant="ledger" module="green" class="inline-size-7">
         <x-oc::input id="code" name="code" value="A-1001" />
     </x-oc::form-field>
     <x-oc::form-field label="Description" for="description" variant="ledger" module="green" class="grow shrink basis-12">
         <x-oc::input id="description" name="description" value="Consulting, November" />
     </x-oc::form-field>
-    <x-oc::form-field label="Qty" for="qty" variant="ledger" module="green" class="inline-size-20">
+    <x-oc::form-field label="Qty" for="qty" variant="ledger" module="green" class="inline-size-5">
         <x-oc::input id="qty" name="qty" inputmode="decimal" value="12" />
     </x-oc::form-field>
     <x-oc::form-field label="Unit" for="unit" variant="ledger" module="green" class="w-6.5">
@@ -1239,13 +1239,13 @@ class InvoiceLineFields extends Component
 
 {{-- resources/views/livewire/invoice-line-fields.blade.php --}}
 <div class="flex flex-wrap gap-2 w-full">
-    <x-oc::form-field label="Code" for="code" variant="ledger" module="green" class="inline-size-28">
+    <x-oc::form-field label="Code" for="code" variant="ledger" module="green" class="inline-size-7">
         <x-oc::wire.input id="code" model="code" blur />
     </x-oc::form-field>
     <x-oc::form-field label="Description" for="description" variant="ledger" module="green" class="grow shrink basis-12">
         <x-oc::wire.input id="description" model="description" blur />
     </x-oc::form-field>
-    <x-oc::form-field label="Qty" for="qty" variant="ledger" module="green" class="inline-size-20">
+    <x-oc::form-field label="Qty" for="qty" variant="ledger" module="green" class="inline-size-5">
         <x-oc::wire.input id="qty" model="qty" blur inputmode="decimal" />
     </x-oc::form-field>
     <x-oc::form-field label="Unit" for="unit" variant="ledger" module="green" class="w-6.5">

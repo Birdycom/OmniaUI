@@ -266,11 +266,11 @@ HTML:
 ```html
 <div class="oc-accordion">
   <details class="oc-accordion-item" name="icons" open>
-    <summary class="oc-accordion-trigger">Account<svg class="oc-accordion-chevron size-5" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:chevron-down" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.41 8.58L12 13.17l4.59-4.59L18 10l-6 6l-6-6z" /></svg></summary>
+    <summary class="oc-accordion-trigger">Account<svg class="oc-accordion-chevron size-1.2" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:chevron-down" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.41 8.58L12 13.17l4.59-4.59L18 10l-6 6l-6-6z" /></svg></summary>
     <div class="oc-accordion-content"><p>Name, e-mail address and password.</p></div>
   </details>
   <details class="oc-accordion-item" name="icons">
-    <summary class="oc-accordion-trigger">Notifications<svg class="oc-accordion-chevron size-5" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:chevron-down" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.41 8.58L12 13.17l4.59-4.59L18 10l-6 6l-6-6z" /></svg></summary>
+    <summary class="oc-accordion-trigger">Notifications<svg class="oc-accordion-chevron size-1.2" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:chevron-down" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.41 8.58L12 13.17l4.59-4.59L18 10l-6 6l-6-6z" /></svg></summary>
     <div class="oc-accordion-content"><p>Choose which e-mails you receive.</p></div>
   </details>
 </div>
@@ -281,7 +281,7 @@ React:
 ```tsx
 import { Accordion, AccordionItem, Webicon } from "@birdycom/omniaui-react";
 
-const chevron = <Webicon name="mdi:chevron-down" bare className="oc-accordion-chevron size-5" />;
+const chevron = <Webicon name="mdi:chevron-down" bare className="oc-accordion-chevron size-1.2" />;
 
 export function Example() {
   // name on the Accordion: all items share the group, one open at a time
@@ -311,11 +311,11 @@ const account = ref(true);
 <template>
   <OcAccordion name="icons">
     <OcAccordionItem v-model:open="account">
-      <template #title>Account<OcWebicon name="mdi:chevron-down" bare class="oc-accordion-chevron size-5" /></template>
+      <template #title>Account<OcWebicon name="mdi:chevron-down" bare class="oc-accordion-chevron size-1.2" /></template>
       <p>Name, e-mail address and password.</p>
     </OcAccordionItem>
     <OcAccordionItem>
-      <template #title>Notifications<OcWebicon name="mdi:chevron-down" bare class="oc-accordion-chevron size-5" /></template>
+      <template #title>Notifications<OcWebicon name="mdi:chevron-down" bare class="oc-accordion-chevron size-1.2" /></template>
       <p>Choose which e-mails you receive.</p>
     </OcAccordionItem>
   </OcAccordion>
@@ -327,11 +327,11 @@ Blade:
 ```blade
 <x-oc::accordion>
     <x-oc::accordion.item name="icons" open>
-        <x-slot:title>Account<x-oc::webicon name="mdi:chevron-down" bare class="oc-accordion-chevron size-5" /></x-slot:title>
+        <x-slot:title>Account<x-oc::webicon name="mdi:chevron-down" bare class="oc-accordion-chevron size-1.2" /></x-slot:title>
         <p>Name, e-mail address and password.</p>
     </x-oc::accordion.item>
     <x-oc::accordion.item name="icons">
-        <x-slot:title>Notifications<x-oc::webicon name="mdi:chevron-down" bare class="oc-accordion-chevron size-5" /></x-slot:title>
+        <x-slot:title>Notifications<x-oc::webicon name="mdi:chevron-down" bare class="oc-accordion-chevron size-1.2" /></x-slot:title>
         <p>Choose which e-mails you receive.</p>
     </x-oc::accordion.item>
 </x-oc::accordion>
@@ -358,11 +358,11 @@ class AccordionIconChevron extends Component
 <div>
     <x-oc::accordion>
         <x-oc::accordion.item name="icons" open>
-            <x-slot:title>Account<x-oc::webicon name="mdi:chevron-down" bare class="oc-accordion-chevron size-5" /></x-slot:title>
+            <x-slot:title>Account<x-oc::webicon name="mdi:chevron-down" bare class="oc-accordion-chevron size-1.2" /></x-slot:title>
             <p>Name, e-mail address and password.</p>
         </x-oc::accordion.item>
         <x-oc::accordion.item name="icons">
-            <x-slot:title>Notifications<x-oc::webicon name="mdi:chevron-down" bare class="oc-accordion-chevron size-5" /></x-slot:title>
+            <x-slot:title>Notifications<x-oc::webicon name="mdi:chevron-down" bare class="oc-accordion-chevron size-1.2" /></x-slot:title>
             <p>Choose which e-mails you receive.</p>
         </x-oc::accordion.item>
     </x-oc::accordion>

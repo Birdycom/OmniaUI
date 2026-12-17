@@ -17,7 +17,7 @@ Points drift slowly and draw lines to their neighbours, behind the text of a her
 HTML:
 
 ```html
-<div class="round-theme gap-0.5 overflow-hidden place-items-center grid relative inline-size-full align-center isolate min-block-size-72 bg-card">
+<div class="round-theme gap-0.5 overflow-hidden place-items-center grid relative inline-size-full align-center isolate min-block-size-18 bg-card">
   <canvas class="oc-particles oc-particles--local" data-count="70" aria-hidden="true"></canvas>
   <p class="m-0 text-foreground font-1.6 font-extrabold">See what is out there</p>
   <p class="m-0 text-muted-foreground">Points and lines in the accent colors.</p>
@@ -31,7 +31,7 @@ import { ParticleField } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <div className="round-theme gap-0.5 overflow-hidden place-items-center grid relative inline-size-full align-center isolate min-block-size-72 bg-card">
+    <div className="round-theme gap-0.5 overflow-hidden place-items-center grid relative inline-size-full align-center isolate min-block-size-18 bg-card">
       {/* local: fills the positioned parent instead of the viewport */}
       <ParticleField local count={70} />
       <p className="m-0 text-foreground font-1.6 font-extrabold">See what is out there</p>
@@ -49,7 +49,7 @@ import { OcParticleField } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <div class="round-theme gap-0.5 overflow-hidden place-items-center grid relative inline-size-full align-center isolate min-block-size-72 bg-card">
+  <div class="round-theme gap-0.5 overflow-hidden place-items-center grid relative inline-size-full align-center isolate min-block-size-18 bg-card">
     <!-- local: fills the positioned parent instead of the viewport -->
     <OcParticleField local :count="70" />
     <p class="m-0 text-foreground font-1.6 font-extrabold">See what is out there</p>
@@ -61,7 +61,7 @@ import { OcParticleField } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<div class="round-theme gap-0.5 overflow-hidden place-items-center grid relative inline-size-full align-center isolate min-block-size-72 bg-card">
+<div class="round-theme gap-0.5 overflow-hidden place-items-center grid relative inline-size-full align-center isolate min-block-size-18 bg-card">
     {{-- local: fills the positioned parent; needs oc-particles.js (npx omniaui copy-js particles) --}}
     <x-oc::particle-field local :count="70" />
     <p class="m-0 text-foreground font-1.6 font-extrabold">See what is out there</p>
@@ -88,7 +88,7 @@ class ParticleFieldBehindAHero extends Component
 
 {{-- resources/views/livewire/particle-field-behind-a-hero.blade.php --}}
 <div>
-    <div class="round-theme gap-0.5 overflow-hidden place-items-center grid relative inline-size-full align-center isolate min-block-size-72 bg-card">
+    <div class="round-theme gap-0.5 overflow-hidden place-items-center grid relative inline-size-full align-center isolate min-block-size-18 bg-card">
         {{-- local: fills the positioned parent; needs oc-particles.js (npx omniaui copy-js particles) --}}
         <x-oc::particle-field local :count="70" />
         <p class="m-0 text-foreground font-1.6 font-extrabold">See what is out there</p>

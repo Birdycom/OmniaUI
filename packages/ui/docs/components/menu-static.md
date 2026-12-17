@@ -17,7 +17,7 @@ The dropdown menu as a block that is always open, as in a tray app. Hover the it
 HTML:
 
 ```html
-<div class="oc-dropdown-menu oc-dropdown-menu--static max-inline-size-68" role="menu" aria-label="App 1">
+<div class="oc-dropdown-menu oc-dropdown-menu--static max-inline-size-17" role="menu" aria-label="App 1">
   <div class="oc-dropdown-label">View</div>
   <button type="button" class="oc-dropdown-item" role="menuitemcheckbox" aria-checked="true"><span class="oc-dropdown-check" aria-hidden="true"></span>Always on top<span class="oc-dropdown-hint">Ctrl+T</span></button>
   <button type="button" class="oc-dropdown-item" role="menuitemcheckbox" aria-checked="false"><span class="oc-dropdown-check" aria-hidden="true"></span>Compact mode</button>
@@ -39,7 +39,7 @@ const [compact, setCompact] = useState(false);
 const [autostart, setAutostart] = useState(true);
 const [refresh, setRefresh] = useState(5);
 
-<MenuStatic aria-label="App 1" className="max-inline-size-68">
+<MenuStatic aria-label="App 1" className="max-inline-size-17">
   <DropdownLabel>View</DropdownLabel>
   <DropdownItem checked={onTop} hint="Ctrl+T" onClick={() => setOnTop(!onTop)}>Always on top</DropdownItem>
   <DropdownItem checked={compact} onClick={() => setCompact(!compact)}>Compact mode</DropdownItem>
@@ -68,7 +68,7 @@ const emit = defineEmits<{ quit: [] }>()
 </script>
 
 <template>
-  <OcMenuStatic aria-label="App 1" class="max-inline-size-68">
+  <OcMenuStatic aria-label="App 1" class="max-inline-size-17">
     <OcDropdownLabel>View</OcDropdownLabel>
     <OcDropdownItem :checked="onTop" hint="Ctrl+T" @click="onTop = !onTop">Always on top</OcDropdownItem>
     <OcDropdownItem :checked="compact" @click="compact = !compact">Compact mode</OcDropdownItem>
@@ -86,7 +86,7 @@ const emit = defineEmits<{ quit: [] }>()
 Blade:
 
 ```blade
-<x-oc::menu-static aria-label="App 1" class="max-inline-size-68">
+<x-oc::menu-static aria-label="App 1" class="max-inline-size-17">
     <div class="oc-dropdown-label">View</div>
     <button type="button" class="oc-dropdown-item" role="menuitemcheckbox" aria-checked="true"><span class="oc-dropdown-check" aria-hidden="true"></span>Always on top<span class="oc-dropdown-hint">Ctrl+T</span></button>
     <button type="button" class="oc-dropdown-item" role="menuitemcheckbox" aria-checked="false"><span class="oc-dropdown-check" aria-hidden="true"></span>Compact mode</button>
@@ -144,7 +144,7 @@ class TrayMenu extends Component
 
 {{-- resources/views/livewire/tray-menu.blade.php --}}
 <div>
-    <x-oc::menu-static aria-label="App 1" class="max-inline-size-68">
+    <x-oc::menu-static aria-label="App 1" class="max-inline-size-17">
         <div class="oc-dropdown-label">View</div>
         <button type="button" class="oc-dropdown-item" role="menuitemcheckbox" aria-checked="{{ $onTop ? 'true' : 'false' }}" wire:click="toggle('onTop')"><span class="oc-dropdown-check" aria-hidden="true"></span>Always on top<span class="oc-dropdown-hint">Ctrl+T</span></button>
         <button type="button" class="oc-dropdown-item" role="menuitemcheckbox" aria-checked="{{ $compact ? 'true' : 'false' }}" wire:click="toggle('compact')"><span class="oc-dropdown-check" aria-hidden="true"></span>Compact mode</button>
@@ -168,7 +168,7 @@ The same menu without its own frame, inside a glass window that already has one.
 HTML:
 
 ```html
-<div class="oc-glass p-0.2 inline-size-cap-68">
+<div class="oc-glass p-0.2 inline-size-cap-17">
 <div class="oc-dropdown-menu oc-dropdown-menu--static oc-dropdown-menu--flat" role="menu" aria-label="App 1">
   <div class="oc-dropdown-label">View</div>
   <button type="button" class="oc-dropdown-item" role="menuitemcheckbox" aria-checked="true"><span class="oc-dropdown-check" aria-hidden="true"></span>Always on top<span class="oc-dropdown-hint">Ctrl+T</span></button>
@@ -192,7 +192,7 @@ const [compact, setCompact] = useState(false);
 const [autostart, setAutostart] = useState(true);
 const [refresh, setRefresh] = useState(5);
 
-<Glass className="p-0.2 inline-size-cap-68">
+<Glass className="p-0.2 inline-size-cap-17">
   <MenuStatic flat aria-label="App 1">
     <DropdownLabel>View</DropdownLabel>
     <DropdownItem checked={onTop} hint="Ctrl+T" onClick={() => setOnTop(!onTop)}>Always on top</DropdownItem>
@@ -223,7 +223,7 @@ const emit = defineEmits<{ quit: [] }>()
 </script>
 
 <template>
-  <OcGlass class="p-0.2 inline-size-cap-68">
+  <OcGlass class="p-0.2 inline-size-cap-17">
     <OcMenuStatic flat aria-label="App 1">
       <OcDropdownLabel>View</OcDropdownLabel>
       <OcDropdownItem :checked="onTop" hint="Ctrl+T" @click="onTop = !onTop">Always on top</OcDropdownItem>
@@ -243,7 +243,7 @@ const emit = defineEmits<{ quit: [] }>()
 Blade:
 
 ```blade
-<x-oc::glass class="p-0.2 inline-size-cap-68">
+<x-oc::glass class="p-0.2 inline-size-cap-17">
     <x-oc::menu-static flat aria-label="App 1">
         <div class="oc-dropdown-label">View</div>
         <button type="button" class="oc-dropdown-item" role="menuitemcheckbox" aria-checked="true"><span class="oc-dropdown-check" aria-hidden="true"></span>Always on top<span class="oc-dropdown-hint">Ctrl+T</span></button>
@@ -303,7 +303,7 @@ class TrayMenuGlass extends Component
 
 {{-- resources/views/livewire/tray-menu-glass.blade.php --}}
 <div>
-    <x-oc::glass class="p-0.2 inline-size-cap-68">
+    <x-oc::glass class="p-0.2 inline-size-cap-17">
         <x-oc::menu-static flat aria-label="App 1">
             <div class="oc-dropdown-label">View</div>
             <button type="button" class="oc-dropdown-item" role="menuitemcheckbox" aria-checked="{{ $onTop ? 'true' : 'false' }}" wire:click="toggle('onTop')"><span class="oc-dropdown-check" aria-hidden="true"></span>Always on top<span class="oc-dropdown-hint">Ctrl+T</span></button>

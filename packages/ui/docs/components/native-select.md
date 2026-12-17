@@ -15,7 +15,7 @@ A real `<select>` with the OmniaUI look. Open it: the list is the one of your br
 HTML:
 
 ```html
-<div class="oc-field inline-size-cap-64">
+<div class="oc-field inline-size-cap-16">
   <label class="oc-field-label" for="oc-ns-fruit">Fruit</label>
   <select class="oc-select oc-select--custom" id="oc-ns-fruit">
     <option>Apple</option>

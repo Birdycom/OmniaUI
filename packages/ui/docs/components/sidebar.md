@@ -88,7 +88,7 @@ HTML:
 React:
 
 ```tsx
-<div className="min-inline-size-60 grow shrink basis-15">
+<div className="min-inline-size-15 grow shrink basis-15">
   <p className="oc-demo-hint">App sidebar</p>
   <Sidebar
     aria-label="Main navigation"
@@ -116,7 +116,7 @@ React:
     </SidebarGroup>
   </Sidebar>
 </div>
-<div className="min-inline-size-60 grow shrink basis-15">
+<div className="min-inline-size-15 grow shrink basis-15">
   <p className="oc-demo-hint">Docs sidebar (<code>variant="docs"</code>)</p>
   <Sidebar variant="docs" title="OmniaCSS Docs" aria-label="OmniaCSS Docs">
     <SidebarGroup label="Getting started">
@@ -146,7 +146,7 @@ React:
 Vue:
 
 ```vue
-<div class="min-inline-size-60 grow shrink basis-15">
+<div class="min-inline-size-15 grow shrink basis-15">
   <p class="oc-demo-hint">App sidebar</p>
   <OcSidebar label="Main navigation">
     <template #header>
@@ -180,7 +180,7 @@ Vue:
     </template>
   </OcSidebar>
 </div>
-<div class="min-inline-size-60 grow shrink basis-15">
+<div class="min-inline-size-15 grow shrink basis-15">
   <p class="oc-demo-hint">Docs sidebar (<code>variant="docs"</code>)</p>
   <OcSidebar variant="docs" title="OmniaCSS Docs" label="OmniaCSS Docs">
     <OcSidebarGroup label="Getting started">
@@ -210,7 +210,7 @@ Vue:
 Blade:
 
 ```blade
-<div class="min-inline-size-60 grow shrink basis-15">
+<div class="min-inline-size-15 grow shrink basis-15">
     <p class="oc-demo-hint">App sidebar</p>
     <x-oc::sidebar label="Main navigation">
         <x-slot:header>
@@ -237,7 +237,7 @@ Blade:
         </x-slot:footer>
     </x-oc::sidebar>
 </div>
-<div class="min-inline-size-60 grow shrink basis-15">
+<div class="min-inline-size-15 grow shrink basis-15">
     <p class="oc-demo-hint">Docs sidebar (<code>variant="docs"</code>)</p>
     @php($docs = [
         'Getting started' => ['Introduction' => '/docs/introduction', 'Installation' => '/docs/installation'],
@@ -284,7 +284,7 @@ class AppNavigation extends Component
 
 {{-- resources/views/livewire/app-navigation.blade.php --}}
 <div class="gap-1 flex flex-wrap">
-    <div class="min-inline-size-60 grow shrink basis-15">
+    <div class="min-inline-size-15 grow shrink basis-15">
         <x-oc::sidebar label="Main navigation">
             <x-slot:header>
                 <a class="oc-sidebar-menu-button oc-sidebar-menu-button--lg" href="/"><x-oc::webicon name="mdi:home-outline" bare class="oc-sidebar-menu-icon" /><span class="oc-sidebar-menu-label"><strong>Company 1</strong></span></a>
@@ -514,14 +514,14 @@ HTML:
 
 ```html
 <div class="gap-1 flex align-items-flex-start">
-  <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex inline-size-44 flex-column justify-flex-end block-size-36 bg-surface">
+  <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex inline-size-11 flex-column justify-flex-end block-size-9 bg-surface">
     <div class="oc-sidebar-meta oc-sidebar-meta--wrap oc-tooltip oc-tooltip--right" data-tooltip="App 1 2.4.0 &middot; &copy; 2026 Company 1" tabindex="0">
       <span class="oc-sidebar-meta__brand">App 1</span>
       <span class="oc-sidebar-meta__version">2.4.0</span>
       <span class="oc-sidebar-meta__copy">&copy; 2026 Company 1</span>
     </div>
   </div>
-  <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex flex-column justify-flex-end block-size-36 inline-size-14 bg-surface">
+  <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex flex-column justify-flex-end block-size-9 inline-size-3.5 bg-surface">
     <div class="oc-sidebar-meta oc-sidebar-meta--collapsed oc-tooltip oc-tooltip--right" data-tooltip="App 1 2.4.0 &middot; &copy; 2026 Company 1" tabindex="0">
       <span class="oc-sidebar-meta__brand">App 1</span>
       <span class="oc-sidebar-meta__version">2.4.0</span>
@@ -539,10 +539,10 @@ import { SidebarMeta } from "@birdycom/omniaui-react";
 export function Example() {
   return (
     <div className="gap-1 flex align-items-flex-start">
-      <div className="round-theme border border-solid border-border pv-0.7 ph-0.5 flex inline-size-44 flex-column justify-flex-end block-size-36 bg-surface">
+      <div className="round-theme border border-solid border-border pv-0.7 ph-0.5 flex inline-size-11 flex-column justify-flex-end block-size-9 bg-surface">
         <SidebarMeta wrap brand="App 1" version="2.4.0" copyright="© 2026 Company 1" />
       </div>
-      <div className="round-theme border border-solid border-border pv-0.7 ph-0.5 flex flex-column justify-flex-end block-size-36 inline-size-14 bg-surface">
+      <div className="round-theme border border-solid border-border pv-0.7 ph-0.5 flex flex-column justify-flex-end block-size-9 inline-size-3.5 bg-surface">
         <SidebarMeta collapsed brand="App 1" version="2.4.0" copyright="© 2026 Company 1" />
       </div>
     </div>
@@ -559,10 +559,10 @@ import { OcSidebarMeta } from '@birdycom/omniaui-vue'
 
 <template>
   <div class="gap-1 flex align-items-flex-start">
-    <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex inline-size-44 flex-column justify-flex-end block-size-36 bg-surface">
+    <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex inline-size-11 flex-column justify-flex-end block-size-9 bg-surface">
       <OcSidebarMeta wrap brand="App 1" version="2.4.0" copyright="© 2026 Company 1" />
     </div>
-    <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex flex-column justify-flex-end block-size-36 inline-size-14 bg-surface">
+    <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex flex-column justify-flex-end block-size-9 inline-size-3.5 bg-surface">
       <OcSidebarMeta collapsed brand="App 1" version="2.4.0" copyright="© 2026 Company 1" />
     </div>
   </div>
@@ -573,10 +573,10 @@ Blade:
 
 ```blade
 <div class="gap-1 flex align-items-flex-start">
-    <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex inline-size-44 flex-column justify-flex-end block-size-36 bg-surface">
+    <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex inline-size-11 flex-column justify-flex-end block-size-9 bg-surface">
         <x-oc::sidebar.meta wrap brand="App 1" :version="config('app.version', '2.4.0')" copyright="© 2026 Company 1" />
     </div>
-    <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex flex-column justify-flex-end block-size-36 inline-size-14 bg-surface">
+    <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex flex-column justify-flex-end block-size-9 inline-size-3.5 bg-surface">
         <x-oc::sidebar.meta collapsed brand="App 1" :version="config('app.version', '2.4.0')" copyright="© 2026 Company 1" />
     </div>
 </div>
@@ -675,7 +675,7 @@ import {
 export function Example() {
   // persist: remembered in localStorage (storage="cookie": readable by the server). Below 768px it opens over the page.
   return (
-    <SidebarProvider persist="app" className="block-size-96">
+    <SidebarProvider persist="app" className="block-size-24">
       <Sidebar
         aria-label="Main navigation"
         header={<SidebarMenuButton href="/" size="lg" icon={<Webicon name="mdi:home-outline" className="oc-sidebar-menu-icon" />}><strong>Company 1</strong></SidebarMenuButton>}

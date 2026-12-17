@@ -66,7 +66,7 @@ export function Example() {
   const [message, setMessage] = useState("");
   return (
     <div className="gap-0.5 flex align-items-center">
-      <Input id="oc-emoji-field" placeholder="Say something nice" className="inline-size-64" value={message} onChange={(e) => setMessage(e.target.value)} />
+      <Input id="oc-emoji-field" placeholder="Say something nice" className="inline-size-16" value={message} onChange={(e) => setMessage(e.target.value)} />
       {/* the panel closes itself after a pick */}
       <EmojiPicker groups={groups} onSelect={(emoji) => setMessage((m) => m + emoji)} />
     </div>

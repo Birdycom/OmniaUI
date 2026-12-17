@@ -18,11 +18,11 @@ HTML:
 
 ```html
 <div class="gap-1 grid inline-size-full">
-  <div class="oc-callout max-inline-size-104">
+  <div class="oc-callout max-inline-size-26">
     <div class="oc-callout__text"><strong>Like the app?</strong><span>A small gift keeps it free for everyone.</span></div>
     <div class="oc-callout__action"><button type="button" class="oc-btn oc-btn--sm">Support</button></div>
   </div>
-  <div class="oc-callout max-inline-size-68">
+  <div class="oc-callout max-inline-size-17">
     <div class="oc-callout__text"><strong>Update 2.4 is ready</strong><span>Restart to install it.</span></div>
     <div class="oc-callout__action"><button type="button" class="oc-btn oc-btn--sm oc-btn--outline">Later</button><button type="button" class="oc-btn oc-btn--sm">Restart</button></div>
   </div>
@@ -37,11 +37,11 @@ import { Button, Callout } from "@birdycom/omniaui-react";
 export function Example() {
   return (
     <div className="gap-1 grid inline-size-full">
-      <Callout className="max-inline-size-104" action={<Button size="sm">Support</Button>}>
+      <Callout className="max-inline-size-26" action={<Button size="sm">Support</Button>}>
         <strong>Like the app?</strong><span>A small gift keeps it free for everyone.</span>
       </Callout>
       <Callout
-        className="max-inline-size-68"
+        className="max-inline-size-17"
         action={<><Button size="sm" variant="outline">Later</Button><Button size="sm">Restart</Button></>}
       >
         <strong>Update 2.4 is ready</strong><span>Restart to install it.</span>
@@ -60,11 +60,11 @@ import { OcButton, OcCallout } from "@birdycom/omniaui-vue";
 
 <template>
   <div class="gap-1 grid inline-size-full">
-    <OcCallout class="max-inline-size-104">
+    <OcCallout class="max-inline-size-26">
       <strong>Like the app?</strong><span>A small gift keeps it free for everyone.</span>
       <template #action><OcButton size="sm">Support</OcButton></template>
     </OcCallout>
-    <OcCallout class="max-inline-size-68">
+    <OcCallout class="max-inline-size-17">
       <strong>Update 2.4 is ready</strong><span>Restart to install it.</span>
       <template #action>
         <OcButton size="sm" variant="outline">Later</OcButton>
@@ -79,13 +79,13 @@ Blade:
 
 ```blade
 <div class="gap-1 grid inline-size-full">
-    <x-oc::callout class="max-inline-size-104">
+    <x-oc::callout class="max-inline-size-26">
         <strong>Like the app?</strong><span>A small gift keeps it free for everyone.</span>
         <x-slot:action>
             <x-oc::button size="sm">Support</x-oc::button>
         </x-slot:action>
     </x-oc::callout>
-    <x-oc::callout class="max-inline-size-68">
+    <x-oc::callout class="max-inline-size-17">
         <strong>Update 2.4 is ready</strong><span>Restart to install it.</span>
         <x-slot:action>
             <x-oc::button size="sm" variant="outline">Later</x-oc::button>
@@ -114,13 +114,13 @@ class CalloutTextAndAButton extends Component
 
 {{-- resources/views/livewire/callout-text-and-a-button.blade.php --}}
 <div class="gap-1 grid inline-size-full">
-    <x-oc::callout class="max-inline-size-104">
+    <x-oc::callout class="max-inline-size-26">
         <strong>Like the app?</strong><span>A small gift keeps it free for everyone.</span>
         <x-slot:action>
             <x-oc::button size="sm">Support</x-oc::button>
         </x-slot:action>
     </x-oc::callout>
-    <x-oc::callout class="max-inline-size-68">
+    <x-oc::callout class="max-inline-size-17">
         <strong>Update 2.4 is ready</strong><span>Restart to install it.</span>
         <x-slot:action>
             <x-oc::button size="sm" variant="outline">Later</x-oc::button>

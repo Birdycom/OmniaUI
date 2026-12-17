@@ -917,7 +917,7 @@ class ShowcaseMarqueeHoverToPause extends Component
 HTML:
 
 ```html
-<div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-56">
+<div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-14">
   <div class="oc-backdrop oc-backdrop--local" aria-hidden="true">
     <i class="oc-backdrop__blob"></i>
     <i class="oc-backdrop__grid"></i>
@@ -935,7 +935,7 @@ React:
 export function Example() {
   return (
     <>
-      <div className="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-56">
+      <div className="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-14">
         <div className="oc-backdrop oc-backdrop--local" aria-hidden="true">
           <i className="oc-backdrop__blob" />
           <i className="oc-backdrop__grid" />
@@ -954,7 +954,7 @@ Vue:
 
 ```vue
 <template>
-  <div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-56">
+  <div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-14">
     <div class="oc-backdrop oc-backdrop--local" aria-hidden="true">
       <i class="oc-backdrop__blob"></i>
       <i class="oc-backdrop__grid"></i>
@@ -970,7 +970,7 @@ Vue:
 Blade:
 
 ```blade
-<div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-56">
+<div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-14">
   <div class="oc-backdrop oc-backdrop--local" aria-hidden="true">
     <i class="oc-backdrop__blob"></i>
     <i class="oc-backdrop__grid"></i>
@@ -1001,7 +1001,7 @@ class ShowcaseBackdropInsideASection extends Component
 
 {{-- resources/views/livewire/showcase-backdrop-inside-a-section.blade.php --}}
 <div>
-    <div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-56">
+    <div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-14">
         <div class="oc-backdrop oc-backdrop--local" aria-hidden="true">
             <i class="oc-backdrop__blob"></i>
             <i class="oc-backdrop__grid"></i>
@@ -1218,7 +1218,7 @@ Short classes for code you write yourself: `.oc-tok-k` (keyword), `-s` (string),
 HTML:
 
 ```html
-            <div class="oc-code-window inline-size-cap-120">
+            <div class="oc-code-window inline-size-cap-30">
               <div class="oc-code-window__bar"><i></i><i></i><i></i><span class="oc-code-window__title">project.ts</span></div>
 <pre class="oc-code-window__body"><span class="oc-tok-k">const</span> project = <span class="oc-tok-f">plan</span>({
   customer: <span class="oc-tok-s">"Customer 1"</span>,
@@ -1234,7 +1234,7 @@ import { CodeWindow } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <CodeWindow title="project.ts" copy={false} className="inline-size-cap-120">
+    <CodeWindow title="project.ts" copy={false} className="inline-size-cap-30">
       <pre className="oc-code-window__body"><span className="oc-tok-k">const</span> project = <span className="oc-tok-f">plan</span>({"{"}{"\n"}  customer: <span className="oc-tok-s">"Customer 1"</span>,{"\n"}  weeks: <span className="oc-tok-c">6</span>, <span className="oc-tok-m">// from idea to launch</span>{"\n"}{"});"}</pre>
     </CodeWindow>
   );
@@ -1250,7 +1250,7 @@ import { OcCodeWindow } from '@birdycom/omniaui-vue'
 
 <template>
   <!-- the default slot replaces the body: hand-written tokens -->
-  <OcCodeWindow title="project.ts" :copy="false" class="inline-size-cap-120">
+  <OcCodeWindow title="project.ts" :copy="false" class="inline-size-cap-30">
 <pre class="oc-code-window__body"><span class="oc-tok-k">const</span> project = <span class="oc-tok-f">plan</span>({
   customer: <span class="oc-tok-s">"Customer 1"</span>,
   weeks: <span class="oc-tok-c">6</span>, <span class="oc-tok-m">// from idea to launch</span>
@@ -1263,7 +1263,7 @@ Blade:
 
 ```blade
 {{-- the slot replaces the body: hand-written tokens --}}
-<x-oc::code-window title="project.ts" :copy="false" class="inline-size-cap-120">
+<x-oc::code-window title="project.ts" :copy="false" class="inline-size-cap-30">
 <pre class="oc-code-window__body"><span class="oc-tok-k">const</span> project = <span class="oc-tok-f">plan</span>({
   customer: <span class="oc-tok-s">"Customer 1"</span>,
   weeks: <span class="oc-tok-c">6</span>, <span class="oc-tok-m">// from idea to launch</span>
@@ -1294,7 +1294,7 @@ class ShowcaseCodeTokens extends Component
 
 {{-- resources/views/livewire/showcase-code-tokens.blade.php --}}
 <div>
-    <x-oc::code-window title="project.ts" :copy="false" class="inline-size-cap-120">
+    <x-oc::code-window title="project.ts" :copy="false" class="inline-size-cap-30">
 <pre class="oc-code-window__body"><span class="oc-tok-k">const</span> project = <span class="oc-tok-f">plan</span>({
   customer: <span class="oc-tok-s">"{{ $customer }}"</span>,
   weeks: <span class="oc-tok-c">{{ $weeks }}</span>, <span class="oc-tok-m">// from idea to launch</span>
@@ -1312,7 +1312,7 @@ A theme sets the blobs and the grid with tokens: `--oc-backdrop-1`, `-2`, `-3`, 
 HTML:
 
 ```html
-<div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-56">
+<div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-14">
   <div class="oc-backdrop oc-backdrop--local oc-backdrop--vivid" aria-hidden="true"><i class="oc-backdrop__blob"></i><i class="oc-backdrop__grid"></i></div>
   <p class="oc-eyebrow">Your colors</p>
   <h3 class="oc-display oc-display--md m-0">Same depth, own palette</h3>
@@ -1326,7 +1326,7 @@ import type { CSSProperties } from "react";
 
 export function Example() {
   return (
-    <div className="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-56">
+    <div className="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-14">
       <div className="oc-backdrop oc-backdrop--local oc-backdrop--vivid" aria-hidden="true"><i className="oc-backdrop__blob" /><i className="oc-backdrop__grid" /></div>
       <p className="oc-eyebrow">Your colors</p>
       <h3 className="oc-display oc-display--md m-0">Same depth, own palette</h3>
@@ -1339,7 +1339,7 @@ Vue:
 
 ```vue
 <template>
-  <div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-56">
+  <div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-14">
     <div class="oc-backdrop oc-backdrop--local oc-backdrop--vivid" aria-hidden="true"><i class="oc-backdrop__blob"></i><i class="oc-backdrop__grid"></i></div>
     <p class="oc-eyebrow">Your colors</p>
     <h3 class="oc-display oc-display--md m-0">Same depth, own palette</h3>
@@ -1350,7 +1350,7 @@ Vue:
 Blade:
 
 ```blade
-<div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-56">
+<div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-14">
   <div class="oc-backdrop oc-backdrop--local oc-backdrop--vivid" aria-hidden="true"><i class="oc-backdrop__blob"></i><i class="oc-backdrop__grid"></i></div>
   <p class="oc-eyebrow">Your colors</p>
   <h3 class="oc-display oc-display--md m-0">Same depth, own palette</h3>
@@ -1375,7 +1375,7 @@ class ShowcaseBackdropWithThemeColors extends Component
 }
 
 {{-- resources/views/livewire/showcase-backdrop-with-theme-colors.blade.php --}}
-<div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-56">
+<div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-14">
   <div class="oc-backdrop oc-backdrop--local oc-backdrop--vivid" aria-hidden="true"><i class="oc-backdrop__blob"></i><i class="oc-backdrop__grid"></i></div>
   <p class="oc-eyebrow">Your colors</p>
   <h3 class="oc-display oc-display--md m-0">Same depth, own palette</h3>

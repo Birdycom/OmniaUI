@@ -15,7 +15,7 @@ A whole conversation: header with an actions menu, scrolling messages and a repl
 HTML:
 
 ```html
-<section class="oc-message-thread inline-size-full max-inline-size-160" aria-labelledby="oc-thread-demo-title">
+<section class="oc-message-thread inline-size-full max-inline-size-40" aria-labelledby="oc-thread-demo-title">
   <header class="oc-message-thread__header">
     <div class="oc-message-thread__heading">
       <h3 class="oc-message-thread__title" id="oc-thread-demo-title">Kitchen worktop: which finish?</h3>
@@ -162,7 +162,7 @@ export function Example() {
   return (
     <MessageThread
       id="oc-thread-demo"
-      className="inline-size-full max-inline-size-160"
+      className="inline-size-full max-inline-size-40"
       title="Kitchen worktop: which finish?"
       project="Project 1"
       meta="Customer 1 → Customer 6 · 14 Oct 2026"
@@ -219,7 +219,7 @@ async function sendMessage(text: string) {
 <template>
   <OcMessageThread
     id="oc-thread-demo"
-    class="inline-size-full max-inline-size-160"
+    class="inline-size-full max-inline-size-40"
     title="Kitchen worktop: which finish?"
     project="Project 1"
     meta="Customer 1 → Customer 6 · 14 Oct 2026"
@@ -252,7 +252,7 @@ Blade:
         ['sender' => 'Customer 1', 'avatar' => 'C1', 'time' => '10:02', 'datetime' => '2026-10-24T10:02', 'text' => 'Client signed. Can you confirm the edge profile before 16:00?'],
     ];
 @endphp
-<x-oc::message-thread id="oc-thread-demo" class="inline-size-full max-inline-size-160"
+<x-oc::message-thread id="oc-thread-demo" class="inline-size-full max-inline-size-40"
     title="Kitchen worktop: which finish?"
     project="Project 1"
     meta="Customer 1 → Customer 6 · 14 Oct 2026"
@@ -310,7 +310,7 @@ class MessageThread extends Component
 
 {{-- resources/views/livewire/message-thread.blade.php --}}
 <div>
-    <x-oc::message-thread id="oc-thread-demo" class="inline-size-full max-inline-size-160"
+    <x-oc::message-thread id="oc-thread-demo" class="inline-size-full max-inline-size-40"
         title="Kitchen worktop: which finish?"
         project="Project 1"
         meta="Customer 1 → Customer 6 · 14 Oct 2026"

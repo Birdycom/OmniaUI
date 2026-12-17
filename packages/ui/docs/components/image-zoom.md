@@ -146,7 +146,7 @@ Without a toolbar: `.oc-image-zoom--200` (or `--150`, `--250`, `--300`, `--400`)
 HTML:
 
 ```html
-<div class="oc-image-zoom oc-image-zoom--200 oc-image-zoom--square max-inline-size-64">
+<div class="oc-image-zoom oc-image-zoom--200 oc-image-zoom--square max-inline-size-16">
   <div class="oc-image-zoom__viewport" tabindex="0" role="region" aria-label="Photo detail, scroll to pan">
     <div class="oc-image-zoom__canvas"><img src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs on a temple wall, detail" class="inline-size-full block block-size-full object-cover" loading="lazy"></div>
   </div>
@@ -167,7 +167,7 @@ export function Example() {
       levels={[]}
       defaultZoom={2}
       ratio="square"
-      className="max-inline-size-64"
+      className="max-inline-size-16"
     />
   );
 }
@@ -188,7 +188,7 @@ import { OcImageZoom } from "@birdycom/omniaui-vue";
     :levels="[]"
     :zoom="2"
     ratio="square"
-    class="max-inline-size-64"
+    class="max-inline-size-16"
   />
 </template>
 ```
@@ -197,7 +197,7 @@ Blade:
 
 ```blade
 {{-- :levels="[]": no toolbar, the picture stays at the starting level --}}
-<x-oc::image-zoom src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs on a temple wall, detail" :levels="[]" :zoom="2" ratio="square" class="max-inline-size-64" />
+<x-oc::image-zoom src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs on a temple wall, detail" :levels="[]" :zoom="2" ratio="square" class="max-inline-size-16" />
 ```
 
 Livewire:
@@ -220,7 +220,7 @@ class ImageZoomFixedLevel extends Component
 {{-- resources/views/livewire/image-zoom-fixed-level.blade.php --}}
 <div>
     {{-- :levels="[]": no toolbar, the picture stays at the starting level --}}
-    <x-oc::image-zoom src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs on a temple wall, detail" :levels="[]" :zoom="2" ratio="square" class="max-inline-size-64" />
+    <x-oc::image-zoom src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs on a temple wall, detail" :levels="[]" :zoom="2" ratio="square" class="max-inline-size-16" />
 </div>
 ```
 

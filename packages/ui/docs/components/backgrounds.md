@@ -17,10 +17,10 @@ Four decorative layers behind one line of text: a grid that fades out, a driftin
 HTML:
 
 ```html
-<div class="round-theme overflow-hidden place-items-center grid relative inline-size-full isolate min-block-size-64">
+<div class="round-theme overflow-hidden place-items-center grid relative inline-size-full isolate min-block-size-16">
   <div class="oc-bg-grid oc-bg-grid--fade oc-bg-grid--size-32 oc-bg-grid--primary" aria-hidden="true"></div>
-  <div class="oc-orb oc-orb--drift -top-24 -left-16 oc-orb--strength-30" aria-hidden="true"></div>
-  <div class="oc-orb oc-orb--sm oc-accent--violet end-8 -bottom-12 oc-orb--strength-30" aria-hidden="true"></div>
+  <div class="oc-orb oc-orb--drift -top-6 -left-4 oc-orb--strength-30" aria-hidden="true"></div>
+  <div class="oc-orb oc-orb--sm oc-accent--violet end-2 -bottom-3 oc-orb--strength-30" aria-hidden="true"></div>
   <div class="oc-scanlines oc-scanlines--local oc-scanlines--primary" aria-hidden="true"></div>
   <div class="relative font-1.5 font-bold text-foreground">Your content</div>
 </div>
@@ -33,10 +33,10 @@ import type { CSSProperties } from "react";
 
 export function Example() {
   return (
-    <div className="round-theme overflow-hidden place-items-center grid relative inline-size-full isolate min-block-size-64">
+    <div className="round-theme overflow-hidden place-items-center grid relative inline-size-full isolate min-block-size-16">
       <div className="oc-bg-grid oc-bg-grid--fade oc-bg-grid--size-32 oc-bg-grid--primary" aria-hidden="true" />
-      <div className="oc-orb oc-orb--drift -top-24 -left-16 oc-orb--strength-30" aria-hidden="true" />
-      <div className="oc-orb oc-orb--sm oc-accent--violet end-8 -bottom-12 oc-orb--strength-30" aria-hidden="true" />
+      <div className="oc-orb oc-orb--drift -top-6 -left-4 oc-orb--strength-30" aria-hidden="true" />
+      <div className="oc-orb oc-orb--sm oc-accent--violet end-2 -bottom-3 oc-orb--strength-30" aria-hidden="true" />
       <div className="oc-scanlines oc-scanlines--local oc-scanlines--primary" aria-hidden="true" />
       <div className="relative font-1.5 font-bold text-foreground">Your content</div>
     </div>
@@ -48,10 +48,10 @@ Vue:
 
 ```vue
 <template>
-  <div class="round-theme overflow-hidden place-items-center grid relative inline-size-full isolate min-block-size-64">
+  <div class="round-theme overflow-hidden place-items-center grid relative inline-size-full isolate min-block-size-16">
     <div class="oc-bg-grid oc-bg-grid--fade oc-bg-grid--size-32 oc-bg-grid--primary" aria-hidden="true"></div>
-    <div class="oc-orb oc-orb--drift -top-24 -left-16 oc-orb--strength-30" aria-hidden="true"></div>
-    <div class="oc-orb oc-orb--sm oc-accent--violet end-8 -bottom-12 oc-orb--strength-30" aria-hidden="true"></div>
+    <div class="oc-orb oc-orb--drift -top-6 -left-4 oc-orb--strength-30" aria-hidden="true"></div>
+    <div class="oc-orb oc-orb--sm oc-accent--violet end-2 -bottom-3 oc-orb--strength-30" aria-hidden="true"></div>
     <div class="oc-scanlines oc-scanlines--local oc-scanlines--primary" aria-hidden="true"></div>
     <div class="relative font-1.5 font-bold text-foreground">Your content</div>
   </div>
@@ -61,10 +61,10 @@ Vue:
 Blade:
 
 ```blade
-<div class="round-theme overflow-hidden place-items-center grid relative inline-size-full isolate min-block-size-64">
+<div class="round-theme overflow-hidden place-items-center grid relative inline-size-full isolate min-block-size-16">
   <div class="oc-bg-grid oc-bg-grid--fade oc-bg-grid--size-32 oc-bg-grid--primary" aria-hidden="true"></div>
-  <div class="oc-orb oc-orb--drift -top-24 -left-16 oc-orb--strength-30" aria-hidden="true"></div>
-  <div class="oc-orb oc-orb--sm oc-accent--violet end-8 -bottom-12 oc-orb--strength-30" aria-hidden="true"></div>
+  <div class="oc-orb oc-orb--drift -top-6 -left-4 oc-orb--strength-30" aria-hidden="true"></div>
+  <div class="oc-orb oc-orb--sm oc-accent--violet end-2 -bottom-3 oc-orb--strength-30" aria-hidden="true"></div>
   <div class="oc-scanlines oc-scanlines--local oc-scanlines--primary" aria-hidden="true"></div>
   <div class="relative font-1.5 font-bold text-foreground">Your content</div>
 </div>
@@ -88,10 +88,10 @@ class BackgroundsGridOrbsAndScanLines extends Component
 }
 
 {{-- resources/views/livewire/backgrounds-grid-orbs-and-scan-lines.blade.php --}}
-<div class="round-theme overflow-hidden place-items-center grid relative inline-size-full isolate min-block-size-64">
+<div class="round-theme overflow-hidden place-items-center grid relative inline-size-full isolate min-block-size-16">
   <div class="oc-bg-grid oc-bg-grid--fade oc-bg-grid--size-32 oc-bg-grid--primary" aria-hidden="true"></div>
-  <div class="oc-orb oc-orb--drift -top-24 -left-16 oc-orb--strength-30" aria-hidden="true"></div>
-  <div class="oc-orb oc-orb--sm oc-accent--violet end-8 -bottom-12 oc-orb--strength-30" aria-hidden="true"></div>
+  <div class="oc-orb oc-orb--drift -top-6 -left-4 oc-orb--strength-30" aria-hidden="true"></div>
+  <div class="oc-orb oc-orb--sm oc-accent--violet end-2 -bottom-3 oc-orb--strength-30" aria-hidden="true"></div>
   <div class="oc-scanlines oc-scanlines--local oc-scanlines--primary" aria-hidden="true"></div>
   <div class="relative font-1.5 font-bold text-foreground">Your content</div>
 </div>

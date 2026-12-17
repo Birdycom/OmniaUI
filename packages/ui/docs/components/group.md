@@ -15,7 +15,7 @@ Plain HTML and CSS. The markup is also available as the snippet `packages/ui/sni
 HTML:
 
 ```html
-<div class="oc-card oc-card--px-1 inline-size-cap-104 oc-card--pt-0 oc-card--pb-0.5">
+<div class="oc-card oc-card--px-1 inline-size-cap-26 oc-card--pt-0 oc-card--pb-0.5">
   <section class="oc-group">
     <header class="oc-group__head"><h2 class="oc-group__title">Service 1</h2><span class="oc-group__aside" data-tone="busy">2 busy</span></header>
     <p class="oc-group__meta">Plan Team · resets Monday</p>
@@ -48,7 +48,7 @@ import { Card, Group, MeterList, MeterRow } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <Card className="p-inline-1 inline-size-cap-104 pt-0 pb-0.5">
+    <Card className="p-inline-1 inline-size-cap-26 pt-0 pb-0.5">
       <Group title="Service 1" aside="2 busy" asideTone="busy" meta="Plan Team · resets Monday">
         <MeterList variant="dense">
           <MeterRow label="Session" percent={46} value="23k / 50k" />
@@ -78,7 +78,7 @@ import { OcCard, OcGroup, OcMeterList, OcMeterRow } from "@birdycom/omniaui-vue"
 </script>
 
 <template>
-  <OcCard class="oc-card--px-1 inline-size-cap-104 oc-card--pt-0 oc-card--pb-0.5">
+  <OcCard class="oc-card--px-1 inline-size-cap-26 oc-card--pt-0 oc-card--pb-0.5">
     <OcGroup title="Service 1" aside="2 busy" aside-tone="busy" meta="Plan Team · resets Monday">
       <OcMeterList variant="dense">
         <OcMeterRow label="Session" :percent="46" value="23k / 50k" />
@@ -102,7 +102,7 @@ import { OcCard, OcGroup, OcMeterList, OcMeterRow } from "@birdycom/omniaui-vue"
 Blade:
 
 ```blade
-<x-oc::card class="oc-card--px-1 inline-size-cap-104 oc-card--pt-0 oc-card--pb-0.5">
+<x-oc::card class="oc-card--px-1 inline-size-cap-26 oc-card--pt-0 oc-card--pb-0.5">
     <x-oc::group title="Service 1" aside="2 busy" tone="busy" meta="Plan Team · resets Monday">
         <x-oc::meter-list variant="dense">
             <x-oc::meter-row label="Session" :percent="46" value="23k / 50k" />
@@ -154,7 +154,7 @@ class GroupGroupsInAPanel extends Component
 }
 
 {{-- resources/views/livewire/group-groups-in-a-panel.blade.php --}}
-<x-oc::card class="oc-card--px-1 inline-size-cap-104 oc-card--pt-0 oc-card--pb-0.5">
+<x-oc::card class="oc-card--px-1 inline-size-cap-26 oc-card--pt-0 oc-card--pb-0.5">
     @foreach ($services as $service)
         <x-oc::group :title="$service['title']" :aside="$service['aside']" :tone="$service['tone']" :meta="$service['meta']">
             <x-oc::meter-list variant="dense">

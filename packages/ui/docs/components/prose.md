@@ -418,7 +418,7 @@ class ProseSizes extends Component
 HTML:
 
 ```html
-<div class="oc-card p-1 inline-size-cap-88">
+<div class="oc-card p-1 inline-size-cap-22">
   <div class="oc-prose oc-prose--compact">
     <h2>About the app</h2>
     <p>Shows how much of your plan you used today and this week, and when it resets.</p>
@@ -436,7 +436,7 @@ import { Card, Prose } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <Card className="p-1 inline-size-cap-88">
+    <Card className="p-1 inline-size-cap-22">
       <Prose as="div" size="compact">
         <h2>About the app</h2>
         <p>Shows how much of your plan you used today and this week, and when it resets.</p>
@@ -457,7 +457,7 @@ import { OcProse } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <div class="oc-card p-1 inline-size-cap-88">
+  <div class="oc-card p-1 inline-size-cap-22">
     <OcProse as="div" size="compact">
       <h2>About the app</h2>
       <p>Shows how much of your plan you used today and this week, and when it resets.</p>
@@ -472,7 +472,7 @@ import { OcProse } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<div class="oc-card p-1 inline-size-cap-88">
+<div class="oc-card p-1 inline-size-cap-22">
   <x-oc::prose as="div" size="compact">
     <h2>About the app</h2>
     <p>Shows how much of your plan you used today and this week, and when it resets.</p>
@@ -501,7 +501,7 @@ class ProseCompact extends Component
 }
 
 {{-- resources/views/livewire/prose-compact.blade.php --}}
-<div class="oc-card p-1 inline-size-cap-88">
+<div class="oc-card p-1 inline-size-cap-22">
   <x-oc::prose as="div" size="compact">
     <h2>About the app</h2>
     <p>Shows how much of your plan you used today and this week, and when it resets.</p>

@@ -134,7 +134,7 @@ The frame has a neutral shadow. Add `.oc-browser-frame--glow` for a shadow in th
 HTML:
 
 ```html
-<div class="oc-browser-frame oc-accent--green inline-size-cap-136">
+<div class="oc-browser-frame oc-accent--green inline-size-cap-34">
   <div class="oc-browser-frame__bar"><i></i><i></i><i></i></div>
   <img class="oc-browser-frame__body" src="/img/blocks/dashboard-01.jpg" alt="Dashboard of Product 1" width="640" height="400">
   <span class="oc-browser-frame__mark oc-icon-tile oc-icon-tile--lg oc-accent--green" aria-hidden="true"><iconify-icon icon="mdi:chart-box-outline"></iconify-icon></span>
@@ -150,7 +150,7 @@ export function Example() {
   // mark: a webicon name in a large icon tile on the bottom end corner; markAccent colors the tile.
   return (
     <BrowserFrame
-      className="oc-accent--green inline-size-cap-136"
+      className="oc-accent--green inline-size-cap-34"
       src="/img/blocks/dashboard-01.jpg"
       alt="Dashboard of Product 1"
       mark="mdi:chart-box-outline"
@@ -170,7 +170,7 @@ import { OcBrowserFrame } from "@birdycom/omniaui-vue";
 <template>
   <!-- mark: a webicon name in a large icon tile on the bottom end corner; mark-accent colors the tile. -->
   <OcBrowserFrame
-    class="oc-accent--green inline-size-cap-136"
+    class="oc-accent--green inline-size-cap-34"
     src="/img/blocks/dashboard-01.jpg"
     alt="Dashboard of Product 1"
     mark="mdi:chart-box-outline"
@@ -183,7 +183,7 @@ Blade:
 
 ```blade
 {{-- mark: a webicon name in a large icon tile on the bottom end corner; mark-accent colors the tile. --}}
-<x-oc::browser-frame class="oc-accent--green inline-size-cap-136" src="/img/blocks/dashboard-01.jpg" alt="Dashboard of Product 1"
+<x-oc::browser-frame class="oc-accent--green inline-size-cap-34" src="/img/blocks/dashboard-01.jpg" alt="Dashboard of Product 1"
     mark="mdi:chart-box-outline" mark-accent="green" />
 ```
 
@@ -209,7 +209,7 @@ class ShotGridScreenshotGridBrowserFrameWithA extends Component
 {{-- resources/views/livewire/shot-grid-screenshot-grid-browser-frame-with-a.blade.php --}}
 <div>
     {{-- mark: a webicon name in a large icon tile on the bottom end corner; mark-accent colors the tile. --}}
-    <x-oc::browser-frame class="oc-accent--green inline-size-cap-136" src="/img/blocks/dashboard-01.jpg" :alt="'Dashboard of '.$product"
+    <x-oc::browser-frame class="oc-accent--green inline-size-cap-34" src="/img/blocks/dashboard-01.jpg" :alt="'Dashboard of '.$product"
         mark="mdi:chart-box-outline" mark-accent="green" />
 </div>
 ```

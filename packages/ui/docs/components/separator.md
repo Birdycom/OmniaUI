@@ -130,7 +130,7 @@ A vertical separator stretches to the height of a flex row.
 HTML:
 
 ```html
-<div class="d-flex align-items-center block-size-6 font-0.8">
+<div class="d-flex align-items-center block-size-1.5 font-0.8">
   <span>Blog</span>
   <span class="oc-separator oc-separator--vertical" role="separator" aria-orientation="vertical"></span>
   <span>Docs</span>
@@ -149,7 +149,7 @@ import { Separator } from "@birdycom/omniaui-react";
 export function Example() {
   return (
     <>
-      <div className="d-flex align-items-center block-size-6">
+      <div className="d-flex align-items-center block-size-1.5">
         <span>Blog</span>
         <Separator vertical />
         <span>Docs</span>
@@ -171,7 +171,7 @@ import { OcSeparator } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <div class="d-flex align-items-center block-size-6">
+  <div class="d-flex align-items-center block-size-1.5">
     <span>Blog</span>
     <OcSeparator vertical />
     <span>Docs</span>
@@ -186,7 +186,7 @@ import { OcSeparator } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<div class="d-flex align-items-center block-size-6">
+<div class="d-flex align-items-center block-size-1.5">
     <span>Blog</span>
     <x-oc::separator vertical />
     <span>Docs</span>
@@ -216,7 +216,7 @@ class SeparatorVerticalAndWithLabel extends Component
 
 {{-- resources/views/livewire/separator-vertical-and-with-label.blade.php --}}
 <div>
-    <div class="d-flex align-items-center block-size-6">
+    <div class="d-flex align-items-center block-size-1.5">
         <span>Blog</span>
         <x-oc::separator vertical />
         <span>Docs</span>

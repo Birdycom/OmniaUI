@@ -119,7 +119,7 @@ class ChangePassword extends Component
 HTML:
 
 ```html
-<div class="oc-field inline-size-cap-88">
+<div class="oc-field inline-size-cap-22">
   <label class="oc-field-label" for="oc-password-rules-inline">Password</label>
   <input class="oc-input" id="oc-password-rules-inline" type="password" autocomplete="new-password" aria-describedby="oc-password-rules-inline-list" value="Omnia2026">
   <ul class="oc-password-requirements oc-password-requirements--inline" id="oc-password-rules-inline-list" aria-live="polite" data-oc-password-for="oc-password-rules-inline">
@@ -147,7 +147,7 @@ const rules = [
 export function Example() {
   const [password, setPassword] = useState("Omnia2026");
   return (
-    <FormField label="Password" htmlFor="oc-password-rules-inline" className="inline-size-cap-88">
+    <FormField label="Password" htmlFor="oc-password-rules-inline" className="inline-size-cap-22">
       <Input id="oc-password-rules-inline" type="password" autoComplete="new-password" aria-describedby="oc-password-rules-inline-list" value={password} onChange={(e) => setPassword(e.target.value)} />
       <PasswordRequirements inline id="oc-password-rules-inline-list" password={password} rules={rules} />
     </FormField>
@@ -172,7 +172,7 @@ const password = ref("Omnia2026");
 </script>
 
 <template>
-  <OcFormField label="Password" for="oc-password-rules-inline" class="inline-size-cap-88">
+  <OcFormField label="Password" for="oc-password-rules-inline" class="inline-size-cap-22">
     <OcInput id="oc-password-rules-inline" v-model="password" type="password" autocomplete="new-password" aria-describedby="oc-password-rules-inline-list" />
     <OcPasswordRequirements inline id="oc-password-rules-inline-list" :password="password" :rules="rules" />
   </OcFormField>
@@ -182,7 +182,7 @@ const password = ref("Omnia2026");
 Blade:
 
 ```blade
-<x-oc::form-field label="Password" for="oc-password-rules-inline" class="inline-size-cap-88">
+<x-oc::form-field label="Password" for="oc-password-rules-inline" class="inline-size-cap-22">
     <x-oc::input id="oc-password-rules-inline" name="password" type="password" autocomplete="new-password" aria-describedby="oc-password-rules-inline-list" />
     <x-oc::password-requirements inline for="oc-password-rules-inline" id="oc-password-rules-inline-list" :rules="[
         ['label' => '8+ characters', 'min' => 8],
@@ -212,7 +212,7 @@ class PasswordRequirementsInline extends Component
 
 {{-- resources/views/livewire/password-requirements-inline.blade.php --}}
 <div>
-    <x-oc::form-field label="Password" for="oc-password-rules-inline" class="inline-size-cap-88">
+    <x-oc::form-field label="Password" for="oc-password-rules-inline" class="inline-size-cap-22">
         <x-oc::input id="oc-password-rules-inline" name="password" type="password" autocomplete="new-password" aria-describedby="oc-password-rules-inline-list" />
         <x-oc::password-requirements inline for="oc-password-rules-inline" id="oc-password-rules-inline-list" :rules="[
             ['label' => '8+ characters', 'min' => 8],

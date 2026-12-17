@@ -167,7 +167,7 @@ Preview on hover or focus (`interestfor` + `popover`, with a CSS hover fallback)
 | Prop | Type | Description |
 | --- | --- | --- |
 | `label` | `ReactNode` | Text of the default trigger link. |
-| `href` | `string` | Target of the default trigger link (default "#"). |
+| `href` | `string` | Target of the default trigger link (0.19.1: no href="#"; without a safe href the trigger is a button). |
 | `trigger` | `(id: string) => ReactNode` | Own trigger instead of the link: give it `interestfor={id}` and class `oc-hover-card-trigger`. |
 | `top` | `boolean` | Open above the trigger (`oc-hover-card--top`). |
 | `small` | `boolean` | Narrow card (`oc-hover-card-content--sm`). |

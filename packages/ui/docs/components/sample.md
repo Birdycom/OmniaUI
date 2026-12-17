@@ -16,19 +16,19 @@ HTML:
 <div class="oc-preview oc-preview-row gap-3.5">
   <div class="oc-preview__item">
     <span class="oc-preview__label">round-none</span>
-    <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">none</div>
+    <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">none</div>
   </div>
   <div class="oc-preview__item">
     <span class="oc-preview__label">round-2</span>
-    <div class="round-2 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">4px</div>
+    <div class="round-2 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">4px</div>
   </div>
   <div class="oc-preview__item">
     <span class="oc-preview__label">round-6</span>
-    <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">12px</div>
+    <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">12px</div>
   </div>
   <div class="oc-preview__item">
     <span class="oc-preview__label">round-full</span>
-    <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">pill</div>
+    <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
   </div>
 </div>
 ```
@@ -41,19 +41,19 @@ export function Example() {
     <div className="oc-preview oc-preview-row gap-3.5">
       <div className="oc-preview__item">
         <span className="oc-preview__label">round-none</span>
-        <div className="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">none</div>
+        <div className="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">none</div>
       </div>
       <div className="oc-preview__item">
         <span className="oc-preview__label">round-2</span>
-        <div className="round-2 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">4px</div>
+        <div className="round-2 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">4px</div>
       </div>
       <div className="oc-preview__item">
         <span className="oc-preview__label">round-6</span>
-        <div className="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">12px</div>
+        <div className="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">12px</div>
       </div>
       <div className="oc-preview__item">
         <span className="oc-preview__label">round-full</span>
-        <div className="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">pill</div>
+        <div className="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
       </div>
     </div>
   );
@@ -67,19 +67,19 @@ Vue:
   <div class="oc-preview oc-preview-row gap-3.5">
     <div class="oc-preview__item">
       <span class="oc-preview__label">round-none</span>
-      <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">none</div>
+      <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">none</div>
     </div>
     <div class="oc-preview__item">
       <span class="oc-preview__label">round-2</span>
-      <div class="round-2 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">4px</div>
+      <div class="round-2 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">4px</div>
     </div>
     <div class="oc-preview__item">
       <span class="oc-preview__label">round-6</span>
-      <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">12px</div>
+      <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">12px</div>
     </div>
     <div class="oc-preview__item">
       <span class="oc-preview__label">round-full</span>
-      <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">pill</div>
+      <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
     </div>
   </div>
 </template>
@@ -91,19 +91,19 @@ Blade:
 <div class="oc-preview oc-preview-row gap-3.5">
   <div class="oc-preview__item">
     <span class="oc-preview__label">round-none</span>
-    <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">none</div>
+    <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">none</div>
   </div>
   <div class="oc-preview__item">
     <span class="oc-preview__label">round-2</span>
-    <div class="round-2 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">4px</div>
+    <div class="round-2 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">4px</div>
   </div>
   <div class="oc-preview__item">
     <span class="oc-preview__label">round-6</span>
-    <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">12px</div>
+    <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">12px</div>
   </div>
   <div class="oc-preview__item">
     <span class="oc-preview__label">round-full</span>
-    <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">pill</div>
+    <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
   </div>
 </div>
 ```
@@ -129,19 +129,19 @@ class SampleBlockRow extends Component
 <div class="oc-preview oc-preview-row gap-3.5">
   <div class="oc-preview__item">
     <span class="oc-preview__label">round-none</span>
-    <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">none</div>
+    <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">none</div>
   </div>
   <div class="oc-preview__item">
     <span class="oc-preview__label">round-2</span>
-    <div class="round-2 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">4px</div>
+    <div class="round-2 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">4px</div>
   </div>
   <div class="oc-preview__item">
     <span class="oc-preview__label">round-6</span>
-    <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">12px</div>
+    <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">12px</div>
   </div>
   <div class="oc-preview__item">
     <span class="oc-preview__label">round-full</span>
-    <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">pill</div>
+    <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
   </div>
 </div>
 ```
@@ -280,15 +280,15 @@ HTML:
 <div class="flex gap-3.5 wrap align-flex-start text-center">
   <div class="flex flex-column align-items-center">
     <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-none</span>
-    <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">none</div>
+    <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">none</div>
   </div>
   <div class="flex flex-column align-items-center">
     <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-6</span>
-    <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">12px</div>
+    <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">12px</div>
   </div>
   <div class="flex flex-column align-items-center">
     <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-full</span>
-    <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">pill</div>
+    <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
   </div>
 </div>
 ```
@@ -301,15 +301,15 @@ export function Example() {
     <div className="flex gap-3.5 wrap align-flex-start text-center">
       <div className="flex flex-column align-items-center">
         <span className="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-none</span>
-        <div className="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">none</div>
+        <div className="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">none</div>
       </div>
       <div className="flex flex-column align-items-center">
         <span className="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-6</span>
-        <div className="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">12px</div>
+        <div className="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">12px</div>
       </div>
       <div className="flex flex-column align-items-center">
         <span className="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-full</span>
-        <div className="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">pill</div>
+        <div className="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
       </div>
     </div>
   );
@@ -323,15 +323,15 @@ Vue:
   <div class="flex gap-3.5 wrap align-flex-start text-center">
     <div class="flex flex-column align-items-center">
       <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-none</span>
-      <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">none</div>
+      <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">none</div>
     </div>
     <div class="flex flex-column align-items-center">
       <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-6</span>
-      <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">12px</div>
+      <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">12px</div>
     </div>
     <div class="flex flex-column align-items-center">
       <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-full</span>
-      <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">pill</div>
+      <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
     </div>
   </div>
 </template>
@@ -343,15 +343,15 @@ Blade:
 <div class="flex gap-3.5 wrap align-flex-start text-center">
   <div class="flex flex-column align-items-center">
     <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-none</span>
-    <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">none</div>
+    <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">none</div>
   </div>
   <div class="flex flex-column align-items-center">
     <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-6</span>
-    <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">12px</div>
+    <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">12px</div>
   </div>
   <div class="flex flex-column align-items-center">
     <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-full</span>
-    <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">pill</div>
+    <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
   </div>
 </div>
 ```
@@ -377,15 +377,15 @@ class SampleBlockUtilitiesOnly extends Component
 <div class="flex gap-3.5 wrap align-flex-start text-center">
   <div class="flex flex-column align-items-center">
     <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-none</span>
-    <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">none</div>
+    <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">none</div>
   </div>
   <div class="flex flex-column align-items-center">
     <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-6</span>
-    <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">12px</div>
+    <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">12px</div>
   </div>
   <div class="flex flex-column align-items-center">
     <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-full</span>
-    <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-24">pill</div>
+    <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
   </div>
 </div>
 ```

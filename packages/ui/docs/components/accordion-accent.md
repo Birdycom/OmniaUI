@@ -219,7 +219,7 @@ class InvoiceTotals extends Component
 HTML:
 
 ```html
-<div class="oc-accordion oc-accordion--accent inline-size-cap-128">
+<div class="oc-accordion oc-accordion--accent inline-size-cap-32">
   <details class="oc-accordion-item" data-status="error" open>
     <summary class="oc-accordion-trigger"><span class="oc-accordion-accent-dot"></span>Password found in a leak<span class="oc-accordion-accent-meta">2 sources</span></summary>
     <div class="oc-accordion-content">Change the password on every site where you used it.</div>
@@ -254,7 +254,7 @@ const checks = [
   { status: "skip", title: "Dark web", meta: "not checked", text: "Needs a paid plan." },
 ];
 
-<AccordionAccent className="inline-size-cap-128">
+<AccordionAccent className="inline-size-cap-32">
   {checks.map((check, i) => (
     <AccordionItem key={check.title} data-status={check.status} open={i === 0}
       title={<><span className="oc-accordion-accent-dot" />{check.title}<AccordionAccentMeta>{check.meta}</AccordionAccentMeta></>}>
@@ -280,7 +280,7 @@ const checks = [
 </script>
 
 <template>
-  <OcAccordionAccent class="inline-size-cap-128">
+  <OcAccordionAccent class="inline-size-cap-32">
     <OcAccordionItem v-for="(check, i) in checks" :key="check.title" v-bind="{ 'data-status': check.status }" :open="i === 0">
       <template #title><span class="oc-accordion-accent-dot"></span>{{ check.title }}<span class="oc-accordion-accent-meta">{{ check.meta }}</span></template>
       {{ check.text }}
@@ -299,7 +299,7 @@ Blade:
     ['status' => 'pending', 'title' => 'Data brokers', 'meta' => 'checking…', 'text' => 'Still running.'],
     ['status' => 'skip', 'title' => 'Dark web', 'meta' => 'not checked', 'text' => 'Needs a paid plan.'],
 ])
-<x-oc::accordion-accent class="inline-size-cap-128">
+<x-oc::accordion-accent class="inline-size-cap-32">
     @foreach ($checks as $check)
         <x-oc::accordion.item name="checks" :data-status="$check['status']" :open="$loop->first">
             <x-slot:title><span class="oc-accordion-accent-dot"></span>{{ $check['title'] }}<span class="oc-accordion-accent-meta">{{ $check['meta'] }}</span></x-slot:title>
@@ -338,7 +338,7 @@ class PrivacyScan extends Component
 {{-- resources/views/livewire/privacy-scan.blade.php --}}
 {{-- wire:poll refreshes the list while a check is still pending --}}
 <div @if (collect($checks)->contains('status', 'pending')) wire:poll.5s @endif>
-    <x-oc::accordion-accent class="inline-size-cap-128">
+    <x-oc::accordion-accent class="inline-size-cap-32">
         @foreach ($checks as $check)
             <x-oc::accordion.item name="checks" wire:key="check-{{ $loop->index }}" :data-status="$check['status']" :open="$loop->first">
                 <x-slot:title><span class="oc-accordion-accent-dot"></span>{{ $check['title'] }}<span class="oc-accordion-accent-meta">{{ $check['meta'] }}</span></x-slot:title>

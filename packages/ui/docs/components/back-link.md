@@ -406,7 +406,7 @@ Outline link that names its destination (Back to Products). fallbackHref: where 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `href` | `string` | `'#'` |  |
+| `href` | `string` | — |  |
 | `fallbackHref` | `string` | — |  |
 | `fallbackLabel` | `string` | — |  |
 | `as` | `string \| Component` | — |  |
@@ -426,7 +426,7 @@ Outline link that names its destination (Back to Products). fallbackHref: where 
 
 | Prop | Default |
 | --- | --- |
-| `href` | `'#'` |
+| `href` | `null` |
 | `fallbackHref` | `null` |
 | `fallbackLabel` | `null` |
 

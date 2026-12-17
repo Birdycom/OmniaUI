@@ -175,7 +175,7 @@ class AlertVariants extends Component
 HTML:
 
 ```html
-<form class="oc-field inline-size-cap-88" onsubmit="return false">
+<form class="oc-field inline-size-cap-22" onsubmit="return false">
   <label class="oc-label" for="alert-inline-budget">Monthly budget</label>
   <input class="oc-input" id="alert-inline-budget" value="-20" aria-invalid="true" aria-describedby="alert-inline-error">
   <div class="oc-alert oc-alert--inline oc-alert--danger" id="alert-inline-error" role="alert"><p class="oc-alert-description">Enter an amount of 0 or more.</p></div>
@@ -192,7 +192,7 @@ export function Example() {
   const [budget, setBudget] = useState("-20");
   const invalid = Number(budget) < 0;
   return (
-    <form className="oc-field inline-size-cap-88" onSubmit={(e) => e.preventDefault()}>
+    <form className="oc-field inline-size-cap-22" onSubmit={(e) => e.preventDefault()}>
       <Label htmlFor="alert-inline-budget">Monthly budget</Label>
       <Input id="alert-inline-budget" value={budget} onChange={(e) => setBudget(e.target.value)} error={invalid} aria-describedby={invalid ? "alert-inline-error" : undefined} />
       {invalid && <Alert inline variant="danger" id="alert-inline-error" role="alert">Enter an amount of 0 or more.</Alert>}
@@ -213,7 +213,7 @@ const invalid = computed(() => Number(budget.value) < 0);
 </script>
 
 <template>
-  <form class="oc-field inline-size-cap-88" @submit.prevent>
+  <form class="oc-field inline-size-cap-22" @submit.prevent>
     <OcLabel for="alert-inline-budget">Monthly budget</OcLabel>
     <OcInput id="alert-inline-budget" v-model="budget" :error="invalid" :aria-describedby="invalid ? 'alert-inline-error' : undefined" />
     <OcAlert v-if="invalid" inline variant="danger" id="alert-inline-error" role="alert">Enter an amount of 0 or more.</OcAlert>
@@ -225,7 +225,7 @@ Blade:
 
 ```blade
 {{-- In your view the message comes from the validator: wrap the alert in @error('budget') … @enderror and use $message --}}
-<form class="oc-field inline-size-cap-88" method="post" action="/budget">
+<form class="oc-field inline-size-cap-22" method="post" action="/budget">
     @csrf
     <x-oc::label for="alert-inline-budget">Monthly budget</x-oc::label>
     <x-oc::input id="alert-inline-budget" name="budget" value="-20" error aria-describedby="alert-inline-error" />
@@ -261,7 +261,7 @@ class MonthlyBudget extends Component
 }
 
 {{-- resources/views/livewire/monthly-budget.blade.php --}}
-<form class="oc-field inline-size-cap-88" wire:submit="save">
+<form class="oc-field inline-size-cap-22" wire:submit="save">
     <x-oc::label for="alert-inline-budget">Monthly budget</x-oc::label>
     <x-oc::wire.input id="alert-inline-budget" model="budget" blur aria-describedby="alert-inline-error" />
     @error('budget')

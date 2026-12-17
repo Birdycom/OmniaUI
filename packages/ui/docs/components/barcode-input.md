@@ -15,7 +15,7 @@ Type a code in the field. The barcode icon sits in its own column on the left, l
 HTML:
 
 ```html
-<div class="oc-field max-inline-size-88">
+<div class="oc-field max-inline-size-22">
   <label class="oc-field-label" for="oc-barcode-demo">Our barcode</label>
   <div class="oc-input-group oc-input-group--affix">
     <span class="oc-input-addon" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h1.4v14H1zm2.2 0h.7v14h-.7zm1.6 0h1.5v14H4.8zm2.4 0h.7v14H7.2zm1.6 0h.7v14H8.8zm1.5 0h1.4v14h-1.4zm2.2 0H15v14h-.9z" /></svg></span>
@@ -29,7 +29,7 @@ React:
 
 ```tsx
 // The field on its own: hidePreview leaves out the preview figure
-<FormField label="Our barcode" description="13 digits is an EAN-13. Anything else is an internal code." className="max-inline-size-88">
+<FormField label="Our barcode" description="13 digits is an EAN-13. Anything else is an internal code." className="max-inline-size-22">
   <BarcodeInput hidePreview name="ean" />
 </FormField>
 ```
@@ -38,7 +38,7 @@ Vue:
 
 ```vue
 <!-- The field on its own: hide-preview leaves out the preview figure -->
-<OcFormField label="Our barcode" description="13 digits is an EAN-13. Anything else is an internal code." class="max-inline-size-88" v-slot="f">
+<OcFormField label="Our barcode" description="13 digits is an EAN-13. Anything else is an internal code." class="max-inline-size-22" v-slot="f">
   <OcBarcodeInput :id="f.id" hide-preview name="ean" :aria-describedby="f.describedBy" />
 </OcFormField>
 ```
@@ -47,7 +47,7 @@ Blade:
 
 ```blade
 {{-- The field on its own: hide-preview leaves out the preview figure --}}
-<x-oc::form-field label="Our barcode" for="ean" name="ean" description="13 digits is an EAN-13. Anything else is an internal code." class="max-inline-size-88">
+<x-oc::form-field label="Our barcode" for="ean" name="ean" description="13 digits is an EAN-13. Anything else is an internal code." class="max-inline-size-22">
     <x-oc::barcode-input id="ean" name="ean" hide-preview aria-describedby="ean-help" />
 </x-oc::form-field>
 ```
@@ -78,7 +78,7 @@ class ArticleBarcode extends Component
 
 {{-- resources/views/livewire/article-barcode.blade.php --}}
 <form wire:submit="save">
-    <x-oc::form-field label="Our barcode" for="ean" name="ean" description="13 digits is an EAN-13. Anything else is an internal code." class="max-inline-size-88">
+    <x-oc::form-field label="Our barcode" for="ean" name="ean" description="13 digits is an EAN-13. Anything else is an internal code." class="max-inline-size-22">
         <x-oc::barcode-input id="ean" name="ean" hide-preview wire:model="ean" :error="$errors->has('ean')" aria-describedby="ean-help" />
     </x-oc::form-field>
 </form>

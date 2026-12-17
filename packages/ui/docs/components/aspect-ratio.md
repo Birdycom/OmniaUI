@@ -17,7 +17,7 @@ A 16 / 9 box at a width of 24rem: the height follows from the width. Drag the pr
 HTML:
 
 ```html
-<div class="inline-size-cap-96">
+<div class="inline-size-cap-24">
   <div class="oc-aspect oc-aspect--center text-white-50 oc-aspect--teal"><span class="font-semibold">16 / 9</span></div>
 </div>
 ```
@@ -29,7 +29,7 @@ import { AspectRatio } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <div className="inline-size-cap-96">
+    <div className="inline-size-cap-24">
       <AspectRatio center className="text-white-50 bg-teal-70"><span className="font-semibold">16 / 9</span></AspectRatio>
     </div>
   );
@@ -44,7 +44,7 @@ import { OcAspectRatio } from '@birdycom/omniaui-vue'
 </script>
 
 <template>
-  <div class="inline-size-cap-96">
+  <div class="inline-size-cap-24">
     <OcAspectRatio center class="text-white-50 bg-teal-70"><span class="font-semibold">16 / 9</span></OcAspectRatio>
   </div>
 </template>
@@ -53,7 +53,7 @@ import { OcAspectRatio } from '@birdycom/omniaui-vue'
 Blade:
 
 ```blade
-<div class="inline-size-cap-96">
+<div class="inline-size-cap-24">
     <x-oc::aspect-ratio center class="text-white-50 bg-teal-70"><span class="font-semibold">16 / 9</span></x-oc::aspect-ratio>
 </div>
 ```
@@ -76,7 +76,7 @@ class AspectRatio extends Component
 }
 
 {{-- resources/views/livewire/aspect-ratio.blade.php --}}
-<div class="inline-size-cap-96">
+<div class="inline-size-cap-24">
     <x-oc::aspect-ratio center class="text-white-50 bg-teal-70"><span class="font-semibold">16 / 9</span></x-oc::aspect-ratio>
 </div>
 ```
@@ -91,12 +91,12 @@ HTML:
 
 ```html
 <!-- Each box takes the width of its parent (here at most 14rem); the height follows from the ratio. The colors are only for the example. -->
-<div class="oc-aspect oc-aspect--center text-white-50 inline-size-cap-56 oc-aspect--teal"><span class="font-semibold">16 / 9</span></div>
-<div class="oc-aspect oc-aspect--wide oc-aspect--center text-white-50 inline-size-cap-56 oc-aspect--chocolate"><span class="font-semibold">21 / 9</span></div>
-<div class="oc-aspect oc-aspect--center text-white-50 inline-size-cap-56 oc-aspect--5-2 oc-aspect--slateblue"><span class="font-semibold">5 / 2</span></div>
-<div class="oc-aspect oc-aspect--photo oc-aspect--center text-white-50 inline-size-cap-56 oc-aspect--forestgreen"><span class="font-semibold">4 / 3</span></div>
-<div class="oc-aspect oc-aspect--square oc-aspect--center text-white-50 inline-size-cap-56 oc-aspect--crimson"><span class="font-semibold">1 / 1</span></div>
-<div class="oc-aspect oc-aspect--portrait oc-aspect--center text-white-50 inline-size-cap-56 oc-aspect--royalblue"><span class="font-semibold">3 / 4</span></div>
+<div class="oc-aspect oc-aspect--center text-white-50 inline-size-cap-14 oc-aspect--teal"><span class="font-semibold">16 / 9</span></div>
+<div class="oc-aspect oc-aspect--wide oc-aspect--center text-white-50 inline-size-cap-14 oc-aspect--chocolate"><span class="font-semibold">21 / 9</span></div>
+<div class="oc-aspect oc-aspect--center text-white-50 inline-size-cap-14 oc-aspect--5-2 oc-aspect--slateblue"><span class="font-semibold">5 / 2</span></div>
+<div class="oc-aspect oc-aspect--photo oc-aspect--center text-white-50 inline-size-cap-14 oc-aspect--forestgreen"><span class="font-semibold">4 / 3</span></div>
+<div class="oc-aspect oc-aspect--square oc-aspect--center text-white-50 inline-size-cap-14 oc-aspect--crimson"><span class="font-semibold">1 / 1</span></div>
+<div class="oc-aspect oc-aspect--portrait oc-aspect--center text-white-50 inline-size-cap-14 oc-aspect--royalblue"><span class="font-semibold">3 / 4</span></div>
 ```
 
 React:

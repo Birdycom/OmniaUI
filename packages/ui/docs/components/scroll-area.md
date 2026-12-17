@@ -15,7 +15,7 @@ Plain HTML and CSS. The markup is also available as the snippet `packages/ui/sni
 HTML:
 
 ```html
-<div class="oc-scroll-area oc-scroll-area--shadows inline-size-cap-80 oc-scroll-area--max-11" tabindex="0" role="region" aria-label="Release notes">
+<div class="oc-scroll-area oc-scroll-area--shadows inline-size-cap-20 oc-scroll-area--max-11" tabindex="0" role="region" aria-label="Release notes">
   <h4 class="mh-0 mb-0.5 mt-0">Release notes</h4>
   <p>Version 0.9.0 – light-dark() tokens for every component.</p>
   <p>Version 0.8.0 – sheet, popover and command on native dialog and popover.</p>
@@ -35,7 +35,7 @@ import { ScrollArea } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <ScrollArea shadows label="Release notes" className="inline-size-cap-80 max-block-size-44">
+    <ScrollArea shadows label="Release notes" className="inline-size-cap-20 max-block-size-11">
       <h4 className="mh-0 mb-0.5 mt-0">Release notes</h4>
       <p>Version 0.9.0 – light-dark() tokens for every component.</p>
       <p>Version 0.8.0 – sheet, popover and command on native dialog and popover.</p>
@@ -58,7 +58,7 @@ import { OcScrollArea } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <OcScrollArea shadows label="Release notes" class="inline-size-cap-80 oc-scroll-area--max-11">
+  <OcScrollArea shadows label="Release notes" class="inline-size-cap-20 oc-scroll-area--max-11">
     <h4 class="mh-0 mb-0.5 mt-0">Release notes</h4>
     <p>Version 0.9.0 – light-dark() tokens for every component.</p>
     <p>Version 0.8.0 – sheet, popover and command on native dialog and popover.</p>
@@ -75,7 +75,7 @@ import { OcScrollArea } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<x-oc::scroll-area shadows label="Release notes" class="inline-size-cap-80 oc-scroll-area--max-11">
+<x-oc::scroll-area shadows label="Release notes" class="inline-size-cap-20 oc-scroll-area--max-11">
   <h4 class="mh-0 mb-0.5 mt-0">Release notes</h4>
   <p>Version 0.9.0 &ndash; light-dark() tokens for every component.</p>
   <p>Version 0.8.0 &ndash; sheet, popover and command on native dialog and popover.</p>
@@ -106,7 +106,7 @@ class ScrollArea extends Component
 }
 
 {{-- resources/views/livewire/scroll-area.blade.php --}}
-<x-oc::scroll-area shadows label="Release notes" class="inline-size-cap-80 oc-scroll-area--max-11">
+<x-oc::scroll-area shadows label="Release notes" class="inline-size-cap-20 oc-scroll-area--max-11">
   <h4 class="mh-0 mb-0.5 mt-0">Release notes</h4>
   <p>Version 0.9.0 &ndash; light-dark() tokens for every component.</p>
   <p>Version 0.8.0 &ndash; sheet, popover and command on native dialog and popover.</p>
@@ -128,7 +128,7 @@ class ScrollArea extends Component
 HTML:
 
 ```html
-<div class="oc-scroll-area oc-scroll-area--x inline-size-cap-88" tabindex="0" role="region" aria-label="Tags">
+<div class="oc-scroll-area oc-scroll-area--x inline-size-cap-22" tabindex="0" role="region" aria-label="Tags">
   <span class="oc-badge">design</span> <span class="oc-badge">tokens</span> <span class="oc-badge">dark mode</span> <span class="oc-badge">anchor positioning</span> <span class="oc-badge">popover</span> <span class="oc-badge">container queries</span> <span class="oc-badge">scroll snap</span> <span class="oc-badge">view transitions</span> <span class="oc-badge">oklch</span> <span class="oc-badge">light-dark</span> <span class="oc-badge">color-mix</span>
 </div>
 ```
@@ -140,7 +140,7 @@ import { Badge, ScrollArea } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <ScrollArea horizontal label="Tags" className="inline-size-cap-88">
+    <ScrollArea horizontal label="Tags" className="inline-size-cap-22">
       <Badge>design</Badge> <Badge>tokens</Badge> <Badge>dark mode</Badge> <Badge>anchor positioning</Badge> <Badge>popover</Badge> <Badge>container queries</Badge> <Badge>scroll snap</Badge> <Badge>view transitions</Badge> <Badge>oklch</Badge> <Badge>light-dark</Badge> <Badge>color-mix</Badge>
     </ScrollArea>
   );
@@ -155,7 +155,7 @@ import { OcBadge, OcScrollArea } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <OcScrollArea horizontal label="Tags" class="inline-size-cap-88">
+  <OcScrollArea horizontal label="Tags" class="inline-size-cap-22">
     <OcBadge>design</OcBadge> <OcBadge>tokens</OcBadge> <OcBadge>dark mode</OcBadge> <OcBadge>anchor positioning</OcBadge> <OcBadge>popover</OcBadge> <OcBadge>container queries</OcBadge> <OcBadge>scroll snap</OcBadge> <OcBadge>view transitions</OcBadge> <OcBadge>oklch</OcBadge> <OcBadge>light-dark</OcBadge> <OcBadge>color-mix</OcBadge>
   </OcScrollArea>
 </template>
@@ -164,7 +164,7 @@ import { OcBadge, OcScrollArea } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<x-oc::scroll-area x label="Tags" class="inline-size-cap-88">
+<x-oc::scroll-area x label="Tags" class="inline-size-cap-22">
   <x-oc::badge>design</x-oc::badge> <x-oc::badge>tokens</x-oc::badge> <x-oc::badge>dark mode</x-oc::badge> <x-oc::badge>anchor positioning</x-oc::badge> <x-oc::badge>popover</x-oc::badge> <x-oc::badge>container queries</x-oc::badge> <x-oc::badge>scroll snap</x-oc::badge> <x-oc::badge>view transitions</x-oc::badge> <x-oc::badge>oklch</x-oc::badge> <x-oc::badge>light-dark</x-oc::badge> <x-oc::badge>color-mix</x-oc::badge>
 </x-oc::scroll-area>
 ```
@@ -187,7 +187,7 @@ class ScrollAreaHorizontal extends Component
 }
 
 {{-- resources/views/livewire/scroll-area-horizontal.blade.php --}}
-<x-oc::scroll-area x label="Tags" class="inline-size-cap-88">
+<x-oc::scroll-area x label="Tags" class="inline-size-cap-22">
   <x-oc::badge>design</x-oc::badge> <x-oc::badge>tokens</x-oc::badge> <x-oc::badge>dark mode</x-oc::badge> <x-oc::badge>anchor positioning</x-oc::badge> <x-oc::badge>popover</x-oc::badge> <x-oc::badge>container queries</x-oc::badge> <x-oc::badge>scroll snap</x-oc::badge> <x-oc::badge>view transitions</x-oc::badge> <x-oc::badge>oklch</x-oc::badge> <x-oc::badge>light-dark</x-oc::badge> <x-oc::badge>color-mix</x-oc::badge>
 </x-oc::scroll-area>
 ```
@@ -201,7 +201,7 @@ Four tokens restyle the bar of `.oc-scroll-area` and `.oc-scrollbar`: `--oc-scro
 HTML:
 
 ```html
-<div class="oc-scroll-area oc-scrollbar oc-scrollbar--primary inline-size-cap-80 oc-scroll-area--max-11" tabindex="0" role="region" aria-label="Activity">
+<div class="oc-scroll-area oc-scrollbar oc-scrollbar--primary inline-size-cap-20 oc-scroll-area--max-11" tabindex="0" role="region" aria-label="Activity">
   <p>Order 1 shipped</p>
   <p>Invoice 2 paid</p>
   <p>Customer 1 added</p>
@@ -220,7 +220,7 @@ import { ScrollArea } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <ScrollArea label="Activity" className="oc-scrollbar oc-scrollbar--primary inline-size-cap-80 oc-scroll-area--max-11">
+    <ScrollArea label="Activity" className="oc-scrollbar oc-scrollbar--primary inline-size-cap-20 oc-scroll-area--max-11">
       <p>Order 1 shipped</p>
       <p>Invoice 2 paid</p>
       <p>Customer 1 added</p>
@@ -242,7 +242,7 @@ import { OcScrollArea } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <OcScrollArea label="Activity" class="oc-scrollbar oc-scrollbar--primary inline-size-cap-80 oc-scroll-area--max-11">
+  <OcScrollArea label="Activity" class="oc-scrollbar oc-scrollbar--primary inline-size-cap-20 oc-scroll-area--max-11">
     <p>Order 1 shipped</p>
     <p>Invoice 2 paid</p>
     <p>Customer 1 added</p>
@@ -258,7 +258,7 @@ import { OcScrollArea } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<x-oc::scroll-area class="oc-scrollbar oc-scrollbar--primary inline-size-cap-80 oc-scroll-area--max-11" label="Activity">
+<x-oc::scroll-area class="oc-scrollbar oc-scrollbar--primary inline-size-cap-20 oc-scroll-area--max-11" label="Activity">
     <p>Order 1 shipped</p>
     <p>Invoice 2 paid</p>
     <p>Customer 1 added</p>
@@ -289,7 +289,7 @@ class ActivityList extends Component
 
 {{-- resources/views/livewire/activity-list.blade.php --}}
 <div>
-    <x-oc::scroll-area class="oc-scrollbar oc-scrollbar--primary inline-size-cap-80 oc-scroll-area--max-11" label="Activity">
+    <x-oc::scroll-area class="oc-scrollbar oc-scrollbar--primary inline-size-cap-20 oc-scroll-area--max-11" label="Activity">
         <p>Order 1 shipped</p>
         <p>Invoice 2 paid</p>
         <p>Customer 1 added</p>
@@ -311,7 +311,7 @@ Only the scrolling, the themed scrollbar and the focus ring (`.oc-scroll-area--b
 HTML:
 
 ```html
-<div class="round-theme border border-solid border-border flex font-0.8 flex-column max-inline-size-sm block-size-40">
+<div class="round-theme border border-solid border-border flex font-0.8 flex-column max-inline-size-sm block-size-10">
   <p class="m-0 pv-0.5 ph-0.7 font-semibold border-be-1 border-b-solid border-b-border">Activity</p>
   <div class="oc-scroll-area oc-scroll-area--bare flex-1 oc-scroll-area--py-0.5 oc-scroll-area--px-0.75 min-block-0" tabindex="0" role="region" aria-label="Activity">
     <p>Company 1 sent invoice 1.</p>
@@ -333,7 +333,7 @@ const activity = ["Company 1 sent invoice 1.", "Customer 1 paid invoice 1.", "Cu
 
 export function Example() {
   return (
-    <div className="round-theme border border-solid border-border flex font-0.8 flex-column max-inline-size-sm block-size-40">
+    <div className="round-theme border border-solid border-border flex font-0.8 flex-column max-inline-size-sm block-size-10">
       <p className="m-0 pv-0.5 ph-0.7 font-semibold border-be-1 border-b-solid border-b-border">Activity</p>
       <ScrollArea bare label="Activity" className="flex-1 pv-0.5 ph-0.7 min-block-0">
         {activity.map((line) => <p key={line}>{line}</p>)}
@@ -353,7 +353,7 @@ const activity = ["Company 1 sent invoice 1.", "Customer 1 paid invoice 1.", "Cu
 </script>
 
 <template>
-  <div class="round-theme border border-solid border-border flex font-0.8 flex-column max-inline-size-sm block-size-40">
+  <div class="round-theme border border-solid border-border flex font-0.8 flex-column max-inline-size-sm block-size-10">
     <p class="m-0 pv-0.5 ph-0.7 font-semibold border-be-1 border-b-solid border-b-border">Activity</p>
     <OcScrollArea bare label="Activity" class="flex-1 oc-scroll-area--py-0.5 oc-scroll-area--px-0.75 min-block-0">
       <p v-for="line in activity" :key="line">{{ line }}</p>
@@ -365,7 +365,7 @@ const activity = ["Company 1 sent invoice 1.", "Customer 1 paid invoice 1.", "Cu
 Blade:
 
 ```blade
-<div class="round-theme border border-solid border-border flex font-0.8 flex-column max-inline-size-sm block-size-40">
+<div class="round-theme border border-solid border-border flex font-0.8 flex-column max-inline-size-sm block-size-10">
     <p class="m-0 pv-0.5 ph-0.7 font-semibold border-be-1 border-b-solid border-b-border">Activity</p>
     <x-oc::scroll-area bare label="Activity" class="flex-1 oc-scroll-area--py-0.5 oc-scroll-area--px-0.75 min-block-0">
         @foreach ($activity as $line)
@@ -397,7 +397,7 @@ class ScrollAreaBare extends Component
 
 {{-- resources/views/livewire/scroll-area-bare.blade.php --}}
 <div>
-    <div class="round-theme border border-solid border-border flex font-0.8 flex-column max-inline-size-sm block-size-40">
+    <div class="round-theme border border-solid border-border flex font-0.8 flex-column max-inline-size-sm block-size-10">
         <p class="m-0 pv-0.5 ph-0.7 font-semibold border-be-1 border-b-solid border-b-border">Activity</p>
         <x-oc::scroll-area bare label="Activity" class="flex-1 oc-scroll-area--py-0.5 oc-scroll-area--px-0.75 min-block-0" wire:poll.30s>
             @foreach ($activity as $line)

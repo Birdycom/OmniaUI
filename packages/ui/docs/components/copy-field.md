@@ -176,7 +176,7 @@ HTML:
 
 ```html
 <!-- the icons are Omnia webicons (mdi:eye, mdi:eye-off, mdi:content-copy, mdi:check) as inline SVG -->
-<div id="oc-copy-secrets" class="gap-1 grid inline-size-cap-112">
+<div id="oc-copy-secrets" class="gap-1 grid inline-size-cap-28">
   <div class="oc-copy-field">
     <input class="oc-copy-field-value" id="oc-copy-api-key" type="password" readonly value="demo_key_company1_example_9f3a" aria-label="API key" autocomplete="off">
     <button class="oc-copy-field-toggle" type="button" aria-pressed="false" aria-controls="oc-copy-api-key" aria-label="Show value">
@@ -213,7 +213,7 @@ const maskedValue = "demo_key_company1_example_9f3a";
 
 export function CopyFieldDemo() {
   return (
-    <div className="gap-1 grid inline-size-cap-112">
+    <div className="gap-1 grid inline-size-cap-28">
       <CopyField
         value={maskedValue}
         masked
@@ -242,7 +242,7 @@ const maskedValue = "demo_key_company1_example_9f3a";
 </script>
 
 <template>
-  <div class="gap-1 grid inline-size-cap-112">
+  <div class="gap-1 grid inline-size-cap-28">
     <OcCopyField
       :value="maskedValue"
       masked
@@ -267,7 +267,7 @@ Blade:
     $maskedValue = 'demo_key_company1_example_9f3a';
 @endphp
 
-<div class="gap-1 grid inline-size-cap-112">
+<div class="gap-1 grid inline-size-cap-28">
     <x-oc::copy-field :value="$maskedValue" masked aria-label="API key" reveal-label="Show value" copied-label="Copied" />
     <x-oc::copy-field value="https://company1.example/invite/team/7f3c2a9e-41d8-4b6a-9c1e-2d5f8a0b6e47?ref=customer-1" wrap aria-label="Invite link" copied-label="Copied" />
 </div>

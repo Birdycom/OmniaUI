@@ -105,7 +105,7 @@ HTML:
 
 ```html
 <div class="grid inline-size-full justify-items-center">
-  <div class="oc-countdown oc-countdown--display oc-countdown--bar inline-size-cap-88" role="timer" aria-label="Until the finish" data-oc-countdown data-oc-countdown-seconds="1800" data-oc-countdown-total="3600">
+  <div class="oc-countdown oc-countdown--display oc-countdown--bar inline-size-cap-22" role="timer" aria-label="Until the finish" data-oc-countdown data-oc-countdown-seconds="1800" data-oc-countdown-total="3600">
     <span class="oc-countdown-label">Until the finish</span>
     <b class="oc-countdown-time">30:00</b>
   </div>
@@ -120,7 +120,7 @@ import { Countdown } from "@birdycom/omniaui-react";
 export function Example({ onFinish }: { onFinish: () => void }) {
   return (
     <div className="grid inline-size-full justify-items-center">
-      <Countdown variant="display" bar seconds={1800} total={3600} label="Until the finish" className="inline-size-cap-88" onEnd={onFinish} />
+      <Countdown variant="display" bar seconds={1800} total={3600} label="Until the finish" className="inline-size-cap-22" onEnd={onFinish} />
     </div>
   );
 }
@@ -137,7 +137,7 @@ const emit = defineEmits<{ finish: [] }>()
 
 <template>
   <div class="grid inline-size-full justify-items-center">
-    <OcCountdown variant="display" bar :seconds="1800" :total="3600" label="Until the finish" class="inline-size-cap-88" @end="emit('finish')" />
+    <OcCountdown variant="display" bar :seconds="1800" :total="3600" label="Until the finish" class="inline-size-cap-22" @end="emit('finish')" />
   </div>
 </template>
 ```
@@ -146,7 +146,7 @@ Blade:
 
 ```blade
 <div class="grid inline-size-full justify-items-center">
-    <x-oc::countdown variant="display" bar :seconds="1800" :total="3600" label="Until the finish" class="inline-size-cap-88" />
+    <x-oc::countdown variant="display" bar :seconds="1800" :total="3600" label="Until the finish" class="inline-size-cap-22" />
 </div>
 <script type="module" src="/js/oc-countdown.js"></script>
 ```
@@ -176,7 +176,7 @@ class FinishCountdown extends Component
 {{-- resources/views/livewire/finish-countdown.blade.php --}}
 <div class="grid inline-size-full justify-items-center">
     {{-- oc-countdown.js (loaded once in the layout) ticks in the browser and fires oc-countdown-end at zero --}}
-    <x-oc::countdown wire:ignore variant="display" bar :seconds="1800" :total="3600" label="Until the finish" class="inline-size-cap-88" x-on:oc-countdown-end="$wire.finish()" />
+    <x-oc::countdown wire:ignore variant="display" bar :seconds="1800" :total="3600" label="Until the finish" class="inline-size-cap-22" x-on:oc-countdown-end="$wire.finish()" />
 </div>
 ```
 

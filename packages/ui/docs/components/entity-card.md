@@ -13,7 +13,7 @@ Plain HTML and CSS. The facts are a real `<dl>`; the tags are [Badges](./badge.m
 HTML:
 
 ```html
-<article class="oc-entity-card max-inline-size-136">
+<article class="oc-entity-card max-inline-size-34">
   <div class="oc-entity-card__grid">
     <div class="oc-entity-card__frame"><span class="oc-entity-card__glyph" aria-hidden="true">☥</span></div>
     <div class="oc-entity-card__body">
@@ -38,7 +38,7 @@ React:
 
 ```tsx
 <EntityCard
-  className="max-inline-size-136"
+  className="max-inline-size-34"
   glyph="☥"
   eyebrow="Symbol · Ancient Egypt"
   title="Ankh"
@@ -55,7 +55,7 @@ Vue:
 
 ```vue
 <OcEntityCard
-  class="max-inline-size-136"
+  class="max-inline-size-34"
   glyph="☥"
   eyebrow="Symbol · Ancient Egypt"
   title="Ankh"
@@ -73,7 +73,7 @@ Blade:
 
 ```blade
 <x-oc::entity-card
-    class="max-inline-size-136"
+    class="max-inline-size-34"
     glyph="☥"
     eyebrow="Symbol · Ancient Egypt"
     title="Ankh"
@@ -116,7 +116,7 @@ class SymbolCard extends Component
 
 {{-- resources/views/livewire/symbol-card.blade.php --}}
 <div>
-    <x-oc::entity-card class="max-inline-size-136" :glyph="$glyph" eyebrow="Symbol · Ancient Egypt" :title="$name"
+    <x-oc::entity-card class="max-inline-size-34" :glyph="$glyph" eyebrow="Symbol · Ancient Egypt" :title="$name"
         description="The sign of life. Often held by gods in temple reliefs." :facts="$facts">
         <x-slot:footer>
             @foreach ($tags as $tag)

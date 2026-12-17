@@ -320,7 +320,7 @@ class DefinitionListNumbered extends Component
 HTML:
 
 ```html
-<div class="oc-dl-panel inline-size-cap-96" role="region" aria-label="Score of Team 1">
+<div class="oc-dl-panel inline-size-cap-24" role="region" aria-label="Score of Team 1">
   <h3 class="oc-dl-title">Score of Team 1</h3>
   <dl class="oc-dl oc-dl--stat">
     <div class="oc-dl-row"><dt class="oc-dl-term">Questions<span class="oc-dl-sub">12 of 15 right</span></dt><dd class="oc-dl-detail">120</dd></div>

@@ -246,7 +246,7 @@ Also accepts the attributes of `AnchorHTMLAttributes<HTMLAnchorElement>`.
 
 | Prop | Default |
 | --- | --- |
-| `href` | `'#'` |
+| `href` | `null` |
 | `label` | `'Next product'` |
 | `name` | `null` |
 | `tagline` | `null` |

@@ -100,7 +100,7 @@ class CompanyGeneral extends Component
 HTML:
 
 ```html
-<div class="oc-card w-full oc-card--p-0.5 max-inline-size-120">
+<div class="oc-card w-full oc-card--p-0.5 max-inline-size-30">
   <details class="oc-collapsible oc-collapsible--plain" open>
     <summary><span class="oc-collapsible-title">Opening hours</span></summary>
     <div class="oc-collapsible-content">Monday to Friday, 9:00 to 17:00. Closed on public holidays.</div>
@@ -119,7 +119,7 @@ HTML:
 React:
 
 ```tsx
-<Card className="p-0.5 max-inline-size-120">
+<Card className="p-0.5 max-inline-size-30">
   <Collapsible plain defaultOpen title="Opening hours">Monday to Friday, 9:00 to 17:00. Closed on public holidays.</Collapsible>
   <Collapsible plain title="Address">Company 1, Street 1, 1000 City 1.</Collapsible>
   <Collapsible plain title="Contact">info@company1.example</Collapsible>
@@ -168,7 +168,7 @@ class CompanyInfo extends Component
 
 {{-- resources/views/livewire/company-info.blade.php --}}
 <div>
-    <x-oc::card class="w-full oc-card--p-0.5 max-inline-size-120">
+    <x-oc::card class="w-full oc-card--p-0.5 max-inline-size-30">
         @foreach ($sections as $title => $text)
             <x-oc::collapsible plain :open="$loop->first" :title="$title">{{ $text }}</x-oc::collapsible>
         @endforeach
@@ -185,7 +185,7 @@ A tip the player opens on purpose. `.oc-collapsible--hint` draws a dashed frame 
 HTML:
 
 ```html
-<div class="gap-0.7 grid inline-size-cap-120">
+<div class="gap-0.7 grid inline-size-cap-30">
   <details class="oc-collapsible oc-collapsible--hint oc-collapsible--dense">
     <summary>
       <span class="oc-collapsible-icon" aria-hidden="true"><iconify-icon icon="mdi:lightbulb-on-outline"></iconify-icon></span>
@@ -260,7 +260,7 @@ class StepHints extends Component
 }
 
 {{-- resources/views/livewire/step-hints.blade.php --}}
-<div class="gap-0.7 grid inline-size-cap-120">
+<div class="gap-0.7 grid inline-size-cap-30">
     {{-- the first toggle costs the points; hint stays open once seen --}}
     <x-oc::collapsible hint dense meta="−5 points" title="Show a hint" :open="in_array(1, $used)" x-on:toggle.once="$wire.useHint(1)">
         Look up at the clock above the gate: the year is carved in the stone.
