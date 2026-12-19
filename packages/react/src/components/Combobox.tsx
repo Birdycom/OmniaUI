@@ -50,6 +50,12 @@ interface ComboboxBaseProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   wrapperClassName?: string;
   /** Server search: called (debounced) with what is typed; the list is not filtered locally, pass the results as `options`. */
   onSearch?: (query: string) => void;
+  /** 0.19.2: the list opened. */
+  onSearchOpen?: () => void;
+  /** 0.19.2: the list closed (a choice, Escape or leaving the field). */
+  onSearchClose?: () => void;
+  /** 0.19.2: the user left the field (Tab, click elsewhere) with typed text that was not chosen: take it over as you like (a free-text value). Not called after a choice or when nothing was typed. */
+  onCommitTypedText?: (text: string) => void;
   /** Delay before onSearch in ms (default 250). */
   searchDelay?: number;
   /** Results are on their way: a loading row and aria-busy on the list. */
@@ -172,7 +178,7 @@ type Row = { key: string; kind: "clear" | "option" | "custom"; option?: Combobox
 export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Combobox(
   {
     options, value, defaultValue, onChange, valueType = "string", label = "Choose", icon, emptyText = "No results", wrapperClassName,
-    onSearch, searchDelay = 250, loading, loadingText = "Loading...", selected, clearLabel, manageHref, manageLabel = "Manage", onManage,
+    onSearch, onSearchOpen, onSearchClose, onCommitTypedText, searchDelay = 250, loading, loadingText = "Loading...", selected, clearLabel, manageHref, manageLabel = "Manage", onManage,
     allowCustomFromSearch, customLabel = 'Use "{query}"', onCustom, portal: portalProp, variant, columns, module,
     triggerVariant, size, iconOnly, triggerLabel, triggerAriaLabel,
     className, name, placeholder, id, ...rest
@@ -311,6 +317,19 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   }, [portal, topLayer, visible, byCss, measure]);
 
   const close = () => { setOpen(false); setText(null); setActive(null); };
+  // 0.19.2: tell the app when the list opens and closes (not on the first render)
+  const openedBefore = useRef(false);
+  useEffect(() => {
+    if (!openedBefore.current) { openedBefore.current = true; return; }
+    if (open) onSearchOpen?.(); else onSearchClose?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+  // 0.19.2: a choice keeps the focus in the field: when it ended up on the page or in the list, put it back, so the next Tab starts from the field
+  const keepFocus = () => {
+    const input = wrapRef.current?.querySelector<HTMLInputElement>(".oc-combobox-input");
+    const now = typeof document !== "undefined" ? document.activeElement : null;
+    if (input && now !== input && (now == null || now === document.body || popupRef.current?.contains(now))) input.focus({ preventScroll: true });
+  };
   const emit = (v: ComboboxValue | null) => setCurrent(v);
   const choose = (r?: Row) => {
     if (!r || r.disabled) return;
@@ -326,6 +345,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       emit(valueType === "number" ? Number(o.value) : String(o.value));
     }
     close();
+    keepFocus();
   };
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     rest.onKeyDown?.(e);
@@ -453,7 +473,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
         // 0.18.0: only a Tab opens the list on focus; a dialog that focuses the field on open does not (a click still does)
         onFocus={(e) => { rest.onFocus?.(e); if (iconOnlyOn && text == null) caretToEnd(e.currentTarget); if (focusFromTab()) setOpen(true); }}
         onClick={(e) => { rest.onClick?.(e); if (iconOnlyOn && text == null) caretToEnd(e.currentTarget); setOpen(true); }}
-        onBlur={(e) => { rest.onBlur?.(e); close(); }}
+        onBlur={(e) => { rest.onBlur?.(e); if (onCommitTypedText && text != null && text.trim() !== "") onCommitTypedText(text.trim()); close(); }}
       />
       {name != null && <input type="hidden" name={name} value={current == null ? "" : String(current)} />}
       {portal ? (!mounted ? null : topLayer ? list : createPortal(list, document.body)) : list}
