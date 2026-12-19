@@ -174,6 +174,7 @@ import OcProgress from './components/OcProgress.vue'
 import OcProjectCard from './components/OcProjectCard.vue'
 import OcProse from './components/OcProse.vue'
 import OcQuantity from './components/OcQuantity.vue'
+import OcRadial from './components/OcRadial.vue'
 import OcRadio from './components/OcRadio.vue'
 import OcRadioGroup from './components/OcRadioGroup.vue'
 import OcRating from './components/OcRating.vue'
@@ -494,6 +495,7 @@ export {
   OcProjectCard,
   OcProse,
   OcQuantity,
+  OcRadial,
   OcRadio,
   OcRadioGroup,
   OcRating,
@@ -673,6 +675,7 @@ export type { NavmenuChild, NavmenuItem } from './components/OcNavmenuList.vue'
 export type { PasswordRequirementRule } from './components/OcPasswordRequirements.vue'
 export type { PhoneInputCountry } from './components/OcPhoneInput.vue'
 export type { PriceCardFeature, PriceCardPrice } from './components/OcPriceCard.vue'
+export type { RadialRing } from './components/OcRadial.vue'
 export type { RadioOption } from './components/OcRadioGroup.vue'
 export type { SegmentedOption } from './components/OcSegmented.vue'
 export type { SelectOption } from './components/OcSelect.vue'
@@ -903,6 +906,7 @@ export const components: Record<string, Component> = {
   OcProjectCard,
   OcProse,
   OcQuantity,
+  OcRadial,
   OcRadio,
   OcRadioGroup,
   OcRating,

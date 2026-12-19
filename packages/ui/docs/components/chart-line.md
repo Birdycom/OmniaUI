@@ -649,6 +649,94 @@ class QuarterCharts extends Component
 </div>
 ```
 
+### Fade and isolate
+
+`oc-chart-line--fade` fades the area under every series to transparent. With `isolate` the legend items are buttons: a click shows only that series (`data-selected="2"`, the others at 8%), a second click shows all again. React and Vue handle the click; in plain HTML or Blade you set `data-selected` and `aria-pressed` yourself. Live data: pass new `series` values each tick (keep the last N points yourself).
+
+#### Line chart - fade and isolate
+
+HTML:
+
+```html
+<figure data-selected="2" class="oc-chart-line oc-chart-line--dots oc-chart-line--fade max-inline-size-40">
+  <figcaption class="oc-chart-line__head">
+    <span class="oc-chart-line__title">Visitors</span>
+    <span class="oc-chart-line__sub">January – June 2026</span>
+  </figcaption>
+  <div class="oc-chart-line__body">
+    <ul class="oc-chart-line__y" aria-hidden="true"><li>320</li><li>240</li><li>160</li><li>80</li><li>0</li></ul>
+    <div class="oc-chart-line__plot">
+      <svg class="oc-chart-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <g class="oc-chart-line__series">
+          <path class="oc-chart-line__area" d="M0 41.87 C3.33 35.68 13.33 7.34 20 4.69 C26.67 4.69 33.33 13.85 40 25.94 C46.67 38.02 53.33 75.73 60 77.19 C66.67 77.19 73.33 42.03 80 34.69 C86.67 33.13 96.67 33.39 100 33.13 L100 100 L0 100 Z" />
+          <path class="oc-chart-line__path" d="M0 41.87 C3.33 35.68 13.33 7.34 20 4.69 C26.67 4.69 33.33 13.85 40 25.94 C46.67 38.02 53.33 75.73 60 77.19 C66.67 77.19 73.33 42.03 80 34.69 C86.67 33.13 96.67 33.39 100 33.13" />
+        </g>
+        <g class="oc-chart-line__series">
+          <path class="oc-chart-line__area" d="M0 75 C3.33 68.75 13.33 39.58 20 37.5 C26.67 37.5 33.33 61.98 40 62.5 C46.67 62.5 53.33 41.15 60 40.63 C66.67 40.63 73.33 56.77 80 59.38 C86.67 59.38 96.67 56.77 100 56.25 L100 100 L0 100 Z" />
+          <path class="oc-chart-line__path" d="M0 75 C3.33 68.75 13.33 39.58 20 37.5 C26.67 37.5 33.33 61.98 40 62.5 C46.67 62.5 53.33 41.15 60 40.63 C66.67 40.63 73.33 56.77 80 59.38 C86.67 59.38 96.67 56.77 100 56.25" />
+        </g>
+      </svg>
+      <ul class="oc-chart-line__cols" style="--n:6" aria-label="Visitors per month">
+        <li class="oc-chart-line__col" style="--x:0" tabindex="0" aria-label="January: Desktop 186, Mobile 80"><i class="oc-chart-line__dot" style="--y:58.13%"></i><i class="oc-chart-line__dot" style="--y:25%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>January</strong><span class="oc-chart-line__row">Desktop<b>186</b></span><span class="oc-chart-line__row">Mobile<b>80</b></span></span></li>
+        <li class="oc-chart-line__col" style="--x:1" tabindex="0" aria-label="February: Desktop 305, Mobile 200"><i class="oc-chart-line__dot" style="--y:95.31%"></i><i class="oc-chart-line__dot" style="--y:62.5%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>February</strong><span class="oc-chart-line__row">Desktop<b>305</b></span><span class="oc-chart-line__row">Mobile<b>200</b></span></span></li>
+        <li class="oc-chart-line__col" style="--x:2" tabindex="0" aria-label="March: Desktop 237, Mobile 120"><i class="oc-chart-line__dot" style="--y:74.06%"></i><i class="oc-chart-line__dot" style="--y:37.5%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>March</strong><span class="oc-chart-line__row">Desktop<b>237</b></span><span class="oc-chart-line__row">Mobile<b>120</b></span></span></li>
+        <li class="oc-chart-line__col" style="--x:3" tabindex="0" aria-label="April: Desktop 73, Mobile 190"><i class="oc-chart-line__dot" style="--y:22.81%"></i><i class="oc-chart-line__dot" style="--y:59.38%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>April</strong><span class="oc-chart-line__row">Desktop<b>73</b></span><span class="oc-chart-line__row">Mobile<b>190</b></span></span></li>
+        <li class="oc-chart-line__col" style="--x:4" tabindex="0" aria-label="May: Desktop 209, Mobile 130"><i class="oc-chart-line__dot" style="--y:65.31%"></i><i class="oc-chart-line__dot" style="--y:40.63%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>May</strong><span class="oc-chart-line__row">Desktop<b>209</b></span><span class="oc-chart-line__row">Mobile<b>130</b></span></span></li>
+        <li class="oc-chart-line__col" style="--x:5" tabindex="0" aria-label="June: Desktop 214, Mobile 140"><i class="oc-chart-line__dot" style="--y:66.88%"></i><i class="oc-chart-line__dot" style="--y:43.75%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>June</strong><span class="oc-chart-line__row">Desktop<b>214</b></span><span class="oc-chart-line__row">Mobile<b>140</b></span></span></li>
+      </ul>
+    </div>
+    <ol class="oc-chart-line__x" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mar</li><li>Apr</li><li>May</li><li>Jun</li></ol>
+  </div>
+  <ul class="oc-chart-legend">
+    <li><button type="button" aria-pressed="false"><span class="oc-chart-swatch"></span>Desktop</button></li>
+    <li><button type="button" aria-pressed="true"><span class="oc-chart-swatch"></span>Mobile</button></li>
+  </ul>
+</figure>
+```
+
+React:
+
+```tsx
+import { ChartLine } from "@birdycom/omniaui-react";
+
+const series = [
+  { name: "Desktop", values: [186, 305, 237, 73, 209, 214] },
+  { name: "Mobile", values: [80, 200, 120, 190, 130, 140] },
+];
+
+// Click a legend item to show only that series; `selected` / `onSelectedChange` make it controlled.
+export function Example() {
+  return <ChartLine title="Visitors" series={series} labels={["Jan", "Feb", "Mar", "Apr", "May", "Jun"]} fade isolate defaultSelected={1} />;
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { OcChartLine } from '@birdycom/omniaui-vue'
+
+const series = [
+  { name: 'Desktop', values: [186, 305, 237, 73, 209, 214] },
+  { name: 'Mobile', values: [80, 200, 120, 190, 130, 140] },
+]
+const selected = ref<number | null>(1)
+</script>
+
+<template>
+  <OcChartLine title="Visitors" :series="series" :labels="['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']" fade isolate v-model:selected="selected" />
+</template>
+```
+
+Blade:
+
+```blade
+<x-oc::chart-line title="Visitors" fade :selected="1"
+    :series="[['name' => 'Desktop', 'values' => [186, 305, 237, 73, 209, 214]], ['name' => 'Mobile', 'values' => [80, 200, 120, 190, 130, 140]]]"
+    :labels="['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']" />
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/data-chart-line.css`; the series tokens and the legend come from the [chart](./chart.md) component. The React, Vue and Blade wrappers show only what you pass: without `title`, `sub`, `labels` or `xLabels` that part is left out, and without `series` the plot stays empty.
@@ -656,6 +744,8 @@ Styles live in `packages/ui/src/parts/data-chart-line.css`; the series tokens an
 | Class / attribute | Description |
 | --- | --- |
 | `figure.oc-chart-line` | Chart; height from `--oc-chart-line-height` (12rem) |
+| `--fade` | 0.19.2: a soft fade to transparent under every series (works on line and area) |
+| `data-selected="1".."5"` | 0.19.2: on the figure: only that series stays at full strength, the others sit at 8%. Legend items can be `button[aria-pressed]` (React / Vue prop `isolate`, `selected`, `onSelectedChange`) |
 | `--area / --dots / --spark` | Filled areas, dots always visible, compact without axes, grid or legend |
 | `.oc-chart-line__head / __title / __sub / __value` | Caption row with a title, a sub line and a big number |
 | `.oc-chart-line__body / __y / __x` | Grid with the y labels (top to bottom), the plot and the x labels |
@@ -733,6 +823,11 @@ Props, events and slots of the wrappers, generated from `packages/ui/api/chart-l
 | `label` | `string` | aria-label of the point columns. |
 | `format` | `(value: number) => string` |  |
 | `axisWidth` | `number \| string` | 0.18.0: width of the y axis column (`--oc-chart-line-axis-width`): a number is pixels, a string any CSS length ("3rem"). Give charts side by side the same width and their plots start on the same line. Default: as wide as the labels. |
+| `fade` | `boolean` | 0.19.2: a soft fade to transparent under every series (`oc-chart-line--fade`; works on line and area). |
+| `isolate` | `boolean` | 0.19.2: the legend items become buttons: a click shows only that series (the others at 8 %), a second click shows all again. |
+| `selected` | `number \| null` | 0.19.2: the isolated series (index in `series`, or null for all); controlled. |
+| `defaultSelected` | `number \| null` |  |
+| `onSelectedChange` | `(index: number \| null) => void` |  |
 
 Also accepts the attributes of `Omit<HTMLAttributes<HTMLElement>, "title">`.
 
@@ -757,6 +852,13 @@ Line / area chart in inline SVG (same markup as snippets/chart-line.html); toolt
 | `dots` | `boolean` | `true` |  |
 | `label` | `string` | — |  |
 | `axisWidth` | `number \| string` | — | 0.18.0: width of the y axis column (--oc-chart-line-axis-width): a number is pixels, a string a CSS length. |
+| `fade` | `boolean` | — | 0.19.2: a soft fade to transparent under every series (oc-chart-line--fade). |
+| `isolate` | `boolean` | — | 0.19.2: legend items become buttons: a click shows only that series (the others at 8 %), a second click shows all again. |
+| `selected` | `number \| null` | — | 0.19.2: the isolated series (index in series, or null for all); v-model:selected. |
+
+| Event | Arguments |
+| --- | --- |
+| `update:selected` | index: number \| null |
 
 ### Blade
 
@@ -777,6 +879,8 @@ Line / area chart in inline SVG (same markup as snippets/chart-line.html); toolt
 | `dots` | `true` |
 | `label` | `null` |
 | `axisWidth` | `null` |
+| `fade` | `false` |
+| `selected` | `null` |
 
 ## Browser support
 

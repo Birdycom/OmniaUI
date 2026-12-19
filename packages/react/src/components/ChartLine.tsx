@@ -1,9 +1,12 @@
 // File: packages/react/src/components/ChartLine.tsx
 // Map: types -> geometry (smooth path, area, percentages) -> ChartLine (head -> y axis -> plot: svg series + hover columns -> x axis -> legend; each part only when its props are given)
 // Same markup as packages/ui/snippets/chart-line.html. The paths are computed here; tooltips open on :hover / :focus-visible (CSS only).
+"use client";
+
 import { forwardRef } from "react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "../utils";
+import { useControllable } from "../hooks";
 
 export interface ChartLineSeries {
   name: string;
@@ -41,6 +44,14 @@ export interface ChartLineProps extends Omit<HTMLAttributes<HTMLElement>, "title
    * ("3rem"). Give charts side by side the same width and their plots start on the same line. Default: as wide as the labels.
    */
   axisWidth?: number | string;
+  /** 0.19.2: a soft fade to transparent under every series (`oc-chart-line--fade`; works on line and area). */
+  fade?: boolean;
+  /** 0.19.2: the legend items become buttons: a click shows only that series (the others at 8 %), a second click shows all again. */
+  isolate?: boolean;
+  /** 0.19.2: the isolated series (index in `series`, or null for all); controlled. */
+  selected?: number | null;
+  defaultSelected?: number | null;
+  onSelectedChange?: (index: number | null) => void;
 }
 
 /** 0.18.0: the CSS value of `axisWidth`: a number is pixels, a string a CSS length ("3rem", "calc(2rem + 4px)", "var(--w)");
@@ -136,9 +147,11 @@ export const axisNumber = (n: number) => parseFloat(n.toFixed(10));
 
 /** `figure.oc-chart-line`: line / area chart in inline SVG with axes, legend and tooltips. Only what is passed is shown (no demo defaults). */
 export const ChartLine = forwardRef<HTMLElement, ChartLineProps>(function ChartLine(
-  { title, sub, value, series = [], labels, xLabels, max, min, rows = 4, variant = "line", dots = true, label, format = String, axisWidth, className, style, ...rest },
+  { title, sub, value, series = [], labels, xLabels, max, min, rows = 4, variant = "line", dots = true, label, format = String, axisWidth, fade, isolate, selected, defaultSelected, onSelectedChange, className, style, ...rest },
   ref,
 ) {
+  const [pick, setPick] = useControllable<number | null>(selected, defaultSelected ?? null, onSelectedChange);
+  const picked = isolate && pick != null && pick >= 0 && pick < Math.min(series.length, 5) ? pick : null;
   const spark = variant === "spark";
   const { top, bottom } = chartLineScale(series.flatMap((s) => s.values), rows, max, min);
   const count = Math.max(0, ...series.map((s) => s.values.length));
@@ -149,7 +162,7 @@ export const ChartLine = forwardRef<HTMLElement, ChartLineProps>(function ChartL
   const axisW = axisWidthValue(axisWidth);
   const values = (i: number) => series.filter((s) => isPoint(s.values[i])).map((s) => `${s.name ? `${s.name} ` : ""}${format(s.values[i] as number)}`).join(", ");
   return (
-    <figure ref={ref} className={cx("oc-chart-line", variant !== "line" && `oc-chart-line--${variant}`, dots && "oc-chart-line--dots", className)} style={axisW ? ({ ...style, "--oc-chart-line-axis-width": axisW } as CSSProperties) : style} {...rest}>
+    <figure ref={ref} className={cx("oc-chart-line", variant !== "line" && `oc-chart-line--${variant}`, dots && "oc-chart-line--dots", fade && "oc-chart-line--fade", className)} data-selected={picked != null ? picked + 1 : undefined} style={axisW ? ({ ...style, "--oc-chart-line-axis-width": axisW } as CSSProperties) : style} {...rest}>
       {(has(title) || has(sub) || has(value)) && (
         <figcaption className="oc-chart-line__head">
           {has(title) && <span className="oc-chart-line__title">{title}</span>}
@@ -199,7 +212,19 @@ export const ChartLine = forwardRef<HTMLElement, ChartLineProps>(function ChartL
         </div>
         {axis && axis.length > 0 && <ol className="oc-chart-line__x" aria-hidden="true">{axis.map((l, i) => <li key={i}>{l}</li>)}</ol>}
       </div>
-      {legend && <ul className="oc-chart-legend">{series.map((s, i) => <li key={i}><span className="oc-chart-swatch" />{s.name}</li>)}</ul>}
+      {legend && (
+        <ul className="oc-chart-legend">
+          {series.map((s, i) => (
+            <li key={i}>
+              {isolate ? (
+                <button type="button" aria-pressed={picked === i} onClick={() => setPick(picked === i ? null : i)}><span className="oc-chart-swatch" />{s.name}</button>
+              ) : (
+                <><span className="oc-chart-swatch" />{s.name}</>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
     </figure>
   );
 });

@@ -6,10 +6,13 @@
      dots, label (aria-label of the points). Only what is passed is shown: no demo title, labels or data.
      0.18.0: null in values (or a shorter list) is a gap: no point, no dot, no tooltip row; min (bottom of the y axis,
      default 0 or a round number below a negative value); 0 as title, sub or value is shown; axisWidth (y axis column width,
-     --oc-chart-line-axis-width: a number is pixels, a string a CSS length) so charts side by side start their plots on one line. --}}
+     --oc-chart-line-axis-width: a number is pixels, a string a CSS length) so charts side by side start their plots on one line.
+     0.19.2: fade (a soft fade to transparent under every series), selected (index of the one series to show; the others sit at 8 %;
+     picking by a click in the legend is for React and Vue, Blade renders the chosen state). --}}
 @props([
     'title' => null, 'sub' => null, 'value' => null, 'series' => [],
     'labels' => null, 'xLabels' => null, 'max' => null, 'min' => null, 'rows' => 4, 'variant' => 'line', 'dots' => true, 'label' => null, 'axisWidth' => null,
+    'fade' => false, 'selected' => null,
 ])
 @php
     $spark = $variant === 'spark';
@@ -21,6 +24,8 @@
         $w = trim($axisWidth);
         $axisW = preg_match('/^\d+(\.\d+)?$/', $w) ? $w.'px' : (preg_match('~^[\w.%()+\-*/, ]+$~', $w) && ! str_starts_with($w, '-') ? $w : null);
     }
+    // 0.19.2: only an index of a drawn series (0-4) isolates it
+    $pick = is_int($selected) && $selected >= 0 && $selected < min(count($series), 5) ? $selected + 1 : null;
     $labels ??= [];
     $axis = $spark ? [] : ($xLabels ?? $labels);
     $legend = ! $spark && array_filter(array_map(fn ($s) => $s['name'] ?? '', $series), 'strlen');
@@ -87,7 +92,7 @@
     $area = fn (array $values): string => implode(' ', array_map(fn ($pts) => $runPath($pts).' L'.$n2($pts[count($pts) - 1][0]).' 100 L'.$n2($pts[0][0]).' 100 Z', $runs($values)));
     $values = fn (int $i): string => implode(', ', array_map(fn ($s) => trim(($s['name'] ?? '').' '.$s['values'][$i]), array_filter($series, fn ($s) => $isPoint($s['values'][$i] ?? null))));
 @endphp
-<figure {{ $attributes->class(['oc-chart-line', 'oc-chart-line--'.$variant => $variant !== 'line', 'oc-chart-line--dots' => $dots])->merge($axisW ? ['style' => '--oc-chart-line-axis-width: '.$axisW] : []) }}>
+<figure {{ $attributes->class(['oc-chart-line', 'oc-chart-line--'.$variant => $variant !== 'line', 'oc-chart-line--dots' => $dots, 'oc-chart-line--fade' => $fade])->merge(array_filter(['style' => $axisW ? '--oc-chart-line-axis-width: '.$axisW : null, 'data-selected' => $pick])) }}>
     @if (filled($title) || filled($sub) || filled($value))
         <figcaption class="oc-chart-line__head">
             @if (filled($title))<span class="oc-chart-line__title">{{ $title }}</span>@endif

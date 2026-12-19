@@ -204,6 +204,22 @@
 .oc-chart-line--spark .oc-chart-line__row { flex-wrap: nowrap; }
 .oc-chart-line--spark .oc-chart-line__row > b { padding-inline-start: 0.5rem; }
 
+/* 0.19.2: every area fades to transparent towards the bottom (mask on the SVG path). */
+.oc-chart-line--fade .oc-chart-line__area { display: inline; fill-opacity: 0.3; -webkit-mask-image: linear-gradient(to bottom, #000, transparent); mask-image: linear-gradient(to bottom, #000, transparent); }
+/* 0.19.2: isolate one series: data-selected="N" (1..5, position of the chosen series) on the figure drops the other
+   series and their dots to 8% coverage; the tooltip rows stay. */
+.oc-chart-line__series, .oc-chart-line__dot { transition: opacity var(--oc-transition-normal); }
+.oc-chart-line[data-selected="1"] .oc-chart-line__series:not(:nth-of-type(1)), .oc-chart-line[data-selected="1"] .oc-chart-line__dot:not(:nth-of-type(1)) { opacity: 0.08; }
+.oc-chart-line[data-selected="2"] .oc-chart-line__series:not(:nth-of-type(2)), .oc-chart-line[data-selected="2"] .oc-chart-line__dot:not(:nth-of-type(2)) { opacity: 0.08; }
+.oc-chart-line[data-selected="3"] .oc-chart-line__series:not(:nth-of-type(3)), .oc-chart-line[data-selected="3"] .oc-chart-line__dot:not(:nth-of-type(3)) { opacity: 0.08; }
+.oc-chart-line[data-selected="4"] .oc-chart-line__series:not(:nth-of-type(4)), .oc-chart-line[data-selected="4"] .oc-chart-line__dot:not(:nth-of-type(4)) { opacity: 0.08; }
+.oc-chart-line[data-selected="5"] .oc-chart-line__series:not(:nth-of-type(5)), .oc-chart-line[data-selected="5"] .oc-chart-line__dot:not(:nth-of-type(5)) { opacity: 0.08; }
+/* 0.19.2: legend buttons pick a series. */
+.oc-chart-legend button { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: inherit; display: inline-flex; align-items: center; gap: inherit; cursor: pointer; }
+.oc-chart-legend button[aria-pressed="true"] { font-weight: 650; }
+.oc-chart-legend button:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; border-radius: var(--oc-radius-sm, 0.25rem); }
+.oc-chart-legend:has(button[aria-pressed="true"]) button[aria-pressed="false"] { opacity: 0.5; }
+
 @media (prefers-reduced-motion: reduce) {
   .oc-chart-line__dot, .oc-chart-line__tip { transition: none; }
 }
