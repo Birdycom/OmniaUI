@@ -259,7 +259,7 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
         }}
         onKeyDown={onKeyDown}
       />
-      <ul ref={listRef} className="oc-command-list" role="listbox" id={listId}>
+      <ul ref={listRef} className="oc-command-list" role="listbox" tabIndex={-1} id={listId}>
         {groups.map((group, gi) => {
           const anyVisible = group.items.some((i) => matches(i, q));
           return [

@@ -1,6 +1,6 @@
 # Demo panel
 
-Source: https://omniaui.eu/ui/components/demo-panel (version 0.19.2)
+Source: https://omniaui.eu/ui/components/demo-panel (version 0.19.3)
 
 **Demo panel**: the frame every example on this site lives in. A live preview on top, the code below, or both behind tabs. `.oc-demo` works without any build step; the docs build only fills in the code block for you. [All components](../components.md).
 

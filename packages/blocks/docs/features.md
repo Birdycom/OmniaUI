@@ -1,6 +1,6 @@
 # Features Block
 
-Source: https://omniaui.eu/ui/blocks/features (version 0.19.2)
+Source: https://omniaui.eu/ui/blocks/features (version 0.19.3)
 
 Grid of feature cards: title and description on the left, the icon large and faint in the bottom-right corner of the card. [All blocks](./blocks.md).
 

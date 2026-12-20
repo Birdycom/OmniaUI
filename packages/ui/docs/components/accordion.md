@@ -1,6 +1,6 @@
 # Accordion
 
-Source: https://omniaui.eu/ui/components/accordion (version 0.19.2)
+Source: https://omniaui.eu/ui/components/accordion (version 0.19.3)
 
 A vertically stacked set of headings that each reveal a section of content. Every item is a native `<details>` with a `<summary>` trigger: keyboard and screen reader support come from the browser, items with the same `name` open one at a time and the height animates in CSS. No JavaScript needed.
 

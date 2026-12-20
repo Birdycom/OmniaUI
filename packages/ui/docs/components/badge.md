@@ -1,6 +1,6 @@
 # Badge
 
-Source: https://omniaui.eu/ui/components/badge (version 0.19.2)
+Source: https://omniaui.eu/ui/components/badge (version 0.19.3)
 
 Small labels for a status, a count or a category next to text or in a table cell. Seven variants plus a set of status badges with icons, all on theme tokens, so they follow light and dark mode. [All components](../components.md).
 

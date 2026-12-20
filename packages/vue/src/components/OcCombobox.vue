@@ -392,7 +392,7 @@ const portalAttrs = computed(() => (usePortal.value ? { style: byCss.value ? und
     <input v-if="name" type="hidden" :name="name" :value="model == null ? '' : String(model)" />
     <Teleport to="body" :disabled="!usePortal || !mounted || topLayer">
       <div v-if="footer" ref="popup" :class="listClass" v-bind="portalAttrs" @mousedown.prevent>
-        <ul :id="listId" class="oc-combobox-options" role="listbox" :aria-label="label" :aria-busy="loading || undefined">
+        <ul :id="listId" class="oc-combobox-options" role="listbox" tabindex="-1" :aria-label="label" :aria-busy="loading || undefined">
           <li v-for="r in rows" :key="r.key" v-bind="rowAttrs(r)" @click="choose(r)">
             <template v-if="r.kind === 'clear'">{{ clearLabel }}</template>
             <template v-else-if="r.kind === 'custom'">{{ customText }}</template>
@@ -412,7 +412,7 @@ const portalAttrs = computed(() => (usePortal.value ? { style: byCss.value ? und
           <a :href="safeHref(manageHref)" tabindex="-1" @click="onManageClick">{{ manageLabel }}</a>
         </div>
       </div>
-      <ul v-else ref="popup" :id="listId" :class="listClass" role="listbox" :aria-label="label" :aria-busy="loading || undefined" v-bind="portalAttrs" @mousedown.prevent>
+      <ul v-else ref="popup" :id="listId" :class="listClass" role="listbox" tabindex="-1" :aria-label="label" :aria-busy="loading || undefined" v-bind="portalAttrs" @mousedown.prevent>
         <li v-for="r in rows" :key="r.key" v-bind="rowAttrs(r)" @click="choose(r)">
           <template v-if="r.kind === 'clear'">{{ clearLabel }}</template>
           <template v-else-if="r.kind === 'custom'">{{ customText }}</template>

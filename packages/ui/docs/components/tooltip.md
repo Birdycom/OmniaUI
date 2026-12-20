@@ -1,6 +1,6 @@
 # Tooltip
 
-Source: https://omniaui.eu/ui/components/tooltip (version 0.19.2)
+Source: https://omniaui.eu/ui/components/tooltip (version 0.19.3)
 
 A short hint that appears next to an element (above by default) on hover and on keyboard focus. The text comes from the `data-tooltip` attribute and CSS draws it; no JavaScript. Keep it short and never put essential information only in a tooltip (touch screens have no hover). For richer content, use a [hover card](./hover-card.md) or a [popover](./popover.md). [All components](../components.md).
 

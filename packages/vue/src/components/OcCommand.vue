@@ -263,7 +263,7 @@ function onKeydown(e: KeyboardEvent) {
       @input="onQueryInput"
       @keydown="onKeydown"
     />
-    <ul :id="listId" ref="listEl" class="oc-command-list" role="listbox">
+    <ul :id="listId" ref="listEl" class="oc-command-list" role="listbox" tabindex="-1">
       <template v-for="(section, s) in build()" :key="section.label + s">
         <li v-if="s > 0" class="oc-command-separator" role="presentation" aria-hidden="true"></li>
         <li v-if="section.label" class="oc-command-group-label" role="presentation">{{ section.label }}</li>

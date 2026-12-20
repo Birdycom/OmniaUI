@@ -1,6 +1,6 @@
 # OTP verification [Free + Pro](https://omniaui.eu/ui/pro)
 
-Source: https://omniaui.eu/ui/blocks/otp (version 0.19.2)
+Source: https://omniaui.eu/ui/blocks/otp (version 0.19.3)
 
 Verification screens around the `.oc-otp` component: simple card, split layout and a four-digit PIN with a back link. [All blocks](./blocks.md).
 

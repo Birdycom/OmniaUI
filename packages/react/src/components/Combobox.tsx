@@ -402,6 +402,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       className={footer ? "oc-combobox-options" : cx("oc-combobox-list", portal && "oc-combobox-list--portal")}
       id={listId}
       role="listbox"
+      tabIndex={-1}
       aria-label={label}
       aria-busy={loading || undefined}
       {...(!footer ? { ref: setPopup, popover: popoverAttr, onMouseDown: (e: ReactMouseEvent) => e.preventDefault(), style: portal && !byCss ? place : undefined, "data-open": portal ? (visible ? "" : "false") : undefined, "data-module": portal ? module : undefined } : {})}

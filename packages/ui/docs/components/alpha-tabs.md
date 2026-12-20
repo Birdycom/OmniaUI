@@ -1,6 +1,6 @@
 # Alpha tabs
 
-Source: https://omniaui.eu/ui/components/alpha-tabs (version 0.19.2)
+Source: https://omniaui.eu/ui/components/alpha-tabs (version 0.19.3)
 
 An "All + A to Z" letter bar to filter a long list, such as a dictionary or contacts. Each letter is a link (`?letter=B`) or a button. On small screens the bar scrolls sideways with scroll snapping. [All components](../components.md).
 

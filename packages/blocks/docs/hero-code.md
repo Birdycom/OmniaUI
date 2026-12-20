@@ -1,6 +1,6 @@
 # Hero with code window
 
-Source: https://omniaui.eu/ui/blocks/hero-code (version 0.19.2)
+Source: https://omniaui.eu/ui/blocks/hero-code (version 0.19.3)
 
 Landing hero: eyebrow, display title with a gradient word, lead text, gradient and glass buttons, and a code window surrounded by floating icon tiles. Install with `npx omniaui add hero-code`. [All blocks](./blocks.md).
 

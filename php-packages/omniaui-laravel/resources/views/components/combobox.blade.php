@@ -52,9 +52,9 @@
 @endif
 @if ($footer)
     <div class="oc-combobox-list oc-combobox-list--panel">
-    <ul class="oc-combobox-options" id="{{ $id }}" role="listbox" aria-label="{{ $label }}">
+    <ul class="oc-combobox-options" id="{{ $id }}" role="listbox" tabindex="-1" aria-label="{{ $label }}">
 @else
-    <ul class="oc-combobox-list" id="{{ $id }}" role="listbox" aria-label="{{ $label }}">
+    <ul class="oc-combobox-list" id="{{ $id }}" role="listbox" tabindex="-1" aria-label="{{ $label }}">
 @endif
 @if ($clearLabel)
         <li class="oc-combobox-option oc-combobox-clear" role="option" tabindex="-1" data-value="" aria-selected="false">{{ $clearLabel }}</li>

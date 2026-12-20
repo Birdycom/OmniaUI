@@ -1,6 +1,6 @@
 # Top progress
 
-Source: https://omniaui.eu/ui/components/top-progress (version 0.19.2)
+Source: https://omniaui.eu/ui/components/top-progress (version 0.19.3)
 
 A thin loading bar at the very top of the window, on a native `<progress>` element. Without a value it is indeterminate (a sliding segment); with `value` and `max` it fills up. [All components](../components.md).
 

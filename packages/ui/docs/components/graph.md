@@ -1,6 +1,6 @@
 # Graph
 
-Source: https://omniaui.eu/ui/components/graph (version 0.19.2)
+Source: https://omniaui.eu/ui/components/graph (version 0.19.3)
 
 The look of a small network graph in SVG: a center (a person, an account, a server) with linked nodes around it, colored by level like the [severity card](./severity-card.md), with edges that flow outwards and a pulse in the middle. Draw it by hand, with d3 or with your own code; OmniaUI Pro's [network graph](./network-graph.md) lays it out for you. [All components](../components.md).
 

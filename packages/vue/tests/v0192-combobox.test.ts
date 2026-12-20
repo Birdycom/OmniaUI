@@ -4,10 +4,19 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import OcCombobox from '../src/components/OcCombobox.vue'
+import OcCommand from '../src/components/OcCommand.vue'
 
 const options = [{ value: 'a', label: 'Option 1' }, { value: 'b', label: 'Option 2' }]
 
 describe('OcCombobox 0.19.2', () => {
+  it('keeps the command results list out of the tab order too', () => {
+    const w = mount(OcCommand, { props: { items: [{ label: 'Open contacts', group: 'Suggestions' }] } })
+    expect(w.find('[role=listbox]').attributes('tabindex')).toBe('-1')
+  })
+  it('keeps the list out of the tab order', () => {
+    const w = mount(OcCombobox, { props: { options } })
+    expect(w.find('[role=listbox]').attributes('tabindex')).toBe('-1')
+  })
   it('reports the list opening and closing', async () => {
     const w = mount(OcCombobox, { props: { options } })
     expect(w.emitted('searchOpen')).toBeUndefined()
