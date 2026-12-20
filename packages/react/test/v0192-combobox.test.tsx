@@ -8,6 +8,11 @@ import { Combobox } from "../src/components/Combobox";
 const options = [{ value: "a", label: "Option 1" }, { value: "b", label: "Option 2" }];
 
 describe("Combobox 0.19.2", () => {
+  it("keeps the list out of the tab order (a scrollable list is a Tab stop, also when closed)", () => {
+    const { container } = render(<Combobox options={options} />);
+    expect(container.querySelector("[role=listbox]")!.getAttribute("tabindex")).toBe("-1");
+  });
+
   it("reports the list opening and closing, not on the first render", () => {
     const onSearchOpen = vi.fn();
     const onSearchClose = vi.fn();

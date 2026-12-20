@@ -200,6 +200,9 @@ export function bindCombobox(root) {
   const popup = root.querySelector(":scope > .oc-combobox-list") ?? root.querySelector(".oc-combobox-list");
   if (!input || !popup || root.dataset.ocBound != null) return () => {};
   const list = popup.matches('[role="listbox"]') ? popup : popup.querySelector('[role="listbox"]') ?? popup;
+  // 0.19.2: a scrollable list is a Tab stop in Chrome, also when closed: keep it out of the tab order (focus stays in the field)
+  list.tabIndex = -1;
+  popup.tabIndex = -1;
   root.dataset.ocBound = "";
   const doc = root.ownerDocument;
   const win = doc.defaultView ?? globalThis;

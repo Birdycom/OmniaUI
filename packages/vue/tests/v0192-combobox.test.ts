@@ -8,6 +8,10 @@ import OcCombobox from '../src/components/OcCombobox.vue'
 const options = [{ value: 'a', label: 'Option 1' }, { value: 'b', label: 'Option 2' }]
 
 describe('OcCombobox 0.19.2', () => {
+  it('keeps the list out of the tab order', () => {
+    const w = mount(OcCombobox, { props: { options } })
+    expect(w.find('[role=listbox]').attributes('tabindex')).toBe('-1')
+  })
   it('reports the list opening and closing', async () => {
     const w = mount(OcCombobox, { props: { options } })
     expect(w.emitted('searchOpen')).toBeUndefined()
