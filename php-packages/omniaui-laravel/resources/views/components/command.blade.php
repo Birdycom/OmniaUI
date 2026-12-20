@@ -47,7 +47,7 @@
 @endphp
 <div {{ $attributes->except(['aria-label', 'aria-labelledby'])->class(['oc-command'])->merge($ocBase === $ocOwnId ? [] : ['id' => $ocBase]) }}>
     <input class="oc-command-input" type="search" role="combobox" aria-expanded="true" aria-controls="{{ $ocBase }}-list" aria-autocomplete="list" @if ($ocActive !== null) aria-activedescendant="{{ $ocActive }}" @endif placeholder="{{ $placeholder }}" {!! $ocLabelledBy ? 'aria-labelledby="'.e($ocLabelledBy).'"' : 'aria-label="'.e($ocName).'"' !!}>
-    <ul class="oc-command-list" role="listbox" id="{{ $ocBase }}-list">
+    <ul class="oc-command-list" role="listbox" tabindex="-1" id="{{ $ocBase }}-list">
         @foreach ($ocRows as $item)
             @if (! empty($item['group']))
                 <li class="oc-command-group-label" role="presentation">{{ $item['group'] }}</li>
