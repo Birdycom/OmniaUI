@@ -1,6 +1,6 @@
 # Panel
 
-Source: https://omniaui.eu/ui/components/panel (version 0.19.1)
+Source: https://omniaui.eu/ui/components/panel (version 0.19.2)
 
 A panel frames one important part of a page: a contact form, a call to action, a feature with a list. It has the card background, the strong border and a large radius, and keeps room above it when a link jumps to it (`#form`). `--glow` adds a soft radial light in a corner. [All components](../components.md).
 

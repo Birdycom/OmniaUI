@@ -1,6 +1,6 @@
 # Item
 
-Source: https://omniaui.eu/ui/components/item (version 0.19.1)
+Source: https://omniaui.eu/ui/components/item (version 0.19.2)
 
 A flexible row for lists of things: media on the left, title and description in the middle, actions on the right. Use it for settings rows, file lists, notifications and search results. It can be a `div`, `li` or a link. [All components](../components.md).
 

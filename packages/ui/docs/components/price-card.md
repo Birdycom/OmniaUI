@@ -1,6 +1,6 @@
 # Price card
 
-Source: https://omniaui.eu/ui/components/price-card (version 0.19.1)
+Source: https://omniaui.eu/ui/components/price-card (version 0.19.2)
 
 One plan with a monthly / yearly switch, a discount badge and a list of included and excluded features. The switch is a radio group; `:has()` shows the matching price. No JavaScript. [All components](../components.md).
 

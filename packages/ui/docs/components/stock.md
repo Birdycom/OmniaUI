@@ -1,6 +1,6 @@
 # Stock
 
-Source: https://omniaui.eu/ui/components/stock (version 0.19.1)
+Source: https://omniaui.eu/ui/components/stock (version 0.19.2)
 
 How much is left, in a word and a color: in stock, only a few left, out of stock or on order. The text always says it too, so color is never the only signal. As a line or as a small badge. [All components](../components.md).
 

@@ -1,6 +1,6 @@
 # Separator
 
-Source: https://omniaui.eu/ui/components/separator (version 0.19.1)
+Source: https://omniaui.eu/ui/components/separator (version 0.19.2)
 
 A visual divider between content. `.oc-separator` works on `<hr>` or a `<div>`, horizontally or vertically, and `.oc-separator-text` puts a label in the middle (“or”). [All components](../components.md).
 

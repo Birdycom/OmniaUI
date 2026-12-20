@@ -1,6 +1,6 @@
 # Vue
 
-Source: https://omniaui.eu/ui/frameworks-vue (version 0.19.1)
+Source: https://omniaui.eu/ui/frameworks-vue (version 0.19.2)
 
 `@birdycom/omniaui-vue` wraps every component and block in a Vue 3 single-file component (`<script setup lang="ts">`). The markup and classes are exactly the ones in the HTML snippets; the CSS packages own all styling and the SFCs carry no styles. Props map to modifiers (`variant`, `size`, boolean flags), slots map to the snippet slots, and `v-model` is used where it is natural (inputs, switch, segmented, tabs, tag input, OTP, dialogs).
 

@@ -1,6 +1,6 @@
 # Combobox
 
-Source: https://omniaui.eu/ui/components/combobox (version 0.19.1)
+Source: https://omniaui.eu/ui/components/combobox (version 0.19.2)
 
 An input with a listbox of suggestions, with or without an icon in front of each option. The CSS draws the field, the chevron and the list, and opens the list while the wrapper has focus. Filtering, keyboard selection and the ARIA bookkeeping come from the React, Vue or Blade component, or from the small script `oc-combobox.js`. [All components](../components.md).
 

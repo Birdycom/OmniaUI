@@ -1,6 +1,6 @@
 # Chip filter
 
-Source: https://omniaui.eu/ui/components/chip-filter (version 0.19.1)
+Source: https://omniaui.eu/ui/components/chip-filter (version 0.19.2)
 
 Rounded filter chips above a list or grid. Use checkboxes to pick several filters, radios to pick one. `:has(input:checked)` highlights the chip, and the inputs submit with the form. No JavaScript. [All components](../components.md).
 

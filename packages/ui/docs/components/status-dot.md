@@ -1,6 +1,6 @@
 # Status dot
 
-Source: https://omniaui.eu/ui/components/status-dot (version 0.19.1)
+Source: https://omniaui.eu/ui/components/status-dot (version 0.19.2)
 
 A small light that shows the live state of a job, an AI agent, a sync or a server: working (a ring pulses), waiting, done, error or idle. Always with the state in words next to it; the dot only adds the color. Plain CSS. For a version notice see the [version banner](./version-banner.md). [All components](../components.md).
 

@@ -1,6 +1,6 @@
 # Password input
 
-Source: https://omniaui.eu/ui/components/password-input (version 0.19.1)
+Source: https://omniaui.eu/ui/components/password-input (version 0.19.2)
 
 Wrapper with an overlaid toggle button. The button flips the input type; the optional script below does that without a framework. Use `aria-pressed` for the state. [All components](../components.md).
 

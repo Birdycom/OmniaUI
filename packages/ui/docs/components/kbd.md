@@ -1,6 +1,6 @@
 # Kbd
 
-Source: https://omniaui.eu/ui/components/kbd (version 0.19.1)
+Source: https://omniaui.eu/ui/components/kbd (version 0.19.2)
 
 Shows a keyboard key or shortcut. A single `<kbd>` with `.oc-kbd`, or several in a `.oc-kbd-group`. [All components](../components.md).
 

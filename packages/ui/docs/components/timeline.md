@@ -1,6 +1,6 @@
 # Timeline
 
-Source: https://omniaui.eu/ui/components/timeline (version 0.19.1)
+Source: https://omniaui.eu/ui/components/timeline (version 0.19.2)
 
 A vertical timeline for company history, release notes or a project log. Every entry gets a dot on the line; the latest one can be marked as current. Pure CSS, colors from the element accent. [All components](../components.md).
 

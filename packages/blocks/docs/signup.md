@@ -1,6 +1,6 @@
 # Signup [Free + Pro](https://omniaui.eu/ui/pro)
 
-Source: https://omniaui.eu/ui/blocks/signup (version 0.19.1)
+Source: https://omniaui.eu/ui/blocks/signup (version 0.19.2)
 
 Three account-creation layouts: simple card, split with image panel and a muted page with social sign-up. Same parts as the login blocks. [All blocks](./blocks.md).
 

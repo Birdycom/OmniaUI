@@ -1,6 +1,6 @@
 # Scroll area
 
-Source: https://omniaui.eu/ui/components/scroll-area (version 0.19.1)
+Source: https://omniaui.eu/ui/components/scroll-area (version 0.19.2)
 
 A bounded region that scrolls, with a thin themed scrollbar. `.oc-scroll-area` is the panel; the older `.oc-scrollbar` utilities style the scrollbar on any element. Optional edge shadows show where more content is hiding. [All components](../components.md).
 

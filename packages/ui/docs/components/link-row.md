@@ -1,6 +1,6 @@
 # Link row
 
-Source: https://omniaui.eu/ui/components/link-row (version 0.19.1)
+Source: https://omniaui.eu/ui/components/link-row (version 0.19.2)
 
 A row of links under a feature or product card: the docs, a store page, the source. Links to another site get an arrow by themselves, links to GitHub the GitHub mark, links on your own site no icon. Plain CSS. For one "Read more" link see the [link arrow](./link-arrow.md). [All components](../components.md).
 
