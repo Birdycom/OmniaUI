@@ -1,6 +1,6 @@
 # Hero with orbit
 
-Source: https://omniaui.eu/ui/blocks/hero-orbit (version 0.19.2)
+Source: https://omniaui.eu/ui/blocks/hero-orbit (version 0.19.3)
 
 A variant of the [hero with code window](./hero-code.md): the product marks slowly orbit around the window on a dashed ring, and stay upright while they turn. With reduced motion they stand still. Install with `npx omniaui add hero-orbit`. [All blocks](./blocks.md).
 

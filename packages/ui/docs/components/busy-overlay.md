@@ -1,6 +1,6 @@
 # Busy overlay
 
-Source: https://omniaui.eu/ui/components/busy-overlay (version 0.19.2)
+Source: https://omniaui.eu/ui/components/busy-overlay (version 0.19.3)
 
 A modal "please wait" box for long requests: saving a form with photos, an import, an upload. As a modal `<dialog closedby="none">` it makes the page inert, so nothing gets clicked twice, and Esc does not close it. It fades in after 300 ms, so quick requests never flash. Install with `npx omniaui add busy-overlay`. [All components](../components.md).
 

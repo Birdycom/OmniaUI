@@ -1,6 +1,6 @@
 # Auth split
 
-Source: https://omniaui.eu/ui/blocks/auth-split (version 0.19.2)
+Source: https://omniaui.eu/ui/blocks/auth-split (version 0.19.3)
 
 Two-column authentication layout; the brand panel is hidden below 62rem. Reuses the form-field, input, reveal and button components. [All blocks](./blocks.md).
 

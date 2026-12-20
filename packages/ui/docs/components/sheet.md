@@ -1,6 +1,6 @@
 # Sheet
 
-Source: https://omniaui.eu/ui/components/sheet (version 0.19.2)
+Source: https://omniaui.eu/ui/components/sheet (version 0.19.3)
 
 A modal panel that slides in from an edge. Opens with invoker commands, closes with Esc, the close button or a click on the backdrop (`closedby="any"`). Also the mobile container for the sidebar. [All components](../components.md).
 

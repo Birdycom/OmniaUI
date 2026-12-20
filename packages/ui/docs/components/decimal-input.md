@@ -1,6 +1,6 @@
 # Decimal input
 
-Source: https://omniaui.eu/ui/components/decimal-input (version 0.19.2)
+Source: https://omniaui.eu/ui/components/decimal-input (version 0.19.3)
 
 A text field for numbers written the local way, like `1.234,56`. `type="number"` does not accept thousands separators, so this uses `type="text"` with `inputmode="decimal"` (numeric keyboard) and a `pattern`. The React and Vue wrappers format the value on blur with `Intl.NumberFormat` and give you a real number. [All components](../components.md).
 

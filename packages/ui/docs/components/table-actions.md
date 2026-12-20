@@ -1,6 +1,6 @@
 # Table actions
 
-Source: https://omniaui.eu/ui/components/table-actions (version 0.19.2)
+Source: https://omniaui.eu/ui/components/table-actions (version 0.19.3)
 
 Row actions for a data table: a few small icon buttons, or one "more" button that opens a menu. Both live in the existing `td.oc-table-actions` cell. The menu is a native popover, so it needs no JavaScript. [All components](../components.md).
 

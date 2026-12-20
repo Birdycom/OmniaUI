@@ -1,6 +1,6 @@
 # User info
 
-Source: https://omniaui.eu/ui/components/user (version 0.19.2)
+Source: https://omniaui.eu/ui/components/user (version 0.19.3)
 
 Avatar plus two text lines. Used in sidebar footers, menus and member lists. Hides the text inside a collapsed sidebar. [All components](../components.md).
 

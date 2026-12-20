@@ -1,6 +1,6 @@
 # Mode badge
 
-Source: https://omniaui.eu/ui/components/mode-badge (version 0.19.2)
+Source: https://omniaui.eu/ui/components/mode-badge (version 0.19.3)
 
 Shows at a glance whether something belongs to the test round, the live round, or both: a code, a link, a QR code, a set of settings. The colors are fixed (amber for test, green for live) and the same in the light and the dark theme, so they also read on a photo or a print. Pair it with the [accent card](./card.md#accent) and the [code plate](./code-plate.md). [All components](../components.md).
 

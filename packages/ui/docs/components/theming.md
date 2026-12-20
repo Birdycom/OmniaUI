@@ -1,6 +1,6 @@
 # Theming
 
-Source: https://omniaui.eu/ui/components/theming (version 0.19.2)
+Source: https://omniaui.eu/ui/components/theming (version 0.19.3)
 
 Every component reads semantic tokens such as `--oc-primary` and `--oc-border`. Each token is a `light-dark(light, dark)` pair, so dark mode needs no extra classes. Override the tokens on `:root` to re-theme the whole page, or on any element to theme only that part.
 

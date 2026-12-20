@@ -1,6 +1,6 @@
 # Group
 
-Source: https://omniaui.eu/ui/components/group (version 0.19.2)
+Source: https://omniaui.eu/ui/components/group (version 0.19.3)
 
 One section inside a panel or a widget: a title, a short status on the right in a color (`2 busy`), a muted line under it and the content. Consecutive groups get a hairline between them. [All components](../components.md).
 

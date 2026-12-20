@@ -1,6 +1,6 @@
 # Starter kits
 
-Source: https://omniaui.eu/ui/starter-kits (version 0.19.2)
+Source: https://omniaui.eu/ui/starter-kits (version 0.19.3)
 
 Six Laravel starter kits, rebuilt from the official Laravel kits with [OmniaCSS](https://omniacss.eu/docs/) utilities and OmniaUI components: **Livewire**, **Blade**, **React** and **Vue** on Laravel for PHP, plus **Laravel for Rust** and **Laravel for Go** with Inertia and React. The PHP kits share Laravel Fortify (sign-in, two-factor, passkeys, settings); the Rust and Go kits have the same screens without two-factor and passkeys, which those frameworks do not have yet. No Tailwind, and every kit ships only the CSS it uses, about 13 to 22 kB gzipped. Free and MIT licensed.
 
