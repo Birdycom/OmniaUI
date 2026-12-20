@@ -1,0 +1,111 @@
+<!--oc-page {"title": "OmniaUI - Radial", "category": "Data", "description": "Radial meter with up to five concentric rings, one arc per value, a center number and a legend.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": ["<script src=\"/js/vendor/iconify-icon.min.js\"></script>"]}-->
+<!-- File: apps/site/src/content/ui/components/radial.html | Map: hero -> demo -> reference -->
+<section class="oc-hero" id="overview">
+        <h1 class="oc-hero-title">Radial</h1>
+        <p class="oc-hero-text">Several readings in one glance: a ring per value, one inside the other, with a number in the middle and a legend. The arcs animate when a value changes. <a href="../components.html">All components</a>.</p>
+      </section><section class="oc-docs-section" id="demo">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Demo</h2>
+          <span class="oc-section-header__badge-file oc-badge-source-file">snippets/radial.html</span>
+          <span class="oc-section-header__badge-version oc-badge-version">v0.19.2</span>
+          <p class="oc-section-header__desc">Plain HTML and CSS. The markup is also available as the snippet <code>packages/ui/snippets/radial.html</code>.</p>
+        </div>
+        <div class="oc-section-content">
+          <h3 class="oc-section-content__title" id="demo-1">Rings <span class="oc-badge-version">v0.19.2</span></h3>
+          <p class="oc-section-content__desc">Three values, three rings. The first ring is the outermost; the legend repeats the values as text.</p>
+          <oc-demo title="Radial">
+<figure class="oc-radial" aria-label="Resource 1 72%, Resource 2 48%, Resource 3 31%">
+  <div class="oc-radial__plot">
+    <svg class="oc-radial__svg" viewBox="0 0 100 100" aria-hidden="true">
+      <g class="oc-radial__ring" style="--oc-radial-value: 72"><circle class="oc-radial__track" cx="50" cy="50" r="46" pathLength="100"/><circle class="oc-radial__arc" cx="50" cy="50" r="46" pathLength="100"/></g>
+      <g class="oc-radial__ring" style="--oc-radial-value: 48"><circle class="oc-radial__track" cx="50" cy="50" r="37" pathLength="100"/><circle class="oc-radial__arc" cx="50" cy="50" r="37" pathLength="100"/></g>
+      <g class="oc-radial__ring" style="--oc-radial-value: 31"><circle class="oc-radial__track" cx="50" cy="50" r="28" pathLength="100"/><circle class="oc-radial__arc" cx="50" cy="50" r="28" pathLength="100"/></g>
+    </svg>
+    <div class="oc-radial__center"><span class="oc-radial__value">72%</span><span class="oc-radial__caption">Resource 1</span></div>
+  </div>
+  <ul class="oc-radial__legend">
+    <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 1</span><span class="oc-radial__amount">72%</span></li>
+    <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 2</span><span class="oc-radial__amount">48%</span></li>
+    <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 3</span><span class="oc-radial__amount">31%</span></li>
+  </ul>
+</figure>
+<oc-code lang="tsx">import { Radial } from "@birdycom/omniaui-react";
+
+const rings = [{ label: "Resource 1", value: 72 }, { label: "Resource 2", value: 48 }, { label: "Resource 3", value: 31 }];
+
+export function Example() {
+  return &lt;Radial rings={rings} center="72%" caption="Resource 1" /&gt;;
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcRadial } from '@birdycom/omniaui-vue'
+
+const rings = [{ label: 'Resource 1', value: 72 }, { label: 'Resource 2', value: 48 }, { label: 'Resource 3', value: 31 }]
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcRadial :rings="rings" center="72%" caption="Resource 1" /&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::radial :rings="[['label' =&gt; 'Resource 1', 'value' =&gt; 72], ['label' =&gt; 'Resource 2', 'value' =&gt; 48], ['label' =&gt; 'Resource 3', 'value' =&gt; 31]]" center="72%" caption="Resource 1" /&gt;</oc-code>
+          </oc-demo>
+          <h3 class="oc-section-content__title mt-2" id="demo-2">Live <span class="oc-badge-version">v0.19.2</span></h3>
+          <p class="oc-section-content__desc"><code>oc-radial--live</code> shortens the transition for a value that changes every few seconds.</p>
+          <oc-demo title="Radial - live">
+<figure class="oc-radial oc-radial--live" aria-label="Resource 1 91%, Resource 2 64%, Resource 3 38%, Resource 4 12%">
+  <div class="oc-radial__plot">
+    <svg class="oc-radial__svg" viewBox="0 0 100 100" aria-hidden="true">
+      <g class="oc-radial__ring" style="--oc-radial-value: 91"><circle class="oc-radial__track" cx="50" cy="50" r="46" pathLength="100"/><circle class="oc-radial__arc" cx="50" cy="50" r="46" pathLength="100"/></g>
+      <g class="oc-radial__ring" style="--oc-radial-value: 64"><circle class="oc-radial__track" cx="50" cy="50" r="37" pathLength="100"/><circle class="oc-radial__arc" cx="50" cy="50" r="37" pathLength="100"/></g>
+      <g class="oc-radial__ring" style="--oc-radial-value: 38"><circle class="oc-radial__track" cx="50" cy="50" r="28" pathLength="100"/><circle class="oc-radial__arc" cx="50" cy="50" r="28" pathLength="100"/></g>
+      <g class="oc-radial__ring" style="--oc-radial-value: 12"><circle class="oc-radial__track" cx="50" cy="50" r="19" pathLength="100"/><circle class="oc-radial__arc" cx="50" cy="50" r="19" pathLength="100"/></g>
+    </svg>
+    <div class="oc-radial__center"><span class="oc-radial__value">91%</span><span class="oc-radial__caption">Resource 1</span></div>
+  </div>
+  <ul class="oc-radial__legend">
+    <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 1</span><span class="oc-radial__amount">91%</span></li>
+    <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 2</span><span class="oc-radial__amount">64%</span></li>
+    <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 3</span><span class="oc-radial__amount">38%</span></li>
+    <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 4</span><span class="oc-radial__amount">12%</span></li>
+  </ul>
+</figure>
+<oc-code lang="tsx">import { Radial } from "@birdycom/omniaui-react";
+
+const rings = [{ label: "Resource 1", value: 91 }, { label: "Resource 2", value: 64 }, { label: "Resource 3", value: 38 }, { label: "Resource 4", value: 12 }];
+
+export function Example() {
+  return &lt;Radial rings={rings} center="91%" caption="Resource 1" live /&gt;;
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcRadial } from '@birdycom/omniaui-vue'
+
+const rings = [{ label: 'Resource 1', value: 91 }, { label: 'Resource 2', value: 64 }, { label: 'Resource 3', value: 38 }, { label: 'Resource 4', value: 12 }]
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OcRadial :rings="rings" center="91%" caption="Resource 1" live /&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::radial :rings="[['label' =&gt; 'Resource 1', 'value' =&gt; 91], ['label' =&gt; 'Resource 2', 'value' =&gt; 64], ['label' =&gt; 'Resource 3', 'value' =&gt; 38], ['label' =&gt; 'Resource 4', 'value' =&gt; 12]]" center="91%" caption="Resource 1" live /&gt;</oc-code>
+          </oc-demo>
+        </div>
+      </section><section class="oc-docs-section" id="reference">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Reference</h2>
+          <p class="oc-section-header__desc">Styles live in <code>packages/ui/src/parts/</code>. Colors are the chart tokens, so light and dark mode work without extra classes.</p>
+        </div>
+        <div class="oc-section-content">
+          <table class="oc-table-ref">
+            <thead><tr><th class="w-perc-1/3">Class / attribute</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>.oc-radial</code></td><td>The figure. <code>--oc-radial-size</code> sets the diameter (default 11rem).</td></tr>
+              <tr><td><code>.oc-radial__plot</code></td><td>Square box around the rings and the center text.</td></tr>
+              <tr><td><code>.oc-radial__svg</code></td><td>The SVG (viewBox 0 0 100 100), rotated so the arcs start at the top.</td></tr>
+              <tr><td><code>.oc-radial__ring</code></td><td>One group per ring (radius 46, 37, 28, 19, 10), colored by position with <code>--oc-chart-1</code> to <code>--oc-chart-5</code>.</td></tr>
+              <tr><td><code>--oc-radial-value</code></td><td>The value of a ring, 0–100, on the ring group. <code>data-empty</code> hides the round cap of a ring at 0.</td></tr>
+              <tr><td><code>.oc-radial__track / __arc</code></td><td>The background circle and the value arc (<code>pathLength="100"</code>, so the arc length is the value).</td></tr>
+              <tr><td><code>.oc-radial__center</code></td><td>Optional text in the middle: <code>.oc-radial__value</code> and <code>.oc-radial__caption</code>.</td></tr>
+              <tr><td><code>.oc-radial__legend</code></td><td>One line per ring: <code>__swatch</code>, <code>__label</code>, <code>__amount</code>.</td></tr>
+              <tr><td><code>.oc-radial--live</code></td><td>Short transition, for a value every few seconds.</td></tr>
+              <tr><td><code>Radial</code> / <code>OcRadial</code> / <code>&lt;x-oc::radial&gt;</code></td><td>The component: <code>rings</code> (<code>{ label, value, text? }[]</code>, first = outermost, at most five), <code>center</code>, <code>caption</code>, <code>live</code>, <code>size</code>, <code>legend</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>

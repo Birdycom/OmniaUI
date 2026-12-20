@@ -7,7 +7,7 @@
  * passed is shown: no demo title, labels or data. Classes: .oc-chart-line(--area/--dots/--spark) __head
  * __title __sub __value __body __y __plot __svg __series __area __path(--dashed) __cols __col __dot __tip __row __x; .oc-chart-legend
  */
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { axisNumber, axisWidthValue, chartLineArea, chartLinePath, chartLineScale, isPoint, n2 } from '../composables/chartLine'
 
 /** 0.18.0: null in values (or a shorter list) is a gap: no point, no dot, no tooltip row. */
@@ -29,9 +29,24 @@ const props = withDefaults(
     label?: string
     /** 0.18.0: width of the y axis column (--oc-chart-line-axis-width): a number is pixels, a string a CSS length. */
     axisWidth?: number | string
+    /** 0.19.2: a soft fade to transparent under every series (oc-chart-line--fade). */
+    fade?: boolean
+    /** 0.19.2: legend items become buttons: a click shows only that series (the others at 8 %), a second click shows all again. */
+    isolate?: boolean
+    /** 0.19.2: the isolated series (index in series, or null for all); v-model:selected. */
+    selected?: number | null
   }>(),
   { series: () => [], rows: 4, variant: 'line', dots: true },
 )
+const emit = defineEmits<{ (e: 'update:selected', index: number | null): void }>()
+const own = ref<number | null>(null)
+const pick = computed(() => (props.selected !== undefined ? props.selected : own.value))
+const picked = computed(() => (props.isolate && pick.value != null && pick.value >= 0 && pick.value < Math.min(props.series.length, 5) ? pick.value : null))
+const choose = (i: number) => {
+  const next = picked.value === i ? null : i
+  own.value = next
+  emit('update:selected', next)
+}
 const spark = computed(() => props.variant === 'spark')
 const axis = computed(() => (spark.value ? [] : props.xLabels ?? props.labels ?? []))
 const legend = computed(() => !spark.value && props.series.some((s) => s.name))
@@ -59,7 +74,7 @@ const axisStyle = computed(() => {
 </script>
 
 <template>
-  <figure :class="['oc-chart-line', variant !== 'line' && `oc-chart-line--${variant}`, dots && 'oc-chart-line--dots']" :style="axisStyle">
+  <figure :class="['oc-chart-line', variant !== 'line' && `oc-chart-line--${variant}`, dots && 'oc-chart-line--dots', fade && 'oc-chart-line--fade']" :style="axisStyle" :data-selected="picked != null ? picked + 1 : undefined">
     <figcaption v-if="shown(title) || shown(sub) || shown(value)" class="oc-chart-line__head">
       <span v-if="shown(title)" class="oc-chart-line__title">{{ title }}</span>
       <span v-if="shown(sub)" class="oc-chart-line__sub">{{ sub }}</span>
@@ -86,6 +101,9 @@ const axisStyle = computed(() => {
       </div>
       <ol v-if="axis.length" class="oc-chart-line__x" aria-hidden="true"><li v-for="(l, i) in axis" :key="i">{{ l }}</li></ol>
     </div>
-    <ul v-if="legend" class="oc-chart-legend"><li v-for="(s, i) in series" :key="i"><span class="oc-chart-swatch"></span>{{ s.name }}</li></ul>
+    <ul v-if="legend" class="oc-chart-legend"><li v-for="(s, i) in series" :key="i">
+      <button v-if="isolate" type="button" :aria-pressed="picked === i" @click="choose(i)"><span class="oc-chart-swatch"></span>{{ s.name }}</button>
+      <template v-else><span class="oc-chart-swatch"></span>{{ s.name }}</template>
+    </li></ul>
   </figure>
 </template>

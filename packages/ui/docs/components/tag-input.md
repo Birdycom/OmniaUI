@@ -1,6 +1,6 @@
 # Tag input
 
-Source: https://omniaui.eu/ui/components/tag-input (version 0.19.1)
+Source: https://omniaui.eu/ui/components/tag-input (version 0.19.2)
 
 Chips (`.oc-tag`) can be used alone as labels. `.oc-tag-input` wraps chips and a text field in one bordered control. Adding on Enter and removing are handled by the wrapper component. [All components](../components.md).
 

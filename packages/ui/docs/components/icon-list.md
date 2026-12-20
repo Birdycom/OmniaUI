@@ -1,6 +1,6 @@
 # Icon list
 
-Source: https://omniaui.eu/ui/components/icon-list (version 0.19.1)
+Source: https://omniaui.eu/ui/components/icon-list (version 0.19.2)
 
 Three kinds of list next to a text: rows with an icon in a small frame (the kinds of work you do), points with an icon tile, a title and a text (what makes an offer different), and a plain list whose markers take the accent color. With a note under a block, a row of badges and a tagline in the accent color. [All components](../components.md).
 

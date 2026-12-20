@@ -128,6 +128,7 @@ export * from "./components/Progress";
 export * from "./components/ProjectCard";
 export * from "./components/Prose";
 export * from "./components/Quantity";
+export * from "./components/Radial";
 export * from "./components/Radio";
 export * from "./components/Rating";
 export * from "./components/Reading";

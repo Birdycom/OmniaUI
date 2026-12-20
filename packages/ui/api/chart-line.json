@@ -89,6 +89,36 @@
      "type": "number | string",
      "required": false,
      "description": "0.18.0: width of the y axis column (`--oc-chart-line-axis-width`): a number is pixels, a string any CSS length (\"3rem\"). Give charts side by side the same width and their plots start on the same line. Default: as wide as the labels."
+    },
+    {
+     "name": "fade",
+     "type": "boolean",
+     "required": false,
+     "description": "0.19.2: a soft fade to transparent under every series (`oc-chart-line--fade`; works on line and area)."
+    },
+    {
+     "name": "isolate",
+     "type": "boolean",
+     "required": false,
+     "description": "0.19.2: the legend items become buttons: a click shows only that series (the others at 8 %), a second click shows all again."
+    },
+    {
+     "name": "selected",
+     "type": "number | null",
+     "required": false,
+     "description": "0.19.2: the isolated series (index in `series`, or null for all); controlled."
+    },
+    {
+     "name": "defaultSelected",
+     "type": "number | null",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSelectedChange",
+     "type": "(index: number | null) => void",
+     "required": false,
+     "description": ""
     }
    ],
    "inherits": [
@@ -182,9 +212,32 @@
      "type": "number | string",
      "required": false,
      "description": "0.18.0: width of the y axis column (--oc-chart-line-axis-width): a number is pixels, a string a CSS length."
+    },
+    {
+     "name": "fade",
+     "type": "boolean",
+     "required": false,
+     "description": "0.19.2: a soft fade to transparent under every series (oc-chart-line--fade)."
+    },
+    {
+     "name": "isolate",
+     "type": "boolean",
+     "required": false,
+     "description": "0.19.2: legend items become buttons: a click shows only that series (the others at 8 %), a second click shows all again."
+    },
+    {
+     "name": "selected",
+     "type": "number | null",
+     "required": false,
+     "description": "0.19.2: the isolated series (index in series, or null for all); v-model:selected."
     }
    ],
-   "emits": [],
+   "emits": [
+    {
+     "name": "update:selected",
+     "args": "index: number | null"
+    }
+   ],
    "models": [],
    "slots": []
   }
@@ -242,6 +295,14 @@
    },
    {
     "name": "axisWidth",
+    "default": "null"
+   },
+   {
+    "name": "fade",
+    "default": "false"
+   },
+   {
+    "name": "selected",
     "default": "null"
    }
   ]

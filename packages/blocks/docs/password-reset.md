@@ -1,6 +1,6 @@
 # Forgot and reset password
 
-Source: https://omniaui.eu/ui/blocks/password-reset (version 0.19.1)
+Source: https://omniaui.eu/ui/blocks/password-reset (version 0.19.2)
 
 The two screens of a password recovery flow: request a reset link, then choose a new password. [All blocks](./blocks.md).
 

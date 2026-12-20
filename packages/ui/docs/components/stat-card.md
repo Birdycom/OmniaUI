@@ -1,6 +1,6 @@
 # Stat card
 
-Source: https://omniaui.eu/ui/components/stat-card (version 0.19.1)
+Source: https://omniaui.eu/ui/components/stat-card (version 0.19.2)
 
 A compact KPI tile for a dashboard strip: an icon tile, a big number and a small label, with an optional trend chip. Make the card an `<a>` to link to the list behind the number. [All components](../components.md).
 

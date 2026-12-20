@@ -1,6 +1,6 @@
 # Definition list
 
-Source: https://omniaui.eu/ui/components/definition-list (version 0.19.1)
+Source: https://omniaui.eu/ui/components/definition-list (version 0.19.2)
 
 A semantic `<dl>` in a titled panel. Two columns from 40rem, stacked below; long values wrap instead of overlapping the label. [All components](../components.md).
 

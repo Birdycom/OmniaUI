@@ -1,6 +1,6 @@
 # Combobox
 
-Source: https://omniaui.eu/ui/components/combobox (version 0.19.1)
+Source: https://omniaui.eu/ui/components/combobox (version 0.19.2)
 
 An input with a listbox of suggestions, with or without an icon in front of each option. The CSS draws the field, the chevron and the list, and opens the list while the wrapper has focus. Filtering, keyboard selection and the ARIA bookkeeping come from the React, Vue or Blade component, or from the small script `oc-combobox.js`. [All components](../components.md).
 
@@ -1030,6 +1030,8 @@ The wrappers filter, move with the keyboard and set `aria-selected`, `aria-activ
 <x-oc::combobox name="framework" label="Framework" :options="['astro' => 'Astro', 'laravel' => 'Laravel']" value="laravel" />
 ```
 
+React and Vue tell you when the list opens and closes (`onSearchOpen` / `onSearchClose`; Vue: `@search-open` / `@search-close`) and hand over text that was typed but not chosen when the user leaves the field (`onCommitTypedText(text)`; Vue: `@commit-typed-text`), for a free-text value. A choice keeps the focus in the field, so the next Tab starts from it.
+
 ## API reference
 
 Props, events and slots of the wrappers, generated from `packages/ui/api/combobox.json` (also in the npm package).
@@ -1052,6 +1054,9 @@ Props, events and slots of the wrappers, generated from `packages/ui/api/combobo
 | `emptyText` | `ReactNode` | Text when nothing matches (default "No results"). |
 | `wrapperClassName` | `string` | Class for the wrapper (`className` goes to the input). |
 | `onSearch` | `(query: string) => void` | Server search: called (debounced) with what is typed; the list is not filtered locally, pass the results as `options`. |
+| `onSearchOpen` | `() => void` | 0.19.2: the list opened. |
+| `onSearchClose` | `() => void` | 0.19.2: the list closed (a choice, Escape or leaving the field). |
+| `onCommitTypedText` | `(text: string) => void` | 0.19.2: the user left the field (Tab, click elsewhere) with typed text that was not chosen: take it over as you like (a free-text value). Not called after a choice or when nothing was typed. |
 | `searchDelay` | `number` | Delay before onSearch in ms (default 250). |
 | `loading` | `boolean` | Results are on their way: a loading row and aria-busy on the list. |
 | `loadingText` | `ReactNode` | Text of the loading row (default "Loading..."). |
@@ -1118,6 +1123,9 @@ Combobox: an input with a filtered listbox. v-model = chosen value. Typing filte
 | Event | Arguments |
 | --- | --- |
 | `custom` | query: string |
+| `searchOpen` | — |
+| `searchClose` | — |
+| `commitTypedText` | text: string |
 
 | Slot |
 | --- |

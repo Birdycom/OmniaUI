@@ -92,7 +92,8 @@ const props = withDefaults(
   }>(),
   { portal: undefined, size: 'full', label: 'Choose', emptyText: 'No results', valueType: 'string', searchDelay: 250, loadingText: 'Loading...', manageLabel: 'Manage', customLabel: 'Use "{query}"' },
 )
-const emit = defineEmits<{ custom: [query: string] }>()
+// 0.19.2: searchOpen / searchClose (the list opened / closed), commitTypedText (the user left the field with typed text that was not chosen)
+const emit = defineEmits<{ custom: [query: string]; searchOpen: []; searchClose: []; commitTypedText: [text: string] }>()
 // string | number | null; typed loosely (like OcSelect) so existing string handlers keep compiling.
 const model = defineModel<any>()
 const listId = useUid('oc-combobox')
@@ -252,6 +253,20 @@ function close() {
   text.value = null
   active.value = null
 }
+// 0.19.2: tell the app when the list opens and closes
+watch(open, (now) => { if (now) emit('searchOpen'); else emit('searchClose') })
+// 0.19.2: leaving the field with typed text that was not chosen: hand the text over, then close
+function onBlurInput() {
+  const t = text.value?.trim()
+  if (t) emit('commitTypedText', t)
+  close()
+}
+// 0.19.2: a choice keeps the focus in the field: when it ended up on the page or in the list, put it back, so the next Tab starts from the field
+function keepFocus() {
+  const input = wrap.value?.querySelector<HTMLInputElement>('.oc-combobox-input')
+  const now = typeof document !== 'undefined' ? document.activeElement : null
+  if (input && now !== input && (now == null || now === document.body || popup.value?.contains(now))) input.focus({ preventScroll: true })
+}
 function choose(r?: Row) {
   if (!r || r.disabled) return
   if (r.kind === 'clear') {
@@ -271,6 +286,7 @@ function choose(r?: Row) {
     model.value = (props.valueType === 'number' ? Number(o.value) : String(o.value))
   }
   close()
+  keepFocus()
 }
 /**
  * icon-only: the chosen label is invisible in the field. 0.18.1: the caret goes to its end (no select(): the selection
@@ -371,7 +387,7 @@ const portalAttrs = computed(() => (usePortal.value ? { style: byCss.value ? und
       @keydown="onKey"
       @focus="onFocusInput"
       @click="onFocusInput"
-      @blur="close"
+      @blur="onBlurInput"
     />
     <input v-if="name" type="hidden" :name="name" :value="model == null ? '' : String(model)" />
     <Teleport to="body" :disabled="!usePortal || !mounted || topLayer">

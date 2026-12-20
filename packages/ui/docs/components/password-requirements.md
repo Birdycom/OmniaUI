@@ -1,6 +1,6 @@
 # Password requirements
 
-Source: https://omniaui.eu/ui/components/password-requirements (version 0.19.1)
+Source: https://omniaui.eu/ui/components/password-requirements (version 0.19.2)
 
 A live checklist under a "new password" field. Each rule turns green with a check mark when it is met. The list has `aria-live="polite"` and is linked to the field with `aria-describedby`, so screen readers hear the rules. Without JavaScript it is a static hint; a tiny script or the framework wrapper updates it while typing. [All components](../components.md).
 
