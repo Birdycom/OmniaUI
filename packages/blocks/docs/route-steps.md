@@ -1,6 +1,6 @@
 # Route steps
 
-Source: https://omniaui.eu/ui/blocks/route-steps (version 0.19.3)
+Source: https://omniaui.eu/ui/blocks/route-steps (version 0.19.4)
 
 The ordered list of the steps of a route, a tour or a course in an editor: stops, stations, lessons or tasks. The order numbers are a CSS counter, so they follow the order after every move by themselves. Steps that do not count (intro, photo task, finish) show an icon instead of a number. Install with `npx omniaui add route-steps`. [All blocks](./blocks.md).
 

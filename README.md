@@ -12,7 +12,7 @@ Wrappers for React, Vue and Laravel (Blade + Livewire) use exactly the same mark
 [![(Packagist) Laravel](https://img.shields.io/github/actions/workflow/status/Birdycom/OmniaUI/split-php.yml?label=%28Packagist%29%20Laravel&logo=github)](https://github.com/Birdycom/OmniaUI/actions/workflows/split-php.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-**Version:** `0.19.3` — the same value in `package.json`, every `@birdycom/omniaui*` package and OmniaCSS (`MAJOR.MINOR.PATCH`).
+**Version:** `0.19.4` — the same value in `package.json`, every `@birdycom/omniaui*` package and OmniaCSS (`MAJOR.MINOR.PATCH`).
 
 **Site:** https://omniaui.eu · **CSS docs:** https://omniacss.eu/docs/index.html · **CSS framework:** [OmniaCSS](https://github.com/Birdycom/OmniaCSS)
 
@@ -128,6 +128,7 @@ See [php-packages/README.md](php-packages/README.md).
 
 | Version | Date | Changes |
 |--------|-------|-----|
+| `0.19.4` | 2026-12-22 | Patch: webicons zoeken en werkbalk op de nieuwe maatschaal |
 | `0.19.3` | 2026-12-20 | Patch: Combobox- en Command-lijst geen tabstop, filled-form select hover |
 | `0.19.2` | 2026-12-20 | Patch: radial, ChartLine fade/isolate, Combobox callbacks, brede tooltip |
 | `0.19.1` | 2026-12-17 | Patch: veiliger links, VS Code props, eigen waarden en één maatschaal (migrate quarter-scale) |

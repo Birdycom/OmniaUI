@@ -1,6 +1,6 @@
 # Heading
 
-Source: https://omniaui.eu/ui/components/heading (version 0.19.3)
+Source: https://omniaui.eu/ui/components/heading (version 0.19.4)
 
 Title and description pair for pages and settings sections. `--sm` is the compact section variant. [All components](../components.md).
 

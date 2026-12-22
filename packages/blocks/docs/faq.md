@@ -1,6 +1,6 @@
 # FAQ
 
-Source: https://omniaui.eu/ui/blocks/faq (version 0.19.3)
+Source: https://omniaui.eu/ui/blocks/faq (version 0.19.4)
 
 A questions section: eyebrow, title, lead and the accordion component on native `<details name="…">`. Items with the same name open one at a time, without JavaScript. Install with `npx omniaui add faq`. [All blocks](./blocks.md).
 

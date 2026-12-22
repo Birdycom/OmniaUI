@@ -7,6 +7,9 @@ import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
+// Sources are CRLF or LF, depending on the checkout; the API files always say \n.
+const readSource = (file) => fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+
 const typeText = (node, sf) => node.getText(sf).replace(/\s+/g, " ").trim();
 
 function jsdocOf(node) {
@@ -305,7 +308,7 @@ export function domEvents(srcDir) {
   const files = fs.readdirSync(srcDir).filter((f) => f.endsWith(".js") && !f.endsWith(".d.ts")).sort();
   for (const f of files) {
     const module = f.slice(0, -3);
-    const text = fs.readFileSync(path.join(srcDir, f), "utf8");
+    const text = readSource(path.join(srcDir, f));
     const names = new Set();
     // String literals within ~120 characters after "CustomEvent(" (also win.CustomEvent, new Ev(...)).
     for (const m of text.matchAll(/CustomEvent\s*\(/g)) {
@@ -346,7 +349,7 @@ export async function buildComponentApi(root) {
   const tsx = new Map();
   if (fs.existsSync(tsxDir)) {
     for (const f of fs.readdirSync(tsxDir).filter((f) => f.endsWith(".tsx"))) {
-      tsx.set(f.slice(0, -4), fs.readFileSync(path.join(tsxDir, f), "utf8"));
+      tsx.set(f.slice(0, -4), readSource(path.join(tsxDir, f)));
     }
   }
   const vueDir = path.join(root, "packages/vue/src/components");
@@ -373,18 +376,18 @@ export async function buildComponentApi(root) {
     const vue = [];
     for (const X of entry.vue || []) {
       const file = path.join(vueDir, X + ".vue");
-      vue.push(fs.existsSync(file) ? { component: X, ...vueApi(fs.readFileSync(file, "utf8")) } : { component: X, description: "", props: [], emits: [], models: [], slots: [] });
+      vue.push(fs.existsSync(file) ? { component: X, ...vueApi(readSource(file)) } : { component: X, description: "", props: [], emits: [], models: [], slots: [] });
     }
     // Blade: the first name with a view; no name -> null. The views in its folder (<x-oc::toast.container>,
     // <x-oc::dialog.header>, ...) follow as parts, each with its own props.
     let blade = null;
     for (const B of entry.blade || []) {
       const file = [path.join(bladeDir, B + ".blade.php"), path.join(bladeDir, B, "index.blade.php")].find((p) => fs.existsSync(p));
-      blade = { tag: "x-oc::" + B, props: file ? bladeProps(fs.readFileSync(file, "utf8")) : [] };
+      blade = { tag: "x-oc::" + B, props: file ? bladeProps(readSource(file)) : [] };
       const sub = path.join(bladeDir, B);
       const parts = fs.existsSync(sub) && fs.statSync(sub).isDirectory()
         ? fs.readdirSync(sub).filter((f) => f.endsWith(".blade.php") && f !== "index.blade.php").sort()
-            .map((f) => ({ tag: "x-oc::" + B + "." + f.slice(0, -".blade.php".length), props: bladeProps(fs.readFileSync(path.join(sub, f), "utf8")) }))
+            .map((f) => ({ tag: "x-oc::" + B + "." + f.slice(0, -".blade.php".length), props: bladeProps(readSource(path.join(sub, f))) }))
         : [];
       if (parts.length) blade.parts = parts;
       break;

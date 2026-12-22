@@ -1,6 +1,6 @@
 # Rich text
 
-Source: https://omniaui.eu/ui/components/rich-text (version 0.19.3)
+Source: https://omniaui.eu/ui/components/rich-text (version 0.19.4)
 
 A small editor for mail texts, templates and signatures: bold, italic, underline, bulleted and numbered lists, links, images, clear formatting, undo and redo. Text pasted from Outlook or Word keeps its tables, colours and fonts; everything that comes in is sanitized. Template tokens such as `{customer}` stay plain text. [All components](../components.md).
 

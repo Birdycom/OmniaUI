@@ -5,14 +5,21 @@
 (function () {
   "use strict";
 
-  var SIZES = [4, 5, 6, 8, 10, 12];
+  // Full class names (1 = 1rem): the on-demand site CSS reads them from this file.
+  var SIZES = ["size-1", "size-1.2", "size-1.5", "size-2", "size-2.5", "size-3"];
+  // The preview draws the icon larger, so it fills its 4rem box and still grows with the chosen size.
+  var PREVIEW = { "size-1": "size-2", "size-1.2": "size-2.2", "size-1.5": "size-2.5", "size-2": "size-2.7", "size-2.5": "size-3", "size-3": "size-3.5" };
   // Keep in step with the "Colors" demo on settings.html: the on-demand site CSS only has utilities used in a page.
   var COLORS = ["", "text-blue-60", "text-green-60", "text-orange-60", "text-red-60", "text-violet-60"];
   var FORMATS = { html: "HTML", react: "React", vue: "Vue", name: "Name" };
   var KEY = "oc-icons-toolbar";
 
-  var state = { size: 6, color: "", label: false, format: "html" };
+  var state = { size: "size-1.5", color: "", label: false, format: "html" };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+  // Reset invalid stored values to defaults.
+  if (SIZES.indexOf(state.size) === -1) state.size = "size-1.5";
+  if (COLORS.indexOf(state.color) === -1) state.color = "";
+  if (!Object.hasOwn(FORMATS, state.format)) state.format = "html";
   function remember() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
   /* ---- Tiles ---- */
@@ -53,10 +60,10 @@
   bar.innerHTML =
     '<div class="oci-tb__head"><span class="oci-tb__preview"></span>' +
     '<span class="oci-tb__title"><span class="oci-tb__name"></span><span class="oci-tb__set"></span></span>' +
-    '<button type="button" class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--xs oci-tb__close" aria-label="Close">✕</button></div>' +
-    row("Size", "size", SIZES.map(function (n) { return '<button type="button" data-v="' + n + '">' + n + "</button>"; }).join("")) +
+    '<button type="button" class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--xs oci-tb__close" aria-label="Close"><iconify-icon icon="mdi:close" aria-hidden="true"></iconify-icon></button></div>' +
+    row("Size", "size", SIZES.map(function (n) { return '<button type="button" data-v="' + n + '">' + n.replace("size-", "") + "</button>"; }).join("")) +
     row("Color", "color", COLORS.map(function (c) {
-      return '<button type="button" data-v="' + c + '" aria-label="' + (c || "Inherit") + '" title="' + (c || "Inherit (currentColor)") + '">' +
+      return '<button type="button" data-v="' + c + '" aria-label="' + (c || "Inherit (currentColor)") + '">' +
         '<span class="oci-tb__dot ' + (c || "oci-tb__dot--inherit") + '"></span></button>';
     }).join(""), "oci-tb__seg--colors") +
     row("Use", "label", '<button type="button" data-v="0">Decorative</button><button type="button" data-v="1">With label</button>') +
@@ -77,7 +84,7 @@
 
   /* ---- Code ---- */
   function code() {
-    var cls = ["size-" + state.size, state.color].filter(Boolean).join(" ");
+    var cls = [state.size, state.color].filter(Boolean).join(" ");
     var a11y = state.label ? 'role="img" aria-label="' + words(icon) + '"' : 'aria-hidden="true"';
     if (state.format === "name") return icon;
     if (state.format === "react") {
@@ -102,7 +109,7 @@
       el.setAttribute("icon", icon);
       el.setAttribute("height", "unset");
       el.setAttribute("aria-hidden", "true");
-      el.className = ["size-" + Math.min(state.size, 12), state.color].filter(Boolean).join(" ");
+      el.className = [PREVIEW[state.size], state.color].filter(Boolean).join(" ");
       preview.appendChild(el);
     }
     q(".oci-tb__name").textContent = icon;
@@ -186,7 +193,7 @@
     var seg = b.closest("[data-opt]");
     if (!seg) return;
     var opt = seg.getAttribute("data-opt"), v = b.getAttribute("data-v");
-    state[opt] = opt === "size" ? Number(v) : opt === "label" ? v === "1" : v;
+    state[opt] = opt === "label" ? v === "1" : v;
     remember();
     render();
     place();

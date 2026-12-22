@@ -1,6 +1,6 @@
 # Counter
 
-Source: https://omniaui.eu/ui/components/counter (version 0.19.3)
+Source: https://omniaui.eu/ui/components/counter (version 0.19.4)
 
 An animated number built with a registered custom property (`@property`) and a CSS counter: the browser animates the value, no JavaScript needed. Optionally it starts when the number scrolls into view.
 

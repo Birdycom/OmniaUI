@@ -1,6 +1,6 @@
 # Avatar
 
-Source: https://omniaui.eu/ui/components/avatar (version 0.19.3)
+Source: https://omniaui.eu/ui/components/avatar (version 0.19.4)
 
 A round picture of a person or company: initials, or a photo with an `alt` text. Four sizes and an overlapping group for teams. [All components](../components.md).
 

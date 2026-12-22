@@ -1,6 +1,6 @@
 # Module header
 
-Source: https://omniaui.eu/ui/blocks/module-header (version 0.19.3)
+Source: https://omniaui.eu/ui/blocks/module-header (version 0.19.4)
 
 The title band of a module page (CRM, Finance, Inventory...). The tint follows the theme primary token. [All blocks](./blocks.md).
 

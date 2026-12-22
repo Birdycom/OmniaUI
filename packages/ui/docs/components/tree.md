@@ -1,6 +1,6 @@
 # Tree
 
-Source: https://omniaui.eu/ui/components/tree (version 0.19.3)
+Source: https://omniaui.eu/ui/components/tree (version 0.19.4)
 
 A nested list of folders and items. Folders are native `<details>`, so they open and close without JavaScript. Long names scroll sideways (or end in an ellipsis with `--ellipsis`), while the action column stays pinned to the end edge with `position: sticky`. [All components](../components.md).
 

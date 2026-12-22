@@ -1,6 +1,6 @@
 # Type picker
 
-Source: https://omniaui.eu/ui/blocks/type-picker (version 0.19.3)
+Source: https://omniaui.eu/ui/blocks/type-picker (version 0.19.4)
 
 A gallery of the content types a user can add to a page, a step or a lesson. Every card is a label around a radio, so picking works with a click, a tap or the arrow keys without JavaScript, and each card shows a small real example of the block instead of grey bars. Install with `npx omniaui add type-picker`. [All blocks](./blocks.md).
 

@@ -1,6 +1,6 @@
 # Slider
 
-Source: https://omniaui.eu/ui/components/slider (version 0.19.3)
+Source: https://omniaui.eu/ui/components/slider (version 0.19.4)
 
 A styled native `<input type="range">`. Min, max, step, value, keyboard handling and form submission come from the browser; the CSS draws the track, fill and thumb in theme colors. [All components](../components.md).
 

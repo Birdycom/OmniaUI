@@ -1,6 +1,6 @@
 # Neon border and button
 
-Source: https://omniaui.eu/ui/components/neon (version 0.19.3)
+Source: https://omniaui.eu/ui/components/neon (version 0.19.4)
 
 A border that slowly glows from one accent color to the other, for the one form or card that matters on a page, and a button with a neon gradient. The colors are `--oc-accent-from` and `--oc-accent-to` (the brand colors, or an `.oc-accent--*` preset). [All components](../components.md).
 

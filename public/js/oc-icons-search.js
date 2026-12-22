@@ -130,7 +130,7 @@
           div.className = "oci-item" + (hit.set.id === "mdi-light" ? " oci-item--light" : "");
           div.setAttribute("data-name", hit.name);
           div.setAttribute("data-family", hit.set.id);
-          div.innerHTML = '<iconify-icon icon="' + hit.set.id + ":" + hit.name + '" class="size-7" height="unset" aria-hidden="true"></iconify-icon>' +
+          div.innerHTML = '<iconify-icon icon="' + hit.set.id + ":" + hit.name + '" class="size-2.2" height="unset" aria-hidden="true"></iconify-icon>' +
             '<span class="oci-name">' + hit.name + '</span><span class="oci-set">' + hit.set.title + "</span>";
           return div;
         }));
