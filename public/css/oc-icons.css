@@ -5,7 +5,7 @@
 
 /* ---- Tile grid ---- */
 /* 0.18.0: every row as high as the highest tile (a name on two lines), so the tiles are equally high across rows too */
-.oci-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
+.oci-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
 .oci-grid--sets { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); margin-block-end: 1rem; }
 .oci-item {
   position: relative;
@@ -32,7 +32,18 @@
   border-color: var(--oc-ring);
   background: light-dark(oklch(from var(--color-indigo-50) l c h / 0.088), oklch(from var(--color-indigo-2) l c h / 0.22));
 }
-.oci-name { font-size: 0.7rem; color: var(--oc-muted-foreground); text-align: center; word-break: break-word; }
+/* At most two lines, so one long name does not make every tile high; the toolbar shows the full name. */
+.oci-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: 0.7rem;
+  color: var(--oc-muted-foreground);
+  text-align: center;
+  word-break: break-word;
+}
 .oci-set { font-size: 0.85rem; font-weight: 600; text-align: center; }
 /* Hover hint: a small cog in the corner says the tile opens options. */
 .oci-item::after {

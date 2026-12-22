@@ -1,6 +1,6 @@
 # Portfolio grid
 
-Source: https://omniaui.eu/ui/blocks/portfolio-grid (version 0.19.3)
+Source: https://omniaui.eu/ui/blocks/portfolio-grid (version 0.19.4)
 
 A "Our work" section: heading, short lead, a link to all projects and a responsive grid of [project cards](https://omniaui.eu/ui/components/project-card). Install with `npx omniaui add portfolio-grid`. [All blocks](./blocks.md).
 

@@ -1,6 +1,6 @@
 # Components
 
-Source: https://omniaui.eu/ui/components (version 0.19.3)
+Source: https://omniaui.eu/ui/components (version 0.19.4)
 
 Themeable building blocks with the `oc-` prefix. Native HTML does the behaviour: dialogs on `<dialog>`, menus on `popover`, tabs on radio inputs and `:has()`. Every page has live demos you can resize, copy-ready code and the browser support straight from MDN.
 

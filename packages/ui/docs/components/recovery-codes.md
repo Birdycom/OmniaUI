@@ -1,6 +1,6 @@
 # Recovery codes
 
-Source: https://omniaui.eu/ui/components/recovery-codes (version 0.19.3)
+Source: https://omniaui.eu/ui/components/recovery-codes (version 0.19.4)
 
 Shown once after enabling two-factor authentication. Copy/download are wrapper actions. [All components](../components.md).
 

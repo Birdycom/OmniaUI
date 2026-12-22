@@ -1,6 +1,6 @@
 # Process & marquee
 
-Source: https://omniaui.eu/ui/blocks/process (version 0.19.3)
+Source: https://omniaui.eu/ui/blocks/process (version 0.19.4)
 
 Numbered steps (the numbers come from a CSS counter) and an endless, pausable marquee of technologies. Install with `npx omniaui add process`. [All blocks](./blocks.md).
 

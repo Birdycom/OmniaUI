@@ -1,6 +1,6 @@
 # Team list
 
-Source: https://omniaui.eu/ui/blocks/team-list (version 0.19.3)
+Source: https://omniaui.eu/ui/blocks/team-list (version 0.19.4)
 
 A bordered list of members. Each row is a user info component, a role badge and a dropdown for actions. [All blocks](./blocks.md).
 

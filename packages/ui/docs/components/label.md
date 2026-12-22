@@ -1,6 +1,6 @@
 # Label
 
-Source: https://omniaui.eu/ui/components/label (version 0.19.3)
+Source: https://omniaui.eu/ui/components/label (version 0.19.4)
 
 The text that names a form control. `.oc-label` is the standalone label; inside a [field](./forms.md) prefer `.oc-field-label`. Add modifiers for a required mark or an inline label around a checkbox. [All components](../components.md).
 

@@ -1,6 +1,6 @@
 # Route progress
 
-Source: https://omniaui.eu/ui/blocks/route-progress (version 0.19.3)
+Source: https://omniaui.eu/ui/blocks/route-progress (version 0.19.4)
 
 What a visitor or a team sees while walking a route, a tour or a course: how far they are, the next step with its distance, and every step on one line with its state (done, wrong, current, to do, locked). It needs no JavaScript: your app sets the states and the numbers. Install with `npx omniaui add route-progress`. [All blocks](./blocks.md).
 

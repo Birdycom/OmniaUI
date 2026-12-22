@@ -1,6 +1,6 @@
 # Blocks
 
-Source: https://omniaui.eu/ui/blocks (version 0.19.3)
+Source: https://omniaui.eu/ui/blocks (version 0.19.4)
 
 Whole sections and screens, composed from OmniaCSS utilities and OmniaUI components: dashboards, sign-in flows, landing page sections. Open one to resize the live demo, copy the HTML, or add it to your project as Vue, React or Blade with one command. Blocks marked **Pro** are part of [OmniaUI Pro](https://omniaui.eu/ui/pro): their demos are live here, their code comes with a license.
 

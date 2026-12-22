@@ -1,6 +1,6 @@
 # Spotlight
 
-Source: https://omniaui.eu/ui/blocks/spotlight (version 0.19.3)
+Source: https://omniaui.eu/ui/blocks/spotlight (version 0.19.4)
 
 Large highlighted panel for a flagship product: accent badge with a pulsing dot, big title with icon tile, copy, call-to-action and a module list. Install with `npx omniaui add spotlight`. [All blocks](./blocks.md).
 
