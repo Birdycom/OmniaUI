@@ -17,6 +17,8 @@ import { bindCombobox, whenSettled } from "../src/combobox.js";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = async (f) => (await fs.readFile(path.resolve(here, f), "utf8")).replace(/\r\n/g, "\n");
 const tick = () => new Promise((r) => setTimeout(r, 30));
+/** Waits until `ok()` is true; under 1s, so the give-up timer of whenSettled cannot make a test pass. */
+const until = async (ok) => { for (const end = Date.now() + 800; !ok() && Date.now() < end;) await new Promise((r) => setTimeout(r, 10)); };
 
 /** A stand-in Web Animation on `target` that animates `props`; end() finishes it. */
 function animation(target, props = ["translate"], extra = {}) {
@@ -67,7 +69,7 @@ test("whenSettled: waits for a parent that slides or scales, then one frame; can
     whenSettled(field, () => done++);
     assert.equal(done, 0, props[0]);
     slide.end();
-    await tick();
+    await until(() => done === 1);
     assert.equal(done, 1, props[0]);
   }
   const slide = animation(sheet);
@@ -86,7 +88,7 @@ test("whenSettled: gives up after max ms (an animation that never ends)", async 
   let done = 0;
   whenSettled(document.getElementById("f"), () => done++, 20);
   assert.equal(done, 0);
-  await tick();
+  await until(() => done === 1);
   assert.equal(done, 1);
 });
 
