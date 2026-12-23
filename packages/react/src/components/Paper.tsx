@@ -5,7 +5,7 @@ import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
 import { cx } from "../utils";
 
-export type PaperTone = "bright" | "ivory" | "gray" | "kraft";
+export type PaperTone = "bright" | "ivory" | "gray" | "kraft" | "papyrus";
 export type PaperEdge = "torn" | "torn-top" | "torn-both" | "zigzag";
 
 export interface PaperProps extends HTMLAttributes<HTMLElement> {

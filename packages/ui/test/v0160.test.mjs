@@ -16,7 +16,7 @@ test("paper: palette colors only, a grain layer, tones, and the same color in li
   assert.doesNotMatch(css.split("/* Paper theme")[0], /light-dark\(/, "paper itself has one color, not a light and a dark one");
   assert.match(css, /background-image: var\(--oc-paper-layer-margin, none\), var\(--oc-paper-layer-rule, none\), var\(--oc-paper-grain\);/);
   assert.match(css, /\.oc-paper--smooth \{ --oc-paper-grain: none; \}/);
-  for (const tone of ["bright", "ivory", "gray", "kraft"]) assert.match(css, new RegExp(`\\.oc-paper--${tone} \\{[^}]*--oc-paper-l: [^;]+; --oc-paper-c: `), tone);
+  for (const tone of ["bright", "ivory", "gray", "kraft", "papyrus"]) assert.match(css, new RegExp(`\\.oc-paper--${tone} \\{[^}]*--oc-paper-l: [^;]+; --oc-paper-c: `), tone);
   assert.doesNotMatch(css, /[^\x00-\x7f]/, "ASCII only (data URIs and comments)");
 });
 

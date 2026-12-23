@@ -1,7 +1,7 @@
 <!-- File: packages/vue/src/components/OcPaper.vue | Map: props -> class list in snippet order -> element (as) with the default slot -->
 <script setup lang="ts">
 /**
- * Off-white paper surface (snippets/paper.html). Props: as, tone (bright|ivory|gray|kraft), sheet, smooth, lined, margin,
+ * Off-white paper surface (snippets/paper.html). Props: as, tone (bright|ivory|gray|kraft|papyrus), sheet, smooth, lined, margin,
  * squares (--grid), dots, mm, edge (torn|torn-top|torn-both|zigzag), holes, fold, stack, theme (.oc-paper-theme).
  * Wrap a sheet with a cut edge in OcPaperLift for a shadow that follows the edge.
  */
@@ -10,7 +10,7 @@ import { computed } from 'vue'
 const props = withDefaults(
   defineProps<{
     as?: 'div' | 'section' | 'article' | 'aside' | 'main'
-    tone?: 'bright' | 'ivory' | 'gray' | 'kraft'
+    tone?: 'bright' | 'ivory' | 'gray' | 'kraft' | 'papyrus'
     sheet?: boolean
     smooth?: boolean
     lined?: boolean

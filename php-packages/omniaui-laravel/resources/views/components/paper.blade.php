@@ -1,6 +1,6 @@
 {{-- File: resources/views/components/paper.blade.php | Map: props -> class list in snippet order -> element (as) with the slot
      OmniaUI paper: an off-white surface with a fine grain (packages/ui/snippets/paper.html). Needs @birdycom/omniaui CSS.
-     Props: as (div|section|article|aside|main), tone (bright|ivory|gray|kraft), sheet, smooth, lined, margin, squares (--grid), dots, mm,
+     Props: as (div|section|article|aside|main), tone (bright|ivory|gray|kraft|papyrus), sheet, smooth, lined, margin, squares (--grid), dots, mm,
             edge (torn|torn-top|torn-both|zigzag), holes, fold, stack, theme (.oc-paper-theme: off-white tokens for everything inside).
      Wrap a sheet with a cut edge in <x-oc::paper.lift> for a shadow that follows the edge. --}}
 @props(['as' => 'div', 'tone' => null, 'sheet' => false, 'smooth' => false, 'lined' => false, 'margin' => false, 'squares' => false, 'dots' => false,

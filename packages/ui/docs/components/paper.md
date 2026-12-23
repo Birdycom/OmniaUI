@@ -38,6 +38,10 @@ HTML:
   <p><strong>Customer 1</strong></p>
   <p>Thank you for your order.</p>
 </div>
+<div class="oc-paper oc-paper--sheet oc-paper--papyrus">
+  <p><strong>Customer 1</strong></p>
+  <p>Thank you for your order.</p>
+</div>
 <div class="oc-paper oc-paper--sheet oc-paper--smooth">
   <p><strong>Customer 1</strong></p>
   <p>Thank you for your order.</p>
@@ -70,6 +74,10 @@ export function Example() {
         <p>Thank you for your order.</p>
       </Paper>
       <Paper sheet tone="kraft">
+        <p><strong>Customer 1</strong></p>
+        <p>Thank you for your order.</p>
+      </Paper>
+      <Paper sheet tone="papyrus">
         <p><strong>Customer 1</strong></p>
         <p>Thank you for your order.</p>
       </Paper>
@@ -111,6 +119,10 @@ import { OcPaper } from "@birdycom/omniaui-vue";
     <p><strong>Customer 1</strong></p>
     <p>Thank you for your order.</p>
   </OcPaper>
+  <OcPaper sheet tone="papyrus">
+    <p><strong>Customer 1</strong></p>
+    <p>Thank you for your order.</p>
+  </OcPaper>
   <OcPaper sheet smooth>
     <p><strong>Customer 1</strong></p>
     <p>Thank you for your order.</p>
@@ -139,6 +151,10 @@ Blade:
   <p>Thank you for your order.</p>
 </x-oc::paper>
 <x-oc::paper sheet tone="kraft">
+  <p><strong>Customer 1</strong></p>
+  <p>Thank you for your order.</p>
+</x-oc::paper>
+<x-oc::paper sheet tone="papyrus">
   <p><strong>Customer 1</strong></p>
   <p>Thank you for your order.</p>
 </x-oc::paper>
@@ -185,6 +201,10 @@ class PaperOffWhiteTones extends Component
         <p>Thank you for your order.</p>
     </x-oc::paper>
     <x-oc::paper sheet tone="kraft">
+        <p><strong>Customer 1</strong></p>
+        <p>Thank you for your order.</p>
+    </x-oc::paper>
+    <x-oc::paper sheet tone="papyrus">
         <p><strong>Customer 1</strong></p>
         <p>Thank you for your order.</p>
     </x-oc::paper>
@@ -871,7 +891,7 @@ Styles live in `packages/ui/src/parts/site-paper.css`. The colors come from the 
 | --- | --- |
 | `.oc-paper` | Off-white background with a fine grain and a matching ink color. On a page, a section or any box. |
 | `.oc-paper--smooth` | The same color without the grain. |
-| `.oc-paper--bright / --ivory / --gray / --kraft` | Tones: almost white, yellowish, cool gray, brown wrapping paper. |
+| `.oc-paper--bright / --ivory / --gray / --kraft / --papyrus` | Tones: almost white, yellowish, cool gray, brown wrapping paper, papyrus with visible fibers. |
 | `--oc-paper-tint / --oc-paper-l / --oc-paper-c` | Your own tone: a palette color for the hue, the lightness (0 to 1) and the amount of color. |
 | `.oc-paper--sheet` | A single sheet: padding (`--oc-paper-pad`, 1.75rem), a 2px corner and a soft shadow. |
 | `.oc-paper-lift` | Wrapper that gives a sheet with a cut edge a shadow that follows the edge. |
@@ -938,12 +958,12 @@ Also accepts the attributes of `HTMLAttributes<HTMLElement>`.
 
 #### `<OcPaper>`
 
-Off-white paper surface (snippets/paper.html). Props: as, tone (bright|ivory|gray|kraft), sheet, smooth, lined, margin, squares (--grid), dots, mm, edge (torn|torn-top|torn-both|zigzag), holes, fold, stack, theme (.oc-paper-theme). Wrap a sheet with a cut edge in OcPaperLift for a shadow that follows the edge.
+Off-white paper surface (snippets/paper.html). Props: as, tone (bright|ivory|gray|kraft|papyrus), sheet, smooth, lined, margin, squares (--grid), dots, mm, edge (torn|torn-top|torn-both|zigzag), holes, fold, stack, theme (.oc-paper-theme). Wrap a sheet with a cut edge in OcPaperLift for a shadow that follows the edge.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `as` | `'div' \| 'section' \| 'article' \| 'aside' \| 'main'` | `'div'` |  |
-| `tone` | `'bright' \| 'ivory' \| 'gray' \| 'kraft'` | — |  |
+| `tone` | `'bright' \| 'ivory' \| 'gray' \| 'kraft' \| 'papyrus'` | — |  |
 | `sheet` | `boolean` | — |  |
 | `smooth` | `boolean` | — |  |
 | `lined` | `boolean` | — |  |
