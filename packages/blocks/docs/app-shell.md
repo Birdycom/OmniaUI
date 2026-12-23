@@ -1,6 +1,6 @@
 # App shell
 
-Source: https://omniaui.eu/ui/blocks/app-shell (version 0.19.4)
+Source: https://omniaui.eu/ui/blocks/app-shell (version 0.19.5)
 
 The frame of an application. Left: the sidebar component. Right: header bar, breadcrumb strip and a scrolling content area. A hidden checkbox plus `:has()` collapses the sidebar to icons (no JavaScript); below 48rem the sidebar is hidden and meant to move into a sheet. [All blocks](./blocks.md).
 

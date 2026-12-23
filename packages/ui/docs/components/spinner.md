@@ -1,6 +1,6 @@
 # Spinner
 
-Source: https://omniaui.eu/ui/components/spinner (version 0.19.4)
+Source: https://omniaui.eu/ui/components/spinner (version 0.19.5)
 
 A loading indicator drawn with a border ring and `currentColor`, so it matches the text or button it sits in. Respects `prefers-reduced-motion`. [All components](../components.md).
 

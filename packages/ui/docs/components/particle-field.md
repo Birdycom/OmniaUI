@@ -1,6 +1,6 @@
 # Particle field
 
-Source: https://omniaui.eu/ui/components/particle-field (version 0.19.4)
+Source: https://omniaui.eu/ui/components/particle-field (version 0.19.5)
 
 A background canvas with slowly drifting points and thin lines between neighbours, like a network. The colors come from CSS (the accent colors), so a theme switch recolors it. It pauses when the tab is hidden; with _reduce motion_ it draws one still frame. [All components](../components.md).
 

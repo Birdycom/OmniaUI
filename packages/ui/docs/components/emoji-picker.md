@@ -1,6 +1,6 @@
 # Emoji picker
 
-Source: https://omniaui.eu/ui/components/emoji-picker (version 0.19.4)
+Source: https://omniaui.eu/ui/components/emoji-picker (version 0.19.5)
 
 A compact grid of emoji buttons in a popover that floats above its trigger. Opening, closing, Esc and click-outside come from the `popover` attribute; anchor positioning keeps it next to the button. A small optional script inserts the emoji into a field. Pairs with the [Chat composer](./chat-composer.md). [All components](../components.md).
 

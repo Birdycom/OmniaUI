@@ -1,6 +1,6 @@
 # Module colour
 
-Source: https://omniaui.eu/ui/components/module-color (version 0.19.4)
+Source: https://omniaui.eu/ui/components/module-color (version 0.19.5)
 
 Give each part of an app its own accent with one attribute: `data-module="green"` on a wrapper, or the `module` prop on a component. Buttons, tabs, fields, launcher cards, form sections, the module header and the sidebar follow; without it everything stays in the primary colour. [All components](../components.md).
 

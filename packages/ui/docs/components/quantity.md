@@ -1,6 +1,6 @@
 # Quantity
 
-Source: https://omniaui.eu/ui/components/quantity (version 0.19.4)
+Source: https://omniaui.eu/ui/components/quantity (version 0.19.5)
 
 Minus, the number and plus in one frame. Without a script it is a normal number input (the browser's keyboard and arrows); with `form-extras.js` the buttons step within `min`, `max` and `step` and switch off at the limits. [All components](../components.md).
 

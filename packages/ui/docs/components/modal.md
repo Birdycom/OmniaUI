@@ -1,6 +1,6 @@
 # Modal / Dialog
 
-Source: https://omniaui.eu/ui/components/modal (version 0.19.4)
+Source: https://omniaui.eu/ui/components/modal (version 0.19.5)
 
 A modal on the native `<dialog>` element: focus trapping, Esc to close and a `::backdrop` come from the browser. Buttons open and close it with invoker commands, so no JavaScript is needed. Header, scrollable body and footer; sizes from sm to full.
 

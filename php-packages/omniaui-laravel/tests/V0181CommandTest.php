@@ -16,7 +16,7 @@ class V0181CommandTest extends TestCase
         $html = $this->render('<x-oc::command id="cmd" :items="[[\'group\' => \'Invoices\'], [\'label\' => \'New invoice\', \'selected\' => true], [\'label\' => \'All invoices\'], [\'separator\' => true], [\'label\' => \'Customer 1\']]" />');
         $this->assertStringContainsString('<div class="oc-command" id="cmd">', $html);
         $this->assertMatchesRegularExpression('/<input class="oc-command-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list"\s+aria-activedescendant="cmd-option-New_20_invoice"/', $html);
-        $this->assertStringContainsString('<ul class="oc-command-list" role="listbox" id="cmd-list">', $html);
+        $this->assertStringContainsString('<ul class="oc-command-list" role="listbox" tabindex="-1" id="cmd-list">', $html);
         foreach (['cmd-option-New_20_invoice', 'cmd-option-All_20_invoices', 'cmd-option-Customer_20_1'] as $id) {
             $this->assertStringContainsString('<li class="oc-command-item" id="'.$id.'" role="option"', $html);
         }
@@ -31,7 +31,7 @@ class V0181CommandTest extends TestCase
         $this->assertStringContainsString('aria-activedescendant="'.$m[1].'"', $html);
         $this->assertStringContainsString('<li id="all" role="option" class="oc-command-item"', $html);
         preg_match('/aria-controls="([^"]+)"/', $html, $c);
-        $this->assertStringContainsString('<ul class="oc-command-list" role="listbox" id="'.$c[1].'">', $html);
+        $this->assertStringContainsString('<ul class="oc-command-list" role="listbox" tabindex="-1" id="'.$c[1].'">', $html);
     }
 
     public function test_without_a_selected_row_no_active_descendant(): void

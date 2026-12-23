@@ -16,6 +16,8 @@ import { installPopovers, popoverSource, settlePopover, whenSettled } from "../s
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = async (f) => (await fs.readFile(path.resolve(here, f), "utf8")).replace(/\r\n/g, "\n");
 const tick = () => new Promise((r) => setTimeout(r, 40));
+/** Waits until `ok()` is true; under 1s, so the give-up timer of whenSettled cannot make a test pass. */
+const until = async (ok) => { for (const end = Date.now() + 800; !ok() && Date.now() < end;) await new Promise((r) => setTimeout(r, 10)); };
 
 /** A stand-in Web Animation on `target` that animates `props`; end() finishes it. */
 function animation(target, props = ["translate"]) {
@@ -79,7 +81,7 @@ test("popover.js: a click while the sheet slides in waits, then opens with the t
     assert.notEqual(panel.__open, true, `${props[0]}: not open while the sheet moves`);
     assert.equal(panel.hasAttribute("data-oc-settling"), true);
     slide.end();
-    await tick();
+    await until(() => panel.__open === true);
     assert.equal(panel.__open, true, `${props[0]}: open once the sheet has arrived`);
     assert.deepEqual(panel.calls, [trigger], "opened again with the trigger as source");
     assert.equal(panel.hasAttribute("data-oc-settling"), false);
@@ -95,7 +97,7 @@ test("popover.js: Livewire showPopover({ source }) waits as well; a second click
   open(panel);
   assert.notEqual(panel.__open, true);
   slide.end();
-  await tick();
+  await until(() => panel.__open === true);
   assert.equal(panel.__open, true);
   assert.deepEqual(panel.calls, [trigger, trigger]);
 });
@@ -186,7 +188,7 @@ test("popover.js: whenSettled at once without movement, after the slide plus a f
   whenSettled(document.getElementById("t"), () => done++);
   assert.equal(done, 1);
   slide.end();
-  await tick();
+  await until(() => done === 2);
   assert.equal(done, 2);
 });
 

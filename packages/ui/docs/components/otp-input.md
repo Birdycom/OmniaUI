@@ -1,6 +1,6 @@
 # OTP input
 
-Source: https://omniaui.eu/ui/components/otp-input (version 0.19.4)
+Source: https://omniaui.eu/ui/components/otp-input (version 0.19.5)
 
 A single `<input>` (paste, autofill and password managers work) drawn as `--oc-otp-length` cells with monospaced font and a repeating gradient. Keep `maxlength` equal to the length. [All components](../components.md).
 

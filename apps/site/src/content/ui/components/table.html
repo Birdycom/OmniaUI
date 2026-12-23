@@ -329,19 +329,45 @@ class UserTable extends Component
         &lt;tr&gt;&lt;th scope="row"&gt;Total&lt;/th&gt;&lt;td data-numeric&gt;8&lt;/td&gt;&lt;td data-numeric&gt;€ 175,45&lt;/td&gt;&lt;/tr&gt;
     &lt;/tfoot&gt;
 &lt;/x-oc::table&gt;</oc-code>
-<oc-code lang="livewire">&lt;x-oc::table&gt;
-    &lt;thead&gt;
-        &lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th data-numeric&gt;Quantity&lt;/th&gt;&lt;th data-numeric&gt;Amount&lt;/th&gt;&lt;/tr&gt;
-    &lt;/thead&gt;
-    &lt;tbody&gt;
-        @foreach ($lines as $line)
-            &lt;tr wire:key="line-{{ $line['id'] }}"&gt;&lt;td&gt;{{ $line['item'] }}&lt;/td&gt;&lt;td data-numeric&gt;{{ $line['qty'] }}&lt;/td&gt;&lt;td data-numeric&gt;{{ $line['amount'] }}&lt;/td&gt;&lt;/tr&gt;
-        @endforeach
-    &lt;/tbody&gt;
-    &lt;tfoot&gt;
-        &lt;tr&gt;&lt;th scope="row"&gt;Total&lt;/th&gt;&lt;td data-numeric&gt;{{ $totalQty }}&lt;/td&gt;&lt;td data-numeric&gt;{{ $totalAmount }}&lt;/td&gt;&lt;/tr&gt;
-    &lt;/tfoot&gt;
-&lt;/x-oc::table&gt;</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class OrderLines extends Component
+{
+    public array $lines = [
+        ['id' => 1, 'item' => 'Item 1', 'qty' => '2', 'amount' => '€ 20.00'],
+        ['id' => 2, 'item' => 'Item 2', 'qty' => '1', 'amount' => '€ 15.00'],
+    ];
+
+    public string $totalQty = '3';
+
+    public string $totalAmount = '€ 35.00';
+
+    public function render()
+    {
+        return view('livewire.order-lines');
+    }
+}
+
+{{-- resources/views/livewire/order-lines.blade.php --}}
+&lt;div&gt;
+    &lt;x-oc::table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th data-numeric&gt;Quantity&lt;/th&gt;&lt;th data-numeric&gt;Amount&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            @foreach ($lines as $line)
+                &lt;tr wire:key="line-{{ $line['id'] }}"&gt;&lt;td&gt;{{ $line['item'] }}&lt;/td&gt;&lt;td data-numeric&gt;{{ $line['qty'] }}&lt;/td&gt;&lt;td data-numeric&gt;{{ $line['amount'] }}&lt;/td&gt;&lt;/tr&gt;
+            @endforeach
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Total&lt;/th&gt;&lt;td data-numeric&gt;{{ $totalQty }}&lt;/td&gt;&lt;td data-numeric&gt;{{ $totalAmount }}&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tfoot&gt;
+    &lt;/x-oc::table&gt;
+&lt;/div&gt;</oc-code>
           </oc-demo>
 
           <h3 class="oc-section-content__title mt-2" id="auto-hide">Columns by their content, fewer on a narrow screen <span class="oc-badge-version">v0.17.0</span></h3>

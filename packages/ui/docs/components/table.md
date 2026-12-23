@@ -1,6 +1,6 @@
 # Table
 
-Source: https://omniaui.eu/ui/components/table (version 0.19.4)
+Source: https://omniaui.eu/ui/components/table (version 0.19.5)
 
 Semantic HTML tables styled with the OmniaCSS theme tokens: borders, header background and a row hover, in light and dark mode. Use `.oc-table` for data tables and the **expandable table** to show a few rows with a CSS-only "Show more" toggle.
 
@@ -396,19 +396,45 @@ Blade:
 Livewire:
 
 ```livewire
-<x-oc::table>
-    <thead>
-        <tr><th>Item</th><th data-numeric>Quantity</th><th data-numeric>Amount</th></tr>
-    </thead>
-    <tbody>
-        @foreach ($lines as $line)
-            <tr wire:key="line-{{ $line['id'] }}"><td>{{ $line['item'] }}</td><td data-numeric>{{ $line['qty'] }}</td><td data-numeric>{{ $line['amount'] }}</td></tr>
-        @endforeach
-    </tbody>
-    <tfoot>
-        <tr><th scope="row">Total</th><td data-numeric>{{ $totalQty }}</td><td data-numeric>{{ $totalAmount }}</td></tr>
-    </tfoot>
-</x-oc::table>
+<?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class OrderLines extends Component
+{
+    public array $lines = [
+        ['id' => 1, 'item' => 'Item 1', 'qty' => '2', 'amount' => '€ 20.00'],
+        ['id' => 2, 'item' => 'Item 2', 'qty' => '1', 'amount' => '€ 15.00'],
+    ];
+
+    public string $totalQty = '3';
+
+    public string $totalAmount = '€ 35.00';
+
+    public function render()
+    {
+        return view('livewire.order-lines');
+    }
+}
+
+{{-- resources/views/livewire/order-lines.blade.php --}}
+<div>
+    <x-oc::table>
+        <thead>
+            <tr><th>Item</th><th data-numeric>Quantity</th><th data-numeric>Amount</th></tr>
+        </thead>
+        <tbody>
+            @foreach ($lines as $line)
+                <tr wire:key="line-{{ $line['id'] }}"><td>{{ $line['item'] }}</td><td data-numeric>{{ $line['qty'] }}</td><td data-numeric>{{ $line['amount'] }}</td></tr>
+            @endforeach
+        </tbody>
+        <tfoot>
+            <tr><th scope="row">Total</th><td data-numeric>{{ $totalQty }}</td><td data-numeric>{{ $totalAmount }}</td></tr>
+        </tfoot>
+    </x-oc::table>
+</div>
 ```
 
 ### Columns by their content, fewer on a narrow screen

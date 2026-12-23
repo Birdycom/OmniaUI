@@ -1,6 +1,6 @@
 # Ribbon
 
-Source: https://omniaui.eu/ui/components/ribbon (version 0.19.4)
+Source: https://omniaui.eu/ui/components/ribbon (version 0.19.5)
 
 A diagonal band across one corner, for a status that must stand out: _Paid_ on an invoice, _New_ or _Sale_ on a product. You choose the corner (top or bottom, start or end), the tone and the size. CSS only; the box it sits in clips it. [All components](../components.md).
 
