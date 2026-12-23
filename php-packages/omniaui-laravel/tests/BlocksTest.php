@@ -171,6 +171,11 @@ class BlocksTest extends TestCase
         if ($name === 'app-shell') {
             $rendered = preg_replace('/<script>.*?<\/script>/s', '', $rendered);
         }
+        // 0.19.1: these components bind their script on DOMContentLoaded, once per page; the snippet keeps the plain script
+        // (the once behaviour is tested in packages/ui/test/v0191-once-scripts.test.mjs), so only the markup is compared.
+        if (in_array($name, ['content-blocks', 'route-steps', 'type-picker'], true)) {
+            [$snippet, $rendered] = preg_replace('/<script>.*?<\/script>/s', '', [$snippet, $rendered]);
+        }
         // 0.18.0: the password buttons carry their show / hide texts (props); entities compare decoded (quotes from props)
         $rendered = str_replace(' data-show="Show" data-hide="Hide"', '', $rendered);
         // 0.18.0: POST forms carry the CSRF token (the HTML snippets have no server)

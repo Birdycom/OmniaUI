@@ -219,10 +219,24 @@ A native `type="date"` shows the date in the browser language: 12/31/2026 in an 
 HTML:
 
 ```html
-<button class="oc-btn oc-btn--outline oc-date-picker-trigger" type="button" popovertarget="oc-dp-pop" aria-haspopup="dialog" data-numeric>
-  <span>31/12/2026</span> <svg data-icon="mdi:calendar-blank-outline" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5a2 2 0 0 0-2-2m0 16H5V8h14z"></path></svg>
-</button>
-<!-- the popover with the calendar is the same as in the demo above -->
+<div class="gap-1 flex flex-wrap align-items-center">
+  <button class="oc-btn oc-btn--outline oc-date-picker-trigger" type="button" popovertarget="oc-dp-pop-numeric" aria-haspopup="dialog" data-numeric>
+    <span>31/12/2026</span> <svg data-icon="mdi:calendar-blank-outline" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.11 0 2-.89 2-2V5a2 2 0 0 0-2-2m0 16H5V9h14zm0-12H5V5h14z"/></svg>
+  </button>
+  <div class="oc-popover oc-popover--calendar" id="oc-dp-pop-numeric" popover="">
+    <div class="oc-calendar" role="group" aria-label="December 2026">
+      <div class="oc-calendar-header">
+        <button class="oc-calendar-nav" type="button" aria-label="Previous month"><svg data-icon="mdi:chevron-left" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M15.41 16.58L10.83 12l4.58-4.59L14 6l-6 6l6 6z"/></svg></button>
+        <h3 class="oc-calendar-title" aria-live="polite">December 2026</h3>
+        <button class="oc-calendar-nav" type="button" aria-label="Next month"><svg data-icon="mdi:chevron-right" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"/></svg></button>
+      </div>
+      <table class="oc-calendar-grid" role="grid" aria-label="December 2026">
+        <thead><tr><th class="oc-calendar-weekday" scope="col" abbr="Monday">Mo</th><th class="oc-calendar-weekday" scope="col" abbr="Tuesday">Tu</th><th class="oc-calendar-weekday" scope="col" abbr="Wednesday">We</th><th class="oc-calendar-weekday" scope="col" abbr="Thursday">Th</th><th class="oc-calendar-weekday" scope="col" abbr="Friday">Fr</th><th class="oc-calendar-weekday" scope="col" abbr="Saturday">Sa</th><th class="oc-calendar-weekday" scope="col" abbr="Sunday">Su</th></tr></thead>
+        <tbody><tr><td><button class="oc-calendar-day" type="button" data-date="2026-12-31" aria-selected="true">31</button></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
 ```
 
 React:
@@ -262,8 +276,26 @@ Blade:
 Livewire:
 
 ```livewire
-<x-oc::date-picker numeric locale="nl" name="date" :value="$date" />
-{{-- the picked day arrives as 2026-12-31 in the form field "date" --}}
+<?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class InvoiceDate extends Component
+{
+    public string $date = '2026-12-31';
+
+    public function render()
+    {
+        return view('livewire.invoice-date');
+    }
+}
+
+{{-- resources/views/livewire/invoice-date.blade.php --}}
+<div wire:ignore x-on:change="$wire.set('date', $event.target.value)">
+    <x-oc::date-picker numeric locale="nl" name="date" :value="$date" />
+</div>
 ```
 
 ## Reference

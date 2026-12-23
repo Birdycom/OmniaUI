@@ -324,8 +324,38 @@ Blade:
 Livewire:
 
 ```livewire
-<x-oc::combobox columns name="account" label="Account" placeholder="Account" wire:model="account" :options="$accounts" />
-{{-- $accounts in the component: ['100' => ['label' => '100', 'description' => 'Capital'], …] --}}
+<?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class AccountPicker extends Component
+{
+    public string $account = '100';
+
+    public array $accounts = ['100' => ['label' => '100', 'description' => 'Capital'], '400' => ['label' => '400', 'description' => 'Customers'], '700' => ['label' => '700', 'description' => 'Sales']];
+
+    public function render()
+    {
+        return view('livewire.account-picker');
+    }
+}
+
+{{-- resources/views/livewire/account-picker.blade.php --}}
+<div>
+    {{-- oc-combobox.js reports the choice with an oc-combobox-change event; wire:ignore keeps its state between renders --}}
+    <x-oc::combobox
+        wire:ignore
+        x-on:oc-combobox-change="$wire.set('account', $event.detail.value)"
+        columns
+        name="account"
+        label="Account"
+        placeholder="Account"
+        :value="$account"
+        :options="$accounts"
+    />
+</div>
 ```
 
 ### Catalog mode

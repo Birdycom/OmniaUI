@@ -289,8 +289,38 @@ const [account, setAccount] = useState("");
     '6040' =&gt; ['label' =&gt; '6040', 'description' =&gt; 'Purchases of goods for resale'],
 ]" /&gt;
 &lt;script type="module" src="/js/oc-combobox.js"&gt;&lt;/script&gt;</oc-code>
-<oc-code lang="livewire">&lt;x-oc::combobox columns name="account" label="Account" placeholder="Account" wire:model="account" :options="$accounts" /&gt;
-{{-- $accounts in the component: ['100' =&gt; ['label' =&gt; '100', 'description' =&gt; 'Capital'], …] --}}</oc-code>
+<oc-code lang="livewire">&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class AccountPicker extends Component
+{
+    public string $account = '100';
+
+    public array $accounts = ['100' =&gt; ['label' =&gt; '100', 'description' =&gt; 'Capital'], '400' =&gt; ['label' =&gt; '400', 'description' =&gt; 'Customers'], '700' =&gt; ['label' =&gt; '700', 'description' =&gt; 'Sales']];
+
+    public function render()
+    {
+        return view('livewire.account-picker');
+    }
+}
+
+{{-- resources/views/livewire/account-picker.blade.php --}}
+&lt;div&gt;
+    {{-- oc-combobox.js reports the choice with an oc-combobox-change event; wire:ignore keeps its state between renders --}}
+    &lt;x-oc::combobox
+        wire:ignore
+        x-on:oc-combobox-change="$wire.set('account', $event.detail.value)"
+        columns
+        name="account"
+        label="Account"
+        placeholder="Account"
+        :value="$account"
+        :options="$accounts"
+    /&gt;
+&lt;/div&gt;</oc-code>
           </oc-demo>
 
           <h3 class="oc-section-content__title mt-2" id="catalog">Catalog mode <span class="oc-badge-version">v0.17.0</span></h3>

@@ -17,7 +17,7 @@ class V0170D2Test extends TestCase
     public function test_combobox_without_new_props_keeps_its_markup(): void
     {
         $html = $this->render('<x-oc::combobox id="c" :options="[\'a\' => \'Apple\']" />');
-        $this->assertStringContainsString('<ul class="oc-combobox-list" id="c" role="listbox" aria-label="Choose">', $html);
+        $this->assertStringContainsString('<ul class="oc-combobox-list" id="c" role="listbox" tabindex="-1" aria-label="Choose">', $html);
         $this->assertStringNotContainsString('oc-combobox-clear', $html);
         $this->assertStringNotContainsString('oc-combobox-footer', $html);
         $this->assertStringNotContainsString('data-oc-portal', $html);
