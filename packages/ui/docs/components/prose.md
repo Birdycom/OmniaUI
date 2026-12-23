@@ -1,6 +1,6 @@
 # Prose
 
-Source: https://omniaui.eu/ui/components/prose (version 0.19.4)
+Source: https://omniaui.eu/ui/components/prose (version 0.19.5)
 
 Typography for long-form text that comes out of a CMS, a markdown renderer or a rich-text editor, where the HTML has no classes: headings, paragraphs, links, lists, quotes, code, tables, figures and rules. Wrap it in `.oc-prose` and it reads well in light and dark mode. Sizes `--sm` and `--lg` scale all spacing along. Install with `npx omniaui add prose`. [All components](../components.md).
 

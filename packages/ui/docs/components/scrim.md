@@ -1,6 +1,6 @@
 # Scrim
 
-Source: https://omniaui.eu/ui/components/scrim (version 0.19.4)
+Source: https://omniaui.eu/ui/components/scrim (version 0.19.5)
 
 A calm fade over a picture: from a color at one edge to transparent, so a caption or a title on top of the image stays readable. Put it as a child element in any positioned box with an image, or let the box draw it itself. Plain CSS, no JavaScript. [Hero media](./hero-media.md) uses the same tokens for its scrim. [All components](../components.md).
 

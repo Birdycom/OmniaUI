@@ -1,6 +1,6 @@
 # Terminal log
 
-Source: https://omniaui.eu/ui/components/terminal-log (version 0.19.4)
+Source: https://omniaui.eu/ui/components/terminal-log (version 0.19.5)
 
 A console window for live output: traffic-light title bar, a "Live" status dot, time-stamped lines with colored levels and a prompt with a blinking cursor. It is always dark, in both themes, thanks to `color-scheme: dark`. The cursor stops blinking with reduced motion. [All components](../components.md).
 

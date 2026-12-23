@@ -1,6 +1,6 @@
 # Callout
 
-Source: https://omniaui.eu/ui/components/callout (version 0.19.4)
+Source: https://omniaui.eu/ui/components/callout (version 0.19.5)
 
 A small card with a short text on the left and one action on the right, centred vertically: a support request, a tip with a button, an update that is ready. When the card is narrower than about 300px the action moves under the text. [All components](../components.md).
 

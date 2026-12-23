@@ -1,6 +1,6 @@
 # Title bar
 
-Source: https://omniaui.eu/ui/components/titlebar (version 0.19.4)
+Source: https://omniaui.eu/ui/components/titlebar (version 0.19.5)
 
 The top bar of a frameless desktop window (Electron, Tauri) or a widget: a title, an optional subtitle and compact icon buttons. You move the window by dragging the bar; buttons, links and fields in it stay clickable. Once the body scrolls, the bar gets a hairline and a light surface, with a scroll-driven animation and no JavaScript. Pairs with [glass](./glass.md). [All components](../components.md).
 

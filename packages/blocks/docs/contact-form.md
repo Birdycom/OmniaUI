@@ -1,6 +1,6 @@
 # Contact form
 
-Source: https://omniaui.eu/ui/blocks/contact-form (version 0.19.4)
+Source: https://omniaui.eu/ui/blocks/contact-form (version 0.19.5)
 
 A contact form in a [panel](https://omniaui.eu/ui/components/panel), next to a list of contact details (mail, phone, visit, helpdesk). The fields are a [filled form](https://omniaui.eu/ui/components/forms#filled-form) with a hint in a label, a honeypot against bots and a note next to the button. It works without JavaScript (POST + redirect); `contact-form.js` sends it without a reload and shows the field errors or the [result](https://omniaui.eu/ui/components/result) in place. Install with `npx omniaui add contact-form`. [All blocks](./blocks.md).
 

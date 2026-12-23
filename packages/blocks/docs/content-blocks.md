@@ -1,6 +1,6 @@
 # Content blocks
 
-Source: https://omniaui.eu/ui/blocks/content-blocks (version 0.19.4)
+Source: https://omniaui.eu/ui/blocks/content-blocks (version 0.19.5)
 
 The editor column of a page, a step or a lesson: every content block is a card you open and close, move up or down, drag by its handle and remove. A closed card shows one line of its content, so a long step stays easy to scan. Install with `npx omniaui add content-blocks`. [All blocks](./blocks.md).
 
