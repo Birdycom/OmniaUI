@@ -53,8 +53,8 @@
   
   
   <script src="/js/vendor/iconify-icon.min.js"></script>
-<link rel="stylesheet" href="/css/oc-icons.css?v=d0f1efb4a0">
-<link rel="stylesheet" href="/css/oc-page-parts.css?v=13fbbce433">
+<link rel="stylesheet" href="/css/oc-icons.css?v=25de66bb1f">
+<link rel="stylesheet" href="/css/oc-page-parts.css?v=944b69d762">
 <script src="/js/oc-webicons.js?v=3337cebf18" defer></script>
 <script src="/js/oc-icons-search.js?v=25f2236ad4" defer></script>
 </head>
@@ -207,7 +207,7 @@
       /* ── Determine which families to load ─────────────── */
       var familiesToLoad = FAMILIES;
       if (prefixFilter) {
-        familiesToLoad = FAMILIES.filter(function (f) { return f.id === prefixFilter; });
+        familiesToLoad = FAMILIES.concat({ id: "mdi-light", file: "mdi-light-icons.json", title: "MDI Light" }).filter(function (f) { return f.id === prefixFilter; });
         if (familiesToLoad.length === 0) familiesToLoad = FAMILIES; // fallback
       }
 
@@ -235,6 +235,7 @@
 
           collections.forEach(function (data, idx) {
             if (!data) return;
+            if (Array.isArray(data)) data = { uncategorized: data }; // MDI Light is a plain list of names
 
             var family = familiesToLoad[idx];
             var prefix = data.prefix || family.id;
@@ -245,7 +246,7 @@
             var iconNames = [];
 
             if (catSlug === "all" || catSlug === "browse") {
-              foundCatName = "Browse All";
+              foundCatName = prefixFilter ? family.title : "Browse All";
               iconNames = [];
               if (data.uncategorized) iconNames = iconNames.concat(data.uncategorized);
               Object.values(categories).forEach(function (list) {
