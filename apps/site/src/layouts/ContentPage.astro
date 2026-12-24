@@ -2,9 +2,11 @@
 // File: apps/site/src/layouts/ContentPage.astro
 // Renders one content file (src/content/<route>) into a complete page at build time:
 // header (+ theme switch) -> sidebar shell or plain page -> footer. No client-side navigation scripts.
+import fs from "node:fs";
+import path from "node:path";
 import { transform } from "../lib/transform.mjs";
 import { leftSidebar, tocSidebar } from "../lib/nav.mjs";
-import { VERSION, HEADER_LINKS, PRO_LINK, GITHUB, OMNIACSS_URL, sectionOf, headerCurrent, crossLinks, FOOTER_LINKS, COPYRIGHT_YEARS } from "../lib/site.mjs";
+import { VERSION, HEADER_LINKS, PRO_LINK, GITHUB, OMNIACSS_URL, REPO, sectionOf, headerCurrent, crossLinks, FOOTER_LINKS, COPYRIGHT_YEARS } from "../lib/site.mjs";
 import { SITE, SITE_URL, plainText, canonicalUrl, jsonLd, ldScript } from "./seo.mjs";
 
 interface Props { source: string; route: string }
@@ -14,7 +16,8 @@ const match = source.match(/^<!--oc-page (.*?)-->\r?\n?/);
 // The meta must be one line of valid JSON; otherwise the page would silently lose its layout.
 if (!match && source.startsWith("<!--oc-page")) throw new Error(`${route}: the oc-page meta must be on the first line (no raw line breaks; use \\n inside strings)`);
 const meta = match ? JSON.parse(match[1]) : {};
-const raw = match ? source.slice(match[0].length) : source;
+// Shared parts: <!--oc-include name--> is replaced by src/partials/name.html (the panel of the icon pages).
+const raw = (match ? source.slice(match[0].length) : source).replace(/<!--oc-include ([a-z0-9-]+)-->/g, (_, name) => fs.readFileSync(path.join(REPO, "apps/site/src/partials", `${name}.html`), "utf8"));
 // head: the robots and extra head tags of the page, so the "Copy page" buttons follow the same rule as the .md twins.
 const page = transform(raw, route, { head: (meta.robots ? `<meta name="robots" content="${meta.robots}">` : "") + (meta.head || []).join("\n") });
 // Links to /docs/... and /pages/... in the content go to the OmniaCSS site (base URL: OMNIACSS_URL in lib/site.mjs).
@@ -43,7 +46,7 @@ const stylesheets = [utilities, "/css/oc-components.css", "/css/oc-code-syntax.c
 // The fixed top of the component and block pages (lib/page-parts.mjs); the scripts only where the page needs them.
 const isBlock = route.startsWith("ui/blocks/");
 // Pages with the full width: the headings stand under the title instead of in a right column (.ocp-toc).
-const noRight = isBlock || html.includes("ocp-toc");
+const noRight = isBlock || /ocp-toc|ib--page/.test(html);
 if (isBlock || route.startsWith("ui/components/")) stylesheets.push("/css/oc-page-parts.css");
 const hasBuilder = html.includes("data-oc-builder");
 

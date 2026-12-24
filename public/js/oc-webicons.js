@@ -1,13 +1,16 @@
 // File: public/js/oc-webicons.js
 // Icon workbench: search or pick a set, click a tile; the drawing, the real size and the code follow.
-// Map: state -> names per set (loaded once) -> search -> tiles -> drawing on the icon's own grid -> code -> events
+// Used by ui/webicons.html and, with .ib--page, by the icon catalog and its category pages: many grids next to one panel.
+// On a small screen the panel of those pages opens under the row of the clicked tile.
+// Map: state -> names per set (loaded once) -> search -> tiles -> drawing on the icon's own grid -> code -> panel in the page -> events
 (() => {
   const $ = (id) => document.getElementById(id);
   const FILES = { mdi: "mdi-collection", "mdi-light": "mdi-light-icons", "material-symbols": "material-symbols-collection", "svg-spinners": "svg-spinners-collection", flag: "flag-collection", "vscode-icons": "vscode-icons-collection" };
   const OWN_COLORS = ["flag", "vscode-icons"];
   const LIMIT = 120;
   const state = { icon: "mdi:home", size: "1.5", color: "", code: "html", set: "" };
-  const grid = $("ib-grid"), start = [...grid.children], chips = [...document.querySelectorAll("[data-ib-set]")];
+  const root = document.querySelector(".ib--page"), bench = document.querySelector(".ib-bench");
+  const grid = $("ib-grid"), start = grid ? [...grid.children] : [], chips = [...document.querySelectorAll("[data-ib-set]")];
   const totals = chips.map((c) => c.querySelector("i").textContent);
   const setOf = (icon) => icon.split(":")[0];
 
@@ -35,11 +38,12 @@
 
   let run = 0;
   async function search() {
+    if (bench.parentElement === grid) root.append(bench); // it stood between the tiles that go away now
     const id = ++run, text = $("ib-q").value.trim(), q = text.toLowerCase().replace(/\s+/g, "-"), words = q.split("-").filter(Boolean);
     if (!words.length && !state.set) {
       grid.replaceChildren(...start);
       chips.forEach((c, i) => { c.querySelector("i").textContent = totals[i]; });
-      $("ib-status").textContent = "A few to start with, from all six sets.";
+      $("ib-status").textContent = start.length ? "A few to start with, from all six sets." : "Type a name, or pick a set.";
       return draw();
     }
     let sets;
@@ -84,10 +88,15 @@
     }[state.code];
   }
 
-  let drawn = "";
-  function draw() {
+  let drawn = "", pressed = null;
+  function draw(tile) {
     const own = OWN_COLORS.includes(setOf(state.icon)), color = own ? "" : state.color;
-    for (const t of grid.children) t.setAttribute("aria-pressed", String(t.dataset.icon === state.icon));
+    if (tile || !pressed?.isConnected || pressed.dataset.icon !== state.icon) {
+      pressed?.setAttribute("aria-pressed", "false");
+      pressed = tile || document.querySelector(`.ib-tile[data-icon="${state.icon}"]`);
+      pressed?.setAttribute("aria-pressed", "true");
+      place();
+    }
     $("ib-name").textContent = state.icon;
     $("ib-code").textContent = code();
     for (const b of $("ib-colors").querySelectorAll("button")) b.disabled = own;
@@ -115,16 +124,44 @@
     $("ib-h").textContent = `${box.height} units`;
   }
 
+  // Catalog pages. Wide: the panel stands in its own column. Small screen: under the row of the chosen tile.
+  const narrow = () => root && getComputedStyle(root).gridTemplateColumns.split(" ").length === 1;
+  function place() {
+    if (!root) return;
+    if (!narrow() || !pressed?.offsetParent) { if (bench.parentElement !== root) root.append(bench); return; }
+    if (bench.parentElement !== root) root.append(bench);
+    let last = pressed;
+    for (let t = pressed; t; t = t.nextElementSibling) {
+      if (!t.offsetParent) continue;
+      if (t.offsetTop !== pressed.offsetTop) break;
+      last = t;
+    }
+    last.after(bench);
+  }
+  addEventListener("resize", place);
+
+  // A category page draws its tiles after its data has arrived and again for each filter. Until somebody picks an icon,
+  // the panel shows the first tile; after that it keeps the picked one, also when the filter hides it.
+  let picked = false;
+  document.addEventListener("oci-tiles", () => {
+    const first = document.querySelector(".ib-tile");
+    if (first && !picked) state.icon = first.dataset.icon;
+    draw();
+    place();
+  });
+
   let timer;
-  $("ib-q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 120); });
-  $("ib-q").addEventListener("focus", () => { load().catch(() => {}); }, { once: true });
+  $("ib-q")?.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 120); });
+  $("ib-q")?.addEventListener("focus", () => { load().catch(() => {}); }, { once: true });
   document.addEventListener("click", (e) => {
     const tile = e.target.closest(".ib-tile"), chip = e.target.closest("[data-ib-set], [data-ib-size], [data-ib-color], [data-ib-code]");
     if (tile) {
       state.icon = tile.dataset.icon;
-      draw();
+      picked = true;
+      draw(tile);
+      if (narrow()) { tile.scrollIntoView({ block: "start" }); return; }
       // On a phone the drawing sits above the tiles: bring it into view when it is not.
-      const bench = document.querySelector(".ib-bench"), r = bench.getBoundingClientRect();
+      const r = bench.getBoundingClientRect();
       if (r.bottom < 200 || r.top > innerHeight) bench.scrollIntoView({ block: "start" });
       return;
     }

@@ -13,7 +13,7 @@
 .ocp-badges { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; }
 
 /* The tool on the left, the facts on the right; without a tool the facts stand in a row */
-.ocp-lead { container-type: inline-size; margin-block-start: 1.5rem; }
+.ocp-lead, .ocp-page { container-type: inline-size; margin-block-start: 1.5rem; }
 .ocp-tool { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4cqi, 3rem); align-items: start; }
 .ocp-facts { display: grid; margin: 0; border-block-end: 1px solid var(--ocp-rule); }
 .ocp-facts div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding-block: 0.7rem; border-block-start: 1px solid var(--ocp-rule); }
@@ -77,7 +77,8 @@
 .ocp-toc a { color: var(--oc-muted-foreground); text-decoration: none; }
 .ocp-toc a:hover { color: var(--ocp-accent); text-decoration: underline; }
 
-/* Webicons page: search and tiles on the left, the chosen icon on the right (public/js/oc-webicons.js) */
+/* Webicons page: search and tiles on the left, the chosen icon on the right (public/js/oc-webicons.js).
+   .ib--page (catalog and category pages): the whole page on the left, the panel follows while you scroll. */
 .ib { display: grid; grid-template: "search bench" auto "list bench" 1fr / minmax(0, 1fr) 24rem; gap: 1rem 2rem; align-items: start; }
 .ib-list { grid-area: list; }
 .ib > * { min-inline-size: 0; }
@@ -92,6 +93,10 @@
 .ib-tile span { inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ib-tile:hover { background: oklch(from var(--ocp-accent) l c h / 0.06); }
 .ib-tile[aria-pressed="true"] { background: oklch(from var(--ocp-accent) l c h / 0.12); box-shadow: inset 0 0 0 2px var(--ocp-accent); }
+.ib-tile[hidden] { display: none; }
+/* MDI Light: a violet tint, so it stands apart from MDI */
+.ib-tile[data-icon^="mdi-light:"]:not([aria-pressed="true"]) { background: light-dark(oklch(from var(--color-indigo-50) l c h / 0.05), oklch(from var(--color-indigo-2) l c h / 0.12)); }
+.ib-tile[data-icon^="mdi-light:"]:not([aria-pressed="true"]):hover { background: light-dark(oklch(from var(--color-indigo-50) l c h / 0.1), oklch(from var(--color-indigo-2) l c h / 0.22)); }
 .ib-tile:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: -2px; }
 .ib-bench { grid-area: bench; position: sticky; inset-block-start: 0; }
 .ib-bench .ocp-row { grid-template-columns: 3.5rem minmax(0, 1fr); padding-inline-end: 1rem; }
@@ -112,4 +117,15 @@
 .ocp-row:has(.ib-swatch) .ocp-name { align-self: start; line-height: 1.75rem; }
 .ib-own { margin: 0; padding: 0 1rem 0.75rem; font-size: 0.85rem; color: var(--oc-muted-foreground); }
 .ib-bench .ocp-code { min-block-size: 6.5rem; overflow-wrap: anywhere; }
+.ib--page { grid-template: "list bench" 1fr / minmax(0, 1fr) 24rem; }
+.ib--page .ib-list > :first-child { margin-block-start: 0; }
+.ib--page .ib-search { margin-block-end: 1rem; }
+/* The panel is never higher than the screen between the top bar and the footer */
+.ib--page > .ib-bench { max-block-size: calc(100dvh - 8rem); overflow: auto; }
+@media (max-height: 60rem) { .ib--page .ib-paper { grid-template-columns: minmax(0, 9rem) auto; padding-block: 0.9rem; } .ib--page .ib-draw { font-size: 9rem; } }
 @container (max-width: 56rem) { .ib { grid-template: "search" "bench" "list" / minmax(0, 1fr); } .ib-bench { position: static; } .ib-paper { grid-template-columns: minmax(0, 9rem) auto; } .ib-draw { font-size: 9rem; } }
+@container (max-width: 56rem) {
+  .ib--page { grid-template: "list" / minmax(0, 1fr); }
+  .ib--page > .ib-bench { display: none; } /* until a tile is chosen */
+  .ib-grid > .ib-bench { grid-column: 1 / -1; grid-area: auto / 1 / auto / -1; border-width: 0 1px 1px 0; border-radius: 0; }
+}

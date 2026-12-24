@@ -1,11 +1,13 @@
-<!--oc-page {"title": "OmniaUI - Icons category", "description": "One category of the webicon catalog: its icons from the six Iconify sets as tiles; pick an icon to set its size, color and label and copy the code.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell ocd-shell--no-right", "bodyClass": "", "head": ["<script src=\"/js/vendor/iconify-icon.min.js\"></script>", "<link rel=\"stylesheet\" href=\"/css/oc-icons.css\">", "<script src=\"/js/oc-icons.js\" defer></script>", "<script src=\"/js/oc-icons-search.js\" defer></script>"]}-->
+<!--oc-page {"title": "OmniaUI - Icons category", "description": "One category of the webicon catalog: its icons from the six Iconify sets as tiles; pick an icon to set its size, color and label and copy the code.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell ocd-shell--no-right", "bodyClass": "", "head": ["<script src=\"/js/vendor/iconify-icon.min.js\"></script>", "<link rel=\"stylesheet\" href=\"/css/oc-icons.css\">", "<link rel=\"stylesheet\" href=\"/css/oc-page-parts.css\">", "<script src=\"/js/oc-webicons.js\" defer></script>", "<script src=\"/js/oc-icons-search.js\" defer></script>"]}-->
 <section class="oc-hero" id="overview">
         <h1 class="oc-hero-title" id="oci-category-title">Icon catalog</h1>
         <p class="oc-hero-text" id="oci-hero-text">Loading icons…</p>
-        <p class="desc"><a href="../catalog.html">← Back to catalog</a> · <a href="../../webicons.html">Icons overview</a> · <a href="../settings.html">Settings</a>. Click an icon for its code.</p>
+        <p class="desc"><a href="../catalog.html">← Back to catalog</a> · <a href="../../webicons.html">Icons overview</a> · <a href="../settings.html">Settings</a>. Click an icon; its size, color and code stand next to it.</p>
       </section>
 
-      <section class="ocd-section" id="icons">
+      <div class="ocp ocp-page">
+<div class="ib ib--page">
+<section class="ocd-section ib-list" id="icons">
         <div class="oci-search">
           <iconify-icon icon="mdi:magnify" aria-hidden="true"></iconify-icon>
           <input type="search" id="icons-search" class="oc-input" placeholder="Filter this category by name…" aria-label="Filter this category by name" autocomplete="off">
@@ -14,6 +16,9 @@
         <div id="oci-families"></div>
         <p id="oci-status" class="desc" hidden></p>
       </section>
+<!--oc-include icon-bench-->
+</div>
+</div>
 <script>
     // Set dynamic category for sidebar highlighting before nav module runs
     (function() {
@@ -27,6 +32,44 @@
       /* ── Helpers ────────────────────────────────────────── */
       function slug(str) {
         return str.toLowerCase().replace(/\s*\/\s*/g, "-").replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+      }
+
+      /* ── Tiles ──────────────────────────────────────────
+         A set can hold 15,000 icons: every grid starts with one batch and grows while the page scrolls.
+         The filter looks through all names, not only through the tiles that are there. */
+      var BATCH = 600;
+      var grids = [];
+      var scroller = document.querySelector("main");
+      var more = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) e.target.ociGrow(); });
+      }, { root: /auto|scroll/.test(getComputedStyle(scroller).overflowY) ? scroller : null, rootMargin: "0px 0px 1200px" });
+
+      function tile(prefix, name) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "ib-tile";
+        b.dataset.icon = prefix + ":" + name;
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = '<iconify-icon icon="' + prefix + ":" + name + '" class="size-2.5" height="unset" aria-hidden="true"></iconify-icon><span>' + name + "</span>";
+        return b;
+      }
+
+      function fill(grid, prefix, names) {
+        var end = document.createElement("div"), hits = names, shown = 0;
+        grid.after(end);
+        end.ociGrow = function () {
+          hits.slice(shown, shown + BATCH).forEach(function (name) { grid.appendChild(tile(prefix, name)); });
+          shown = Math.min(shown + BATCH, hits.length);
+          more.unobserve(end);
+          if (shown < hits.length) more.observe(end); // observing again reports at once when it is still in view
+        };
+        grids.push(function (q) {
+          hits = q ? names.filter(function (name) { return name.toLowerCase().indexOf(q) !== -1; }) : names;
+          shown = 0;
+          grid.replaceChildren();
+          end.ociGrow();
+        });
+        end.ociGrow();
       }
 
       /* All icon families to fetch */
@@ -156,24 +199,16 @@
 
             /* Icon grid */
             var gridDiv = document.createElement("div");
-            gridDiv.className = "oci-grid";
-            iconNames.forEach(function (name) {
-              var div = document.createElement("div");
-              div.className = "oci-item";
-              div.setAttribute("data-name", name);
-              div.setAttribute("data-family", family.id);
-              div.innerHTML = '<iconify-icon icon="' + prefix + ":" + name + '" class="size-2.2" height="unset" aria-hidden="true"></iconify-icon><span class="oci-name">' + name + "</span>";
-              gridDiv.appendChild(div);
-            });
+            gridDiv.className = "ib-grid";
             sectionDiv.appendChild(gridDiv);
+            fill(gridDiv, prefix, iconNames);
 
             /* MDI Light sub-section */
             if (family.hasLight && lightNamesSet.size > 0) {
               var lightIcons = iconNames.filter(function (n) { return lightNamesSet.has(n); });
               if (lightIcons.length > 0) {
                 var lightTitle = document.createElement("h4");
-                lightTitle.className = "oci-family-title";
-                lightTitle.style.marginTop = "1.25rem";
+                lightTitle.className = "oci-family-title mt-1.2";
                 lightTitle.innerHTML = 'MDI Light <span class="oci-badge">(' + lightIcons.length + " icons)</span>";
                 sectionDiv.appendChild(lightTitle);
 
@@ -183,16 +218,9 @@
                 sectionDiv.appendChild(lightSyntax);
 
                 var lightGrid = document.createElement("div");
-                lightGrid.className = "oci-grid";
-                lightIcons.forEach(function (name) {
-                  var div = document.createElement("div");
-                  div.className = "oci-item oci-item--light";
-                  div.setAttribute("data-name", name);
-                  div.setAttribute("data-family", "mdi-light");
-                  div.innerHTML = '<iconify-icon icon="mdi-light:' + name + '" class="size-2.2" height="unset" aria-hidden="true"></iconify-icon><span class="oci-name">mdi-light:' + name + "</span>";
-                  lightGrid.appendChild(div);
-                });
+                lightGrid.className = "ib-grid";
                 sectionDiv.appendChild(lightGrid);
+                fill(lightGrid, "mdi-light", lightIcons);
                 totalIcons += lightIcons.length;
               }
             }
@@ -212,6 +240,7 @@
           titleEl.textContent = catNameFound + " (" + totalIcons + " icons)";
           heroText.innerHTML = sectionsRendered + " icon " + (sectionsRendered === 1 ? "family" : "families")
             + " with icons in this category.";
+          document.dispatchEvent(new Event("oci-tiles"));
 
         })
         .catch(function (err) {
@@ -226,11 +255,12 @@
       var search = document.getElementById("icons-search");
       if (search) {
         search.addEventListener("input", function () {
-          var q = (this.value || "").trim().toLowerCase();
-          document.querySelectorAll(".oci-item").forEach(function (el) {
-            var name = (el.getAttribute("data-name") || "").toLowerCase();
-            el.style.display = q === "" || name.indexOf(q) !== -1 ? "" : "none";
-          });
+          var q = this.value.trim().toLowerCase().replace(/\s+/g, "-");
+          document.querySelector(".ib--page").append(document.querySelector(".ib-bench")); // out of the grids that are emptied
+          grids.forEach(function (draw) { draw(q); });
+          statusEl.hidden = !q || Boolean(familiesContainer.querySelector(".ib-tile"));
+          statusEl.textContent = statusEl.hidden ? "" : "No icon in this category has this name.";
+          document.dispatchEvent(new Event("oci-tiles"));
         });
       }
     })();
