@@ -113,6 +113,8 @@ RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 # The CSS docs live on the OmniaCSS site.
 RewriteRule ^(docs|pages)/(.*)$ ${omniacssUrl}/$1/$2 [L,R=301]
+# The icon settings are part of the webicons overview
+RewriteRule ^ui/icons/settings(\\.html)?$ /ui/webicons [L,R=301]
 # Clean URLs (scripts/clean-urls.mjs): an old .html address redirects to the address without it
 # (/docs/index.html -> /docs/), and the address without .html serves the file. google*.html keeps its name.
 RewriteCond %{THE_REQUEST} \\s/+((?:[^\\s?]*/)?)index\\.html[\\s?] [NC]

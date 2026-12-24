@@ -40,6 +40,12 @@ if (!str_ends_with($normalizedPath, ".html") && is_file($page)) {
     exit;
 }
 
+// The icon settings are part of the webicons overview (same rule in scripts/deploy.mjs).
+if (preg_match("#^/ui/icons/settings(\\.html)?$#", $normalizedPath)) {
+    header("Location: /ui/webicons.html", true, 301);
+    exit;
+}
+
 if (str_starts_with($normalizedPath, "/docs/") || str_starts_with($normalizedPath, "/pages/")) {
     header("Location: https://omniacss.test" . $normalizedPath, true, 301);
     exit;

@@ -18,7 +18,7 @@
       <section class="oc-docs-section" id="installation">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Installation</h2>
-          
+          <span class="oc-section-header__badge-version oc-badge-version">iconify-icon 3.0.4</span>
         <p class="oc-section-header__desc">Load the <code>iconify-icon</code> web component once (CDN or npm). Each <code>&lt;iconify-icon&gt;</code> fetches its icon and draws it as&nbsp;SVG.</p>
         </div>
         <div class="oc-section-content">
@@ -27,6 +27,7 @@
           <li><strong>npm</strong>: <code>npm install iconify-icon</code>, then <code>import "iconify-icon";</code>.</li>
         </ul>
         <oc-code>&lt;script src="https://cdn.jsdelivr.net/npm/iconify-icon@3/dist/iconify-icon.min.js"&gt;&lt;/script&gt;</oc-code>
+        <p class="oc-section-content__desc"><code>iconify-icon</code> replaces the older <code>@iconify/iconify</code> script (<code>&lt;span class="iconify" data-icon="…"&gt;</code>), which is no longer maintained; that markup keeps working while you switch. Latest versions: <a href="https://iconify.design/" target="_blank" rel="noopener">iconify.design</a> or <a href="https://cdn.jsdelivr.net/npm/iconify-icon/" target="_blank" rel="noopener">jsDelivr iconify-icon</a>.</p>
         </div>
       </section>
 
@@ -34,23 +35,138 @@
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Usage</h2>
           
-        <p class="oc-section-header__desc">Use <code>&lt;iconify-icon icon="mdi:&lt;name&gt;"&gt;</code> (MDI), <code>icon="mdi-light:&lt;name&gt;"</code> (MDI Light), or other sets like <code>svg-spinners:</code>, <code>flag:</code>, <code>material-symbols:</code>, and <code>vscode-icons:</code>. In the catalog, <strong>regular tiles</strong> = MDI, <strong>violet background</strong> = MDI Light. Size with <code>size-N</code> (N 1–24) and <code>height="unset"</code>. Full list: <a href="icons/catalog.html">Icon catalog</a>.</p>
+        <p class="oc-section-header__desc">Use <code>&lt;iconify-icon icon="mdi:&lt;name&gt;"&gt;</code> (MDI), <code>icon="mdi-light:&lt;name&gt;"</code> (MDI Light), or other sets like <code>svg-spinners:</code>, <code>flag:</code>, <code>material-symbols:</code>, and <code>vscode-icons:</code>. In the catalog, <strong>regular tiles</strong> = MDI, <strong>violet background</strong> = MDI Light. Size with <code>size-N</code> (N in rem) and <code>height="unset"</code>. Full list: <a href="icons/catalog.html">Icon catalog</a>. Names use dashes, for example <code>mdi:arrow-left</code>. Without a size class the icon is 1em high and follows the font size.</p>
         </div>
         <div class="oc-section-content">
-          <h3 class="oc-section-content__title mt-2">Example</h3>
-        <p class="desc">One icon to show the pattern. Browse more in the <a href="icons/catalog.html">catalog</a>.</p>
-        <oc-demo title="Example">
-          
-          <iconify-icon icon="mdi:home" class="size-2" height="unset" aria-hidden="true"></iconify-icon>
-          <code>icon="mdi:home"</code> + <code>class="size-2" height="unset"</code>
-        <oc-code lang="html">&lt;iconify-icon icon="mdi:home" class="size-2" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
-&lt;code&gt;icon="mdi:home"&lt;/code&gt;
-+
-&lt;code&gt;class="size-2" height="unset"&lt;/code&gt;</oc-code></oc-demo>
+          <oc-demo title="Usage">
+            <span class="flex align-items-center gap-4">
+              <iconify-icon icon="mdi:home" class="size-1.5" height="unset" aria-hidden="true"></iconify-icon>
+              <iconify-icon icon="mdi:magnify" class="size-1.5" height="unset" aria-hidden="true"></iconify-icon>
+              <iconify-icon icon="mdi:arrow-left" class="size-1.5" height="unset" aria-hidden="true"></iconify-icon>
+            </span>
+            <oc-code lang="html">&lt;span class="flex align-items-center gap-4"&gt;
+  &lt;iconify-icon icon="mdi:home" class="size-1.5" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;iconify-icon icon="mdi:magnify" class="size-1.5" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;iconify-icon icon="mdi:arrow-left" class="size-1.5" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+&lt;/span&gt;</oc-code>
+          </oc-demo>
+          <p class="oc-section-content__desc">All icon names: <a href="icons/catalog.html">icon catalog</a>, <a href="https://pictogrammers.com/library/mdi/" target="_blank" rel="noopener">pictogrammers.com/library/mdi</a> and the <a href="https://icon-sets.iconify.design/mdi/" target="_blank" rel="noopener">Iconify MDI set</a>.</p>
         <div class="oc-alert oc-alert--info mt-6" role="note">
           <h3 class="oc-alert-title">Plain HTML and the framework components</h3>
           <p class="oc-alert-description">In plain HTML previews and tabs, icons use the <code>&lt;iconify-icon&gt;</code> web component. React, Vue, Blade and Livewire use the <a href="components/webicon.html">Webicon component</a> (bundled, no CDN).</p>
         </div>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="size-color">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Size and color</h2>
+          <p class="oc-section-header__desc">Size: the OmniaCSS utility <code>size-N</code> (N in rem: <code>size-1.5</code> is 1.5rem) sets width and height. Add <code>height="unset"</code> so the SVG fills that box instead of its default 1em. Color: the SVG uses <code>currentColor</code>, so it follows the text color, or a color utility such as <code>text-blue-60</code>.</p>
+        </div>
+        <div class="oc-section-content">
+          <h3 class="oc-section-content__title">Sizes</h3>
+          <oc-demo title="Sizes">
+            <span class="oci-scale">
+              <span><iconify-icon icon="mdi:home" class="size-1" height="unset" aria-hidden="true"></iconify-icon><code>size-1</code></span>
+              <span><iconify-icon icon="mdi:home" class="size-1.2" height="unset" aria-hidden="true"></iconify-icon><code>size-1.2</code></span>
+              <span><iconify-icon icon="mdi:home" class="size-1.5" height="unset" aria-hidden="true"></iconify-icon><code>size-1.5</code></span>
+              <span><iconify-icon icon="mdi:home" class="size-2" height="unset" aria-hidden="true"></iconify-icon><code>size-2</code></span>
+              <span><iconify-icon icon="mdi:home" class="size-3" height="unset" aria-hidden="true"></iconify-icon><code>size-3</code></span>
+            </span>
+            <oc-code lang="html">&lt;span&gt;
+  &lt;iconify-icon icon="mdi:home" class="size-1" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;size-1&lt;/code&gt;
+&lt;/span&gt;
+&lt;span&gt;
+  &lt;iconify-icon icon="mdi:home" class="size-1.2" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;size-1.2&lt;/code&gt;
+&lt;/span&gt;
+&lt;span&gt;
+  &lt;iconify-icon icon="mdi:home" class="size-1.5" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;size-1.5&lt;/code&gt;
+&lt;/span&gt;
+&lt;span&gt;
+  &lt;iconify-icon icon="mdi:home" class="size-2" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;size-2&lt;/code&gt;
+&lt;/span&gt;
+&lt;span&gt;
+  &lt;iconify-icon icon="mdi:home" class="size-3" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;size-3&lt;/code&gt;
+&lt;/span&gt;</oc-code>
+          </oc-demo>
+
+          <h3 class="oc-section-content__title">Colors</h3>
+          <p class="oc-section-content__desc">Any OmniaCSS text color utility works: <code>text-blue-60</code>, <code>text-green-60</code> and so on, from the Omnia palette.</p>
+          <oc-demo title="Colors">
+            <span class="oci-scale">
+              <span><iconify-icon icon="mdi:heart" class="size-2" height="unset" aria-hidden="true"></iconify-icon><code>inherit</code></span>
+              <span><iconify-icon icon="mdi:heart" class="size-2 text-blue-60" height="unset" aria-hidden="true"></iconify-icon><code>blue-60</code></span>
+              <span><iconify-icon icon="mdi:heart" class="size-2 text-green-60" height="unset" aria-hidden="true"></iconify-icon><code>green-60</code></span>
+              <span><iconify-icon icon="mdi:heart" class="size-2 text-orange-60" height="unset" aria-hidden="true"></iconify-icon><code>orange-60</code></span>
+              <span><iconify-icon icon="mdi:heart" class="size-2 text-red-60" height="unset" aria-hidden="true"></iconify-icon><code>red-60</code></span>
+              <span><iconify-icon icon="mdi:heart" class="size-2 text-violet-60" height="unset" aria-hidden="true"></iconify-icon><code>violet-60</code></span>
+            </span>
+            <oc-code lang="html">&lt;span&gt;
+  &lt;iconify-icon icon="mdi:heart" class="size-2" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;inherit&lt;/code&gt;
+&lt;/span&gt;
+&lt;span&gt;
+  &lt;iconify-icon icon="mdi:heart" class="size-2 text-blue-60" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;blue-60&lt;/code&gt;
+&lt;/span&gt;
+&lt;span&gt;
+  &lt;iconify-icon icon="mdi:heart" class="size-2 text-green-60" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;green-60&lt;/code&gt;
+&lt;/span&gt;
+&lt;span&gt;
+  &lt;iconify-icon icon="mdi:heart" class="size-2 text-orange-60" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;orange-60&lt;/code&gt;
+&lt;/span&gt;
+&lt;span&gt;
+  &lt;iconify-icon icon="mdi:heart" class="size-2 text-red-60" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;red-60&lt;/code&gt;
+&lt;/span&gt;
+&lt;span&gt;
+  &lt;iconify-icon icon="mdi:heart" class="size-2 text-violet-60" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;violet-60&lt;/code&gt;
+&lt;/span&gt;</oc-code>
+          </oc-demo>
+
+          <h3 class="oc-section-content__title" id="all-sizes">All sizes</h3>
+          <div class="oc-expandable-table">
+            <table class="oc-table-ref">
+              <thead><tr><th class="w-perc-1/3">Class</th><th>Width and height</th></tr></thead>
+              <tbody>
+                <tr><td><code>.size-0.2</code></td><td>0.25rem (4px)</td></tr>
+                <tr><td><code>.size-0.5</code></td><td>0.5rem (8px)</td></tr>
+                <tr><td><code>.size-0.7</code></td><td>0.75rem (12px)</td></tr>
+                <tr><td><code>.size-1</code></td><td>1rem (16px)</td></tr>
+                <tr><td><code>.size-1.2</code></td><td>1.25rem (20px)</td></tr>
+                <tr><td><code>.size-1.5</code></td><td>1.5rem (24px)</td></tr>
+                <tr><td><code>.size-1.7</code></td><td>1.75rem (28px)</td></tr>
+                <tr><td><code>.size-2</code></td><td>2rem (32px)</td></tr>
+                <tr><td><code>.size-2.2</code></td><td>2.25rem (36px)</td></tr>
+                <tr class="oc-expandable-table__row-dimmed"><td><code>.size-2.5</code></td><td>2.5rem (40px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-2.7</code></td><td>2.75rem (44px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-3</code></td><td>3rem (48px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-3.2</code></td><td>3.25rem (52px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-3.5</code></td><td>3.5rem (56px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-3.7</code></td><td>3.75rem (60px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-4</code></td><td>4rem (64px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-4.2</code></td><td>4.25rem (68px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-4.5</code></td><td>4.5rem (72px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-4.7</code></td><td>4.75rem (76px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-5</code></td><td>5rem (80px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-5.2</code></td><td>5.25rem (84px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-5.5</code></td><td>5.5rem (88px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-5.7</code></td><td>5.75rem (92px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.size-6</code></td><td>6rem (96px)</td></tr>
+              </tbody>
+            </table>
+            <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
+              <button type="button" class="oc-btn oc-btn--secondary oc-expandable-table__trigger" aria-expanded="false">Show more</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -75,11 +191,89 @@
         </div>
       </section>
 
+      <section class="oc-docs-section" id="mdi-light">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">MDI Light</h2>
+          <span class="oc-section-header__badge-version oc-badge-version">MDI Light 0.2.63</span>
+          <p class="oc-section-header__desc">The <strong>Light</strong> variant has thinner strokes. Use the prefix <code>mdi-light:</code>. The set has fewer icons than MDI; see <a href="https://icon-sets.iconify.design/mdi-light/" target="_blank" rel="noopener">MDI Light on Iconify</a>.</p>
+        </div>
+        <div class="oc-section-content">
+          <oc-demo title="MDI and MDI Light">
+            <span class="oci-scale">
+              <span><iconify-icon icon="mdi:account" class="size-2" height="unset" aria-hidden="true"></iconify-icon><code>mdi:account</code></span>
+              <span><iconify-icon icon="mdi-light:account" class="size-2" height="unset" aria-hidden="true"></iconify-icon><code>mdi-light:account</code></span>
+            </span>
+            <oc-code lang="html">&lt;span&gt;
+  &lt;iconify-icon icon="mdi:account" class="size-2" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;mdi:account&lt;/code&gt;
+&lt;/span&gt;
+&lt;span&gt;
+  &lt;iconify-icon icon="mdi-light:account" class="size-2" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;code&gt;mdi-light:account&lt;/code&gt;
+&lt;/span&gt;</oc-code>
+          </oc-demo>
+          <p class="oc-section-content__desc">More: <a href="icons/catalog/category.html?p=mdi-light&amp;c=all">all 284 MDI Light icons</a>.</p>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="accessibility">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Accessibility</h2>
+          <p class="oc-section-header__desc">Decorative icons get <code>aria-hidden="true"</code>. An icon that carries meaning on its own gets <code>role="img"</code> and an <code>aria-label</code>; an icon-only button gets the <code>aria-label</code> on the button.</p>
+        </div>
+        <div class="oc-section-content">
+          <oc-demo title="Accessibility">
+            <span class="flex align-items-center gap-6">
+              <span class="flex align-items-center gap-2"><iconify-icon icon="mdi:home" class="size-1.5" height="unset" aria-hidden="true"></iconify-icon>Home</span>
+              <iconify-icon icon="mdi:check-circle" class="size-1.5 text-green-60" height="unset" role="img" aria-label="Paid"></iconify-icon>
+              <button type="button" class="oc-btn oc-btn--icon" aria-label="Close"><iconify-icon icon="mdi:close" class="size-1.5" height="unset" aria-hidden="true"></iconify-icon></button>
+            </span>
+            <oc-code lang="html">&lt;!-- Decorative: the text says it all --&gt;
+&lt;span class="flex align-items-center gap-6"&gt;
+  &lt;span class="flex align-items-center gap-2"&gt;
+    &lt;iconify-icon icon="mdi:home" class="size-1.5" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+    Home
+  &lt;/span&gt;
+  &lt;iconify-icon icon="mdi:check-circle" class="size-1.5 text-green-60" height="unset" role="img" aria-label="Paid"&gt;&lt;/iconify-icon&gt;
+  &lt;button type="button" class="oc-btn oc-btn--icon" aria-label="Close"&gt;
+    &lt;iconify-icon icon="mdi:close" class="size-1.5" height="unset" aria-hidden="true"&gt;&lt;/iconify-icon&gt;
+  &lt;/button&gt;
+&lt;/span&gt;</oc-code>
+          </oc-demo>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="reference">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Reference</h2>
+          <p class="oc-section-header__desc">Prefixes, sizes and sources at a glance.</p>
+        </div>
+        <div class="oc-section-content">
+          <table class="oc-table-ref">
+            <thead><tr><th class="w-perc-1/3">Item</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Method</td><td><a href="https://pictogrammers.com/docs/guides/iconify/" target="_blank" rel="noopener">Iconify</a> (Pictogrammers guide)</td></tr>
+              <tr><td>Script</td><td><code>iconify-icon</code> web component (npm or jsDelivr)</td></tr>
+              <tr><td>MDI</td><td><code>icon="mdi:&lt;name&gt;"</code></td></tr>
+              <tr><td>MDI Light</td><td><code>icon="mdi-light:&lt;name&gt;"</code></td></tr>
+              <tr><td>SVG Spinners</td><td><code>icon="svg-spinners:&lt;name&gt;"</code></td></tr>
+              <tr><td>Flag Icons</td><td><code>icon="flag:&lt;code&gt;-4x3"</code></td></tr>
+              <tr><td>Material Symbols</td><td><code>icon="material-symbols:&lt;name&gt;"</code></td></tr>
+              <tr><td>VSCode Icons</td><td><code>icon="vscode-icons:&lt;name&gt;"</code></td></tr>
+              <tr><td>Size</td><td><code>size-N</code> (0.1 to 10rem, see <a href="#all-sizes">all sizes</a>), an OmniaCSS utility, with <code>height="unset"</code></td></tr>
+              <tr><td>Color</td><td><code>currentColor</code>: the text color or a utility such as <code>text-blue-60</code></td></tr>
+              <tr><td>Catalog</td><td><a href="icons/catalog.html">Icon catalog</a>, <a href="https://pictogrammers.com/library/mdi/" target="_blank" rel="noopener">pictogrammers.com/library/mdi</a></td></tr>
+              <tr><td>License (MDI)</td><td>Apache License 2.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="oc-docs-section" id="icon-pages">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Icon pages</h2>
           
-        <p class="oc-section-header__desc">Each page has a specific purpose. Demos and full reference live there.</p>
+        <p class="oc-section-header__desc">The other pages about icons.</p>
         </div>
         <div class="oc-section-content">
           <div class="oc-expandable-table">
@@ -87,7 +281,7 @@
             <thead><tr><th class="w-perc-1/3">Page</th><th>Description</th></tr></thead>
             <tbody>
               <tr><td><a href="icons/catalog.html">Icon catalog</a></td><td>Browse MDI and other sets by category; click an icon for size, color and copy-ready code.</td></tr>
-              <tr><td><a href="icons/settings.html">Settings</a></td><td>Loading Iconify, usage, size and color, accessibility and a reference.</td></tr>
+              <tr><td><a href="components/webicon.html">Webicon component</a></td><td>The same icons in React, Vue, Blade and Livewire, bundled with your app.</td></tr>
             </tbody>
           </table>
           <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
@@ -107,7 +301,6 @@
           <ul class="oc-docs-list">
           <li><a href="https://pictogrammers.com/library/mdi/" target="_blank" rel="noopener">Pictogrammers MDI library</a></li>
           <li><a href="https://icon-sets.iconify.design/mdi/" target="_blank" rel="noopener">Iconify MDI set</a></li>
-          <li><a href="icons/settings.html">Settings (reference)</a></li>
         </ul>
         </div>
       </section>

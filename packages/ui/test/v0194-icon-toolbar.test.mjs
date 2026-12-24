@@ -51,3 +51,11 @@ test("the overview links to all six icon sets", () => {
   const sets = [...html.matchAll(/class="ib-set" href="icons\/catalog\/category\.html\?p=([\w-]+)&amp;c=all"/g)].map((m) => m[1]);
   assert.deepEqual(sets, ["mdi", "mdi-light", "material-symbols", "svg-spinners", "flag", "vscode-icons"]);
 });
+
+test("the overview holds everything of the former settings page", () => {
+  const html = read("apps/site/src/content/ui/webicons.html");
+  for (const id of ["installation", "usage", "size-color", "all-sizes", "collections", "mdi-light", "accessibility", "reference", "icon-pages", "source"]) {
+    assert.equal(html.split(`id="${id}"`).length, 2, id);
+  }
+  assert.match(read("scripts/deploy.mjs"), /ui\/icons\/settings/);
+});
