@@ -1,6 +1,6 @@
 # Link arrow
 
-Source: https://omniaui.eu/ui/components/link-arrow (version 0.19.5)
+Source: https://omniaui.eu/ui/components/link-arrow (version 0.19.6)
 
 A text link with an arrow that slides on hover and keyboard focus. For "Read more", "All projects" or back links. The arrow is a CSS pseudo-element, so the link text stays clean. [All components](../components.md).
 

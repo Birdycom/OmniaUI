@@ -1,6 +1,6 @@
 # Site footer
 
-Source: https://omniaui.eu/ui/blocks/site-footer (version 0.19.5)
+Source: https://omniaui.eu/ui/blocks/site-footer (version 0.19.6)
 
 Brand column with a short text, three link columns and a bottom bar. Collapses to two columns on tablets. Install with `npx omniaui add site-footer --kind block`. [All blocks](./blocks.md).
 

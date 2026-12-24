@@ -1,6 +1,6 @@
 # Card
 
-Source: https://omniaui.eu/ui/components/card (version 0.19.5)
+Source: https://omniaui.eu/ui/components/card (version 0.19.6)
 
 A surface that groups related content: a header with title and description, the content and a footer with actions. Every part is optional. Use `.oc-card--sm` for compact cards in lists and dashboards.
 

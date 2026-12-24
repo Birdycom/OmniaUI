@@ -1,6 +1,6 @@
 # Accordion accent
 
-Source: https://omniaui.eu/ui/components/accordion-accent (version 0.19.5)
+Source: https://omniaui.eu/ui/components/accordion-accent (version 0.19.6)
 
 A variant of the [accordion](./accordion.md): every item becomes its own card with a colored edge at the start. Add `.oc-accordion--accent` to the accordion. Items stay native `<details>`, so it still needs no JavaScript. [All components](../components.md).
 

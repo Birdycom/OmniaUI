@@ -1,6 +1,6 @@
 # Toggle and toggle group
 
-Source: https://omniaui.eu/ui/components/toggle (version 0.19.5)
+Source: https://omniaui.eu/ui/components/toggle (version 0.19.6)
 
 A two-state button, or a connected group of them (text formatting, view mode, filters). The zero-JavaScript form wraps a checkbox or radio in a label; a `<button aria-pressed>` works with your own click handler. [All components](../components.md).
 

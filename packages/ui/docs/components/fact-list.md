@@ -1,6 +1,6 @@
 # Fact list
 
-Source: https://omniaui.eu/ui/components/fact-list (version 0.19.5)
+Source: https://omniaui.eu/ui/components/fact-list (version 0.19.6)
 
 Key / value facts for a product or project page: platform, stack, license, status. It is the marketing variant of the [definition list](./definition-list.md): a semantic `<dl>`, label left and value right. [All components](../components.md).
 

@@ -1,6 +1,6 @@
 # Page header
 
-Source: https://omniaui.eu/ui/components/page-header (version 0.19.5)
+Source: https://omniaui.eu/ui/components/page-header (version 0.19.6)
 
 The top of an app page: an optional back link, the title, a subtitle, a meta row and the page actions. It is a lighter version of the [module header block](https://omniaui.eu/ui/blocks/module-header), as a component. The header is a size container, so it adapts to its own width, not the window. [All components](../components.md).
 

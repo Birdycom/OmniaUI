@@ -1,6 +1,6 @@
 # Back link
 
-Source: https://omniaui.eu/ui/components/back-link (version 0.19.5)
+Source: https://omniaui.eu/ui/components/back-link (version 0.19.6)
 
 A link that says where it goes. The arrow comes from CSS; the label is yours. [All components](../components.md).
 

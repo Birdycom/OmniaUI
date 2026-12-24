@@ -1,6 +1,6 @@
 # Filter counts
 
-Source: https://omniaui.eu/ui/components/filter-counts (version 0.19.5)
+Source: https://omniaui.eu/ui/components/filter-counts (version 0.19.6)
 
 Choose a view of a list (for example Active, Deleted or All) from tiles that also show how many items each view holds. The tiles are radio inputs inside labels; the checked tile gets its accent color. No JavaScript: submit the form or listen to `change`. [All components](../components.md).
 

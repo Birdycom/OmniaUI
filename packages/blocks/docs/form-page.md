@@ -1,6 +1,6 @@
 # Form page
 
-Source: https://omniaui.eu/ui/blocks/form-page (version 0.19.5)
+Source: https://omniaui.eu/ui/blocks/form-page (version 0.19.6)
 
 Create/edit pages: independent collapsible sections (card-style details) with a two-column field grid, and a sticky save bar that stays in view. [All blocks](./blocks.md).
 

@@ -1,6 +1,6 @@
 # Login [Free + Pro](https://omniaui.eu/ui/pro)
 
-Source: https://omniaui.eu/ui/blocks/login (version 0.19.5)
+Source: https://omniaui.eu/ui/blocks/login (version 0.19.6)
 
 Five sign-in layouts built from the card, field, input, reveal and button components: simple card, split with image, muted page with social buttons, reversed split and a minimal magic-link form. [All blocks](./blocks.md).
 

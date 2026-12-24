@@ -1,6 +1,6 @@
 # Radial
 
-Source: https://omniaui.eu/ui/components/radial (version 0.19.5)
+Source: https://omniaui.eu/ui/components/radial (version 0.19.6)
 
 Several readings in one glance: a ring per value, one inside the other, with a number in the middle and a legend. The arcs animate when a value changes. [All components](../components.md).
 

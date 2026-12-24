@@ -1,6 +1,6 @@
 # Sidebars [Free + Pro](https://omniaui.eu/ui/pro)
 
-Source: https://omniaui.eu/ui/blocks/sidebars (version 0.19.5)
+Source: https://omniaui.eu/ui/blocks/sidebars (version 0.19.6)
 
 Sixteen sidebar layouts built on the `.oc-sidebar` component: grouped, collapsible groups, submenus, floating, collapsible submenus, user dropdown, collapse to icons (CSS only), inset, double sidebar, team switcher, file tree, calendar, in a dialog, right, left plus right and sticky header. Each preview sits in a fixed-height frame; the grey placeholder blocks mark where page content goes. [All blocks](./blocks.md).
 

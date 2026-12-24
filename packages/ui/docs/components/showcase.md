@@ -1,6 +1,6 @@
 # Showcase components
 
-Source: https://omniaui.eu/ui/components/showcase (version 0.19.5)
+Source: https://omniaui.eu/ui/components/showcase (version 0.19.6)
 
 Building blocks for modern landing and company sites: gradient text, icon tiles, product cards with accent glow, code window, browser frame, stat strip, spotlight, steps, marquee, timeline, fact and tag lists, an animated backdrop and reveal-on-scroll. Every color is an Omnia palette token; give any element its own accent with `.oc-accent--green`, `--orange`, `--violet`, `--cyan`, `--red`, `--yellow` or `--blue`.
 

@@ -1,6 +1,6 @@
 # Stats Block
 
-Source: https://omniaui.eu/ui/blocks/stats (version 0.19.5)
+Source: https://omniaui.eu/ui/blocks/stats (version 0.19.6)
 
 Responsive grid of key metric cards. [All blocks](./blocks.md).
 

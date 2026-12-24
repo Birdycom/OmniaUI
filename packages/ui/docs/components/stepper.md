@@ -1,6 +1,6 @@
 # Stepper
 
-Source: https://omniaui.eu/ui/components/stepper (version 0.19.5)
+Source: https://omniaui.eu/ui/components/stepper (version 0.19.6)
 
 An ordered list of steps with automatic numbering. Completed steps show a check and stay clickable; upcoming steps are disabled. The active step has `aria-current="step"`. [All components](../components.md).
 

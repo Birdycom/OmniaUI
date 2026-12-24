@@ -1,6 +1,6 @@
 # Form density
 
-Source: https://omniaui.eu/ui/components/form-density (version 0.19.5)
+Source: https://omniaui.eu/ui/components/form-density (version 0.19.6)
 
 Keep forms at the standard height; dense editors (the invoice template editor, rows you edit in place) use compact controls. Put `.oc-density-compact` on the form or any wrapper: inputs, selects, date fields, textareas and buttons inside become 2rem high. No class means the standard 2.5rem. [All components](../components.md).
 
