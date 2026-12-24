@@ -26,7 +26,7 @@ import { compatTable, hasCompat, mdnLink, supportSummary } from "./compat.mjs";
 import { REPO, CONTENT } from "./site.mjs";
 import { proLabel } from "./pro.mjs";
 import { apiSection, proApiSection } from "./api-section.mjs";
-import { componentHead } from "./page-parts.mjs";
+import { componentHead, blockHead, fillJumpList } from "./page-parts.mjs";
 import { isMarkdownPage } from "../../../../scripts/lib/page-md.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/&amp;|&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
@@ -659,6 +659,13 @@ export function transform(content, route = "", { head = "" } = {}) {
     snippet: fs.existsSync(path.join(REPO, `packages/ui/snippets/${route.split("/").pop()}`)),
   });
 
+  const blockName = route.match(/^ui\/blocks\/([a-z0-9-]+)\.html$/)?.[1];
+  if (blockName) {
+    const f = uiSourceFiles("blocks", blockName);
+    const free = f.snippets.includes(`packages/blocks/blocks/${blockName}.html`);
+    blockHead(body, route, { code: codeBlock, frameworks: free ? ["react", "vue", "blade"].filter((k) => f[k]) : [] });
+  }
+
   // 4. "Show more" tables without JavaScript
   for (const btn of [...body.querySelectorAll("button.oc-expandable-table__trigger")]) {
     replaceWithHtml(document, btn, `<label class="${btn.className}"><input type="checkbox" class="oc-expandable-table__toggle"><span class="oc-expandable-table__more">Show more</span><span class="oc-expandable-table__less">Show less</span></label>`);
@@ -690,5 +697,6 @@ export function transform(content, route = "", { head = "" } = {}) {
     code.innerHTML = escText(t).replace(/(?<=\S)([_/|=]|\.(?=[a-z]))(?=.)/gi, "$1<wbr>").replace(/(?<=[^\s>])\[/g, "<wbr>[");
   }
 
+  fillJumpList(body, toc);
   return { html: body.innerHTML, toc };
 }

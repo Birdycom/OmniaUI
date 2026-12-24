@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/form-page (version 0.19.6)
 
 Create/edit pages: independent collapsible sections (card-style details) with a two-column field grid, and a sticky save bar that stays in view. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 A form in folding sections (General information, Notes) with the actions in a bar at the bottom. Click a section title to fold it. Snippet: `packages/blocks/blocks/form-page.html`.
 
@@ -181,6 +181,19 @@ class FormPage extends Component
         <x-oc::button type="submit">Save</x-oc::button>
     </div>
 </x-oc::block.form-page>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add form-page
+# React, Vue and Blade
+npx omniaui add form-page -f react
+npx omniaui add form-page -f vue
+npx omniaui add form-page -f blade
 ```
 
 ## Reference

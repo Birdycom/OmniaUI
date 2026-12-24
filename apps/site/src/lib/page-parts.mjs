@@ -1,11 +1,24 @@
 // File: apps/site/src/lib/page-parts.mjs
 // Build time: the fixed top of every component page. Under the title come the badges, then the builder (left) with the
 // facts (right); a page without a builder shows its facts in a row. The title keeps its own full-width row.
-// Map: escape -> facts -> builder -> variant table -> componentHead
+// Block pages: badges under the title, a measure above each demo, Installation before the reference, the full width.
+// Map: escape -> badges -> facts -> builder -> variant table -> componentHead -> blockHead -> jump list
 import { BUILDERS } from "../data/builders.mjs";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const list = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0]);
+
+// The badges of the demo section move to the line under the page title.
+function moveBadges(body, h1) {
+  const header = body.querySelector("#demo > .oc-section-header");
+  const badges = header ? [...header.children].filter((c) => /badge/.test(c.className)) : [];
+  if (badges.length) {
+    h1.insertAdjacentHTML("afterend", `<div class="ocp-badges"></div>`);
+    h1.nextElementSibling.append(...badges);
+  }
+  const title = header?.querySelector(".oc-section-header__title");
+  if (title?.textContent.trim() === "Demo") title.textContent = body.querySelectorAll("#demo .oc-demo").length > 1 ? "Examples" : "Example";
+}
 
 // Pages whose reference does not open with their main class; "" = a page about many classes, no single one.
 const MAIN_CLASS = { "dropdown-menu": ".oc-dropdown-menu", chart: "", theming: "", "module-color": "", showcase: "", forms: "", "form-density": "", backgrounds: "", "hover-effects": "" };
@@ -56,18 +69,43 @@ export function componentHead(body, route, { js = [], inline = false, snippet = 
   const hero = slug && body.querySelector("section.oc-hero#overview");
   const h1 = hero && hero.querySelector("h1");
   if (!h1) return false;
-  const header = body.querySelector("#demo > .oc-section-header");
-  const badges = header ? [...header.children].filter((c) => /badge/.test(c.className)) : [];
-  if (badges.length) {
-    h1.insertAdjacentHTML("afterend", `<div class="ocp-badges"></div>`);
-    hero.querySelector(".ocp-badges").append(...badges);
-  }
-  const demoTitle = header?.querySelector(".oc-section-header__title");
-  if (demoTitle?.textContent.trim() === "Demo") demoTitle.textContent = "Examples";
+  moveBadges(body, h1);
   const cfg = BUILDERS[slug];
   const name = [...h1.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
   hero.classList.add("ocp");
   hero.insertAdjacentHTML("beforeend", `<div class="ocp-lead" data-md-skip>${cfg ? `<div class="ocp-tool">${builder(cfg, name)}${facts(body, slug, { js, inline, snippet }, false)}</div>` : facts(body, slug, { js, inline, snippet }, true)}</div>`);
   if (cfg?.table) hero.insertAdjacentHTML("afterend", variantTable(cfg));
   return true;
+}
+
+/** Builds the top of a block page in place. frameworks: the "omniaui add" flavours of a free block, [] = no Installation. */
+export function blockHead(body, route, { code, frameworks = [] } = {}) {
+  const slug = route.match(/^ui\/blocks\/([a-z0-9-]+)\.html$/)?.[1];
+  const hero = slug && body.querySelector("section.oc-hero#overview");
+  const h1 = hero && hero.querySelector("h1");
+  if (!h1) return false;
+  moveBadges(body, h1);
+  hero.classList.add("ocp");
+  hero.insertAdjacentHTML("beforeend", `<nav class="ocp-toc" aria-label="On this page" data-md-skip></nav>`);
+  for (const demo of body.querySelectorAll(".oc-demo")) {
+    // A block that opens from a button (a dialog) has no width of its own to show.
+    if (demo.querySelector(".oc-demo__preview")?.firstElementChild?.localName === "button") continue;
+    demo.insertAdjacentHTML("beforebegin", `<div class="ocp ocp-measured"></div>`);
+    const box = demo.previousElementSibling;
+    box.innerHTML = `<div class="ocp-measure" aria-hidden="true" data-md-skip hidden><span></span></div>`;
+    box.append(demo);
+  }
+  const reference = body.querySelector("#reference");
+  if (frameworks.length && reference && !body.querySelector("#installation")) {
+    const lines = ["# plain HTML", `npx omniaui add ${slug}`, ...frameworks.map((f) => `npx omniaui add ${slug} -f ${f}`)];
+    if (frameworks.length) lines.splice(2, 0, `# ${list(frameworks.map((f) => ({ react: "React", vue: "Vue", blade: "Blade" })[f]))}`);
+    reference.insertAdjacentHTML("beforebegin", `<section class="oc-docs-section" id="installation"><div class="oc-section-header"><h2 class="oc-section-header__title">Installation</h2><p class="oc-section-header__desc">The command writes the file into your project; the code is yours from then on.</p></div><div class="oc-section-content">${code(lines.join("\n"), "bash")}</div></section>`);
+  }
+  return true;
+}
+
+/** Block pages: the headings of the page under the title, because these pages have no right column. */
+export function fillJumpList(body, toc) {
+  const nav = body.querySelector(".ocp-toc");
+  if (nav) nav.innerHTML = `<b>On this page</b>${toc.map((t) => `<a href="#${esc(t.id)}">${esc(t.text)}</a>`).join("")}`;
 }

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/site-header (version 0.19.6)
 
 Sticky header that turns into frosted glass once you scroll (scroll-driven animation) with a gradient call-to-action, in several styles: centred with actions, a mega menu with photos, dark, floating and glass. On small screens the menu opens as a native popover - no JavaScript. Install with `npx omniaui add site-header --kind block`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 The base header: brand, menu and a call to action on one line. On a narrow screen the menu folds into a button that opens it.
 
@@ -1160,6 +1160,19 @@ class SiteHeaderGlassOverAPhoto extends Component
         </x-oc::block.site-header>
     </div>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add site-header
+# React, Vue and Blade
+npx omniaui add site-header -f react
+npx omniaui add site-header -f vue
+npx omniaui add site-header -f blade
 ```
 
 ## Reference

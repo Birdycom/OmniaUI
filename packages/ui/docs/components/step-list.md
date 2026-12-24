@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/step-list (version 0.19.6)
 
 A compact numbered list of steps for inside a card or a disclosure: how to remove a finding, the steps per service, what a scan does. One row per step, the number on the left, the text on the right. Inside a [severity card](./severity-card.md) the numbers take its color. For the large process section of a website, use the steps in [Showcase](./showcase.md) (`.oc-steps`). [All components](../components.md).
 
-## Examples
+## Example
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/step-list.html`.
 

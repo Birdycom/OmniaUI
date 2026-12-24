@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/password-reset (version 0.19.6)
 
 The two screens of a password recovery flow: request a reset link, then choose a new password. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Each preview shows the markup that builds it, also available as a snippet in `packages/blocks/blocks/`: `forgot-password`, `reset-password`.
 

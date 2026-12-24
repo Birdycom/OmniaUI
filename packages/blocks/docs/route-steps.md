@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/route-steps (version 0.19.6)
 
 The ordered list of the steps of a route, a tour or a course in an editor: stops, stations, lessons or tasks. The order numbers are a CSS counter, so they follow the order after every move by themselves. Steps that do not count (intro, photo task, finish) show an icon instead of a number. Install with `npx omniaui add route-steps`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Selecting and the menus work without script (buttons and popovers); filtering and moving use the optional script.
 
@@ -578,6 +578,19 @@ class RouteStepsProblemsAndLocked extends Component
     <x-oc::block.route-steps title="Steps of Route 1" :count="count($steps).' steps'" :locked="$live" locked-label="Order locked during the live round"
         :search="false" :actions="false" :selected="$current" title-id="oc-rsteps-live-title" class="max-inline-size-30" :steps="$this->rows()" />
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add route-steps
+# React, Vue and Blade
+npx omniaui add route-steps -f react
+npx omniaui add route-steps -f vue
+npx omniaui add route-steps -f blade
 ```
 
 ## Reference

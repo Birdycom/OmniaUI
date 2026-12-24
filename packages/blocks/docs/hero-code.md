@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/hero-code (version 0.19.6)
 
 Landing hero: eyebrow, display title with a gradient word, lead text, gradient and glass buttons, and a code window surrounded by floating icon tiles. Install with `npx omniaui add hero-code`. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 A hero with eyebrow, a title with one colored word, two buttons and a code window with small marks floating around it.
 
@@ -183,6 +183,19 @@ class HeroCodeHeroWithCodeWindow extends Component
         </x-slot:actions>
     </x-oc::block.hero-code>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add hero-code
+# React, Vue and Blade
+npx omniaui add hero-code -f react
+npx omniaui add hero-code -f vue
+npx omniaui add hero-code -f blade
 ```
 
 ## Reference

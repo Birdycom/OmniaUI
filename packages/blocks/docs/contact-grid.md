@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/contact-grid (version 0.19.6)
 
 Contact information as a grid of cards: e-mail, phone, office address and opening hours. The icon stands in front of the title, on the same line, in the accent color of the card (no tile). Install with `npx omniaui add contact-grid`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 The address card is an `<address>`. Links (mail, phone) are real `mailto:` and `tel:` links.
 
@@ -302,6 +302,19 @@ class ContactGridPlain extends Component
 <div>
     <x-oc::block.contact-grid plain :eyebrow="false" title="Reach the right team" :lead="false" title-id="oc-contact-plain-title" :cards="$this->cards()" />
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add contact-grid
+# React, Vue and Blade
+npx omniaui add contact-grid -f react
+npx omniaui add contact-grid -f vue
+npx omniaui add contact-grid -f blade
 ```
 
 ## Reference

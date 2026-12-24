@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/doc-viewer (version 0.19.6)
 
 A PDF, video or image shown inline in a card with a label, and a full-screen view on a native `<dialog>`. The expand button (or the whole preview) opens it with invoker commands, so no JavaScript is needed. Install with `npx omniaui add doc-viewer`. [All components](../components.md).
 
-## Examples
+## Example
 
 Click the expand button on the PDF card or the video preview. Esc, the close button or a click on the backdrop closes the view. The pictures here stand in for the real files; put an `<iframe>` (PDF), `<video>` or `<img>` in the frame.
 

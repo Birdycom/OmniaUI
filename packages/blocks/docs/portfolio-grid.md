@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/portfolio-grid (version 0.19.6)
 
 A "Our work" section: heading, short lead, a link to all projects and a responsive grid of [project cards](https://omniaui.eu/ui/components/project-card). Install with `npx omniaui add portfolio-grid`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Three project cards with a browser frame, type, name and a link. The cards share the row from 14rem each; `--two` makes them wider.
 
@@ -235,6 +235,19 @@ class PortfolioGridTwo extends Component
     <x-oc::block.portfolio-grid two :eyebrow="false" title="Case studies" :lead="false" link="All cases" link-href="/cases" link-tone="muted"
         title-id="oc-portfolio-two-title" :projects="$cases" />
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add portfolio-grid
+# React, Vue and Blade
+npx omniaui add portfolio-grid -f react
+npx omniaui add portfolio-grid -f vue
+npx omniaui add portfolio-grid -f blade
 ```
 
 ## Reference

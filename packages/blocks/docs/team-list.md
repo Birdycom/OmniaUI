@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/team-list (version 0.19.6)
 
 A bordered list of members. Each row is a user info component, a role badge and a dropdown for actions. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 Team members with avatar, e-mail and a role badge; the invited one has not accepted yet. Snippet: `packages/blocks/blocks/team-list.html`.
 
@@ -172,6 +172,19 @@ class TeamMembers extends Component
         @endforeach
     </x-oc::block.team-list>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add team-list
+# React, Vue and Blade
+npx omniaui add team-list -f react
+npx omniaui add team-list -f vue
+npx omniaui add team-list -f blade
 ```
 
 ## Reference

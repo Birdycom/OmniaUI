@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/menubar (version 0.19.6)
 
 A horizontal bar of menus (File, Edit, View). Each trigger is a button with `popovertarget`; each menu is the regular [dropdown menu](./dropdown.md), so sub-menus, check items and shortcuts work unchanged. [All components](../components.md).
 
-## Examples
+## Example
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/menubar.html`.
 

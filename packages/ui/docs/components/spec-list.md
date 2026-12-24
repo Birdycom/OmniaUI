@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/spec-list (version 0.19.6)
 
 The specifications of a product in groups (dimensions, electrical, package …): a label and a value per row, digits in columns. Two columns of groups when the list is wide enough, one with `--stack`. [All components](../components.md).
 
-## Examples
+## Example
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/spec-list.html`.
 

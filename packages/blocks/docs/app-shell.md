@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/app-shell (version 0.19.6)
 
 The frame of an application. Left: the sidebar component. Right: header bar, breadcrumb strip and a scrolling content area. A hidden checkbox plus `:has()` collapses the sidebar to icons (no JavaScript); below 48rem the sidebar is hidden and meant to move into a sheet. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 A complete app frame: a sidebar with groups, a badge and a folding Invoices menu, a top bar with breadcrumbs, and the page area. Click Invoices to fold its submenu. Snippet: `packages/blocks/blocks/app-shell.html`.
 
@@ -438,6 +438,19 @@ class AppShell extends Component
 </x-oc::block.app-shell>
 
 <script type="module" src="/js/oc-nav-overflow.js"></script>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add app-shell
+# React, Vue and Blade
+npx omniaui add app-shell -f react
+npx omniaui add app-shell -f vue
+npx omniaui add app-shell -f blade
 ```
 
 ## Reference

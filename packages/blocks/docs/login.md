@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/login (version 0.19.6)
 
 Five sign-in layouts built from the card, field, input, reveal and button components: simple card, split with image, muted page with social buttons, reversed split and a minimal magic-link form. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Each preview shows the markup that builds it, also available as a snippet in `packages/blocks/blocks/` (the variants marked Pro are part of [OmniaUI Pro](https://omniaui.eu/ui/pro)): `login-01`, `login-02`, `login-03`, `login-04`, `login-05`.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/profile-header (version 0.19.6)
 
 The top of a channel or profile page: a banner, an avatar that overlaps the banner edge, name, meta line, bio, actions and a tab bar of links. Install with `npx omniaui add profile-header`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 The banner uses a soft tint of the accent color; set `style="--oc-profile-banner: url(…)"` on the banner for an image. The active tab has `aria-current="page"`.
 
@@ -369,6 +369,19 @@ class ProfileHeaderCompactGreenAccent extends Component
         <div class="oc-block-profile-panel"><p class="oc-block-profile-bio oc-block-profile-bio--flush">Project 1 · kitchen · in progress.</p></div>
     </x-oc::block.profile-header>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add profile-header
+# React, Vue and Blade
+npx omniaui add profile-header -f react
+npx omniaui add profile-header -f vue
+npx omniaui add profile-header -f blade
 ```
 
 ## Reference

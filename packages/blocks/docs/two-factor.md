@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/two-factor (version 0.19.6)
 
 Steps for enabling two-factor authentication. Uses the OTP input, copy field and recovery codes components. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 Turning on two-factor sign-in in three steps: scan the code, type the six digits, keep the recovery codes. Snippet: `packages/blocks/blocks/two-factor.html`.
 
@@ -129,6 +129,19 @@ class TwoFactorSetup extends Component
         <x-slot:recovery><x-oc::recovery-codes :codes="$recoveryCodes" /></x-slot:recovery>
     </x-oc::block.two-factor>
 </form>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add two-factor
+# React, Vue and Blade
+npx omniaui add two-factor -f react
+npx omniaui add two-factor -f vue
+npx omniaui add two-factor -f blade
 ```
 
 ## Reference

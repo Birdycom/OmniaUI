@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/contact-form (version 0.19.6)
 
 A contact form in a [panel](https://omniaui.eu/ui/components/panel), next to a list of contact details (mail, phone, visit, helpdesk). The fields are a [filled form](https://omniaui.eu/ui/components/forms#filled-form) with a hint in a label, a honeypot against bots and a note next to the button. It works without JavaScript (POST + redirect); `contact-form.js` sends it without a reload and shows the field errors or the [result](https://omniaui.eu/ui/components/result) in place. Install with `npx omniaui add contact-form`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Try it: send it empty to see the field errors, fill it in to see the result. On this page a small stand-in answers for the server.
 
@@ -444,6 +444,19 @@ public function send(Request $request)
 ```
 
 Laravel answers a failed `validate()` on a JSON request with 422 and `{ errors: { field: ["…"] } }`; the script takes the first message of a list.
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add contact-form
+# React, Vue and Blade
+npx omniaui add contact-form -f react
+npx omniaui add contact-form -f vue
+npx omniaui add contact-form -f blade
+```
 
 ## Reference
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/process (version 0.19.6)
 
 Numbered steps (the numbers come from a CSS counter) and an endless, pausable marquee of technologies. Install with `npx omniaui add process`. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 Four steps with a number and a short text in one row, then a strip of tools that scrolls by on its own (a marquee).
 
@@ -138,6 +138,19 @@ class ProcessAndMarquee extends Component
         <x-oc::marquee class="mt-4" label="Technologies" :items="$technologies" />
     </div>
 </x-oc::block.process>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add process
+# React, Vue and Blade
+npx omniaui add process -f react
+npx omniaui add process -f vue
+npx omniaui add process -f blade
 ```
 
 ## Reference

@@ -40,8 +40,9 @@ const structured = noindex ? [] : jsonLd({ route, title, description: shareDescr
 // utility classes appear after the next "npm run site:build".
 const utilities = "/css/omnia-site.css";
 const stylesheets = [utilities, "/css/oc-components.css", "/css/oc-code-syntax.css", "/css/oc-blocks.css", "/css/oc-blocks-pro.css", "/css/oc-layout-module.css", "/css/omnia_site.css", "/css/oc-docs-shell.css", "/fonts/docs/docs-fonts.css", "/css/oc-docs-v2.css"];
-// The fixed top of the component pages (lib/page-parts.mjs); the builder script only where the page has a builder.
-if (route.startsWith("ui/components/")) stylesheets.push("/css/oc-page-parts.css");
+// The fixed top of the component and block pages (lib/page-parts.mjs); the scripts only where the page needs them.
+const isBlock = route.startsWith("ui/blocks/");
+if (isBlock || route.startsWith("ui/components/")) stylesheets.push("/css/oc-page-parts.css");
 const hasBuilder = html.includes("data-oc-builder");
 
 // Keep the left menu where it was after navigating (and make sure the active item is visible).
@@ -104,6 +105,7 @@ const github = "M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9
   </script>
   <script is:inline src="/js/oc-docs-v2.js" defer></script>
   {hasBuilder && <script is:inline src="/js/oc-builder.js" defer></script>}
+  {isBlock && <script is:inline src="/js/oc-block-measure.js" defer></script>}
   <Fragment set:html={(meta.head || []).join("\n")} />
 </head>
 <body class={meta.bodyClass || undefined}>
@@ -146,11 +148,11 @@ const github = "M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9
   </dialog>
 
   {isSidebar ? (
-    <div class="ocd-shell">
+    <div class:list={["ocd-shell", { "ocd-shell--no-right": isBlock }]}>
       <aside class="ocd-sidebar-left" set:html={leftSidebar(section, route)} />
       <script is:inline set:html={keepNav} />
       <main class="ocd-content" set:html={html} />
-      <aside class="ocd-sidebar-right" set:html={tocSidebar(toc)} />
+      {!isBlock && <aside class="ocd-sidebar-right" set:html={tocSidebar(toc)} />}
       {toc.length > 0 && <script is:inline set:html={spy} />}
     </div>
   ) : (

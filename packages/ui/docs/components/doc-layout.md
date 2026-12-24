@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/doc-layout (version 0.19.6)
 
 For a privacy policy, terms of use or a manual: a [table of contents](./toc.md) in a side column next to the text. From 64rem the column is sticky and stops under the sticky site header; on a phone it stacks above the text and scrolls away with it. A link in the table of contents jumps to its heading without hiding it under the header. [All components](../components.md).
 
-## Examples
+## Example
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/doc-layout.html`.
 

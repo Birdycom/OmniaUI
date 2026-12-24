@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/auth (version 0.19.6)
 
 Login/registration form block: centered card with fields and optional social login. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 Centered auth card with email, password, primary action and social login. Live block with the HTML that builds it (HTML tab). Colors come from the theme tokens, so it follows light and dark mode.
 
@@ -178,6 +178,19 @@ class AuthAuthentication extends Component
         Don't have an account? <a href="/register">Sign up</a>
     </x-slot:footer>
 </x-oc::block.auth>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add auth
+# React, Vue and Blade
+npx omniaui add auth -f react
+npx omniaui add auth -f vue
+npx omniaui add auth -f blade
 ```
 
 ## Reference

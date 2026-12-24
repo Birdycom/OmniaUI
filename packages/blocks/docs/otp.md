@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/otp (version 0.19.6)
 
 Verification screens around the `.oc-otp` component: simple card, split layout and a four-digit PIN with a back link. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Each preview shows the markup that builds it, also available as a snippet in `packages/blocks/blocks/` (the variants marked Pro are part of [OmniaUI Pro](https://omniaui.eu/ui/pro)): `otp-01`, `otp-02`, `otp-03`.
 

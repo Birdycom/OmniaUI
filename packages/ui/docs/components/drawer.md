@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/drawer (version 0.19.6)
 
 A bottom sheet on `<dialog>` with a drag-handle look, for mobile-style actions and forms. Opens with an invoker command, no JavaScript. On wide screens use `--center` for a centered panel. For side panels use the [sheet](./sheet.md). [All components](../components.md).
 
-## Examples
+## Example
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/drawer.html`.
 

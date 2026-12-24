@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/wizard-dialog (version 0.19.6)
 
 A `dialog.oc-modal` with the stepper as navigation rail. Show one `.oc-block-wizard-step` at a time (the wrapper sets `hidden` on the others). [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 Click Open setup wizard: a dialog with numbered steps opens; Escape or the close button closes it. Snippet: `packages/blocks/blocks/wizard-dialog.html`.
 
@@ -219,6 +219,19 @@ class SetupWizard extends Component
         </x-slot:footer>
     </x-oc::block.wizard-dialog>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add wizard-dialog
+# React, Vue and Blade
+npx omniaui add wizard-dialog -f react
+npx omniaui add wizard-dialog -f vue
+npx omniaui add wizard-dialog -f blade
 ```
 
 ## Reference

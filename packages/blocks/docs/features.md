@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/features (version 0.19.6)
 
 Grid of feature cards: title and description on the left, the icon large and faint in the bottom-right corner of the card. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 Four feature cards. The icon sits large and faint in the corner, partly clipped by the card; on hover the border and the icon take a little more accent color. Cards in one grid keep the same height. Live block with the HTML that builds it (HTML tab). Colors come from the theme tokens, so it follows light and dark mode.
 
@@ -132,6 +132,19 @@ class ServicesBlock extends Component
         @endforeach
     </x-oc::block.features>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add features
+# React, Vue and Blade
+npx omniaui add features -f react
+npx omniaui add features -f vue
+npx omniaui add features -f blade
 ```
 
 ## Reference

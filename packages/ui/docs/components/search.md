@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/search (version 0.19.6)
 
 **Search field**: an icon, a native `input type="search"` and an optional keyboard hint, in one bordered box that gets the focus ring as a whole. Pair it with the [Command](./command.md) palette for results. [All components](../components.md).
 
-## Examples
+## Example
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/search.html`.
 

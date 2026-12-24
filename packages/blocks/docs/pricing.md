@@ -2,9 +2,9 @@
 
 Source: https://omniaui.eu/ui/blocks/pricing (version 0.19.6)
 
-Pricing card grid with plan name, price, features and CTA. Use `.oc-block-pricing-card--featured` for the recommended plan. [Stock and purchasing](./blocks.md).
+Pricing card grid with plan name, price, features and CTA. Use `.oc-block-pricing-card--featured` for the recommended plan. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 Three pricing cards (Free, Pro featured, Enterprise). Live block with the HTML that builds it (HTML tab). Colors come from the theme tokens, so it follows light and dark mode.
 
@@ -265,6 +265,19 @@ class Pricing extends Component
         @endforeach
     </x-oc::block.pricing>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add pricing
+# React, Vue and Blade
+npx omniaui add pricing -f react
+npx omniaui add pricing -f vue
+npx omniaui add pricing -f blade
 ```
 
 ## Reference

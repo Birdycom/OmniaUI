@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/site-footer (version 0.19.6)
 
 Brand column with a short text, three link columns and a bottom bar. Collapses to two columns on tablets. Install with `npx omniaui add site-footer --kind block`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 The base footer: brand, a short text, link columns and a bottom line. Look at how the columns wrap when the footer gets narrower.
 
@@ -643,6 +643,19 @@ class SiteFooterNewsletter extends Component
         <x-slot:brand><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9670;</span>Company 1</x-slot:brand>
     </x-oc::block.site-footer>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add site-footer
+# React, Vue and Blade
+npx omniaui add site-footer -f react
+npx omniaui add site-footer -f vue
+npx omniaui add site-footer -f blade
 ```
 
 ## Reference

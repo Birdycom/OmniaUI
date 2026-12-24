@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/spotlight (version 0.19.6)
 
 Large highlighted panel for a flagship product: accent badge with a pulsing dot, big title with icon tile, copy, call-to-action and a module list. Install with `npx omniaui add spotlight`. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 One product in the spotlight: a label, its name, a pitch, a button and its modules as small tiles.
 
@@ -178,6 +178,19 @@ class Spotlight extends Component
         </div>
     </x-oc::block.spotlight>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add spotlight
+# React, Vue and Blade
+npx omniaui add spotlight -f react
+npx omniaui add spotlight -f vue
+npx omniaui add spotlight -f blade
 ```
 
 ## Reference
