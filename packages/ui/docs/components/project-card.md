@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/project-card (version 0.19.6)
 
 A portfolio card: a small browser-like window with the screenshot, then the project type, name, sector and a "View" link. The whole card is one link. Without an image the preview shows a soft tint of the accent color. [All components](../components.md).
 
-## Demo
+## Examples
 
 Hover: the card lifts, the border takes the accent and the arrow moves. Snippet: `packages/ui/snippets/project-card.html`.
 

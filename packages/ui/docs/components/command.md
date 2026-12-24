@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/command (version 0.19.6)
 
 Styling for a search field plus grouped, selectable results. Put it in a `dialog.oc-modal` for a palette. Filtering and `aria-selected` are driven by the wrapper component (set `hidden` on non-matching items). [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/command.html`.
 

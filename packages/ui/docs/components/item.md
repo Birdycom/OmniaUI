@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/item (version 0.19.6)
 
 A flexible row for lists of things: media on the left, title and description in the middle, actions on the right. Use it for settings rows, file lists, notifications and search results. It can be a `div`, `li` or a link. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/item.html`.
 

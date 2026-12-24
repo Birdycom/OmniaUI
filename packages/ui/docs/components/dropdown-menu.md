@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/dropdown-menu (version 0.19.6)
 
 Sub-menus, checkbox items, radio items, shortcuts, destructive and disabled items for the [dropdown](./dropdown.md). The same classes work in the menubar and the context menu. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/dropdown-menu.html`.
 

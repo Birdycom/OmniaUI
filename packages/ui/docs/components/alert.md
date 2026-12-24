@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/alert (version 0.19.6)
 
 A message in the flow of the page: info, success, warning or danger. Use `role="status"` for neutral news and `role="alert"` for errors that need attention now. For a message that floats over the page, use a [toast](./toast.md). [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/alert.html`.
 

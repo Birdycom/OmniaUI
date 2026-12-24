@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/top-progress (version 0.19.6)
 
 A thin loading bar at the very top of the window, on a native `<progress>` element. Without a value it is indeterminate (a sliding segment); with `value` and `max` it fills up. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS; each example shows its markup in the HTML tab.
 

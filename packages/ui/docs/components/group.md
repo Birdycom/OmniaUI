@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/group (version 0.19.6)
 
 One section inside a panel or a widget: a title, a short status on the right in a color (`2 busy`), a muted line under it and the content. Consecutive groups get a hairline between them. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/group.html`.
 

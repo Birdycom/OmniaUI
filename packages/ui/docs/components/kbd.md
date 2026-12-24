@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/kbd (version 0.19.6)
 
 Shows a keyboard key or shortcut. A single `<kbd>` with `.oc-kbd`, or several in a `.oc-kbd-group`. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/kbd.html`.
 

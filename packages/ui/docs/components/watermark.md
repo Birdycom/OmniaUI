@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/watermark (version 0.19.6)
 
 A light layer with large text such as _Concept_, _Draft_ or _Sample_ over an image, a card or a live frame. Clicks go straight through to what is underneath, and the text scales with the box. Plain CSS, no JavaScript. [All components](../components.md).
 
-## Demo
+## Examples
 
 Put `.oc-watermark` as the last child of a positioned box (the utility `relative`), with the text in a `<span>`.
 

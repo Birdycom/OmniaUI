@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/live-frame (version 0.19.6)
 
 Show a real page in a small box: the page is laid out at a virtual size such as 1280x720 and scaled down to the width of the frame, so it looks like a screenshot that is still alive. Pure CSS, no script and no resize listener. On its own or in the [browser frame](./browser-frame.md). [All components](../components.md).
 
-## Demo
+## Examples
 
 A small sample site (Company 1, a page of this docs site) at 1280x720 in a browser frame. Resize the demo (the width buttons): the page keeps its desktop layout and only gets smaller.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/callout (version 0.19.6)
 
 A small card with a short text on the left and one action on the right, centred vertically: a support request, a tip with a button, an update that is ready. When the card is narrower than about 300px the action moves under the text. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/callout.html`.
 

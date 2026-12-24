@@ -4,7 +4,20 @@ Source: https://omniaui.eu/ui/components/button (version 0.19.6)
 
 The base class `.oc-btn` with a variant and an optional size. Works on `<button>`, `<a>` and `<label>`, with a webicon before the label, as a square icon button, as a soft row action or busy with a spinner.
 
-## Demo
+## All variants, side by side
+
+| Class | Use it for |
+| --- | --- |
+| `.oc-btn` | Main action, one per view |
+| `.oc-btn--secondary` | Second action next to it |
+| `.oc-btn--outline` | Quiet: Cancel, Export |
+| `.oc-btn--soft` | Calm surface in lists |
+| `.oc-btn--ghost` | No frame until hovered |
+| `.oc-btn--link` | Looks like a link |
+| `.oc-btn--success` | Confirms: Save, Approve |
+| `.oc-btn--destructive` | Deletes for good |
+
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/button.html`.
 

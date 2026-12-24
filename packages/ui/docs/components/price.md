@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/price (version 0.19.6)
 
 How shops and quotes show a price: the amount, an optional old price and discount badge, a VAT note and the other amount (incl. or excl. VAT). Tabular digits, so prices line up in lists and tables. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/price.html`.
 

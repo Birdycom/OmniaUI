@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/toc (version 0.19.6)
 
 **"On this page"** list for long articles: links to the headings of the current page, indented for sub headings, with the heading you are reading highlighted. It is the right column of every OmniaCSS documentation page. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/toc.html`.
 

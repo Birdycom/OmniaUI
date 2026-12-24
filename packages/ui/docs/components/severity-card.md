@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/severity-card (version 0.19.6)
 
 An expandable card colored by risk: a security finding, an incident or an audit item. It is a native `<details>`, so it opens without JavaScript. Cards with the same `name` open one at a time. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS; each example shows its markup in the HTML tab.
 

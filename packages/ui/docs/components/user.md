@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/user (version 0.19.6)
 
 Avatar plus two text lines. Used in sidebar footers, menus and member lists. Hides the text inside a collapsed sidebar. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/user.html`.
 

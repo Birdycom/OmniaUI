@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/paper (version 0.19.6)
 
 An off-white surface with a fine grain, instead of pure white. Use it behind a whole page, behind one section or as a single sheet. There is writing paper with lines, squares, dots or millimeters, and there are paper edges: a tear, the zigzag cut of a receipt, the holes of a ring binder, a folded corner and a stack of sheets. All of it is CSS. Paper keeps its color in dark mode: the sheet stays light, with dark ink. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/paper.html`.
 

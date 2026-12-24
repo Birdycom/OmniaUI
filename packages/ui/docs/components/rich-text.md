@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/rich-text (version 0.19.6)
 
 A small editor for mail texts, templates and signatures: bold, italic, underline, bulleted and numbered lists, links, images, clear formatting, undo and redo. Text pasted from Outlook or Word keeps its tables, colours and fonts; everything that comes in is sanitized. Template tokens such as `{customer}` stay plain text. [All components](../components.md).
 
-## Demo
+## Examples
 
 Markup and CSS, with `rich-text.js` for the behaviour. The editing engine ([squire-rte](https://github.com/neilj/Squire), MIT) and the sanitizer ([DOMPurify](https://github.com/cure53/DOMPurify)) are installed by your app and passed in, so they are only in the bundles that use them. The markup is also the snippet `packages/ui/snippets/rich-text.html`.
 

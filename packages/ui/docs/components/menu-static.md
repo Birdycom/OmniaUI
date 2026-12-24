@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/menu-static (version 0.19.6)
 
 The [dropdown menu](./dropdown.md) without a popover: it fills its box, so it can be a tray menu in its own small window or a menu inside a panel. Items can have a check column, a muted hint on the right, group titles and a red item. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/menu-static.html`.
 

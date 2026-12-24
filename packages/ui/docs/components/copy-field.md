@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/copy-field (version 0.19.6)
 
 For secrets, API keys and links. Copying needs one line of script (`navigator.clipboard.writeText`); the CSS provides the `.is-copied` state. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/copy-field.html`.
 

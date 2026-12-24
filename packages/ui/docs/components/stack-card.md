@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/stack-card (version 0.19.6)
 
 A cover for a collection (playlist, course, album) drawn as a small pile of cards, with a count badge. The two layers behind the cover are pseudo-elements, so the markup stays one [Media thumb](./media-thumb.md) plus a badge. On hover the layers fan out a little. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Hover the card to fan the deck.
 

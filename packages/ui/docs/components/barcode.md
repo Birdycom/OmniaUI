@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/barcode (version 0.19.6)
 
 Shows a product or article code as a scannable barcode: EAN-13, EAN-8, UPC-A or Code 128, chosen from the value (or set), or a QR code. `barcode.js` draws it as SVG, with the digits under it and the check digit verified. Black on white in both themes, so scanners and printers read it. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/barcode.html`.
 

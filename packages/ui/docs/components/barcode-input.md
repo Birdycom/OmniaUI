@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/barcode-input (version 0.19.6)
 
 The barcode field from the article form: a barcode icon in the left column, then the code (EAN-13 or an internal code such as an article id). A preview under the field is optional. [Price and margin](./affix-input.md) use the same column for € and %. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/barcode-input.html`.
 

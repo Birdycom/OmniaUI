@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/breadcrumb (version 0.19.6)
 
 A trail of links that shows where the page sits in the site. A `<nav>` with links; the separators come from CSS and the current page is marked with `aria-current="page"`, so screen readers announce it. Items can carry a webicon, and `--chevron` puts a › between them. No JavaScript. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/breadcrumb.html`.
 

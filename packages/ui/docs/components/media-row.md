@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/media-row (version 0.19.6)
 
 A compact horizontal media item: a small [Media thumb](./media-thumb.md), a two-line title and meta text, with an optional menu. Use it for "up next" sidebars, search results and playlists. The numbered playlist variant counts with CSS and marks the current item. [All components](../components.md).
 
-## Demo
+## Examples
 
 An "up next" list. The title link covers the row; the ⋮ button opens its own popover menu.
 

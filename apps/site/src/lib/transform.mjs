@@ -26,6 +26,7 @@ import { compatTable, hasCompat, mdnLink, supportSummary } from "./compat.mjs";
 import { REPO, CONTENT } from "./site.mjs";
 import { proLabel } from "./pro.mjs";
 import { apiSection, proApiSection } from "./api-section.mjs";
+import { componentHead } from "./page-parts.mjs";
 import { isMarkdownPage } from "../../../../scripts/lib/page-md.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/&amp;|&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
@@ -650,6 +651,14 @@ export function transform(content, route = "", { head = "" } = {}) {
     replaceWithHtml(document, el, compatTable((el.getAttribute("features") || "").split(/\s+/).filter(Boolean)));
   }
 
+  // 3e. Component pages: badges under the title, builder and facts, variant table (page-parts.mjs)
+  componentHead(body, route, {
+    js: [...new Set([...`${head} ${content}`.matchAll(/\/js\/(oc-[\w-]+\.js)/g)].map((m) => m[1]))],
+    // A script in the preview itself; the one of a Vue code tab does not count.
+    inline: /<script(?![^>]*\bsrc=)/i.test(content.replace(/<oc-code[\s\S]*?<\/oc-code>/g, "")),
+    snippet: fs.existsSync(path.join(REPO, `packages/ui/snippets/${route.split("/").pop()}`)),
+  });
+
   // 4. "Show more" tables without JavaScript
   for (const btn of [...body.querySelectorAll("button.oc-expandable-table__trigger")]) {
     replaceWithHtml(document, btn, `<label class="${btn.className}"><input type="checkbox" class="oc-expandable-table__toggle"><span class="oc-expandable-table__more">Show more</span><span class="oc-expandable-table__less">Show less</span></label>`);
@@ -660,7 +669,7 @@ export function transform(content, route = "", { head = "" } = {}) {
   const used = new Set([...body.querySelectorAll("[id]")].map((e) => e.id));
   for (const h of body.querySelectorAll("h2, h3")) {
     const text = h.textContent.replace(/\s+/g, " ").trim();
-    if (!text || h.closest(".oc-demo, .oc-compat, .oc-preview, header, nav") || (h.localName === "h3" && h.closest(".oc-section-footer, section#source"))) continue;
+    if (!text || h.closest(".oc-demo, .oc-compat, .oc-preview, .ocp-lead, header, nav") || (h.localName === "h3" && h.closest(".oc-section-footer, section#source"))) continue;
     if (!h.id) {
       let id = slug(text);
       for (let i = 2; used.has(id); i++) id = `${slug(text)}-${i}`;

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/stack-list (version 0.19.6)
 
 Technology pills that show what a product or project is built with. The pills take the element accent, or a neutral look. [All components](../components.md).
 
-## Demo
+## Examples
 
 A plain `ul` with an `aria-label`. Snippet: `packages/ui/snippets/stack-list.html`.
 

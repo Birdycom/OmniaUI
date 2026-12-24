@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/section-header (version 0.19.6)
 
 Header for a content section: a title with optional badges (source, SCSS file, page file, version) on one row and a short description below. A CSS grid keeps the badges next to the title and the version badge at the far right. Every section of these docs uses it.
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Put a heading with `.oc-section-header__title`, the badges you need and a `.oc-section-header__desc` paragraph inside one `div.oc-section-header`. Badges you leave out simply take no space.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/color-select (version 0.19.6)
 
 Pick one color from a fixed set, e.g. a label or category color. Each swatch is a radio input inside a label, so keyboard navigation, forms and `name` grouping work natively. The color comes from one CSS variable per option: `--oc-swatch`, set to an Omnia token. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/color-select.html`. The last swatch is disabled (a color already in use): it gets a diagonal line, cannot be picked and shows its reason on hover.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/affix-input (version 0.19.6)
 
 The price and margin fields from the article form. Add `.oc-input-group--affix` and the symbol (€, %, @) sits in its own column, with a divider, on the left. The value stays left-aligned next to it. [Barcode](./barcode-input.md) uses the same column for its icon. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/affix-input.html`.
 

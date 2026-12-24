@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/color-field (version 0.19.6)
 
 The native `<input type="color">` plus a text field for the value. Keeping both in sync is the wrapper's job. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/color-field.html`.
 

@@ -40,6 +40,9 @@ const structured = noindex ? [] : jsonLd({ route, title, description: shareDescr
 // utility classes appear after the next "npm run site:build".
 const utilities = "/css/omnia-site.css";
 const stylesheets = [utilities, "/css/oc-components.css", "/css/oc-code-syntax.css", "/css/oc-blocks.css", "/css/oc-blocks-pro.css", "/css/oc-layout-module.css", "/css/omnia_site.css", "/css/oc-docs-shell.css", "/fonts/docs/docs-fonts.css", "/css/oc-docs-v2.css"];
+// The fixed top of the component pages (lib/page-parts.mjs); the builder script only where the page has a builder.
+if (route.startsWith("ui/components/")) stylesheets.push("/css/oc-page-parts.css");
+const hasBuilder = html.includes("data-oc-builder");
 
 // Keep the left menu where it was after navigating (and make sure the active item is visible).
 const keepNav = `(() => { const nav = document.currentScript.previousElementSibling; const key = "oc-nav-scroll"; try { const y = sessionStorage.getItem(key); if (y !== null) nav.scrollTop = +y; } catch {} const act = [...nav.querySelectorAll('[data-ocd-active="true"]')].pop(); if (act) { const a = act.getBoundingClientRect(), n = nav.getBoundingClientRect(); if (a.top < n.top || a.bottom > n.bottom) nav.scrollTop += a.top - n.top - n.height / 3; } addEventListener("pagehide", () => { try { sessionStorage.setItem(key, nav.scrollTop); } catch {} }); })();`;
@@ -100,6 +103,7 @@ const github = "M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9
     addEventListener("DOMContentLoaded", () => { const t = document.documentElement.dataset.theme || "system"; const r = document.querySelector(`.ocm-theme input[value="${t}"]`); if (r) r.checked = true; syncDemos(); });
   </script>
   <script is:inline src="/js/oc-docs-v2.js" defer></script>
+  {hasBuilder && <script is:inline src="/js/oc-builder.js" defer></script>}
   <Fragment set:html={(meta.head || []).join("\n")} />
 </head>
 <body class={meta.bodyClass || undefined}>

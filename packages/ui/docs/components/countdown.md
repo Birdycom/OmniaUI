@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/countdown (version 0.19.6)
 
 The time left for a task, a round of a game or a reservation. Inline next to a title, as a small pill in a header, or in large digits on a screen people look at from a distance, with an optional bar that shrinks. It turns orange when little time is left and red at zero, and it is a `role="timer"`, so a screen reader does not read every second. [All components](../components.md).
 
-## Demo
+## Examples
 
 The clocks below really run (the small script `oc-countdown.js`). The pill starts in its orange "low" state; the bar shrinks every second.
 

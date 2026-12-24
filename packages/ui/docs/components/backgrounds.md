@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/backgrounds (version 0.19.6)
 
 Decorative layers for a landing page or a dashboard: a grid of thin lines, a soft glowing orb in the accent color and fine scan lines over everything. They ignore the pointer and follow the theme. For drifting points with lines, see the [particle field](./particle-field.md). [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/backgrounds.html`.
 

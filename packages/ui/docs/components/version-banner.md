@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/version-banner (version 0.19.6)
 
 A small "new version available - reload" chip, for single-page apps that keep running an old build in an open tab. The reload is a plain link with `href=""`, which loads the current page again. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS; each example shows its markup in the HTML tab.
 

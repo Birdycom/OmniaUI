@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/panel (version 0.19.6)
 
 A panel frames one important part of a page: a contact form, a call to action, a feature with a list. It has the card background, the strong border and a large radius, and keeps room above it when a link jumps to it (`#form`). `--glow` adds a soft radial light in a corner. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/panel.html`.
 

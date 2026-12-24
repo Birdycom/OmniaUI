@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/popover (version 0.19.6)
 
 Free-form content in the top layer, tethered to its trigger. For lists of actions use the dropdown component. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/popover.html`.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/chart-line (version 0.19.6)
 
 Line, area and sparkline charts for the [chart](./chart.md) family, in inline SVG and CSS only. Hover a month (or Tab to it) to see a tooltip with every series, a cursor line and dots, the way dashboard charts do it, but without a chart library or a script. Colors are the `--oc-chart-1` to `--oc-chart-5` tokens, so light and dark mode work by themselves. Install with `npx omniaui add chart-line`. [All components](../components.md).
 
-## Demo
+## Examples
 
 Two series with dots (`--dots`). Move the pointer over the chart, or tab through the months; the tooltip slides from left to right with the data point, so it never leaves the plot.
 

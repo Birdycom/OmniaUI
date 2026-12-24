@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/upgrade-banner (version 0.19.6)
 
 A soft callout for users on a free plan: what the limits are, how much they used, and a way to upgrade. Usage is shown with a native `<meter>` element. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS; each example shows its markup in the HTML tab.
 

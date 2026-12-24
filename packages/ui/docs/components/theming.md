@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/theming (version 0.19.6)
 
 Every component reads semantic tokens such as `--oc-primary` and `--oc-border`. Each token is a `light-dark(light, dark)` pair, so dark mode needs no extra classes. Override the tokens on `:root` to re-theme the whole page, or on any element to theme only that part.
 
-## Demo
+## Examples
 
 The same buttons and input twice: on the right the tokens are overridden on the container with Omnia palette colors. Switch the site theme to see both follow light and dark mode.
 

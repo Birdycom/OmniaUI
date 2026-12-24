@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/chart (version 0.19.6)
 
 Five categorical series colors from the Omnia palette, defined once with `light-dark()` as `--oc-chart-1` to `--oc-chart-5`, plus helpers for a legend, simple CSS bars and a pie/donut. Use the tokens as `fill`/`stroke` in SVG charts or in any chart library. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/chart.html`.
 

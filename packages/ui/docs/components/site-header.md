@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/site-header (version 0.19.6)
 
 **Site header** with brand, navigation and actions, in several styles: pill or plain links, centred, dark or brand colour, floating, with a strip above. For a marketing header with a mega menu or glass see the [Site header block](https://omniaui.eu/ui/blocks/site-header). With search and actions (for example the [theme switch](./theme-switch.md)). This is the bar at the top of every OmniaCSS page: `.oc-topbar` contains the brand, a `.oc-navmenu.oc-navmenu--site` and an actions slot. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/site-header.html`.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/back-link (version 0.19.6)
 
 A link that says where it goes. The arrow comes from CSS; the label is yours. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/back-link.html`.
 

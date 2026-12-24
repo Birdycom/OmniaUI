@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/chat-composer (version 0.19.6)
 
 The message box of a chat: a textarea that grows while you type, a row of tool buttons and a round send button, all in one rounded frame with a focus ring. The send button dims itself while the field is empty, with CSS only. Add an [Emoji picker](./emoji-picker.md) to the tools. [All components](../components.md).
 
-## Demo
+## Examples
 
 Type a few lines: the field grows up to 10rem, then scrolls. The send button wakes up as soon as there is text.
 

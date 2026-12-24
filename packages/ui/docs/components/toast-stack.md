@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/toast-stack (version 0.19.6)
 
 A stacking variant of the [toast](./toast.md): notifications overlap with the newest in front and older ones peeking out above; hovering or focusing the stack expands it into a list. Pure CSS, driven by `:nth-last-child()`. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/toast-stack.html`.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/number-input (version 0.19.6)
 
 A native `input type="number"` between a minus and a plus button. `min`, `max` and `step` come from the input itself; the buttons call `stepDown()` / `stepUp()`, so the limits are always respected. Without JavaScript the field still works with the arrow keys. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS plus the small script below. The markup is also available as the snippet `packages/ui/snippets/number-input.html`.
 

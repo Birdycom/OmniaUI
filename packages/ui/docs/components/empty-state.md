@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/empty-state (version 0.19.6)
 
 Shown inside a table cell, card or panel when there is nothing to list yet. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/empty-state.html`.
 

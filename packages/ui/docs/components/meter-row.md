@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/meter-row (version 0.19.6)
 
 How much of a limit is used: a label, the amount as text, a bar that turns orange and red near the limit, and when it resets. One row per limit, or a list of them. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/meter-row.html`.
 

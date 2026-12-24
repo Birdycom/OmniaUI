@@ -1,0 +1,65 @@
+/* File: public/css/oc-page-parts.css
+   The fixed parts at the top of the component, block and webicon pages (HTML: apps/site/src/lib/page-parts.mjs).
+   Map: tokens -> page head -> tool + facts -> builder box -> stage with measures -> code -> variant table -> block measure -> small screens */
+
+.ocp {
+  --ocp-rule: oklch(from var(--oc-foreground) l c h / 0.16);
+  --ocp-grid: oklch(from var(--oc-foreground) l c h / 0.07);
+  --ocp-accent: var(--oc-primary);
+  --ocp-mono: var(--ocd-mono);
+}
+
+/* Page head: title, badges, intro, Copy page and Copy prompt */
+.ocp-badges { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; }
+
+/* The tool on the left, the facts on the right; without a tool the facts stand in a row */
+.ocp-lead { container-type: inline-size; margin-block-start: 1.5rem; }
+.ocp-tool { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4cqi, 3rem); align-items: start; }
+.ocp-facts { display: grid; margin: 0; border-block-end: 1px solid var(--ocp-rule); }
+.ocp-facts div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding-block: 0.7rem; border-block-start: 1px solid var(--ocp-rule); }
+.ocp-facts dt { font: 600 0.72rem/1.6 var(--ocp-mono); color: var(--ocp-accent); }
+.ocp-facts dd { min-inline-size: 0; margin: 0; font-size: 0.95rem; line-height: 1.55; overflow-wrap: anywhere; }
+.ocp-facts--row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; border-block: 1px solid var(--ocp-rule); }
+.ocp-facts--row div { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.2rem; border: 0; }
+
+/* Builder */
+.ocp-box { border: 1px solid var(--ocp-rule); border-radius: var(--oc-radius); background: var(--oc-background); overflow: hidden; }
+.ocp-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-block-end: 1rem; padding: 0.6rem 1rem; border-block-end: 1px solid var(--ocp-rule); font: 500 0.74rem var(--ocp-mono); color: var(--oc-muted-foreground); }
+.ocp-row { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: baseline; gap: 0.5rem; padding: 0 1rem 0.75rem; }
+.ocp-name { font: 600 0.68rem var(--ocp-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--oc-muted-foreground); }
+.ocp-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.ocp-chips button { padding: 0.26rem 0.55rem; border: 1px dashed var(--oc-border-strong); border-radius: 4px; background: none; color: var(--oc-muted-foreground); font: 500 0.72rem var(--ocp-mono); cursor: pointer; }
+.ocp-chips button:hover { color: var(--ocp-accent); border-color: var(--ocp-accent); }
+.ocp-chips button[aria-pressed="true"] { border-style: solid; color: var(--ocp-accent); background: oklch(from var(--ocp-accent) l c h / 0.08); }
+.ocp-chips button:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
+
+/* Stage: the component on squared paper with its measured width and height */
+.ocp-stage { display: grid; grid-template-columns: minmax(0, max-content) auto; place-content: center; gap: 0.6rem; min-block-size: 13rem; box-sizing: border-box; padding: 1.75rem 1.25rem; border-block: 1px solid var(--ocp-rule); background: linear-gradient(var(--ocp-grid) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, var(--ocp-grid) 1px, transparent 1px) 0 0 / 16px 16px; }
+.ocp-stage--wide { grid-template-columns: minmax(0, 24rem) auto; }
+.ocp-item { display: grid; align-items: center; min-inline-size: 0; }
+.ocp-stage:not(.ocp-stage--wide) > .ocp-item { justify-items: center; }
+.ocp-w, .ocp-h { font: 500 0.7rem/1 var(--ocp-mono); color: var(--ocp-accent); text-align: center; white-space: nowrap; }
+.ocp-w { grid-area: 2 / 1; padding-block: 0.15rem; border-inline: 1px solid; }
+.ocp-h { grid-area: 1 / 2; display: grid; place-items: center; padding-inline: 0.15rem; border-block: 1px solid; }
+
+.ocp-out { position: relative; }
+.ocp-code { box-sizing: border-box; min-block-size: 5.5rem; max-block-size: 16rem; margin: 0; padding: 0.9rem 1rem 3.25rem; overflow: auto; background: light-dark(var(--color-shallowblue-95), var(--color-black-40)); color: var(--color-white-60); font: 400 0.76rem/1.6 var(--ocp-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ocp-out .oc-btn { position: absolute; inset: auto 0.75rem 0.75rem auto; }
+
+/* All variants side by side */
+.ocp-variants th[scope="row"] { white-space: nowrap; font-weight: 500; }
+.ocp-variants :is(td, th) { vertical-align: middle; }
+.ocp-variants td:nth-child(2) { min-inline-size: 13rem; color: var(--oc-muted-foreground); }
+
+/* Small screens */
+@container (max-width: 60rem) {
+  .ocp-tool .ocp-facts div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .ocp-facts--row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 44rem) {
+  .ocp-tool { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 48rem) {
+  .ocp-row { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  .ocp-facts:not(.ocp-facts--row) div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+}

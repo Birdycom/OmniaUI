@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/entity-card (version 0.19.6)
 
 A framed square cell with a picture, glyph or icon, next to a detail column: eyebrow, title, description and a small list of facts. Use it for dictionary entries, symbols, collection items or products. It stacks by itself in narrow containers (container query). [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The facts are a real `<dl>`; the tags are [Badges](./badge.md).
 

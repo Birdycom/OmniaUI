@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/code-plate (version 0.19.6)
 
 A QR code or a barcode on its own white plate, with a caption on the plate. The plate is always light, so the code scans in either theme and prints well, and the caption travels with the code onto a photo, a screenshot or paper. Put any code inside: an `<img>` or `<svg>` from your QR library, or the OmniaUI [barcode](./barcode.md). [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/code-plate.html`.
 

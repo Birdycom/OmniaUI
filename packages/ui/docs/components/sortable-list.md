@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/sortable-list (version 0.19.6)
 
 A list whose items you put in order: drag the grip with a finger, pen or mouse (pointer events, so it works on a tablet), or pick an item up with Space and move it with the arrow keys. A drop line shows where it lands, every move is announced, and the list reports the new order. [All components](../components.md).
 
-## Demo
+## Examples
 
 Markup and CSS, with `sortable-list.js` for the behaviour. The markup is also the snippet `packages/ui/snippets/sortable-list.html`.
 

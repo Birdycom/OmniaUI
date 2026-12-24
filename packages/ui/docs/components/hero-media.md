@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/hero-media (version 0.19.6)
 
 A hero over the full width with a video or a photo behind the text. The media covers the section, the text stays in the page container, and a dark scrim keeps it readable. Under reduced motion the video does not play and the poster stays. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS: the styles come from `packages/ui/src/parts/site-hero-media.css`, no JavaScript.
 

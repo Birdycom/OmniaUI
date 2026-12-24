@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/hover-effects (version 0.19.6)
 
 One class on any card (`.oc-card`, feature, link, product, price, project …) chooses its hover effect. All effects share one smooth curve, and a lifted card keeps its hover area, so it does not bounce at the bottom edge. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/hover-effects.html`.
 

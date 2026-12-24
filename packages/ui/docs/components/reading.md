@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/reading (version 0.19.6)
 
 A small measured value (`57 °C`, `1.2 GHz`) in tabular numbers, as a pill next to another value. The level colors it: cool (muted), warm (warning) or hot (destructive). Your code picks the level, for example warm from 70 °C and hot from 85 °C. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/reading.html`.
 

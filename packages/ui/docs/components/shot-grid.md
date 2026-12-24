@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/shot-grid (version 0.19.6)
 
 Screenshots of an app in a grid: the whole image stays visible (`contain`, 16:10 on the card color, also for a screen in another ratio) with a caption under it, and a link or a button around the image opens the [lightbox](./lightbox.md). A `<picture>` with an animated WebP works the same. For the main shot a browser frame with a shadow in the accent color and a product mark on it. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/shot-grid.html`.
 

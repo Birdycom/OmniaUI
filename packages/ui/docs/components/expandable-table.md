@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/expandable-table (version 0.19.6)
 
 **Show more / Show less**: a table that displays its first rows and reveals the rest with a button, plus the generic toggle button `.oc-btn--toggle` behind it. Both are pure CSS (a hidden checkbox and `:has()`). This is how every reference table on this site works. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/expandable-table.html`.
 
