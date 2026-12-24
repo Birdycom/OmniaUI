@@ -72,7 +72,7 @@ console.log(`[site] ${twins} Markdown twins (.md)`);
 const siteSheets = ["oc-components.css", "oc-code-syntax.css", "oc-blocks.css", "oc-blocks-pro.css", "omnia_site.css", "oc-docs-shell.css", "oc-docs-v2.css", "oc-layout-module.css", "oc-home.css"];
 const referencedBy = await Promise.all(siteSheets.map((f) => fs.readFile(path.join(out, "css", f), "utf8").catch(() => "")));
 const { css, stats } = await buildCss({
-  content: ["apps/site/dist/**/*.html", "public/js/oc-icons.js", "public/js/oc-icons-search.js"],
+  content: ["apps/site/dist/**/*.html", "public/js/oc-icons.js", "public/js/oc-icons-search.js", "public/js/oc-webicons.js"],
   cwd: root,
   layer: false,
   dist: path.join(root, "vendor/omniacss/dist"),

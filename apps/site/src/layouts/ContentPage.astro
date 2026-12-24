@@ -42,6 +42,8 @@ const utilities = "/css/omnia-site.css";
 const stylesheets = [utilities, "/css/oc-components.css", "/css/oc-code-syntax.css", "/css/oc-blocks.css", "/css/oc-blocks-pro.css", "/css/oc-layout-module.css", "/css/omnia_site.css", "/css/oc-docs-shell.css", "/fonts/docs/docs-fonts.css", "/css/oc-docs-v2.css"];
 // The fixed top of the component and block pages (lib/page-parts.mjs); the scripts only where the page needs them.
 const isBlock = route.startsWith("ui/blocks/");
+// Pages with the full width: the headings stand under the title instead of in a right column (.ocp-toc).
+const noRight = isBlock || html.includes("ocp-toc");
 if (isBlock || route.startsWith("ui/components/")) stylesheets.push("/css/oc-page-parts.css");
 const hasBuilder = html.includes("data-oc-builder");
 
@@ -148,11 +150,11 @@ const github = "M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9
   </dialog>
 
   {isSidebar ? (
-    <div class:list={["ocd-shell", { "ocd-shell--no-right": isBlock }]}>
+    <div class:list={["ocd-shell", { "ocd-shell--no-right": noRight }]}>
       <aside class="ocd-sidebar-left" set:html={leftSidebar(section, route)} />
       <script is:inline set:html={keepNav} />
       <main class="ocd-content" set:html={html} />
-      {!isBlock && <aside class="ocd-sidebar-right" set:html={tocSidebar(toc)} />}
+      {!noRight && <aside class="ocd-sidebar-right" set:html={tocSidebar(toc)} />}
       {toc.length > 0 && <script is:inline set:html={spy} />}
     </div>
   ) : (

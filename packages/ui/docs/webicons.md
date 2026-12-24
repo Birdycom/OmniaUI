@@ -1,12 +1,8 @@
-# Icons
+# Webicons
 
 Source: https://omniaui.eu/ui/webicons (version 0.19.6)
 
-The OmniaCSS webicons are six **Iconify** sets: **MDI** (the main set), **MDI Light**, **Material Symbols**, **SVG Spinners**, **Flags** and **VSCode Icons**, about 25,000 icons. Each `<iconify-icon>` draws one icon as SVG: no icon font and no full set in the bundle (the starter kits bundle only the icons they use). Search them below, browse the [catalog](https://omniaui.eu/ui/icons/catalog) by category, and see [Settings](https://omniaui.eu/ui/icons/settings) for sizes and colors.
-
-## Search all webicons
-
-One search over all six sets: MDI, MDI Light, Material Symbols, SVG Spinners, Flags and VSCode Icons. Pick a set to narrow the results; click an icon for its code (HTML, React, Vue or the name).
+25,792 icons in six **Iconify** sets. Pick an icon, set its size and color, copy the code. It arrives as SVG: no icon font, and your app only loads the icons it uses.
 
 ## Installation
 

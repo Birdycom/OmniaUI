@@ -1,6 +1,6 @@
 /* File: public/css/oc-page-parts.css
    The fixed parts at the top of the component, block and webicon pages (HTML: apps/site/src/lib/page-parts.mjs).
-   Map: tokens -> page head -> tool + facts -> builder box -> stage with measures -> code -> variant table -> small screens -> block measure -> block headings */
+   Map: tokens -> page head -> tool + facts -> builder box -> stage with measures -> code -> variant table -> small screens -> block measure -> block headings -> icon workbench */
 
 .ocp {
   --ocp-rule: oklch(from var(--oc-foreground) l c h / 0.16);
@@ -76,3 +76,40 @@
 .ocp-toc b { font: 600 0.72rem/1.9 var(--ocp-mono); color: var(--ocp-accent); }
 .ocp-toc a { color: var(--oc-muted-foreground); text-decoration: none; }
 .ocp-toc a:hover { color: var(--ocp-accent); text-decoration: underline; }
+
+/* Webicons page: search and tiles on the left, the chosen icon on the right (public/js/oc-webicons.js) */
+.ib { display: grid; grid-template: "search bench" auto "list bench" 1fr / minmax(0, 1fr) 24rem; gap: 1rem 2rem; align-items: start; }
+.ib-list { grid-area: list; }
+.ib > * { min-inline-size: 0; }
+.ib-search { grid-area: search; display: grid; gap: 0.75rem; }
+.ib-search .oc-input { inline-size: 100%; max-inline-size: none; block-size: 3rem; font-size: 1.05rem; }
+.ib .ocp-chips { padding: 0; }
+.ib-search .ocp-chips button { padding: 0.45rem 0.65rem; font-size: 0.78rem; }
+.ib-search i { font-style: normal; opacity: 0.75; }
+.ib-status { margin: 0 0 0.75rem; font: 500 0.78rem/1.4 var(--ocp-mono); color: var(--oc-muted-foreground); }
+.ib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0; border-block-start: 1px solid var(--ocp-rule); border-inline-start: 1px solid var(--ocp-rule); }
+.ib-tile { display: grid; grid-template-rows: 3rem 1.1rem; place-items: center; gap: 0.35rem; min-inline-size: 0; padding: 0.7rem 0.4rem 0.5rem; border: 0; border-inline-end: 1px solid var(--ocp-rule); border-block-end: 1px solid var(--ocp-rule); background: none; color: var(--oc-foreground); font: 500 0.7rem/1.1rem var(--ocp-mono); cursor: pointer; }
+.ib-tile span { inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ib-tile:hover { background: oklch(from var(--ocp-accent) l c h / 0.06); }
+.ib-tile[aria-pressed="true"] { background: oklch(from var(--ocp-accent) l c h / 0.12); box-shadow: inset 0 0 0 2px var(--ocp-accent); }
+.ib-tile:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: -2px; }
+.ib-bench { grid-area: bench; position: sticky; inset-block-start: 0; }
+.ib-bench .ocp-row { grid-template-columns: 3.5rem minmax(0, 1fr); padding-inline-end: 1rem; }
+.ib-bench .ocp-row .ocp-chips { padding-block-end: 0.75rem; }
+.ib-paper { display: grid; grid-template-columns: minmax(0, 14rem) auto; justify-content: center; gap: 0.6rem; padding: 1.25rem 1rem; }
+.ib-draw { --w: 24; --h: 24; display: grid; place-items: center; aspect-ratio: var(--w) / var(--h); overflow: hidden; outline: 1px solid var(--ocp-rule); font-size: 14rem; line-height: 1;
+  background: linear-gradient(90deg, var(--ocp-rule) 1px, transparent 1px) 0 0 / calc(100% / var(--w)) 100%, linear-gradient(var(--ocp-rule) 1px, transparent 1px) 0 0 / 100% calc(100% / var(--h)); }
+.ib-draw iconify-icon { display: block; inline-size: 100%; block-size: 100%; }
+.ib-draw iconify-icon::part(svg) { inline-size: 100%; block-size: 100%; }
+.ib-real { display: flex; align-items: center; gap: 0.75rem; block-size: 4rem; padding-inline: 1rem; border-block: 1px solid var(--ocp-rule); font: 500 0.78rem var(--ocp-mono); color: var(--ocp-accent); }
+.ib-real iconify-icon:not([class*="text-"]) { color: var(--oc-foreground); }
+.ib-row1 { padding-block-start: 1rem; }
+.ib .ib-swatch { inline-size: 1.75rem; block-size: 1.75rem; padding: 0.25rem; border-style: solid; border-color: transparent; }
+.ib-swatch span { display: block; block-size: 100%; border-radius: 2px; background: currentColor; }
+.ib-swatch span:not([class]) { color: var(--oc-foreground); }
+.ib .ib-swatch[aria-pressed="true"] { border-color: var(--oc-foreground); background: none; }
+.ib .ib-swatch:disabled { opacity: 0.3; cursor: not-allowed; }
+.ocp-row:has(.ib-swatch) .ocp-name { align-self: start; line-height: 1.75rem; }
+.ib-own { margin: 0; padding: 0 1rem 0.75rem; font-size: 0.85rem; color: var(--oc-muted-foreground); }
+.ib-bench .ocp-code { min-block-size: 6.5rem; overflow-wrap: anywhere; }
+@container (max-width: 56rem) { .ib { grid-template: "search" "bench" "list" / minmax(0, 1fr); } .ib-bench { position: static; } .ib-paper { grid-template-columns: minmax(0, 9rem) auto; } .ib-draw { font-size: 9rem; } }
