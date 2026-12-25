@@ -675,7 +675,8 @@ export function transform(content, route = "", { head = "" } = {}) {
   const toc = [];
   const used = new Set([...body.querySelectorAll("[id]")].map((e) => e.id));
   for (const h of body.querySelectorAll("h2, h3")) {
-    const text = h.textContent.replace(/\s+/g, " ").trim();
+    // The version badge of a heading is no part of its name.
+    const text = (h.querySelector(".oc-badge-version") ? [...h.childNodes].filter((n) => !n.classList?.contains("oc-badge-version")).map((n) => n.textContent).join("") : h.textContent).replace(/\s+/g, " ").trim();
     if (!text || h.closest(".oc-demo, .oc-compat, .oc-preview, .ocp-lead, header, nav") || (h.localName === "h3" && h.closest(".oc-section-footer, section#source"))) continue;
     if (!h.id) {
       let id = slug(text);
