@@ -65,7 +65,7 @@ export const BUILDERS = {
   badge: {
     html: `<span class="oc-badge" data-b-target data-b-label>New</span>`,
     text: ["Label", "New"],
-    groups: [["Variant", { ...NONE, ...tones("oc-badge", ["secondary", "outline", "success", "warning", "info", "destructive", "readonly"]) }]],
+    groups: [["Variant", { ...NONE, ...tones("oc-badge", ["secondary", "outline", "success", "warning", "info", "destructive"]) }]],
   },
   "status-dot": {
     html: `<span class="oc-status-dot" data-b-target></span>`,
