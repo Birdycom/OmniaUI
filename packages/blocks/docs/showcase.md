@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/showcase (version 0.19.6)
 
 Portfolio cards with a browser frame around the screenshot - for case studies and client work. Install with `npx omniaui add showcase`. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 Project cards in a browser frame with a type label, name, short text and a link; two cards per row from 20rem each.
 
@@ -106,6 +106,19 @@ class Portfolio extends Component
 <div>
     <x-oc::block.showcase eyebrow="Work" title="Websites made to measure. Different for every client." :projects="$projects" />
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add showcase
+# React, Vue and Blade
+npx omniaui add showcase -f react
+npx omniaui add showcase -f vue
+npx omniaui add showcase -f blade
 ```
 
 ## Reference

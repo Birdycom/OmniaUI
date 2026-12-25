@@ -6,9 +6,9 @@
     {{ $trigger }}
 @endif
 <dialog {{ $attributes->class(['oc-modal'])->merge(['id' => $id, 'closedby' => $closedby, 'aria-labelledby' => $id.'-title']) }}>
-    <div @class(['oc-modal-content', 'oc-modal-content--'.$size => $size])>
+    <div @ocClass(['oc-modal-content', 'oc-modal-content--'.$size => $size])>
         @if ($closeButton || $closeRound || $closeClass)
-            <button @class(['oc-modal-close', 'oc-close--round' => $closeRound, $closeClass => $closeClass]) type="button" command="close" commandfor="{{ $id }}" aria-label="{{ $close }}">&times;</button>
+            <button @ocClass(['oc-modal-close', 'oc-close--round' => $closeRound, $closeClass => $closeClass]) type="button" command="close" commandfor="{{ $id }}" aria-label="{{ $close }}">&times;</button>
         @endif
         @if ($title || $description)
             <div class="oc-modal-header">

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/chip-filter (version 0.19.6)
 
 Rounded filter chips above a list or grid. Use checkboxes to pick several filters, radios to pick one. `:has(input:checked)` highlights the chip, and the inputs submit with the form. No JavaScript. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/chip-filter.html`.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/hover-card (version 0.19.6)
 
 A rich preview that appears when the pointer rests on a link or the trigger gets keyboard focus. One markup, two engines: browsers with `interestfor` open the content as a real popover; all others show it with CSS `:hover` and `:focus-within`. Anchor positioning keeps it next to the trigger. [All components](../components.md).
 
-## Demo
+## Example
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/hover-card.html`.
 

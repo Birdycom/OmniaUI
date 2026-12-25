@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/dropdown (version 0.19.6)
 
 A menu that opens from a button. The recommended version needs **no JavaScript**: the menu is a native `popover` opened with `popovertarget`, closes on outside click or Esc, lives in the top layer (never clipped by a parent) and is placed next to its button with CSS anchor positioning.
 
-## Demo
+## Examples
 
 Plain HTML and CSS; each example shows its markup in the HTML tab.
 

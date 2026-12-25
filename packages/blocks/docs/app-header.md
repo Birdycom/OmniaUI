@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/app-header (version 0.19.6)
 
 A sticky-height header bar: collapse toggle, module navigation (navmenu component), theme switch and a user menu (dropdown). [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 The top bar of an app: menu button, section links, a light/dark switch and the user avatar on one line. Snippet: `packages/blocks/blocks/app-header.html`.
 
@@ -456,6 +456,19 @@ class InvoicesHeader extends Component
 ```
 
 The search slot does not have to be a plain `.oc-input`: a [Combobox](https://omniaui.eu/ui/components/combobox) (its chevron and value icon give way to the magnifier while it is folded), your own `input[type="search"]` or any field with `role="combobox"` folds the same way. Give a combobox `portal` so its list is not cut off by the bar.
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add app-header
+# React, Vue and Blade
+npx omniaui add app-header -f react
+npx omniaui add app-header -f vue
+npx omniaui add app-header -f blade
+```
 
 ## Reference
 

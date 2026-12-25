@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/section-block (version 0.19.6)
 
 A section card in three parts: a **header** with title, badges and description, the **content** and an optional **footer**. Use it to group a topic on a page, such as a settings group or a documentation chapter. For the header on its own, see [Section header](./section-header.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS: `.oc-section` with `.oc-section-header`, `.oc-section-content` and `.oc-section-footer`. As a component: `SectionBlock` (React), `OcSectionBlock` (Vue) and `<x-oc::section-block>` (Blade).
 

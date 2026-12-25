@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/content-blocks (version 0.19.6)
 
 The editor column of a page, a step or a lesson: every content block is a card you open and close, move up or down, drag by its handle and remove. A closed card shows one line of its content, so a long step stays easy to scan. Install with `npx omniaui add content-blocks`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Opening and closing are native `<details>`; moving, removing and adding use the small optional script of the snippet.
 
@@ -756,6 +756,19 @@ class ContentBlocksFixedPlacesAndProblems extends Component
         </li>
     </x-oc::block.content-blocks>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add content-blocks
+# React, Vue and Blade
+npx omniaui add content-blocks -f react
+npx omniaui add content-blocks -f vue
+npx omniaui add content-blocks -f blade
 ```
 
 ## Reference

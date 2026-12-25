@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/theme-switch (version 0.19.6)
 
 A system / light / dark switch built with radio inputs, `color-scheme`, `light-dark()` tokens and `:has()`: the whole page follows without JavaScript. Inside an element with `.oc-theme-scope` the switch themes only that element, as in the demo below.
 
-## Demo
+## Examples
 
 Pick a theme: the card next to the switch follows at once, because every token is `light-dark(light, dark)`. The demo is a theme scope, so the rest of this page keeps its own theme. The markup is also available as the snippet `packages/ui/snippets/theme-switch.html`.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/form-section (version 0.19.6)
 
 A long form in named parts that open and close. Native `<details>`: sections with the same `name` keep one open at a time. A section with an invalid field gets a red edge, also while it is closed, so an error is never hidden. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/form-section.html`.
 

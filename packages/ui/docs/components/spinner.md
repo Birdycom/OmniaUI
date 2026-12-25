@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/spinner (version 0.19.6)
 
 A loading indicator drawn with a border ring and `currentColor`, so it matches the text or button it sits in. Respects `prefers-reduced-motion`. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/spinner.html`.
 

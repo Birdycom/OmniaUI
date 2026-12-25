@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/sortable-row (version 0.19.6)
 
 A table row with a drag grip. This component is styling only: the grip, the row being dragged and the drop line. You add the behaviour with native HTML drag and drop (or a small library) and set the state classes. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS; each example shows its markup in the HTML tab.
 

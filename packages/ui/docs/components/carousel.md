@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/carousel (version 0.19.6)
 
 A swipeable, snapping row of slides built from CSS scroll-snap. Where the browser supports `::scroll-button()` and `::scroll-marker` (Chromium 135+), the arrows and dot indicators are drawn by CSS itself; elsewhere anchor-link dots take over. No JavaScript. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/carousel.html`.
 

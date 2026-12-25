@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/hero-orbit (version 0.19.6)
 
 A variant of the [hero with code window](./hero-code.md): the product marks slowly orbit around the window on a dashed ring, and stay upright while they turn. With reduced motion they stand still. Install with `npx omniaui add hero-orbit`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Place each mark with `style="--oc-orbit-angle: 60deg"`. The ring radius follows the width of the visual (container units).
 
@@ -525,6 +525,19 @@ class HeroOrbitCenterMark extends Component
         <x-slot:title>Every module, <span class="oc-text-gradient">one app</span>.</x-slot:title>
     </x-oc::block.hero-orbit>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add hero-orbit
+# React, Vue and Blade
+npx omniaui add hero-orbit -f react
+npx omniaui add hero-orbit -f vue
+npx omniaui add hero-orbit -f blade
 ```
 
 ## Reference

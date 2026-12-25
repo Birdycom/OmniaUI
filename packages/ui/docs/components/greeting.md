@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/greeting (version 0.19.6)
 
 The header of a dashboard: a time-of-day greeting ("Good morning, Ada"), today's date and a few actions. CSS cannot read the clock, so your app or the wrapper picks the time-of-day modifier. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS; each example shows its markup in the HTML tab.
 

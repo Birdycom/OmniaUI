@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/logo (version 0.19.6)
 
 Shows an uploaded logo exactly as it is: its own colors and ratio, never tinted, filtered or masked. A white logo would vanish on a light page and a dark one on a dark page, so only there it gets a calm neutral plate. The choice is made once per image by a small script, or set by hand. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS (plus `oc-logo.js` where a demo says so). The markup is also available as the snippet `packages/ui/snippets/logo.html`.
 

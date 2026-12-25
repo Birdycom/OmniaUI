@@ -7,7 +7,7 @@
     $filledAddon = fn ($v) => $v instanceof \Illuminate\View\ComponentSlot ? trim((string) $v) !== '' : filled($v);
     $ledger = $variant === 'ledger';
 @endphp
-<div @class(['oc-input-group', 'oc-input-group--affix' => $affix, 'oc-input-group--ledger' => $ledger]) @if ($module) data-module="{{ $module }}" @endif>
+<div @ocClass(['oc-input-group', 'oc-input-group--affix' => $affix, 'oc-input-group--ledger' => $ledger]) @if ($module) data-module="{{ $module }}" @endif>
     @if ($prefixIcon)
         <span class="oc-input-addon" aria-hidden="true"><x-oc::webicon :name="$prefixIcon" bare fallback="iconify" /></span>
     @elseif ($filledAddon($prefix))

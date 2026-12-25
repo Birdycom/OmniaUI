@@ -165,7 +165,6 @@ export const STYLE_FREE = [
   "apps/site/src/content/ui/frameworks-vue.html",
   "apps/site/src/content/ui/icons/catalog.html",
   "apps/site/src/content/ui/icons/catalog/category.html",
-  "apps/site/src/content/ui/icons/settings.html",
   "apps/site/src/content/ui/pro.html",
   "apps/site/src/content/ui/security.html",
   "apps/site/src/content/ui/webicons.html",

@@ -129,11 +129,11 @@
     // 0.17.2: column width / min-width on the th. 0.18.0: as data (--oc-col-width, --oc-col-min) with the class that uses it.
     $colMin = fn (array $c): ?string => $c['minWidth'] ?? $c['min-width'] ?? null;
 @endphp
-<div @class(['oc-data-table', 'oc-data-table--bordered' => $variant === 'bordered', 'oc-data-table--plain' => ! $striped, 'oc-column-menu-scope' => $columnMenu]) id="{{ $tableId }}" data-page-size="{{ $pagination ? $pageSize : 0 }}" @if($scriptLabels) data-oc-labels="{{ json_encode($scriptLabels, JSON_UNESCAPED_UNICODE) }}" @endif @unless($view) data-oc-no-grid @endunless @if($live) data-oc-live="true" @endif @if($server) data-oc-server="true" data-oc-total="{{ $total ?? count($rows) }}" data-oc-current-page="{{ $page ?? 1 }}" @endif @if($searchDelay !== null) data-oc-search-delay="{{ (int) $searchDelay }}" @endif @if($loading) aria-busy="true" @endif>
+<div @ocClass(['oc-data-table', 'oc-data-table--bordered' => $variant === 'bordered', 'oc-data-table--plain' => ! $striped, 'oc-column-menu-scope' => $columnMenu]) id="{{ $tableId }}" data-page-size="{{ $pagination ? $pageSize : 0 }}" @if($scriptLabels) data-oc-labels="{{ json_encode($scriptLabels, JSON_UNESCAPED_UNICODE) }}" @endif @unless($view) data-oc-no-grid @endunless @if($live) data-oc-live="true" @endif @if($server) data-oc-server="true" data-oc-total="{{ $total ?? count($rows) }}" data-oc-current-page="{{ $page ?? 1 }}" @endif @if($searchDelay !== null) data-oc-search-delay="{{ (int) $searchDelay }}" @endif @if($loading) aria-busy="true" @endif>
     @if ($tabs)
         <div class="oc-tab-list oc-data-table-tabs" role="tablist" aria-label="{{ $tabs['label'] ?? 'Filter' }}">
             @foreach ($tabs['items'] as $i => $tab)
-                <button class="oc-tab-trigger" role="tab" type="button" data-oc-col-filter="{{ $tabs['column'] }}" data-oc-value="{{ $tab['value'] }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}">@if (!empty($tab['icon']))<x-oc::webicon :name="$tab['icon']" bare fallback="iconify" />@endif{{ $tab['label'] }}@isset($tab['count'])<span @class(['oc-data-table-tab-count', 'oc-data-table-tab-count--'.($tab['tone'] ?? '') => !empty($tab['tone'])])>{{ $tab['count'] }}</span>@endisset</button>
+                <button class="oc-tab-trigger" role="tab" type="button" data-oc-col-filter="{{ $tabs['column'] }}" data-oc-value="{{ $tab['value'] }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}">@if (!empty($tab['icon']))<x-oc::webicon :name="$tab['icon']" bare fallback="iconify" />@endif{{ $tab['label'] }}@isset($tab['count'])<span @ocClass(['oc-data-table-tab-count', 'oc-data-table-tab-count--'.($tab['tone'] ?? '') => !empty($tab['tone'])])>{{ $tab['count'] }}</span>@endisset</button>
             @endforeach
         </div>
     @endif
@@ -222,7 +222,7 @@
     <div class="oc-data-table-bulk" hidden>
         <span data-oc-selected-count>{{ str_replace('{n}', '0', $L['selected']) }}</span>
         @foreach ($bulkButtons as $action)
-        <button @class(['oc-btn', 'oc-btn--'.($action['tone'] ?? 'outline') => ($action['tone'] ?? 'outline') !== 'primary', 'oc-btn--sm']) type="button" data-oc-bulk="{{ $action['key'] }}" @disabled(! empty($action['disabled']))>@if (! empty($action['icon']))<x-oc::webicon :name="$action['icon']" bare fallback="iconify" />@endif{{ $action['label'] ?? $action['key'] }}</button>
+        <button @ocClass(['oc-btn', 'oc-btn--'.($action['tone'] ?? 'outline') => ($action['tone'] ?? 'outline') !== 'primary', 'oc-btn--sm']) type="button" data-oc-bulk="{{ $action['key'] }}" @disabled(! empty($action['disabled']))>@if (! empty($action['icon']))<x-oc::webicon :name="$action['icon']" bare fallback="iconify" />@endif{{ $action['label'] ?? $action['key'] }}</button>
         @endforeach
     </div>
     @endif
@@ -241,7 +241,7 @@
                             @php($sorted = $ariaSort($column))
                             @php($colW = $column['width'] ?? null)
                             @php($colMinW = $colMin($column))
-                            <th data-oc-col="{{ $column['key'] }}" data-oc-sort="{{ !empty($column['numeric']) ? 'numeric' : 'text' }}" @if(!empty($column['numeric'])) data-numeric @endif @if($column['hideBelow']) data-hide-below="{{ $column['hideBelow'] }}" @endif @if($sorted) aria-sort="{{ $sorted }}" @endif @if($colW || $colMinW) @class(['oc-table-col--width' => $colW, 'oc-table-col--min' => $colMinW]) style="@if($colW)--oc-col-width: {{ $colW }};@endif @if($colMinW)--oc-col-min: {{ $colMinW }};@endif" @endif>
+                            <th data-oc-col="{{ $column['key'] }}" data-oc-sort="{{ !empty($column['numeric']) ? 'numeric' : 'text' }}" @if(!empty($column['numeric'])) data-numeric @endif @if($column['hideBelow']) data-hide-below="{{ $column['hideBelow'] }}" @endif @if($sorted) aria-sort="{{ $sorted }}" @endif @if($colW || $colMinW) @ocClass(['oc-table-col--width' => $colW, 'oc-table-col--min' => $colMinW]) style="@if($colW)--oc-col-width: {{ \Omniacss\Laravel\Attrs::css($colW) }};@endif @if($colMinW)--oc-col-min: {{ \Omniacss\Laravel\Attrs::css($colMinW) }};@endif" @endif>
                                 <span class="oc-data-table-th">
                                     @if (($column['sortable'] ?? true) !== false)
                                         <button class="oc-table-sort" type="button">{{ $column['header'] }}</button>
@@ -277,7 +277,7 @@
                             @foreach ($shown as $column)
                                 @php($cell = $row['cells'][$column['key']] ?? '')
                                 @php($badge = $badgeOf($column, $cell))
-                                <td data-oc-col="{{ $column['key'] }}" @if(!empty($column['numeric'])) data-numeric @endif @if($column['hideBelow']) data-hide-below="{{ $column['hideBelow'] }}" @endif @if(isset($row['values'][$column['key']])) data-oc-value="{{ $row['values'][$column['key']] }}" @elseif($badge) data-oc-value="{{ $badge[0] }}" @endif>@if ($badge)<span @class(['oc-badge', 'oc-badge--'.$badge[1] => ! in_array($badge[1], ['default', 'primary', null, ''], true)])>{{ $badge[0] }}</span>@elseif (!empty($column['truncate']) && is_string($cell))<span class="oc-data-table-truncate oc-tooltip" style="--oc-data-table-truncate: {{ $column['truncate'] }}" data-tooltip="{{ $cell }}">{{ $cell }}</span>@else{{ $cell }}@endif</td>
+                                <td data-oc-col="{{ $column['key'] }}" @if(!empty($column['numeric'])) data-numeric @endif @if($column['hideBelow']) data-hide-below="{{ $column['hideBelow'] }}" @endif @if(isset($row['values'][$column['key']])) data-oc-value="{{ $row['values'][$column['key']] }}" @elseif($badge) data-oc-value="{{ $badge[0] }}" @endif>@if ($badge)<span @ocClass(['oc-badge', 'oc-badge--'.$badge[1] => ! in_array($badge[1], ['default', 'primary', null, ''], true)])>{{ $badge[0] }}</span>@elseif (!empty($column['truncate']) && is_string($cell))<span class="oc-data-table-truncate oc-tooltip" style="--oc-data-table-truncate: {{ \Omniacss\Laravel\Attrs::css($column['truncate']) }}" data-tooltip="{{ $cell }}">{{ $cell }}</span>@else{{ $cell }}@endif</td>
                             @endforeach
                             <td data-oc-col="actions"><div class="flex gap-0.3 justify-flex-end">
                                 @if (isset($row['actions']))

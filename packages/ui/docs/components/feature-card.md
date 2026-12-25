@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/feature-card (version 0.19.6)
 
 The cards a company site uses everywhere: a service or a feature with an icon tile, a title and a short text and a quiet hover, and a card that is a whole link (an agent, a tool, a document) with a _more_ line that moves on hover. Put them in an `.oc-card-grid`; `--oc-card-min` sets how wide a column must be. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/feature-card.html`.
 

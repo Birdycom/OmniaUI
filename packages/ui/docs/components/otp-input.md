@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/otp-input (version 0.19.6)
 
 A single `<input>` (paste, autofill and password managers work) drawn as `--oc-otp-length` cells with monospaced font and a repeating gradient. Keep `maxlength` equal to the length. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/otp-input.html`.
 

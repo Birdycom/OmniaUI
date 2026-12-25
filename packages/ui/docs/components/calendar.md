@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/calendar (version 0.19.6)
 
 Month view markup and styling: a `table role="grid"` of day buttons with today, selected, outside-month, disabled and range states. The CSS is complete; building the grid for a month and updating `aria-selected` is your code (or the wrapper component). A native `<input type="date">` remains the no-JavaScript option. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/calendar.html`.
 

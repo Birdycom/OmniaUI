@@ -92,7 +92,7 @@
     $area = fn (array $values): string => implode(' ', array_map(fn ($pts) => $runPath($pts).' L'.$n2($pts[count($pts) - 1][0]).' 100 L'.$n2($pts[0][0]).' 100 Z', $runs($values)));
     $values = fn (int $i): string => implode(', ', array_map(fn ($s) => trim(($s['name'] ?? '').' '.$s['values'][$i]), array_filter($series, fn ($s) => $isPoint($s['values'][$i] ?? null))));
 @endphp
-<figure {{ $attributes->class(['oc-chart-line', 'oc-chart-line--'.$variant => $variant !== 'line', 'oc-chart-line--dots' => $dots, 'oc-chart-line--fade' => $fade])->merge(array_filter(['style' => $axisW ? '--oc-chart-line-axis-width: '.$axisW : null, 'data-selected' => $pick])) }}>
+<figure {{ $attributes->class(['oc-chart-line', 'oc-chart-line--'.$variant => $variant !== 'line', 'oc-chart-line--dots' => $dots, 'oc-chart-line--fade' => $fade])->merge(array_filter(['style' => $axisW ? '--oc-chart-line-axis-width: '.\Omniacss\Laravel\Attrs::css($axisW) : null, 'data-selected' => $pick])) }}>
     @if (filled($title) || filled($sub) || filled($value))
         <figcaption class="oc-chart-line__head">
             @if (filled($title))<span class="oc-chart-line__title">{{ $title }}</span>@endif
@@ -110,7 +110,7 @@
                     @php($d = $path($s['values'] ?? []))
                     <g class="oc-chart-line__series">
                         <path class="oc-chart-line__area" d="{{ $area($s['values'] ?? []) }}"/>
-                        <path @class(['oc-chart-line__path', 'oc-chart-line__path--dashed' => $s['dashed'] ?? false]) d="{{ $d }}"/>
+                        <path @ocClass(['oc-chart-line__path', 'oc-chart-line__path--dashed' => $s['dashed'] ?? false]) d="{{ $d }}"/>
                     </g>
                 @endforeach
             </svg>

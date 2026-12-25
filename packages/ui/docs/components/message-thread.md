@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/message-thread (version 0.19.6)
 
 One conversation in a frame: a header with the subject, the people, a status badge and an actions menu; a scroll area on a subtle wallpaper that opens at the newest message; the [chat composer](./chat-composer.md) pinned at the bottom; and a "Sending" overlay. The scroll position, the menu and the layout need no JavaScript. Install with `npx omniaui add message-thread`. [All components](../components.md).
 
-## Demo
+## Examples
 
 Scroll up to read older messages, open the menu with the three dots, or type a reply and press Send (or Ctrl + Enter). The optional script shows the sending state for a moment and appends your message; the view stays at the bottom by itself.
 

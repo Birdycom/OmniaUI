@@ -38,7 +38,7 @@
       @endif
       @endif
       @if (! $slot->isEmpty())
-      <ol @class(['oc-timeline', 'oc-timeline--accent' => $timelineAccent])>
+      <ol @ocClass(['oc-timeline', 'oc-timeline--accent' => $timelineAccent])>
               {{ $slot }}
       </ol>
       @elseif (is_array($timeline))

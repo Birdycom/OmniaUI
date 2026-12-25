@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/gallery (version 0.19.6)
 
 One large photo and thumbnails to switch, as on a product page. Every thumbnail is a label with a radio, so clicks, arrow keys and screen readers work without a script; `:has()` shows the photo at the same position (up to eight). [All components](../components.md).
 
-## Demo
+## Example
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/gallery.html`.
 

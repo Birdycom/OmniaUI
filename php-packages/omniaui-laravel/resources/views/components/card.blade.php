@@ -33,6 +33,6 @@
         <div class="oc-card-content">@if ($text !== null)<p class="oc-card-text">{{ $text }}</p>@endif{{ $slot }}</div>
     @endif
     @if (isset($footer) && trim((string) $footer) !== '')
-        <div @class(['oc-card-footer', 'oc-card-footer--divider' => $footerDivider, 'oc-card-footer--end' => $footerEnd, $footerClass => $footerClass])>{{ $footer }}</div>
+        <div @ocClass(['oc-card-footer', 'oc-card-footer--divider' => $footerDivider, 'oc-card-footer--end' => $footerEnd, $footerClass => $footerClass])>{{ $footer }}</div>
     @endif
 </div>

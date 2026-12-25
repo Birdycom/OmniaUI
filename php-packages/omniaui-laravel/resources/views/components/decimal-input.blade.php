@@ -54,7 +54,7 @@
     $input = $attributes->class(['oc-input', 'oc-decimal-input', 'oc-decimal-input--start' => $start])->merge(['type' => 'text', 'inputmode' => $integer ? 'numeric' : 'decimal', 'pattern' => $pattern, 'aria-invalid' => $error ? 'true' : null]);
 @endphp
 @if ($symbol)
-    <div @class(['oc-input-group', 'oc-input-group--affix', 'oc-input-group--error' => $error, (string) $groupClass => filled($groupClass)]) @if ($currency) data-currency="{{ strtoupper($currency) }}" @endif>
+    <div @ocClass(['oc-input-group', 'oc-input-group--affix', 'oc-input-group--error' => $error, (string) $groupClass => filled($groupClass)]) @if ($currency) data-currency="{{ strtoupper($currency) }}" @endif>
         @if ($before)
             <span class="oc-input-addon" aria-hidden="true">{{ $symbol }}</span>
         @endif
@@ -64,7 +64,7 @@
         @endunless
     </div>
 @elseif ($unit)
-    <div @class(['oc-decimal-field', (string) $groupClass => filled($groupClass)])>
+    <div @ocClass(['oc-decimal-field', (string) $groupClass => filled($groupClass)])>
         <input {{ $input }}>
         <span class="oc-decimal-field-unit">{{ $unit }}</span>
     </div>

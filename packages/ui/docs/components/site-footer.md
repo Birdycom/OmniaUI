@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/site-footer (version 0.19.6)
 
 Slim **footer bar** with a version line and links, as at the bottom of every OmniaCSS page. For a large footer with link columns, a newsletter field or social icons, use the [Site footer block](https://omniaui.eu/ui/blocks/site-footer). [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/site-footer.html`.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/confirm-dialog (version 0.19.6)
 
 A variant of the [alert dialog](./alert-dialog.md). Add `.oc-alert-dialog--confirm` for a larger icon ring, a close button, an optional typed confirmation and a third "discard" action. It is a native `<dialog>` with a `<form method="dialog">`, so no JavaScript is needed. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS; each example shows its markup in the HTML tab.
 

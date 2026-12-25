@@ -8,11 +8,11 @@
 @php
     $tag = $href !== null ? 'a' : 'article';
 @endphp
-<{{ $tag }} {{ $attributes->class(['oc-product-card', 'oc-reveal--fly' => $fly, 'oc-accent--'.$accent => $accent])->merge(array_filter(['href' => $href, 'style' => $flyX ? '--oc-fly-x: '.$flyX : null], fn ($v) => $v !== null)) }}>
+<{{ $tag }} {{ $attributes->class(['oc-product-card', 'oc-reveal--fly' => $fly, 'oc-accent--'.$accent => $accent])->merge(array_filter(['href' => $href, 'style' => $flyX ? '--oc-fly-x: '.\Omniacss\Laravel\Attrs::css($flyX) : null], fn ($v) => $v !== null)) }}>
     @if (isset($top) && trim((string) $top) !== '')
         <div class="oc-product-card__top">{{ $top }}</div>
     @endif
-    <h{{ $level }} class="oc-product-card__name">{{ $name }}@if ($badge) <span class="oc-product-card__badge oc-pill oc-pill--accent">{{ $badge }}</span>@endif</h{{ $level }}>
+    <h{{ \Omniacss\Laravel\Attrs::level($level) }} class="oc-product-card__name">{{ $name }}@if ($badge) <span class="oc-product-card__badge oc-pill oc-pill--accent">{{ $badge }}</span>@endif</h{{ \Omniacss\Laravel\Attrs::level($level) }}>
     @if ($tagline)
         <p class="oc-product-card__tagline">{{ $tagline }}</p>
     @endif

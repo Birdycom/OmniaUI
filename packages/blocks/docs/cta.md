@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/cta (version 0.19.6)
 
 A closing panel with a headline, one line of text and one or two buttons. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Live block with the HTML that builds it (HTML tab). Colors come from the theme tokens, so it follows light and dark mode.
 
@@ -347,6 +347,19 @@ class GlowCta extends Component
         </x-slot:actions>
     </x-oc::block.cta>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add cta
+# React, Vue and Blade
+npx omniaui add cta -f react
+npx omniaui add cta -f vue
+npx omniaui add cta -f blade
 ```
 
 ## Reference

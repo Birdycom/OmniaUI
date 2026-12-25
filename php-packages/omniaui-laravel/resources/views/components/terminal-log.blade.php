@@ -3,7 +3,7 @@
      'time' => ?, 'label' => ?]), title, status ("Live" + pulsing dot), prompt (text, or true for an empty prompt), height, label.
      Slot: extra lines (your own <p class="oc-terminal-log__line …"> markup). --}}
 @props(['lines' => [], 'title' => null, 'status' => null, 'prompt' => false, 'height' => null, 'label' => 'Log output'])
-<div {{ $attributes->class(['oc-terminal-log'])->merge($height ? ['style' => '--oc-terminal-log-height: '.$height] : []) }}>
+<div {{ $attributes->class(['oc-terminal-log'])->merge($height ? ['style' => '--oc-terminal-log-height: '.\Omniacss\Laravel\Attrs::css($height)] : []) }}>
     <div class="oc-terminal-log__bar">
         <i></i><i></i><i></i>
         @if ($title)

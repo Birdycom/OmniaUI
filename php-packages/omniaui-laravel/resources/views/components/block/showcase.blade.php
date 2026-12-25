@@ -25,15 +25,15 @@
     @if ((string) $cardMin === '20rem')
     <div class="oc-card-grid oc-card-grid--min-20">
     @else
-    <div class="oc-card-grid" style="--oc-card-min: {{ $cardMin }};">
+    <div class="oc-card-grid" style="--oc-card-min: {{ \Omniacss\Laravel\Attrs::css($cardMin) }};">
     @endif
       @if (is_array($projects))
       @foreach ($projects as $project)
       @continue (! is_array($project))
       @php($ocHref = \Omniacss\Laravel\Href::safe($project['href'] ?? null))
       @php($ocImage = \Omniacss\Laravel\Href::safe($project['image'] ?? null))
-      <{{ $ocHref !== null ? 'a' : 'span' }} @class(['oc-product-card', 'oc-accent--'.($project['accent'] ?? '') => ! empty($project['accent']) && is_scalar($project['accent']), 'p-0 overflow-hidden'])@if ($ocHref !== null) href="{{ $ocHref }}"@endif>
-        <span class="oc-browser-frame m-1"><span class="oc-browser-frame__bar"><i></i><i></i><i></i></span><span class="oc-browser-frame__body{{ ! empty($project['background']) ? ' oc-browser-frame__body--bg' : '' }}"@if (! empty($project['background'])) style="--oc-browser-frame-bg: {{ $project['background'] }}"@endif>@if ($ocImage !== null)<img src="{{ $ocImage }}" alt="{{ $project['imageAlt'] ?? '' }}">@endif</span></span>
+      <{{ $ocHref !== null ? 'a' : 'span' }} @ocClass(['oc-product-card', 'oc-accent--'.($project['accent'] ?? '') => ! empty($project['accent']) && is_scalar($project['accent']), 'p-0 overflow-hidden'])@if ($ocHref !== null) href="{{ $ocHref }}"@endif>
+        <span class="oc-browser-frame m-1"><span class="oc-browser-frame__bar"><i></i><i></i><i></i></span><span class="oc-browser-frame__body{{ ! empty($project['background']) ? ' oc-browser-frame__body--bg' : '' }}"@if (! empty($project['background'])) style="--oc-browser-frame-bg: {{ \Omniacss\Laravel\Attrs::css($project['background']) }}"@endif>@if ($ocImage !== null)<img src="{{ $ocImage }}" alt="{{ $project['imageAlt'] ?? '' }}">@endif</span></span>
         <span class="grid gap-0.5 p-1.5 pt-0">
           @if (! empty($project['pill'] ?? $project['tag'] ?? null))
           <span class="oc-pill oc-pill--accent justify-self-start">{{ $project['pill'] ?? $project['tag'] }}</span>

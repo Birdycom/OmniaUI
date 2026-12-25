@@ -35,11 +35,11 @@ export const BlockAuth = forwardRef<HTMLDivElement, BlockAuthProps>(function Blo
         {subtitle != null && <p className="oc-block-subtitle">{subtitle}</p>}
         <div className="oc-form-group">
           <label className="oc-label" htmlFor={`${id}-email`}>Email</label>
-          <input className="oc-input" id={`${id}-email`} name="email" type="email" placeholder={emailPlaceholder} />
+          <input className="oc-input" id={`${id}-email`} name="email" type="email" autoComplete="email" placeholder={emailPlaceholder} />
         </div>
         <div className="oc-form-group">
           <label className="oc-label" htmlFor={`${id}-password`}>Password</label>
-          <input className="oc-input" id={`${id}-password`} name="password" type="password" />
+          <input className="oc-input" id={`${id}-password`} name="password" type="password" autoComplete="current-password" />
         </div>
         <button className="oc-btn w-full" type="submit">{submitLabel}</button>
         {socialLabel != null && (

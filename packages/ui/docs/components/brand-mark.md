@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/brand-mark (version 0.19.6)
 
 Build the logo of a site from an icon and text instead of an image: the mark (an inline SVG or an `<img>`) with a soft glow in the brand color, the word mark with one part in the brand gradient, and a small tagline under it. Three sizes, for the header, the footer and a hero or map. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/brand-mark.html`.
 

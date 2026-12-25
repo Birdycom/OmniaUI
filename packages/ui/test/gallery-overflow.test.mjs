@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const CONTENT = "apps/site/src/content/ui";
-const PAGES = ["components", "blocks", "starter-kits"];
+const PAGES = ["components", "blocks"];
 
 /** The gallery card CSS (public/css/oc-docs-shell.css, block "Gallery cards"), as { selector: declarations } (the last
  *  rule wins, as in the browser). Since 0.18.0 the pages carry no <style> of their own; the page must use the cards. */
@@ -67,4 +67,12 @@ test("components: every gallery footer is plain text (no tooltip copy of a cut-o
   const src = fs.readFileSync(path.join(ROOT, CONTENT, "components.html"), "utf8");
   assert.doesNotMatch(src, /<small class="oc-tooltip" data-tooltip="omniaui add/);
   assert.match(src, /<small><i>omniaui add data-table --kind component<\/i>/, "the long data-table command is in the footer in full");
+});
+
+test("starter-kits: every picture of the kit picker exists, and no old gallery cards are left", () => {
+  const src = fs.readFileSync(path.join(ROOT, CONTENT, "starter-kits.html"), "utf8");
+  const pictures = [...new Set(src.match(/img\/starter-kits\/[\w.-]+/g) || [])];
+  assert.ok(pictures.length >= 14, `7 kits, light and dark (found ${pictures.length})`);
+  for (const p of pictures) assert.ok(fs.existsSync(path.join(ROOT, "public", p)), `${p} exists`);
+  assert.doesNotMatch(src, /class="gx-card/);
 });

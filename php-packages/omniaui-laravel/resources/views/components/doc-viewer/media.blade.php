@@ -2,7 +2,7 @@
      Preview inside <x-oc::doc-viewer>: props doc (one item of its items) and alt (aria-label / alt / iframe title). --}}
 @props(['doc' => [], 'alt' => ''])
 @if (empty($doc['src']))
-    <div @class(['oc-media-art', 'oc-media-art--'.($doc['art'] ?? '') => isset($doc['art'])]) role="img" aria-label="{{ $alt }}"></div>
+    <div @ocClass(['oc-media-art', 'oc-media-art--'.($doc['art'] ?? '') => isset($doc['art'])]) role="img" aria-label="{{ $alt }}"></div>
 @elseif (($doc['type'] ?? 'pdf') === 'video')
     <video src="{{ $doc['src'] }}" controls preload="metadata" aria-label="{{ $alt }}"></video>
 @elseif (($doc['type'] ?? 'pdf') === 'image')

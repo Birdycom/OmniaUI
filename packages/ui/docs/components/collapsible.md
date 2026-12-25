@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/collapsible (version 0.19.6)
 
 A native `<details>` that looks like a card. Use `open` for the default state. Unlike the accordion, sections are independent. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/collapsible.html`.
 

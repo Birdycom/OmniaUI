@@ -8,7 +8,7 @@
      image, an item without a safe src or a non-array item is skipped. --}}
 @props(['items' => [], 'min' => null, 'ratio' => null, 'lightbox' => false, 'lightboxId' => null])
 @php
-    $style = trim(($min ? '--oc-shot-min: '.$min.'; ' : '').($ratio ? '--oc-shot-ratio: '.$ratio.';' : ''));
+    $style = trim(($min ? '--oc-shot-min: '.\Omniacss\Laravel\Attrs::css($min).'; ' : '').($ratio ? '--oc-shot-ratio: '.\Omniacss\Laravel\Attrs::css($ratio).';' : ''));
     $items = array_values(array_filter(is_array($items) ? $items : [], fn ($item) => is_array($item) && \Omniacss\Laravel\Href::safe($item['src'] ?? null) !== null));
     $items = array_map(fn ($item) => array_replace($item, ['src' => \Omniacss\Laravel\Href::safe($item['src'])]), $items);
     $viewId = fn ($i) => ($lightboxId ?? 'oc-shot-'.substr(md5((string) json_encode($items)), 0, 8)).'-'.($i + 1);

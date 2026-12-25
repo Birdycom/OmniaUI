@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/message (version 0.19.6)
 
 One chat bubble: incoming on the left with the avatar, outgoing on the right in the primary tint. It carries the sender name, the time, a "Read" receipt, a reply quote, attachments, and actions that appear on hover or keyboard focus. Consecutive messages of one sender group by themselves with `:has()`, and a date divider or system line separates the days. Install with `npx omniaui add message`. [All components](../components.md).
 
-## Demo
+## Example
 
 Hover or tab to your own message to see the reply and delete actions. The second message of Lisa has no name and passes its avatar on, because it carries `--continued`. Put the list in a [message thread](./message-thread.md) for a scrolling conversation.
 

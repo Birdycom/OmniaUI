@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/counter (version 0.19.6)
 
 An animated number built with a registered custom property (`@property`) and a CSS counter: the browser animates the value, no JavaScript needed. Optionally it starts when the number scrolls into view.
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Set the target with `--oc-counter-to`. The markup is also available as the snippet `packages/ui/snippets/counter.html`.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/data-table (version 0.19.6)
 
 A list table for business apps. Optional type tabs with counts, one toolbar (title, settings menu, search, trash pills, table or cards), filter selects, the table in a rounded frame with rich name cells and soft row actions, and a footer with the count, rows per page and page numbers. Search, filters, sort, pages and bulk actions run in the browser; column width and row drag come with [OmniaUI Pro](./data-table.md#demo-pro). [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS; each example shows its markup in the HTML tab.
 

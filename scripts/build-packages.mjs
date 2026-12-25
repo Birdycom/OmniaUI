@@ -9,6 +9,7 @@
 
 import fs from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { transform } from "lightningcss";
 import { stripSourceMap } from "../packages/ui/bin/lib/copy-js.mjs";
 
@@ -47,11 +48,23 @@ const escapeContent = (css) => css.replace(/(\bcontent\s*:)([^;}]*)/g, (m, prop,
   // reset of .oc-btn was lost in the .min.css); put the none back.
   .replace(/(\bborder-image\s*:)\s*(?=[;}])/g, "$1none");
 
+// The palette (--color-*, 430 kB) is a file of @birdycom/omniacss that the build tools read. A page that links the .min.css
+// files has no build, so each .min.css carries the palette tokens it uses itself (0.19.6: without them the theme had no colors).
+// In a layer: palette tokens of the page itself always win.
+const PALETTE = "vendor/omniacss/dist/oc-colors.css";
+export function usedPalette(css, paletteCss) {
+  const palette = new Map([...paletteCss.matchAll(/^\s*(--color-[\w-]+):\s*([^;]+);/gm)].map((m) => [m[1], m[2]]));
+  const used = new Set();
+  const add = (text) => { for (const [, name] of text.matchAll(/var\((--color-[\w-]+)/g)) if (palette.has(name) && !used.has(name)) { used.add(name); add(palette.get(name)); } };
+  add(css);
+  return used.size ? `@layer oc-palette {\n  :root, :host {\n${[...used].sort().map((n) => `    ${n}: ${palette.get(n)};`).join("\n")}\n  }\n}\n` : "";
+}
+
 /** Write a CSS file and a minified copy next to it (<name>.min.css) for CDN use (jsDelivr/unpkg). */
 async function writeWithMin(file, css) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, css);
-  const { code } = transform({ filename: file, code: Buffer.from(css), minify: true, targets: MINIFY_TARGETS });
+  const { code } = transform({ filename: file, code: Buffer.from(usedPalette(css, await read(r(PALETTE))) + css), minify: true, targets: MINIFY_TARGETS });
   await fs.writeFile(file.replace(/\.css$/, ".min.css"), escapeContent(code.toString()));
   console.log("[packages]", path.relative(root, file), `(${css.length} bytes, min ${code.length} bytes)`);
 }
@@ -136,7 +149,7 @@ async function main() {
   console.log(`[packages] public/css: oc-components.css (${uiParts.length} parts), oc-code-syntax.css, oc-blocks.css`);
 }
 
-main().catch((err) => {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main().catch((err) => {
   console.error(err);
   process.exit(1);
 });

@@ -33,6 +33,8 @@ const SECTIONS = [
       { id: "frameworks-react", label: "React", href: "/ui/frameworks-react.html" },
       { id: "frameworks-vue", label: "Vue", href: "/ui/frameworks-vue.html" },
       { id: "frameworks-laravel", label: "Laravel", href: "/ui/frameworks-laravel.html" },
+      { id: "frameworks-go", label: "Go", href: "/ui/frameworks-go.html" },
+      { id: "frameworks-rust", label: "Rust", href: "/ui/frameworks-rust.html" },
       { id: "agents", label: "AI agents", href: "/ui/agents.html" },
     ],
   },
@@ -58,7 +60,9 @@ function readMeta(file) {
 const labelOf = (meta, id) => meta.nav || (meta.title || id).replace(/^Omnia(?:CSS|UI)(?: UI)? - /, "").replace(/ Blocks?$/, "");
 
 const pageFiles = (folder) => fs.readdirSync(path.join(contentDir, folder)).filter((f) => f.endsWith(".html"));
-const newest = newestOnPages(SECTIONS.flatMap((s) => pageFiles(s.folder).map((f) => fs.readFileSync(path.join(contentDir, s.folder, f), "utf8"))));
+// The hand-written menus (webicons, starter kits) get the same labels: their "updated" pages count towards the newest.
+const EXTRA_SOURCES = ["ui/webicons.html", "ui/icons/catalog.html", "ui/starter-kits.html"];
+const newest = newestOnPages([...SECTIONS.flatMap((s) => pageFiles(s.folder).map((f) => fs.readFileSync(path.join(contentDir, s.folder, f), "utf8"))), ...EXTRA_SOURCES.map((f) => fs.readFileSync(path.join(root, "apps/site/src/content", f), "utf8"))]);
 
 // Overview pages with their own content file (AI agents: apps/site/src/content/ui/agents.html) get the same New /
 // Updated label as the component and block pages.
@@ -104,4 +108,27 @@ for (const s of SECTIONS) {
   const count = sections.reduce((n, g) => n + g.items.length, 0);
   const fresh = sections.reduce((n, g) => n + g.items.filter((i) => i.new).length, 0);
   console.log(`[nav] public/data/${s.out}: ${count} items in ${sections.length} group(s), ${fresh} new in v${newest}`);
+}
+
+// The hand-written menus (webicons, starter kits): drop the old labels, then set "new" / "updated" on the items whose
+// href points to a content file (no "#"): the same freshness as the generated menus. Written back only when it changed.
+for (const file of ["oc-icons-nav.json", "oc-starter-kits-nav.json"]) {
+  const full = path.join(root, "public/data", file);
+  const before = fs.readFileSync(full, "utf8");
+  const data = JSON.parse(before);
+  for (const section of data.leftSections || []) {
+    for (const item of section.items || []) {
+      delete item.new;
+      delete item.updated;
+      const href = item.href || "";
+      if (href.includes("#")) continue;
+      const content = path.join(contentDir, href.replace(/^\/ui\//, "").replace(/[?#].*$/, ""));
+      if (!fs.existsSync(content)) continue;
+      const fresh = freshness(fs.readFileSync(content, "utf8"), newest);
+      if (fresh === "new") item.new = newest;
+      if (fresh === "updated") item.updated = newest;
+    }
+  }
+  const after = JSON.stringify(data, null, 2) + (before.endsWith("\r\n") ? "\r\n" : "\n");
+  if (after !== before) fs.writeFileSync(full, after);
 }

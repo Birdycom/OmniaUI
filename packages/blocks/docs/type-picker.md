@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/type-picker (version 0.19.6)
 
 A gallery of the content types a user can add to a page, a step or a lesson. Every card is a label around a radio, so picking works with a click, a tap or the arrow keys without JavaScript, and each card shows a small real example of the block instead of grey bars. Install with `npx omniaui add type-picker`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Native radios in cards; the search field and the category chips use a few optional lines of script.
 
@@ -901,6 +901,19 @@ class TypePickerAction extends Component
     <x-oc::block.type-picker mode="action" draggable title="Add to Step 1" text="Click a card to add it, or drag it into the step."
         :search="false" :options="$this->options()" title-id="oc-pick-title" class="max-inline-size-26" />
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add type-picker
+# React, Vue and Blade
+npx omniaui add type-picker -f react
+npx omniaui add type-picker -f vue
+npx omniaui add type-picker -f blade
 ```
 
 ## Reference

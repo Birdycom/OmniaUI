@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/module-header (version 0.19.6)
 
 The title band of a module page (CRM, Finance, Inventory...). The tint follows the theme primary token. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 The header of one app module: icon, title, a line of text and status badges, then a back link and the main action. Snippet: `packages/blocks/blocks/module-header.html`.
 
@@ -252,6 +252,19 @@ class ProductsHeader extends Component
         <x-slot:icon><x-oc::webicon name="mdi:file-document-outline" bare /></x-slot:icon>
     </x-oc::block.module-header>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add module-header
+# React, Vue and Blade
+npx omniaui add module-header -f react
+npx omniaui add module-header -f vue
+npx omniaui add module-header -f blade
 ```
 
 ## Reference

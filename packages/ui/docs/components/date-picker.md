@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/date-picker (version 0.19.6)
 
 A button that opens a calendar in a popover and shows the chosen date. Zero-JavaScript alternative: a native date input with the themed `.oc-input`. The popover gives top layer, light dismiss and Esc; the date logic is yours. The demo includes a small script that renders the month, steps months, picks a day and handles the calendar keys. [All components](../components.md).
 
-## Demo
+## Examples
 
 HTML and CSS, plus a small script that runs the calendar. The markup is also available as the snippet `packages/ui/snippets/date-picker.html`.
 

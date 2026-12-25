@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/button-group (version 0.19.6)
 
 Joins several buttons into one segmented control: shared borders, rounded outer corners only. It is the existing `.oc-btn-group`, now registered with its own snippet, a vertical modifier and a text addon. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/button-group.html`.
 

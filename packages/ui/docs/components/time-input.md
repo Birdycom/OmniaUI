@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/time-input (version 0.19.6)
 
 A 24-hour time field (`HH:mm`) that looks the same in every locale. It is a short text field with a `pattern` and a `<datalist>` of suggested slots. For booking forms, the slot list shows the times as radio chips. No JavaScript; the wrappers add the colon while typing (`0930` → `09:30`). [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/time-input.html`.
 

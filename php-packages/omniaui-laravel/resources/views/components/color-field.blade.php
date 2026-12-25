@@ -32,7 +32,7 @@
         @if (count($checks))
             <ul class="oc-color-field-report" aria-live="polite" data-ok="{{ $L['ok'] }}" data-low="{{ $L['low'] }}" data-light="#ffffff" data-dark="#0b1020">
                 @foreach ($checks as $c)
-                    <li class="oc-color-field-check" data-ok="{{ $c['ok'] ? 'true' : 'false' }}" data-min="{{ $c['min'] }}"@if ($c['dot']) data-bg="{{ $c['bg'] }}"@endif><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: {{ $c['bg'] }}@if ($c['fg']); --oc-color-field-fg: {{ $c['fg'] }}@endif">@if ($c['dot'])<i style="--oc-color-field-dot: {{ $c['dot'] }}"></i>@else{{ 'Aa' }}@endif</span><span>{{ $c['label'] }}</span><span class="oc-color-field-ratio">{{ number_format($c['ratio'], 1) }}:1 · {{ $c['ok'] ? $L['ok'] : $L['low'] }}</span></li>
+                    <li class="oc-color-field-check" data-ok="{{ $c['ok'] ? 'true' : 'false' }}" data-min="{{ $c['min'] }}"@if ($c['dot']) data-bg="{{ $c['bg'] }}"@endif><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: {{ \Omniacss\Laravel\Attrs::css($c['bg']) }}@if ($c['fg']); --oc-color-field-fg: {{ \Omniacss\Laravel\Attrs::css($c['fg']) }}@endif">@if ($c['dot'])<i style="--oc-color-field-dot: {{ \Omniacss\Laravel\Attrs::css($c['dot']) }}"></i>@else{{ 'Aa' }}@endif</span><span>{{ $c['label'] }}</span><span class="oc-color-field-ratio">{{ number_format($c['ratio'], 1) }}:1 · {{ $c['ok'] ? $L['ok'] : $L['low'] }}</span></li>
                 @endforeach
             </ul>
         @endif

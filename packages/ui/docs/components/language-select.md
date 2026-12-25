@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/language-select (version 0.19.6)
 
 A compact locale or currency switcher for a site header. It is a native `<select>` in a small pill with a leading icon, so mobile users get the system picker and keyboards work out of the box. Your app listens to `change` (navigate to `/nl/`, set a cookie, or submit the form). [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/language-select.html`.
 

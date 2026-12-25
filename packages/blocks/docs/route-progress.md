@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/route-progress (version 0.19.6)
 
 What a visitor or a team sees while walking a route, a tour or a course: how far they are, the next step with its distance, and every step on one line with its state (done, wrong, current, to do, locked). It needs no JavaScript: your app sets the states and the numbers. Install with `npx omniaui add route-progress`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS: every step and the next-step card are buttons your app connects to its own screens.
 
@@ -333,6 +333,19 @@ class RouteFinish extends Component
         :next="['tone' => 'finish', 'icon' => 'mdi:flag-checkered', 'title' => 'The finish is open', 'sub' => 'Check in at the finish to end the route', 'meta' => '350 m', 'attributes' => ['wire:click' => 'checkIn']]"
         :steps="$steps" />
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add route-progress
+# React, Vue and Blade
+npx omniaui add route-progress -f react
+npx omniaui add route-progress -f vue
+npx omniaui add route-progress -f blade
 ```
 
 ## Reference

@@ -5,7 +5,7 @@
      <button type="button">, with the same class (no href="#"). --}}
 @props(['items' => [], 'label' => 'Navigation', 'variant' => null])
 <nav {{ $attributes->merge(['aria-label' => $label]) }}>
-    <ul @class(['oc-navmenu', 'oc-navmenu--'.$variant => $variant])>
+    <ul @ocClass(['oc-navmenu', 'oc-navmenu--'.$variant => $variant])>
         @foreach ($items as $i => $item)
             <li>
                 @if (! empty($item['children']))

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/code (version 0.19.6)
 
 Syntax-highlighted code with line numbers in the Omnia Dark theme, the same on light and dark pages. Tokens are wrapped in `.hl-*` spans ahead of time (at build time or on the server), so the page needs no highlighting script. [Full syntax theme in the OmniaCSS docs](https://omniacss.eu/docs/code-syntax).
 
-## Demo
+## Examples
 
 Plain HTML and CSS: a gutter with line numbers next to `pre.code-preview`; the colors come from the `.hl-*` spans.
 

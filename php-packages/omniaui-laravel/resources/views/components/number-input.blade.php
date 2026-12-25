@@ -2,7 +2,7 @@
      OmniaUI number input. Props: name, value, size (sm), block, error, decrement / increment (button labels).
      Attributes (min, max, step, wire:model, aria-label...) go to the input. --}}
 @props(['name' => null, 'value' => null, 'size' => null, 'block' => false, 'error' => false, 'decrement' => 'Decrease', 'increment' => 'Increase'])
-<div @class(['oc-number-input', 'oc-number-input--sm' => $size === 'sm', 'oc-number-input--block' => $block, 'oc-number-input--error' => $error])>
+<div @ocClass(['oc-number-input', 'oc-number-input--sm' => $size === 'sm', 'oc-number-input--block' => $block, 'oc-number-input--error' => $error])>
     <button class="oc-number-input-step" type="button" data-oc-step="-1" aria-label="{{ $decrement }}">&minus;</button>
     <input {{ $attributes->class(['oc-number-input-field'])->merge(['type' => 'number', 'name' => $name, 'value' => $value, 'aria-invalid' => $error ? 'true' : null]) }}>
     <button class="oc-number-input-step" type="button" data-oc-step="1" aria-label="{{ $increment }}">+</button>

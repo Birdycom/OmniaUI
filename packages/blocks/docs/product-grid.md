@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/product-grid (version 0.19.6)
 
 Grid of product cards. Every card can have its own accent color (.oc-accent--green, --orange, --violet, --cyan, ...): icon tile, tagline and hover border follow it. On hover the card lifts a few pixels after a short delay (0.3s ease, 0.08s), without a glow. Install with `npx omniaui add product-grid`. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 Product cards with an icon, a type label, a one-line pitch and a link. Cards in one row keep the same height.
 
@@ -129,6 +129,19 @@ class ProductGrid extends Component
 <div>
     <x-oc::block.product-grid eyebrow="Software" title="Products, custom work and tools. All our own work." :products="$products" />
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add product-grid
+# React, Vue and Blade
+npx omniaui add product-grid -f react
+npx omniaui add product-grid -f vue
+npx omniaui add product-grid -f blade
 ```
 
 ## Reference

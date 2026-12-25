@@ -31,11 +31,11 @@
     @endif
     <div class="oc-form-group">
       <label class="oc-label" for="{{ $ocId }}-email">Email</label>
-      <input class="oc-input" id="{{ $ocId }}-email" name="email" type="email"@if ($emailPlaceholder) placeholder="{{ $emailPlaceholder }}"@endif>
+      <input class="oc-input" id="{{ $ocId }}-email" name="email" type="email" autocomplete="email"@if ($emailPlaceholder) placeholder="{{ $emailPlaceholder }}"@endif>
     </div>
     <div class="oc-form-group">
       <label class="oc-label" for="{{ $ocId }}-password">Password</label>
-      <input class="oc-input" id="{{ $ocId }}-password" name="password" type="password">
+      <input class="oc-input" id="{{ $ocId }}-password" name="password" type="password" autocomplete="current-password">
     </div>
     <button class="oc-btn w-full" type="submit">{{ $submitLabel }}</button>
     @if ($ocFilled($socialLabel))

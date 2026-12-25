@@ -26,7 +26,7 @@
 @endphp
 <dialog {{ $attributes->class(['oc-modal'])->merge(['id' => $id, 'closedby' => 'any', 'aria-labelledby' => $id.'-title', 'aria-describedby' => $id.'-text']) }}>
     <div class="oc-modal-content oc-alert-dialog oc-alert-dialog--{{ $type }} oc-alert-dialog--confirm">
-        <button @class(['oc-alert-dialog-close', 'oc-close--round' => $closeRound, $closeClass => $closeClass]) type="button" command="close" commandfor="{{ $id }}" aria-label="Close">&times;</button>
+        <button @ocClass(['oc-alert-dialog-close', 'oc-close--round' => $closeRound, $closeClass => $closeClass]) type="button" command="close" commandfor="{{ $id }}" aria-label="Close">&times;</button>
         <span class="oc-alert-dialog-icon" aria-hidden="true">{{ $glyph }}</span>
         <h2 class="oc-modal-title" id="{{ $id }}-title">{{ $title }}</h2>
         <form class="oc-alert-dialog-form" method="{{ $method }}" @if ($action) action="{{ $action }}" @endif>

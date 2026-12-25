@@ -26,7 +26,7 @@
         ]) }}>
     </div>
     @unless ($hidePreview)
-    <figure @class(['oc-barcode-preview', 'oc-barcode-preview--empty' => blank($value) || $message]) aria-label="Barcode preview">
+    <figure @ocClass(['oc-barcode-preview', 'oc-barcode-preview--empty' => blank($value) || $message]) aria-label="Barcode preview">
         @if ($preview && ! $message)
             {{ $preview }}
         @else

@@ -44,7 +44,7 @@
         'data-oc-readonly' => $readonly ? '' : null,
         'data-oc-labels' => count((array) $labels) ? json_encode((array) $labels) : null,
         'aria-invalid' => $invalid ? 'true' : null,
-        'style' => $minHeight ? '--oc-rich-text-min-height: '.$minHeight : null,
+        'style' => $minHeight ? '--oc-rich-text-min-height: '.\Omniacss\Laravel\Attrs::css($minHeight) : null,
     ], fn ($v) => $v !== null && $v !== false);
 @endphp
 <div {{ $attributes->class(['oc-rich-text', 'oc-rich-text--paper' => $paper, 'oc-rich-text--error' => $invalid])->merge($root) }}>

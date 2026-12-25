@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/date-field (version 0.19.6)
 
 A date picker for planning: calendar icon | line | date, and the ISO week at the end when it matters (planning, deliveries). The date is a native `<input type="date">`, so the picker, keyboard and locale come from the browser. [All components](../components.md).
 
-## Demo
+## Example
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/date-field.html`.
 

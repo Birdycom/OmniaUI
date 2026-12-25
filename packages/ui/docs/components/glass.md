@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/glass (version 0.19.6)
 
 See-through surfaces in the "liquid glass" style: a see-through sheet with light inside its edge and a soft shadow, and lighter panels inside it. In Chrome and Edge the small script `oc-glass-lens.js` turns it into a real lens: the backdrop stays sharp and bends along the edge; other browsers show frosted glass. For a widget or a floating panel over a photo or a gradient, and for a desktop window (Electron, Tauri) with Windows acrylic or macOS vibrancy behind a transparent page. Cards inside a sheet turn into glass panels by themselves. With "reduce transparency" switched on, the surfaces turn solid. [All components](../components.md).
 
-## Demo
+## Examples
 
 The lens over a landscape, then a usage widget over a photo: the sheet, a panel with a meter, a card, a hairline. The backdrop stays recognisable through the glass. This page loads `oc-glass-lens.js`.
 

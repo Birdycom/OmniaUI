@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/data-table (version 0.19.6)
 
 The list page pattern: a card that holds a toolbar (search, status pills), a sortable table with selection and row actions, and a footer with the entry count, page size and pages. With `data-table.js` it works in the browser (try search, the pills, sorting, selecting and deleting); server side (Livewire) the same look renders links instead. Type tabs, filter selects, rich name cells and cards: the [Data table component](https://omniaui.eu/ui/components/data-table). [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 HTML and CSS plus `data-table.js`. Below: the markup that builds it, also available as the snippet `packages/blocks/blocks/data-table.html`.
 
@@ -1100,6 +1100,19 @@ class ArticlesServerTable extends DataTable
 
 {{-- resources/views/articles/index.blade.php --}}
 <livewire:articles-server-table />
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add data-table
+# React, Vue and Blade
+npx omniaui add data-table -f react
+npx omniaui add data-table -f vue
+npx omniaui add data-table -f blade
 ```
 
 ## Reference

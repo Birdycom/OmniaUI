@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/step-view (version 0.19.6)
 
 One step of a route, a tour or a course as the visitor sees it: a picture, the title and place, the text, what to do here, the content blocks the writer added (tip, note, link, countdown) and a question. The blocks are free components (collapsible, alert, button, radio cards); the block puts them in one calm reading column. Install with `npx omniaui add step-view`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Your app runs the countdown and sends the answer.
 
@@ -540,6 +540,19 @@ class StepAnswer extends Component
         </x-slot:feedback>
     </x-oc::block.step-view>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add step-view
+# React, Vue and Blade
+npx omniaui add step-view -f react
+npx omniaui add step-view -f vue
+npx omniaui add step-view -f blade
 ```
 
 ## Reference

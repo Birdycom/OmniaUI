@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/stats (version 0.19.6)
 
 Responsive grid of key metric cards. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Four stat cards. Live block with the HTML that builds it (HTML tab). Colors come from the theme tokens, so it follows light and dark mode.
 
@@ -243,6 +243,19 @@ class StatsCounter extends Component
         </div>
     @endforeach
 </x-oc::block.stats-counter>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add stats
+# React, Vue and Blade
+npx omniaui add stats -f react
+npx omniaui add stats -f vue
+npx omniaui add stats -f blade
 ```
 
 ## Reference

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/segmented (version 0.19.6)
 
 Radio inputs inside labels; `:has(input:checked)` highlights the active segment. Arrow keys, form submission and `name` grouping work natively. [All components](../components.md).
 
-## Demo
+## Example
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/segmented.html`.
 

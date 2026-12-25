@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/heading (version 0.19.6)
 
 Title and description pair for pages and settings sections. `--sm` is the compact section variant. [All components](../components.md).
 
-## Demo
+## Example
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/heading.html`.
 

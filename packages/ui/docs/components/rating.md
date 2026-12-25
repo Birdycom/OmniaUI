@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/rating (version 0.19.6)
 
 Stars for reviews. `.oc-rating` shows a score (4.5 fills four and a half stars); `.oc-rating-input` is five radio buttons drawn as stars, with a hover preview, keyboard arrows and a normal form value. Both are CSS only. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/rating.html`.
 

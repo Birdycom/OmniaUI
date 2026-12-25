@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/tag-input (version 0.19.6)
 
 Chips (`.oc-tag`) can be used alone as labels. `.oc-tag-input` wraps chips and a text field in one bordered control. Adding on Enter and removing are handled by the wrapper component. [All components](../components.md).
 
-## Demo
+## Example
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/tag-input.html`. Type a tag and press Enter or a comma, click × to remove one, or pick a suggestion.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/hero (version 0.19.6)
 
 Full-width hero sections for landing pages: centered or split layout. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Live block with the HTML that builds it (HTML tab). Colors come from the theme tokens, so it follows light and dark mode.
 
@@ -320,6 +320,19 @@ class PageHero extends Component
         </x-slot:actions>
     </x-oc::block.page-hero>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add hero
+# React, Vue and Blade
+npx omniaui add hero -f react
+npx omniaui add hero -f vue
+npx omniaui add hero -f blade
 ```
 
 ## Reference

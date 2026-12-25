@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/lightbox (version 0.19.6)
 
 A full-screen image viewer on a native `<dialog>`: dark blurred backdrop, previous / next, a "2 / 5" counter and a caption. Thumbnails open it with invoker commands, the photos sit in a scroll-snap track and the arrows are plain links, so it works **without JavaScript**. [All components](../components.md).
 
-## Demo
+## Examples
 
 Click a thumbnail. Use the arrows, swipe, or the arrow keys; Esc or a click on the backdrop closes the viewer. The tiny script only makes each thumbnail open at its own photo.
 

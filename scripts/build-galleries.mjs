@@ -12,7 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { COMPONENT_CATEGORIES, BLOCK_CATEGORIES, byCategoryOrder } from "./lib/categories.mjs";
-import { freshness, introducedIn, newestOnPages } from "./lib/page-version.mjs";
+import { freshness, introducedIn, newestOnPages, newestVersion } from "./lib/page-version.mjs";
 import { proLabel } from "../apps/site/src/lib/pro.mjs";
 import { RELEASES } from "../apps/site/src/lib/site.mjs";
 
@@ -117,13 +117,16 @@ const tone = (t) => `gx-tone--${t}`;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const dateText = (iso) => { const [y, m, d] = String(iso).split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 
-/** The "What is new" panel of one gallery: the new pages, then the updated ones, all as chips (Pro ones marked). */
+/** The "What is new" panel of one gallery: the new pages, then the updated ones, all as chips (Pro ones marked), then the
+ *  "improved" sentences of the newest release that name this kind. The title always names the newest version, even when
+ *  no page of this kind is fresh: the release notes still say what changed. */
 function freshPanel(kind, pages, newest) {
   if (!newest) return "";
   const byTitle = (a, b) => a.title.localeCompare(b.title);
   const fresh = pages.filter((p) => freshness(p.src, newest) === "new").sort(byTitle);
   const updated = pages.filter((p) => freshness(p.src, newest) === "updated").sort(byTitle);
-  if (!fresh.length && !updated.length) return "";
+  const notes = (RELEASES[0]?.notes?.improved || []).filter((n) => new RegExp(kind.slice(0, -1), "i").test(n));
+  if (!fresh.length && !updated.length && !notes.length) return "";
   const chip = (p) => `<a class="dx-new-chip" href="${kind}/${p.name}.html">${esc(p.title)}${p.pro === "all" ? "<em>Pro</em>" : ""}</a>`;
   const group = (title, items) => items.length ? `<div class="dx-new-group"><h3>${title} <small>${items.length}</small></h3><div class="dx-new-chips">${items.map(chip).join("")}</div></div>` : "";
   const latest = RELEASES[0];
@@ -131,6 +134,7 @@ function freshPanel(kind, pages, newest) {
         <aside class="dx-new" id="whats-new" aria-labelledby="whats-new-title">
           <div class="dx-new-head"><span class="dx-new-badge">New</span><h2 id="whats-new-title">What is new in v${newest}</h2>
           ${latest ? `<p>Latest release <b>v${esc(latest.version)}</b> on ${dateText(latest.date)}. <a href="components.html">All components</a> · <a href="blocks.html">All blocks</a></p>` : ""}</div>
+          ${notes.length ? `<ul class="dx-new-notes">${notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
           ${group(`New ${kind}`, fresh)}${group(`Updated ${kind}`, updated)}
         </aside>`;
 }
@@ -182,7 +186,7 @@ const KINDS = {
 
 // "New" / "Updated" = the newest release that any page names, also in a demo badge (components and blocks together), so
 // the badge moves on by itself: once a v0.15.0 demo exists, the v0.14.1 pages lose it.
-const newest = newestOnPages(Object.keys(KINDS).flatMap((kind) => readPages(kind).map((p) => p.src)));
+const newest = newestVersion([newestOnPages(Object.keys(KINDS).flatMap((kind) => readPages(kind).map((p) => p.src))), ...(RELEASES[0]?.version ? [RELEASES[0].version] : [])]);
 
 const allCounts = {};
 for (const [kind, k] of Object.entries(KINDS)) {

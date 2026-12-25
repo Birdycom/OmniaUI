@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/launcher-card (version 0.19.6)
 
 Use an `<a>` for navigation or a `<button>` for in-page switching. The active section uses `aria-current="true"`, a module you cannot open `aria-disabled="true"`. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/ui/snippets/launcher-card.html`.
 

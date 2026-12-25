@@ -7,7 +7,7 @@
     $name = $name ?: 'oc-zoom-'.substr(md5(uniqid('', true)), 0, 6);
     $preset = in_array($ratio, ['square', 'photo'], true) ? $ratio : null;
     // Without a toolbar the start level is written straight to --oc-zoom.
-    $style = trim(($ratio && ! $preset ? '--oc-image-zoom-ratio: '.$ratio.'; ' : '').(! count($levels) && $zoom != 1 ? '--oc-zoom: '.$zoom : ''));
+    $style = trim(($ratio && ! $preset ? '--oc-image-zoom-ratio: '.\Omniacss\Laravel\Attrs::css($ratio).'; ' : '').(! count($levels) && $zoom != 1 ? '--oc-zoom: '.\Omniacss\Laravel\Attrs::css($zoom) : ''));
 @endphp
 <div {{ $attributes->class(['oc-image-zoom', 'oc-image-zoom--'.$preset => $preset])->merge($style ? ['style' => $style] : []) }}>
     @if (count($levels))

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/code-window (version 0.19.6)
 
 **Code window**: a code sample in a window frame with traffic-light dots, a file name and a **copy button**. The syntax colors come from the [Code block](./code.md); the window and the button are the pieces the docs and the homepage use. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/code-window.html`.
 

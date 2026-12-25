@@ -25,7 +25,7 @@
             $tag = $ocHref !== null ? 'a' : 'button';
         @endphp
         @if (empty($item['attributes']))
-        <{{ $tag }} @class(['oc-dropdown-item', 'oc-dropdown-item--destructive' => ! empty($item['destructive'])]) @if ($tag === 'a') href="{{ $ocHref }}" @else type="button" @endif role="{{ $check ? 'menuitemcheckbox' : 'menuitem' }}" @if ($check) aria-checked="{{ $item['checked'] ? 'true' : 'false' }}" @endif @if ($tag === 'button') @disabled(! empty($item['disabled'])) @endif>{{ $item['label'] ?? '' }}@if (isset($item['shortcut'])) <span class="oc-dropdown-shortcut">{{ $item['shortcut'] }}</span>@endif</{{ $tag }}>
+        <{{ $tag }} @ocClass(['oc-dropdown-item', 'oc-dropdown-item--destructive' => ! empty($item['destructive'])]) @if ($tag === 'a') href="{{ $ocHref }}" @else type="button" @endif role="{{ $check ? 'menuitemcheckbox' : 'menuitem' }}" @if ($check) aria-checked="{{ $item['checked'] ? 'true' : 'false' }}" @endif @if ($tag === 'button') @disabled(! empty($item['disabled'])) @endif>{{ $item['label'] ?? '' }}@if (isset($item['shortcut'])) <span class="oc-dropdown-shortcut">{{ $item['shortcut'] }}</span>@endif</{{ $tag }}>
         @else
         <{{ $tag }} {{ \Omniacss\Laravel\Attrs::bag($item['attributes'])->class(['oc-dropdown-item', 'oc-dropdown-item--destructive' => ! empty($item['destructive'])])->merge(array_filter([
             'href' => $ocHref,

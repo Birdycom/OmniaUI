@@ -26,6 +26,7 @@ import { compatTable, hasCompat, mdnLink, supportSummary } from "./compat.mjs";
 import { REPO, CONTENT } from "./site.mjs";
 import { proLabel } from "./pro.mjs";
 import { apiSection, proApiSection } from "./api-section.mjs";
+import { componentHead, blockHead, fillJumpList } from "./page-parts.mjs";
 import { isMarkdownPage } from "../../../../scripts/lib/page-md.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/&amp;|&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
@@ -650,6 +651,21 @@ export function transform(content, route = "", { head = "" } = {}) {
     replaceWithHtml(document, el, compatTable((el.getAttribute("features") || "").split(/\s+/).filter(Boolean)));
   }
 
+  // 3e. Component pages: badges under the title, builder and facts, variant table (page-parts.mjs)
+  componentHead(body, route, {
+    js: [...new Set([...`${head} ${content}`.matchAll(/\/js\/(oc-[\w-]+\.js)/g)].map((m) => m[1]))],
+    // A script in the preview itself; the one of a Vue code tab does not count.
+    inline: /<script(?![^>]*\bsrc=)/i.test(content.replace(/<oc-code[\s\S]*?<\/oc-code>/g, "")),
+    snippet: fs.existsSync(path.join(REPO, `packages/ui/snippets/${route.split("/").pop()}`)),
+  });
+
+  const blockName = route.match(/^ui\/blocks\/([a-z0-9-]+)\.html$/)?.[1];
+  if (blockName) {
+    const f = uiSourceFiles("blocks", blockName);
+    const free = f.snippets.includes(`packages/blocks/blocks/${blockName}.html`);
+    blockHead(body, route, { code: codeBlock, frameworks: free ? ["react", "vue", "blade"].filter((k) => f[k]) : [] });
+  }
+
   // 4. "Show more" tables without JavaScript
   for (const btn of [...body.querySelectorAll("button.oc-expandable-table__trigger")]) {
     replaceWithHtml(document, btn, `<label class="${btn.className}"><input type="checkbox" class="oc-expandable-table__toggle"><span class="oc-expandable-table__more">Show more</span><span class="oc-expandable-table__less">Show less</span></label>`);
@@ -659,8 +675,9 @@ export function transform(content, route = "", { head = "" } = {}) {
   const toc = [];
   const used = new Set([...body.querySelectorAll("[id]")].map((e) => e.id));
   for (const h of body.querySelectorAll("h2, h3")) {
-    const text = h.textContent.replace(/\s+/g, " ").trim();
-    if (!text || h.closest(".oc-demo, .oc-compat, .oc-preview, header, nav") || (h.localName === "h3" && h.closest(".oc-section-footer, section#source"))) continue;
+    // The version badge of a heading is no part of its name.
+    const text = (h.querySelector(".oc-badge-version") ? [...h.childNodes].filter((n) => !n.classList?.contains("oc-badge-version")).map((n) => n.textContent).join("") : h.textContent).replace(/\s+/g, " ").trim();
+    if (!text || h.closest(".oc-demo, .oc-compat, .oc-preview, .ocp-lead, header, nav") || (h.localName === "h3" && h.closest(".oc-section-footer, section#source"))) continue;
     if (!h.id) {
       let id = slug(text);
       for (let i = 2; used.has(id); i++) id = `${slug(text)}-${i}`;
@@ -681,5 +698,6 @@ export function transform(content, route = "", { head = "" } = {}) {
     code.innerHTML = escText(t).replace(/(?<=\S)([_/|=]|\.(?=[a-z]))(?=.)/gi, "$1<wbr>").replace(/(?<=[^\s>])\[/g, "<wbr>[");
   }
 
+  fillJumpList(body, toc);
   return { html: body.innerHTML, toc };
 }

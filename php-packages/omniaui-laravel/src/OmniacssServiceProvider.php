@@ -36,6 +36,9 @@ class OmniacssServiceProvider extends ServiceProvider
         // @omniacss  or  @omniacss('cdn')
         Blade::directive('omniacss', fn (string $expression): string => "<?php echo \\Omniacss\\Laravel\\Assets::render({$expression}); ?>");
 
+        // @ocClass(['a', 'b' => $on]): @class with escaped values (a class name can come from data)
+        Blade::directive('ocClass', fn (string $expression): string => "class=\"<?php echo \\Omniacss\\Laravel\\Attrs::classes({$expression}); ?>\"");
+
         // <x-slot:icon>...</x-slot:icon>Dashboard: Blade turns the closing tag into " @endslot", and a word right after it
         // makes "@endslotDashboard", which is no directive, so the slot never closes (an open output buffer, broken page).
         Blade::precompiler(self::closeSlotsBeforeText(...));

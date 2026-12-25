@@ -17,4 +17,4 @@
     'aria-controls' => $name.'-'.$key,
     'data-state' => $on ? 'active' : 'inactive',
     'wire:click' => $wire ? '$set('.\Illuminate\Support\Js::from((string) $wire).', '.\Illuminate\Support\Js::from((string) $value).')' : null,
-]) }} @disabled($disabled)>@if ($icon)<x-oc::webicon :name="$icon" bare fallback="iconify" />@endif{{ $slot }}@if ($count !== null && $count !== '')<span @class(['oc-data-table-tab-count', 'oc-data-table-tab-count--'.$tone => in_array($tone, ['success', 'info', 'warning'], true)])>{{ $count }}</span>@endif</button>
+]) }} @disabled($disabled)>@if ($icon)<x-oc::webicon :name="$icon" bare fallback="iconify" />@endif{{ $slot }}@if ($count !== null && $count !== '')<span @ocClass(['oc-data-table-tab-count', 'oc-data-table-tab-count--'.$tone => in_array($tone, ['success', 'info', 'warning'], true)])>{{ $count }}</span>@endif</button>

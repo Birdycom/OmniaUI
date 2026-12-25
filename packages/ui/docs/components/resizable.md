@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/resizable (version 0.19.6)
 
 Split panes whose size the user can change. This version uses the native CSS `resize` property: drag the grip in the corner of the resizable pane. Free-form drag handles between panes with keyboard support need a small script. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Drag the grip in the bottom corner of the first pane. The markup is also available as the snippet `packages/ui/snippets/resizable.html`.
 

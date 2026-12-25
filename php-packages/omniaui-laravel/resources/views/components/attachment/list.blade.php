@@ -8,7 +8,7 @@
     'label' => 'Files in this message',
 ])
 @if (! $slot->isEmpty() || ! empty($items))
-<{{ $as }} {{ $attributes->class(['oc-attachment-list', 'oc-attachment-list--stack' => $stack])->merge(['aria-label' => $label]) }}>
+<{{ \Omniacss\Laravel\Attrs::tag($as, 'span') }} {{ $attributes->class(['oc-attachment-list', 'oc-attachment-list--stack' => $stack])->merge(['aria-label' => $label]) }}>
     @if ($slot->isEmpty())
         @foreach ($items as $file)
             @if ($as === 'ul')<li>@endif
@@ -18,5 +18,5 @@
     @else
         {{ $slot }}
     @endif
-</{{ $as }}>
+</{{ \Omniacss\Laravel\Attrs::tag($as, 'span') }}>
 @endif

@@ -74,7 +74,7 @@
                   $marker = $s['marker'] ?? $loop->iteration;
                   $markerLabel = $s['markerLabel'] ?? $s['marker-label'] ?? null;
               @endphp
-    <li @class([
+    <li @ocClass([
         'oc-block-route-progress-item',
         'oc-block-route-progress-item--done' => $st === 'done' || $st === 'wrong',
         'oc-block-route-progress-item--wrong' => $st === 'wrong',

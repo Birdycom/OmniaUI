@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/list-toolbar (version 0.19.6)
 
 The bar above a list: a search field, the result count, a cards / table view toggle and action buttons. The toggle is a radio group; inside `.oc-list-toolbar-scope` it switches the visible view with `:has()`, no JavaScript. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS; each example shows its markup in the HTML tab.
 

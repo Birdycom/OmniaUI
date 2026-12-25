@@ -2,7 +2,7 @@
 
 // File: src/Attrs.php
 // Map: clean() -> attribute array with safe names and escaped values (href, src, action and formaction through Href::safe)
-//      -> bag() -> a ComponentAttributeBag of it
+//      -> bag() -> a ComponentAttributeBag of it -> css(), level(), tag(), classes(): one safe value from a prop
 // 0.18.1: views that build a bag from an array prop (form, triggerAttributes, actionAttributes, item attributes, …) printed
 // the values as they were: ComponentAttributeBag only turns " into \", so a value with "><script> broke out of the
 // attribute, and an action or href of "javascript:…" stayed. Blade escapes attribute values of a component tag the same way
@@ -88,5 +88,51 @@ final class Attrs
     public static function bag(mixed $attributes): ComponentAttributeBag
     {
         return new ComponentAttributeBag(self::clean($attributes));
+    }
+
+    /**
+     * 0.19.6: one CSS value from a prop, for a custom property in a style attribute: everything from the first ; { } < or > on is left out, so
+     * a value can never start a second declaration. A url() stays only for a relative, http(s) or data:image address.
+     */
+    public static function css(mixed $value): string
+    {
+        if (! is_scalar($value) && ! $value instanceof \Stringable) {
+            return '';
+        }
+        $value = trim(preg_split('/[;{}<>]/', (string) $value, 2)[0]);
+
+        return preg_match('/url\(\s*["\']?\s*(?!https?:|data:image\/)[a-z][a-z0-9+.\-]*:/i', $value) ? '' : $value;
+    }
+
+    /** 0.19.6: an image address inside url(): quotes, brackets, spaces and \\ are encoded, so it cannot end the url(). */
+    public static function cssUrl(mixed $value): string
+    {
+        $value = is_scalar($value) || $value instanceof \Stringable ? trim((string) $value) : '';
+        if (preg_match('/^data:image\/[a-z0-9.+\-]+[;,]/i', $value) !== 1) {
+            $value = str_replace(';', '%3B', (string) Href::safe($value));
+        }
+
+        return strtr($value, ["'" => '%27', '"' => '%22', '(' => '%28', ')' => '%29', '\\' => '%5C', ' ' => '%20', "\n" => '', "\r" => '', "\t" => '']);
+    }
+
+    /** 0.19.6: a heading level from a prop: 1 to 6 ("2" and 2 are the same), anything else gives the default. */
+    public static function level(mixed $level, int $default = 3): int
+    {
+        return is_numeric($level) && $level >= 1 && $level <= 6 ? (int) $level : $default;
+    }
+
+    /** 0.19.6: an element name from an "as" prop: letters, digits and "-", never one that runs or loads something. */
+    public static function tag(mixed $tag, string $default = 'div'): string
+    {
+        $tag = is_string($tag) ? strtolower($tag) : '';
+
+        return preg_match('/^[a-z][a-z0-9-]*$/', $tag) === 1
+            && ! in_array($tag, ['script', 'style', 'iframe', 'object', 'embed', 'link', 'meta', 'base', 'template', 'noscript'], true) ? $tag : $default;
+    }
+
+    /** 0.19.6: the class list of @ocClass([...]): like @class, but escaped (Laravel prints @class values as they are). */
+    public static function classes(mixed $classes): string
+    {
+        return e(\Illuminate\Support\Arr::toCssClasses($classes));
     }
 }

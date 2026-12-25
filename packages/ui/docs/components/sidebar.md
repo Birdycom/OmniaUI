@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/sidebar (version 0.19.6)
 
 Vertical navigation in two variants. The **app sidebar** (`.oc-sidebar`) is a panel with header, icons, badges, collapsible groups and a footer, for dashboards and back offices. The **docs sidebar** (`.oc-sidebar.oc-sidebar--docs`) is the navigation you see on the left of this very page: titled groups of outlined links, with the section you are in highlighted. Both share the same parts and the same `aria-current="page"` active state. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS; each example shows its markup in the HTML tab.
 

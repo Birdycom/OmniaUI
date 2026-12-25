@@ -9,7 +9,7 @@
         '--oc-scrim-strength' => $strength,
         '--oc-scrim-size' => $size,
         '--oc-scrim-color' => $color,
-    ])->filter(fn ($v) => $v !== null && $v !== '')->map(fn ($v, $k) => $k.': '.$v)->implode('; ');
+    ])->filter(fn ($v) => $v !== null && $v !== '')->map(fn ($v, $k) => $k.': '.\Omniacss\Laravel\Attrs::css($v))->implode('; ');
 @endphp
 <span {{ $attributes->class([
     'oc-scrim',

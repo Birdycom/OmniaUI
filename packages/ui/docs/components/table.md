@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/table (version 0.19.6)
 
 Semantic HTML tables styled with the OmniaCSS theme tokens: borders, header background and a row hover, in light and dark mode. Use `.oc-table` for data tables and the **expandable table** to show a few rows with a CSS-only "Show more" toggle.
 
-## Demo
+## Examples
 
 Plain HTML and CSS; each example shows its markup in the HTML tab.
 

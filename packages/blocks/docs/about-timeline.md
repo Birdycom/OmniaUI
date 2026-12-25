@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/about-timeline (version 0.19.6)
 
 An "About us" section: a picture with a floating badge next to the story of the company, ending in the [timeline](https://omniaui.eu/ui/components/timeline) component. Install with `npx omniaui add about-timeline`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Without an `img` the picture is a soft tint of the accent color. Two columns from a 44rem wide container.
 
@@ -249,6 +249,19 @@ class AboutTimelineReversePictureRightGreenAccent extends Component
         <x-slot:text><p>Most of our clients have been with us for more than five years.</p></x-slot:text>
     </x-oc::block.about-timeline>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add about-timeline
+# React, Vue and Blade
+npx omniaui add about-timeline -f react
+npx omniaui add about-timeline -f vue
+npx omniaui add about-timeline -f blade
 ```
 
 ## Reference

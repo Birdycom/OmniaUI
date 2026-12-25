@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/next-teaser (version 0.19.6)
 
 A large link card at the end of a product or project page that points to the next one. A small label, the name with its product mark and a tagline with a moving arrow. [All components](../components.md).
 
-## Demo
+## Examples
 
 Snippet: `packages/ui/snippets/next-teaser.html`. The mark is the [product mark](./product-mark.md) component.
 

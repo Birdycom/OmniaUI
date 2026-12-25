@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/footer (version 0.19.6)
 
 Multi-column footer with link groups and bottom bar. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 Four-column footer with link groups and bottom bar. Live block with the HTML that builds it (HTML tab). Colors come from the theme tokens, so it follows light and dark mode.
 
@@ -192,6 +192,19 @@ class Footer extends Component
         </div>
     </x-oc::block.footer>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add footer
+# React, Vue and Blade
+npx omniaui add footer -f react
+npx omniaui add footer -f vue
+npx omniaui add footer -f blade
 ```
 
 ## Reference

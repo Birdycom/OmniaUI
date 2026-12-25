@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/toggle-field (version 0.19.6)
 
 A settings row: title, description and a [switch](./toggle.md). The whole row is a `<label>`, so clicking the text flips the switch. Inside it, the switch is a `<span class="oc-switch">`, because a label inside a label is not valid HTML. No JavaScript. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/toggle-field.html`.
 

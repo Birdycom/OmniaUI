@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/media-thumb (version 0.19.6)
 
 A 16:9 video preview tile: the picture, a duration badge in the corner and a thin watch-progress bar on the bottom edge. The bar is a native `<progress>`. It is the building block of [Media card](./media-card.md), [Media row](./media-row.md) and [Stack card](./stack-card.md). [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Hover to see the gentle zoom (skipped with reduced motion).
 

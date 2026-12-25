@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/faq (version 0.19.6)
 
 A questions section: eyebrow, title, lead and the accordion component on native `<details name="…">`. Items with the same name open one at a time, without JavaScript. Install with `npx omniaui add faq`. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Questions as an accordion on native `<details>`: click a question to open it; the one that was open closes.
 
@@ -317,6 +317,19 @@ class FaqSplit extends Component
         <x-slot:more><x-oc::link-arrow href="#billing">Billing help center</x-oc::link-arrow></x-slot:more>
     </x-oc::block.faq>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add faq
+# React, Vue and Blade
+npx omniaui add faq -f react
+npx omniaui add faq -f vue
+npx omniaui add faq -f blade
 ```
 
 ## Reference

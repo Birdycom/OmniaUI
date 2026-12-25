@@ -7,8 +7,8 @@
 @php
     $label = $slot->isEmpty() ? e($text) : (string) $slot;
     $count = $variant === 'tile' ? max(1, (int) $repeat) : 1;
-    // One piece per repeat: the logo/icon slot as it is, or the text in a span (escaped above when it is the prop).
-    $piece = $mark ? (string) $mark : '<span>'.$label.'</span>';
+    // One piece per repeat: the logo/icon slot as it is (a plain string is escaped), or the text in a span (escaped above when it is the prop).
+    $piece = $mark ? e($mark) : '<span>'.$label.'</span>';
 @endphp
 <span {{ $attributes->class([
     'oc-watermark',

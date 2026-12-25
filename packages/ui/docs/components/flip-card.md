@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/flip-card (version 0.19.6)
 
 A card with a front and a back that turns over in 3D: flash cards, "reveal the answer", product details. It flips on a **checkbox** (click or Space), on **hover and focus**, or with the `.is-flipped` class. With reduced motion the faces simply cross-fade. No JavaScript. [All components](../components.md).
 
-## Demo
+## Examples
 
 Click the card (or Tab to it and press Space).
 

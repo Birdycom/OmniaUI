@@ -39,7 +39,7 @@
         @if ($status || $menu)
             <div class="oc-message-thread__actions">
                 @if ($status)
-                    <span @class(['oc-badge', 'oc-badge--'.($status['variant'] ?? '') => ! empty($status['variant'])])>{{ $status['label'] }}</span>
+                    <span @ocClass(['oc-badge', 'oc-badge--'.($status['variant'] ?? '') => ! empty($status['variant'])])>{{ $status['label'] }}</span>
                 @endif
                 @if ($menu)
                     <button type="button" class="oc-message-thread__icon-btn" popovertarget="{{ $id }}-menu" aria-label="Conversation actions"><svg data-icon="mdi:dots-vertical" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 16a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2m0-6a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2m0-6a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2"/></svg></button>
@@ -48,7 +48,7 @@
                             @if (! empty($m['separator']))
                                 <div class="oc-dropdown-separator" role="separator"></div>
                             @else
-                                <button type="button" @class(['oc-dropdown-item', 'oc-dropdown-item--destructive' => $m['destructive'] ?? false]) role="menuitem">{{ $m['label'] }}</button>
+                                <button type="button" @ocClass(['oc-dropdown-item', 'oc-dropdown-item--destructive' => $m['destructive'] ?? false]) role="menuitem">{{ $m['label'] }}</button>
                             @endif
                         @endforeach
                     </div>
@@ -70,7 +70,7 @@
         @elseif (isset($composer) && trim((string) $composer) !== '')
             {{ $composer }}
         @else
-            <form @class(['oc-chat-composer', 'oc-chat-composer--inline' => $inline]) action="{{ $action }}"{!! $method ? ' method="'.e($method).'"' : '' !!} aria-label="{{ $composerLabel }}">
+            <form @ocClass(['oc-chat-composer', 'oc-chat-composer--inline' => $inline]) action="{{ $action }}"{!! $method ? ' method="'.e($method).'"' : '' !!} aria-label="{{ $composerLabel }}">
                 @if ($method && strtolower($method) !== 'get')
                     @csrf
                 @endif

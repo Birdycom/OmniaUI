@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/auth-split (version 0.19.6)
 
 Two-column authentication layout; the brand panel is hidden below 62rem. Reuses the form-field, input, reveal and button components. [All blocks](./blocks.md).
 
-## Demo
+## Example
 
 Plain HTML and CSS. Below: the markup that builds it, also available as the snippet `packages/blocks/blocks/auth-split.html`. The demo uses the `--photo` variant; photo: hieroglyphs in the Valley of the Kings by Serge Cools (Birdycom).
 
@@ -208,6 +208,19 @@ class AuthSplit extends Component
         </x-slot:fields>
     </x-oc::block.auth-split>
 </div>
+```
+
+## Installation
+
+The command writes the file into your project; the code is yours from then on.
+
+```bash
+# plain HTML
+npx omniaui add auth-split
+# React, Vue and Blade
+npx omniaui add auth-split -f react
+npx omniaui add auth-split -f vue
+npx omniaui add auth-split -f blade
 ```
 
 ## Reference

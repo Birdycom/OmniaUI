@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/webicon (version 0.19.6)
 
 An icon by its name, such as `mdi:home-outline` or `flag:be-4x3`, from the six webicon sets: MDI, MDI Light, Material Symbols, SVG Spinners, Flags and VSCode Icons. It is drawn as inline SVG in `currentColor`, from icon data your app bundles itself: nothing is fetched from the network and no icon script runs in the browser. See every icon in the [webicons catalog](../webicons.md). [All components](../components.md).
 
-## Demo
+## Examples
 
 The HTML is the inline SVG the components write: copy it as it is, it needs only the `.oc-icon` CSS of `@birdycom/omniaui`. React `<Webicon>`, Vue `<OcWebicon>` and Blade `<x-oc::webicon>` write it for you from the name. The markup is also available as the snippet `packages/ui/snippets/webicon.html`.
 

@@ -3,6 +3,6 @@
      width), as (article|div|section). Slot: the text (put class="oc-prose-lead" on the intro). 0.18.1: no demo article; the
      wrapper is empty without content. --}}
 @props(['size' => 'md', 'full' => false, 'as' => 'article'])
-<{{ $as }} {{ $attributes->class(['oc-prose', 'oc-prose--'.$size => $size !== 'md', 'oc-prose--full' => $full]) }}>
+<{{ \Omniacss\Laravel\Attrs::tag($as, 'span') }} {{ $attributes->class(['oc-prose', 'oc-prose--'.$size => $size !== 'md', 'oc-prose--full' => $full]) }}>
     {{ $slot }}
-</{{ $as }}>
+</{{ \Omniacss\Laravel\Attrs::tag($as, 'span') }}>

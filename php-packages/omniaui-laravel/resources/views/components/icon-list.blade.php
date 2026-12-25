@@ -21,7 +21,7 @@
     <ul {{ $attributes->class(['oc-icon-list', 'oc-icon-list--points' => $variant === 'points']) }}>
         @foreach ($items as $item)
             @if ($variant === 'points')
-                <li><span @class(['oc-icon-tile oc-icon-tile--sm', 'oc-accent--'.($item['accent'] ?? $accent) => $item['accent'] ?? $accent]) aria-hidden="true">@if (! empty($item['icon']))<x-oc::webicon :name="$item['icon']" bare fallback="iconify" />@endif</span>@if (! empty($item['title']))<span class="oc-icon-list__title">{{ $item['title'] }}</span>@endif @if (! empty($item['text']))<span class="oc-icon-list__text">{{ $item['text'] }}</span>@endif</li>
+                <li><span @ocClass(['oc-icon-tile oc-icon-tile--sm', 'oc-accent--'.($item['accent'] ?? $accent) => $item['accent'] ?? $accent]) aria-hidden="true">@if (! empty($item['icon']))<x-oc::webicon :name="$item['icon']" bare fallback="iconify" />@endif</span>@if (! empty($item['title']))<span class="oc-icon-list__title">{{ $item['title'] }}</span>@endif @if (! empty($item['text']))<span class="oc-icon-list__text">{{ $item['text'] }}</span>@endif</li>
             @else
                 <li>@if (! empty($item['icon']))<x-oc::webicon :name="$item['icon']" bare fallback="iconify" />@endif{{ $item['text'] ?? '' }}</li>
             @endif

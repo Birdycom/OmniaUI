@@ -11,6 +11,13 @@
 
 declare(strict_types=1);
 
+// The same security headers as the live site (scripts/deploy.mjs writes them to .htaccess).
+header_remove("X-Powered-By");
+$headersFile = dirname(__DIR__) . "/scripts/security-headers.json";
+foreach (is_file($headersFile) ? json_decode((string) file_get_contents($headersFile), true) : [] as $name => $value) {
+    header($name . ": " . $value);
+}
+
 $requestPath = parse_url($_SERVER["REQUEST_URI"] ?? "/", PHP_URL_PATH) ?? "/";
 $normalizedPath = "/" . ltrim($requestPath, "/");
 
@@ -37,6 +44,12 @@ if (str_ends_with($normalizedPath, "/") && is_file($page) && !is_file(__DIR__ . 
 if (!str_ends_with($normalizedPath, ".html") && is_file($page)) {
     header("Content-Type: text/html; charset=UTF-8");
     readfile($page);
+    exit;
+}
+
+// The icon settings are part of the webicons overview (same rule in scripts/deploy.mjs).
+if (preg_match("#^/ui/icons/settings(\\.html)?$#", $normalizedPath)) {
+    header("Location: /ui/webicons.html", true, 301);
     exit;
 }
 

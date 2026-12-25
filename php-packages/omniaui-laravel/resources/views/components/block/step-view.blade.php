@@ -40,7 +40,7 @@
   </div>
   @endif
   @if ($filled($picture) || $number !== null || $filled($badges))
-  <figure @class(['oc-block-step-view-picture', 'oc-block-step-view-picture--empty' => ! $filled($picture)]) @if (! $filled($picture) && $number !== null) data-number="{{ $number }}" @endif>
+  <figure @ocClass(['oc-block-step-view-picture', 'oc-block-step-view-picture--empty' => ! $filled($picture)]) @if (! $filled($picture) && $number !== null) data-number="{{ $number }}" @endif>
     @if ($filled($picture)){{ $picture }}@endif
     @if ($filled($badges))<figcaption class="oc-block-step-view-badges">{{ $badges }}</figcaption>@endif
   </figure>

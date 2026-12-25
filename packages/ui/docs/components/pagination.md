@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/pagination (version 0.19.6)
 
 Page numbers for a long list or table. Plain links (`?page=2`), so every page has its own URL and works without JavaScript; the current page is marked with `aria-current="page"`. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/pagination.html`.
 

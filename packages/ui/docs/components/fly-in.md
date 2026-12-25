@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/fly-in (version 0.19.6)
 
 Cards that fly in when they scroll into view: each card starts from the middle of its row, a little lower, smaller and tilted, and lands in its place. `fly.js` measures the row and marks the cards; without it, or with _reduce motion_, the cards simply stand in their place. The lift of a product card on hover uses `translate`, so it keeps working after the fly-in. [All components](../components.md).
 
-## Demo
+## Examples
 
 HTML and CSS, with a small script. The markup is also available as the snippet `packages/ui/snippets/fly-in.html`.
 

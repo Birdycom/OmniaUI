@@ -13,7 +13,7 @@
         <x-oc::webicon class="oc-tint-card__art" :name="$icon" bare fallback="iconify" />
     @endif
     <div class="oc-tint-card__head">
-        <h{{ $level }} class="oc-tint-card__title">@if ($titleHref !== null && $href === null)<a class="oc-tint-card__link" href="{{ $titleHref }}">{{ $title }}</a>@else{{ $title }}@endif</h{{ $level }}>
+        <h{{ \Omniacss\Laravel\Attrs::level($level) }} class="oc-tint-card__title">@if ($titleHref !== null && $href === null)<a class="oc-tint-card__link" href="{{ $titleHref }}">{{ $title }}</a>@else{{ $title }}@endif</h{{ \Omniacss\Laravel\Attrs::level($level) }}>
         @if ($arrow)
             <span class="oc-tint-card__go" aria-hidden="true"><x-oc::webicon name="material-symbols:arrow-outward-rounded" bare fallback="iconify" /></span>
         @endif

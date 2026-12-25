@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/components/phone-input (version 0.19.6)
 
 A country dial code (native `<select>`) and the national number (`type="tel"`) inside one frame. Mobile keyboards show digits, autofill fills the number, and the browser checks the `pattern`. The React and Vue wrappers add digit grouping and return one value like `+32470123456`. [All components](../components.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/phone-input.html`.
 

@@ -4,7 +4,7 @@ Source: https://omniaui.eu/ui/blocks/signup (version 0.19.6)
 
 Three account-creation layouts: simple card, split with image panel and a muted page with social sign-up. Same parts as the login blocks. [All blocks](./blocks.md).
 
-## Demo
+## Examples
 
 Plain HTML and CSS. Each preview shows the markup that builds it, also available as a snippet in `packages/blocks/blocks/` (the variants marked Pro are part of [OmniaUI Pro](https://omniaui.eu/ui/pro)): `signup-01`, `signup-02`, `signup-03`.
 

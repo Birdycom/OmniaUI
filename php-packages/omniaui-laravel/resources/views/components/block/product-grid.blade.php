@@ -27,7 +27,7 @@
       @continue (! is_array($product))
       @php($pill = $product['pill'] ?? $product['tag'] ?? null)
       @php($ocHref = \Omniacss\Laravel\Href::safe($product['href'] ?? null))
-      <{{ $ocHref !== null ? 'a' : 'div' }} @class(['oc-product-card', 'oc-accent--'.($product['accent'] ?? '') => ! empty($product['accent']) && is_scalar($product['accent'])])@if ($ocHref !== null) href="{{ $ocHref }}"@endif>
+      <{{ $ocHref !== null ? 'a' : 'div' }} @ocClass(['oc-product-card', 'oc-accent--'.($product['accent'] ?? '') => ! empty($product['accent']) && is_scalar($product['accent'])])@if ($ocHref !== null) href="{{ $ocHref }}"@endif>
         <div class="oc-product-card__top">@if (! empty($product['icon']))<span class="oc-icon-tile" aria-hidden="true">@if (str_contains((string) $product['icon'], ':'))<x-oc::webicon :name="$product['icon']" bare fallback="iconify" />@else{{ $product['icon'] }}@endif</span>@endif @if (! empty($pill))<span class="oc-pill">{{ $pill }}</span>@endif</div>
         <h3 class="oc-product-card__name">{{ $product['name'] ?? '' }}</h3>
         @if (! empty($product['tagline']))

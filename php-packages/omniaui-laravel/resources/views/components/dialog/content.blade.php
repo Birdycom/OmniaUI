@@ -13,9 +13,9 @@
         x-on:close="open = false"
     @endif
 >
-    <div @class(['oc-modal-content', 'oc-modal-content--'.$size => $size, 'oc-modal-content--scroll' => $scroll])>
+    <div @ocClass(['oc-modal-content', 'oc-modal-content--'.$size => $size, 'oc-modal-content--scroll' => $scroll])>
         @if ($closeButton)
-            <button @class(['oc-modal-close', 'oc-close--round' => $closeRound]) type="button" command="close" commandfor="{{ $id }}" aria-label="{{ $close }}">&times;</button>
+            <button @ocClass(['oc-modal-close', 'oc-close--round' => $closeRound]) type="button" command="close" commandfor="{{ $id }}" aria-label="{{ $close }}">&times;</button>
         @endif
         {{ $slot }}
     </div>
