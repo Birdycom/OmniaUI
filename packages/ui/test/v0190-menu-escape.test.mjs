@@ -72,7 +72,7 @@ test("focus that sat in the closed menu goes back to the menu toggle", () => {
 });
 
 test("the site script is the same in both repos", { skip: !fs.existsSync(path.join(ROOT, "../omniacss/public/js/oc-docs-v2.js")) || !fs.existsSync(path.join(ROOT, "../omniaUI/public/js/oc-docs-v2.js")) }, () => {
-  const a = fs.readFileSync(path.join(ROOT, "../omniacss/public/js/oc-docs-v2.js"));
-  const b = fs.readFileSync(path.join(ROOT, "../omniaUI/public/js/oc-docs-v2.js"));
-  assert.ok(a.equals(b), "public/js/oc-docs-v2.js differs between omniacss and omniaUI");
+  const a = fs.readFileSync(path.join(ROOT, "../omniacss/public/js/oc-docs-v2.js"), "utf8").replaceAll("\r\n", "\n");
+  const b = fs.readFileSync(path.join(ROOT, "../omniaUI/public/js/oc-docs-v2.js"), "utf8").replaceAll("\r\n", "\n");
+  assert.ok(a === b, "public/js/oc-docs-v2.js differs between omniacss and omniaUI");
 });
