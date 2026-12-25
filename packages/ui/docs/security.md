@@ -6,9 +6,29 @@ When we find a serious security problem in OmniaUI or OmniaUI Pro, it is listed 
 
 ## Notices
 
-### No security notices
+### OMNIAUI-2026-001: unescaped values in Laravel components
 
-No security problems have been reported so far. Last checked: 30 October 2026.
+- **Published:**26 December 2026
+- **Affected:**`birdycom/omniaui-laravel`before 0.19.6
+- **Fixed in:**0.19.6
+- **Severity:**high for apps that pass text from visitors to the props below, otherwise no risk
+- **Not affected:**the React and Vue packages, and the plain HTML and CSS
+
+In 43 components, class names, heading levels, tag names and style values were written into the page without escaping. If your app fills those props with text from a visitor, that visitor could run a script in someone else's browser (cross-site scripting). Normal content, such as titles, labels and table cells, is not part of this problem.
+
+**What to do:** update to 0.19.6 or later.
+
+```bash
+composer update birdycom/omniaui-laravel
+```
+
+Did you publish the views to your own project? Those copies keep the old code. Publish them again; this overwrites your own changes in those files.
+
+```bash
+php artisan vendor:publish --tag=omniacss-components --force
+```
+
+Can you not update yet? Then only pass fixed values from your own code to class, heading level, tag and style props. We found this ourselves during a security check; nobody has reported misuse to us.
 
 ## Who gets the fix
 
@@ -26,19 +46,19 @@ The same notices as JSON, for tools that check the installed versions: [`/data/s
 
 ```json
 {
-  "updated": "2026-10-30",
+  "updated": "2026-12-26",
   "advisories": [
     {
       "id": "OMNIAUI-2026-001",
-      "package": "@birdycom/omniaui-pro",
-      "affected": "<0.12.4",
-      "fixed": "0.12.4",
+      "package": "birdycom/omniaui-laravel",
+      "affected": "<0.19.6",
+      "fixed": "0.19.6",
       "severity": "high",
-      "title": "Short description",
+      "title": "Unescaped values in Laravel components",
       "url": "https://omniaui.eu/ui/security.html#OMNIAUI-2026-001"
     }
   ]
 }
 ```
 
-The example shows the format; the list itself is empty for now.
+This is the list as it is now, with one notice.
