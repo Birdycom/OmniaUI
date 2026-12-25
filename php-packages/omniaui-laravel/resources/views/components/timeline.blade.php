@@ -10,7 +10,7 @@
         @endforeach
     @endif
     @foreach ($compact ? [] : $items as $item)
-        <li @class(['oc-timeline__item', 'oc-timeline__item--current' => ! empty($item['current'])])>
+        <li @ocClass(['oc-timeline__item', 'oc-timeline__item--current' => ! empty($item['current'])])>
             @if (! empty($item['datetime']))
                 <time class="oc-timeline__date" datetime="{{ $item['datetime'] }}">{{ $item['date'] }}</time>
             @else

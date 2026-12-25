@@ -36,7 +36,7 @@
       @php($isAddress = ! empty($card['address']))
       <{{ $isAddress ? 'address' : 'article' }} class="oc-block-contact-card">
         @if (! empty($card['icon']))
-        <span @class(['oc-product-mark oc-product-mark--sm oc-product-mark--soft', 'oc-accent--'.($card['accent'] ?? '') => ! empty($card['accent'])]) aria-hidden="true">@if (str_contains((string) $card['icon'], ':'))<x-oc::webicon :name="$card['icon']" bare fallback="iconify" />@else{{ $card['icon'] }}@endif</span>
+        <span @ocClass(['oc-product-mark oc-product-mark--sm oc-product-mark--soft', 'oc-accent--'.($card['accent'] ?? '') => ! empty($card['accent'])]) aria-hidden="true">@if (str_contains((string) $card['icon'], ':'))<x-oc::webicon :name="$card['icon']" bare fallback="iconify" />@else{{ $card['icon'] }}@endif</span>
         @endif
         <{{ $isAddress ? 'span' : 'h3' }} class="oc-block-contact-title">{{ $card['title'] ?? '' }}</{{ $isAddress ? 'span' : 'h3' }}>
         @foreach (is_array($card['lines'] ?? null) ? $card['lines'] : [] as $line)

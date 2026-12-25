@@ -18,7 +18,7 @@
             <label class="oc-demo__tab"><input type="radio" name="{{ $name }}" @checked($view === 'code')> {{ $codeLabel }}</label>
         </div>
     @endif
-    <div @class(['oc-demo__preview', 'oc-demo__preview--tall' => $tall, 'oc-demo__preview--center' => $center])>{{ $slot }}</div>
+    <div @ocClass(['oc-demo__preview', 'oc-demo__preview--tall' => $tall, 'oc-demo__preview--center' => $center])>{{ $slot }}</div>
     @if ($code instanceof \Illuminate\View\ComponentSlot)
         <div class="oc-demo__code">{{ $code }}</div>
     @elseif ($hasCode)

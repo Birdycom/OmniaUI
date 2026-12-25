@@ -31,7 +31,7 @@
       @if ($filled($link))
       @if ($filled($linkHref))
       @php($ocLinkHref = \Omniacss\Laravel\Href::safe($linkHref))
-      <{{ $ocLinkHref !== null ? 'a' : 'span' }} @class(['oc-link-arrow', 'oc-link-arrow--'.$linkTone => in_array($linkTone, ['accent', 'muted'], true)])@if ($ocLinkHref !== null) href="{{ $ocLinkHref }}"@endif>{{ $link }}</{{ $ocLinkHref !== null ? 'a' : 'span' }}>
+      <{{ $ocLinkHref !== null ? 'a' : 'span' }} @ocClass(['oc-link-arrow', 'oc-link-arrow--'.$linkTone => in_array($linkTone, ['accent', 'muted'], true)])@if ($ocLinkHref !== null) href="{{ $ocLinkHref }}"@endif>{{ $link }}</{{ $ocLinkHref !== null ? 'a' : 'span' }}>
       @else
       {{ $link }}
       @endif

@@ -46,7 +46,7 @@
   </nav>
   @endif
   @if (isset($search) && trim((string) $search) !== '')
-  <div @class(['oc-block-appbar-search', 'oc-block-appbar-search--collapse' => $searchCollapse])>{{ $search }}</div>
+  <div @ocClass(['oc-block-appbar-search', 'oc-block-appbar-search--collapse' => $searchCollapse])>{{ $search }}</div>
   @endif
   @if (isset($actions) && trim((string) $actions) !== '')
   <div class="oc-block-appbar-actions">{{ $actions }}</div>

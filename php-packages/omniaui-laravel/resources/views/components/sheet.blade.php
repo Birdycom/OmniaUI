@@ -9,8 +9,8 @@
     {{ $trigger }}
 @endif
 <dialog {{ $attributes->class(['oc-sheet', 'oc-sheet--'.$side => $side && $side !== 'right', 'oc-sheet--glass' => $glass, 'oc-sheet--inset' => $inset, 'oc-sheet--floating' => $floating, 'oc-sheet--rounded' => $rounded])->merge(['id' => $id, 'closedby' => $closedby, 'aria-labelledby' => $id.'-title']) }}>
-    <div @class(['oc-sheet-content', 'oc-sheet-content--wide' => $wide])>
-        <button @class(['oc-sheet-close', 'oc-close--round' => $closeRound, $closeClass => $closeClass]) type="button" command="close" commandfor="{{ $id }}" aria-label="{{ $close }}">&times;</button>
+    <div @ocClass(['oc-sheet-content', 'oc-sheet-content--wide' => $wide])>
+        <button @ocClass(['oc-sheet-close', 'oc-close--round' => $closeRound, $closeClass => $closeClass]) type="button" command="close" commandfor="{{ $id }}" aria-label="{{ $close }}">&times;</button>
         @if ($title || $description)
             <div class="oc-sheet-header">
                 @if ($title)
@@ -23,7 +23,7 @@
         @endif
         <div class="oc-sheet-body">{{ $slot }}</div>
         @if (isset($footer) && trim((string) $footer) !== '')
-            <div @class(['oc-sheet-footer', 'oc-sheet-footer--panel' => $footerPanel])>{{ $footer }}</div>
+            <div @ocClass(['oc-sheet-footer', 'oc-sheet-footer--panel' => $footerPanel])>{{ $footer }}</div>
         @endif
     </div>
 </dialog>

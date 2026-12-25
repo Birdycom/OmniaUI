@@ -3,7 +3,7 @@
 @props(['title' => '', 'aside' => null, 'tone' => null, 'meta' => null, 'level' => 2])
 <section {{ $attributes->class(['oc-group']) }}>
     <header class="oc-group__head">
-        <h{{ $level }} class="oc-group__title">{{ $title }}</h{{ $level }}>
+        <h{{ \Omniacss\Laravel\Attrs::level($level, 2) }} class="oc-group__title">{{ $title }}</h{{ \Omniacss\Laravel\Attrs::level($level, 2) }}>
         @if ($aside)
             <span class="oc-group__aside" @if($tone) data-tone="{{ $tone }}" @endif>{{ $aside }}</span>
         @endif

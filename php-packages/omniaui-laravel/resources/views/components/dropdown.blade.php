@@ -23,7 +23,7 @@
 @php($id = $id ?: 'oc-menu-'.substr(md5(uniqid('', true)), 0, 6))
 @php($toggle = $mode === 'toggle')
 @if ($toggle)
-<div @class(['oc-dropdown', 'is-open' => $open]) @if ($script) data-oc-dropdown @endif>
+<div @ocClass(['oc-dropdown', 'is-open' => $open]) @if ($script) data-oc-dropdown @endif>
 @endif
 @if (isset($trigger) && trim((string) $trigger) !== '')
     {{ $trigger }}
@@ -40,7 +40,7 @@
             <div class="oc-dropdown-separator" role="separator"></div>
         @else
             @php($ocHref = \Omniacss\Laravel\Href::safe($item['href'] ?? null))
-            <?php if ($ocHref !== null): ?><a class="oc-dropdown-item" role="menuitem" href="{{ $ocHref }}"><?php else: ?><button class="oc-dropdown-item" role="menuitem" type="button"><?php endif; ?>@if (! empty($item['icon']))<span @class(['oc-dropdown-icon', 'oc-dropdown-icon--'.($item['tone'] ?? '') => ! empty($item['tone'])]) aria-hidden="true"><x-oc::webicon :name="$item['icon']" bare fallback="iconify" /></span>@endif<?php if (! empty($item['description'])): ?><span class="oc-dropdown-text"><span>{{ $item['label'] ?? '' }}</span><span class="oc-dropdown-desc">{{ $item['description'] }}</span></span><?php else: ?>{{ $item['label'] ?? '' }}<?php endif; ?><?php if ($ocHref !== null): ?></a><?php else: ?></button><?php endif; ?>
+            <?php if ($ocHref !== null): ?><a class="oc-dropdown-item" role="menuitem" href="{{ $ocHref }}"><?php else: ?><button class="oc-dropdown-item" role="menuitem" type="button"><?php endif; ?>@if (! empty($item['icon']))<span @ocClass(['oc-dropdown-icon', 'oc-dropdown-icon--'.($item['tone'] ?? '') => ! empty($item['tone'])]) aria-hidden="true"><x-oc::webicon :name="$item['icon']" bare fallback="iconify" /></span>@endif<?php if (! empty($item['description'])): ?><span class="oc-dropdown-text"><span>{{ $item['label'] ?? '' }}</span><span class="oc-dropdown-desc">{{ $item['description'] }}</span></span><?php else: ?>{{ $item['label'] ?? '' }}<?php endif; ?><?php if ($ocHref !== null): ?></a><?php else: ?></button><?php endif; ?>
         @endif
     @endforeach
     {{ $slot }}

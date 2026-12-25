@@ -35,13 +35,13 @@
       <div class="flex flex-wrap gap-1 mt-2">{{ $actions }}</div>
       @endif
     </div>
-    <div class="oc-block-orbit-visual{{ $float ? ' oc-block-orbit-visual--float' : '' }}"@if ($duration) style="--oc-orbit-duration: {{ $duration }};"@endif>
+    <div class="oc-block-orbit-visual{{ $float ? ' oc-block-orbit-visual--float' : '' }}"@if ($duration) style="--oc-orbit-duration: {{ \Omniacss\Laravel\Attrs::css($duration) }};"@endif>
       <div class="oc-block-orbit-ring" aria-hidden="true">
           @if (! $slot->isEmpty())
               {{ $slot }}
           @elseif ($ocOrbitMarks !== null)
               @foreach ($ocOrbitMarks as $ocI => $ocMark)
-                  <span class="oc-block-orbit-mark"@unless ($float) style="--oc-orbit-angle: {{ $ocMark['angle'] ?? ((float) $startAngle + (360 / count($ocOrbitMarks)) * $ocI) }}deg;"@endunless><span class="{{ $ocOrbitMarkClass }}{{ ! empty($ocMark['accent']) ? ' oc-accent--'.$ocMark['accent'] : '' }}">{{ $ocMark['glyph'] ?? '' }}</span></span>
+                  <span class="oc-block-orbit-mark"@unless ($float) style="--oc-orbit-angle: {{ \Omniacss\Laravel\Attrs::css($ocMark['angle'] ?? ((float) $startAngle + (360 / count($ocOrbitMarks)) * $ocI)) }}deg;"@endunless><span class="{{ $ocOrbitMarkClass }}{{ ! empty($ocMark['accent']) ? ' oc-accent--'.$ocMark['accent'] : '' }}">{{ $ocMark['glyph'] ?? '' }}</span></span>
               @endforeach
           @endif
       </div>

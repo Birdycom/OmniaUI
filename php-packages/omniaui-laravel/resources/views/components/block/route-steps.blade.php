@@ -90,15 +90,15 @@
         @if ($s['numbered'] ?? true)
         <span class="oc-block-route-steps-thumb oc-block-route-steps-thumb--num">{{ $image }}</span>
         @else
-        <span class="oc-block-route-steps-thumb" @isset($s['color']) style="--oc-step-color: {{ $s['color'] }}" @endisset>@if ($image){{ $image }}@elseif (isset($s['icon']))<x-oc::webicon :name="$s['icon']" bare fallback="iconify" />@endif</span>
+        <span class="oc-block-route-steps-thumb" @isset($s['color']) style="--oc-step-color: {{ \Omniacss\Laravel\Attrs::css($s['color']) }}" @endisset>@if ($image){{ $image }}@elseif (isset($s['icon']))<x-oc::webicon :name="$s['icon']" bare fallback="iconify" />@endif</span>
         @endif
-        <span class="oc-block-route-steps-text"><span class="oc-block-route-steps-name">{{ $n }}</span>@if (! empty($s['meta']))<span class="oc-block-route-steps-meta">@foreach ($s['meta'] as $m)<span>{{ $m }}</span>@endforeach</span>@endif @if (! empty($s['badges']))<span class="oc-block-route-steps-badges">@foreach ($s['badges'] as $b)<span @class(['oc-badge', 'oc-badge--'.(is_array($b) ? ($b['tone'] ?? 'outline') : 'outline')])>{{ is_array($b) ? $b['label'] : $b }}</span>@endforeach</span>@endif</span>
+        <span class="oc-block-route-steps-text"><span class="oc-block-route-steps-name">{{ $n }}</span>@if (! empty($s['meta']))<span class="oc-block-route-steps-meta">@foreach ($s['meta'] as $m)<span>{{ $m }}</span>@endforeach</span>@endif @if (! empty($s['badges']))<span class="oc-block-route-steps-badges">@foreach ($s['badges'] as $b)<span @ocClass(['oc-badge', 'oc-badge--'.(is_array($b) ? ($b['tone'] ?? 'outline') : 'outline')])>{{ is_array($b) ? $b['label'] : $b }}</span>@endforeach</span>@endif</span>
       </button>
       @isset($s['status'])
       @if (! empty($s['statusTooltip']))
-      <span class="oc-block-route-steps-status oc-tooltip oc-tooltip--left" data-tooltip="{{ $s['statusTooltip'] }}" tabindex="0"><span @class(['oc-badge', 'oc-badge--'.$tone => $tone])>{{ $s['status'] }}</span></span>
+      <span class="oc-block-route-steps-status oc-tooltip oc-tooltip--left" data-tooltip="{{ $s['statusTooltip'] }}" tabindex="0"><span @ocClass(['oc-badge', 'oc-badge--'.$tone => $tone])>{{ $s['status'] }}</span></span>
       @else
-      <span @class(['oc-badge', 'oc-badge--'.$tone => $tone, 'oc-block-route-steps-status'])>{{ $s['status'] }}</span>
+      <span @ocClass(['oc-badge', 'oc-badge--'.$tone => $tone, 'oc-block-route-steps-status'])>{{ $s['status'] }}</span>
       @endif
       @endisset
       @if ($actions)

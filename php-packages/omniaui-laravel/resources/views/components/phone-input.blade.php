@@ -61,7 +61,7 @@
         $value = implode(' ', array_filter($ocParts, fn ($p) => $p !== ''));
     }
 @endphp
-<div @class(['oc-phone-input', 'oc-phone-input--sm' => $size === 'sm', 'oc-phone-input--error' => $error]) @if (count((array) $formats)) data-oc-formats="{{ json_encode((array) $formats) }}" @endif>
+<div @ocClass(['oc-phone-input', 'oc-phone-input--sm' => $size === 'sm', 'oc-phone-input--error' => $error]) @if (count((array) $formats)) data-oc-formats="{{ json_encode((array) $formats) }}" @endif>
     <select {{ \Omniacss\Laravel\Attrs::bag($dialAttributes)->class(['oc-phone-input-dial'])->merge(array_filter(['name' => $dialName, 'aria-label' => $dialLabel, 'wire:model' => $dialModel])) }}>
         @foreach ($countries as $code => $label)
             <option value="{{ $code }}" @selected((string) $dial === (string) $code)>{{ $label }}</option>

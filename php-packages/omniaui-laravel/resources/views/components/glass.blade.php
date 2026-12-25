@@ -6,4 +6,4 @@
      Chromium only) and the drag need /js/oc-glass-lens.js once in the layout: npx omniaui copy-js glass-lens, then
      <script type="module" src="/js/oc-glass-lens.js"></script>. Without it, and in other browsers, the sheet is frosted glass. --}}
 @props(['strong' => false, 'flat' => false, 'liquid' => false, 'lens' => true, 'draggable' => false, 'as' => 'div'])
-<{{ $as }} {{ $attributes->class(['oc-glass', 'oc-glass--strong' => $strong, 'oc-glass--flat' => $flat, 'oc-glass--liquid' => $liquid])->merge(array_merge($lens ? [] : ['data-oc-glass-lens' => 'off'], $draggable ? ['data-oc-glass-drag' => ''] : [])) }}>{{ $slot }}</{{ $as }}>
+<{{ \Omniacss\Laravel\Attrs::tag($as, 'span') }} {{ $attributes->class(['oc-glass', 'oc-glass--strong' => $strong, 'oc-glass--flat' => $flat, 'oc-glass--liquid' => $liquid])->merge(array_merge($lens ? [] : ['data-oc-glass-lens' => 'off'], $draggable ? ['data-oc-glass-drag' => ''] : [])) }}>{{ $slot }}</{{ \Omniacss\Laravel\Attrs::tag($as, 'span') }}>

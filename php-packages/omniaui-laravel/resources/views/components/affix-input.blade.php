@@ -14,7 +14,7 @@
     $after = $suffix ?? ($preset['suffix'] ?? null);
     $alignEnd = $end ?? $preset['end'];
 @endphp
-<div @class(['oc-input-group', 'oc-input-group--affix', 'oc-input-group--end' => $alignEnd, 'oc-input-group--error' => $error])>
+<div @ocClass(['oc-input-group', 'oc-input-group--affix', 'oc-input-group--end' => $alignEnd, 'oc-input-group--error' => $error])>
     @if ($before)
         <span class="oc-input-addon" aria-hidden="true">{{ $before }}</span>
     @endif

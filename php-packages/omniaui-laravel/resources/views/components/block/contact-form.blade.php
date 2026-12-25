@@ -86,7 +86,7 @@
                                 @if ($fieldError('email'))<p class="oc-field-error" id="err-email">{{ $fieldError('email') }}</p>@endif
                             </div>
                         </div>
-                        <div @class(['oc-field-group', 'oc-field-group--row' => count($subjects) > 0])>
+                        <div @ocClass(['oc-field-group', 'oc-field-group--row' => count($subjects) > 0])>
                             <div class="oc-field">
                                 <label class="oc-field-label" for="contact-phone">Phone <span class="oc-field-label__hint">(optional)</span></label>
                                 <input class="oc-input" type="tel" id="contact-phone" name="phone" maxlength="40" autocomplete="tel" inputmode="tel" value="{{ old('phone') }}" {!! $invalid('phone') !!}>

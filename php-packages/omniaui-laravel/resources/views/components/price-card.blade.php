@@ -46,7 +46,7 @@
         <ul class="oc-price-card__features">
             @foreach ($features as $feature)
                 @php $f = is_array($feature) ? $feature : ['label' => $feature]; @endphp
-                <li @class(['oc-price-card__feature', 'oc-price-card__feature--excluded' => ! empty($f['excluded'])])>{{ $f['label'] }}</li>
+                <li @ocClass(['oc-price-card__feature', 'oc-price-card__feature--excluded' => ! empty($f['excluded'])])>{{ $f['label'] }}</li>
             @endforeach
         </ul>
     @endif

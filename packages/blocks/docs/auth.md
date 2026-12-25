@@ -19,11 +19,11 @@ HTML:
     <p class="oc-block-subtitle">Enter your credentials to continue</p>
     <div class="oc-form-group">
       <label class="oc-label">Email</label>
-      <input class="oc-input" type="email" placeholder="name@company1.example">
+      <input class="oc-input" type="email" autocomplete="email" placeholder="name@company1.example">
     </div>
     <div class="oc-form-group">
       <label class="oc-label">Password</label>
-      <input class="oc-input" type="password">
+      <input class="oc-input" type="password" autocomplete="current-password">
     </div>
     <button class="oc-btn w-full">Sign in</button>
     <div class="oc-block-auth-divider">or continue with</div>

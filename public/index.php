@@ -11,6 +11,13 @@
 
 declare(strict_types=1);
 
+// The same security headers as the live site (scripts/deploy.mjs writes them to .htaccess).
+header_remove("X-Powered-By");
+$headersFile = dirname(__DIR__) . "/scripts/security-headers.json";
+foreach (is_file($headersFile) ? json_decode((string) file_get_contents($headersFile), true) : [] as $name => $value) {
+    header($name . ": " . $value);
+}
+
 $requestPath = parse_url($_SERVER["REQUEST_URI"] ?? "/", PHP_URL_PATH) ?? "/";
 $normalizedPath = "/" . ltrim($requestPath, "/");
 

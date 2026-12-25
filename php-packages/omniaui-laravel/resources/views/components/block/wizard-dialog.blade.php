@@ -31,7 +31,7 @@
                     <ol class="oc-stepper" aria-label="{{ $label }}">
                         @foreach ($steps as $i => $step)
                             @php($state = ($i + 1) < $current ? 'done' : (($i + 1) === (int) $current ? 'active' : 'upcoming'))
-                            <li><button @class(['oc-stepper-item', 'oc-stepper-item--done' => $state === 'done', 'oc-stepper-item--active' => $state === 'active']) type="button" @if ($state === 'active') aria-current="step" @endif @if ($state === 'upcoming') disabled @endif><span class="oc-stepper-label">{{ $step }}</span></button></li>
+                            <li><button @ocClass(['oc-stepper-item', 'oc-stepper-item--done' => $state === 'done', 'oc-stepper-item--active' => $state === 'active']) type="button" @if ($state === 'active') aria-current="step" @endif @if ($state === 'upcoming') disabled @endif><span class="oc-stepper-label">{{ $step }}</span></button></li>
                         @endforeach
                     </ol>
                 @endif

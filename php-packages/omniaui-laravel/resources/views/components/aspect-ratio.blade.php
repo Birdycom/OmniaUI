@@ -2,6 +2,6 @@
 @props(['ratio' => null, 'center' => false, 'flush' => false])
 @php
     $preset = in_array($ratio, ['square', 'photo', 'portrait', 'wide'], true) ? $ratio : null;
-    $custom = $ratio && ! $preset ? '--oc-aspect: '.$ratio : null;
+    $custom = $ratio && ! $preset ? '--oc-aspect: '.\Omniacss\Laravel\Attrs::css($ratio) : null;
 @endphp
 <div {{ $attributes->class(['oc-aspect', 'oc-aspect--'.$preset => $preset, 'oc-aspect--center' => $center, 'oc-aspect--flush' => $flush])->merge($custom ? ['style' => $custom] : []) }}>{{ $slot }}</div>

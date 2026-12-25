@@ -20,7 +20,7 @@
         $attrs = $attrs->merge(['href' => $href, 'download' => true]);
     }
     if ($uploading) {
-        $attrs = $attrs->merge(['style' => '--oc-attachment-progress:'.$progress.'%']);
+        $attrs = $attrs->merge(['style' => '--oc-attachment-progress:'.\Omniacss\Laravel\Attrs::css($progress).'%']);
     }
 @endphp
 <{{ $tag }} {{ $attrs }}>

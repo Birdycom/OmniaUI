@@ -12,5 +12,5 @@
     @else
         <button class="oc-hover-card-trigger oc-btn oc-btn--link p-0" type="button" interestfor="{{ $id }}">{{ $label }}</button>
     @endif
-    <div @class(['oc-hover-card-content', 'oc-hover-card-content--sm' => $sm]) id="{{ $id }}" popover>{{ $slot }}</div>
+    <div @ocClass(['oc-hover-card-content', 'oc-hover-card-content--sm' => $sm]) id="{{ $id }}" popover>{{ $slot }}</div>
 </span>

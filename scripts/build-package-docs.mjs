@@ -26,7 +26,7 @@ export function liveHosts(md) {
 }
 
 // Map: the guide pages shipped next to the components (posix paths under public/ui)
-const GUIDES = ['components.md', 'frameworks-react.md', 'frameworks-vue.md', 'frameworks-laravel.md', 'webicons.md', 'security.md', 'starter-kits.md'];
+const GUIDES = ['components.md', 'frameworks-react.md', 'frameworks-vue.md', 'frameworks-laravel.md', 'frameworks-go.md', 'frameworks-rust.md', 'webicons.md', 'security.md', 'starter-kits.md'];
 
 // Map: a posix path under public/ui -> true when it belongs in the package docs (components/*.md, blocks/*.md, blocks.md, the guides)
 export function wanted(rel) {

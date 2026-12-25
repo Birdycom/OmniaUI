@@ -5,5 +5,5 @@
      subgrid: the rows of every card, --oc-card-tracks, e.g. "auto 1fr": equally high across rows too).
      Slot: the cards. --}}
 @props(['min' => null, 'gap' => null, 'bands' => false, 'wide' => false, 'fit' => false, 'subgrid' => false, 'tracks' => null])
-@php($ocCardGridStyle = trim(($min !== null ? '--oc-card-min: '.(is_numeric($min) ? $min.'rem' : $min).'; ' : '').($gap !== null ? '--oc-card-gap: '.(is_numeric($gap) ? $gap.'rem' : $gap).'; ' : '').(filled($tracks) && preg_match('~^[\w.%()+\-*/, ]+$~', (string) $tracks) ? '--oc-card-tracks: '.$tracks : ''), '; '))
+@php($ocCardGridStyle = trim(($min !== null ? '--oc-card-min: '.(is_numeric($min) ? $min.'rem' : \Omniacss\Laravel\Attrs::css($min)).'; ' : '').($gap !== null ? '--oc-card-gap: '.(is_numeric($gap) ? $gap.'rem' : \Omniacss\Laravel\Attrs::css($gap)).'; ' : '').(filled($tracks) && preg_match('~^[\w.%()+\-*/, ]+$~', (string) $tracks) ? '--oc-card-tracks: '.$tracks : ''), '; '))
 <div {{ $attributes->class(['oc-card-grid', 'oc-card-grid--bands' => $bands, 'oc-card-grid--wide' => $wide, 'oc-card-grid--fit' => $fit, 'oc-card-grid--subgrid' => $subgrid])->merge($ocCardGridStyle !== '' ? ['style' => $ocCardGridStyle] : []) }}>{{ $slot }}</div>

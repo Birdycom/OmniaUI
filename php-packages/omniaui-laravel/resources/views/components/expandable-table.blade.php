@@ -15,14 +15,14 @@
             <thead><tr>@foreach ($columns as $label)<th>{{ $label }}</th>@endforeach</tr></thead>
             <tbody>
                 @foreach (array_values($rows) as $i => $row)
-                    <tr @class(['oc-expandable-table__row-dimmed' => $i === $visible - 1 && $total > $visible, 'oc-expandable-table__row-more' => $i >= $visible])>@foreach ($columns as $key => $label)<td>{{ $row[$key] ?? '' }}</td>@endforeach</tr>
+                    <tr @ocClass(['oc-expandable-table__row-dimmed' => $i === $visible - 1 && $total > $visible, 'oc-expandable-table__row-more' => $i >= $visible])>@foreach ($columns as $key => $label)<td>{{ $row[$key] ?? '' }}</td>@endforeach</tr>
                 @endforeach
             </tbody>
         </table>
     @else
         {{ $slot }}
     @endif
-    <div @class(['oc-expandable-table__wrap', 'oc-expandable-table__wrap--full' => $full])>
+    <div @ocClass(['oc-expandable-table__wrap', 'oc-expandable-table__wrap--full' => $full])>
         <label class="oc-btn oc-btn--{{ $buttonVariant }} oc-expandable-table__trigger"><input type="checkbox" class="oc-expandable-table__toggle" @checked($open)><span class="oc-expandable-table__more">{{ $more }}</span><span class="oc-expandable-table__less">{{ $less }}</span></label>
     </div>
 </div>

@@ -25,7 +25,7 @@
     $ocCrumbs = is_array($breadcrumbs) ? array_values(array_filter($breadcrumbs, 'is_array')) : [];
     $ocText = fn ($v) => is_scalar($v) || $v instanceof \Stringable ? $v : '';
 @endphp
-<div {{ $attributes->merge(['class' => 'oc-block-shell', 'style' => $height ? '--oc-block-shell-height: '.$height : null]) }}>
+<div {{ $attributes->merge(['class' => 'oc-block-shell', 'style' => $height ? '--oc-block-shell-height: '.\Omniacss\Laravel\Attrs::css($height) : null]) }}>
   <input class="oc-block-shell-toggle" type="checkbox" id="{{ $toggleId }}" aria-label="{{ $toggleLabel }}">
   @if ($ocFilled($sidebar))
   {{ $sidebar }}

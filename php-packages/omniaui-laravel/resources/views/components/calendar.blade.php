@@ -78,7 +78,7 @@
                         @php($iso = $day->format('Y-m-d'))
                         @php([$selected, $cls] = $state($iso))
                         @php($off = ($min && $iso < $min) || ($max && $iso > $max))
-                        <td><button type="button" @class(array_merge(['oc-calendar-day', 'oc-calendar-day--outside' => $day->format('Y-m') !== $month, 'oc-calendar-day--today' => $iso === $today], $cls)) data-date="{{ $iso }}" tabindex="{{ $iso === $tab ? 0 : -1 }}" @if ($selected) aria-selected="true" @endif @if ($iso === $today) aria-current="date" @endif @disabled($off)>{{ $day->day }}</button></td>
+                        <td><button type="button" @ocClass(array_merge(['oc-calendar-day', 'oc-calendar-day--outside' => $day->format('Y-m') !== $month, 'oc-calendar-day--today' => $iso === $today], $cls)) data-date="{{ $iso }}" tabindex="{{ $iso === $tab ? 0 : -1 }}" @if ($selected) aria-selected="true" @endif @if ($iso === $today) aria-current="date" @endif @disabled($off)>{{ $day->day }}</button></td>
                     @endfor
                 </tr>
             @endfor

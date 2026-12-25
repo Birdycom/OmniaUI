@@ -28,7 +28,7 @@
     $buttons = $mode === 'buttons';
 @endphp
 <div {{ $attributes->class(['oc-tabset' => ! $buttons])->merge(['data-module' => $module]) }}>
-    <div @class(['oc-tab-list', 'oc-tab-list--'.$variant => $variant, 'oc-data-table-tabs' => $counts]) role="tablist" @if ($label) aria-label="{{ $label }}" @endif @if ($buttons) data-oc-tabs @endif>
+    <div @ocClass(['oc-tab-list', 'oc-tab-list--'.$variant => $variant, 'oc-data-table-tabs' => $counts]) role="tablist" @if ($label) aria-label="{{ $label }}" @endif @if ($buttons) data-oc-tabs @endif>
         @foreach ($items as $i => $tab)
             @if ($buttons)
                 <button class="oc-tab-trigger" type="button" role="tab" aria-selected="{{ $i === (int) $active ? 'true' : 'false' }}" aria-controls="{{ $name }}-{{ $i + 1 }}" @disabled(! empty($tab['disabled']))>
@@ -37,7 +37,7 @@
             @endif
             @if (! empty($tab['icon']))<x-oc::webicon :name="$tab['icon']" bare fallback="iconify" />@endif
             {{ $tab['label'] ?? '' }}
-            @if ($hasCount($tab))<span @class(['oc-data-table-tab-count', 'oc-data-table-tab-count--'.($tab['tone'] ?? '') => in_array($tab['tone'] ?? null, ['success', 'info', 'warning'], true)])>{{ $tab['count'] }}</span>@endif
+            @if ($hasCount($tab))<span @ocClass(['oc-data-table-tab-count', 'oc-data-table-tab-count--'.($tab['tone'] ?? '') => in_array($tab['tone'] ?? null, ['success', 'info', 'warning'], true)])>{{ $tab['count'] }}</span>@endif
             @if ($buttons)
                 </button>
             @else

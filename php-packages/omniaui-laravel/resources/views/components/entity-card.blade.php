@@ -4,7 +4,7 @@
 @props(['title', 'eyebrow' => null, 'description' => null, 'src' => null, 'alt' => '', 'glyph' => null, 'contain' => false, 'facts' => [], 'stacked' => false, 'size' => null])
 <article {{ $attributes->class(['oc-entity-card', 'oc-entity-card--stacked' => $stacked, 'oc-entity-card--sm' => $size === 'sm']) }}>
     <div class="oc-entity-card__grid">
-        <div @class(['oc-entity-card__frame', 'oc-entity-card__frame--contain' => $contain])>
+        <div @ocClass(['oc-entity-card__frame', 'oc-entity-card__frame--contain' => $contain])>
             @if (isset($media) && trim((string) $media) !== '')
                 {{ $media }}
             @elseif ($src)

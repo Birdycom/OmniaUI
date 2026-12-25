@@ -39,7 +39,7 @@
       <span class="oc-icon-tile oc-icon-tile--float oc-accent--{{ $tile['accent'] ?? 'green' }} absolute{{ ! empty($tile['class']) ? ' '.$tile['class'] : '' }}"@if (! empty($tile['style'])) style="{{ $tile['style'] }}"@endif aria-hidden="true">{{ $tile['glyph'] ?? '' }}</span>
       @endforeach
       @endif
-      <div @class(['oc-code-window', 'oc-code-window--dark' => $codeDark])>
+      <div @ocClass(['oc-code-window', 'oc-code-window--dark' => $codeDark])>
         <div class="oc-code-window__bar"><i></i><i></i><i></i>@if ($filled($codeTitle))<span class="oc-code-window__title">{{ $codeTitle }}</span>@endif</div>
 <pre class="oc-code-window__body">{{ $code }}</pre>
       </div>

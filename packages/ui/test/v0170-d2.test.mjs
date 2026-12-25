@@ -176,6 +176,8 @@ test("combobox.js: URL search fetches, shows loading and drops a stale answer", 
   assert.equal(root.querySelector(".oc-combobox-loading").hidden, false);
   input.value = "ab";
   input.dispatchEvent(new window.Event("input", { bubbles: true }));
+  // Wait for the answer itself (a busy machine can take longer than a fixed time), then past the slow, stale one.
+  for (let i = 0; i < 100 && !root.querySelector('[data-value="new"]'); i++) await wait(20);
   await wait(100);
   assert.deepEqual(calls, ["/api/customers?q=a", "/api/customers?q=ab"]);
   assert.ok(root.querySelector('[data-value="new"]'));

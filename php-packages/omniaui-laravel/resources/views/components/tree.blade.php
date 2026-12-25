@@ -12,11 +12,11 @@
             <li>
                 @if (! empty($item['children']))
                     <details class="oc-tree-node" @if (! empty($item['open'])) open @endif>
-                        <summary @class(['oc-tree-row', 'is-muted' => ! empty($item['muted'])]) @if ($current) aria-current="true" @endif>@if (! empty($item['icon']))<span class="oc-tree-icon" aria-hidden="true"><x-oc::webicon :name="$item['icon']" bare fallback="iconify" /></span>@endif<span class="oc-tree-label oc-tooltip" data-tooltip="{{ $item['label'] }}">{{ $item['label'] }}</span>@isset($item['count'])<span class="oc-tree-count">{{ $item['count'] }}</span>@endisset @if (! empty($item['actions']))<x-oc::tree.actions :actions="$item['actions']" />@endif</summary>
+                        <summary @ocClass(['oc-tree-row', 'is-muted' => ! empty($item['muted'])]) @if ($current) aria-current="true" @endif>@if (! empty($item['icon']))<span class="oc-tree-icon" aria-hidden="true"><x-oc::webicon :name="$item['icon']" bare fallback="iconify" /></span>@endif<span class="oc-tree-label oc-tooltip" data-tooltip="{{ $item['label'] }}">{{ $item['label'] }}</span>@isset($item['count'])<span class="oc-tree-count">{{ $item['count'] }}</span>@endisset @if (! empty($item['actions']))<x-oc::tree.actions :actions="$item['actions']" />@endif</summary>
                         <x-oc::tree :items="$item['children']" nested />
                     </details>
                 @else
-                    <div @class(['oc-tree-row', 'is-muted' => ! empty($item['muted'])]) @if ($current && ! $href) aria-current="true" @endif>
+                    <div @ocClass(['oc-tree-row', 'is-muted' => ! empty($item['muted'])]) @if ($current && ! $href) aria-current="true" @endif>
                         @if (! empty($item['icon']))
                             <span class="oc-tree-icon" aria-hidden="true"><x-oc::webicon :name="$item['icon']" bare fallback="iconify" /></span>
                         @endif

@@ -31,7 +31,7 @@
 @if (! empty($docs))
 <div {{ $attributes->class(['oc-doc-viewer-grid']) }}>
     @foreach ($docs as $doc)
-        <figure @class(['oc-doc-viewer', 'oc-doc-viewer--video' => $doc['type'] === 'video', 'oc-doc-viewer--image' => $doc['type'] === 'image'])>
+        <figure @ocClass(['oc-doc-viewer', 'oc-doc-viewer--video' => $doc['type'] === 'video', 'oc-doc-viewer--image' => $doc['type'] === 'image'])>
             <figcaption class="oc-doc-viewer__bar">
                 <span class="oc-doc-viewer__label">{{ $doc['label'] }}</span>
                 @if (! empty($doc['meta']))
@@ -52,7 +52,7 @@
 </div>
 @foreach ($docs as $doc)
     @if ($doc['full'])
-        <dialog @class(['oc-doc-viewer-dialog', 'oc-doc-viewer-dialog--video' => $doc['type'] === 'video']) id="{{ $doc['dialog'] }}" closedby="any" aria-labelledby="{{ $doc['dialog'] }}-title">
+        <dialog @ocClass(['oc-doc-viewer-dialog', 'oc-doc-viewer-dialog--video' => $doc['type'] === 'video']) id="{{ $doc['dialog'] }}" closedby="any" aria-labelledby="{{ $doc['dialog'] }}-title">
             <div class="oc-doc-viewer-dialog__bar">
                 <h2 class="oc-doc-viewer-dialog__title" id="{{ $doc['dialog'] }}-title">{{ $doc['label'] }}</h2>
                 @if (! empty($doc['download']))

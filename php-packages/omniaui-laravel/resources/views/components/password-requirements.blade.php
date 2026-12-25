@@ -14,7 +14,7 @@
 ])
 <ul {{ $attributes->class(['oc-password-requirements', 'oc-password-requirements--inline' => $inline])->merge(['aria-live' => 'polite', 'data-oc-password-for' => $for]) }}>
     @foreach ($rules as $rule)
-        <li @class(['oc-password-requirement', 'oc-password-requirement--met' => $rule['met'] ?? false]) @isset($rule['min']) data-min="{{ $rule['min'] }}" @endisset @isset($rule['pattern']) data-pattern="{{ $rule['pattern'] }}" @endisset>{{ $rule['label'] }}</li>
+        <li @ocClass(['oc-password-requirement', 'oc-password-requirement--met' => $rule['met'] ?? false]) @isset($rule['min']) data-min="{{ $rule['min'] }}" @endisset @isset($rule['pattern']) data-pattern="{{ $rule['pattern'] }}" @endisset>{{ $rule['label'] }}</li>
     @endforeach
 </ul>
 @once

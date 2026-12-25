@@ -54,6 +54,8 @@
       html = html.replace(/ checked=""/g, " checked");
       html = html.replace(/ required=""/g, " required");
       html = html.replace(/ hidden=""/g, " hidden");
+      html = html.replace(/ open=""/g, " open");
+      html = html.replace(/ selected=""/g, " selected");
 
       code.textContent = html;
     }

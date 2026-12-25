@@ -7,7 +7,7 @@
     @if ($description)
         <p class="oc-dl-description">{{ $description }}</p>
     @endif
-    <dl @class(['oc-dl', 'oc-dl--glossary' => $glossary, 'oc-dl--numbered' => $numbered])>
+    <dl @ocClass(['oc-dl', 'oc-dl--glossary' => $glossary, 'oc-dl--numbered' => $numbered])>
         @foreach ($items as $term => $detail)
             <div class="oc-dl-row"><dt class="oc-dl-term">{{ $term }}</dt><dd class="oc-dl-detail">{{ $detail }}</dd></div>
         @endforeach

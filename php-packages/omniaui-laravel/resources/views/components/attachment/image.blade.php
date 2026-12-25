@@ -12,7 +12,7 @@
     @if ($src)
         <img src="{{ $src }}" alt="{{ $alt }}">
     @else
-        <span @class(['oc-media-art', 'oc-media-art--'.$art => $art !== null]) role="img" aria-label="{{ $alt }}"></span>
+        <span @ocClass(['oc-media-art', 'oc-media-art--'.$art => $art !== null]) role="img" aria-label="{{ $alt }}"></span>
     @endif
     @if ($caption)
         <span class="oc-attachment-image__caption">{{ $caption }}</span>

@@ -16,7 +16,7 @@
         @php
             $option = is_array($option) ? $option : ['label' => $option];
         @endphp
-        <label @class(['oc-radio-item', 'oc-radio-item--card' => $card])>
+        <label @ocClass(['oc-radio-item', 'oc-radio-item--card' => $card])>
             <input class="oc-radio" type="radio" name="{{ $name }}" value="{{ $optionValue }}" @checked((string) $value === (string) $optionValue) @disabled(! empty($option['disabled'])) @if ($invalid) aria-invalid="true" @endif @if ($errorId) aria-describedby="{{ $errorId }}" @endif>
             @if (! empty($option['description']))
                 <span>{{ $option['label'] ?? '' }}<small>{{ $option['description'] }}</small></span>

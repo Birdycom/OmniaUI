@@ -30,7 +30,7 @@
     'oc-browser-frame--tilt' => $tilt,
     'oc-browser-frame--auto' => $auto,
     'oc-browser-frame--glow' => $glow,
-])->merge($ratio ? ['style' => '--oc-browser-frame-ratio: '.$ratio] : []) }}>
+])->merge($ratio ? ['style' => '--oc-browser-frame-ratio: '.\Omniacss\Laravel\Attrs::css($ratio)] : []) }}>
     <div class="oc-browser-frame__bar">
         <i></i><i></i><i></i>
         @if ($url)
@@ -50,7 +50,7 @@
         @endif
     </div>
     @if ($mark)
-        <span @class(['oc-browser-frame__mark oc-icon-tile oc-icon-tile--lg', 'oc-accent--'.$markAccent => $markAccent]) aria-hidden="true"><x-oc::webicon :name="$mark" bare fallback="iconify" /></span>
+        <span @ocClass(['oc-browser-frame__mark oc-icon-tile oc-icon-tile--lg', 'oc-accent--'.$markAccent => $markAccent]) aria-hidden="true"><x-oc::webicon :name="$mark" bare fallback="iconify" /></span>
     @endif
     @if ($caption)
         <figcaption class="oc-browser-frame__caption">{{ $caption }}</figcaption>

@@ -23,7 +23,7 @@
         <div class="oc-field-label-row">
     @endif
     @if ($label)
-        <label @class(['oc-field-label', 'oc-visually-hidden' => $hideLabel]) @if ($for) for="{{ $for }}" @endif>{{ $label }}@if ($required)<span class="oc-field-required" aria-hidden="true">*</span>@endif</label>
+        <label @ocClass(['oc-field-label', 'oc-visually-hidden' => $hideLabel]) @if ($for) for="{{ $for }}" @endif>{{ $label }}@if ($required)<span class="oc-field-required" aria-hidden="true">*</span>@endif</label>
     @endif
     @if ($hasTip)
         <span class="oc-tooltip oc-field-tooltip-wrap" @unless ($richTip) data-tooltip="{{ $tooltip }}" @endunless><button type="button" class="oc-field-tooltip" aria-label="{{ $tooltipLabel }}" aria-describedby="{{ $tipId }}"><x-oc::webicon name="mdi:information-outline" bare fallback="iconify" /></button>@if ($richTip)<span class="oc-tooltip__content" role="tooltip" id="{{ $tipId }}">{{ $tooltip }}</span>@else<span class="oc-visually-hidden" id="{{ $tipId }}">{{ $tooltip }}</span>@endif</span>

@@ -16,7 +16,7 @@
     $hasCenter = $center !== null || ! $slot->isEmpty();
     $ariaLabel = implode(', ', array_map(fn ($r) => ($r['label'] ?? '').' '.$clamp($r['value'] ?? 0).'%', $shown));
 @endphp
-<figure {{ $attributes->class(['oc-radial', 'oc-radial--live' => $live])->merge(array_filter(['style' => $diameter ? '--oc-radial-size: '.$diameter : null, 'aria-label' => $ariaLabel ?: null])) }}>
+<figure {{ $attributes->class(['oc-radial', 'oc-radial--live' => $live])->merge(array_filter(['style' => $diameter ? '--oc-radial-size: '.\Omniacss\Laravel\Attrs::css($diameter) : null, 'aria-label' => $ariaLabel ?: null])) }}>
     @if ($shown)
         <div class="oc-radial__plot">
             <svg class="oc-radial__svg" viewBox="0 0 100 100" aria-hidden="true">

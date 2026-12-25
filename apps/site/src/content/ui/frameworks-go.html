@@ -1,0 +1,218 @@
+<!--oc-page {"title": "OmniaUI - Go", "description": "Use the OmniaUI components and blocks in a plain Go web app: templates, one stylesheet per package and a contact form that is safe against bots and attacks.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": [], "since": "0.19.6"}-->
+<section class="oc-hero" id="overview" data-oc-no-compat>
+        <h1 class="oc-hero-title">Go</h1>
+        <p class="oc-hero-text">OmniaUI is CSS and HTML, so a Go server needs no Node and no build step: link the stylesheets and paste the HTML tab of any component or block in a template. All free snippets were rendered through <code>html/template</code> without a visible difference.</p>
+      </section>
+
+      <div class="oc-alert oc-alert--info" role="note">
+        <h2 class="oc-alert-title">Building with Laravel for Go?</h2>
+        <p class="oc-alert-description">Start with the <a href="starter-kits.html">Laravel for Go starter kit</a>: Inertia and React, sign-in, settings and a dashboard. There you use the <a href="frameworks-react.html">React components</a>. This page is for Go without Laravel.</p>
+      </div>
+
+      <section class="oc-docs-section" id="installation">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Installation</h2>
+          <p class="oc-section-header__desc">Uses the standard library (Go 1.25 or newer).</p>
+        </div>
+        <div class="oc-section-content">
+          <oc-code lang="shell">go mod init example.com/my-app
+mkdir -p static templates
+curl -L -o static/omnia.starter.min.css https://cdn.jsdelivr.net/npm/@birdycom/omniacss@0.19/dist/omnia.starter.min.css
+curl -L -o static/components.min.css https://cdn.jsdelivr.net/npm/@birdycom/omniaui@0.19/dist/components.min.css
+curl -L -o static/blocks.min.css https://cdn.jsdelivr.net/npm/@birdycom/omniaui-blocks@0.19/dist/blocks.min.css</oc-code>
+          <ul class="oc-docs-list">
+            <li><strong><code>omnia.starter.min.css</code></strong>: the most used utilities, such as <code>container</code> and <code>p-2</code>.</li>
+            <li><strong><code>components.min.css</code></strong>: every component, with the theme colors for light and dark.</li>
+            <li><strong><code>blocks.min.css</code></strong>: only for pages that use a <a href="blocks.html">block</a>.</li>
+            <li><strong>Smaller CSS</strong>: <code>npx omniacss build</code> makes one file with only the classes your templates use.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="usage">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Usage</h2>
+          <p class="oc-section-header__desc">Paste the HTML and put your values in it.</p>
+        </div>
+        <div class="oc-section-content">
+          <p class="desc"><code>templates/contact.html</code>: the markup is the HTML tab of <a href="components/panel.html">Panel</a>, <a href="components/forms.html">Forms</a> and <a href="components/button.html">Button</a>.</p>
+          <oc-code lang="html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Contact&lt;/title&gt;
+  &lt;link rel="stylesheet" href="/static/omnia.starter.min.css"&gt;
+  &lt;link rel="stylesheet" href="/static/components.min.css"&gt;
+  &lt;link rel="stylesheet" href="/static/app.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="container p-2"&gt;
+    &lt;div class="oc-panel"&gt;
+      {{if .Sent}}&lt;p class="oc-alert oc-alert--success mb-1" role="status"&gt;Thank you, your message was sent.&lt;/p&gt;{{end}}
+      {{with .Error}}&lt;p class="oc-alert oc-alert--danger mb-1" role="alert"&gt;{{.}}&lt;/p&gt;{{end}}
+      &lt;form class="oc-form" method="post" action="/contact"&gt;
+        &lt;div class="oc-honeypot" aria-hidden="true"&gt;
+          &lt;label for="website"&gt;Leave this field empty&lt;/label&gt;
+          &lt;input id="website" name="website" tabindex="-1" autocomplete="off"&gt;
+        &lt;/div&gt;
+        &lt;div class="oc-field"&gt;
+          &lt;label class="oc-field-label" for="name"&gt;Name&lt;/label&gt;
+          &lt;input class="oc-input" id="name" name="name" value="{{.Name}}" required maxlength="100" autocomplete="name"&gt;
+        &lt;/div&gt;
+        &lt;div class="oc-field"&gt;
+          &lt;label class="oc-field-label" for="message"&gt;Message&lt;/label&gt;
+          &lt;textarea class="oc-input oc-textarea" id="message" name="message" rows="6" required maxlength="5000"&gt;{{.Message}}&lt;/textarea&gt;
+        &lt;/div&gt;
+        &lt;button class="oc-btn" type="submit"&gt;Send message&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</oc-code>
+          <p class="desc"><code>static/app.css</code>: your own styles, such as the font.</p>
+          <oc-code lang="css">body {
+  font-family: system-ui, sans-serif;
+}</oc-code>
+          <p class="desc"><code>html/template</code> leaves HTML comments out of the page. That changes nothing on screen.</p>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="server">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">A server with a safe form</h2>
+          <p class="oc-section-header__desc">One page, one form, and the checks that every public form needs.</p>
+        </div>
+        <div class="oc-section-content">
+          <p class="desc"><code>main.go</code>, then <code>go run .</code> and open <code>http://127.0.0.1:8080</code>.</p>
+          <oc-code lang="go">package main
+
+import (
+	"html/template"
+	"log"
+	"net"
+	"net/http"
+	"sync"
+	"time"
+)
+
+var pages = template.Must(template.ParseGlob("templates/*.html"))
+
+func show(w http.ResponseWriter, status int, data any) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(status)
+	if err := pages.ExecuteTemplate(w, "contact.html", data); err != nil {
+		log.Print(err)
+	}
+}
+
+func contact(w http.ResponseWriter, r *http.Request) {
+	r.Body = http.MaxBytesReader(w, r.Body, 64&lt;&lt;10)
+	if err := r.ParseForm(); err != nil {
+		http.Error(w, "Invalid form", http.StatusBadRequest)
+		return
+	}
+	// People never see this field; a bot fills it in. Answer as if it worked.
+	if r.PostForm.Get("website") != "" {
+		http.Redirect(w, r, "/?sent=1", http.StatusSeeOther)
+		return
+	}
+	name, message := r.PostForm.Get("name"), r.PostForm.Get("message")
+	if name == "" || len(name) &gt; 100 || message == "" || len(message) &gt; 5000 {
+		show(w, http.StatusUnprocessableEntity, map[string]any{"Name": name, "Message": message, "Error": "Fill in your name and a message."})
+		return
+	}
+	// Save or send the message here.
+	http.Redirect(w, r, "/?sent=1", http.StatusSeeOther)
+}
+
+// limit allows max requests per address in each window; the rest gets 429.
+func limit(max int, window time.Duration, next http.HandlerFunc) http.HandlerFunc {
+	var mu sync.Mutex
+	hits, start := map[string]int{}, time.Now()
+	return func(w http.ResponseWriter, r *http.Request) {
+		ip, _, _ := net.SplitHostPort(r.RemoteAddr)
+		mu.Lock()
+		if time.Since(start) &gt; window {
+			hits, start = map[string]int{}, time.Now()
+		}
+		hits[ip]++
+		blocked := hits[ip] &gt; max
+		mu.Unlock()
+		if blocked {
+			http.Error(w, "Too many requests, try again in a minute.", http.StatusTooManyRequests)
+			return
+		}
+		next(w, r)
+	}
+}
+
+func headers(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		h := w.Header()
+		h.Set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'")
+		h.Set("X-Content-Type-Options", "nosniff")
+		h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		next.ServeHTTP(w, r)
+	})
+}
+
+func main() {
+	mux := http.NewServeMux()
+	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+		show(w, http.StatusOK, map[string]any{"Sent": r.URL.Query().Has("sent")})
+	})
+	mux.HandleFunc("POST /contact", limit(5, time.Minute, contact))
+
+	server := &amp;http.Server{
+		Addr:              "127.0.0.1:8080",
+		Handler:           headers(http.NewCrossOriginProtection().Handler(mux)), // blocks forms posted from other sites
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      10 * time.Second,
+	}
+	log.Print("http://", server.Addr)
+	log.Fatal(server.ListenAndServe())
+}</oc-code>
+          <table class="oc-table-ref">
+            <thead><tr><th class="w-perc-1/3">Against</th><th>In this example</th></tr></thead>
+            <tbody>
+              <tr><td>Injected markup (XSS)</td><td><code>html/template</code> escapes every value for the place where it stands: text, attribute, link or script. Use <code>template.HTML</code> only for markup you wrote yourself.</td></tr>
+              <tr><td>Forged forms (CSRF)</td><td><code>http.CrossOriginProtection</code> refuses a form that another site posts (403).</td></tr>
+              <tr><td>Spam bots</td><td>The hidden <code>website</code> field (<code>oc-honeypot</code>): when it is filled in, the message is dropped.</td></tr>
+              <tr><td>Floods and guessing</td><td>Five posts per address per minute, then 429. Put the same limit on a sign-in form, also per account.</td></tr>
+              <tr><td>Large or slow requests</td><td><code>http.MaxBytesReader</code> stops at 64 kB; the server has time limits, so a slow connection cannot keep it busy.</td></tr>
+              <tr><td>Foreign scripts and framing</td><td>The <code>Content-Security-Policy</code>, <code>nosniff</code> and <code>Referrer-Policy</code> headers.</td></tr>
+            </tbody>
+          </table>
+          <p class="desc">Behind a proxy every request has the address of the proxy: read the visitor's address from the header your proxy sets, and trust that header only from the proxy. Serve the site over HTTPS and add <code>Strict-Transport-Security</code> there.</p>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="scripts">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Components with a script</h2>
+          <p class="oc-section-header__desc">Most components work with HTML and CSS alone. A few need a small script, such as the data table and the combobox.</p>
+        </div>
+        <div class="oc-section-content">
+          <oc-code lang="shell">npx omniaui copy-js data-table combobox --to static/js</oc-code>
+          <oc-code lang="html">&lt;script src="/static/js/oc-data-table.js" defer&gt;&lt;/script&gt;</oc-code>
+          <p class="desc">Each file starts on its own. The page of the component tells whether it needs one. Icons: <code>npx omniaui webicons</code>, see <a href="webicons.html">Webicons</a>.</p>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="source">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Source &amp; further reading</h2>
+          
+        </div>
+        <div class="oc-section-content">
+          <ul class="oc-docs-list">
+            <li><strong>Reference</strong>: <a href="components.html">Components</a> and <a href="blocks.html">Blocks</a> document every class and modifier.</li>
+            <li><strong>Go</strong>: <a href="https://pkg.go.dev/html/template" target="_blank" rel="noopener">html/template</a> · <a href="https://pkg.go.dev/net/http" target="_blank" rel="noopener">net/http</a> · <a href="https://pkg.go.dev/net/http#CrossOriginProtection" target="_blank" rel="noopener">CrossOriginProtection</a></li>
+            <li><strong>Security</strong>: <a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener">OWASP Cheat Sheet Series</a></li>
+            <li><strong>Other flavours</strong>: <a href="frameworks-rust.html">Rust</a>, <a href="frameworks-react.html">React</a>, <a href="frameworks-vue.html">Vue</a>, <a href="frameworks-laravel.html">Laravel</a> and the <a href="starter-kits.html">starter kits</a>.</li>
+          </ul>
+        </div>
+      </section>

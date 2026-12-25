@@ -28,7 +28,7 @@
 <div {{ $attributes->class(['oc-progress', 'oc-progress--split', 'oc-progress--'.$size => in_array($size, ['xs', 'sm'], true), 'oc-progress--striped' => $track === 'striped'])->merge(['role' => 'img', 'aria-label' => $splitLabel]) }}>
     @foreach (array_values($segments) as $p)
         @php $tone = $p['tone'] ?? 'default'; @endphp
-        <span @class(['oc-progress-segment', 'oc-progress-segment--'.$tone => $tone !== 'default', 'oc-tooltip' => ! empty($p['label'])]) style="--oc-progress-value: {{ $splitTotal > 0 ? round($partValue($p) / $splitTotal * 100, 2) : 0 }}%" @if (! empty($p['label'])) data-tooltip="{{ $p['label'] }}: {{ $partValue($p) }}" @endif></span>
+        <span @ocClass(['oc-progress-segment', 'oc-progress-segment--'.$tone => $tone !== 'default', 'oc-tooltip' => ! empty($p['label'])]) style="--oc-progress-value: {{ $splitTotal > 0 ? round($partValue($p) / $splitTotal * 100, 2) : 0 }}%" @if (! empty($p['label'])) data-tooltip="{{ $p['label'] }}: {{ $partValue($p) }}" @endif></span>
     @endforeach
 </div>
 @else

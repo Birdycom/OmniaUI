@@ -10,10 +10,43 @@
 //
 // Map: actions -> labels and status -> messages -> cards and surfaces -> text -> forms
 
+import controls1 from "./builders/controls1.mjs";
+import controls2 from "./builders/controls2.mjs";
+import controls3 from "./builders/controls3.mjs";
+import controls4 from "./builders/controls4.mjs";
+import data1 from "./builders/data1.mjs";
+import data2 from "./builders/data2.mjs";
+import data3 from "./builders/data3.mjs";
+import data4 from "./builders/data4.mjs";
+import media1 from "./builders/media1.mjs";
+import media2 from "./builders/media2.mjs";
+import media3 from "./builders/media3.mjs";
+import media4 from "./builders/media4.mjs";
+import status1 from "./builders/status1.mjs";
+import status2 from "./builders/status2.mjs";
+import status3 from "./builders/status3.mjs";
+import status4 from "./builders/status4.mjs";
+
 const NONE = { default: "" };
 const tones = (base, names) => Object.fromEntries(names.map((n) => [n, `${base}--${n}`]));
 
 export const BUILDERS = {
+  ...controls1,
+  ...controls2,
+  ...controls3,
+  ...controls4,
+  ...data1,
+  ...data2,
+  ...data3,
+  ...data4,
+  ...media1,
+  ...media2,
+  ...media3,
+  ...media4,
+  ...status1,
+  ...status2,
+  ...status3,
+  ...status4,
   button: {
     html: `<button type="button" class="oc-btn" data-b-target data-b-label>Save changes</button>`,
     text: ["Label", "Save changes"],
