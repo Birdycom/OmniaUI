@@ -383,25 +383,25 @@ class InvoiceHint extends Component
           <h3 class="oc-section-content__title mt-2">Placement</h3>
           <p class="oc-section-content__desc">The default side is top. <code>.oc-tooltip--bottom</code>, <code>--left</code> and <code>--right</code> pick another preferred side.</p>
           <oc-demo title="Tooltip - placement">
-<div class="contain-layout w-full flex gap-1 p-4 place-items-center">
+<div class="contain-layout w-full flex flex-wrap gap-1 p-4 place-items-center">
   <span class="oc-tooltip" data-tooltip="Top (default)"><button class="oc-btn oc-btn--outline" type="button">Top</button></span>
   <span class="oc-tooltip oc-tooltip--bottom" data-tooltip="Bottom"><button class="oc-btn oc-btn--outline" type="button">Bottom</button></span>
   <span class="oc-tooltip oc-tooltip--left" data-tooltip="Left"><button class="oc-btn oc-btn--outline" type="button">Left</button></span>
   <span class="oc-tooltip oc-tooltip--right" data-tooltip="Right"><button class="oc-btn oc-btn--outline" type="button">Right</button></span>
 </div>
-<oc-code lang="tsx">&lt;div className="contain-layout w-full flex gap-1 p-4 place-items-center"&gt;
+<oc-code lang="tsx">&lt;div className="contain-layout w-full flex flex-wrap gap-1 p-4 place-items-center"&gt;
   &lt;Tooltip content="Top (default)"&gt;&lt;Button variant="outline"&gt;Top&lt;/Button&gt;&lt;/Tooltip&gt;
   &lt;Tooltip side="bottom" content="Bottom"&gt;&lt;Button variant="outline"&gt;Bottom&lt;/Button&gt;&lt;/Tooltip&gt;
   &lt;Tooltip side="left" content="Left"&gt;&lt;Button variant="outline"&gt;Left&lt;/Button&gt;&lt;/Tooltip&gt;
   &lt;Tooltip side="right" content="Right"&gt;&lt;Button variant="outline"&gt;Right&lt;/Button&gt;&lt;/Tooltip&gt;
 &lt;/div&gt;</oc-code>
-<oc-code lang="vue">&lt;div class="contain-layout w-full flex gap-1 p-4 place-items-center"&gt;
+<oc-code lang="vue">&lt;div class="contain-layout w-full flex flex-wrap gap-1 p-4 place-items-center"&gt;
   &lt;OcTooltip text="Top (default)"&gt;&lt;OcButton variant="outline"&gt;Top&lt;/OcButton&gt;&lt;/OcTooltip&gt;
   &lt;OcTooltip side="bottom" text="Bottom"&gt;&lt;OcButton variant="outline"&gt;Bottom&lt;/OcButton&gt;&lt;/OcTooltip&gt;
   &lt;OcTooltip side="left" text="Left"&gt;&lt;OcButton variant="outline"&gt;Left&lt;/OcButton&gt;&lt;/OcTooltip&gt;
   &lt;OcTooltip side="right" text="Right"&gt;&lt;OcButton variant="outline"&gt;Right&lt;/OcButton&gt;&lt;/OcTooltip&gt;
 &lt;/div&gt;</oc-code>
-<oc-code lang="blade">&lt;div class="contain-layout w-full flex gap-1 p-4 place-items-center"&gt;
+<oc-code lang="blade">&lt;div class="contain-layout w-full flex flex-wrap gap-1 p-4 place-items-center"&gt;
     &lt;x-oc::tooltip text="Top (default)"&gt;&lt;x-oc::button variant="outline"&gt;Top&lt;/x-oc::button&gt;&lt;/x-oc::tooltip&gt;
     &lt;x-oc::tooltip side="bottom" text="Bottom"&gt;&lt;x-oc::button variant="outline"&gt;Bottom&lt;/x-oc::button&gt;&lt;/x-oc::tooltip&gt;
     &lt;x-oc::tooltip side="left" text="Left"&gt;&lt;x-oc::button variant="outline"&gt;Left&lt;/x-oc::button&gt;&lt;/x-oc::tooltip&gt;
@@ -425,7 +425,7 @@ class TooltipSides extends Component
 }
 
 {{-- resources/views/livewire/tooltip-sides.blade.php --}}
-&lt;div class="contain-layout w-full flex gap-1 p-4 place-items-center"&gt;
+&lt;div class="contain-layout w-full flex flex-wrap gap-1 p-4 place-items-center"&gt;
     @foreach ($sides as $side =&gt; $text)
         &lt;x-oc::tooltip :side="$side" :text="$text"&gt;&lt;x-oc::button variant="outline"&gt;{{ ucfirst($side) }}&lt;/x-oc::button&gt;&lt;/x-oc::tooltip&gt;
     @endforeach
@@ -515,7 +515,7 @@ class TooltipCorners extends Component
             <thead><tr><th class="w-perc-1/3">Class / attribute</th><th>Description</th></tr></thead>
             <tbody>
               <tr><td><code>.oc-tooltip</code></td><td>Wrapper around the element that gets the hint.</td></tr>
-              <tr><td><code>data-tooltip="…"</code></td><td>The hint text, drawn next to the element on <code>:hover</code> and <code>:focus-within</code>.</td></tr>
+              <tr><td><code>data-tooltip="…"</code></td><td>The hint text, drawn next to the element on <code>:hover</code> and keyboard focus. A short text stays on one line; a long one wraps at 20rem, or at the width of a smaller screen.</td></tr>
               <tr><td><code>.oc-tooltip--bottom</code> / <code>--left</code> / <code>--right</code></td><td>Preferred side instead of top. With anchor positioning the tooltip flips to the opposite side (then the other axis) when there is no room.</td></tr>
               <tr><td><code>.oc-tooltip--multiline</code></td><td>Keeps the line breaks of <code>data-tooltip</code>: one line each, up to 20rem wide, left-aligned.</td></tr>
               <tr><td><code>.oc-tooltip__content</code></td><td>Child element instead of <code>data-tooltip</code> (give it <code>role="tooltip"</code>): same bubble and placement, line breaks kept.</td></tr>

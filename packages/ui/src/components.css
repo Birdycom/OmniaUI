@@ -1711,7 +1711,12 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
   border-radius: var(--oc-radius);
   box-shadow: 0 10px 28px -8px oklab(from var(--color-black-60) l a b / 0.3), 0 2px 6px -2px oklab(from var(--color-black-60) l a b / 0.15);
   backdrop-filter: blur(12px) saturate(1.4);
-  white-space: nowrap;
+  /* 0.19.7: a short text stays on one line, a long one wraps instead of running across the screen. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  inline-size: max-content;
+  max-inline-size: min(20rem, 100vw - 2 * var(--oc-tooltip-gap));
+  text-align: start;
   pointer-events: none;
   opacity: 0;
   scale: 0.96;
@@ -1754,10 +1759,7 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
 .oc-tooltip--multiline::after,
 .oc-tooltip > .oc-tooltip__content {
   white-space: pre-line;
-  inline-size: max-content;
-  max-inline-size: 20rem;
   padding: 8px 12px;
-  text-align: start;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1792,8 +1794,8 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
     position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   }
   .oc-tooltip--bottom::after { position-area: bottom; }
-  .oc-tooltip--left::after { position-area: left; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
-  .oc-tooltip--right::after { position-area: right; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
+  .oc-tooltip--left::after { position-area: left; position-try-fallbacks: flip-inline, flip-start, flip-start flip-block; }
+  .oc-tooltip--right::after { position-area: right; position-try-fallbacks: flip-inline, flip-start, flip-start flip-block; }
 }
 
 @supports (position-area: top) and (anchor-scope: all) {
@@ -1808,8 +1810,8 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
     position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   }
   .oc-tooltip--bottom > .oc-tooltip__content { position-area: bottom; }
-  .oc-tooltip--left > .oc-tooltip__content { position-area: left; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
-  .oc-tooltip--right > .oc-tooltip__content { position-area: right; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
+  .oc-tooltip--left > .oc-tooltip__content { position-area: left; position-try-fallbacks: flip-inline, flip-start, flip-start flip-block; }
+  .oc-tooltip--right > .oc-tooltip__content { position-area: right; position-try-fallbacks: flip-inline, flip-start, flip-start flip-block; }
 }
 
 /* ===================================================================

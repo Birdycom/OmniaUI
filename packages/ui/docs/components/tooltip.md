@@ -540,7 +540,7 @@ The default side is top. `.oc-tooltip--bottom`, `--left` and `--right` pick anot
 HTML:
 
 ```html
-<div class="contain-layout w-full flex gap-1 p-4 place-items-center">
+<div class="contain-layout w-full flex flex-wrap gap-1 p-4 place-items-center">
   <span class="oc-tooltip" data-tooltip="Top (default)"><button class="oc-btn oc-btn--outline" type="button">Top</button></span>
   <span class="oc-tooltip oc-tooltip--bottom" data-tooltip="Bottom"><button class="oc-btn oc-btn--outline" type="button">Bottom</button></span>
   <span class="oc-tooltip oc-tooltip--left" data-tooltip="Left"><button class="oc-btn oc-btn--outline" type="button">Left</button></span>
@@ -551,7 +551,7 @@ HTML:
 React:
 
 ```tsx
-<div className="contain-layout w-full flex gap-1 p-4 place-items-center">
+<div className="contain-layout w-full flex flex-wrap gap-1 p-4 place-items-center">
   <Tooltip content="Top (default)"><Button variant="outline">Top</Button></Tooltip>
   <Tooltip side="bottom" content="Bottom"><Button variant="outline">Bottom</Button></Tooltip>
   <Tooltip side="left" content="Left"><Button variant="outline">Left</Button></Tooltip>
@@ -562,7 +562,7 @@ React:
 Vue:
 
 ```vue
-<div class="contain-layout w-full flex gap-1 p-4 place-items-center">
+<div class="contain-layout w-full flex flex-wrap gap-1 p-4 place-items-center">
   <OcTooltip text="Top (default)"><OcButton variant="outline">Top</OcButton></OcTooltip>
   <OcTooltip side="bottom" text="Bottom"><OcButton variant="outline">Bottom</OcButton></OcTooltip>
   <OcTooltip side="left" text="Left"><OcButton variant="outline">Left</OcButton></OcTooltip>
@@ -573,7 +573,7 @@ Vue:
 Blade:
 
 ```blade
-<div class="contain-layout w-full flex gap-1 p-4 place-items-center">
+<div class="contain-layout w-full flex flex-wrap gap-1 p-4 place-items-center">
     <x-oc::tooltip text="Top (default)"><x-oc::button variant="outline">Top</x-oc::button></x-oc::tooltip>
     <x-oc::tooltip side="bottom" text="Bottom"><x-oc::button variant="outline">Bottom</x-oc::button></x-oc::tooltip>
     <x-oc::tooltip side="left" text="Left"><x-oc::button variant="outline">Left</x-oc::button></x-oc::tooltip>
@@ -602,7 +602,7 @@ class TooltipSides extends Component
 }
 
 {{-- resources/views/livewire/tooltip-sides.blade.php --}}
-<div class="contain-layout w-full flex gap-1 p-4 place-items-center">
+<div class="contain-layout w-full flex flex-wrap gap-1 p-4 place-items-center">
     @foreach ($sides as $side => $text)
         <x-oc::tooltip :side="$side" :text="$text"><x-oc::button variant="outline">{{ ucfirst($side) }}</x-oc::button></x-oc::tooltip>
     @endforeach
@@ -715,7 +715,7 @@ Styles live in `packages/ui/src/components.css`. Colors are theme tokens, so eve
 | Class / attribute | Description |
 | --- | --- |
 | `.oc-tooltip` | Wrapper around the element that gets the hint. |
-| `data-tooltip="…"` | The hint text, drawn next to the element on `:hover` and `:focus-within`. |
+| `data-tooltip="…"` | The hint text, drawn next to the element on `:hover` and keyboard focus. A short text stays on one line; a long one wraps at 20rem, or at the width of a smaller screen. |
 | `.oc-tooltip--bottom` / `--left` / `--right` | Preferred side instead of top. With anchor positioning the tooltip flips to the opposite side (then the other axis) when there is no room. |
 | `.oc-tooltip--multiline` | Keeps the line breaks of `data-tooltip`: one line each, up to 20rem wide, left-aligned. |
 | `.oc-tooltip__content` | Child element instead of `data-tooltip` (give it `role="tooltip"`): same bubble and placement, line breaks kept. |
