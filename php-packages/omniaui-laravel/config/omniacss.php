@@ -37,7 +37,7 @@ return [
     | Version used for CDN links (npm version or range)
     |--------------------------------------------------------------------------
     */
-    'version' => env('OMNIACSS_VERSION', '0.19.6'),
+    'version' => env('OMNIACSS_VERSION', '0.19.7'),
 
     'cdn' => [
         'base' => 'https://cdn.jsdelivr.net/npm',
