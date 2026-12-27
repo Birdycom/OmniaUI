@@ -1,4 +1,4 @@
-{{-- OmniaCSS button. Props: variant (primary|secondary|outline|ghost|destructive|success|link|soft (0.19.0: calm vertical gradient; tone primary|success|warning|destructive|info colours it, so do module and the
+{{-- OmniaCSS button. Props: variant (primary|secondary|outline|outline-destructive|ghost|destructive|success|link|soft (0.19.0: calm vertical gradient; tone primary|success|warning|destructive|info colours it, so do module and the
      variable --oc-btn-tone)|soft-primary|soft-success|
      soft-warning|soft-destructive|soft-info|plain|gradient|glass|neon), size (xs|sm|lg), icon (square icon button), href (renders an <a>),
      type (button|submit|reset), inline (link button inside running text), loading (spinner, aria-busy),

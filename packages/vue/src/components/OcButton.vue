@@ -18,7 +18,7 @@ import { getWebicon, webiconSvg } from '../webicons'
 const props = withDefaults(
   defineProps<{
     variant?:
-      | 'default' | 'secondary' | 'outline' | 'ghost' | 'link' | 'destructive' | 'success' | 'gradient' | 'glass' | 'neon'
+      | 'default' | 'secondary' | 'outline' | 'outline-destructive' | 'ghost' | 'link' | 'destructive' | 'success' | 'gradient' | 'glass' | 'neon'
       | 'soft' | 'soft-primary' | 'soft-success' | 'soft-warning' | 'soft-destructive' | 'soft-info' | 'plain'
     size?: 'xs' | 'sm' | 'md' | 'lg'
     /** 0.19.0: with variant 'soft': colour of the gradient (.oc-btn--soft-{tone}). Own colour: the variable --oc-btn-tone. */

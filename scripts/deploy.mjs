@@ -176,6 +176,8 @@ const next = {};
 // Generated files. robots.txt and sitemap.xml always come fresh with the live address (public/ may hold local copies
 // for Herd, made by scripts/build-llms.mjs).
 for (const name of ["robots.txt", "sitemap.xml"]) files.delete(name);
+// A local page for comparing drafts: never online.
+files.delete("voorstellen.html");
 const generated = new Map([[".htaccess", htaccess], ...(await seoFiles(files))]);
 for (const [remote, local] of [...files, ...[...generated.keys()].map((name) => [name, null])]) {
   const body = local ? await contentOf(remote, local) : Buffer.from(generated.get(remote));

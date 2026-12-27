@@ -28,3 +28,16 @@ test("0.19.7: a side tooltip without room on both sides goes above or below its 
   assert.equal(rules.length, 4);
   for (const rule of rules) assert.match(rule, /position-try-fallbacks: flip-inline, flip-start, flip-start flip-block;/);
 });
+
+test("0.19.7: time and week fields have no extra block padding in Chrome", () => {
+  const m = css.match(/\.oc-input::-webkit-calendar-picker-indicator \{([^}]*)\}/);
+  assert.ok(m, "the .oc-input::-webkit-calendar-picker-indicator rule exists");
+  assert.match(m[1], /padding-block:\s*0/);
+});
+
+test("0.19.7: the outline destructive button variant exists and is excluded from the default hover", () => {
+  const m = css.match(/\.oc-btn--outline-destructive \{([^}]*)\}/);
+  assert.ok(m, "the .oc-btn--outline-destructive rule exists");
+  assert.match(m[1], /background:\s*transparent/);
+  assert.match(css, /\.oc-btn:not\(:where\([^)]*\.oc-btn--outline-destructive/);
+});
