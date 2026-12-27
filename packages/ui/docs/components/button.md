@@ -1,6 +1,6 @@
 # Button
 
-Source: https://omniaui.eu/ui/components/button (version 0.19.6)
+Source: https://omniaui.eu/ui/components/button (version 0.19.7)
 
 The base class `.oc-btn` with a variant and an optional size. Works on `<button>`, `<a>` and `<label>`, with a webicon before the label, as a square icon button, as a soft row action or busy with a spinner.
 
@@ -21,7 +21,7 @@ The base class `.oc-btn` with a variant and an optional size. Works on `<button>
 
 Plain HTML and CSS. The markup is also available as the snippet `packages/ui/snippets/button.html`.
 
-Seven variants of `.oc-btn`. Hover each one to see its hover state, and Tab through them to see the focus ring.
+Eight variants of `.oc-btn`. Hover each one to see its hover state, and Tab through them to see the focus ring.
 
 #### Button - variants
 
@@ -31,6 +31,7 @@ HTML:
 <button type="button" class="oc-btn">Default</button>
 <button type="button" class="oc-btn oc-btn--secondary">Secondary</button>
 <button type="button" class="oc-btn oc-btn--outline">Outline</button>
+<button type="button" class="oc-btn oc-btn--outline-destructive">Delete</button>
 <button type="button" class="oc-btn oc-btn--ghost">Ghost</button>
 <button type="button" class="oc-btn oc-btn--link">Link</button>
 <button type="button" class="oc-btn oc-btn--destructive">Destructive</button>
@@ -48,6 +49,7 @@ export function Example() {
       <Button>Default</Button>
       <Button variant="secondary">Secondary</Button>
       <Button variant="outline">Outline</Button>
+      <Button variant="outline-destructive">Delete</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="link">Link</Button>
       <Button variant="destructive">Destructive</Button>
@@ -68,6 +70,7 @@ import { OcButton } from '@birdycom/omniaui-vue';
   <OcButton>Default</OcButton>
   <OcButton variant="secondary">Secondary</OcButton>
   <OcButton variant="outline">Outline</OcButton>
+  <OcButton variant="outline-destructive">Delete</OcButton>
   <OcButton variant="ghost">Ghost</OcButton>
   <OcButton variant="link">Link</OcButton>
   <OcButton variant="destructive">Destructive</OcButton>
@@ -81,6 +84,7 @@ Blade:
 <x-oc::button>Default</x-oc::button>
 <x-oc::button variant="secondary">Secondary</x-oc::button>
 <x-oc::button variant="outline">Outline</x-oc::button>
+<x-oc::button variant="outline-destructive">Delete</x-oc::button>
 <x-oc::button variant="ghost">Ghost</x-oc::button>
 <x-oc::button variant="link">Link</x-oc::button>
 <x-oc::button variant="destructive">Destructive</x-oc::button>
@@ -109,6 +113,7 @@ class ButtonVariants extends Component
     <x-oc::button>Default</x-oc::button>
     <x-oc::button variant="secondary">Secondary</x-oc::button>
     <x-oc::button variant="outline">Outline</x-oc::button>
+    <x-oc::button variant="outline-destructive">Delete</x-oc::button>
     <x-oc::button variant="ghost">Ghost</x-oc::button>
     <x-oc::button variant="link">Link</x-oc::button>
     <x-oc::button variant="destructive">Destructive</x-oc::button>
@@ -2388,6 +2393,7 @@ Styles live in `packages/ui/src/components.css`. Colors are theme tokens, so eve
 | --- | --- |
 | `.oc-btn` | Base button in the primary color. |
 | `.oc-btn--secondary` / `--outline` / `--ghost` / `--link` | Muted fill / border only / no frame / looks like a text link. |
+| `.oc-btn--outline-destructive` | Red border and label: a delete button next to a primary one. At least 4.5:1 contrast in light and dark mode. |
 | `.oc-btn--destructive` / `--success` | Danger and confirm actions. |
 | `.oc-btn--gradient` | A calm shift inside one accent color (`--oc-accent-from`, a little of `--oc-accent-to`), in the normal button shape. The text color follows the fill, or set `--oc-btn-gradient-ink`. |
 | `.oc-btn--glass` | The liquid glass of `.oc-glass-bar` (same `--oc-liquid-*` tokens) on a button: the secondary button next to a gradient button, on a photo or a coloured band. A thin contrast line (`--oc-liquid-line-strength`) keeps the edge visible on a plain or light background. |
@@ -2452,7 +2458,7 @@ Props, events and slots of the wrappers, generated from `packages/ui/api/button.
 | Prop | Type | Description |
 | --- | --- | --- |
 | `asChild` | `boolean` | 0.17.2: put the button classes and props on your only child instead of a `<button>` (`<Button asChild><Link to="/x">Open</Link></Button>`). Handlers are chained, classes joined; disabled/loading become `aria-disabled` on a non-button child. `as` keeps working. |
-| `variant` | `ButtonVariant` | Visual variant (`default` = primary). 0.19.0: `soft`, a calm vertical gradient for light and dark mode. |
+| `variant` | `ButtonVariant` | Visual variant (`default` = primary). 0.19.0: `soft`, a calm vertical gradient for light and dark mode. 0.19.7: `outline-destructive`, an outlined red button. |
 | `size` | `ButtonSize` | `md` is the default size and adds no class. |
 | `tone` | `ButtonTone` | 0.19.0: with variant="soft": the colour of the gradient (`.oc-btn--soft-{tone}`). Omnia colour families: `module`; your own colour: the variable `--oc-btn-tone`. |
 | `icon` | `boolean` | Square icon-only button. |
@@ -2475,7 +2481,7 @@ Button. Renders <a> when `href` is set, otherwise <button>; `as` (or `is`) rende
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `\| 'default' \| 'secondary' \| 'outline' \| 'ghost' \| 'link' \| 'destructive' \| 'success' \| 'gradient' \| 'glass' \| 'neon' \| 'soft' \| 'soft-primary' \| 'soft-success' \| 'soft-warning' \| 'soft-destructive' \| 'soft-info' \| 'plain'` | `'default'` |  |
+| `variant` | `\| 'default' \| 'secondary' \| 'outline' \| 'outline-destructive' \| 'ghost' \| 'link' \| 'destructive' \| 'success' \| 'gradient' \| 'glass' \| 'neon' \| 'soft' \| 'soft-primary' \| 'soft-success' \| 'soft-warning' \| 'soft-destructive' \| 'soft-info' \| 'plain'` | `'default'` |  |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` |  |
 | `tone` | `'primary' \| 'success' \| 'warning' \| 'destructive' \| 'info'` | — | 0.19.0: with variant 'soft': colour of the gradient (.oc-btn--soft-{tone}). Own colour: the variable --oc-btn-tone. |
 | `icon` | `boolean` | — |  |

@@ -51,7 +51,7 @@ export const BUILDERS = {
     html: `<button type="button" class="oc-btn" data-b-target data-b-label>Save changes</button>`,
     text: ["Label", "Save changes"],
     groups: [
-      ["Variant", { ...NONE, ...tones("oc-btn", ["secondary", "outline", "soft", "ghost", "success", "destructive", "link"]) }],
+      ["Variant", { ...NONE, ...tones("oc-btn", ["secondary", "outline", "outline-destructive", "soft", "ghost", "success", "destructive", "link"]) }],
       ["Size", { ...NONE, ...tones("oc-btn", ["xs", "sm", "lg"]) }],
       ["State", { ...NONE, loading: "[aria-busy=true]", disabled: "[disabled]" }],
     ],

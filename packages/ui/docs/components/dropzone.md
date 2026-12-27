@@ -1,6 +1,6 @@
 # Dropzone
 
-Source: https://omniaui.eu/ui/components/dropzone (version 0.19.6)
+Source: https://omniaui.eu/ui/components/dropzone (version 0.19.7)
 
 Clicking or tabbing to the invisible input works natively. Toggle `.is-dragover` from `dragenter`/`dragleave` for drag feedback. [All components](../components.md).
 

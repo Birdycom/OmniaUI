@@ -48,3 +48,8 @@ describe('Button variant="soft" (0.19.0)', () => {
     expect(mine.style.getPropertyValue("--oc-btn-tone")).toBe("var(--color-coral-60)");
   });
 });
+describe('Button variant="outline-destructive" (0.19.7)', () => {
+  it("adds its class, also with a size", () => {
+    expect(buttonClass({ variant: "outline-destructive", size: "sm" })).toBe("oc-btn oc-btn--outline-destructive oc-btn--sm");
+  });
+});

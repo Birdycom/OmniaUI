@@ -1,6 +1,6 @@
 # Webicons
 
-Source: https://omniaui.eu/ui/webicons (version 0.19.6)
+Source: https://omniaui.eu/ui/webicons (version 0.19.7)
 
 25,792 icons in six **Iconify** sets. Pick an icon, set its size and color, copy the code. It arrives as SVG: no icon font, and your app only loads the icons it uses.
 

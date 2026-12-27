@@ -6,14 +6,14 @@ import { getWebicon, webiconSvg } from "../webicons";
 import { Webicon } from "./Webicon";
 
 export type ButtonVariant =
-  | "default" | "secondary" | "outline" | "ghost" | "link" | "destructive" | "success" | "gradient" | "glass" | "neon"
+  | "default" | "secondary" | "outline" | "outline-destructive" | "ghost" | "link" | "destructive" | "success" | "gradient" | "glass" | "neon"
   | "soft" | "soft-primary" | "soft-success" | "soft-warning" | "soft-destructive" | "soft-info" | "plain";
 export type ButtonSize = "xs" | "sm" | "md" | "lg";
 /** 0.19.0: colour of the `soft` gradient (adds `.oc-btn--soft-{tone}` next to `.oc-btn--soft`). */
 export type ButtonTone = "primary" | "success" | "warning" | "destructive" | "info";
 
 interface ButtonStyleProps {
-  /** Visual variant (`default` = primary). 0.19.0: `soft`, a calm vertical gradient for light and dark mode. */
+  /** Visual variant (`default` = primary). 0.19.0: `soft`, a calm vertical gradient for light and dark mode. 0.19.7: `outline-destructive`, an outlined red button. */
   variant?: ButtonVariant;
   /** `md` is the default size and adds no class. */
   size?: ButtonSize;
