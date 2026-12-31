@@ -91,6 +91,25 @@ class PlaylistCard extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-stack-card max-inline-size-xs">
+      <div class="oc-stack-card__deck">
+        <div class="oc-media-thumb"><div class="oc-media-art oc-media-art--4"></div></div>
+        <span class="oc-stack-card__count"><span aria-hidden="true">☰</span> 12 videos</span>
+      </div>
+      <div>
+        <h3 class="oc-stack-card__title"><a href="#demo">Cabin build, start to finish</a></h3>
+        <p class="oc-stack-card__meta">North Studio · Updated yesterday</p>
+      </div>
+    </article>
+    """
+}
+```
+
 ### Side panel count
 
 `.oc-stack-card--panel` turns the badge into a blurred side panel, a common look for course and playlist grids.
@@ -199,6 +218,31 @@ class CourseCards extends Component
         <x-slot:count><strong>24</strong> videos</x-slot:count>
     </x-oc::stack-card>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1.5 grid inline-size-full grid-cols-fill-52">
+      <article class="oc-stack-card oc-stack-card--panel">
+        <div class="oc-stack-card__deck">
+          <div class="oc-media-thumb"><div class="oc-media-art"></div></div>
+          <span class="oc-stack-card__count"><strong>8</strong> lessons</span>
+        </div>
+        <div><h3 class="oc-stack-card__title"><a href="#panel">Watercolour basics</a></h3><p class="oc-stack-card__meta">Course · 2 h 10 min</p></div>
+      </article>
+      <article class="oc-stack-card oc-stack-card--panel">
+        <div class="oc-stack-card__deck">
+          <div class="oc-media-thumb"><div class="oc-media-art oc-media-art--3"></div></div>
+          <span class="oc-stack-card__count"><strong>24</strong> videos</span>
+        </div>
+        <div><h3 class="oc-stack-card__title"><a href="#panel">Street food of the coast</a></h3><p class="oc-stack-card__meta">Playlist · Private</p></div>
+      </article>
+    </div>
+    """
+}
 ```
 
 ## Reference

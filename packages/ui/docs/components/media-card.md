@@ -154,6 +154,36 @@ class MediaCard extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-media-card max-inline-size-xs">
+      <div class="oc-media-thumb">
+        <div class="oc-media-art oc-media-art--2"></div>
+        <span class="oc-media-thumb__duration">18:32</span>
+        <progress class="oc-media-thumb__progress" value="65" max="100" aria-label="Watched 65%">65%</progress>
+      </div>
+      <div class="oc-media-card__body">
+        <span class="oc-media-card__avatar" aria-hidden="true">NS</span>
+        <div class="oc-media-card__text">
+          <h3 class="oc-media-card__title"><a href="#demo">Building a cabin by the lake, part 3: the roof goes on</a></h3>
+          <p class="oc-media-card__meta"><a href="#demo">North Studio</a> · 24K views · 3 days ago</p>
+        </div>
+        <button type="button" class="oc-media-card__menu" popovertarget="oc-media-card-menu" aria-label="More actions">⋮</button>
+      </div>
+      <div class="oc-dropdown-menu" id="oc-media-card-menu" popover="">
+        <a class="oc-dropdown-item" href="#demo">Save to playlist</a>
+        <a class="oc-dropdown-item" href="#demo">Share</a>
+        <div class="oc-dropdown-separator"></div>
+        <a class="oc-dropdown-item" href="#demo">Not interested</a>
+      </div>
+    </article>
+    """
+}
+```
+
 ### Compact grid
 
 `--compact` for dense grids. Leave out the avatar on a channel page; the body switches to two columns by itself (`:has()`).
@@ -250,6 +280,29 @@ class MediaCardCompactGrid extends Component
         <x-oc::media-card compact href="#grid" :title="$video['title']" :meta="$video['meta']" :thumb="$video['thumb']" />
     @endforeach
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--min-12">
+      <article class="oc-media-card oc-media-card--compact">
+        <div class="oc-media-thumb"><div class="oc-media-art"></div><span class="oc-media-thumb__duration">4:51</span></div>
+        <div class="oc-media-card__body"><div class="oc-media-card__text"><h3 class="oc-media-card__title"><a href="#grid">Sourdough in 5 steps</a></h3><p class="oc-media-card__meta">1.2K views · 1 week ago</p></div></div>
+      </article>
+      <article class="oc-media-card oc-media-card--compact">
+        <div class="oc-media-thumb"><div class="oc-media-art oc-media-art--3"></div><span class="oc-media-thumb__badge oc-media-thumb__badge--live">LIVE</span></div>
+        <div class="oc-media-card__body"><div class="oc-media-card__text"><h3 class="oc-media-card__title"><a href="#grid">Bakery Q&amp;A, live from the kitchen</a></h3><p class="oc-media-card__meta">310 watching</p></div></div>
+      </article>
+      <article class="oc-media-card oc-media-card--compact">
+        <div class="oc-media-thumb is-watched"><div class="oc-media-art oc-media-art--6"></div><span class="oc-media-thumb__duration">11:20</span><progress class="oc-media-thumb__progress" value="100" max="100" aria-label="Watched">100%</progress></div>
+        <div class="oc-media-card__body"><div class="oc-media-card__text"><h3 class="oc-media-card__title"><a href="#grid">Rye, spelt and the perfect crust</a></h3><p class="oc-media-card__meta">8.4K views · 1 month ago</p></div></div>
+      </article>
+    </div>
+    """
+}
 ```
 
 ## Reference

@@ -104,6 +104,23 @@ class Skeleton extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div aria-busy="true" aria-label="Loading" class="gap-0.8 flex inline-size-cap-28 align-items-flex-start">
+      <div class="oc-skeleton oc-skeleton--circle"></div>
+      <div class="flex-1">
+        <div class="oc-skeleton oc-skeleton--title"></div>
+        <div class="oc-skeleton oc-skeleton--text"></div>
+        <div class="oc-skeleton oc-skeleton--text oc-skeleton--w-80"></div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### A card while it loads
 
 `--rect` for an image area, combined with title and text lines.
@@ -194,6 +211,21 @@ class SkeletonCard extends Component
         <x-oc::skeleton class="w-perc-3/5" />
     </x-oc::card>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card oc-card--p-1 inline-size-cap-18" aria-busy="true" aria-label="Loading">
+      <div class="oc-skeleton oc-skeleton--rect"></div>
+      <div class="oc-skeleton oc-skeleton--title mt-0.7"></div>
+      <div class="oc-skeleton oc-skeleton--text"></div>
+      <div class="oc-skeleton oc-skeleton--text w-perc-3/5"></div>
+    </div>
+    """
+}
 ```
 
 ## Reference

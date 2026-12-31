@@ -125,6 +125,30 @@ class TerminalLogScanLog extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-terminal-log max-inline-size-40">
+      <div class="oc-terminal-log__bar">
+        <i></i><i></i><i></i>
+        <span class="oc-terminal-log__title">scan — example.com</span>
+        <span class="oc-terminal-log__status">Live</span>
+      </div>
+      <div class="oc-terminal-log__body" role="log" aria-live="polite" aria-label="Scan output" tabindex="0">
+        <p class="oc-terminal-log__line oc-terminal-log__line--info"><time class="oc-terminal-log__time">09:41:02</time><span class="oc-terminal-log__level">info</span><span class="oc-terminal-log__msg">Starting scan of https://example.com</span></p>
+        <p class="oc-terminal-log__line oc-terminal-log__line--debug"><time class="oc-terminal-log__time">09:41:02</time><span class="oc-terminal-log__level">debug</span><span class="oc-terminal-log__msg">Resolved 3 hosts, 14 paths queued</span></p>
+        <p class="oc-terminal-log__line oc-terminal-log__line--success"><time class="oc-terminal-log__time">09:41:04</time><span class="oc-terminal-log__level">ok</span><span class="oc-terminal-log__msg">TLS certificate valid for 82 days</span></p>
+        <p class="oc-terminal-log__line oc-terminal-log__line--warn"><time class="oc-terminal-log__time">09:41:06</time><span class="oc-terminal-log__level">warn</span><span class="oc-terminal-log__msg">Missing header: Content-Security-Policy</span></p>
+        <p class="oc-terminal-log__line oc-terminal-log__line--error"><time class="oc-terminal-log__time">09:41:07</time><span class="oc-terminal-log__level">error</span><span class="oc-terminal-log__msg">/admin answered 200 without login</span></p>
+        <p class="oc-terminal-log__prompt">waiting for next host</p>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Without time stamps, fixed height
 
 Leave out the `<time>`: the line drops to two columns by itself (`:has()`). `--oc-terminal-log-height` limits the height; the body scrolls.
@@ -224,6 +248,26 @@ class TerminalLogBuildOutput extends Component
         ['level' => 'success', 'label' => 'done', 'message' => 'Finished in 4.2 s'],
     ]" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-terminal-log max-inline-size-lg oc-terminal-log--h-9">
+      <div class="oc-terminal-log__bar"><i></i><i></i><i></i><span class="oc-terminal-log__title">npm run build</span></div>
+      <div class="oc-terminal-log__body" role="log" aria-label="Build output" tabindex="0">
+        <p class="oc-terminal-log__line oc-terminal-log__line--info"><span class="oc-terminal-log__level">info</span><span class="oc-terminal-log__msg">Building 43 parts…</span></p>
+        <p class="oc-terminal-log__line oc-terminal-log__line--success"><span class="oc-terminal-log__level">ok</span><span class="oc-terminal-log__msg">dist/components.css (212 kB)</span></p>
+        <p class="oc-terminal-log__line oc-terminal-log__line--success"><span class="oc-terminal-log__level">ok</span><span class="oc-terminal-log__msg">dist/components.min.css (148 kB)</span></p>
+        <p class="oc-terminal-log__line oc-terminal-log__line--warn"><span class="oc-terminal-log__level">warn</span><span class="oc-terminal-log__msg">2 snippets without a header comment</span></p>
+        <p class="oc-terminal-log__line oc-terminal-log__line--success"><span class="oc-terminal-log__level">done</span><span class="oc-terminal-log__msg">Finished in 4.2 s</span></p>
+        <p class="oc-terminal-log__prompt"></p>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

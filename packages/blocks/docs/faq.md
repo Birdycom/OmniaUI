@@ -171,6 +171,43 @@ class FaqCentered extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-faq" aria-labelledby="oc-faq-title">
+      <div class="oc-block-faq-inner">
+        <div class="oc-block-faq-head">
+          <p class="oc-eyebrow">FAQ</p>
+          <h2 class="oc-block-faq-title" id="oc-faq-title">Frequently asked questions</h2>
+          <p class="oc-block-faq-lead">The questions we get most before a project starts.</p>
+        </div>
+        <div class="oc-accordion oc-block-faq-list">
+          <details class="oc-accordion-item" name="oc-faq" open>
+            <summary class="oc-accordion-trigger">How long does a project take?</summary>
+            <div class="oc-accordion-content">A website takes four to six weeks, a business app three to six months. You get a planning with dates before we start.</div>
+          </details>
+          <details class="oc-accordion-item" name="oc-faq">
+            <summary class="oc-accordion-trigger">Can I switch plans later?</summary>
+            <div class="oc-accordion-content">Any time. Upgrades apply at once; downgrades start at the next billing period.</div>
+          </details>
+          <details class="oc-accordion-item" name="oc-faq">
+            <summary class="oc-accordion-trigger">Where is my data stored?</summary>
+            <div class="oc-accordion-content">In data centers inside the European Union, with daily encrypted backups.</div>
+          </details>
+          <details class="oc-accordion-item" name="oc-faq">
+            <summary class="oc-accordion-trigger">Do you offer support?</summary>
+            <div class="oc-accordion-content">E-mail support is included in every plan. Pro plans also get phone support.</div>
+          </details>
+        </div>
+        <p class="oc-block-faq-more">Still have questions? <a class="oc-link-arrow" href="#contact">Contact us</a></p>
+      </div>
+    </section>
+    """
+}
+```
+
 `--split`: the title on the left, the questions on the right; below a 44rem wide container they stack.
 
 #### FAQ split (head left, questions right)
@@ -317,6 +354,39 @@ class FaqSplit extends Component
         <x-slot:more><x-oc::link-arrow href="#billing">Billing help center</x-oc::link-arrow></x-slot:more>
     </x-oc::block.faq>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-faq oc-block-faq--split" aria-labelledby="oc-faq-split-title">
+      <div class="oc-block-faq-inner">
+        <div class="oc-block-faq-head">
+          <p class="oc-eyebrow">Support</p>
+          <h2 class="oc-block-faq-title" id="oc-faq-split-title">Questions about billing</h2>
+          <p class="oc-block-faq-lead">Short answers to what customers ask most.</p>
+        </div>
+        <div class="oc-accordion oc-block-faq-list">
+          <details class="oc-accordion-item" name="oc-faq-billing" open>
+            <summary class="oc-accordion-trigger">Which payment methods do you accept?</summary>
+            <div class="oc-accordion-content">Credit card, bank transfer and direct debit.</div>
+          </details>
+          <details class="oc-accordion-item" name="oc-faq-billing">
+            <summary class="oc-accordion-trigger">Do I get an invoice?</summary>
+            <div class="oc-accordion-content">Yes, every payment comes with a PDF invoice in your account.</div>
+          </details>
+          <details class="oc-accordion-item" name="oc-faq-billing">
+            <summary class="oc-accordion-trigger">Can I cancel any time?</summary>
+            <div class="oc-accordion-content">Yes. Your plan stays active until the end of the paid period.</div>
+          </details>
+        </div>
+        <p class="oc-block-faq-more"><a class="oc-link-arrow" href="#billing">Billing help center</a></p>
+      </div>
+    </section>
+    """
+}
 ```
 
 ## Installation

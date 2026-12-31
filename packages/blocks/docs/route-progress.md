@@ -175,6 +175,58 @@ class TeamRoute extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:camera-outline mdi:flag-checkered mdi:walk --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-route-progress" aria-labelledby="oc-rprogress-title">
+      <div class="oc-block-route-progress-head">
+        <div>
+          <h2 class="oc-block-route-progress-title" id="oc-rprogress-title">Route 1</h2>
+          <p class="oc-block-route-progress-meta">Team 1 · started at 10:05</p>
+        </div>
+        <div class="oc-block-route-progress-score"><b>40</b><span>points</span></div>
+      </div>
+      <div class="oc-block-route-progress-bar">
+        <div class="oc-block-route-progress-bar-label"><span>3 of 6 steps done</span><span>50%</span></div>
+        <div class="oc-progress" role="progressbar" aria-label="Steps done" aria-valuenow="3" aria-valuemin="0" aria-valuemax="6"><div class="oc-progress-bar w-perc-1/2"></div></div>
+      </div>
+      <button class="oc-block-route-progress-next" type="button">
+        <span class="oc-block-route-progress-next-icon" aria-hidden="true">${my_app.icons.webicon("mdi:walk")}</span>
+        <span class="oc-block-route-progress-next-text">
+          <span class="oc-block-route-progress-next-label">Now</span>
+          <span class="oc-block-route-progress-next-title">Walk to step 3 · Town hall</span>
+          <span class="oc-block-route-progress-next-sub">Market street 1</span>
+        </span>
+        <span class="oc-block-route-progress-next-meta">240 m</span>
+      </button>
+      <ol class="oc-block-route-progress-list" aria-label="Steps">
+        <li class="oc-block-route-progress-item oc-block-route-progress-item--done">
+          <button class="oc-block-route-progress-link" type="button"><span class="oc-block-route-progress-marker">1</span><span class="oc-block-route-progress-text"><span class="oc-block-route-progress-name">Old gate</span><span class="oc-block-route-progress-sub">Right answer</span></span><span class="oc-block-route-progress-value">+20</span></button>
+        </li>
+        <li class="oc-block-route-progress-item oc-block-route-progress-item--done oc-block-route-progress-item--wrong">
+          <button class="oc-block-route-progress-link" type="button"><span class="oc-block-route-progress-marker">2</span><span class="oc-block-route-progress-text"><span class="oc-block-route-progress-name">Market square</span><span class="oc-block-route-progress-sub">Wrong answer</span></span><span class="oc-block-route-progress-value">0</span></button>
+        </li>
+        <li class="oc-block-route-progress-item oc-block-route-progress-item--done">
+          <button class="oc-block-route-progress-link" type="button"><span class="oc-block-route-progress-marker"><span role="img" aria-label="Photo task">${my_app.icons.webicon("mdi:camera-outline")}</span></span><span class="oc-block-route-progress-text"><span class="oc-block-route-progress-name">Team photo</span><span class="oc-block-route-progress-sub">Photo sent</span></span><span class="oc-block-route-progress-value">+20</span></button>
+        </li>
+        <li class="oc-block-route-progress-item oc-block-route-progress-item--current">
+          <button class="oc-block-route-progress-link" type="button" aria-current="step"><span class="oc-block-route-progress-marker">3</span><span class="oc-block-route-progress-text"><span class="oc-block-route-progress-name">Town hall</span><span class="oc-block-route-progress-sub">Market street 1</span></span><span class="oc-block-route-progress-value">240 m</span></button>
+        </li>
+        <li class="oc-block-route-progress-item">
+          <button class="oc-block-route-progress-link" type="button"><span class="oc-block-route-progress-marker">4</span><span class="oc-block-route-progress-text"><span class="oc-block-route-progress-name">River bridge</span><span class="oc-block-route-progress-sub">Quay 1</span></span><span class="oc-block-route-progress-value">680 m</span></button>
+        </li>
+        <li class="oc-block-route-progress-item oc-block-route-progress-item--locked">
+          <button class="oc-block-route-progress-link" type="button"><span class="oc-block-route-progress-marker"><span role="img" aria-label="Finish">${my_app.icons.webicon("mdi:flag-checkered")}</span></span><span class="oc-block-route-progress-text"><span class="oc-block-route-progress-name">Finish</span><span class="oc-block-route-progress-sub">Opens after 4 steps</span></span><span class="oc-block-route-progress-value">1.1 km</span></button>
+        </li>
+      </ol>
+    </section>
+    """
+}
+```
+
 ### Finish open
 
 The same block near the end of the route: `.oc-block-route-progress-next--finish` turns the next-step card green and the finish is the current step. `--over` (red) is for when the time is up.
@@ -333,6 +385,58 @@ class RouteFinish extends Component
         :next="['tone' => 'finish', 'icon' => 'mdi:flag-checkered', 'title' => 'The finish is open', 'sub' => 'Check in at the finish to end the route', 'meta' => '350 m', 'attributes' => ['wire:click' => 'checkIn']]"
         :steps="$steps" />
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:camera-outline mdi:flag-checkered --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-route-progress" aria-labelledby="oc-rprogress-title-finish">
+      <div class="oc-block-route-progress-head">
+        <div>
+          <h2 class="oc-block-route-progress-title" id="oc-rprogress-title-finish">Route 1</h2>
+          <p class="oc-block-route-progress-meta">Team 1 · started at 10:05</p>
+        </div>
+        <div class="oc-block-route-progress-score"><b>80</b><span>points</span></div>
+      </div>
+      <div class="oc-block-route-progress-bar">
+        <div class="oc-block-route-progress-bar-label"><span>5 of 6 steps done</span><span>83%</span></div>
+        <div class="oc-progress" role="progressbar" aria-label="Steps done" aria-valuenow="5" aria-valuemin="0" aria-valuemax="6"><div class="oc-progress-bar" style="--oc-progress-value: 83%"></div></div>
+      </div>
+      <button class="oc-block-route-progress-next oc-block-route-progress-next--finish" type="button">
+        <span class="oc-block-route-progress-next-icon" aria-hidden="true">${my_app.icons.webicon("mdi:flag-checkered")}</span>
+        <span class="oc-block-route-progress-next-text">
+          <span class="oc-block-route-progress-next-label">Now</span>
+          <span class="oc-block-route-progress-next-title">The finish is open</span>
+          <span class="oc-block-route-progress-next-sub">Check in at the finish to end the route</span>
+        </span>
+        <span class="oc-block-route-progress-next-meta">350 m</span>
+      </button>
+      <ol class="oc-block-route-progress-list" aria-label="Steps">
+        <li class="oc-block-route-progress-item oc-block-route-progress-item--done">
+          <button class="oc-block-route-progress-link" type="button"><span class="oc-block-route-progress-marker">1</span><span class="oc-block-route-progress-text"><span class="oc-block-route-progress-name">Old gate</span><span class="oc-block-route-progress-sub">Right answer</span></span><span class="oc-block-route-progress-value">+20</span></button>
+        </li>
+        <li class="oc-block-route-progress-item oc-block-route-progress-item--done oc-block-route-progress-item--wrong">
+          <button class="oc-block-route-progress-link" type="button"><span class="oc-block-route-progress-marker">2</span><span class="oc-block-route-progress-text"><span class="oc-block-route-progress-name">Market square</span><span class="oc-block-route-progress-sub">Wrong answer</span></span><span class="oc-block-route-progress-value">0</span></button>
+        </li>
+        <li class="oc-block-route-progress-item oc-block-route-progress-item--done">
+          <button class="oc-block-route-progress-link" type="button"><span class="oc-block-route-progress-marker"><span role="img" aria-label="Photo task">${my_app.icons.webicon("mdi:camera-outline")}</span></span><span class="oc-block-route-progress-text"><span class="oc-block-route-progress-name">Team photo</span><span class="oc-block-route-progress-sub">Photo sent</span></span><span class="oc-block-route-progress-value">+20</span></button>
+        </li>
+        <li class="oc-block-route-progress-item oc-block-route-progress-item--done">
+          <button class="oc-block-route-progress-link" type="button"><span class="oc-block-route-progress-marker">3</span><span class="oc-block-route-progress-text"><span class="oc-block-route-progress-name">Town hall</span><span class="oc-block-route-progress-sub">Right answer</span></span><span class="oc-block-route-progress-value">+20</span></button>
+        </li>
+        <li class="oc-block-route-progress-item oc-block-route-progress-item--done">
+          <button class="oc-block-route-progress-link" type="button"><span class="oc-block-route-progress-marker">4</span><span class="oc-block-route-progress-text"><span class="oc-block-route-progress-name">River bridge</span><span class="oc-block-route-progress-sub">Right answer</span></span><span class="oc-block-route-progress-value">+20</span></button>
+        </li>
+        <li class="oc-block-route-progress-item oc-block-route-progress-item--current">
+          <button class="oc-block-route-progress-link" type="button" aria-current="step"><span class="oc-block-route-progress-marker"><span role="img" aria-label="Finish">${my_app.icons.webicon("mdi:flag-checkered")}</span></span><span class="oc-block-route-progress-text"><span class="oc-block-route-progress-name">Finish</span><span class="oc-block-route-progress-sub">Open now</span></span><span class="oc-block-route-progress-value">350 m</span></button>
+        </li>
+      </ol>
+    </section>
+    """
+}
 ```
 
 ## Installation

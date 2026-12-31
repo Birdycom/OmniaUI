@@ -167,6 +167,38 @@ class SortableRowSortableRows extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-table-wrap">
+      <table class="oc-table">
+        <thead><tr><th class="oc-sortable-row-grip-cell"><span class="oc-visually-hidden">Order</span></th><th>Step</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr class="oc-sortable-row" draggable="true">
+            <td class="oc-sortable-row-grip-cell"><button class="oc-sortable-row-grip" type="button" aria-label="Move Measure the room"></button></td>
+            <td>Measure the room</td><td>User 1</td>
+          </tr>
+          <tr class="oc-sortable-row is-dragging" draggable="true">
+            <td class="oc-sortable-row-grip-cell"><button class="oc-sortable-row-grip" type="button" aria-label="Move Order materials"></button></td>
+            <td>Order materials</td><td>User 2</td>
+          </tr>
+          <tr class="oc-sortable-row is-drop-after" draggable="true">
+            <td class="oc-sortable-row-grip-cell"><button class="oc-sortable-row-grip" type="button" aria-label="Move Install"></button></td>
+            <td>Install</td><td>User 3</td>
+          </tr>
+          <tr class="oc-sortable-row">
+            <td class="oc-sortable-row-grip-cell"><button class="oc-sortable-row-grip" type="button" aria-label="Final check (locked)" disabled></button></td>
+            <td>Final check</td><td>User 1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+}
+```
+
 ### Keyboard pick-up
 
 Drag and drop is not usable with a keyboard. Give the grip a key handler: Space picks the row up (`aria-pressed="true"` on the grip highlights the row), arrow keys move it, Space drops it. Announce the new position in a live region.
@@ -298,6 +330,27 @@ class SortableRowPickedUpWithTheKeyboard extends Component
         @endforeach
     </tbody>
 </table>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <table class="oc-table">
+      <tbody>
+        <tr class="oc-sortable-row is-drop-before">
+          <td class="oc-sortable-row-grip-cell"><button class="oc-sortable-row-grip" type="button" aria-label="Move Measure the room"></button></td>
+          <td>Measure the room</td>
+        </tr>
+        <tr class="oc-sortable-row">
+          <td class="oc-sortable-row-grip-cell"><button class="oc-sortable-row-grip" type="button" aria-label="Move Install" aria-pressed="true"></button></td>
+          <td>Install (moving up)</td>
+        </tr>
+      </tbody>
+    </table>
+    """
+}
 ```
 
 ### Adding the behaviour

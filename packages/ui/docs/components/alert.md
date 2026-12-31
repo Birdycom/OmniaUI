@@ -82,6 +82,19 @@ class Alert extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-alert oc-alert--info" role="status">
+      <h4 class="oc-alert-title">Heads up!</h4>
+      <p class="oc-alert-description">You can add components with the OmniaUI CLI: <code>npx omniaui add alert</code>.</p>
+    </div>
+    """
+}
+```
+
 ### Variants
 
 `--info`, `--success`, `--warning` and `--danger` color the border and the background with theme tokens, so they follow light and dark mode.
@@ -164,6 +177,19 @@ class AlertVariants extends Component
     <x-oc::alert variant="warning" title="Check before publishing">Two products have no price yet.</x-oc::alert>
     <x-oc::alert variant="danger" title="Payment failed">The card was declined. Try another payment method.</x-oc::alert>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-alert oc-alert--info" role="status"><h4 class="oc-alert-title">Info</h4><p class="oc-alert-description">A new version is available.</p></div>
+    <div class="oc-alert oc-alert--success" role="status"><h4 class="oc-alert-title">Saved</h4><p class="oc-alert-description">Your changes have been saved.</p></div>
+    <div class="oc-alert oc-alert--warning" role="status"><h4 class="oc-alert-title">Check before publishing</h4><p class="oc-alert-description">Two products have no price yet.</p></div>
+    <div class="oc-alert oc-alert--danger" role="alert"><h4 class="oc-alert-title">Payment failed</h4><p class="oc-alert-description">The card was declined. Try another payment method.</p></div>
+    """
+}
 ```
 
 ### Inline
@@ -268,6 +294,20 @@ class MonthlyBudget extends Component
         <x-oc::alert inline variant="danger" id="alert-inline-error">{{ $message }}</x-oc::alert>
     @enderror
 </form>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <form class="oc-field inline-size-cap-22" onsubmit="return false">
+      <label class="oc-label" for="alert-inline-budget">Monthly budget</label>
+      <input class="oc-input" id="alert-inline-budget" value="-20" aria-invalid="true" aria-describedby="alert-inline-error">
+      <div class="oc-alert oc-alert--inline oc-alert--danger" id="alert-inline-error" role="alert"><p class="oc-alert-description">Enter an amount of 0 or more.</p></div>
+    </form>
+    """
+}
 ```
 
 ### Alarm: must be seen
@@ -379,6 +419,36 @@ class HelpRequests extends Component
         </x-oc::alert>
     @endif
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:battery-alert mdi:lifebuoy --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="d-grid gap-0.7 inline-size-full">
+      <div class="oc-alert oc-alert--danger oc-alert--alarm" data-state="new" role="alert">
+        <span class="oc-alert-icon" aria-hidden="true">${my_app.icons.webicon("mdi:lifebuoy")}</span>
+        <div class="oc-alert-body">
+          <h4 class="oc-alert-title">Team 3 asks for help</h4>
+          <p class="oc-alert-description">Near the old gate · 2 minutes ago</p>
+        </div>
+        <div class="oc-alert-actions">
+          <button type="button" class="oc-btn oc-btn--sm">Seen</button>
+        </div>
+      </div>
+      <div class="oc-alert oc-alert--danger oc-alert--alarm" data-state="seen" role="status">
+        <span class="oc-alert-icon" aria-hidden="true">${my_app.icons.webicon("mdi:battery-alert")}</span>
+        <div class="oc-alert-body">
+          <h4 class="oc-alert-title">Team 5: phone battery low</h4>
+          <p class="oc-alert-description">Seen by Desk 1 · 9 minutes ago</p>
+        </div>
+        <div class="oc-alert-actions"><button type="button" class="oc-btn oc-btn--outline oc-btn--sm">Close</button></div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

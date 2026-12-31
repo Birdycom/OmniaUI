@@ -106,6 +106,33 @@ class JoinCodes extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex flex-wrap gap-2 w-full justify-center align-items-flex-start">
+    <figure class="oc-code-plate inline-size-11" data-mode="test">
+      <img src="/img/samples/qr-company-1-test.svg" alt="QR code to join the test round of Company 1" width="176" height="176">
+      <figcaption class="oc-code-plate__caption">Test</figcaption>
+    </figure>
+    <figure class="oc-code-plate inline-size-11" data-mode="live">
+      <img src="/img/samples/qr-company-1-live.svg" alt="QR code to join the live round of Company 1" width="176" height="176">
+      <figcaption class="oc-code-plate__caption">Live</figcaption>
+    </figure>
+    <figure class="oc-code-plate inline-size-11" data-mode="both">
+      <img src="/img/samples/qr-company-1-live.svg" alt="QR code to join Company 1, test and live round" width="176" height="176">
+      <figcaption class="oc-code-plate__caption"><span>Test</span><span>Live</span></figcaption>
+    </figure>
+    <figure class="oc-code-plate oc-code-plate--sm w-5.5" data-mode="live">
+      <img src="/img/samples/qr-company-1-live.svg" alt="Small QR code for the live round" width="88" height="88">
+      <figcaption class="oc-code-plate__caption">Live</figcaption>
+    </figure>
+    </div>
+    """
+}
+```
+
 ### In an accent card
 
 The codes of one round together in an [accent card](./card.md#accent): the band names the round, the plate repeats it on the code. The live set is not in use yet (dashed). Both cards are equally high.
@@ -221,6 +248,42 @@ class RoundCodes extends Component
         </div>
     </x-oc::card>
 </x-oc::card.grid>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--bands w-full oc-card-grid--min-16 oc-card-grid--gap-0.5">
+      <article class="oc-card oc-card--accent oc-card--fill" data-tone="test">
+        <div class="oc-card-band">
+          <span class="oc-mode-badge oc-mode-badge--lg" data-mode="test">Test</span>
+          <p class="oc-card-band__title">Test round<small>Scan to try the route.</small></p>
+          <span class="oc-badge oc-badge--outline">Now active</span>
+        </div>
+        <div class="oc-card-content grid justify-items-center">
+          <figure class="oc-code-plate inline-size-11" data-mode="test">
+            <img src="/img/samples/qr-company-1-test.svg" alt="QR code to join the test round of Company 1" width="176" height="176">
+            <figcaption class="oc-code-plate__caption">Test</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="oc-card oc-card--accent oc-card--fill" data-tone="live" data-active="false">
+        <div class="oc-card-band">
+          <span class="oc-mode-badge oc-mode-badge--lg" data-mode="live">Live</span>
+          <p class="oc-card-band__title">Live round<small>For the players on the day.</small></p>
+        </div>
+        <div class="oc-card-content grid justify-items-center">
+          <figure class="oc-code-plate inline-size-11" data-mode="live">
+            <img src="/img/samples/qr-company-1-live.svg" alt="QR code to join the live round of Company 1" width="176" height="176">
+            <figcaption class="oc-code-plate__caption">Live</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+    """
+}
 ```
 
 ## Reference

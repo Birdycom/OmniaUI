@@ -85,6 +85,20 @@ class Pagination extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <nav class="oc-pagination" aria-label="Pagination">
+      <a class="oc-pagination-item" href="#page-1">1</a>
+      <a class="oc-pagination-item" href="#page-2" aria-current="page">2</a>
+      <a class="oc-pagination-item" href="#page-3">3</a>
+    </nav>
+    """
+}
+```
+
 ### Many pages, previous and next
 
 With many pages, show the first, the last and a window around the current page; a `<span class="oc-pagination-item">` with "…" marks the gap (the Laravel component does this for you). Previous and next are ordinary items with an `aria-label`.
@@ -171,6 +185,28 @@ class PaginationManyPages extends Component
     {{-- With a Laravel paginator: <x-oc::pagination :paginator="$invoices" /> --}}
     <x-oc::pagination :current="$page" :total="24" url="?page=%d" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <nav class="oc-pagination" aria-label="Pagination">
+      <a class="oc-pagination-item" href="#page-6" aria-label="Previous page">‹</a>
+      <a class="oc-pagination-item" href="#page-1">1</a>
+      <span class="oc-pagination-item" aria-hidden="true">…</span>
+      <a class="oc-pagination-item" href="#page-5">5</a>
+      <a class="oc-pagination-item" href="#page-6">6</a>
+      <a class="oc-pagination-item" href="#page-7" aria-current="page">7</a>
+      <a class="oc-pagination-item" href="#page-8">8</a>
+      <a class="oc-pagination-item" href="#page-9">9</a>
+      <span class="oc-pagination-item" aria-hidden="true">…</span>
+      <a class="oc-pagination-item" href="#page-24">24</a>
+      <a class="oc-pagination-item" href="#page-8" aria-label="Next page">›</a>
+    </nav>
+    """
+}
 ```
 
 ## Reference

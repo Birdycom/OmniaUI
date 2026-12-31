@@ -173,6 +173,30 @@ class MaterialsTable extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card w-full max-w-md">
+      <div class="oc-card-header"><h3 class="oc-card-title">Materials</h3></div>
+      <div class="oc-table-compact">
+        <table class="oc-table">
+          <thead><tr><th>Item</th><th data-numeric="">Qty</th><th data-numeric="">Price</th></tr></thead>
+          <tbody>
+            <tr><td>Oak worktop <span class="oc-table-compact-muted">(3 m)</span></td><td data-numeric="">1</td><td data-numeric="">€ 640.00</td></tr>
+            <tr><td>Cabinet 60 cm</td><td data-numeric="">2</td><td data-numeric="">€ 380.00</td></tr>
+            <tr><td>Sink</td><td data-numeric="">1</td><td data-numeric="">€ 210.00</td></tr>
+            <tr><td>Tap</td><td data-numeric="">1</td><td data-numeric="">€ 95.00</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2">Total</td><td data-numeric="">€ 1,325.00</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Bordered and plain
 
 `--bordered` gives the table its own frame when it is not inside a card. `--plain` removes stripes and the header background for very dense lists. A cell with `data-wrap` may wrap; all others stay on one line.
@@ -287,6 +311,29 @@ class ProjectNotes extends Component
         :rows="[['key' => 'VAT', 'value' => '21 %'], ['key' => 'Currency', 'value' => 'EUR']]"
     />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid w-full max-w-md">
+      <div class="oc-table-compact oc-table-compact--bordered">
+        <table class="oc-table">
+          <thead><tr><th>Date</th><th data-wrap="">Note</th></tr></thead>
+          <tbody><tr><td>2 Oct</td><td data-wrap="">Measured the room and agreed on the layout.</td></tr><tr><td>9 Oct</td><td data-wrap="">Quote sent.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="oc-table-compact oc-table-compact--plain">
+        <table class="oc-table">
+          <thead><tr><th>Key</th><th>Value</th></tr></thead>
+          <tbody><tr><td>VAT</td><td>21 %</td></tr><tr><td>Currency</td><td>EUR</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

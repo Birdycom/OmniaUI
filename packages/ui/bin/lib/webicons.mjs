@@ -73,6 +73,9 @@ export function resolveIcon(set, name) {
 /** { icons: { "mdi:home": {...} }, missing: [names], noSet: [prefixes] } for the given names. */
 export async function buildSubset(names, from = cwd) {
   const require = createRequire(path.join(from, "package.json"));
+  // `npx -p @birdycom/omniaui -p @iconify-json/mdi …`: the set is next to this package instead of in the project
+  const near = createRequire(import.meta.url);
+  const setFile = (id) => { try { return require.resolve(id); } catch { return near.resolve(id); } };
   const sets = new Map();
   const icons = {};
   const missing = [];
@@ -83,7 +86,7 @@ export async function buildSubset(names, from = cwd) {
     if (i < 1) { missing.push(full); continue; }
     if (!sets.has(prefix)) {
       try {
-        sets.set(prefix, JSON.parse(await fs.readFile(require.resolve(`@iconify-json/${prefix}/icons.json`), "utf8")));
+        sets.set(prefix, JSON.parse(await fs.readFile(setFile(`@iconify-json/${prefix}/icons.json`), "utf8")));
       } catch {
         sets.set(prefix, null);
       }

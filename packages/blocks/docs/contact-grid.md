@@ -171,6 +171,49 @@ class ContactGrid extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:clock-outline mdi:email-outline mdi:map-marker-outline mdi:phone-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-contact" aria-labelledby="oc-contact-title">
+      <div class="oc-block-contact-head">
+        <p class="oc-eyebrow">Contact</p>
+        <h2 class="oc-block-contact-heading" id="oc-contact-title">Let's talk about your project</h2>
+        <p class="oc-block-contact-lead">Mail, call or drop by. We answer every question within one working day.</p>
+      </div>
+      <div class="oc-block-contact-grid">
+        <article class="oc-block-contact-card">
+          <span class="oc-product-mark oc-product-mark--sm oc-product-mark--soft oc-accent--blue" aria-hidden="true">${my_app.icons.webicon("mdi:email-outline")}</span>
+          <h3 class="oc-block-contact-title">E-mail</h3>
+          <a class="oc-block-contact-line" href="mailto:info@company1.example">info@company1.example</a>
+          <p class="oc-block-contact-line">For quotes and questions.</p>
+        </article>
+        <article class="oc-block-contact-card">
+          <span class="oc-product-mark oc-product-mark--sm oc-product-mark--soft oc-accent--green" aria-hidden="true">${my_app.icons.webicon("mdi:phone-outline")}</span>
+          <h3 class="oc-block-contact-title">Phone</h3>
+          <a class="oc-block-contact-line" href="tel:+3230000000">+32 3 000 00 00</a>
+          <p class="oc-block-contact-line">Monday to Friday.</p>
+        </article>
+        <address class="oc-block-contact-card">
+          <span class="oc-product-mark oc-product-mark--sm oc-product-mark--soft oc-accent--orange" aria-hidden="true">${my_app.icons.webicon("mdi:map-marker-outline")}</span>
+          <span class="oc-block-contact-title">Office</span>
+          <span class="oc-block-contact-line">Company 1</span>
+          <span class="oc-block-contact-line">Main Street 1, 2000 Antwerp</span>
+        </address>
+        <article class="oc-block-contact-card">
+          <span class="oc-product-mark oc-product-mark--sm oc-product-mark--soft oc-accent--violet" aria-hidden="true">${my_app.icons.webicon("mdi:clock-outline")}</span>
+          <h3 class="oc-block-contact-title">Opening hours</h3>
+          <p class="oc-block-contact-line">Mon–Fri: 9:00 – 17:30</p>
+          <p class="oc-block-contact-line">Sat–Sun: closed</p>
+        </article>
+      </div>
+    </section>
+    """
+}
+```
+
 Without card frames: a thin line above each item, and three items share one row.
 
 #### Plain (no card frames), three items
@@ -302,6 +345,37 @@ class ContactGridPlain extends Component
 <div>
     <x-oc::block.contact-grid plain :eyebrow="false" title="Reach the right team" :lead="false" title-id="oc-contact-plain-title" :cards="$this->cards()" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-contact oc-block-contact--plain" aria-labelledby="oc-contact-plain-title">
+      <div class="oc-block-contact-head">
+        <h2 class="oc-block-contact-heading" id="oc-contact-plain-title">Reach the right team</h2>
+      </div>
+      <div class="oc-block-contact-grid">
+        <article class="oc-block-contact-card">
+          <h3 class="oc-block-contact-title">Sales</h3>
+          <a class="oc-block-contact-line" href="mailto:sales@company1.example">sales@company1.example</a>
+          <p class="oc-block-contact-line">Quotes, demos and plans.</p>
+        </article>
+        <article class="oc-block-contact-card">
+          <h3 class="oc-block-contact-title">Support</h3>
+          <a class="oc-block-contact-line" href="mailto:support@company1.example">support@company1.example</a>
+          <p class="oc-block-contact-line">Help with your account.</p>
+        </article>
+        <article class="oc-block-contact-card">
+          <h3 class="oc-block-contact-title">Press</h3>
+          <a class="oc-block-contact-line" href="mailto:press@company1.example">press@company1.example</a>
+          <p class="oc-block-contact-line">Logos and interviews.</p>
+        </article>
+      </div>
+    </section>
+    """
+}
 ```
 
 ## Installation

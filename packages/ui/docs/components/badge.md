@@ -88,6 +88,19 @@ class Badge extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-badge">New</span>
+    <span class="oc-badge oc-badge--secondary">Draft</span>
+    <span class="oc-badge oc-badge--outline">v2.1</span>
+    <span class="oc-badge oc-badge--destructive">Overdue</span>
+    """
+}
+```
+
 ### Status colors
 
 `--success`, `--warning` and `--info` for states in lists and tables.
@@ -163,6 +176,18 @@ class BadgeStatus extends Component
     <x-oc::badge variant="warning">Pending</x-oc::badge>
     <x-oc::badge variant="info">Sent</x-oc::badge>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-badge oc-badge--success">Paid</span>
+    <span class="oc-badge oc-badge--warning">Pending</span>
+    <span class="oc-badge oc-badge--info">Sent</span>
+    """
+}
 ```
 
 ### In context
@@ -243,6 +268,19 @@ class BadgeInContext extends Component
         <x-oc::button variant="outline">Inbox <x-oc::badge>3</x-oc::badge></x-oc::button>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.7 grid">
+      <div class="font-semibold text-foreground">Invoices <span class="oc-badge oc-badge--secondary">12</span></div>
+      <button class="oc-btn oc-btn--outline" type="button">Inbox <span class="oc-badge">3</span></button>
+    </div>
+    """
+}
 ```
 
 ### Source and version badges
@@ -334,6 +372,20 @@ class BadgeSourceAndVersion extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-badge-source">Component</span>
+    <span class="oc-badge-source-file">snippets/badge.html</span>
+    <span class="oc-badge-source-scss">_badges.scss</span>
+    <span class="oc-badge-version">v0.12.1</span>
+    <span class="oc-badge-version-mdi">MDI 7.4</span>
+    """
+}
+```
+
 ### With an icon and a tooltip
 
 A webicon before the text makes a status quicker to read; `title` adds the detail on hover. A badge with only an icon gets its name from the title (`role="img"` + `aria-label`), so a screen reader still says what it means. React, Vue and Blade: `icon` (a webicon name; React also takes a node) and `title`.
@@ -419,6 +471,29 @@ class InvoiceStatus extends Component
     <x-oc::badge variant="warning" icon="mdi:clock-outline" title="Due in 3 days">Due soon</x-oc::badge>
     <x-oc::badge variant="outline" icon="mdi:check-decagram-outline" title="Verified customer" />
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:check mdi:check-decagram-outline mdi:clock-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.5 flex flex-wrap align-items-center">
+      <span class="oc-badge oc-badge--success oc-tooltip" data-tooltip="Paid on 3 March">
+        ${my_app.icons.webicon("mdi:check")}
+        Paid
+      </span>
+      <span class="oc-badge oc-badge--warning oc-tooltip" data-tooltip="Due in 3 days">
+        ${my_app.icons.webicon("mdi:clock-outline")}
+        Due soon
+      </span>
+      <span class="oc-badge oc-badge--outline oc-tooltip" data-tooltip="Verified customer" role="img" aria-label="Verified customer">
+        ${my_app.icons.webicon("mdi:check-decagram-outline")}
+      </span>
+    </div>
+    """
+}
 ```
 
 In a section header they sit next to the title, with the matching `oc-section-header__badge-*` class for the spacing:
@@ -539,6 +614,30 @@ class ModuleBadge extends Component
         <x-oc::badge variant="module" module="purple">Projects</x-oc::badge>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- solid: a default badge with its own data-module -->
+    <span class="oc-badge" data-module="blue">Sales</span>
+    <!-- soft: variant module, from its own data-module or one on an ancestor -->
+    <span class="oc-badge oc-badge--module" data-module="green">Stock</span>
+    <div data-module="purple">
+      <span class="oc-badge oc-badge--module">Projects</span>
+    </div>
+    <div class="gap-0.5 flex flex-wrap align-items-center">
+      <span class="oc-badge" data-module="blue">Sales</span>
+      <span class="oc-badge" data-module="green">Stock</span>
+      <span class="oc-badge" data-module="purple">Projects</span>
+      <span class="oc-badge oc-badge--module" data-module="blue">Sales</span>
+      <span class="oc-badge oc-badge--module" data-module="green">Stock</span>
+      <span class="oc-badge oc-badge--module" data-module="purple">Projects</span>
+    </div>
+    """
+}
 ```
 
 ### Status badges
@@ -807,6 +906,108 @@ class BadgeStatusSet extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:alert-circle-outline mdi:alert-octagon-outline mdi:archive-outline mdi:calendar-clock-outline mdi:cancel mdi:cash-refund mdi:check mdi:check-circle-outline mdi:check-decagram-outline mdi:circle-medium mdi:circle-off-outline mdi:clock-outline mdi:close-circle-outline mdi:lock-outline mdi:pencil-outline mdi:progress-clock mdi:send-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.7 grid">
+      <div class="gap-0.7 grid align-items-center grid-cols-26-1fr">
+        <span class="font-semibold font-0.7 uppercase letterspacing-7 text-muted-foreground">Payments</span>
+        <div class="gap-0.5 flex flex-wrap">
+          <span class="oc-badge oc-badge--status" data-status="paid">
+            ${my_app.icons.webicon("mdi:check-circle-outline")}
+            Paid
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="pending">
+            ${my_app.icons.webicon("mdi:clock-outline")}
+            Pending
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="overdue">
+            ${my_app.icons.webicon("mdi:alert-circle-outline")}
+            Overdue
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="refunded">
+            ${my_app.icons.webicon("mdi:cash-refund")}
+            Refunded
+          </span>
+        </div>
+      </div>
+      <div class="gap-0.7 grid align-items-center grid-cols-26-1fr">
+        <span class="font-semibold font-0.7 uppercase letterspacing-7 text-muted-foreground">Documents</span>
+        <div class="gap-0.5 flex flex-wrap">
+          <span class="oc-badge oc-badge--status" data-status="draft">
+            ${my_app.icons.webicon("mdi:pencil-outline")}
+            Draft
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="sent">
+            ${my_app.icons.webicon("mdi:send-outline")}
+            Sent
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="scheduled">
+            ${my_app.icons.webicon("mdi:calendar-clock-outline")}
+            Scheduled
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="cancelled">
+            ${my_app.icons.webicon("mdi:cancel")}
+            Cancelled
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="archived">
+            ${my_app.icons.webicon("mdi:archive-outline")}
+            Archived
+          </span>
+        </div>
+      </div>
+      <div class="gap-0.7 grid align-items-center grid-cols-26-1fr">
+        <span class="font-semibold font-0.7 uppercase letterspacing-7 text-muted-foreground">Review</span>
+        <div class="gap-0.5 flex flex-wrap">
+          <span class="oc-badge oc-badge--status" data-status="approved">
+            ${my_app.icons.webicon("mdi:check-decagram-outline")}
+            Approved
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="rejected">
+            ${my_app.icons.webicon("mdi:close-circle-outline")}
+            Rejected
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="read-only">
+            ${my_app.icons.webicon("mdi:lock-outline")}
+            Read-only
+          </span>
+        </div>
+      </div>
+      <div class="gap-0.7 grid align-items-center grid-cols-26-1fr">
+        <span class="font-semibold font-0.7 uppercase letterspacing-7 text-muted-foreground">Work</span>
+        <div class="gap-0.5 flex flex-wrap">
+          <span class="oc-badge oc-badge--status" data-status="active">
+            ${my_app.icons.webicon("mdi:circle-medium")}
+            Active
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="inactive">
+            ${my_app.icons.webicon("mdi:circle-off-outline")}
+            Inactive
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="in-progress">
+            ${my_app.icons.webicon("mdi:progress-clock")}
+            In progress
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="done">
+            ${my_app.icons.webicon("mdi:check")}
+            Done
+          </span>
+          <span class="oc-badge oc-badge--status" data-status="failed">
+            ${my_app.icons.webicon("mdi:alert-octagon-outline")}
+            Failed
+          </span>
+        </div>
+      </div>
+    </div>
+    <!-- one class for all: .oc-badge--status + data-status; in plain HTML the icon and the label are yours -->
+    <span class="oc-badge oc-badge--status" data-status="on-hold" style="--oc-badge-status: var(--oc-warning)">On hold</span>
+    """
+}
+```
+
 ### Read-only value
 
 `variant="readonly"` shows a value the user sees but cannot change here: the customer of an invoice, the account a booking goes to, a linked record. Squarer and calmer than a status pill, at the size of body text, with the icon in the muted colour; a long name is cut off with an ellipsis and `title` shows it in full. In plain HTML wrap the text in a `<span>` so it can be cut off.
@@ -944,6 +1145,39 @@ class InvoiceCustomer extends Component
         <x-oc::badge variant="readonly" icon="mdi:folder-outline" :title="$project">{{ $project }}</x-oc::badge>
     </x-oc::form-field>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:account-outline mdi:book-outline mdi:folder-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full align-items-start grid-cols-fit-52">
+      <div class="oc-field min-inline-0">
+        <span class="oc-field-label">Customer</span>
+        <span class="oc-badge oc-badge--readonly oc-tooltip" data-tooltip="Customer 1">
+          ${my_app.icons.webicon("mdi:account-outline")}
+          <span>Customer 1</span>
+        </span>
+      </div>
+      <div class="oc-field min-inline-0">
+        <span class="oc-field-label">Account</span>
+        <span class="oc-badge oc-badge--readonly oc-tooltip" data-tooltip="700000 - Sales of goods">
+          ${my_app.icons.webicon("mdi:book-outline")}
+          <span>700000 - Sales of goods</span>
+        </span>
+      </div>
+      <div class="oc-field min-inline-0">
+        <span class="oc-field-label">Project</span>
+        <span class="oc-badge oc-badge--readonly oc-tooltip" data-tooltip="Company 1 - Kitchen and dining room, ground floor, phase 2">
+          ${my_app.icons.webicon("mdi:folder-outline")}
+          <span>Company 1 - Kitchen and dining room, ground floor, phase 2</span>
+        </span>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

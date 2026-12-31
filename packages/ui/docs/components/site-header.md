@@ -127,6 +127,30 @@ class SiteHeaderDefault extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:account-circle-outline mdi:lightning-bolt --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <header class="oc-topbar oc-topbar--collapsible">
+      <a class="oc-topbar-brand" href="#"><span class="oc-topbar-logo" aria-hidden="true">${my_app.icons.webicon("mdi:lightning-bolt")}</span>Company 1</a>
+      <input type="checkbox" id="oc-topbar-default" class="oc-topbar-toggle" aria-label="Toggle menu">
+      <label class="oc-topbar-burger" for="oc-topbar-default" aria-hidden="true">☰</label>
+      <nav class="oc-topbar-nav" aria-label="Main">
+        <ul class="oc-navmenu oc-navmenu--site">
+          <li><a class="oc-navmenu-link" href="#" aria-current="page">Product</a></li>
+          <li><a class="oc-navmenu-link" href="#">Solutions</a></li>
+          <li><a class="oc-navmenu-link" href="#">Pricing</a></li>
+          <li><a class="oc-navmenu-link" href="#">About</a></li>
+        </ul>
+      </nav>
+      <div class="oc-topbar-actions"><a class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" href="#" aria-label="Sign in">${my_app.icons.webicon("mdi:account-circle-outline")}</a><a class="oc-btn oc-btn--sm" href="#">Get started</a></div>
+    </header>
+    """
+}
+```
+
 ### Centred menu, plain links
 
 `--center` puts the menu in the middle, `--plain` drops the pill frames and underlines the current page.
@@ -246,6 +270,30 @@ class SiteHeaderCentredPlain extends Component
         <x-slot:actions><x-oc::button size="sm" href="#">Get started</x-oc::button></x-slot:actions>
     </x-oc::topbar>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:lightning-bolt --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <header class="oc-topbar oc-topbar--collapsible oc-topbar--center oc-topbar--plain">
+      <a class="oc-topbar-brand" href="#"><span class="oc-topbar-logo" aria-hidden="true">${my_app.icons.webicon("mdi:lightning-bolt")}</span>Company 1</a>
+      <input type="checkbox" id="oc-topbar-center" class="oc-topbar-toggle" aria-label="Toggle menu">
+      <label class="oc-topbar-burger" for="oc-topbar-center" aria-hidden="true">☰</label>
+      <nav class="oc-topbar-nav" aria-label="Main">
+        <ul class="oc-navmenu oc-navmenu--site">
+          <li><a class="oc-navmenu-link" href="#">Product</a></li>
+          <li><a class="oc-navmenu-link" href="#" aria-current="page">Solutions</a></li>
+          <li><a class="oc-navmenu-link" href="#">Pricing</a></li>
+          <li><a class="oc-navmenu-link" href="#">About</a></li>
+        </ul>
+      </nav>
+      <div class="oc-topbar-actions"><a class="oc-btn oc-btn--sm" href="#">Get started</a></div>
+    </header>
+    """
+}
 ```
 
 ### With a strip above
@@ -381,6 +429,33 @@ class SiteHeaderWithStrip extends Component
         </x-oc::topbar>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:lightning-bolt --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="w-full">
+    <div class="oc-topbar-strip"><span><a href="#">info@company1.example</a><a href="#">+32 012 34 56 71</a></span><span><a href="#">NL</a><a href="#" aria-current="true">EN</a><a href="#">Sign in</a></span></div>
+    <header class="oc-topbar oc-topbar--collapsible oc-topbar--plain">
+      <a class="oc-topbar-brand" href="#"><span class="oc-topbar-logo" aria-hidden="true">${my_app.icons.webicon("mdi:lightning-bolt")}</span>Company 1</a>
+      <input type="checkbox" id="oc-topbar-strip" class="oc-topbar-toggle" aria-label="Toggle menu">
+      <label class="oc-topbar-burger" for="oc-topbar-strip" aria-hidden="true">☰</label>
+      <nav class="oc-topbar-nav" aria-label="Main">
+        <ul class="oc-navmenu oc-navmenu--site">
+          <li><a class="oc-navmenu-link" href="#" aria-current="page">Product</a></li>
+          <li><a class="oc-navmenu-link" href="#">Solutions</a></li>
+          <li><a class="oc-navmenu-link" href="#">Pricing</a></li>
+          <li><a class="oc-navmenu-link" href="#">About</a></li>
+        </ul>
+      </nav>
+      <div class="oc-topbar-actions"><a class="oc-btn oc-btn--sm" href="#">Get started</a></div>
+    </header>
+    </div>
+    """
+}
 ```
 
 ### Dark and brand colour
@@ -549,6 +624,46 @@ class SiteHeaderDarkAndBrand extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:lightning-bolt --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-1 w-full">
+    <header class="oc-topbar oc-topbar--collapsible oc-topbar--dark">
+      <a class="oc-topbar-brand" href="#"><span class="oc-topbar-logo" aria-hidden="true">${my_app.icons.webicon("mdi:lightning-bolt")}</span>Company 1</a>
+      <input type="checkbox" id="oc-topbar-dark" class="oc-topbar-toggle" aria-label="Toggle menu">
+      <label class="oc-topbar-burger" for="oc-topbar-dark" aria-hidden="true">☰</label>
+      <nav class="oc-topbar-nav" aria-label="Main">
+        <ul class="oc-navmenu oc-navmenu--site">
+          <li><a class="oc-navmenu-link" href="#" aria-current="page">Product</a></li>
+          <li><a class="oc-navmenu-link" href="#">Solutions</a></li>
+          <li><a class="oc-navmenu-link" href="#">Pricing</a></li>
+          <li><a class="oc-navmenu-link" href="#">About</a></li>
+        </ul>
+      </nav>
+      <div class="oc-topbar-actions"><a class="oc-btn oc-btn--secondary oc-btn--sm" href="#">Contact</a></div>
+    </header>
+    <header class="oc-topbar oc-topbar--collapsible oc-topbar--brand oc-accent--violet">
+      <a class="oc-topbar-brand" href="#"><span class="oc-topbar-logo" aria-hidden="true">${my_app.icons.webicon("mdi:lightning-bolt")}</span>Company 1</a>
+      <input type="checkbox" id="oc-topbar-brand" class="oc-topbar-toggle" aria-label="Toggle menu">
+      <label class="oc-topbar-burger" for="oc-topbar-brand" aria-hidden="true">☰</label>
+      <nav class="oc-topbar-nav" aria-label="Main">
+        <ul class="oc-navmenu oc-navmenu--site">
+          <li><a class="oc-navmenu-link" href="#" aria-current="page">Product</a></li>
+          <li><a class="oc-navmenu-link" href="#">Solutions</a></li>
+          <li><a class="oc-navmenu-link" href="#">Pricing</a></li>
+          <li><a class="oc-navmenu-link" href="#">About</a></li>
+        </ul>
+      </nav>
+      <div class="oc-topbar-actions"><a class="oc-btn oc-btn--secondary oc-btn--sm" href="#">Try for free</a></div>
+    </header>
+    </div>
+    """
+}
+```
+
 ### Floating
 
 `--floating`: a rounded bar with room around it and a soft shadow, for over a hero or a photo.
@@ -680,6 +795,32 @@ class SiteHeaderFloating extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:lightning-bolt --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="w-full p-1 rounded-lg oc-demo-bg--sky">
+    <header class="oc-topbar oc-topbar--collapsible oc-topbar--floating oc-topbar--plain">
+      <a class="oc-topbar-brand" href="#"><span class="oc-topbar-logo" aria-hidden="true">${my_app.icons.webicon("mdi:lightning-bolt")}</span>Company 1</a>
+      <input type="checkbox" id="oc-topbar-floating" class="oc-topbar-toggle" aria-label="Toggle menu">
+      <label class="oc-topbar-burger" for="oc-topbar-floating" aria-hidden="true">☰</label>
+      <nav class="oc-topbar-nav" aria-label="Main">
+        <ul class="oc-navmenu oc-navmenu--site">
+          <li><a class="oc-navmenu-link" href="#" aria-current="page">Product</a></li>
+          <li><a class="oc-navmenu-link" href="#">Solutions</a></li>
+          <li><a class="oc-navmenu-link" href="#">Pricing</a></li>
+          <li><a class="oc-navmenu-link" href="#">About</a></li>
+        </ul>
+      </nav>
+      <div class="oc-topbar-actions"><a class="oc-btn oc-btn--sm" href="#">Get started</a></div>
+    </header>
+    </div>
+    """
+}
+```
+
 ### With an icon link and the theme switch
 
 The bar of the OmniaCSS pages: the pill menu, an icon link and the [theme switch](./theme-switch.md) in the actions slot.
@@ -809,6 +950,36 @@ class SiteHeaderDocs extends Component
         <x-slot:actions><x-oc::theme-switch name="oc-topbar-theme" value="system" /></x-slot:actions>
     </x-oc::topbar>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <header class="oc-topbar oc-topbar--collapsible">
+      <a class="oc-topbar-brand" href="#">OmniaCSS <span class="oc-badge-version">v1</span></a>
+      <input type="checkbox" id="oc-topbar-demo" class="oc-topbar-toggle" aria-label="Toggle menu">
+      <label class="oc-topbar-burger" for="oc-topbar-demo" aria-hidden="true">☰</label>
+      <nav class="oc-topbar-nav" aria-label="Main">
+        <ul class="oc-navmenu oc-navmenu--site">
+          <li><a class="oc-navmenu-link" href="#">Home</a></li>
+          <li><a class="oc-navmenu-link" href="#" aria-current="page">Docs</a></li>
+          <li><a class="oc-navmenu-link" href="#">Components</a></li>
+          <li><a class="oc-navmenu-link" href="#">Blocks</a></li>
+          <li><a class="oc-navmenu-link" href="#" aria-label="GitHub"><svg class="oc-navmenu-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" /></svg></a></li>
+        </ul>
+      </nav>
+      <div class="oc-topbar-actions">
+        <fieldset class="oc-theme-switch" aria-label="Color theme">
+          <label><input type="radio" name="oc-topbar-theme" value="system" checked> System</label>
+          <label><input type="radio" name="oc-topbar-theme" value="light"> Light</label>
+          <label><input type="radio" name="oc-topbar-theme" value="dark"> Dark</label>
+        </fieldset>
+      </div>
+    </header>
+    """
+}
 ```
 
 ## Reference

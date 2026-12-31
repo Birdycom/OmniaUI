@@ -103,6 +103,20 @@ class RoomPhoto extends Component
 </figure>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg max-inline-size-xl">
+      <img src="/img/blocks/otp-split-photo.webp" alt="Stone surface with old carvings" class="inline-size-full block-size-full block object-cover">
+      <span class="oc-scrim oc-scrim--dark oc-scrim--size-70" aria-hidden="true"></span>
+      <figcaption class="oc-scrim-content absolute p-2 inset-be-0 oc-scrim-content--light"><strong>Room 4</strong><br>Carvings from the 19th century</figcaption>
+    </figure>
+    """
+}
+```
+
 ### Sides and the page background
 
 Without `--dark` the scrim takes the page background, so a picture fades into the page (light and dark mode). `.oc-has-scrim` draws the scrim as `::after` on the box itself: no extra element. The side modifiers say where it is strongest: bottom (default), `--top`, `--start`, `--end`, or `--full` for one even layer.
@@ -253,6 +267,33 @@ class PhotoGrid extends Component
         </figure>
     @endforeach
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-1 w-full md:grid-cols-2">
+      <figure class="oc-has-scrim oc-scrim--top m-0 aspect-16 overflow-hidden rounded-lg">
+        <img src="/img/blocks/otp-split-photo.webp" alt="" class="inline-size-full block-size-full block object-cover">
+        <figcaption class="oc-scrim-content absolute p-1 inset-bs-0"><strong>Top</strong></figcaption>
+      </figure>
+      <figure class="oc-has-scrim oc-scrim--start m-0 aspect-16 overflow-hidden rounded-lg">
+        <img src="/img/blocks/otp-split-photo.webp" alt="" class="inline-size-full block-size-full block object-cover">
+        <figcaption class="oc-scrim-content absolute p-1 inset-bs-0"><strong>Start</strong></figcaption>
+      </figure>
+      <figure class="oc-has-scrim m-0 aspect-16 overflow-hidden rounded-lg oc-has-scrim--strength-1">
+        <img src="/img/blocks/otp-split-photo.webp" alt="" class="inline-size-full block-size-full block object-cover">
+        <figcaption class="oc-scrim-content absolute p-1 inset-be-0"><strong>Bottom, strength 1</strong></figcaption>
+      </figure>
+      <figure class="oc-has-scrim oc-scrim--full m-0 aspect-16 overflow-hidden rounded-lg">
+        <img src="/img/blocks/otp-split-photo.webp" alt="" class="inline-size-full block-size-full block object-cover">
+        <figcaption class="oc-scrim-content absolute p-1 inset-bs-0"><strong>Full</strong></figcaption>
+      </figure>
+    </div>
+    """
+}
 ```
 
 ## Reference

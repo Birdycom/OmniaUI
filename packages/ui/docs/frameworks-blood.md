@@ -2,11 +2,11 @@
 
 Source: https://omniaui.eu/ui/frameworks-blood (version 0.19.8)
 
-OmniaUI is CSS and HTML, so it fits in the `html"""…"""` templates of Blood: paste the HTML tab of any free component or block. All free HTML snippets were rendered through Blood 0.0.28 and came out unchanged.
+OmniaUI is CSS and HTML, so it fits in the `html"""…"""` templates of Blood: every example of the free components and blocks has a **Blood** tab. All those examples were built and rendered with Blood 0.0.28; the HTML that came out is the same as in the HTML tab.
 
 ## Experimental
 
-Blood is an early pre-alpha and changes with every release. Its makers advise against its cryptography and TLS in production. This page is tested with Blood 0.0.28 on Windows; use it to try things out.
+Blood is an early pre-alpha and changes with every release. Its makers advise against its cryptography and TLS in production. The Blood tabs, this page and the starter kit are tested with Blood 0.0.28 on Windows; use them to try things out. Something wrong? [Report it on GitHub](https://github.com/Birdycom/OmniaUI/issues/new?template=blood.yml) with your Blood version.
 
 ## Example
 
@@ -29,12 +29,12 @@ Uses the `http`, `html` and `ratelimit` packages that come with Blood.
 blood new my_app && cd my_app
 mkdir -p static
 curl -L -o static/components.min.css https://cdn.jsdelivr.net/npm/@birdycom/omniaui@0.19/dist/components.min.css
-npx @birdycom/omniacss-cli build --content "*.blood" --output static/omnia.min.css --minify
+npx @birdycom/omniacss-cli build --content "**/*.blood" --output static/omnia.min.css --minify
 ```
 
 `package.blood`, then run `blood pkg lock`:
 
-```rust
+```blood
 Package {
     name: "my_app"
     version: "0.1.0"
@@ -73,11 +73,10 @@ body {
 One command writes the [webicons](./webicons.md) you name into a Blood file, from all six sets.
 
 ```shell
-npm i -D @birdycom/omniaui @iconify-json/mdi @iconify-json/flag
-npx omniaui webicons mdi:plus mdi:check flag:be-4x3 --out icons.blood
+npx -p @birdycom/omniaui -p @iconify-json/mdi -p @iconify-json/flag omniaui webicons mdi:plus mdi:check flag:be-4x3 --out icons.blood
 ```
 
-```rust
+```blood
 let plus = my_app.icons.webicon("mdi:plus")
 let flag = my_app.icons.webicon("flag:be-4x3", "xl")   // xs, sm, md, lg or xl
 html"""
@@ -86,13 +85,20 @@ $flag
 """
 ```
 
-The icons are inline SVG in the color of the text: no icon font and no request. Use `--scan .` instead of names to collect every icon name in your `.blood` files.
+The icons are inline SVG in the color of the text: no icon font and no request. Use `--scan .` instead of names to collect every icon name in your `.blood` files. Do not put a value or an icon inside `<template>`: Blood leaves it out without an error.
 
 ## Usage
 
-Paste the HTML and put your values in it.
+Copy the Blood tab of an example, change `my_app` to the name of your package and put your values in it.
 
-```rust
+Or let the command write a file, such as `components/button.blood`. It installs nothing in your project: on macOS and Linux `npm install` makes symbolic links, and Blood does not build a package that has one.
+
+```shell
+npx -p @birdycom/omniaui omniaui add button -f blood
+npx -p @birdycom/omniaui -p @birdycom/omniaui-blocks omniaui add pricing -f blood
+```
+
+```blood
 priv fn card(title: str, text: str, content: html.Html) -> html.Html {
     html"""
     <section class="oc-card">
@@ -148,7 +154,7 @@ One page, one form, and the checks that every public form needs.
 
 `main.blood`, then `blood run` and open `http://127.0.0.1:8082`.
 
-```rust
+```blood
 namespace my_app
 
 /// The visitor's address comes from the proxy in front of this server, which must set X-Real-IP itself.
@@ -247,7 +253,7 @@ Blood does not tell the server the address of the visitor, so put a proxy such a
 Most components work with HTML and CSS alone. A few need a small script, such as the data table and the combobox.
 
 ```shell
-npx omniaui copy-js data-table combobox --to static/js
+npx -p @birdycom/omniaui omniaui copy-js data-table combobox --to static/js
 ```
 
 ```html

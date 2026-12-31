@@ -95,6 +95,30 @@ class QuizTimers extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1.5 grid inline-size-full align-items-center grid-cols-fit-56 justify-items-start">
+      <div class="oc-countdown" role="timer" aria-label="Time left" data-oc-countdown data-oc-countdown-seconds="300">
+        <span class="oc-countdown-label">Time left</span>
+        <b class="oc-countdown-time">5:00</b>
+      </div>
+      <div class="oc-countdown oc-countdown--pill" role="timer" aria-label="Round ends in" data-oc-countdown data-oc-countdown-seconds="75" data-oc-countdown-total="300" data-oc-countdown-low="90">
+        <span class="oc-countdown-label">Round ends in</span>
+        <b class="oc-countdown-time">1:15</b>
+      </div>
+      <div class="oc-countdown oc-countdown--bar inline-size-full" role="timer" aria-label="Answer within" data-oc-countdown data-oc-countdown-seconds="45" data-oc-countdown-total="120">
+        <span class="oc-countdown-label">Answer within</span>
+        <b class="oc-countdown-time">0:45</b>
+      </div>
+    </div>
+    <script type="module" src="/js/oc-countdown.js"></script>
+    """
+}
+```
+
 ### Large digits
 
 For a screen on a wall or a laptop at a desk: `--display` puts the time in large digits, here with the bar under it.
@@ -178,6 +202,21 @@ class FinishCountdown extends Component
     {{-- oc-countdown.js (loaded once in the layout) ticks in the browser and fires oc-countdown-end at zero --}}
     <x-oc::countdown wire:ignore variant="display" bar :seconds="1800" :total="3600" label="Until the finish" class="inline-size-cap-22" x-on:oc-countdown-end="$wire.finish()" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid inline-size-full justify-items-center">
+      <div class="oc-countdown oc-countdown--display oc-countdown--bar inline-size-cap-22" role="timer" aria-label="Until the finish" data-oc-countdown data-oc-countdown-seconds="1800" data-oc-countdown-total="3600">
+        <span class="oc-countdown-label">Until the finish</span>
+        <b class="oc-countdown-time">30:00</b>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

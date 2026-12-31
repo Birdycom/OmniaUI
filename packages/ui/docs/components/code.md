@@ -100,6 +100,25 @@ class CodeBlock extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-code-block inline-size-full">
+      <pre class="oc-code-block__gutter" aria-hidden="true">1
+    2
+    3
+    4</pre>
+      <pre class="code-preview"><code><span class="hl-comment">&lt;!-- Primary action --&gt;</span>
+    <span class="hl-tag">&lt;button</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-btn"</span> <span class="hl-attr">type</span>=<span class="hl-string">"submit"</span><span class="hl-tag">&gt;</span>
+      Save changes
+    <span class="hl-tag">&lt;/button&gt;</span></code></pre>
+    </div>
+    """
+}
+```
+
 ### Without line numbers
 
 `pre.code-preview` on its own gives the frame and colors without a gutter, for short inline examples.
@@ -159,6 +178,17 @@ class CodeBlockWithoutLineNumbers extends Component
 {{-- resources/views/livewire/code-block-without-line-numbers.blade.php --}}
 <pre class="code-preview code-preview--flush inline-size-full"><code><span class="hl-prop">color</span>: <span class="hl-value">var(--oc-primary)</span>;
 <span class="hl-prop">padding</span>: <span class="hl-number">0.5</span><span class="hl-unit">rem</span>;</code></pre>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <pre class="code-preview code-preview--flush inline-size-full"><code><span class="hl-prop">color</span>: <span class="hl-value">var(--oc-primary)</span>;
+    <span class="hl-prop">padding</span>: <span class="hl-number">0.5</span><span class="hl-unit">rem</span>;</code></pre>
+    """
+}
 ```
 
 ### In your own project

@@ -77,6 +77,19 @@ class UploadStatus extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1.2 grid w-full">
+      <progress class="oc-top-progress oc-top-progress--static" aria-label="Loading page"></progress>
+      <progress class="oc-top-progress oc-top-progress--static" value="40" max="100" aria-label="Uploading, 40 percent"></progress>
+    </div>
+    """
+}
+```
+
 ### Colors and size
 
 Tone modifiers use the theme tokens. `--lg` makes the bar 4px high. You can also set `--oc-top-progress-color` to any Omnia color token.
@@ -155,6 +168,21 @@ class SyncStatus extends Component
     <x-oc::top-progress static tone="danger" :value="$retry" label="Retrying, {{ $retry }} percent" />
     <x-oc::top-progress static tone="brand" label="Loading" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1.2 grid w-full">
+      <progress class="oc-top-progress oc-top-progress--static oc-top-progress--success oc-top-progress--lg" value="100" max="100" aria-label="Saved"></progress>
+      <progress class="oc-top-progress oc-top-progress--static oc-top-progress--warning" value="70" max="100" aria-label="Syncing, 70 percent"></progress>
+      <progress class="oc-top-progress oc-top-progress--static oc-top-progress--danger" value="25" max="100" aria-label="Retrying, 25 percent"></progress>
+      <progress class="oc-top-progress oc-top-progress--static oc-top-progress--brand" aria-label="Loading"></progress>
+    </div>
+    """
+}
 ```
 
 ### Usage in an app

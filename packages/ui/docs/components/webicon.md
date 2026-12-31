@@ -92,6 +92,21 @@ class WebiconOneIconFromEachSet extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <svg class="oc-icon oc-icon--xl" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:home-outline" aria-hidden="true"><path fill="currentColor" d="m12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81zM12 3L2 12h3v8h6v-6h2v6h6v-8h3"/></svg>
+    <svg class="oc-icon oc-icon--xl" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi-light:email" aria-hidden="true"><path fill="currentColor" d="M5 5h13a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3m0 1c-.5 0-.94.17-1.28.47l7.78 5.03l7.78-5.03C18.94 6.17 18.5 6 18 6zm6.5 6.71L3.13 7.28C3.05 7.5 3 7.75 3 8v9a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V8c0-.25-.05-.5-.13-.72z"/></svg>
+    <svg class="oc-icon oc-icon--xl" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="material-symbols:rocket-launch-outline-rounded" aria-hidden="true"><path fill="currentColor" d="M7.1 11.35q.35-.7.725-1.35t.825-1.3l-1.4-.275l-2.1 2.1zm12.05-6.875q-1.75.05-3.737 1.025T11.8 8.1q-1.05 1.05-1.875 2.25T8.7 12.6l2.85 2.825q1.05-.4 2.25-1.225t2.25-1.875q1.625-1.625 2.6-3.6T19.675 5q0-.1-.038-.2t-.112-.175t-.175-.112t-.2-.038m-6.075 4.588q0-.838.575-1.413t1.425-.575t1.425.575t.575 1.413t-.575 1.412t-1.425.575t-1.425-.575t-.575-1.412m-.275 7.962L13.625 19l2.1-2.1l-.275-1.4q-.65.45-1.3.813t-1.35.712m8.775-13.35q.2 2.75-.9 5.363T17.2 14.025l.5 2.475q.1.5-.05.975t-.5.825L14 21.45q-.375.375-.9.288t-.725-.588l-1.525-3.575L6.575 13.3L3 11.775q-.5-.2-.6-.725t.275-.9L5.825 7q.35-.35.837-.5t.988-.05l2.475.5q2.375-2.375 4.988-3.475t5.362-.9q.2.025.4.113t.35.237t.238.35t.112.4m-17.65 12.3q.875-.875 2.138-.887t2.137.862t.863 2.138t-.888 2.137q-1.2 1.2-2.838 1.425t-3.287.45l.45-3.287q.225-1.637 1.425-2.838m1.425 1.4q-.425.425-.587 1.025T4.5 19.625q.625-.1 1.225-.25T6.75 18.8q.3-.3.325-.725T6.8 17.35t-.725-.288t-.725.313"/></svg>
+    <svg class="oc-icon oc-icon--xl" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="svg-spinners:180-ring" aria-hidden="true"><path fill="currentColor" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"/></path></svg>
+    <svg class="oc-icon oc-icon--xl" viewBox="0 0 640 480" width="1.3333em" height="1em" fill="currentColor" style="--oc-icon-ratio: 1.3333" data-webicon="flag:be-4x3" aria-hidden="true"><g fill-rule="evenodd" stroke-width="1pt"><path fill="#000001" d="M0 0h213.3v480H0z"/><path fill="#ffd90c" d="M213.3 0h213.4v480H213.3z"/><path fill="#f31830" d="M426.7 0H640v480H426.7z"/></g></svg>
+    <svg class="oc-icon oc-icon--xl" viewBox="0 0 32 32" width="1em" height="1em" fill="currentColor" data-webicon="vscode-icons:file-type-vue" aria-hidden="true"><path fill="#41b883" d="M24.4 3.925H30l-14 24.15L2 3.925h10.71l3.29 5.6l3.22-5.6Z"/><path fill="#41b883" d="m2 3.925l14 24.15l14-24.15h-5.6L16 18.415L7.53 3.925Z"/><path fill="#35495e" d="M7.53 3.925L16 18.485l8.4-14.56h-5.18L16 9.525l-3.29-5.6Z"/></svg>
+    """
+}
+```
+
 ### Sizes
 
 Five fixed sizes for places that need the same icon size everywhere, and no size at all for an icon in running text: it is then 1.25 times the font size and grows with it. A wide icon (a 4:3 flag) keeps its own ratio at every size.
@@ -185,6 +200,24 @@ class WebiconSizes extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <svg class="oc-icon oc-icon--xs" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:bell-outline" aria-hidden="true"><path fill="currentColor" d="M10 21h4c0 1.1-.9 2-2 2s-2-.9-2-2m11-2v1H3v-1l2-2v-6c0-3.1 2-5.8 5-6.7V4c0-1.1.9-2 2-2s2 .9 2 2v.3c3 .9 5 3.6 5 6.7v6zm-4-8c0-2.8-2.2-5-5-5s-5 2.2-5 5v7h10z"/></svg>
+    <svg class="oc-icon oc-icon--sm" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:bell-outline" aria-hidden="true"><path fill="currentColor" d="M10 21h4c0 1.1-.9 2-2 2s-2-.9-2-2m11-2v1H3v-1l2-2v-6c0-3.1 2-5.8 5-6.7V4c0-1.1.9-2 2-2s2 .9 2 2v.3c3 .9 5 3.6 5 6.7v6zm-4-8c0-2.8-2.2-5-5-5s-5 2.2-5 5v7h10z"/></svg>
+    <svg class="oc-icon oc-icon--md" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:bell-outline" aria-hidden="true"><path fill="currentColor" d="M10 21h4c0 1.1-.9 2-2 2s-2-.9-2-2m11-2v1H3v-1l2-2v-6c0-3.1 2-5.8 5-6.7V4c0-1.1.9-2 2-2s2 .9 2 2v.3c3 .9 5 3.6 5 6.7v6zm-4-8c0-2.8-2.2-5-5-5s-5 2.2-5 5v7h10z"/></svg>
+    <svg class="oc-icon oc-icon--lg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:bell-outline" aria-hidden="true"><path fill="currentColor" d="M10 21h4c0 1.1-.9 2-2 2s-2-.9-2-2m11-2v1H3v-1l2-2v-6c0-3.1 2-5.8 5-6.7V4c0-1.1.9-2 2-2s2 .9 2 2v.3c3 .9 5 3.6 5 6.7v6zm-4-8c0-2.8-2.2-5-5-5s-5 2.2-5 5v7h10z"/></svg>
+    <svg class="oc-icon oc-icon--xl" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:bell-outline" aria-hidden="true"><path fill="currentColor" d="M10 21h4c0 1.1-.9 2-2 2s-2-.9-2-2m11-2v1H3v-1l2-2v-6c0-3.1 2-5.8 5-6.7V4c0-1.1.9-2 2-2s2 .9 2 2v.3c3 .9 5 3.6 5 6.7v6zm-4-8c0-2.8-2.2-5-5-5s-5 2.2-5 5v7h10z"/></svg>
+    <span class="flex align-items-center gap-1">
+      <svg class="oc-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:bell-outline" aria-hidden="true"><path fill="currentColor" d="M10 21h4c0 1.1-.9 2-2 2s-2-.9-2-2m11-2v1H3v-1l2-2v-6c0-3.1 2-5.8 5-6.7V4c0-1.1.9-2 2-2s2 .9 2 2v.3c3 .9 5 3.6 5 6.7v6zm-4-8c0-2.8-2.2-5-5-5s-5 2.2-5 5v7h10z"/></svg>
+      <span>Text at the same size</span>
+    </span>
+    """
+}
+```
+
 ### Color and a label
 
 The icon is painted in `currentColor`, so the text color of the icon (or of its parent) colors it; here the theme colors `--oc-success`, `--oc-warning` and `--oc-destructive`, which change with light and dark. An icon that carries meaning, such as the state of an invoice here, gets a `label`: it becomes `role="img"` with that name and a `<title>` (hover it). Without a label the icon is decorative and hidden from screen readers.
@@ -256,6 +289,20 @@ class WebiconColorAndALabel extends Component
 </ul>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <ul class="grid gap-1 m-0 p-0 w-full list-none">
+      <li class="flex align-items-center gap-1"><svg class="oc-icon oc-icon--md text-success" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:check-circle" role="img" aria-label="Paid"><title>Paid</title><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"/></svg><span>Invoice 1 for Customer 1</span></li>
+      <li class="flex align-items-center gap-1"><svg class="oc-icon oc-icon--md text-warning" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:clock-outline" role="img" aria-label="Waiting"><title>Waiting</title><path fill="currentColor" d="M12 20a8 8 0 0 0 8-8a8 8 0 0 0-8-8a8 8 0 0 0-8 8a8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10a10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67l-.75 1.23L11 13V7z"/></svg><span>Invoice 2 for Customer 2</span></li>
+      <li class="flex align-items-center gap-1"><svg class="oc-icon oc-icon--md text-destructive" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:alert-circle-outline" role="img" aria-label="Overdue"><title>Overdue</title><path fill="currentColor" d="M11 15h2v2h-2zm0-8h2v6h-2zm1-5C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18a8 8 0 0 1-8-8a8 8 0 0 1 8-8a8 8 0 0 1 8 8a8 8 0 0 1-8 8"/></svg><span>Invoice 3 for Customer 3</span></li>
+    </ul>
+    """
+}
+```
+
 ### In a button
 
 In a button the icon is 1.1 times the font size and sits before the label. An icon-only button puts its name on the button itself (`aria-label`); the icon stays decorative.
@@ -324,6 +371,21 @@ class WebiconInAButton extends Component
     <x-oc::button variant="ghost" icon aria-label="Settings"><x-oc::webicon name="mdi:cog-outline" /></x-oc::button>
     <x-oc::button variant="destructive"><x-oc::webicon name="mdi:trash-can-outline" />Delete</x-oc::button>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex flex-wrap align-items-center gap-1">
+      <button class="oc-btn" type="button"><svg class="oc-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:download" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg>Download</button>
+      <button class="oc-btn oc-btn--outline" type="button"><svg class="oc-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:pencil-outline" aria-hidden="true"><path fill="currentColor" d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>Edit</button>
+      <button class="oc-btn oc-btn--ghost oc-btn--icon" type="button" aria-label="Settings"><svg class="oc-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:cog-outline" aria-hidden="true"><path fill="currentColor" d="M12 8a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m-2 12c-.25 0-.46-.18-.5-.42l-.37-2.65c-.63-.25-1.17-.59-1.69-.99l-2.49 1.01c-.22.08-.49 0-.61-.22l-2-3.46a.493.493 0 0 1 .12-.64l2.11-1.66L4.5 12l.07-1l-2.11-1.63a.493.493 0 0 1-.12-.64l2-3.46c.12-.22.39-.31.61-.22l2.49 1c.52-.39 1.06-.73 1.69-.98l.37-2.65c.04-.24.25-.42.5-.42h4c.25 0 .46.18.5.42l.37 2.65c.63.25 1.17.59 1.69.98l2.49-1c.22-.09.49 0 .61.22l2 3.46c.13.22.07.49-.12.64L19.43 11l.07 1l-.07 1l2.11 1.63c.19.15.25.42.12.64l-2 3.46c-.12.22-.39.31-.61.22l-2.49-1c-.52.39-1.06.73-1.69.98l-.37 2.65c-.04.24-.25.42-.5.42zm1.25-18l-.37 2.61c-1.2.25-2.26.89-3.03 1.78L5.44 7.35l-.75 1.3L6.8 10.2a5.55 5.55 0 0 0 0 3.6l-2.12 1.56l.75 1.3l2.43-1.04c.77.88 1.82 1.52 3.01 1.76l.37 2.62h1.52l.37-2.61c1.19-.25 2.24-.89 3.01-1.77l2.43 1.04l.75-1.3l-2.12-1.55c.4-1.17.4-2.44 0-3.61l2.11-1.55l-.75-1.3l-2.41 1.04a5.42 5.42 0 0 0-3.03-1.77L12.75 4z"/></svg></button>
+      <button class="oc-btn oc-btn--destructive" type="button"><svg class="oc-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:trash-can-outline" aria-hidden="true"><path fill="currentColor" d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z"/></svg>Delete</button>
+    </div>
+    """
+}
 ```
 
 ## Register the icons you use

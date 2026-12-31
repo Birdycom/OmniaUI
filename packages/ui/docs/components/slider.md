@@ -88,6 +88,19 @@ class VolumeSetting extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field max-inline-size-xs">
+      <label class="oc-field-label" for="oc-slider-volume">Volume</label>
+      <input class="oc-slider" id="oc-slider-volume" type="range" min="0" max="100" value="40" style="--oc-slider-progress: 40%" oninput="this.style.setProperty('--oc-slider-progress', (this.value - this.min) / (this.max - this.min) * 100 + '%')">
+    </div>
+    """
+}
+```
+
 ### Step, disabled and vertical
 
 #### Step, disabled and vertical
@@ -236,6 +249,33 @@ class RatingSliders extends Component
         <label class="oc-field-label" for="level">Level</label>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-2.5 flex flex-wrap align-items-center">
+      <div class="oc-field inline-size-full">
+        <div class="flex justify-between align-items-baseline">
+          <label class="oc-field-label" for="oc-slider-rating">Rating</label>
+          <output for="oc-slider-rating" id="oc-slider-rating-value" class="font-semibold font-num-tabular">3 / 10</output>
+        </div>
+        <input class="oc-slider" id="oc-slider-rating" type="range" min="0" max="10" step="1" value="3" style="--oc-slider-progress: 30%" oninput="this.style.setProperty('--oc-slider-progress', (this.value - this.min) / (this.max - this.min) * 100 + '%'); document.getElementById('oc-slider-rating-value').value = this.value + ' / 10'">
+        <div class="oc-slider-scale" aria-hidden="true"><span>0</span><span></span><span></span><span></span><span></span><span>5</span><span></span><span></span><span></span><span></span><span>10</span></div>
+      </div>
+      <div class="oc-field inline-size-full">
+        <label class="oc-field-label" for="oc-slider-disabled">Disabled</label>
+        <input class="oc-slider" id="oc-slider-disabled" type="range" value="60" disabled style="--oc-slider-progress: 60%">
+      </div>
+      <div class="oc-field justify-items-center">
+        <input class="oc-slider oc-slider--vertical" id="oc-slider-level" type="range" value="70" style="--oc-slider-progress: 70%" oninput="this.style.setProperty('--oc-slider-progress', this.value + '%')">
+        <label class="oc-field-label" for="oc-slider-level">Level</label>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

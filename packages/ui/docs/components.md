@@ -10,6 +10,7 @@ Themeable building blocks with the `oc-` prefix. Native HTML does the behaviour:
 - **8**updated in v0.19.8
 - **12**categories
 - **4**flavours: HTML, React, Vue, Blade (Livewire uses Blade)
+- Blood (experimental)
 - **4**guides
 
 ## Add one to your project
@@ -19,7 +20,7 @@ Install the package for the styles, then copy the component you need in the flav
 ```bash
 npm install @birdycom/omniaui
 npx omniaui add modal                 # plain HTML
-npx omniaui add modal -f vue          # or -f react, -f blade
+npx omniaui add modal -f vue          # or -f react, -f blade, -f blood (experimental)
 npx omniaui list components
 ```
 

@@ -135,6 +135,33 @@ class AppLaunchers extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <a class="oc-launcher" href="/contacts">
+      <span class="oc-launcher-icon" aria-hidden="true"><svg data-icon="mdi:account-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1"/></svg></span>
+      <h3 class="oc-launcher-title">Contacts <span class="oc-badge oc-badge--success">Active</span></h3>
+      <p class="oc-launcher-description">Customers, suppliers and the people who work there.</p>
+    </a>
+
+    <a class="oc-launcher" href="/invoices" aria-current="true">
+      <span class="oc-launcher-icon" aria-hidden="true"><svg data-icon="mdi:file-document-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"/></svg></span>
+      <h3 class="oc-launcher-title">Invoices</h3>
+      <p class="oc-launcher-description">Quotes, invoices and credit notes.</p>
+    </a>
+
+    <a class="oc-launcher" aria-disabled="true">
+      <span class="oc-launcher-icon" aria-hidden="true"><svg data-icon="mdi:folder-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18H4V8h16m0-2h-8l-2-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"/></svg></span>
+      <h3 class="oc-launcher-title">Reports</h3>
+      <p class="oc-launcher-description">Sales and hours per month.</p>
+      <p class="oc-launcher-footer">Ask your administrator for access.</p>
+    </a>
+    """
+}
+```
+
 ### A footer only while disabled
 
 The same card can be open for one user and closed for another. `disabledFooter` is the footer that shows only while the card is disabled (why it is off), in place of the normal `footer`, so one card in your code covers both states. Left: open, right: disabled. Blade: `disabled-footer` or the slot `disabledFooter`; Vue also the slot `disabled-footer`.
@@ -243,6 +270,32 @@ class ReportsLauncher extends Component
         <x-slot:footer>Updated every night</x-slot:footer>
     </x-oc::launcher-card>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- open -->
+    <div class="gap-1 grid inline-size-full grid-cols-fit-56 align-items-stretch">
+      <a class="oc-launcher" href="#disabled-footer">
+        <span class="oc-launcher-icon" aria-hidden="true"><svg data-icon="mdi:folder-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18H4V8h16m0-2h-8l-2-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"/></svg></span>
+        <h3 class="oc-launcher-title">Reports</h3>
+        <p class="oc-launcher-description">Sales and hours per month.</p>
+        <span class="oc-launcher-footer">Updated every night</span>
+      </a>
+
+      <!-- disabled: the footer says why -->
+      <span class="oc-launcher" aria-disabled="true">
+        <span class="oc-launcher-icon" aria-hidden="true"><svg data-icon="mdi:folder-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18H4V8h16m0-2h-8l-2-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"/></svg></span>
+        <h3 class="oc-launcher-title">Reports</h3>
+        <p class="oc-launcher-description">Sales and hours per month.</p>
+        <span class="oc-launcher-footer">Ask your administrator for access.</span>
+      </span>
+    </div>
+    """
+}
 ```
 
 ### Module colour
@@ -371,6 +424,38 @@ class ModuleHub extends Component
         </x-oc::launcher-card>
     @endforeach
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full grid-cols-fit-56 align-items-stretch">
+      <a class="oc-launcher" href="#module" data-module="blue">
+        <span class="oc-launcher-icon" aria-hidden="true">
+          <svg data-icon="mdi:file-document-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+        </span>
+        <h3 class="oc-launcher-title">Sales</h3>
+        <p class="oc-launcher-description">Quotes, orders and invoices.</p>
+      </a>
+      <a class="oc-launcher" href="#module" data-module="green" aria-current="true">
+        <span class="oc-launcher-icon" aria-hidden="true">
+          <svg data-icon="mdi:folder-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18H4V8h16m0-2h-8l-2-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path></svg>
+        </span>
+        <h3 class="oc-launcher-title">Stock</h3>
+        <p class="oc-launcher-description">Products, locations and counts.</p>
+      </a>
+      <a class="oc-launcher" href="#module" data-module="purple">
+        <span class="oc-launcher-icon" aria-hidden="true">
+          <svg data-icon="mdi:account-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1"></path></svg>
+        </span>
+        <h3 class="oc-launcher-title">Contacts</h3>
+        <p class="oc-launcher-description">Customers and suppliers.</p>
+      </a>
+    </div>
+    """
+}
 ```
 
 ## Reference

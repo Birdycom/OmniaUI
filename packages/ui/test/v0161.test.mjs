@@ -36,12 +36,29 @@ test("webicons: --scan finds the names used in the source", async () => {
   assert.deepEqual(Object.keys(json).sort(), ["flag:be-4x3", "material-symbols:home-outline-rounded", "mdi:account-outline"]);
 });
 
-test("webicons: built-in icons come from OmniaUI when their set is not installed (no 'not installed' message)", async () => {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "omniaui-webicons-"));
-  const out = execFileSync(process.execPath, [bin, "webicons", "flag:nl-4x3", "mdi:check", "flag:es-4x3"], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-  const json = JSON.parse(out);
-  assert.deepEqual(Object.keys(json).sort(), ["flag:nl-4x3", "mdi:check"]);
-  assert.equal(json["flag:nl-4x3"].width, 640);
+test("webicons: built-in icons when their set is not installed; a set next to the package is used (npx -p)", async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "omniaui-webicons-"));
+  try {
+    // the package on its own, as npx installs it: this repo has every set in node_modules
+    const pkg = path.join(root, "npx/node_modules/@birdycom/omniaui");
+    const dir = path.join(root, "app");
+    await fs.mkdir(dir, { recursive: true });
+    await fs.mkdir(pkg, { recursive: true });
+    await fs.cp(path.resolve(here, "../bin"), path.join(pkg, "bin"), { recursive: true });
+    await fs.cp(path.resolve(here, "../package.json"), path.join(pkg, "package.json"));
+    const run = () => JSON.parse(execFileSync(process.execPath, [path.join(pkg, "bin/omniaui.mjs"), "webicons", "flag:nl-4x3", "mdi:check", "flag:es-4x3"], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }));
+    const json = run();
+    assert.deepEqual(Object.keys(json).sort(), ["flag:nl-4x3", "mdi:check"]);
+    assert.equal(json["flag:nl-4x3"].width, 640);
+
+    const set = path.join(root, "npx/node_modules/@iconify-json/flag");
+    await fs.mkdir(set, { recursive: true });
+    await fs.writeFile(path.join(set, "package.json"), JSON.stringify({ name: "@iconify-json/flag", version: "1.0.0" }));
+    await fs.writeFile(path.join(set, "icons.json"), JSON.stringify({ prefix: "flag", width: 640, height: 480, icons: { "es-4x3": { body: "<path d='M0 0h1v1z'/>" }, "nl-4x3": { body: "<path d='M0 0h1v1z'/>" } } }));
+    assert.deepEqual(Object.keys(run()).sort(), ["flag:es-4x3", "flag:nl-4x3", "mdi:check"]);
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
+  }
 });
 
 test("tooltip: shown on hover and keyboard focus, not left on after a mouse click (:focus-within)", async () => {

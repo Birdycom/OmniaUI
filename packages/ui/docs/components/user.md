@@ -73,6 +73,22 @@ class UserInfo extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-user">
+      <span class="oc-avatar">U1</span>
+      <span class="oc-user-text">
+        <span class="oc-user-name">User 1</span>
+        <span class="oc-user-email">user1@company1.example</span>
+      </span>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/components.css`. Colors are theme tokens (`--oc-*`), so light and dark mode work without extra classes.

@@ -177,6 +177,73 @@ class CookieChoice extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:cookie-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-consent-open="">Open the cookie banner</button>
+
+    <aside class="oc-cookie-consent" id="oc-cookie-consent" popover="manual" data-oc-consent-manual="" aria-labelledby="oc-cookie-consent-title">
+      <h2 class="oc-cookie-consent__title" id="oc-cookie-consent-title">${my_app.icons.webicon("mdi:cookie-outline")} We use cookies</h2>
+      <p class="oc-cookie-consent__text">Necessary cookies keep the site working. With your permission we also measure visits to improve the site. Read the <a href="/cookie-policy">cookie policy</a>.</p>
+      <details class="oc-cookie-consent__prefs">
+        <summary>Customize</summary>
+        <div class="oc-cookie-consent__category">
+          <span class="oc-cookie-consent__category-name">Necessary</span>
+          <span class="oc-cookie-consent__category-text">Session, security and your cookie choice. Always on.</span>
+          <label class="oc-switch"><input type="checkbox" role="switch" name="necessary" checked disabled aria-label="Necessary cookies"><span class="oc-switch-track"></span></label>
+        </div>
+        <div class="oc-cookie-consent__category">
+          <span class="oc-cookie-consent__category-name">Statistics</span>
+          <span class="oc-cookie-consent__category-text">Anonymous visit counts.</span>
+          <label class="oc-switch"><input type="checkbox" role="switch" name="statistics" aria-label="Statistics cookies"><span class="oc-switch-track"></span></label>
+        </div>
+        <div class="oc-cookie-consent__category">
+          <span class="oc-cookie-consent__category-name">Marketing</span>
+          <span class="oc-cookie-consent__category-text">Embedded videos and ads that track you.</span>
+          <label class="oc-switch"><input type="checkbox" role="switch" name="marketing" aria-label="Marketing cookies"><span class="oc-switch-track"></span></label>
+        </div>
+      </details>
+      <div class="oc-cookie-consent__actions">
+        <button type="button" class="oc-btn oc-btn--outline" data-oc-consent="necessary">Only necessary</button>
+        <button type="button" class="oc-btn oc-btn--secondary" data-oc-consent="selected">Save choice</button>
+        <button type="button" class="oc-btn" data-oc-consent="all">Accept all</button>
+      </div>
+    </aside>
+    <script>
+    // Cookie consent: show when no choice is stored, save the choice, tell the page (event "oc-consent").
+    (() => {
+      const box = document.getElementById("oc-cookie-consent");
+      if (!box) return;
+      const KEY = "oc-consent";
+      const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+      const inputs = () => [...box.querySelectorAll("input[name]")];
+      const apply = (choice) => { for (const i of inputs()) if (!i.disabled) i.checked = !!choice?.[i.name]; };
+      const stored = read();
+      if (stored) document.dispatchEvent(new CustomEvent("oc-consent", { detail: stored }));
+      else if (!box.hasAttribute("data-oc-consent-manual")) box.showPopover();
+      box.addEventListener("click", (e) => {
+        const mode = e.target.closest("[data-oc-consent]")?.dataset.ocConsent;
+        if (!mode) return;
+        const choice = { necessary: true, date: new Date().toISOString() };
+        for (const i of inputs()) if (!i.disabled) choice[i.name] = mode === "all" || (mode === "selected" && i.checked);
+        try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch {}
+        box.hidePopover();
+        document.dispatchEvent(new CustomEvent("oc-consent", { detail: choice }));
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("[data-oc-consent-open]")) return;
+        apply(read());
+        box.showPopover();
+      });
+    })();
+    </script>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/app-cookie-consent.css`. Colors are Omnia theme tokens only.

@@ -135,6 +135,35 @@ class FlyInProductCards extends Component
 </x-oc::card.grid>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--subgrid inline-size-full oc-card-grid--tracks-auto-auto-1fr-auto">
+      <a class="oc-product-card oc-reveal--fly oc-accent--blue" href="#product-1">
+        <h3 class="oc-product-card__name">Product 1</h3>
+        <p class="oc-product-card__tagline">Plan every shift</p>
+        <p class="oc-product-card__summary">Schedules and leave in one view.</p>
+        <span class="oc-product-card__more">Read more</span>
+      </a>
+      <a class="oc-product-card oc-reveal--fly oc-accent--green" href="#product-2">
+        <h3 class="oc-product-card__name">Product 2 <span class="oc-product-card__badge oc-pill oc-pill--accent">New</span></h3>
+        <p class="oc-product-card__tagline">Quotes in minutes</p>
+        <p class="oc-product-card__summary">From quote to invoice without typing twice.</p>
+        <span class="oc-product-card__more">Read more</span>
+      </a>
+      <a class="oc-product-card oc-reveal--fly oc-accent--violet" href="#product-3">
+        <h3 class="oc-product-card__name">Product 3</h3>
+        <p class="oc-product-card__tagline">Your shop online</p>
+        <p class="oc-product-card__summary">Products, stock and orders in one place.</p>
+        <span class="oc-product-card__more">Read more</span>
+      </a>
+    </div>
+    """
+}
+```
+
 ### Per column, both ways
 
 `--oc-fly-step: 45px` starts each card 45px per column from the middle, `--oc-fly-stagger: 90ms` lands the row from left to right, and `data-oc-fly-repeat` lets the cards fly out again when they leave the view.
@@ -217,6 +246,20 @@ class FlyInPerColumnBothWays extends Component
     <x-oc::feature-card class="oc-reveal--fly" title="Build">Short iterations.</x-oc::feature-card>
     <x-oc::feature-card class="oc-reveal--fly" title="Support">For years.</x-oc::feature-card>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--fit inline-size-full oc-fly--step-45 oc-fly--stagger-90" data-oc-fly-repeat="">
+      <article class="oc-feature-card oc-reveal--fly"><h3 class="oc-feature-card__title">Plan</h3><p class="oc-feature-card__text">Listen first.</p></article>
+      <article class="oc-feature-card oc-reveal--fly"><h3 class="oc-feature-card__title">Build</h3><p class="oc-feature-card__text">Short iterations.</p></article>
+      <article class="oc-feature-card oc-reveal--fly"><h3 class="oc-feature-card__title">Support</h3><p class="oc-feature-card__text">For years.</p></article>
+    </div>
+    """
+}
 ```
 
 ### Random timing, later trigger
@@ -317,6 +360,21 @@ class FlyInRandomTiming extends Component
         <x-oc::feature-card class="oc-reveal--fly" :title="$customer">{{ $story }}</x-oc::feature-card>
     @endforeach
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--fit inline-size-full oc-fly--blur-8 oc-fly--rise-110" data-oc-fly-random="900" data-oc-fly-trigger="25" data-oc-fly-repeat="">
+      <article class="oc-feature-card oc-reveal--fly"><h3 class="oc-feature-card__title">Customer 1</h3><p class="oc-feature-card__text">Onboarded in a week.</p></article>
+      <article class="oc-feature-card oc-reveal--fly"><h3 class="oc-feature-card__title">Customer 2</h3><p class="oc-feature-card__text">Two teams, one planning.</p></article>
+      <article class="oc-feature-card oc-reveal--fly"><h3 class="oc-feature-card__title">Customer 3</h3><p class="oc-feature-card__text">Quotes in minutes.</p></article>
+      <article class="oc-feature-card oc-reveal--fly"><h3 class="oc-feature-card__title">Customer 4</h3><p class="oc-feature-card__text">Stock always right.</p></article>
+    </div>
+    """
+}
 ```
 
 ## Reference

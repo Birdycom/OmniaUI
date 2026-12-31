@@ -104,6 +104,21 @@ class InvoiceUpload extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <label class="oc-dropzone">
+      <input type="file" accept=".pdf,.xml" multiple>
+      <span class="oc-dropzone-icon" aria-hidden="true"><svg data-icon="mdi:tray-arrow-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 12h2v5h16v-5h2v5c0 1.11-.89 2-2 2H4a2 2 0 0 1-2-2zM12 2L6.46 7.46l1.42 1.42L11 5.75V15h2V5.75l3.13 3.13l1.42-1.43z" /></svg></span>
+      <span><strong>Drop invoices here</strong> or click to choose</span>
+      <span class="oc-dropzone-hint">PDF or UBL XML, up to 10 MB</span>
+    </label>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/components.css`. Colors are theme tokens (`--oc-*`), so light and dark mode work without extra classes.

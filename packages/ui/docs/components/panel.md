@@ -88,6 +88,19 @@ class PanelPanelWithAGlow extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-panel oc-panel--glow inline-size-cap-34">
+      <h2 class="mh-0 font-1.35 mb-0.5 mt-0">Send us a message</h2>
+      <p class="oc-text-muted m-0">We usually answer within one working day.</p>
+    </div>
+    """
+}
+```
+
 ### Glow positions
 
 The same panel without a light, with the light at the start or the end, and with two lights.
@@ -168,6 +181,19 @@ class PanelGlowPositions extends Component
     <x-oc::panel glow="end"><strong>Contact</strong><p class="oc-text-muted mh-0 mb-0 mt-0.35">We answer within a day.</p></x-oc::panel>
     <x-oc::panel glow="both"><strong>Contact</strong><p class="oc-text-muted mh-0 mb-0 mt-0.35">We answer within a day.</p></x-oc::panel>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-panel"><strong>Contact</strong><p class="oc-text-muted mh-0 mb-0 mt-0.35">We answer within a day.</p></div>
+    <div class="oc-panel oc-panel--glow"><strong>Contact</strong><p class="oc-text-muted mh-0 mb-0 mt-0.35">We answer within a day.</p></div>
+    <div class="oc-panel oc-panel--glow oc-panel--glow-end"><strong>Contact</strong><p class="oc-text-muted mh-0 mb-0 mt-0.35">We answer within a day.</p></div>
+    <div class="oc-panel oc-panel--glow-both"><strong>Contact</strong><p class="oc-text-muted mh-0 mb-0 mt-0.35">We answer within a day.</p></div>
+    """
+}
 ```
 
 ## Reference

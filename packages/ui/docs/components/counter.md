@@ -69,6 +69,16 @@ class Counter extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <strong class="oc-counter font-2" style="--oc-counter-to: 1250"></strong>
+    """
+}
+```
+
 ### Prefix and suffix
 
 `--oc-counter-prefix` and `--oc-counter-suffix` add text around the number (as CSS strings); `--oc-counter-from` and `--oc-counter-duration` change the start and the speed.
@@ -151,6 +161,18 @@ class CounterPrefixAndSuffix extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <strong class="oc-counter font-2" style="--oc-counter-to: 98; --oc-counter-suffix: '%'"></strong>
+    <strong class="oc-counter font-2" style="--oc-counter-to: 4800; --oc-counter-prefix: '€ '"></strong>
+    <strong class="oc-counter font-2 oc-counter--duration-3" style="--oc-counter-from: 10; --oc-counter-to: 0"></strong>
+    """
+}
+```
+
 ### Start when visible
 
 `.oc-counter--on-view` starts the animation when the number scrolls into view (scroll-driven animation); browsers without it show the end value.
@@ -216,6 +238,16 @@ class CounterStartOnView extends Component
     {{-- on-view is the default: the count starts when the number scrolls into view --}}
     <x-oc::counter :to="1250" suffix="+" class="font-2" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <strong class="oc-counter oc-counter--on-view font-2" style="--oc-counter-to: 1250; --oc-counter-suffix: '+'"></strong>
+    """
+}
 ```
 
 ## Reference

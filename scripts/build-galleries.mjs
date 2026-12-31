@@ -224,7 +224,7 @@ for (const [kind, k] of Object.entries(KINDS)) {
   const single = kind === "blocks" ? "block" : "component";
   const body = `<section class="oc-hero gx-hero" id="overview" data-oc-no-compat>
         ${k.hero}
-        <ul class="gx-stats"><li><b>${counts.total}</b>${kind}</li><li><b>${counts.free}</b>free</li><li><b>${counts.pro}</b>Pro</li>${freshCount ? `<li><b>${freshCount}</b>new in v${newest}</li>` : ""}${updatedCount ? `<li><b>${updatedCount}</b>updated in v${newest}</li>` : ""}<li><b>${groups.length}</b>categories</li><li><b>4</b>flavours: HTML, React, Vue, Blade (Livewire uses Blade)</li>${guidePages ? `<li><b>${guidePages}</b>guides</li>` : ""}</ul>
+        <ul class="gx-stats"><li><b>${counts.total}</b>${kind}</li><li><b>${counts.free}</b>free</li><li><b>${counts.pro}</b>Pro</li>${freshCount ? `<li><b>${freshCount}</b>new in v${newest}</li>` : ""}${updatedCount ? `<li><b>${updatedCount}</b>updated in v${newest}</li>` : ""}<li><b>${groups.length}</b>categories</li><li><b>4</b>flavours: HTML, React, Vue, Blade (Livewire uses Blade)</li><li>Blood (experimental)</li>${guidePages ? `<li><b>${guidePages}</b>guides</li>` : ""}</ul>
         <nav class="gx-jump" aria-label="Categories">${groups.map((g) => `<a class="gx-chip ${tone(g.tone)}" href="#${slug(g.title)}">${esc(g.title)} <small>${g.items.length}</small></a>`).join("")}</nav>${freshPanel(kind, pages, newest)}
       </section>
 
@@ -234,7 +234,7 @@ for (const [kind, k] of Object.entries(KINDS)) {
         <div class="oc-section-content">
           <oc-code lang="bash">npm install ${k.packages}
 npx omniaui add ${k.example}                 # plain HTML
-npx omniaui add ${k.example} -f vue          # or -f react, -f blade
+npx omniaui add ${k.example} -f vue          # or -f react, -f blade, -f blood (experimental)
 npx omniaui list ${kind}</oc-code>
           <p><strong>In your editor:</strong> <a href="/docs/editor.html">OmniaCSS IntelliSense</a> for VS Code and Cursor completes every <code>oc-*</code> class and shows its CSS on hover, from the OmniaUI version your project has installed (Pro included when you have it).</p>
         </div>

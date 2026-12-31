@@ -101,6 +101,24 @@ class ContactList extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-empty">
+      <span class="oc-empty-icon" aria-hidden="true">+</span>
+      <h3 class="oc-empty-title">No contacts yet</h3>
+      <p class="oc-empty-text">Add your first contact to start tracking conversations and invoices.</p>
+      <div class="oc-empty-actions">
+        <button class="oc-btn" type="button">New contact</button>
+        <button class="oc-btn oc-btn--outline" type="button">Import</button>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Locked: opens later
 
 For content that opens later: when you are in a zone, after you scan a code, at a set time. `.oc-empty--locked` gives a dashed frame and puts the icon in the brand color, `.oc-empty-meta` says what is left, and the buttons offer another way in. React and Vue: `locked` (a lock icon unless you pass one) and `meta`; Blade the same.
@@ -193,6 +211,32 @@ class LockedSteps extends Component
         <x-oc::button variant="ghost" size="sm" wire:click="remind" :disabled="$reminder">{{ $reminder ? 'We will remind you' : 'Remind me' }}</x-oc::button>
     </x-oc::empty-state>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:clock-outline mdi:lock-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--fit oc-card-grid--subgrid w-full oc-card-grid--min-16 oc-card-grid--gap-1">
+      <div class="oc-empty oc-empty--locked">
+        <span class="oc-empty-icon" aria-hidden="true">${my_app.icons.webicon("mdi:lock-outline")}</span>
+        <h3 class="oc-empty-title">Walk into the zone</h3>
+        <p class="oc-empty-text">Step 3 opens when you are near the old gate.</p>
+        <span class="oc-empty-meta">120 m to go</span>
+        <div class="oc-empty-actions"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Scan the code instead</button></div>
+      </div>
+      <div class="oc-empty oc-empty--locked">
+        <span class="oc-empty-icon" aria-hidden="true">${my_app.icons.webicon("mdi:clock-outline")}</span>
+        <h3 class="oc-empty-title">Opens at 14:00</h3>
+        <p class="oc-empty-text">The final question is shown to every team at the same time.</p>
+        <span class="oc-empty-meta">in 25 minutes</span>
+        <div class="oc-empty-actions"><button class="oc-btn oc-btn--ghost oc-btn--sm" type="button">Remind me</button></div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

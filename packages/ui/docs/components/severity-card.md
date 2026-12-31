@@ -159,6 +159,41 @@ class SeverityCardSeverityCards extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="w-full">
+    <details class="oc-severity-card oc-severity-card--high" name="oc-findings-docs" open>
+      <summary class="oc-severity-card-head">
+        <span class="oc-severity-card-icon" aria-hidden="true"><svg data-icon="mdi:alert-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L1 21h22M12 6l7.53 13H4.47M11 10v4h2v-4m-2 6v2h2v-2" /></svg></span>
+        <span class="oc-severity-card-main">
+          <span class="oc-severity-card-title">shop-example.com data breach</span>
+          <span class="oc-severity-card-tags"><span class="oc-severity-card-tag">email</span><span class="oc-severity-card-tag">password</span><span class="oc-severity-card-tag">phone</span></span>
+        </span>
+        <span class="oc-severity-card-level">High</span>
+      </summary>
+      <div class="oc-severity-card-body">
+        <p>Your e-mail address and a hashed password appeared in a leak from March 2026. Change the password on this site and everywhere you reused it.</p>
+        <div class="oc-severity-card-actions">
+          <a class="oc-btn oc-btn--sm" href="#demo">Change password</a>
+          <button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Mark as resolved</button>
+        </div>
+      </div>
+    </details>
+    <details class="oc-severity-card oc-severity-card--low is-resolved" name="oc-findings-docs">
+      <summary class="oc-severity-card-head">
+        <span class="oc-severity-card-main"><span class="oc-severity-card-title">Old forum profile</span></span>
+        <span class="oc-severity-card-level">Resolved</span>
+      </summary>
+      <div class="oc-severity-card-body"><p>The profile was removed on 2 October 2026.</p></div>
+    </details>
+    </div>
+    """
+}
+```
+
 ### Levels
 
 Four levels on theme tokens: `--low` (success), `--medium` (warning), `--high` (destructive) and `--critical` (a deeper red with a filled badge).
@@ -251,6 +286,21 @@ class SeverityCardAllLevels extends Component
         <x-oc::severity-card :level="$finding['level']" :title="$finding['title']"><p>{{ $finding['advice'] }}</p></x-oc::severity-card>
     @endforeach
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="w-full">
+      <details class="oc-severity-card oc-severity-card--low"><summary class="oc-severity-card-head"><span class="oc-severity-card-main"><span class="oc-severity-card-title">Public profile photo</span></span><span class="oc-severity-card-level">Low</span></summary><div class="oc-severity-card-body"><p>Visible on two sites.</p></div></details>
+      <details class="oc-severity-card oc-severity-card--medium"><summary class="oc-severity-card-head"><span class="oc-severity-card-main"><span class="oc-severity-card-title">Phone number in a directory</span></span><span class="oc-severity-card-level">Medium</span></summary><div class="oc-severity-card-body"><p>Ask the directory to remove it.</p></div></details>
+      <details class="oc-severity-card oc-severity-card--high"><summary class="oc-severity-card-head"><span class="oc-severity-card-main"><span class="oc-severity-card-title">Password in a leak</span></span><span class="oc-severity-card-level">High</span></summary><div class="oc-severity-card-body"><p>Change it now.</p></div></details>
+      <details class="oc-severity-card oc-severity-card--critical"><summary class="oc-severity-card-head"><span class="oc-severity-card-main"><span class="oc-severity-card-title">Bank details on a dark web market</span></span><span class="oc-severity-card-level">Critical</span></summary><div class="oc-severity-card-body"><p>Call your bank.</p></div></details>
+    </div>
+    """
+}
 ```
 
 ### Compact rows and the calm level
@@ -404,6 +454,68 @@ class AttentionList extends Component
         </x-oc::severity-card>
     @endforeach
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="w-full">
+      <div class="oc-severity-card oc-severity-card--critical oc-severity-card--compact">
+        <div class="oc-severity-card-head">
+          <span class="oc-severity-card-main">
+            <span class="oc-severity-card-title">Team 3 left the game area</span>
+            <span class="oc-severity-card-text">Outside the zone for 4 minutes.</span>
+            <span class="oc-severity-card-tags"><span class="oc-severity-card-tag">Team 3</span></span>
+          </span>
+          <span class="oc-severity-card-level">Critical</span>
+        </div>
+      </div>
+      <div class="oc-severity-card oc-severity-card--high oc-severity-card--compact">
+        <div class="oc-severity-card-head">
+          <span class="oc-severity-card-main">
+            <span class="oc-severity-card-title">Location refused</span>
+            <span class="oc-severity-card-text">No GPS since the last stop.</span>
+            <span class="oc-severity-card-tags">
+              <span class="oc-severity-card-tag">Team 5</span>
+              <span class="oc-severity-card-tag">Team 6</span>
+            </span>
+          </span>
+          <span class="oc-severity-card-level">High</span>
+        </div>
+      </div>
+      <div class="oc-severity-card oc-severity-card--medium oc-severity-card--compact">
+        <div class="oc-severity-card-head">
+          <span class="oc-severity-card-main">
+            <span class="oc-severity-card-title">Stop 4 takes long</span>
+            <span class="oc-severity-card-text">Average 12 minutes, planned 8.</span>
+          </span>
+          <span class="oc-severity-card-level">Medium</span>
+        </div>
+      </div>
+      <div class="oc-severity-card oc-severity-card--low oc-severity-card--compact">
+        <div class="oc-severity-card-head">
+          <span class="oc-severity-card-main">
+            <span class="oc-severity-card-title">Hint used twice</span>
+            <span class="oc-severity-card-text">Question 7.</span>
+            <span class="oc-severity-card-tags"><span class="oc-severity-card-tag">Team 1</span></span>
+          </span>
+          <span class="oc-severity-card-level">Low</span>
+        </div>
+      </div>
+      <div class="oc-severity-card oc-severity-card--calm oc-severity-card--compact">
+        <div class="oc-severity-card-head">
+          <span class="oc-severity-card-main">
+            <span class="oc-severity-card-title">All teams on route</span>
+            <span class="oc-severity-card-text">Last check 1 minute ago.</span>
+          </span>
+          <span class="oc-severity-card-level">Calm</span>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

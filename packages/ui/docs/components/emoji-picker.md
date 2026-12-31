@@ -142,6 +142,51 @@ class MessageField extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.5 flex align-items-center">
+      <input class="oc-input oc-input--w-16" id="oc-emoji-field" placeholder="Say something nice">
+      <button type="button" class="oc-emoji-picker__trigger" popovertarget="oc-emoji-demo" aria-label="Insert emoji"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 12a8 8 0 0 0-8-8a8 8 0 0 0-8 8a8 8 0 0 0 8 8a8 8 0 0 0 8-8m2 0a10 10 0 0 1-10 10A10 10 0 0 1 2 12A10 10 0 0 1 12 2a10 10 0 0 1 10 10m-12-3.5c0 .8-.7 1.5-1.5 1.5S7 9.3 7 8.5S7.7 7 8.5 7s1.5.7 1.5 1.5m7 0c0 .8-.7 1.5-1.5 1.5S14 9.3 14 8.5S14.7 7 15.5 7s1.5.7 1.5 1.5m-5 9.73c-1.75 0-3.29-.73-4.19-1.81L9.23 14c.45.72 1.52 1.23 2.77 1.23s2.32-.51 2.77-1.23l1.42 1.42c-.9 1.08-2.44 1.81-4.19 1.81" /></svg></button>
+    </div>
+    <div class="oc-emoji-picker" id="oc-emoji-demo" popover="" data-oc-emoji-target="#oc-emoji-field" aria-label="Emoji">
+      <p class="oc-emoji-picker__label">Smileys</p>
+      <div class="oc-emoji-picker__grid">
+        <button type="button" class="oc-emoji-picker__item">😀</button><button type="button" class="oc-emoji-picker__item">😃</button>
+        <button type="button" class="oc-emoji-picker__item">😄</button><button type="button" class="oc-emoji-picker__item">😁</button>
+        <button type="button" class="oc-emoji-picker__item">😂</button><button type="button" class="oc-emoji-picker__item">🙂</button>
+        <button type="button" class="oc-emoji-picker__item">😉</button><button type="button" class="oc-emoji-picker__item">😍</button>
+        <button type="button" class="oc-emoji-picker__item">🤔</button><button type="button" class="oc-emoji-picker__item">😎</button>
+        <button type="button" class="oc-emoji-picker__item">😢</button><button type="button" class="oc-emoji-picker__item">😴</button>
+        <button type="button" class="oc-emoji-picker__item">😯</button><button type="button" class="oc-emoji-picker__item">🥳</button>
+        <button type="button" class="oc-emoji-picker__item">😤</button><button type="button" class="oc-emoji-picker__item">🤗</button>
+      </div>
+      <p class="oc-emoji-picker__label">Gestures</p>
+      <div class="oc-emoji-picker__grid">
+        <button type="button" class="oc-emoji-picker__item">👍</button><button type="button" class="oc-emoji-picker__item">👎</button>
+        <button type="button" class="oc-emoji-picker__item">👏</button><button type="button" class="oc-emoji-picker__item">🙌</button>
+        <button type="button" class="oc-emoji-picker__item">👋</button><button type="button" class="oc-emoji-picker__item">🙏</button>
+        <button type="button" class="oc-emoji-picker__item">✌️</button><button type="button" class="oc-emoji-picker__item">💪</button>
+      </div>
+    </div>
+    <script>
+    document.addEventListener("click", (e) => {
+      const item = e.target.closest(".oc-emoji-picker__item");
+      const picker = item?.closest(".oc-emoji-picker");
+      const field = picker?.dataset.ocEmojiTarget && document.querySelector(picker.dataset.ocEmojiTarget);
+      if (!field) return;
+      field.setRangeText(item.textContent, field.selectionStart ?? field.value.length, field.selectionEnd ?? field.value.length, "end");
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+      picker.hidePopover?.();
+      field.focus();
+    });
+    </script>
+    """
+}
+```
+
 ### Inline panel
 
 `.oc-emoji-picker--inline` without the `popover` attribute: the same grid, always visible (a reaction bar, a settings field).
@@ -221,6 +266,23 @@ class EmojiPickerInlinePanel extends Component
     {{-- a list without a string key: one grid without a group label --}}
     <x-oc::emoji-picker inline label="React with an emoji" :groups="[['👍', '❤️', '😂', '😯', '😢', '🎉', '🔥', '👀']]" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-emoji-picker oc-emoji-picker--inline" role="group" aria-label="React with an emoji">
+      <div class="oc-emoji-picker__grid">
+        <button type="button" class="oc-emoji-picker__item">👍</button><button type="button" class="oc-emoji-picker__item">❤️</button>
+        <button type="button" class="oc-emoji-picker__item">😂</button><button type="button" class="oc-emoji-picker__item">😯</button>
+        <button type="button" class="oc-emoji-picker__item">😢</button><button type="button" class="oc-emoji-picker__item">🎉</button>
+        <button type="button" class="oc-emoji-picker__item">🔥</button><button type="button" class="oc-emoji-picker__item">👀</button>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

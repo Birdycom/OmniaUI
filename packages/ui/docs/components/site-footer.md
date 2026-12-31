@@ -81,6 +81,18 @@ class SiteFooterBar extends Component
 </x-oc::footerbar>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <footer class="oc-footerbar">
+      OmniaCSS v1 — modern CSS, utilities, components and blocks · <a href="#">Docs</a> · <a href="#">GitHub</a>
+    </footer>
+    """
+}
+```
+
 ### Split with links
 
 `--split`: the copyright left, a `.oc-footerbar-links` list right; `--tall` lets it grow and wrap on a phone.
@@ -165,6 +177,16 @@ class SiteFooterBarSplit extends Component
 <x-oc::footerbar split tall :links="$links">&copy; {{ now()->year }} Company 1</x-oc::footerbar>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <footer class="oc-footerbar oc-footerbar--split oc-footerbar--tall"><span>© 2026 Company 1</span><ul class="oc-footerbar-links"><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li><li><a href="#">Contact</a></li></ul></footer>
+    """
+}
+```
+
 ### Dark
 
 `--dark`: light text on a dark bar, under a dark page or a dark header.
@@ -247,6 +269,16 @@ class SiteFooterBarDark extends Component
 
 {{-- resources/views/livewire/site-footer-bar-dark.blade.php --}}
 <x-oc::footerbar dark split tall :links="$links">&copy; {{ now()->year }} Company 1 · Made with OmniaCSS</x-oc::footerbar>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <footer class="oc-footerbar oc-footerbar--dark oc-footerbar--split oc-footerbar--tall"><span>© 2026 Company 1 · Made with OmniaCSS</span><ul class="oc-footerbar-links"><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li><li><a href="#">Contact</a></li></ul></footer>
+    """
+}
 ```
 
 For a full footer with link columns, a newsletter field or social icons see the [Site footer block](https://omniaui.eu/ui/blocks/site-footer).

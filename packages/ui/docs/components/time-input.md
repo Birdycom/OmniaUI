@@ -96,6 +96,25 @@ class TimeInputTimeFieldWithSuggestions extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field">
+      <label class="oc-field-label" for="oc-time-demo">Start time</label>
+      <input class="oc-input oc-time-input" id="oc-time-demo" name="start" type="text" inputmode="numeric" placeholder="hh:mm" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" list="oc-time-demo-slots" value="08:30">
+      <datalist id="oc-time-demo-slots">
+        <option value="08:00"></option>
+        <option value="08:30"></option>
+        <option value="09:00"></option>
+        <option value="09:30"></option>
+      </datalist>
+    </div>
+    """
+}
+```
+
 ### Slot list
 
 Radio chips in a grid. The checked slot is primary; a `disabled` slot is struck through (already booked). Arrow keys move between slots.
@@ -207,6 +226,25 @@ class TimeInputTimeSlots extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-time-slots max-inline-size-sm" role="radiogroup" aria-label="Pick a time slot">
+      <label class="oc-time-slot"><input type="radio" name="slot" value="09:00"> 09:00</label>
+      <label class="oc-time-slot"><input type="radio" name="slot" value="09:30" checked> 09:30</label>
+      <label class="oc-time-slot"><input type="radio" name="slot" value="10:00" disabled> 10:00</label>
+      <label class="oc-time-slot"><input type="radio" name="slot" value="10:30"> 10:30</label>
+      <label class="oc-time-slot"><input type="radio" name="slot" value="11:00"> 11:00</label>
+      <label class="oc-time-slot"><input type="radio" name="slot" value="11:30"> 11:30</label>
+      <label class="oc-time-slot"><input type="radio" name="slot" value="13:00" disabled> 13:00</label>
+      <label class="oc-time-slot"><input type="radio" name="slot" value="13:30"> 13:30</label>
+    </div>
+    """
+}
+```
+
 ### Time picker: slots in a popover
 
 With `slotsPopover` the slots open in a native popover under a clock button (`.oc-time-picker`, `popovertarget`, the same way as the breadcrumb menu) instead of the browser's datalist: the same list in every browser. Picking a slot (a click, Enter or Space) fills the field and closes the popover; the arrow keys move between the slots and keep it open; typing (`0930` → `09:30`) keeps working. `selectOnFocus` (on by default with `slotsPopover`, `:select-on-focus="false"` turns it off; plain HTML: `data-oc-select-on-focus`): a click or Tab into the field selects the whole time, so you type a new one straight over it. Plain HTML and Blade: `oc-form-extras.js` puts the picked slot into the field with `input` and `change` events, so `wire:model` sees it.
@@ -304,6 +342,33 @@ class TimeInputSlotsPopover extends Component
         <x-oc::time-input id="oc-time-pick" wire:model.blur="meeting" slots-popover :slots="['09:00', '09:30', '10:00', '10:30', '11:00', '11:30']" />
     </x-oc::form-field>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field">
+      <label class="oc-field-label" for="oc-time-pick">Meeting</label>
+      <div class="oc-time-picker">
+        <input class="oc-input oc-time-input" id="oc-time-pick" name="meeting" type="text" inputmode="numeric" placeholder="hh:mm" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" value="09:00" data-oc-select-on-focus>
+        <button type="button" class="oc-btn oc-btn--outline oc-btn--icon" popovertarget="oc-time-pick-slots" aria-label="Choose a time"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 20a8 8 0 0 0 8-8a8 8 0 0 0-8-8a8 8 0 0 0-8 8a8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10a10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67l-.75 1.23L11 13V7z"/></svg></button>
+        <div class="oc-popover" id="oc-time-pick-slots" popover="auto" role="dialog" aria-label="Choose a time">
+          <div class="oc-time-slots" role="radiogroup" aria-label="Choose a time">
+            <label class="oc-time-slot"><input type="radio" name="oc-time-pick-slot" value="09:00" checked>09:00</label>
+            <label class="oc-time-slot"><input type="radio" name="oc-time-pick-slot" value="09:30">09:30</label>
+            <label class="oc-time-slot"><input type="radio" name="oc-time-pick-slot" value="10:00">10:00</label>
+            <label class="oc-time-slot"><input type="radio" name="oc-time-pick-slot" value="10:30">10:30</label>
+            <label class="oc-time-slot"><input type="radio" name="oc-time-pick-slot" value="11:00">11:00</label>
+            <label class="oc-time-slot"><input type="radio" name="oc-time-pick-slot" value="11:30">11:30</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/js/oc-form-extras.js"></script>
+    """
+}
 ```
 
 ## Reference

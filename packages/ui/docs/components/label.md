@@ -115,6 +115,26 @@ class ContactDetails extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-form-group">
+      <label class="oc-label oc-label--required" for="oc-label-email">E-mail</label>
+      <input class="oc-input" id="oc-label-email" type="email" placeholder="name@example.com" required>
+    </div>
+
+    <label class="oc-label oc-label--inline"><input class="oc-checkbox" type="checkbox"> Accept terms and conditions</label>
+
+    <div class="oc-form-group">
+      <label class="oc-label oc-label--muted" for="oc-label-phone">Phone (optional)</label>
+      <input class="oc-input" id="oc-label-phone" type="tel" placeholder="+32 3 000 00 00">
+    </div>
+    """
+}
+```
+
 ### Form group (legacy)
 
 `.oc-form-group` is the older block for a label, a control and a helper line with space below it. It now has a wrapper: `<FormGroup>` in React, `<OcFormGroup>` in Vue and `<x-oc::form-group>` in Blade. It stays for existing forms; **prefer `oc-field`** ([FormField](./forms.md)) for new forms, which also links the helper and error text to the control.
@@ -205,6 +225,20 @@ class CompanyName extends Component
     <x-oc::wire.input id="company" model="company" />
     <p class="oc-helper">As it appears on the invoice.</p>
 </x-oc::form-group>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-form-group inline-size-cap-22">
+      <label class="oc-label" for="oc-form-group-company">Company</label>
+      <input class="oc-input" id="oc-form-group-company" type="text" value="Company 1">
+      <p class="oc-helper">As it appears on the invoice.</p>
+    </div>
+    """
+}
 ```
 
 ## Reference

@@ -133,6 +133,30 @@ class GraphDrawnByHand extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-graph oc-graph--center oc-graph--cap-30">
+      <svg class="oc-graph__svg" viewBox="-170 -170 340 340" role="img" aria-label="Customer 1 and 5 sources">
+        <line class="oc-graph__edge" x1="0" y1="0" x2="0" y2="-120" />
+        <line class="oc-graph__edge" x1="0" y1="0" x2="114.1" y2="-37.1" />
+        <line class="oc-graph__edge" x1="0" y1="0" x2="70.5" y2="97.1" />
+        <line class="oc-graph__edge" x1="0" y1="0" x2="-70.5" y2="97.1" />
+        <line class="oc-graph__edge" x1="0" y1="0" x2="-114.1" y2="-37.1" />
+        <g class="oc-graph__node oc-graph__node--center"><circle class="oc-graph__pulse" r="21" /><circle class="oc-graph__halo" r="30" /><circle class="oc-graph__dot" r="21" /><text class="oc-graph__mark">◉</text><text class="oc-graph__label" y="35">Customer 1</text></g>
+        <g class="oc-graph__node" data-level="critical" transform="translate(0 -120)"><circle class="oc-graph__halo" r="21" /><circle class="oc-graph__dot" r="14" /><text class="oc-graph__mark">!</text><text class="oc-graph__label" y="27">Forum 1</text></g>
+        <g class="oc-graph__node" data-level="high" transform="translate(114.1 -37.1)"><circle class="oc-graph__halo" r="21" /><circle class="oc-graph__dot" r="14" /><text class="oc-graph__mark">▲</text><text class="oc-graph__label" y="27">Shop 2</text></g>
+        <g class="oc-graph__node" data-level="medium" transform="translate(70.5 97.1)"><circle class="oc-graph__halo" r="21" /><circle class="oc-graph__dot" r="14" /><text class="oc-graph__mark">●</text><text class="oc-graph__label" y="27">People finder 1</text></g>
+        <g class="oc-graph__node" data-level="low" transform="translate(-70.5 97.1)"><circle class="oc-graph__halo" r="21" /><circle class="oc-graph__dot" r="14" /><text class="oc-graph__mark">○</text><text class="oc-graph__label" y="27">Register 1</text></g>
+        <g class="oc-graph__node" data-level="low" transform="translate(-114.1 -37.1)"><circle class="oc-graph__halo" r="21" /><circle class="oc-graph__dot" r="14" /><text class="oc-graph__mark">○</text><text class="oc-graph__label" y="27">Image search 1</text></g>
+      </svg>
+    </div>
+    """
+}
+```
+
 ### One node lit
 
 #### Graph - one node lit
@@ -256,6 +280,30 @@ class GraphOneNodeLit extends Component
     <g class="oc-graph__node" data-level="low" transform="translate(-114.1 -37.1)"><circle class="oc-graph__halo" r="21"/><circle class="oc-graph__dot" r="14"/><text class="oc-graph__mark">○</text><text class="oc-graph__label" y="27">Image search 1</text></g>
   </svg>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-graph is-focused oc-graph--center oc-graph--cap-30">
+      <svg class="oc-graph__svg" viewBox="-170 -170 340 340" role="img" aria-label="Customer 1 and 5 sources">
+        <line class="oc-graph__edge" x1="0" y1="0" x2="0" y2="-120" />
+        <line class="oc-graph__edge is-active" x1="0" y1="0" x2="114.1" y2="-37.1" />
+        <line class="oc-graph__edge" x1="0" y1="0" x2="70.5" y2="97.1" />
+        <line class="oc-graph__edge" x1="0" y1="0" x2="-70.5" y2="97.1" />
+        <line class="oc-graph__edge" x1="0" y1="0" x2="-114.1" y2="-37.1" />
+        <g class="oc-graph__node oc-graph__node--center"><circle class="oc-graph__pulse" r="21" /><circle class="oc-graph__halo" r="30" /><circle class="oc-graph__dot" r="21" /><text class="oc-graph__mark">◉</text><text class="oc-graph__label" y="35">Customer 1</text></g>
+        <g class="oc-graph__node" data-level="critical" transform="translate(0 -120)"><circle class="oc-graph__halo" r="21" /><circle class="oc-graph__dot" r="14" /><text class="oc-graph__mark">!</text><text class="oc-graph__label" y="27">Forum 1</text></g>
+        <g class="oc-graph__node is-active" data-level="high" transform="translate(114.1 -37.1)"><circle class="oc-graph__halo" r="21" /><circle class="oc-graph__dot" r="14" /><text class="oc-graph__mark">▲</text><text class="oc-graph__label" y="27">Shop 2</text></g>
+        <g class="oc-graph__node" data-level="medium" transform="translate(70.5 97.1)"><circle class="oc-graph__halo" r="21" /><circle class="oc-graph__dot" r="14" /><text class="oc-graph__mark">●</text><text class="oc-graph__label" y="27">People finder 1</text></g>
+        <g class="oc-graph__node" data-level="low" transform="translate(-70.5 97.1)"><circle class="oc-graph__halo" r="21" /><circle class="oc-graph__dot" r="14" /><text class="oc-graph__mark">○</text><text class="oc-graph__label" y="27">Register 1</text></g>
+        <g class="oc-graph__node" data-level="low" transform="translate(-114.1 -37.1)"><circle class="oc-graph__halo" r="21" /><circle class="oc-graph__dot" r="14" /><text class="oc-graph__mark">○</text><text class="oc-graph__label" y="27">Image search 1</text></g>
+      </svg>
+    </div>
+    """
+}
 ```
 
 ## Reference

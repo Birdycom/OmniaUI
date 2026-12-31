@@ -111,6 +111,26 @@ class ContactSent extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:check --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-panel inline-size-cap-34">
+      <div class="oc-result" role="status" tabindex="-1">
+        <span class="oc-icon-tile oc-icon-tile--sm oc-accent--green" aria-hidden="true">${my_app.icons.webicon("mdi:check")}</span>
+        <h2 class="oc-result__title">Thank you, your message was sent</h2>
+        <p class="oc-result__text">You will get a confirmation by e-mail.<br>Urgent? Call us on <a href="tel:+3230000000">+32 3 000 00 00</a>.</p>
+        <div class="oc-result__actions">
+          <a class="oc-btn oc-btn--outline" href="#contact-form">Send another message</a>
+        </div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Centered
 
 The same in the middle, for a page on its own.
@@ -213,6 +233,27 @@ class RequestPending extends Component
         </x-oc::result>
     </x-oc::panel>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:clock-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-panel inline-size-cap-34">
+      <div class="oc-result oc-result--center" role="status" tabindex="-1">
+        <span class="oc-icon-tile oc-icon-tile--sm oc-accent--orange" aria-hidden="true">${my_app.icons.webicon("mdi:clock-outline")}</span>
+        <h2 class="oc-result__title">Your request is waiting for approval</h2>
+        <p class="oc-result__text">Customer 1 gets an e-mail as soon as it is approved.</p>
+        <div class="oc-result__actions">
+          <a class="oc-btn" href="#orders">Back to the orders</a>
+          <a class="oc-btn oc-btn--ghost" href="#request">View the request</a>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

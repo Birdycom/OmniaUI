@@ -146,6 +146,33 @@ class SampleBlockRow extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-preview oc-preview-row gap-3.5">
+      <div class="oc-preview__item">
+        <span class="oc-preview__label">round-none</span>
+        <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">none</div>
+      </div>
+      <div class="oc-preview__item">
+        <span class="oc-preview__label">round-2</span>
+        <div class="round-2 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">4px</div>
+      </div>
+      <div class="oc-preview__item">
+        <span class="oc-preview__label">round-6</span>
+        <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">12px</div>
+      </div>
+      <div class="oc-preview__item">
+        <span class="oc-preview__label">round-full</span>
+        <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Column
 
 `.oc-preview-col` stacks the items; `.oc-preview__item_content-left` aligns them to the start, which suits text samples.
@@ -268,6 +295,29 @@ class SampleBlockColumn extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-preview oc-preview-col gap-2">
+      <div class="oc-preview__item_content-left">
+        <span class="oc-preview__label">font-1</span>
+        <span class="font-1 text-dodgerblue-80 dark:text-dodgerblue-30">The quick brown fox</span>
+      </div>
+      <div class="oc-preview__item_content-left">
+        <span class="oc-preview__label">font-2</span>
+        <span class="font-2 text-dodgerblue-80 dark:text-dodgerblue-30">The quick brown fox</span>
+      </div>
+      <div class="oc-preview__item_content-left">
+        <span class="oc-preview__label">font-3</span>
+        <span class="font-3 text-dodgerblue-80 dark:text-dodgerblue-30">The quick brown fox</span>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Utilities only
 
 The same row built with OmniaCSS utilities alone, without the preview classes.
@@ -388,6 +438,29 @@ class SampleBlockUtilitiesOnly extends Component
     <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
   </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex gap-3.5 wrap align-flex-start text-center">
+      <div class="flex flex-column align-items-center">
+        <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-none</span>
+        <div class="round-none border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">none</div>
+      </div>
+      <div class="flex flex-column align-items-center">
+        <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-6</span>
+        <div class="round-6 border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">12px</div>
+      </div>
+      <div class="flex flex-column align-items-center">
+        <span class="block font-clamp-0.7 font-monospace text-stormblue-80 dark:text-mistblue mb-0.5">round-full</span>
+        <div class="round-full border border-solid border-darkorange-50 bg-darkorange-mix-30 dark:text-darkorange-30 flex align-items-center justify-center size-6">pill</div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

@@ -101,6 +101,33 @@ class PasswordField extends Component
 </form>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field">
+      <label class="oc-field-label" for="oc-password-demo">Password</label>
+      <div class="oc-input-reveal">
+        <input class="oc-input" id="oc-password-demo" type="password" autocomplete="current-password" value="secret-value">
+        <button class="oc-input-reveal-button" type="button" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+      </div>
+    </div>
+    <script>
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.oc-input-reveal-button');
+        if (!btn) return;
+        const input = btn.parentElement.querySelector('input');
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', String(show));
+        btn.textContent = show ? 'Hide' : 'Show';
+      });
+    </script>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/components.css`. Colors are theme tokens (`--oc-*`), so light and dark mode work without extra classes.

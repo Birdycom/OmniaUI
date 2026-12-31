@@ -291,6 +291,61 @@ Wall B:    298 cm (door at the left)</code></pre>
 </x-oc::prose>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-prose">
+      <h2>Planning a kitchen renovation</h2>
+      <p class="oc-prose-lead">A new kitchen takes eight to twelve weeks from the first visit to the last cabinet handle. This guide explains every step, so you know what to expect and when we need you.</p>
+      <h2>Before the first visit</h2>
+      <p>Collect a few photos of kitchens you like and measure the room roughly. Exact measurements are not needed yet: our site manager does that during the visit. Read the <a href="#checklist">preparation checklist</a> if you want to be fully ready.</p>
+      <ul>
+        <li>The <strong>budget range</strong> you have in mind, including appliances</li>
+        <li>Which walls, doors and windows can move, and which cannot
+          <ul><li>Load-bearing walls need a structural engineer</li><li>Moving a window needs a permit in most towns</li></ul>
+        </li>
+        <li>Appliances you want to keep</li>
+      </ul>
+      <figure>
+        <div class="oc-media-art oc-media-art--6" role="img" aria-label="Kitchen with oak fronts and a light stone worktop"></div>
+        <figcaption>Project 1: oak fronts with a Calacatta matt worktop, finished in October 2026.</figcaption>
+      </figure>
+      <h3>From design to installation</h3>
+      <ol>
+        <li>Site visit and measurements (week 1)</li>
+        <li>Design and quote, with two revision rounds (weeks 2–3)</li>
+        <li>Order and production of the cabinets (weeks 4–9)</li>
+        <li>Installation, worktop and finishing (weeks 10–11)</li>
+      </ol>
+      <blockquote>
+        <p>The planning was clear from day one. We always knew who was coming and when, and the kitchen was ready a week early.</p>
+        <footer>— Customer 8, client in Ghent</footer>
+      </blockquote>
+      <h2>Worktop materials compared</h2>
+      <table>
+        <caption>Prices per running metre, 60 cm deep, installed.</caption>
+        <thead><tr><th>Material</th><th>Thickness</th><th>Heat resistant</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Compact laminate</td><td>12 mm</td><td>Up to 180 °C</td><td>€ 290</td></tr>
+          <tr><td>Quartz composite</td><td>20 mm</td><td>Up to 150 °C</td><td>€ 540</td></tr>
+          <tr><td>Natural stone</td><td>20 mm</td><td>Yes</td><td>€ 720</td></tr>
+        </tbody>
+      </table>
+      <h3>Sharing your floor plan</h3>
+      <p>Upload a PDF or a photo in the client portal, or send it by e-mail. Press <kbd>Ctrl</kbd> + <kbd>V</kbd> in the chat to paste a screenshot. Files are stored as <code>project-id/plans/</code> and only your project team can see them.</p>
+      <pre><code>Project:   2026-114 Project 1
+    Room:      Kitchen, ground floor
+    Wall A:    412 cm (window at 160 cm)
+    Wall B:    298 cm (door at the left)</code></pre>
+      <hr>
+      <p><small>Lead times are an estimate. <mark>Natural stone</mark> can take two weeks longer in summer.</small></p>
+    </article>
+    """
+}
+```
+
 ### Sizes
 
 `--sm` for side panels and help drawers, `--lg` for blog posts. Margins are in `em`, so the rhythm scales with the text.
@@ -409,6 +464,27 @@ class ProseSizes extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-2 grid inline-size-full grid-cols-fit-64">
+      <div class="oc-prose oc-prose--sm">
+        <h3>Small</h3>
+        <p>Our site manager measures every wall and checks the water and power points. Bring your <a href="#plans">floor plan</a> if you have one.</p>
+        <ul><li>Takes about an hour</li><li>Free within 40 km</li></ul>
+      </div>
+      <div class="oc-prose oc-prose--lg">
+        <h3>Large</h3>
+        <p>Our site manager measures every wall and checks the water and power points. Bring your <a href="#plans">floor plan</a> if you have one.</p>
+        <ul><li>Takes about an hour</li><li>Free within 40 km</li></ul>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Compact
 
 `--compact` for help and about text in a widget, a popover or a narrow settings panel: 13 px text, a tighter rhythm, smaller headings and the full width of the panel.
@@ -510,6 +586,24 @@ class ProseCompact extends Component
     <ul><li>Refreshes every minute</li><li>Works offline</li></ul>
   </x-oc::prose>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card p-1 inline-size-cap-22">
+      <div class="oc-prose oc-prose--compact">
+        <h2>About the app</h2>
+        <p>Shows how much of your plan you used today and this week, and when it resets.</p>
+        <h3>Where the numbers come from</h3>
+        <p>From the local session logs. Nothing leaves your computer. <a href="#compact">Privacy</a></p>
+        <ul><li>Refreshes every minute</li><li>Works offline</li></ul>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Legal page
@@ -703,6 +797,42 @@ class ProseLegalPage extends Component
     <x-oc::button variant="outline" size="sm" href="#cookies">Cookies</x-oc::button>
   </nav>
 </article>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="inline-size-full">
+      <h2 class="oc-display oc-display--md">Privacy statement</h2>
+      <p class="oc-meta">Version 2 · 30 October 2026</p>
+      <div class="oc-prose oc-prose--legal">
+        <p>Company 1 handles your personal data with care. This statement explains <strong>which data</strong> we keep and why.</p>
+        <h2>What we collect</h2>
+        <ul>
+          <li>Your name and e-mail address when you send the contact form.</li>
+          <li>The pages you visit, without cookies that track you.</li>
+        </ul>
+        <h3>How long we keep it</h3>
+        <p>As long as needed to answer you, and never longer than two years. Questions? Mail <a href="mailto:info@company1.example">info@company1.example</a>.</p>
+        <div class="oc-table-wrap">
+          <table class="oc-table">
+            <thead><tr><th>Data</th><th>Purpose</th><th>Kept</th></tr></thead>
+            <tbody>
+              <tr><td>Name, e-mail</td><td>Answer your message</td><td>2 years</td></tr>
+              <tr><td>Server log</td><td>Security</td><td>30 days</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <nav class="oc-actions" aria-label="Other legal pages">
+        <a class="oc-btn oc-btn--outline oc-btn--sm" href="#terms">Terms</a>
+        <a class="oc-btn oc-btn--outline oc-btn--sm" href="#cookies">Cookies</a>
+      </nav>
+    </article>
+    """
+}
 ```
 
 ## Reference

@@ -107,6 +107,38 @@ class Services extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:application-outline mdi:headset mdi:laptop mdi:web --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid inline-size-full oc-card-grid--min-15.5">
+      <article class="oc-feature-card">
+        <span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">${my_app.icons.webicon("mdi:application-outline")}</span>
+        <h3 class="oc-feature-card__title">Business apps</h3>
+        <p class="oc-feature-card__text">Software built around how your company works.</p>
+      </article>
+      <article class="oc-feature-card">
+        <span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">${my_app.icons.webicon("mdi:web")}</span>
+        <h3 class="oc-feature-card__title">Websites</h3>
+        <p class="oc-feature-card__text">Fast sites you can edit yourself.</p>
+      </article>
+      <article class="oc-feature-card">
+        <span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">${my_app.icons.webicon("mdi:laptop")}</span>
+        <h3 class="oc-feature-card__title">Hardware</h3>
+        <p class="oc-feature-card__text">Computers, screens and networks, installed on site.</p>
+      </article>
+      <article class="oc-feature-card">
+        <span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">${my_app.icons.webicon("mdi:headset")}</span>
+        <h3 class="oc-feature-card__title">Support</h3>
+        <p class="oc-feature-card__text">One point of contact for every question.</p>
+      </article>
+    </div>
+    """
+}
+```
+
 ### Link cards
 
 #### Feature card - link cards
@@ -190,6 +222,30 @@ class AgentLinks extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:file-search-outline mdi:robot-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid inline-size-full oc-card-grid--min-16">
+      <a class="oc-link-card oc-accent--violet" href="#agent-1">
+        <span class="oc-icon-tile oc-icon-tile--sm oc-accent--violet" aria-hidden="true">${my_app.icons.webicon("mdi:robot-outline")}</span>
+        <span class="oc-link-card__title">Agent 1</span>
+        <span class="oc-link-card__text">Answers questions about your own documents.</span>
+        <span class="oc-link-card__more">Read more</span>
+      </a>
+      <a class="oc-link-card oc-accent--violet" href="#agent-2">
+        <span class="oc-icon-tile oc-icon-tile--sm oc-accent--violet" aria-hidden="true">${my_app.icons.webicon("mdi:file-search-outline")}</span>
+        <span class="oc-link-card__title">Agent 2</span>
+        <span class="oc-link-card__text">Reads incoming invoices and fills in the booking.</span>
+        <span class="oc-link-card__more">Read more</span>
+      </a>
+    </div>
+    """
+}
+```
+
 ### Brand chips
 
 #### Feature card - brand chips
@@ -269,6 +325,21 @@ class BrandChips extends Component
     <x-oc::tag-list neutral size="lg" aria-label="Brands we work with" :items="$brands" />
     <p class="oc-note oc-note--flush">Other brands on request.</p>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid">
+      <ul class="oc-tag-list oc-tag-list--neutral oc-tag-list--lg" aria-label="Brands we work with">
+        <li>Brand 1</li><li>Brand 2</li><li>Brand 3</li><li>Brand 4</li><li>Brand 5</li>
+      </ul>
+      <p class="oc-note oc-note--flush">Other brands on request.</p>
+    </div>
+    """
+}
 ```
 
 ## Reference

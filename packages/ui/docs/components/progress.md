@@ -63,6 +63,18 @@ class UploadProgress extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-progress oc-progress--cap-28" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Upload">
+      <div class="oc-progress-bar w-perc-3/5"></div>
+    </div>
+    """
+}
+```
+
 ### Variants
 
 `--success`, `--warning` and `--danger` on the bar, for quotas and health.
@@ -131,6 +143,18 @@ class AccountUsage extends Component
     <x-oc::progress :value="$storage" levels label="Storage" />
     <x-oc::progress :value="$quota" levels label="Quota" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Backup"><div class="oc-progress-bar oc-progress-bar--success w-full"></div></div>
+    <div class="oc-progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Storage"><div class="oc-progress-bar oc-progress-bar--warning w-perc-4/5"></div></div>
+    <div class="oc-progress" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="Quota"><div class="oc-progress-bar oc-progress-bar--danger" style="--oc-progress-value: 95%"></div></div>
+    """
+}
 ```
 
 ### Meter: glow, marker and levels
@@ -213,6 +237,27 @@ class UsageMeters extends Component
     <x-oc::progress :value="$budget" size="sm" glow levels label="Monthly budget, {{ $budget }} %" />
     <x-oc::progress :value="48" size="xs" label="GPU memory" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-progress oc-progress--sm oc-progress--glow" role="progressbar" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100" aria-label="Session usage, 34 %, schedule 20 %">
+      <span class="oc-progress-bar" style="--oc-progress-value: 34%"></span><span class="oc-progress-marker" style="--oc-progress-at: 20%"></span>
+    </div>
+    <div class="oc-progress oc-progress--sm oc-progress--glow" role="progressbar" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100" aria-label="Week usage, 76 %, schedule 60 %">
+      <span class="oc-progress-bar oc-progress-bar--warning" style="--oc-progress-value: 76%"></span><span class="oc-progress-marker" style="--oc-progress-at: 60%"></span>
+    </div>
+    <div class="oc-progress oc-progress--sm oc-progress--glow" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" aria-label="Monthly budget, 93 %">
+      <span class="oc-progress-bar oc-progress-bar--danger" style="--oc-progress-value: 93%"></span>
+    </div>
+    <div class="oc-progress oc-progress--xs" role="progressbar" aria-valuenow="48" aria-valuemin="0" aria-valuemax="100" aria-label="GPU memory">
+      <span class="oc-progress-bar" style="--oc-progress-value: 48%"></span>
+    </div>
+    """
+}
 ```
 
 ### Striped track and split bar
@@ -429,6 +474,43 @@ class RoundScore extends Component
         ]" />
     </x-oc::card>
 </x-oc::card.grid>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full grid-rows-1fr grid-cols-fit-64 align-items-stretch">
+      <div class="oc-card oc-card--p-1 gap-0.5 grid block-size-full align-start">
+        <span class="oc-field-label">Stops 3 / 8, striped track</span>
+        <div class="oc-progress oc-progress--striped" role="progressbar" aria-valuenow="3" aria-valuemin="0" aria-valuemax="8" aria-label="Stops 3 of 8">
+          <span class="oc-progress-bar" style="--oc-progress-value: 37.5%"></span>
+        </div>
+      </div>
+      <div class="oc-card oc-card--p-1 gap-0.5 grid block-size-full align-start">
+        <span class="oc-field-label">Answers: split bar with legend</span>
+        <div class="oc-progress oc-progress--split" role="img" aria-label="Right 12, Wrong 4, Open 4">
+          <span class="oc-progress-segment oc-progress-segment--success oc-tooltip w-perc-3/5" data-tooltip="Right: 12"></span>
+          <span class="oc-progress-segment oc-progress-segment--danger oc-tooltip w-perc-1/5" data-tooltip="Wrong: 4"></span>
+          <span class="oc-progress-segment oc-progress-segment--muted oc-tooltip w-perc-1/5" data-tooltip="Open: 4"></span>
+        </div>
+        <ul class="oc-progress-legend">
+          <li class="oc-progress-segment--success">Right 12</li>
+          <li class="oc-progress-segment--danger">Wrong 4</li>
+          <li class="oc-progress-segment--muted">Open 4</li>
+        </ul>
+      </div>
+      <div class="oc-card oc-card--p-1 gap-0.5 grid block-size-full align-start">
+        <span class="oc-field-label">Tasks of 20: rest on a striped track</span>
+        <div class="oc-progress oc-progress--split oc-progress--striped oc-progress--sm" role="img" aria-label="Done 9, Late 3">
+          <span class="oc-progress-segment oc-tooltip" style="--oc-progress-value: 45%" data-tooltip="Done: 9"></span>
+          <span class="oc-progress-segment oc-progress-segment--warning oc-tooltip" style="--oc-progress-value: 15%" data-tooltip="Late: 3"></span>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

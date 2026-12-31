@@ -69,6 +69,20 @@ class Revenue extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-segmented" role="radiogroup" aria-label="Period">
+      <label class="oc-segmented-item"><input type="radio" name="oc-period" value="month" checked> Month</label>
+      <label class="oc-segmented-item"><input type="radio" name="oc-period" value="quarter"> Quarter</label>
+      <label class="oc-segmented-item"><input type="radio" name="oc-period" value="year"> Year</label>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/components.css`. Colors are theme tokens (`--oc-*`), so light and dark mode work without extra classes. Slots: one .oc-segmented-item per option (radio input + label text).

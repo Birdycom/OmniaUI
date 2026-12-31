@@ -170,6 +170,53 @@ class SiteFooter extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <footer class="oc-site-footer">
+      <div class="oc-container">
+        <div class="oc-site-footer__grid">
+          <div class="oc-site-footer__about">
+            <a class="oc-site-header__brand" href="/"><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9670;</span>Company 1</a>
+            <p>Web apps, sites and tools for small companies, built and maintained in-house.</p>
+          </div>
+          <div>
+            <h2 class="oc-site-footer__title">Software</h2>
+            <ul class="oc-site-footer__list">
+              <li><a href="#">ERP</a></li>
+              <li><a href="#">CSS framework</a></li>
+              <li><a href="#">Desktop tools</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="oc-site-footer__title">Company</h2>
+            <ul class="oc-site-footer__list">
+              <li><a href="#">Work</a></li>
+              <li><a href="#">Services</a></li>
+              <li><a href="#">About</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="oc-site-footer__title">Contact</h2>
+            <address class="oc-site-footer__list">
+              <a href="mailto:info@company1.example">info@company1.example</a>
+              <span>Street 1</span>
+              <span>1000 City 1</span>
+            </address>
+          </div>
+        </div>
+        <div class="oc-site-footer__bottom">
+          <span>&copy; 2026 Company 1. All rights reserved.</span>
+          <span>Built with OmniaCSS</span>
+        </div>
+      </div>
+    </footer>
+    """
+}
+```
+
 ### Five columns with a legal row
 
 The columns are tokens: `--oc-footer-cols` (here `1.5fr repeat(4, 1fr)`) and `--oc-footer-cols-md`, the number of columns when the footer is narrower than 66rem (here 4; the about column then spans the row); narrower than 54rem there are two. These are container queries on the footer. A second title in a column (`__subtitle`), the legal links in the bottom bar (`__legal`) and the build number (`__build`); `--oc-footer-bg` and `--oc-footer-bottom-color` set the background and the bottom bar.
@@ -337,6 +384,40 @@ class SiteFooterFiveColumns extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:linkedin --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+                <div class="oc-block-stage">
+    <footer class="oc-site-footer oc-site-footer--cols-5">
+      <div class="oc-container">
+        <div class="oc-site-footer__grid">
+          <div class="oc-site-footer__about">
+            <a class="oc-brand-mark oc-brand-mark--sm" href="#" aria-label="Company 1, home">
+              <svg class="oc-brand-mark__icon" viewBox="0 0 40 40" aria-hidden="true"><defs><lineargradient id="oc-ftr-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--oc-brand-1)" /><stop offset="1" stop-color="var(--oc-brand-2)" /></lineargradient></defs><rect width="40" height="40" rx="10" fill="url(#oc-ftr-brand)" /><path d="M12 27V13h9a5 5 0 0 1 0 10h-5v4z" fill="var(--oc-background)" /></svg>
+              <span class="oc-brand-mark__text"><span class="oc-brand-mark__word">Company<span class="oc-brand-mark__accent">1</span></span><span class="oc-brand-mark__tagline">Software &amp; IT</span></span>
+            </a>
+            <p>Business apps, websites and IT support from one team.</p>
+            <ul class="oc-site-footer__social" aria-label="Social media"><li><a href="#" aria-label="LinkedIn">${my_app.icons.webicon("mdi:linkedin")}</a></li></ul>
+          </div>
+          <div><h2 class="oc-site-footer__title">Software</h2><ul class="oc-site-footer__list"><li><a href="#">Product 1</a></li><li><a href="#">Product 2</a></li><li><a href="#">Product 3</a></li></ul></div>
+          <div><h2 class="oc-site-footer__title">Projects</h2><ul class="oc-site-footer__list"><li><a href="#">Customer 1</a></li><li><a href="#">Customer 2</a></li></ul><h2 class="oc-site-footer__title oc-site-footer__subtitle">Tools</h2><ul class="oc-site-footer__list"><li><a href="#">Tool 1</a></li></ul></div>
+          <div><h2 class="oc-site-footer__title">Contact</h2><address class="oc-site-footer__list"><a href="mailto:info@company1.example">info@company1.example</a><a href="tel:+3230000000">+32 3 000 00 00</a></address></div>
+          <div><h2 class="oc-site-footer__title">Helpdesk</h2><ul class="oc-site-footer__list"><li><a href="mailto:support@company1.example">support@company1.example</a></li><li><a href="#">Remote support</a></li></ul></div>
+        </div>
+        <div class="oc-site-footer__bottom">
+          <span>© 2026 Company 1</span>
+          <ul class="oc-site-footer__legal"><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Cookies</a></li><li class="oc-site-footer__build">build 2026.11.02</li></ul>
+        </div>
+      </div>
+    </footer>
+                </div>
+    """
+}
+```
+
 ### Centred with social icons
 
 `--center`: brand, one row of links (`__row`), social icons (`__social`) and the bottom line, all centred.
@@ -474,6 +555,29 @@ class SiteFooterCentred extends Component
         <x-slot:brand><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9670;</span>Company 1</x-slot:brand>
     </x-oc::block.site-footer>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:github mdi:instagram mdi:linkedin mdi:youtube --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+                <div class="oc-block-stage">
+    <footer class="oc-site-footer oc-site-footer--center">
+      <div class="oc-container">
+        <div class="oc-site-footer__about">
+          <a class="oc-site-header__brand" href="#"><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">◆</span>Company 1</a>
+          <p>Web apps, sites and tools for small companies.</p>
+        </div>
+        <ul class="oc-site-footer__row"><li><a href="#">Product</a></li><li><a href="#">Pricing</a></li><li><a href="#">Blog</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul>
+        <ul class="oc-site-footer__social" aria-label="Social media"><li><a href="#" aria-label="LinkedIn">${my_app.icons.webicon("mdi:linkedin")}</a></li><li><a href="#" aria-label="GitHub">${my_app.icons.webicon("mdi:github")}</a></li><li><a href="#" aria-label="YouTube">${my_app.icons.webicon("mdi:youtube")}</a></li><li><a href="#" aria-label="Instagram">${my_app.icons.webicon("mdi:instagram")}</a></li></ul>
+        <div class="oc-site-footer__bottom"><span>© 2026 Company 1. All rights reserved.</span></div>
+      </div>
+    </footer>
+                </div>
+    """
+}
 ```
 
 ### Dark with newsletter
@@ -643,6 +747,34 @@ class SiteFooterNewsletter extends Component
         <x-slot:brand><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9670;</span>Company 1</x-slot:brand>
     </x-oc::block.site-footer>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:github mdi:instagram mdi:linkedin mdi:youtube --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+                <div class="oc-block-stage">
+    <footer class="oc-site-footer oc-site-footer--dark">
+      <div class="oc-container">
+        <div class="oc-site-footer__grid">
+          <div class="oc-site-footer__about">
+            <a class="oc-site-header__brand" href="#"><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">◆</span>Company 1</a>
+            <p>News about new blocks and components, once a month.</p>
+            <form class="oc-site-footer__signup" onsubmit="event.preventDefault()"><label class="oc-visually-hidden" for="ft-mail">E-mail</label><input class="oc-input" id="ft-mail" type="email" placeholder="info@company1.example" autocomplete="email" required><button class="oc-btn" type="submit">Subscribe</button></form>
+            <div class="m-block-start-1.2"><ul class="oc-site-footer__social" aria-label="Social media"><li><a href="#" aria-label="LinkedIn">${my_app.icons.webicon("mdi:linkedin")}</a></li><li><a href="#" aria-label="GitHub">${my_app.icons.webicon("mdi:github")}</a></li><li><a href="#" aria-label="YouTube">${my_app.icons.webicon("mdi:youtube")}</a></li><li><a href="#" aria-label="Instagram">${my_app.icons.webicon("mdi:instagram")}</a></li></ul></div>
+          </div>
+          <div><h2 class="oc-site-footer__title">Product</h2><ul class="oc-site-footer__list"><li><a href="#">Features</a></li><li><a href="#">Pricing</a></li><li><a href="#">Changelog</a></li></ul></div>
+          <div><h2 class="oc-site-footer__title">Company</h2><ul class="oc-site-footer__list"><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+          <div><h2 class="oc-site-footer__title">Legal</h2><ul class="oc-site-footer__list"><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li></ul></div>
+        </div>
+        <div class="oc-site-footer__bottom"><span>© 2026 Company 1. All rights reserved.</span><span>Built with OmniaCSS</span></div>
+      </div>
+    </footer>
+                </div>
+    """
+}
 ```
 
 ## Installation

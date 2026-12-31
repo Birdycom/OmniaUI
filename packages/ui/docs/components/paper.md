@@ -215,6 +215,44 @@ class PaperOffWhiteTones extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- The sheets in the preview use --oc-paper-pad: 1.25rem and min-block-size: 9.5rem -->
+    <div class="oc-paper oc-paper--sheet">
+      <p><strong>Customer 1</strong></p>
+      <p>Thank you for your order.</p>
+    </div>
+    <div class="oc-paper oc-paper--sheet oc-paper--bright">
+      <p><strong>Customer 1</strong></p>
+      <p>Thank you for your order.</p>
+    </div>
+    <div class="oc-paper oc-paper--sheet oc-paper--ivory">
+      <p><strong>Customer 1</strong></p>
+      <p>Thank you for your order.</p>
+    </div>
+    <div class="oc-paper oc-paper--sheet oc-paper--gray">
+      <p><strong>Customer 1</strong></p>
+      <p>Thank you for your order.</p>
+    </div>
+    <div class="oc-paper oc-paper--sheet oc-paper--kraft">
+      <p><strong>Customer 1</strong></p>
+      <p>Thank you for your order.</p>
+    </div>
+    <div class="oc-paper oc-paper--sheet oc-paper--papyrus">
+      <p><strong>Customer 1</strong></p>
+      <p>Thank you for your order.</p>
+    </div>
+    <div class="oc-paper oc-paper--sheet oc-paper--smooth">
+      <p><strong>Customer 1</strong></p>
+      <p>Thank you for your order.</p>
+    </div>
+    """
+}
+```
+
 ### Writing paper
 
 `--lined` draws a rule under every line of text; the text takes the line height `--oc-paper-line` (1.75rem), so it sits on the rules. `--margin` adds the margin line of a notebook. `--grid` and `--dots` give squared paper and a dot grid. `--mm` is millimeter paper: a fine line every millimeter, a stronger one every 5 mm and a thick one every centimeter.
@@ -365,6 +403,33 @@ class PaperWritingPaper extends Component
         <p>One square is one millimeter.</p>
     </x-oc::paper>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- The sheets in the preview use --oc-paper-pad: 1.25rem and min-block-size: 9.5rem -->
+    <div class="oc-paper oc-paper--sheet oc-paper--lined oc-paper--margin">
+      <h4>Meeting notes</h4>
+      <p>Customer 1 wants the quote before Friday. Ask Company 1 for the delivery time of the screens.</p>
+      <p>Next meeting: Tuesday at 10:00.</p>
+    </div>
+    <div class="oc-paper oc-paper--sheet oc-paper--grid oc-paper--min-12">
+      <p><strong>Floor plan</strong></p>
+      <p>Kitchen, 4.12 × 2.98 m</p>
+    </div>
+    <div class="oc-paper oc-paper--sheet oc-paper--dots oc-paper--bright oc-paper--min-12">
+      <p><strong>Ideas</strong></p>
+      <p>Product 1, new colors</p>
+    </div>
+    <div class="oc-paper oc-paper--sheet oc-paper--mm oc-paper--bright oc-paper--min-12">
+      <p><strong>Scale 1:50</strong></p>
+      <p>One square is one millimeter.</p>
+    </div>
+    """
+}
 ```
 
 ### Paper edges
@@ -614,6 +679,52 @@ class PaperEdges extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- The sheets in the preview use --oc-paper-pad: 1.25rem and min-block-size: 9.5rem -->
+    <div class="oc-paper-lift">
+      <div class="oc-paper oc-paper--sheet oc-paper--torn">
+        <p><strong>Torn</strong></p>
+          <p>A note torn from a pad.</p>
+      </div>
+    </div>
+    <div class="oc-paper-lift">
+      <div class="oc-paper oc-paper--sheet oc-paper--bright oc-paper--zigzag">
+        <p><strong>Company 1</strong></p>
+          <p>Product 1 &middot; 2 &times; € 12.00</p>
+          <p>Product 2 &middot; 1 &times; € 8.50</p>
+          <p><strong>Total € 32.50</strong></p>
+      </div>
+    </div>
+    <div class="oc-paper-lift">
+      <div class="oc-paper oc-paper--sheet oc-paper--lined oc-paper--holes">
+        <p><strong>Ring binder</strong></p>
+          <p>Page 3 of the project file.</p>
+      </div>
+    </div>
+    <div class="oc-paper-lift">
+      <div class="oc-paper oc-paper--sheet oc-paper--ivory oc-paper--fold">
+        <p><strong>Folded corner</strong></p>
+          <p>A note that was read.</p>
+      </div>
+    </div>
+    <div class="oc-paper oc-paper--sheet oc-paper--stack">
+      <p><strong>Stack</strong></p>
+      <p>Three pages of a quote.</p>
+    </div>
+    <div class="oc-paper-lift">
+      <div class="oc-paper oc-paper--sheet oc-paper--kraft oc-paper--torn-both">
+        <p><strong>Strip</strong></p>
+          <p>A strip of kraft paper.</p>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Paper as the page background
 
 `.oc-paper-theme` sets the page color and the card color to off-white, so cards, dialogs and menus inside follow. Put it on `<body>` for the whole site. With `.oc-paper` it gets the grain and stays off-white in dark mode; without it the page follows dark mode.
@@ -753,6 +864,24 @@ class PaperPageBackground extends Component
 </x-oc::paper>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-paper-theme oc-paper p-2 round-theme inline-size-full">
+      <h3 class="mh-0 font-1.5 mb-0.5 mt-0">Software that keeps working</h3>
+      <p class="mh-0 max-inline-size-xl text-muted-foreground mt-0 mb-1.5">The page is off-white, the cards are a shade lighter. Borders and text stay the theme colors.</p>
+      <div class="oc-card-grid oc-card-grid--fit">
+        <article class="oc-card"><div class="oc-card-header"><h4 class="oc-card-title">Business apps</h4></div><div class="oc-card-content"><p>Quotes, orders and invoices in one application.</p></div></article>
+        <article class="oc-card"><div class="oc-card-header"><h4 class="oc-card-title">Websites</h4></div><div class="oc-card-content"><p>Fast pages that you can edit yourself.</p></div></article>
+        <article class="oc-card"><div class="oc-card-header"><h4 class="oc-card-title">Support</h4></div><div class="oc-card-content"><p>One contact person, an answer within four hours.</p></div></article>
+      </div>
+    </section>
+    """
+}
+```
+
 ### A table on paper
 
 An invoice preview on a sheet. The paper is a light color scope: on a dark page it sets the light theme tokens for everything on it, so a table, a link, a badge or an input stays readable, also in an app that switches its tokens with `.dark`. `--oc-paper-primary` sets the accent on the sheet. On a narrow sheet the quantity column is hidden (`data-hide-below="sm"`). An app that switches its tokens only in `@media (prefers-color-scheme: dark)` on `:root` (no `.dark` class or `data-theme`) is not seen by the paper: put `class="dark"` on `<html>` in that case. On paper (print) the sheet is white, without grain or shadow.
@@ -881,6 +1010,31 @@ class PaperTable extends Component
         </tbody>
     </x-oc::table>
 </x-oc::paper>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-paper oc-paper--sheet oc-paper--bright oc-paper--smooth inline-size-full">
+      <div class="gap-1 flex flex-wrap justify-between m-block-end-1.5">
+        <div><strong>Company 1</strong><br><span class="oc-text-muted">info@company1.example</span></div>
+        <div class="text-end"><strong>Invoice <a class="oc-link" href="#">INV-0001</a></strong><br><span class="oc-badge oc-badge--success">Paid</span></div>
+      </div>
+      <div class="m-block-end-1">Customer 1</div>
+      <div class="oc-table-wrap">
+        <table class="oc-table oc-table--auto">
+          <thead><tr><th>Description</th><th data-hide-below="sm" data-numeric>Quantity</th><th data-numeric>Price</th><th data-numeric>Total</th></tr></thead>
+          <tbody>
+            <tr><td>Product 1</td><td data-hide-below="sm" data-numeric>2</td><td data-numeric>EUR 40.00</td><td data-numeric>EUR 80.00</td></tr>
+            <tr><td>Service 1</td><td data-hide-below="sm" data-numeric>1</td><td data-numeric>EUR 120.00</td><td data-numeric>EUR 120.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

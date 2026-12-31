@@ -129,6 +129,29 @@ class Accordion extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-accordion">
+      <details class="oc-accordion-item" name="faq" open>
+        <summary class="oc-accordion-trigger">Is it accessible?</summary>
+        <div class="oc-accordion-content"><p>Yes. It uses the native details and summary elements, so focus, Enter and Space work out of the box.</p></div>
+      </details>
+      <details class="oc-accordion-item" name="faq">
+        <summary class="oc-accordion-trigger">Does it need JavaScript?</summary>
+        <div class="oc-accordion-content"><p>No. Items with the same <code>name</code> open one at a time.</p></div>
+      </details>
+      <details class="oc-accordion-item" name="faq">
+        <summary class="oc-accordion-trigger">Is it animated?</summary>
+        <div class="oc-accordion-content"><p>Yes. <code>::details-content</code> with <code>interpolate-size</code> animates the height; older browsers open without animation.</p></div>
+      </details>
+    </div>
+    """
+}
+```
+
 ### Multiple open
 
 Leave out `name` and every item opens and closes on its own: no `name` on the React `Accordion`, `multiple` on the Vue `OcAccordion`, `:name="null"` on the Blade items.
@@ -255,6 +278,29 @@ class AccordionMultipleOpen extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-accordion">
+      <details class="oc-accordion-item" open>
+        <summary class="oc-accordion-trigger">What are your shipping options?</summary>
+        <div class="oc-accordion-content"><p>Standard (5–7 days), express (2–3 days) and overnight shipping.</p></div>
+      </details>
+      <details class="oc-accordion-item" open>
+        <summary class="oc-accordion-trigger">How do I track my order?</summary>
+        <div class="oc-accordion-content"><p>You receive a tracking link by e-mail as soon as the parcel leaves the warehouse.</p></div>
+      </details>
+      <details class="oc-accordion-item">
+        <summary class="oc-accordion-trigger">Can I return an item?</summary>
+        <div class="oc-accordion-content"><p>Yes, within 30 days in its original packaging.</p></div>
+      </details>
+    </div>
+    """
+}
+```
+
 ### Icon chevron
 
 By default the chevron is a CSS `::after`. Put an icon with `.oc-accordion-chevron` in the summary to use your own; it rotates the same way.
@@ -367,6 +413,25 @@ class AccordionIconChevron extends Component
         </x-oc::accordion.item>
     </x-oc::accordion>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-accordion">
+      <details class="oc-accordion-item" name="icons" open>
+        <summary class="oc-accordion-trigger">Account<svg class="oc-accordion-chevron size-1.2" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:chevron-down" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.41 8.58L12 13.17l4.59-4.59L18 10l-6 6l-6-6z" /></svg></summary>
+        <div class="oc-accordion-content"><p>Name, e-mail address and password.</p></div>
+      </details>
+      <details class="oc-accordion-item" name="icons">
+        <summary class="oc-accordion-trigger">Notifications<svg class="oc-accordion-chevron size-1.2" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:chevron-down" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.41 8.58L12 13.17l4.59-4.59L18 10l-6 6l-6-6z" /></svg></summary>
+        <div class="oc-accordion-content"><p>Choose which e-mails you receive.</p></div>
+      </details>
+    </div>
+    """
+}
 ```
 
 ### Flush
@@ -490,6 +555,29 @@ class AccordionFlush extends Component
         </x-oc::accordion.item>
     </x-oc::accordion>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-accordion oc-accordion--flush">
+      <details class="oc-accordion-item" name="flush" open>
+        <summary class="oc-accordion-trigger">General</summary>
+        <div class="oc-accordion-content"><p>Language, time zone and date format.</p></div>
+      </details>
+      <details class="oc-accordion-item" name="flush">
+        <summary class="oc-accordion-trigger">Privacy</summary>
+        <div class="oc-accordion-content"><p>Who can see your profile and activity.</p></div>
+      </details>
+      <details class="oc-accordion-item" name="flush">
+        <summary class="oc-accordion-trigger">Billing</summary>
+        <div class="oc-accordion-content"><p>Invoices, payment method and VAT number.</p></div>
+      </details>
+    </div>
+    """
+}
 ```
 
 ### Script-controlled
@@ -662,6 +750,41 @@ class AccountHelp extends Component
         </x-oc::accordion.item>
     </x-oc::accordion>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-accordion">
+      <div class="oc-accordion-item is-open">
+        <button type="button" class="oc-accordion-trigger" aria-expanded="true" onclick="accordionSingle(this)">Can I access my account history?</button>
+        <div class="oc-accordion-content"><p>Yes. Go to Settings → Account → History.</p></div>
+      </div>
+      <div class="oc-accordion-item">
+        <button type="button" class="oc-accordion-trigger" disabled>Premium feature (disabled)</button>
+        <div class="oc-accordion-content"><p>Only available on the Pro plan.</p></div>
+      </div>
+      <div class="oc-accordion-item">
+        <button type="button" class="oc-accordion-trigger" aria-expanded="false" onclick="accordionSingle(this)">How do I update my e-mail address?</button>
+        <div class="oc-accordion-content"><p>Settings → Profile → E-mail. You receive a verification link.</p></div>
+      </div>
+    </div>
+    <script>
+      // Single open: close the other items, toggle this one and keep aria-expanded in sync.
+      function accordionSingle(trigger) {
+        const item = trigger.closest(".oc-accordion-item");
+        for (const other of trigger.closest(".oc-accordion").querySelectorAll(".oc-accordion-item")) {
+          if (other === item) continue;
+          other.classList.remove("is-open");
+          other.querySelector(".oc-accordion-trigger")?.setAttribute("aria-expanded", "false");
+        }
+        trigger.setAttribute("aria-expanded", String(item.classList.toggle("is-open")));
+      }
+    </script>
+    """
+}
 ```
 
 ## Reference

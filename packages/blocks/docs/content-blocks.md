@@ -505,6 +505,268 @@ class StepBlocks extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:alert-circle-outline mdi:arrow-down mdi:arrow-up mdi:chevron-left mdi:chevron-right mdi:eye-outline mdi:help-circle-outline mdi:image-outline mdi:link-variant mdi:plus mdi:text mdi:timer-outline mdi:trash-can-outline --out icons.blood
+// Icons inside <template> are drawn by the iconify-icon script, as in the HTML.
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-content-blocks" aria-labelledby="oc-cblocks-title">
+      <div class="oc-block-content-blocks-bar">
+        <div class="oc-block-content-blocks-nav">
+          <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" aria-label="Previous step">${my_app.icons.webicon("mdi:chevron-left")}</button>
+          <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" aria-label="Next step">${my_app.icons.webicon("mdi:chevron-right")}</button>
+        </div>
+        <div class="oc-block-content-blocks-heading">
+          <h2 class="oc-block-content-blocks-title" id="oc-cblocks-title">Step 3 · Old gate</h2>
+          <p class="oc-block-content-blocks-meta">Route 1 · step 3 of 8 · 5 blocks</p>
+        </div>
+        <div class="oc-block-content-blocks-actions">
+          <button class="oc-btn oc-btn--outline oc-btn--sm" type="button">${my_app.icons.webicon("mdi:eye-outline")} Preview</button>
+          <button class="oc-btn oc-btn--sm" type="button">Save</button>
+        </div>
+      </div>
+
+      <ol class="oc-block-content-blocks-list" aria-label="Blocks of this step">
+        <li class="oc-block-content-blocks-item" data-id="b1">
+          <button class="oc-sortable-row-grip" type="button" aria-label="Move Text" aria-pressed="false"></button>
+          <details class="oc-block-content-blocks-card" open>
+            <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type">${my_app.icons.webicon("mdi:text")}Text</span><span class="oc-block-content-blocks-peek">Walk to the old gate and look up at the clock.</span></summary>
+            <div class="oc-block-content-blocks-body">
+              <label class="oc-visually-hidden" for="oc-cblocks-text">Text</label>
+              <textarea class="oc-input" id="oc-cblocks-text" rows="3">Walk to the old gate and look up at the clock. The gate is older than the town hall.</textarea>
+            </div>
+          </details>
+          <div class="oc-block-content-blocks-tools">
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Text up" disabled>${my_app.icons.webicon("mdi:arrow-up")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Text down">${my_app.icons.webicon("mdi:arrow-down")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Text">${my_app.icons.webicon("mdi:trash-can-outline")}</button>
+          </div>
+        </li>
+        <li class="oc-block-content-blocks-item" data-id="b2">
+          <button class="oc-sortable-row-grip" type="button" aria-label="Move Image" aria-pressed="false"></button>
+          <details class="oc-block-content-blocks-card">
+            <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type" style="--oc-block-type-color: var(--color-teal-60)">${my_app.icons.webicon("mdi:image-outline")}Image</span><span class="oc-block-content-blocks-peek">old-gate.jpg · 1600 × 1000</span></summary>
+            <div class="oc-block-content-blocks-body">
+              <label class="oc-dropzone">
+                <input type="file" accept="image/*">
+                <span><strong>Drop a photo here</strong> or click to choose</span>
+                <span class="oc-dropzone-hint">JPG, PNG or WebP, up to 5 MB</span>
+              </label>
+            </div>
+          </details>
+          <div class="oc-block-content-blocks-tools">
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Image up">${my_app.icons.webicon("mdi:arrow-up")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Image down">${my_app.icons.webicon("mdi:arrow-down")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Image">${my_app.icons.webicon("mdi:trash-can-outline")}</button>
+          </div>
+        </li>
+        <li class="oc-block-content-blocks-item" data-id="b3">
+          <button class="oc-sortable-row-grip" type="button" aria-label="Move Question" aria-pressed="false"></button>
+          <details class="oc-block-content-blocks-card" open>
+            <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type" style="--oc-block-type-color: var(--color-purple-60)">${my_app.icons.webicon("mdi:help-circle-outline")}Question</span><span class="oc-block-content-blocks-peek">In which year was the gate built?</span></summary>
+            <div class="oc-block-content-blocks-body">
+              <div class="oc-field">
+                <label class="oc-field-label" for="oc-cblocks-q">Question</label>
+                <input class="oc-input" id="oc-cblocks-q" value="In which year was the gate built?">
+              </div>
+              <fieldset class="oc-block-content-blocks-answers">
+                <legend class="oc-field-label">Answers (pick the letter of the right one)</legend>
+                <div class="oc-block-content-blocks-answer"><label class="oc-block-content-blocks-letter"><input type="radio" name="oc-cblocks-right" value="a" aria-label="A is the right answer">A</label><input class="oc-input" value="1890" aria-label="Answer A"></div>
+                <div class="oc-block-content-blocks-answer"><label class="oc-block-content-blocks-letter"><input type="radio" name="oc-cblocks-right" value="b" aria-label="B is the right answer" checked>B</label><input class="oc-input" value="1910" aria-label="Answer B"></div>
+                <div class="oc-block-content-blocks-answer"><label class="oc-block-content-blocks-letter"><input type="radio" name="oc-cblocks-right" value="c" aria-label="C is the right answer">C</label><input class="oc-input" value="1930" aria-label="Answer C"></div>
+              </fieldset>
+            </div>
+          </details>
+          <div class="oc-block-content-blocks-tools">
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Question up">${my_app.icons.webicon("mdi:arrow-up")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Question down">${my_app.icons.webicon("mdi:arrow-down")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Question">${my_app.icons.webicon("mdi:trash-can-outline")}</button>
+          </div>
+        </li>
+        <li class="oc-block-content-blocks-item" data-id="b4">
+          <button class="oc-sortable-row-grip" type="button" aria-label="Move Note" aria-pressed="false"></button>
+          <details class="oc-block-content-blocks-card">
+            <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type" style="--oc-block-type-color: var(--color-darkorange-95)">${my_app.icons.webicon("mdi:alert-circle-outline")}Note</span><span class="oc-block-content-blocks-peek">Warning · Mind the traffic at the crossing.</span></summary>
+            <div class="oc-block-content-blocks-body">
+              <div class="oc-segmented oc-segmented--sm" role="radiogroup" aria-label="Tone">
+                <label class="oc-segmented-item"><input type="radio" name="oc-cblocks-tone" value="info"> Info</label>
+                <label class="oc-segmented-item"><input type="radio" name="oc-cblocks-tone" value="warning" checked> Warning</label>
+                <label class="oc-segmented-item"><input type="radio" name="oc-cblocks-tone" value="success"> Success</label>
+              </div>
+              <label class="oc-visually-hidden" for="oc-cblocks-note">Note text</label>
+              <textarea class="oc-input" id="oc-cblocks-note" rows="2">Mind the traffic at the crossing.</textarea>
+            </div>
+          </details>
+          <div class="oc-block-content-blocks-tools">
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Note up">${my_app.icons.webicon("mdi:arrow-up")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Note down">${my_app.icons.webicon("mdi:arrow-down")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Note">${my_app.icons.webicon("mdi:trash-can-outline")}</button>
+          </div>
+        </li>
+        <li class="oc-block-content-blocks-item" data-id="b5">
+          <button class="oc-sortable-row-grip" type="button" aria-label="Move Countdown" aria-pressed="false"></button>
+          <details class="oc-block-content-blocks-card">
+            <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type" style="--oc-block-type-color: var(--color-crimson-70)">${my_app.icons.webicon("mdi:timer-outline")}Countdown</span><span class="oc-block-content-blocks-peek">90 seconds · Time left</span></summary>
+            <div class="oc-block-content-blocks-body">
+              <div class="oc-block-content-blocks-row">
+                <div class="oc-field"><label class="oc-field-label" for="oc-cblocks-sec">Seconds</label><input class="oc-input" id="oc-cblocks-sec" type="number" min="5" max="3600" step="5" value="90"></div>
+                <div class="oc-field"><label class="oc-field-label" for="oc-cblocks-label">Label</label><input class="oc-input" id="oc-cblocks-label" value="Time left"></div>
+              </div>
+              <p class="oc-block-content-blocks-hint">Starts when the step opens. It is shown to the reader only.</p>
+            </div>
+          </details>
+          <div class="oc-block-content-blocks-tools">
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Countdown up">${my_app.icons.webicon("mdi:arrow-up")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Countdown down" disabled>${my_app.icons.webicon("mdi:arrow-down")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Countdown">${my_app.icons.webicon("mdi:trash-can-outline")}</button>
+          </div>
+        </li>
+      </ol>
+
+      <div class="oc-block-content-blocks-foot">
+        <button class="oc-block-content-blocks-add" type="button" popovertarget="oc-cblocks-addmenu">${my_app.icons.webicon("mdi:plus")} Add block</button>
+        <div class="oc-dropdown-menu" id="oc-cblocks-addmenu" popover>
+          <button class="oc-dropdown-item" type="button" data-add="text" popovertarget="oc-cblocks-addmenu" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true">${my_app.icons.webicon("mdi:text")}</span>Text</button>
+          <button class="oc-dropdown-item" type="button" data-add="note" popovertarget="oc-cblocks-addmenu" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true">${my_app.icons.webicon("mdi:alert-circle-outline")}</span>Note</button>
+          <button class="oc-dropdown-item" type="button" data-add="link" popovertarget="oc-cblocks-addmenu" popovertargetaction="hide"><span class="oc-dropdown-icon" aria-hidden="true">${my_app.icons.webicon("mdi:link-variant")}</span>Link</button>
+        </div>
+      </div>
+
+      <template class="oc-block-content-blocks-template" data-type="text">
+        <li class="oc-block-content-blocks-item">
+          <button class="oc-sortable-row-grip" type="button" aria-label="Move Text" aria-pressed="false"></button>
+          <details class="oc-block-content-blocks-card" open>
+            <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type"><iconify-icon icon="mdi:text" aria-hidden="true"></iconify-icon>Text</span><span class="oc-block-content-blocks-peek">Empty</span></summary>
+            <div class="oc-block-content-blocks-body"><textarea class="oc-input" rows="3" aria-label="Text" placeholder="Write something for the reader"></textarea></div>
+          </details>
+          <div class="oc-block-content-blocks-tools">
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Text up"><iconify-icon icon="mdi:arrow-up" aria-hidden="true"></iconify-icon></button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Text down"><iconify-icon icon="mdi:arrow-down" aria-hidden="true"></iconify-icon></button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Text"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button>
+          </div>
+        </li>
+      </template>
+      <template class="oc-block-content-blocks-template" data-type="note">
+        <li class="oc-block-content-blocks-item">
+          <button class="oc-sortable-row-grip" type="button" aria-label="Move Note" aria-pressed="false"></button>
+          <details class="oc-block-content-blocks-card" open>
+            <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type" style="--oc-block-type-color: var(--color-darkorange-95)"><iconify-icon icon="mdi:alert-circle-outline" aria-hidden="true"></iconify-icon>Note</span><span class="oc-block-content-blocks-peek">Empty</span></summary>
+            <div class="oc-block-content-blocks-body"><textarea class="oc-input" rows="2" aria-label="Note text" placeholder="Something the reader must not miss"></textarea></div>
+          </details>
+          <div class="oc-block-content-blocks-tools">
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Note up"><iconify-icon icon="mdi:arrow-up" aria-hidden="true"></iconify-icon></button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Note down"><iconify-icon icon="mdi:arrow-down" aria-hidden="true"></iconify-icon></button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Note"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button>
+          </div>
+        </li>
+      </template>
+      <template class="oc-block-content-blocks-template" data-type="link">
+        <li class="oc-block-content-blocks-item">
+          <button class="oc-sortable-row-grip" type="button" aria-label="Move Link" aria-pressed="false"></button>
+          <details class="oc-block-content-blocks-card" open>
+            <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type" style="--oc-block-type-color: var(--color-indigo-60)"><iconify-icon icon="mdi:link-variant" aria-hidden="true"></iconify-icon>Link</span><span class="oc-block-content-blocks-peek">Empty</span></summary>
+            <div class="oc-block-content-blocks-body"><div class="oc-block-content-blocks-row"><input class="oc-input" aria-label="Button text" placeholder="Button text"><input class="oc-input" type="url" aria-label="Web address" placeholder="https://"></div></div>
+          </details>
+          <div class="oc-block-content-blocks-tools">
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Link up"><iconify-icon icon="mdi:arrow-up" aria-hidden="true"></iconify-icon></button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Link down"><iconify-icon icon="mdi:arrow-down" aria-hidden="true"></iconify-icon></button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Link"><iconify-icon icon="mdi:trash-can-outline" aria-hidden="true"></iconify-icon></button>
+          </div>
+        </li>
+      </template>
+      <p class="oc-block-content-blocks-status oc-visually-hidden" aria-live="polite"></p>
+    </section>
+    <script>
+      // Optional: move (buttons, drag, keyboard on the grip), remove and add blocks in every .oc-block-content-blocks.
+      document.querySelectorAll(".oc-block-content-blocks").forEach((root) => {
+        const list = root.querySelector("ol.oc-block-content-blocks-list");
+        const items = () => [...list.children];
+        const label = (li) => li.querySelector(".oc-block-content-blocks-type")?.textContent.trim() || "Block";
+        const say = (text) => { const s = root.querySelector(".oc-block-content-blocks-status"); if (s) s.textContent = text; };
+        const changed = (action, li) => {
+          items().forEach((x, i, all) => {
+            x.querySelector('[data-action="up"]').disabled = i === 0;
+            x.querySelector('[data-action="down"]').disabled = i === all.length - 1;
+          });
+          root.dispatchEvent(new CustomEvent("oc-content-blocks-change", { bubbles: true, detail: { action, id: li?.dataset.id, order: items().map((x) => x.dataset.id) } }));
+        };
+        let moving = false;
+        const move = (li, to, focus) => {
+          const all = items();
+          if (to < 0 || to >= all.length || to === all.indexOf(li)) return;
+          moving = true;
+          to > all.indexOf(li) ? all[to].after(li) : all[to].before(li);
+          moving = false;
+          changed("move", li);
+          say(`$${label(li)}: position $${to + 1} of $${all.length}`);
+          (focus?.disabled ? li.querySelector(".oc-sortable-row-grip") : focus)?.focus();
+        };
+        root.addEventListener("click", (e) => {
+          const btn = e.target.closest("button");
+          if (!btn) return;
+          const li = btn.closest(".oc-block-content-blocks-item");
+          const act = btn.dataset.action;
+          if (act === "up" || act === "down") move(li, items().indexOf(li) + (act === "up" ? -1 : 1), btn);
+          else if (act === "remove") {
+            const next = li.nextElementSibling || li.previousElementSibling;
+            li.remove();
+            changed("remove", li);
+            say(`$${label(li)} removed`);
+            (next?.querySelector("summary") || root.querySelector(".oc-block-content-blocks-add"))?.focus();
+          } else if (btn.dataset.add) {
+            const tpl = root.querySelector(`template[data-type="$${btn.dataset.add}"]`);
+            if (!tpl) return;
+            const li = tpl.content.firstElementChild.cloneNode(true);
+            li.dataset.id = `new-$${Date.now()}`;
+            list.append(li);
+            changed("add", li);
+            say(`$${label(li)} added`);
+            li.querySelector("textarea, input")?.focus();
+          } else if (btn.classList.contains("oc-sortable-row-grip")) {
+            btn.setAttribute("aria-pressed", String(btn.getAttribute("aria-pressed") !== "true"));
+            if (btn.getAttribute("aria-pressed") === "true") say(`$${label(li)} picked up. Use the arrow keys, then Enter.`);
+          }
+        });
+        root.addEventListener("keydown", (e) => {
+          const grip = e.target.closest('.oc-sortable-row-grip[aria-pressed="true"]');
+          if (!grip) return;
+          const li = grip.closest(".oc-block-content-blocks-item");
+          if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); move(li, items().indexOf(li) + (e.key === "ArrowUp" ? -1 : 1), grip); }
+          else if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); grip.setAttribute("aria-pressed", "false"); say(`$${label(li)} dropped`); }
+        });
+        root.addEventListener("focusout", (e) => { if (!moving && e.target.matches?.(".oc-sortable-row-grip")) e.target.setAttribute("aria-pressed", "false"); });
+        // Drag with the mouse: only the grip starts a drag, so text in the fields can still be selected.
+        let dragged = null;
+        const clear = () => items().forEach((x) => x.classList.remove("is-drop-before", "is-drop-after"));
+        root.addEventListener("pointerdown", (e) => { const g = e.target.closest(".oc-sortable-row-grip"); if (g) g.parentElement.draggable = true; });
+        root.addEventListener("pointerup", () => { if (!dragged) items().forEach((x) => { x.draggable = false; }); });
+        list.addEventListener("dragstart", (e) => { dragged = e.target.closest(".oc-block-content-blocks-item"); dragged?.classList.add("is-dragging"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", dragged?.dataset.id || ""); });
+        list.addEventListener("dragover", (e) => {
+          const over = e.target.closest(".oc-block-content-blocks-item");
+          if (!dragged || !over) return;
+          e.preventDefault();
+          clear();
+          const r = over.getBoundingClientRect();
+          if (over !== dragged) over.classList.add(e.clientY < r.top + r.height / 2 ? "is-drop-before" : "is-drop-after");
+        });
+        list.addEventListener("drop", (e) => {
+          const over = list.querySelector(".is-drop-before, .is-drop-after");
+          if (!dragged || !over) return;
+          e.preventDefault();
+          const all = items(), from = all.indexOf(dragged);
+          let to = all.indexOf(over) + (over.classList.contains("is-drop-after") ? 1 : 0);
+          if (to > from) to--;
+          move(dragged, to);
+        });
+        list.addEventListener("dragend", () => { clear(); dragged?.classList.remove("is-dragging"); if (dragged) dragged.draggable = false; dragged = null; });
+      });
+    </script>
+    """
+}
+```
+
 ### Fixed places, problems and a drop from the drawer
 
 Some blocks have a fixed place: the arrival text stays first, the way to the next step stays last. `pinned` shows a pin instead of the grip, leaves out the move buttons, and no move or drop pushes such a block away (Question cannot move up, Image cannot move down). A block your check found a problem in gets `issue="error"` or `"warning"`: the card edge takes that color, also while closed, and `issues` puts the number in the head. With `acceptDrop` (a drag type such as `application/x-block`) a new block dragged in from the [type picker](./type-picker.md#action) shows the same drop line, and `onDropNew(data, index)` gets it.
@@ -756,6 +1018,70 @@ class ContentBlocksFixedPlacesAndProblems extends Component
         </li>
     </x-oc::block.content-blocks>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:arrow-down mdi:arrow-up mdi:flag-checkered mdi:help-circle-outline mdi:image-outline mdi:map-marker-outline mdi:trash-can-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-content-blocks" aria-labelledby="oc-cblocks-pin-title">
+      <div class="oc-block-content-blocks-bar">
+        <div class="oc-block-content-blocks-heading">
+          <h2 class="oc-block-content-blocks-title" id="oc-cblocks-pin-title">Step 3 · Old gate</h2>
+          <p class="oc-block-content-blocks-meta">4 blocks · 2 problems</p>
+        </div>
+      </div>
+      <ol class="oc-block-content-blocks-list" aria-label="Blocks">
+        <li class="oc-block-content-blocks-item" data-id="p1">
+          <span class="oc-block-content-blocks-pin" role="img" aria-label="Arrival stays in its place"></span>
+          <details class="oc-block-content-blocks-card">
+            <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type">${my_app.icons.webicon("mdi:map-marker-outline")}Arrival</span><span class="oc-block-content-blocks-peek">You are at the old gate.</span></summary>
+            <div class="oc-block-content-blocks-body"><p class="m-0">You are at the old gate.</p></div>
+          </details>
+          <div class="oc-block-content-blocks-tools">
+
+          </div>
+        </li>
+        <li class="oc-block-content-blocks-item" data-id="p2" data-issue="error">
+          <button class="oc-sortable-row-grip" type="button" aria-label="Move Question" aria-pressed="false"></button>
+          <details class="oc-block-content-blocks-card">
+            <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type">${my_app.icons.webicon("mdi:help-circle-outline")}Question</span><span class="oc-block-content-blocks-peek">Which year is on the clock?</span><span class="oc-block-content-blocks-count" role="img" aria-label="2 errors">2</span></summary>
+            <div class="oc-block-content-blocks-body"><p class="m-0">Which year is on the clock?</p></div>
+          </details>
+          <div class="oc-block-content-blocks-tools">
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Question up" disabled>${my_app.icons.webicon("mdi:arrow-up")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Question down">${my_app.icons.webicon("mdi:arrow-down")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Question">${my_app.icons.webicon("mdi:trash-can-outline")}</button>
+          </div>
+        </li>
+        <li class="oc-block-content-blocks-item" data-id="p3" data-issue="warning">
+          <button class="oc-sortable-row-grip" type="button" aria-label="Move Image" aria-pressed="false"></button>
+          <details class="oc-block-content-blocks-card">
+            <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type">${my_app.icons.webicon("mdi:image-outline")}Image</span><span class="oc-block-content-blocks-peek">The gate seen from the square</span><span class="oc-block-content-blocks-count" role="img" aria-label="1 warning">1</span></summary>
+            <div class="oc-block-content-blocks-body"><p class="m-0">The gate seen from the square</p></div>
+          </details>
+          <div class="oc-block-content-blocks-tools">
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="up" aria-label="Move Image up">${my_app.icons.webicon("mdi:arrow-up")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="down" aria-label="Move Image down" disabled>${my_app.icons.webicon("mdi:arrow-down")}</button>
+            <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm" type="button" data-action="remove" aria-label="Remove Image">${my_app.icons.webicon("mdi:trash-can-outline")}</button>
+          </div>
+        </li>
+        <li class="oc-block-content-blocks-item" data-id="p4">
+          <span class="oc-block-content-blocks-pin" role="img" aria-label="Next step stays in its place"></span>
+          <details class="oc-block-content-blocks-card">
+            <summary class="oc-block-content-blocks-head"><span class="oc-block-content-blocks-type">${my_app.icons.webicon("mdi:flag-checkered")}Next step</span><span class="oc-block-content-blocks-peek">Walk on to the town hall.</span></summary>
+            <div class="oc-block-content-blocks-body"><p class="m-0">Walk on to the town hall.</p></div>
+          </details>
+          <div class="oc-block-content-blocks-tools">
+
+          </div>
+        </li>
+      </ol>
+    </section>
+    """
+}
 ```
 
 ## Installation

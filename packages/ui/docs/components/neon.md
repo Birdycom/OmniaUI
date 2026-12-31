@@ -126,6 +126,19 @@ class NeonBorderAndButtonGlowingForm extends Component
 </form>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <form class="oc-card oc-glow-border oc-card--p-1.25 gap-0.7 grid inline-size-cap-24" onsubmit="return false">
+      <label class="oc-field"><span class="oc-field-label">Email address</span><input class="oc-input" type="email" placeholder="info@company1.example"></label>
+      <button type="submit" class="oc-btn oc-btn--neon">START SCAN</button>
+    </form>
+    """
+}
+```
+
 ### Other colors
 
 Add an `.oc-accent--*` preset to pick other colors. Hover the buttons to compare their glow.
@@ -206,6 +219,19 @@ class NeonBorderAndButtonOtherColors extends Component
     <x-oc::button variant="neon" disabled>Disabled</x-oc::button>
     <div class="oc-card oc-glow-border oc-accent--violet oc-card--py-1 oc-card--px-1.25">Violet border</div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button type="button" class="oc-btn oc-btn--neon oc-accent--green">Green</button>
+    <button type="button" class="oc-btn oc-btn--neon oc-accent--orange">Orange</button>
+    <button type="button" class="oc-btn oc-btn--neon" disabled>Disabled</button>
+    <div class="oc-card oc-glow-border oc-accent--violet oc-card--py-1 oc-card--px-1.25">Violet border</div>
+    """
+}
 ```
 
 ## Reference

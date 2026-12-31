@@ -160,6 +160,36 @@ class PriceCardWithPeriodSwitch extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-price-card">
+      <div class="oc-price-card__head">
+        <h3 class="oc-price-card__name">Pro</h3>
+        <span class="oc-price-card__discount">Save 20%</span>
+      </div>
+      <p class="oc-price-card__desc">For small teams that send invoices every week.</p>
+      <div class="oc-segmented oc-price-card__toggle" role="radiogroup" aria-label="Billing period">
+        <label class="oc-segmented-item"><input type="radio" name="oc-price-pro" value="monthly" checked> Monthly</label>
+        <label class="oc-segmented-item"><input type="radio" name="oc-price-pro" value="yearly"> Yearly</label>
+      </div>
+      <p class="oc-price-card__price oc-price-card__price--monthly"><span class="oc-price-card__amount">€12</span><span class="oc-price-card__period">/month</span></p>
+      <p class="oc-price-card__price oc-price-card__price--yearly"><span class="oc-price-card__amount">€115</span><span class="oc-price-card__period">/year</span><s class="oc-price-card__was">€144</s><span class="oc-price-card__note">Billed once a year</span></p>
+      <ul class="oc-price-card__features">
+        <li class="oc-price-card__feature">Unlimited invoices</li>
+        <li class="oc-price-card__feature">5 team members</li>
+        <li class="oc-price-card__feature">Bank import</li>
+        <li class="oc-price-card__feature oc-price-card__feature--excluded">Custom domain</li>
+        <li class="oc-price-card__feature oc-price-card__feature--excluded">Priority support</li>
+      </ul>
+      <a class="oc-btn oc-price-card__cta" href="#signup">Choose Pro</a>
+    </article>
+    """
+}
+```
+
 Two plans in a row, the second one featured with an accent border and a badge. Both cards are equally high.
 
 #### Basic and featured side by side
@@ -334,6 +364,48 @@ class PriceCardBasicAndFeaturedSideBySide extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--min-15">
+      <article class="oc-price-card">
+        <div class="oc-price-card__head"><h3 class="oc-price-card__name">Starter</h3></div>
+        <p class="oc-price-card__desc">For freelancers.</p>
+        <div class="oc-segmented oc-price-card__toggle" role="radiogroup" aria-label="Billing period, Starter">
+          <label class="oc-segmented-item"><input type="radio" name="oc-price-starter" value="monthly" checked> Monthly</label>
+          <label class="oc-segmented-item"><input type="radio" name="oc-price-starter" value="yearly"> Yearly</label>
+        </div>
+        <p class="oc-price-card__price oc-price-card__price--monthly"><span class="oc-price-card__amount">€5</span><span class="oc-price-card__period">/month</span></p>
+        <p class="oc-price-card__price oc-price-card__price--yearly"><span class="oc-price-card__amount">€50</span><span class="oc-price-card__period">/year</span></p>
+        <ul class="oc-price-card__features">
+          <li class="oc-price-card__feature">50 invoices a month</li>
+          <li class="oc-price-card__feature oc-price-card__feature--excluded">Team members</li>
+        </ul>
+        <a class="oc-btn oc-btn--outline oc-price-card__cta" href="#starter">Choose Starter</a>
+      </article>
+      <article class="oc-price-card oc-price-card--featured oc-accent--violet">
+        <div class="oc-price-card__head"><h3 class="oc-price-card__name">Business</h3><span class="oc-price-card__discount">2 months free</span></div>
+        <p class="oc-price-card__desc">For growing companies.</p>
+        <div class="oc-segmented oc-price-card__toggle" role="radiogroup" aria-label="Billing period, Business">
+          <label class="oc-segmented-item"><input type="radio" name="oc-price-business" value="monthly"> Monthly</label>
+          <label class="oc-segmented-item"><input type="radio" name="oc-price-business" value="yearly" checked> Yearly</label>
+        </div>
+        <p class="oc-price-card__price oc-price-card__price--monthly"><span class="oc-price-card__amount">€29</span><span class="oc-price-card__period">/month</span></p>
+        <p class="oc-price-card__price oc-price-card__price--yearly"><span class="oc-price-card__amount">€290</span><span class="oc-price-card__period">/year</span><s class="oc-price-card__was">€348</s></p>
+        <ul class="oc-price-card__features">
+          <li class="oc-price-card__feature">Unlimited invoices</li>
+          <li class="oc-price-card__feature">Unlimited team members</li>
+          <li class="oc-price-card__feature">Priority support</li>
+        </ul>
+        <a class="oc-btn oc-price-card__cta" href="#business">Choose Business</a>
+      </article>
+    </div>
+    """
+}
+```
+
 A third option in the switch for a one-time price. Click the three periods.
 
 #### Monthly, yearly or lifetime
@@ -440,6 +512,28 @@ class PriceCardMonthlyYearlyOrLifetime extends Component
         <x-oc::button class="oc-price-card__cta" href="#studio">Choose Studio</x-oc::button>
     </x-oc::price-card>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-price-card">
+      <div class="oc-price-card__head"><h3 class="oc-price-card__name">Studio</h3></div>
+      <p class="oc-price-card__desc">A third radio with <code>value="lifetime"</code> shows a one-time price.</p>
+      <div class="oc-segmented oc-price-card__toggle" role="radiogroup" aria-label="Billing period, Studio">
+        <label class="oc-segmented-item"><input type="radio" name="oc-price-studio" value="monthly" checked> Monthly</label>
+        <label class="oc-segmented-item"><input type="radio" name="oc-price-studio" value="yearly"> Yearly</label>
+        <label class="oc-segmented-item"><input type="radio" name="oc-price-studio" value="lifetime"> Lifetime</label>
+      </div>
+      <p class="oc-price-card__price oc-price-card__price--monthly"><span class="oc-price-card__amount">€9</span><span class="oc-price-card__period">/month</span></p>
+      <p class="oc-price-card__price oc-price-card__price--yearly"><span class="oc-price-card__amount">€90</span><span class="oc-price-card__period">/year</span></p>
+      <p class="oc-price-card__price oc-price-card__price--lifetime"><span class="oc-price-card__amount">€249</span><span class="oc-price-card__period">once</span><span class="oc-price-card__note">All future updates</span></p>
+      <a class="oc-btn oc-price-card__cta" href="#studio">Choose Studio</a>
+    </article>
+    """
+}
 ```
 
 ## Reference

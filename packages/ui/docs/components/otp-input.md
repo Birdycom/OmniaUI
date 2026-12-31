@@ -76,6 +76,20 @@ class VerifyCode extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field">
+      <label class="oc-field-label" for="oc-otp-demo">Authentication code</label>
+      <input class="oc-otp oc-otp--len-6" id="oc-otp-demo" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" value="123">
+      <p class="oc-field-description">Enter the 6-digit code from your authenticator app.</p>
+    </div>
+    """
+}
+```
+
 ### Long codes: fit and group
 
 An 8-character code is wide for a phone. `.oc-otp--fit` lets the cells shrink with the room the parent gives (never larger than the normal size); the parent becomes the size reference. `.oc-otp--group` draws a darker divider after every `--oc-otp-group` cells (default 4), so "K7QM 2XPA" reads in two parts. It is still one input: paste, autofill and the caret work as before. This field is only 20rem wide.
@@ -139,6 +153,20 @@ class JoinGame extends Component
     <x-oc::wire.otp model="join" :length="8" complete="join" label="Join code" description="The 8 characters on the poster, letters and digits."
         class="oc-otp--fit oc-otp--group" style="--oc-otp-group: 4" inputmode="text" pattern="[A-Za-z0-9]*" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field inline-size-cap-20">
+      <label class="oc-field-label" for="oc-otp-join">Join code</label>
+      <input class="oc-otp oc-otp--fit oc-otp--group" id="oc-otp-join" name="join" type="text" inputmode="text" autocomplete="one-time-code" maxlength="8" style="--oc-otp-length: 8; --oc-otp-group: 4" value="K7QM">
+      <p class="oc-field-description">The 8 characters on the poster, letters and digits.</p>
+    </div>
+    """
+}
 ```
 
 ### Full code, focus and submit
@@ -256,6 +284,26 @@ class TwoFactor extends Component
         style="--oc-otp-length: 6" 
     />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <form class="oc-field" id="oc-otp-full-form">
+      <label class="oc-field-label" for="oc-otp-full">Authentication code</label>
+      <input class="oc-otp oc-otp--size-1.75" id="oc-otp-full" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--oc-otp-length: 6" value="482916">
+      <p class="oc-field-description">Click the field: the code stays in place.</p>
+    </form>
+    <script>
+      // submit once the sixth digit is in: the input already has its value here
+      document.getElementById('oc-otp-full').addEventListener('input', (e) => {
+        if (e.target.value.length === e.target.maxLength) e.target.form.requestSubmit();
+      });
+    </script>
+    """
+}
 ```
 
 ### Active cell and a code from outside
@@ -514,6 +562,44 @@ class MagicLink extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:clock-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- the active cell: load oc-form-extras.js once (npx omniaui copy-js form-extras) -->
+    <script type="module" src="/js/oc-form-extras.js"></script>
+    <div class="gap-1.5 grid inline-size-full align-items-start grid-cols-fit-64">
+      <div class="oc-field">
+        <label class="oc-field-label" for="oc-otp-active">Click a cell or type</label>
+        <input class="oc-otp oc-otp--len-6" id="oc-otp-active" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" value="48">
+        <p class="oc-field-description">The cell the next digit goes to is marked.</p>
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="oc-otp-link">Code from a link</label>
+        <input class="oc-otp oc-otp--len-6" id="oc-otp-link" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*">
+        <div class="gap-0.5 flex flex-wrap align-items-center">
+          <button type="button" class="oc-btn oc-btn--outline oc-btn--sm" id="oc-otp-link-fill">Fill from link</button>
+          <span class="oc-badge oc-badge--status" data-status="pending" id="oc-otp-link-state">
+            ${my_app.icons.webicon("mdi:clock-outline")}
+            Waiting
+          </span>
+        </div>
+      </div>
+    </div>
+    <script>
+      // a value set from script fires no input event: call your check yourself
+      const input = document.getElementById('code');
+      const verify = () => { if (input.value.length === input.maxLength) input.form?.requestSubmit(); };
+      input.addEventListener('input', verify);
+      input.value = new URLSearchParams(location.search).get('code') ?? '';
+      verify();
+    </script>
+    """
+}
+```
+
 ### Full width, large and tiles
 
 A team code on a tablet: `block` (`.oc-otp--block`) takes the full width of the parent and the cells share it, the digits scale with them. `size="lg"` (`.oc-otp--lg`) makes the digits larger. `tiles` (`.oc-otp--tiles`) draws a tile per character with a bar under it; the bar of the next cell takes the ring color while you type, and turns red with `aria-invalid`. Still one real input, and the width counts the spacing after the last character, so a full code never scrolls.
@@ -598,6 +684,35 @@ class JoinTeam extends Component
     <x-oc::wire.otp model="team" :length="6" complete="join" label="Team code" block size="lg" tiles
         inputmode="text" pattern="[A-Za-z0-9]*" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full grid-rows-1fr grid-cols-fit-64 align-items-stretch">
+      <div class="oc-card oc-card--p-1 block-size-full">
+        <div class="oc-field">
+          <label class="oc-field-label" for="oc-otp-team">Team code: block, lg</label>
+          <input class="oc-otp oc-otp--block oc-otp--lg oc-otp--len-6" id="oc-otp-team" name="team" type="text" inputmode="text" autocomplete="one-time-code" maxlength="6" value="K7Q">
+        </div>
+      </div>
+      <div class="oc-card oc-card--p-1 block-size-full">
+        <div class="oc-field">
+          <label class="oc-field-label" for="oc-otp-tiles">Team code: tiles, block</label>
+          <input class="oc-otp oc-otp--tiles oc-otp--block oc-otp--lg oc-otp--len-6" id="oc-otp-tiles" name="team2" type="text" inputmode="text" autocomplete="one-time-code" maxlength="6" value="M2X">
+        </div>
+      </div>
+      <div class="oc-card oc-card--p-1 block-size-full">
+        <div class="oc-field">
+          <label class="oc-field-label" for="oc-otp-tiles-sm">Tiles, normal size</label>
+          <input class="oc-otp oc-otp--tiles oc-otp--len-4" id="oc-otp-tiles-sm" name="pin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]*" value="12">
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

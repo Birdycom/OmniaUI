@@ -92,6 +92,23 @@ class ArticleBarcodes extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- Once per page (after npx omniaui copy-js barcode): draws every figure.oc-barcode -->
+    <script type="module" src="/js/oc-barcode.js"></script>
+
+    <figure class="oc-barcode oc-barcode--hero" data-value="5400000000010"></figure>
+    <figure class="oc-barcode" data-value="SKU-000105"></figure>
+    <figure class="oc-barcode" data-value="96385074"></figure>
+    <figure class="oc-barcode oc-barcode--compact" data-value="012345678905" data-format="UPC" data-digits="false"></figure>
+    <figure class="oc-barcode" data-value="5400000000018"></figure>
+    """
+}
+```
+
 ### In a card: bare, grouped digits, narrow
 
 `.oc-barcode--bare` drops the white plate and the border, so a barcode inside a card has no double frame; the bars take the text color (light on dark in dark mode, which phone scanners read; keep the default plate for print and labels). The digits are grouped like on a product: EAN-13 1 · 6 · 6, EAN-8 4 · 4, UPC-A 1 · 5 · 5 · 1 (`data-group="false"` keeps one run). A barcode never gets wider than its container: the SVG scales down.
@@ -191,6 +208,28 @@ class ArticleCard extends Component
     <strong>{{ $name }}</strong>
     <x-oc::barcode :value="$ean" variant="bare" wire:key="ean-{{ $ean }}" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- Once per page (after npx omniaui copy-js barcode): draws every figure.oc-barcode -->
+    <script type="module" src="/js/oc-barcode.js"></script>
+
+    <div class="oc-card oc-card--p-1 gap-0.5 grid justify-items-center">
+      <strong class="font-0.8">Article 1</strong>
+      <figure class="oc-barcode oc-barcode--bare" data-value="5400000000010"></figure>
+    </div>
+
+    <div class="inline-size-8">
+      <figure class="oc-barcode" data-value="5400000000010"></figure>
+    </div>
+
+    <figure class="oc-barcode" data-value="96385074" data-group="false"></figure>
+    """
+}
 ```
 
 ### Wrong check digit: Code 128 fallback
@@ -331,6 +370,32 @@ class ArticleLabel extends Component
         <x-oc::barcode :value="$upcCode" size="compact" wire:key="upc-{{ $upcCode }}" />
     </x-oc::form-field>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- once: <script type="module" src="/js/oc-barcode.js"></script> -->
+    <div class="gap-1 grid inline-size-full grid-cols-fit-56 grid-rows-1fr align-items-stretch">
+      <div class="oc-field oc-field--stretch">
+        <span class="oc-field-label">fallback="code128"</span>
+        <figure class="oc-barcode oc-barcode--compact" data-value="4006381333932" data-fallback="code128"></figure>
+      </div>
+      <div class="oc-field oc-field--stretch">
+        <span class="oc-field-label">Without fallback</span>
+        <figure class="oc-barcode oc-barcode--compact" data-value="4006381333932"></figure>
+      </div>
+      <div class="oc-field oc-field--stretch">
+        <span class="oc-field-label">12 digits: UPC-A</span>
+        <figure class="oc-barcode oc-barcode--compact" data-value="036000291452"></figure>
+      </div>
+    </div>
+    <!-- 12 digits with a valid UPC check digit: UPC-A -->
+    <figure class="oc-barcode" data-value="036000291452"></figure>
+    """
+}
 ```
 
 ### QR code
@@ -513,6 +578,48 @@ class OrderQr extends Component
     <x-oc::barcode format="QR" :value="'https://company1.example/order/'.$order" wire:key="qr-{{ $order }}" />
     <button type="button" class="oc-btn oc-btn--outline" wire:click="next">Next order</button>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- once: <script type="module" src="/js/oc-barcode.js"></script> -->
+    <div class="gap-1 grid inline-size-full grid-rows-1fr align-items-stretch grid-cols-fit-44">
+      <div class="oc-card oc-card--p-1 gap-0.7 grid block-size-full min-inline-0 text-center grid-rows-auto-1fr">
+        <strong>With its text</strong>
+        <div class="place-items-center grid min-inline-0">
+          <figure class="oc-barcode" data-format="QR" data-value="https://company1.example/order/1001"></figure>
+        </div>
+      </div>
+      <div class="oc-card oc-card--p-1 gap-0.7 grid block-size-full min-inline-0 text-center grid-rows-auto-1fr">
+        <strong>Bare, level H</strong>
+        <div class="place-items-center grid min-inline-0">
+          <figure class="oc-barcode oc-barcode--bare" data-format="QR" data-level="H" data-value="CUSTOMER-1" data-digits="false"></figure>
+        </div>
+      </div>
+      <div class="oc-card oc-card--p-1 gap-0.7 grid block-size-full min-inline-0 text-center grid-rows-auto-1fr">
+        <strong>In a code plate</strong>
+        <div class="place-items-center grid min-inline-0">
+          <figure class="oc-code-plate" data-mode="test">
+            <figure class="oc-barcode" data-format="QR" data-value="https://company1.example/test" data-digits="false"></figure>
+            <figcaption class="oc-code-plate__caption">Test</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="oc-card oc-card--p-1 gap-0.7 grid block-size-full min-inline-0 text-center grid-rows-auto-1fr">
+        <strong>In a button</strong>
+        <div class="place-items-center grid min-inline-0">
+          <button class="oc-btn oc-btn--outline" type="button">
+            <figure class="oc-barcode" data-format="QR" data-value="https://company1.example/checkin/1" data-digits="false"></figure>
+            <span>Check in</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 To make barcodes (type a value, see it live, download a print-ready SVG) use the [Barcode maker block](https://omniaui.eu/ui/blocks/barcode-maker) of OmniaUI Pro. In your own code the free `barcodeFile(value, options)` gives the SVG text, for a label or a PDF.

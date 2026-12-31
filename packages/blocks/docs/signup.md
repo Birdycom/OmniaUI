@@ -156,6 +156,51 @@ class Register extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-authpage oc-block-authpage--plain">
+      <form class="oc-block-authcard" action="#" method="post">
+        <span class="oc-block-authcard-logo"><svg data-icon="mdi:layers-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 18.54l7.37-5.74L21 14.07l-9 7l-9-7l1.62-1.26zM12 16L3 9l9-7l9 7zm0-11.47L6.26 9L12 13.47L17.74 9z" /></svg></span>
+        <div class="oc-block-authcard-head">
+          <h2 class="oc-block-authcard-title">Create an account</h2>
+          <p class="oc-block-authcard-text">Enter your information to get started</p>
+        </div>
+        <div class="oc-block-authcard-fields">
+          <div class="oc-field">
+            <label class="oc-field-label" for="oc-signup01-name">Full name</label>
+            <input class="oc-input" id="oc-signup01-name" name="text" type="text" autocomplete="name" required placeholder="Contact 1">
+          </div>
+          <div class="oc-field">
+            <label class="oc-field-label" for="oc-signup01-email">E-mail</label>
+            <input class="oc-input" id="oc-signup01-email" name="email" type="email" autocomplete="email" required placeholder="name@company1.example">
+          </div>
+          <div class="oc-field">
+            <label class="oc-field-label" for="oc-signup01-password">Password</label>
+            <div class="oc-input-reveal">
+              <input class="oc-input" id="oc-signup01-password" name="oc-signup01-password" type="password" autocomplete="new-password" required>
+              <button class="oc-input-reveal-button" type="button" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+            </div>
+          </div>
+          <div class="oc-field">
+            <label class="oc-field-label" for="oc-signup01-confirm">Confirm password</label>
+            <div class="oc-input-reveal">
+              <input class="oc-input" id="oc-signup01-confirm" name="oc-signup01-confirm" type="password" autocomplete="new-password" required>
+              <button class="oc-input-reveal-button" type="button" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+            </div>
+          </div>
+          <p class="oc-block-authcard-hint">Must be at least 8 characters long.</p>
+          <button class="oc-btn oc-block-authcard-submit" type="submit">Create account</button>
+        </div>
+        <p class="oc-block-authcard-foot">Already have an account? <a href="#">Sign in</a></p>
+      </form>
+    </div>
+    """
+}
+```
+
 ### Signup 02 - Split with image panel
 
 Registration form next to a brand panel with a quote; the panel hides on narrow containers. Snippet: `signup-02` (`npx omniaui add signup-02`).
@@ -327,6 +372,54 @@ class RegisterSplit extends Component
         <x-slot:footer>Already registered? <a href="/login" wire:navigate>Sign in</a></x-slot:footer>
     </x-oc::block.signup-02>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-authduo oc-block-authduo--reverse">
+      <div class="oc-block-authduo-grid">
+        <aside class="oc-block-authduo-panel oc-block-authduo-panel--image">
+          <a class="oc-block-authduo-logo" href="#"><svg data-icon="mdi:layers-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 18.54l7.37-5.74L21 14.07l-9 7l-9-7l1.62-1.26zM12 16L3 9l9-7l9 7zm0-11.47L6.26 9L12 13.47L17.74 9z" /></svg> Company 1</a>
+          <blockquote class="oc-block-authduo-quote">
+            <p>“Setup took ten minutes and the whole team was on board by lunch.”</p>
+            <footer>Customer 3, product manager</footer>
+          </blockquote>
+        </aside>
+        <div class="oc-block-authduo-form">
+          <form class="oc-block-authcard oc-block-authcard--flat" action="#" method="post">
+            <div class="oc-block-authcard-head">
+              <h2 class="oc-block-authcard-title">Create your account</h2>
+              <p class="oc-block-authcard-text">Free for 14 days, no card needed</p>
+            </div>
+            <div class="oc-block-authcard-fields">
+              <div class="oc-field">
+                <label class="oc-field-label" for="oc-signup02-name">Full name</label>
+                <input class="oc-input" id="oc-signup02-name" name="text" type="text" autocomplete="name" required placeholder="Contact 1">
+              </div>
+              <div class="oc-field">
+                <label class="oc-field-label" for="oc-signup02-email">E-mail</label>
+                <input class="oc-input" id="oc-signup02-email" name="email" type="email" autocomplete="email" required placeholder="name@company1.example">
+              </div>
+              <div class="oc-field">
+                <label class="oc-field-label" for="oc-signup02-password">Password</label>
+                <div class="oc-input-reveal">
+                  <input class="oc-input" id="oc-signup02-password" name="oc-signup02-password" type="password" autocomplete="new-password" required>
+                  <button class="oc-input-reveal-button" type="button" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+                </div>
+              </div>
+              <label><input class="oc-checkbox" type="checkbox" name="terms" required> I agree to the <a class="oc-link" href="#">terms</a></label>
+              <button class="oc-btn oc-block-authcard-submit" type="submit">Create account</button>
+            </div>
+            <p class="oc-block-authcard-foot">Already registered? <a href="#">Sign in</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Signup 03 - Muted background with social buttons

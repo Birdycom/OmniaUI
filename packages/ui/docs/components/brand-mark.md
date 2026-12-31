@@ -87,6 +87,22 @@ class BrandMarkInTheHeader extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <a class="oc-brand-mark" href="/" aria-label="Company 1, home">
+      <svg class="oc-brand-mark__icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="oc-brand-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--oc-brand-1)"/><stop offset="1" stop-color="var(--oc-brand-2)"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#oc-brand-grad)"/><path d="M12 27V13h9a5 5 0 0 1 0 10h-5v4z" fill="var(--oc-background)"/></svg>
+      <span class="oc-brand-mark__text">
+        <span class="oc-brand-mark__word">Company<span class="oc-brand-mark__accent">1</span></span>
+        <span class="oc-brand-mark__tagline">Software &amp; IT</span>
+      </span>
+    </a>
+    """
+}
+```
+
 ### Sizes
 
 The three sizes. Each one scales the icon, the word and the tagline together.
@@ -208,6 +224,36 @@ class BrandMarkSizes extends Component
         <x-slot:icon><svg class="oc-brand-mark__icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="oc-brand-grad-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--oc-brand-1)"/><stop offset="1" stop-color="var(--oc-brand-2)"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#oc-brand-grad-lg)"/><path d="M12 27V13h9a5 5 0 0 1 0 10h-5v4z" fill="var(--oc-background)"/></svg></x-slot:icon>
     </x-oc::brand-mark>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <a class="oc-brand-mark oc-brand-mark--sm" href="/" aria-label="Company 1, home">
+      <svg class="oc-brand-mark__icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="oc-brand-grad-sm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--oc-brand-1)"/><stop offset="1" stop-color="var(--oc-brand-2)"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#oc-brand-grad-sm)"/><path d="M12 27V13h9a5 5 0 0 1 0 10h-5v4z" fill="var(--oc-background)"/></svg>
+      <span class="oc-brand-mark__text">
+        <span class="oc-brand-mark__word">Company<span class="oc-brand-mark__accent">1</span></span>
+        <span class="oc-brand-mark__tagline">Software &amp; IT</span>
+      </span>
+    </a>
+    <a class="oc-brand-mark" href="/" aria-label="Company 1, home">
+      <svg class="oc-brand-mark__icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="oc-brand-grad-md" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--oc-brand-1)"/><stop offset="1" stop-color="var(--oc-brand-2)"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#oc-brand-grad-md)"/><path d="M12 27V13h9a5 5 0 0 1 0 10h-5v4z" fill="var(--oc-background)"/></svg>
+      <span class="oc-brand-mark__text">
+        <span class="oc-brand-mark__word">Company<span class="oc-brand-mark__accent">1</span></span>
+        <span class="oc-brand-mark__tagline">Software &amp; IT</span>
+      </span>
+    </a>
+    <a class="oc-brand-mark oc-brand-mark--lg" href="/" aria-label="Company 1, home">
+      <svg class="oc-brand-mark__icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="oc-brand-grad-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--oc-brand-1)"/><stop offset="1" stop-color="var(--oc-brand-2)"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#oc-brand-grad-lg)"/><path d="M12 27V13h9a5 5 0 0 1 0 10h-5v4z" fill="var(--oc-background)"/></svg>
+      <span class="oc-brand-mark__text">
+        <span class="oc-brand-mark__word">Company<span class="oc-brand-mark__accent">1</span></span>
+        <span class="oc-brand-mark__tagline">Software &amp; IT</span>
+      </span>
+    </a>
+    """
+}
 ```
 
 ## Reference

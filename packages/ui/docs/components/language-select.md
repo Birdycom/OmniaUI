@@ -140,6 +140,34 @@ class ShopSettings extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.5 flex flex-wrap align-items-center">
+      <label class="oc-language-select">
+        <span class="oc-language-select-icon" aria-hidden="true"><svg data-icon="mdi:web" viewBox="0 0 24 24" fill="currentColor"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2" /></svg></span>
+        <select class="oc-language-select-control" name="locale" aria-label="Language">
+          <option value="en" selected>English</option>
+          <option value="nl">Nederlands</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </label>
+      <label class="oc-language-select oc-language-select--currency">
+        <span class="oc-language-select-icon" aria-hidden="true">€</span>
+        <select class="oc-language-select-control" name="currency" aria-label="Currency">
+          <option value="EUR" selected>EUR</option>
+          <option value="USD">USD</option>
+          <option value="GBP">GBP</option>
+        </select>
+      </label>
+    </div>
+    """
+}
+```
+
 ### Ghost, in a header bar
 
 `--ghost` removes the frame until hover or focus. Short codes (`EN`, `NL`) keep it small.
@@ -243,6 +271,28 @@ class LanguageSelectGhost extends Component
         </div>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="round-theme border border-solid border-border p-inline-1 pv-0.5 flex align-items-center justify-between">
+      <strong>Brand</strong>
+      <div class="gap-0.5 flex align-items-center">
+        <label class="oc-language-select oc-language-select--ghost">
+          <span class="oc-language-select-icon" aria-hidden="true"><svg data-icon="mdi:web" viewBox="0 0 24 24" fill="currentColor"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2" /></svg></span>
+          <select class="oc-language-select-control" aria-label="Language"><option>EN</option><option selected>NL</option><option>FR</option></select>
+        </label>
+        <label class="oc-language-select oc-language-select--ghost oc-language-select--currency">
+          <span class="oc-language-select-icon" aria-hidden="true">$$</span>
+          <select class="oc-language-select-control" aria-label="Currency"><option>USD</option><option>EUR</option></select>
+        </label>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Only the code, in a title bar
@@ -350,6 +400,26 @@ class LanguageSelectCode extends Component
         <x-oc::language-select ghost code value="nl" :options="['en' => 'English', 'nl' => 'Nederlands', 'fr' => 'Français', 'de' => 'Deutsch']" />
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="round-theme border border-solid border-border pv-0.2 flex align-items-center justify-between inline-size-cap-20 pr-0.2 pl-0.7">
+      <strong>App 1</strong>
+      <label class="oc-language-select oc-language-select--ghost oc-language-select--code" data-code="NL">
+        <select class="oc-language-select-control" aria-label="Language">
+          <option value="en">English</option>
+          <option value="nl" selected>Nederlands</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </label>
+    </div>
+    """
+}
 ```
 
 ### The open list
@@ -471,6 +541,26 @@ class LanguageSelectDropdown extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button type="button" class="oc-language-select" popovertarget="oc-language-menu" aria-label="Language: Nederlands">
+      <span class="oc-language-select-icon" aria-hidden="true"><svg data-icon="mdi:web" viewBox="0 0 24 24" fill="currentColor"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg></span>
+      Nederlands
+    </button>
+    <div class="oc-dropdown-menu" id="oc-language-menu" popover>
+      <div class="oc-dropdown-label">Language</div>
+      <a class="oc-dropdown-item" role="menuitemradio" aria-checked="false" href="?lang=en" hreflang="en" lang="en">English</a>
+      <a class="oc-dropdown-item" role="menuitemradio" aria-checked="true" href="?lang=nl" hreflang="nl" lang="nl">Nederlands</a>
+      <a class="oc-dropdown-item" role="menuitemradio" aria-checked="false" href="?lang=fr" hreflang="fr" lang="fr">Français</a>
+      <a class="oc-dropdown-item" role="menuitemradio" aria-checked="false" href="?lang=de" hreflang="de" lang="de">Deutsch</a>
+    </div>
+    """
+}
+```
+
 ### Menu with flags
 
 The language menu of an app header: the button shows the flag and the code of the current language, the list shows each language with its flag, its name in that language (`lang="…"`, so screen readers read it right), its code, and a check at the current one (`aria-current="true"`). It is a popover (`popovertarget`), so it opens, closes with Esc or a click outside, and works with the keyboard without any script. On your site each item is a link to the page in that language (`hreflang`); in this demo the items only close the menu. React `LanguageMenu`, Vue `OcLanguageMenu` and Blade `React LanguageMenu and Vue OcLanguageMenu draw the flags as inline SVGlt;x-oc::language-menuReact LanguageMenu and Vue OcLanguageMenu draw the flags as inline SVGgt;` (since v0.17.0) draw the flags as inline SVG (see [Webicon](./webicon.md)), without the Iconify script: `flag:nl-4x3`, `be`, `fr`, `de`, `gb`, `it` and `us` are built in, any other flag you register once with `addWebicons`.
@@ -556,6 +646,30 @@ class LanguageSelectMenuWithFlags extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/flag omniaui webicons flag:de-4x3 flag:es-4x3 flag:fr-4x3 flag:gb-4x3 flag:nl-4x3 --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex justify-between gap-1 w-full round-theme border border-solid border-border ph-0.7 pv-0.5 align-items-center">
+      <strong>Company 1</strong>
+      <button type="button" class="oc-language-select oc-language-select--ghost" popovertarget="oc-lang-flags" aria-label="Language: Nederlands">
+        <span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:nl-4x3")}</span>
+        <span class="oc-language-select-code">NL</span>
+      </button>
+      <div class="oc-dropdown-menu oc-language-menu" id="oc-lang-flags" popover aria-label="Language">
+        <a class="oc-dropdown-item" href="/en/" hreflang="en" lang="en"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:gb-4x3")}</span><span>English</span><span class="oc-language-menu-code" aria-hidden="true">EN</span></a>
+        <a class="oc-dropdown-item" href="/nl/" hreflang="nl" lang="nl" aria-current="true"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:nl-4x3")}</span><span>Nederlands</span><span class="oc-language-menu-code" aria-hidden="true">NL</span></a>
+        <a class="oc-dropdown-item" href="/fr/" hreflang="fr" lang="fr"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:fr-4x3")}</span><span>Français</span><span class="oc-language-menu-code" aria-hidden="true">FR</span></a>
+        <a class="oc-dropdown-item" href="/de/" hreflang="de" lang="de"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:de-4x3")}</span><span>Deutsch</span><span class="oc-language-menu-code" aria-hidden="true">DE</span></a>
+        <a class="oc-dropdown-item" href="/es/" hreflang="es" lang="es"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:es-4x3")}</span><span>Español</span><span class="oc-language-menu-code" aria-hidden="true">ES</span></a>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Flags from the language code
 
 With `flags="auto"` you leave `flag` out of the options: the menu takes the flag from the language code. A region in the code wins (`nl-BE` shows Belgium, `en-US` the United States), otherwise the usual country of the language (`en` gb, `da` dk, `nl` nl). A `flag` on an option still wins, and `flagFor(code)` sets your own choice per language. The same rule is exported as `languageFlag(code)` (React, Vue) and `Webicons::languageFlag()` (Laravel). Flags other than the built-in seven you add with `npx omniaui webicons flag:es-4x3`.
@@ -639,6 +753,29 @@ class LanguageSelectFlagsFromTheLanguageCode extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/flag omniaui webicons flag:be-4x3 flag:de-4x3 flag:gb-4x3 --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex justify-between gap-1 w-full round-theme border border-solid border-border ph-0.7 pv-0.5 align-items-center">
+      <strong>Company 1</strong>
+      <button type="button" class="oc-language-select oc-language-select--ghost" popovertarget="oc-lang-auto" aria-label="Language: Nederlands (België)">
+        <span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:be-4x3")}</span>
+        <span class="oc-language-select-code">NL</span>
+      </button>
+      <div class="oc-dropdown-menu oc-language-menu" id="oc-lang-auto" popover aria-label="Language">
+        <button type="button" class="oc-dropdown-item" lang="en" popovertarget="oc-lang-auto" popovertargetaction="hide"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:gb-4x3")}</span><span>English</span><span class="oc-language-menu-code" aria-hidden="true">EN</span></button>
+        <button type="button" class="oc-dropdown-item" lang="nl-BE" popovertarget="oc-lang-auto" popovertargetaction="hide" aria-current="true"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:be-4x3")}</span><span>Nederlands</span><span class="oc-language-menu-code" aria-hidden="true">NL</span></button>
+        <button type="button" class="oc-dropdown-item" lang="fr-BE" popovertarget="oc-lang-auto" popovertargetaction="hide"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:be-4x3")}</span><span>Français</span><span class="oc-language-menu-code" aria-hidden="true">FR</span></button>
+        <button type="button" class="oc-dropdown-item" lang="de" popovertarget="oc-lang-auto" popovertargetaction="hide"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:de-4x3")}</span><span>Deutsch</span><span class="oc-language-menu-code" aria-hidden="true">DE</span></button>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Icon only, for a compact header
 
 `--icon` makes the trigger a round button with only the current flag, or the globe when you do not use flags. The name goes in `aria-label` and in a tooltip under the button (`oc-tooltip oc-tooltip--bottom`), which steps aside while the menu is open. Hover or Tab to a button to see the tooltip, press Enter to open the list.
@@ -716,6 +853,39 @@ class LanguageSelectIconOnly extends Component
     <x-oc::language-menu compact ghost value="fr" :options="['fr' => ['label' => 'Français', 'flag' => 'flag:fr-4x3', 'href' => '/fr/'], 'en' => ['label' => 'English', 'flag' => 'flag:gb-4x3', 'href' => '/en/']]" />
     <x-oc::language-menu compact value="en" :options="['en' => ['label' => 'English', 'href' => '/en/'], 'nl' => ['label' => 'Nederlands', 'href' => '/nl/']]" />
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/flag -p @iconify-json/mdi omniaui webicons flag:de-4x3 flag:es-4x3 flag:fr-4x3 flag:gb-4x3 flag:nl-4x3 mdi:web --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex justify-between gap-1 w-full round-theme border border-solid border-border ph-0.7 pv-0.5 align-items-center">
+      <strong>Company 1</strong>
+      <div class="flex gap-1 align-items-center">
+        <button type="button" class="oc-language-select oc-language-select--ghost oc-language-select--icon oc-tooltip oc-tooltip--bottom" popovertarget="oc-lang-icon" aria-label="Language: Français" data-tooltip="Language: Français">
+          <span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:fr-4x3")}</span>
+        </button>
+        <div class="oc-dropdown-menu oc-language-menu" id="oc-lang-icon" popover aria-label="Language">
+          <a class="oc-dropdown-item" href="/en/" hreflang="en" lang="en"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:gb-4x3")}</span><span>English</span><span class="oc-language-menu-code" aria-hidden="true">EN</span></a>
+          <a class="oc-dropdown-item" href="/nl/" hreflang="nl" lang="nl"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:nl-4x3")}</span><span>Nederlands</span><span class="oc-language-menu-code" aria-hidden="true">NL</span></a>
+          <a class="oc-dropdown-item" href="/fr/" hreflang="fr" lang="fr" aria-current="true"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:fr-4x3")}</span><span>Français</span><span class="oc-language-menu-code" aria-hidden="true">FR</span></a>
+          <a class="oc-dropdown-item" href="/de/" hreflang="de" lang="de"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:de-4x3")}</span><span>Deutsch</span><span class="oc-language-menu-code" aria-hidden="true">DE</span></a>
+          <a class="oc-dropdown-item" href="/es/" hreflang="es" lang="es"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:es-4x3")}</span><span>Español</span><span class="oc-language-menu-code" aria-hidden="true">ES</span></a>
+        </div>
+        <button type="button" class="oc-language-select oc-language-select--icon oc-tooltip oc-tooltip--bottom" popovertarget="oc-lang-globe" aria-label="Language: English" data-tooltip="Language: English">
+          <span class="oc-language-select-icon" aria-hidden="true">${my_app.icons.webicon("mdi:web")}</span>
+        </button>
+        <div class="oc-dropdown-menu oc-language-menu" id="oc-lang-globe" popover aria-label="Language">
+          <a class="oc-dropdown-item" href="/en/" hreflang="en" lang="en" aria-current="true"><span>English</span><span class="oc-language-menu-code" aria-hidden="true">EN</span></a>
+          <a class="oc-dropdown-item" href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span><span class="oc-language-menu-code" aria-hidden="true">NL</span></a>
+          <a class="oc-dropdown-item" href="/fr/" hreflang="fr" lang="fr"><span>Français</span><span class="oc-language-menu-code" aria-hidden="true">FR</span></a>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

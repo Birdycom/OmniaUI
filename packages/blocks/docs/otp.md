@@ -130,6 +130,33 @@ class VerifyCode extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-authpage oc-block-authpage--plain">
+      <form class="oc-block-authcard" action="#" method="post">
+        <span class="oc-block-authcard-logo"><svg data-icon="mdi:shield-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 11c0 5.55-3.84 10.74-9 12c-5.16-1.26-9-6.45-9-12V5l9-4l9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21" /></svg></span>
+        <div class="oc-block-authcard-head">
+          <h2 class="oc-block-authcard-title">Enter verification code</h2>
+          <p class="oc-block-authcard-text">We sent a 6-digit code to your e-mail</p>
+        </div>
+        <div class="oc-block-authcard-fields">
+          <div class="oc-field">
+            <label class="oc-field-label" for="oc-otp01-code">Verification code</label>
+            <input class="oc-otp oc-otp--len-6" id="oc-otp01-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*">
+            <p class="oc-field-description">Enter the 6-digit code we sent to name@company1.example.</p>
+          </div>
+          <button class="oc-btn oc-block-authcard-submit" type="submit">Verify</button>
+        </div>
+        <p class="oc-block-authcard-foot">Didn't receive the code? <a href="#">Resend</a></p>
+      </form>
+    </div>
+    """
+}
+```
+
 ### OTP 02 - Split layout
 
 Verification form beside a brand panel (container-query split). Snippet: `otp-02` (`npx omniaui add otp-02`). The demo uses the `--photo` panel; photo: names carved by 19th-century travellers on the temple of Dendera, by Serge Cools (Birdycom).
@@ -272,6 +299,43 @@ class TwoFactorChallenge extends Component
         <x-slot:footer>Lost your device? <a href="/two-factor/recovery">Use a recovery code</a></x-slot:footer>
     </x-oc::block.otp-02>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-authduo">
+      <div class="oc-block-authduo-grid">
+        <aside class="oc-block-authduo-panel oc-block-authduo-panel--photo" style="--oc-authduo-photo: url('/img/blocks/otp-split-photo.webp')">
+          <a class="oc-block-authduo-logo" href="#"><svg data-icon="mdi:layers-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 18.54l7.37-5.74L21 14.07l-9 7l-9-7l1.62-1.26zM12 16L3 9l9-7l9 7zm0-11.47L6.26 9L12 13.47L17.74 9z" /></svg> Company 1</a>
+          <blockquote class="oc-block-authduo-quote">
+            <p>“Two-step verification keeps our client data where it belongs.”</p>
+            <footer>Security team</footer>
+          </blockquote>
+        </aside>
+        <div class="oc-block-authduo-form">
+          <form class="oc-block-authcard oc-block-authcard--flat" action="#" method="post">
+            <div class="oc-block-authcard-head">
+              <h2 class="oc-block-authcard-title">Verify your login</h2>
+              <p class="oc-block-authcard-text">Enter the code from your authenticator app</p>
+            </div>
+            <div class="oc-block-authcard-fields">
+              <div class="oc-field">
+                <label class="oc-field-label" for="oc-otp02-code">Verification code</label>
+                <input class="oc-otp oc-otp--len-6" id="oc-otp02-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" value="482">
+                <p class="oc-field-description">Enter the 6-digit code we sent to your authenticator app.</p>
+              </div>
+              <button class="oc-btn oc-block-authcard-submit" type="submit">Verify</button>
+            </div>
+            <p class="oc-block-authcard-foot">Lost your device? <a href="#">Use a recovery code</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### OTP 03 - Four digits with back link

@@ -182,6 +182,35 @@ class ViewMenu extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" popovertarget="oc-dd-extras">Open menu</button>
+    <div class="oc-dropdown-menu" id="oc-dd-extras" popover="" role="menu">
+      <div class="oc-dropdown-label">Appearance</div>
+      <button class="oc-dropdown-item" type="button" role="menuitemcheckbox" aria-checked="true">Status bar <span class="oc-dropdown-shortcut">Ctrl B</span></button>
+      <button class="oc-dropdown-item" type="button" role="menuitemcheckbox" aria-checked="false">Activity bar</button>
+      <div class="oc-dropdown-separator" role="separator"></div>
+      <div class="oc-dropdown-label">Panel position</div>
+      <button class="oc-dropdown-item" type="button" role="menuitemradio" aria-checked="false">Top</button>
+      <button class="oc-dropdown-item" type="button" role="menuitemradio" aria-checked="true">Bottom</button>
+      <div class="oc-dropdown-separator" role="separator"></div>
+      <div class="oc-dropdown-sub">
+        <button class="oc-dropdown-item" type="button" role="menuitem" aria-haspopup="menu">More tools</button>
+        <div class="oc-dropdown-submenu" role="menu">
+          <button class="oc-dropdown-item" type="button" role="menuitem">Save page as…</button>
+          <button class="oc-dropdown-item" type="button" role="menuitem">Developer tools</button>
+        </div>
+      </div>
+      <button class="oc-dropdown-item" type="button" role="menuitem" aria-disabled="true">Disabled item</button>
+      <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" role="menuitem">Delete</button>
+    </div>
+    """
+}
+```
+
 ### With icons
 
 Put a `.oc-dropdown-icon` first in an item: a 1rem webicon in the muted color that takes the text color on hover (and red on a destructive item). "Mark as paid" has no icon and its label still starts in the same column. Open the menu and move through it with Tab.
@@ -305,6 +334,26 @@ class InvoiceActions extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:content-copy mdi:delete-outline mdi:email-outline mdi:pencil-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" popovertarget="oc-dd-icons">Actions</button>
+    <div class="oc-dropdown-menu" id="oc-dd-icons" popover="" role="menu">
+      <div class="oc-dropdown-label">Invoice 1</div>
+      <button class="oc-dropdown-item" type="button" role="menuitem"><span class="oc-dropdown-icon" aria-hidden="true">${my_app.icons.webicon("mdi:pencil-outline")}</span>Edit <span class="oc-dropdown-shortcut">E</span></button>
+      <button class="oc-dropdown-item" type="button" role="menuitem"><span class="oc-dropdown-icon" aria-hidden="true">${my_app.icons.webicon("mdi:content-copy")}</span>Duplicate</button>
+      <button class="oc-dropdown-item" type="button" role="menuitem"><span class="oc-dropdown-icon" aria-hidden="true">${my_app.icons.webicon("mdi:email-outline")}</span>Send to Customer 1</button>
+      <button class="oc-dropdown-item" type="button" role="menuitem">Mark as paid</button>
+      <div class="oc-dropdown-separator" role="separator"></div>
+      <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" role="menuitem"><span class="oc-dropdown-icon" aria-hidden="true">${my_app.icons.webicon("mdi:delete-outline")}</span>Delete</button>
+    </div>
+    """
+}
+```
+
 ### With a description and a tinted icon
 
 For a menu where each choice needs a word of explanation: wrap the label in `.oc-dropdown-text` and add a `.oc-dropdown-desc` under it, a muted second line that may wrap (the menu stays at most 22rem wide). `.oc-dropdown-icon--primary`, `--success`, `--warning`, `--destructive` or `--muted` put the icon in a soft tinted square of that color, so the kinds are easy to tell apart. React and Vue: `description` and `iconTone` on the item; Blade: `'description'` and `'tone'`.
@@ -396,6 +445,23 @@ class NewStepMenu extends Component
         @endforeach
     </x-oc::dropdown>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:help-circle-outline mdi:map-marker-outline mdi:qrcode mdi:text --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" popovertarget="oc-dd-desc">New step</button>
+    <div class="oc-dropdown-menu" id="oc-dd-desc" popover="" role="menu">
+      <button class="oc-dropdown-item" type="button" role="menuitem"><span class="oc-dropdown-icon oc-dropdown-icon--primary" aria-hidden="true">${my_app.icons.webicon("mdi:map-marker-outline")}</span><span class="oc-dropdown-text"><span>Location</span><span class="oc-dropdown-desc">Reached when the visitor is near the spot</span></span></button>
+      <button class="oc-dropdown-item" type="button" role="menuitem"><span class="oc-dropdown-icon oc-dropdown-icon--success" aria-hidden="true">${my_app.icons.webicon("mdi:qrcode")}</span><span class="oc-dropdown-text"><span>Scan</span><span class="oc-dropdown-desc">Unlocked by scanning a printed code</span></span></button>
+      <button class="oc-dropdown-item" type="button" role="menuitem"><span class="oc-dropdown-icon oc-dropdown-icon--warning" aria-hidden="true">${my_app.icons.webicon("mdi:help-circle-outline")}</span><span class="oc-dropdown-text"><span>Question</span><span class="oc-dropdown-desc">A question with one or more right answers</span></span></button>
+      <button class="oc-dropdown-item" type="button" role="menuitem"><span class="oc-dropdown-icon oc-dropdown-icon--muted" aria-hidden="true">${my_app.icons.webicon("mdi:text")}</span><span class="oc-dropdown-text"><span>Text only</span><span class="oc-dropdown-desc">Information without a task</span></span></button>
+    </div>
+    """
+}
 ```
 
 ## Reference

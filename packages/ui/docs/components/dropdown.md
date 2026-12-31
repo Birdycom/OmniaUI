@@ -169,6 +169,32 @@ class AccountMenu extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex flex-wrap gap-2">
+      <button class="oc-btn oc-btn--outline" popovertarget="oc-menu-demo">Options ▾</button>
+      <div class="oc-dropdown-menu" id="oc-menu-demo" popover="">
+        <div class="oc-dropdown-label">My account</div>
+        <a class="oc-dropdown-item" href="#css-first">Profile</a>
+        <a class="oc-dropdown-item" href="#css-first">Settings</a>
+        <a class="oc-dropdown-item" href="#css-first">Keyboard shortcuts</a>
+        <div class="oc-dropdown-separator"></div>
+        <a class="oc-dropdown-item" href="#css-first">Log out</a>
+      </div>
+      <button class="oc-btn" popovertarget="oc-menu-demo-2">Create ▾</button>
+      <div class="oc-dropdown-menu" id="oc-menu-demo-2" popover="">
+        <button class="oc-dropdown-item" popovertarget="oc-menu-demo-2" popovertargetaction="hide">New page</button>
+        <button class="oc-dropdown-item" popovertarget="oc-menu-demo-2" popovertargetaction="hide">New block</button>
+        <button class="oc-dropdown-item" popovertarget="oc-menu-demo-2" popovertargetaction="hide">New component</button>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Class toggle (for existing scripts)
 
 If your app already toggles classes, wrap button + menu in `.oc-dropdown` and add `.is-open`. This menu is positioned inside the page, so give its container enough room (it is not in the top layer). The components do this with `mode="toggle"`: React `open` / `onOpenChange`, Vue `v-model:open`, Blade `open` plus a small script (or `:script="false"` and `trigger-attributes` for Livewire). An item click, a click outside and Esc close it.
@@ -288,6 +314,26 @@ class OptionsMenu extends Component
         <x-oc::dropdown.item href="/logout" wire:navigate>Sign out</x-oc::dropdown.item>
     </x-oc::dropdown>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-dropdown" id="demo-dropdown">
+      <button class="oc-btn oc-btn--outline" onclick="this.parentElement.classList.toggle('is-open')">Options ▾</button>
+      <div class="oc-dropdown-menu">
+        <span class="oc-dropdown-label">My Account</span>
+        <button class="oc-dropdown-item">Profile</button>
+        <button class="oc-dropdown-item">Settings</button>
+        <div class="oc-dropdown-separator"></div>
+        <button class="oc-dropdown-item">Sign out</button>
+      </div>
+    </div>
+    <!-- your script: dropdown.classList.toggle("is-open") -->
+    """
+}
 ```
 
 ### Radio group
@@ -413,6 +459,33 @@ class SortMenu extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" popovertarget="demo-dropdown-radio">Sort by</button>
+    <div class="oc-dropdown-menu" id="demo-dropdown-radio" popover="">
+      <span class="oc-dropdown-label">Sort by</span>
+      <div class="oc-dropdown-radio-group" role="group" onclick="const i=event.target.closest('[role=menuitemradio]');if(i)for(const b of this.querySelectorAll('[role=menuitemradio]'))b.setAttribute('aria-checked',String(b===i))">
+        <button class="oc-dropdown-item" type="button" role="menuitemradio" aria-checked="true" data-value="name">
+          <span class="oc-dropdown-check" aria-hidden="true"></span>
+          Name
+        </button>
+        <button class="oc-dropdown-item" type="button" role="menuitemradio" aria-checked="false" data-value="date">
+          <span class="oc-dropdown-check" aria-hidden="true"></span>
+          Date added
+        </button>
+        <button class="oc-dropdown-item" type="button" role="menuitemradio" aria-checked="false" data-value="amount">
+          <span class="oc-dropdown-check" aria-hidden="true"></span>
+          Amount
+        </button>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Side, align and your own trigger
 
 `side` (top, right, bottom, left) and `align` (start, center, end) place the menu, like a popover: `data-side` and `data-align` on `.oc-dropdown-menu` (default bottom start; it still flips when there is no room, and the toggle mode uses fixed places). React `triggerAsChild` and Vue `trigger-as-child` put the wiring (`popovertarget`, or the toggle click) on your own trigger element instead of an outline button. React `DropdownItem asChild` and Vue `OcDropdownItem as-child` render your router link (or `<a>`) as the item, with the icon, description and hint around its text; a click closes the menu. Blade: `side` and `align` on `<x-oc::dropdown>`; a trigger slot is your own element with `popovertarget`, and `<x-oc::dropdown.item href wire:navigate>` is already a link.
@@ -532,6 +605,25 @@ class CustomerActions extends Component
         <x-oc::dropdown.item destructive wire:click="archive">Archive</x-oc::dropdown.item>
     </x-oc::dropdown>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex inline-size-full justify-flex-end p-block-start-9">
+      <button class="oc-btn oc-btn--outline oc-btn--icon" type="button" popovertarget="oc-menu-side" aria-label="Customer actions"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false" data-webicon="mdi:dots-horizontal" class="font-1.2"><path d="M16 12a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2" /></svg></button>
+      <div class="oc-dropdown-menu" id="oc-menu-side" data-side="top" data-align="end" popover="">
+        <div class="oc-dropdown-label">Customer 1</div>
+        <a class="oc-dropdown-item" href="#profile">Profile<span class="oc-dropdown-hint">Ctrl P</span></a>
+        <a class="oc-dropdown-item" href="#invoices">Invoices</a>
+        <div class="oc-dropdown-separator"></div>
+        <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button">Archive</button>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Blade: your own trigger
@@ -724,6 +816,37 @@ class DropdownBladeOwnTrigger extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- Wrong: the button does not name the menu, nothing opens it -->
+    <div class="gap-1 grid inline-size-full align-items-stretch grid-cols-fit-52">
+      <div class="gap-0.5 grid align-start justify-items-start">
+        <span class="oc-badge oc-badge--destructive">Wrong: does not open</span>
+        <button class="oc-btn oc-btn--outline" type="button">Customer actions ▾</button>
+        <div class="oc-dropdown-menu" id="oc-menu-3f9a1c" popover="">
+          <a class="oc-dropdown-item" href="#profile">Profile</a>
+          <a class="oc-dropdown-item" href="#invoices">Invoices</a>
+        </div>
+      </div>
+      <div class="gap-0.5 grid align-start justify-items-start">
+        <span class="oc-badge oc-badge--success">Right: opens</span>
+        <button class="oc-btn oc-btn--outline" type="button" popovertarget="oc-menu-own-trigger">Customer actions ▾</button>
+        <div class="oc-dropdown-menu" id="oc-menu-own-trigger" popover="">
+          <div class="oc-dropdown-label">Customer 1</div>
+          <a class="oc-dropdown-item" href="#profile">Profile</a>
+          <a class="oc-dropdown-item" href="#invoices">Invoices</a>
+          <div class="oc-dropdown-separator"></div>
+          <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" popovertarget="oc-menu-own-trigger" popovertargetaction="hide">Archive</button>
+        </div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Keyboard: the menu pattern
 
 The dropdown follows the WAI-ARIA menu button pattern. The menu has `role="menu"`, every item `role="menuitem"` (check and radio items `menuitemcheckbox` / `menuitemradio`), the trigger `aria-haspopup="menu"` and `aria-expanded`. On open the first item gets the focus. ↓ / ↑ move to the next or previous item and go round at the ends, Home / End jump to the first and last, a letter jumps to the next item that starts with it. →, Enter or Space on an item with a sub-menu open it on its first item, ← goes back. Esc closes the menu and puts the focus back on the trigger, Tab closes it and goes on. ↓ / ↑ on the trigger open the menu on the first or last item. React and Vue do this on their own; for plain HTML and Blade load `oc-menu.js` (`npx omniaui copy-js menu`, or `import { installMenus } from "@birdycom/omniaui/menu.js"`), which works for the popover and the toggle version and for menus Livewire redraws. A site or navigation menu with plain links inside `<nav>` keeps its own semantics (no `role="menu"` is forced on it); `data-oc-menu="off"` turns the pattern off for one menu.
@@ -873,6 +996,35 @@ class ActionsMenu extends Component
         <x-oc::dropdown.item destructive wire:click="delete">Delete</x-oc::dropdown.item>
     </x-oc::dropdown>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" popovertarget="actions" aria-haspopup="menu">Actions</button>
+    <div class="oc-dropdown-menu" id="actions" role="menu" popover>
+      <button class="oc-dropdown-item" type="button" role="menuitem">Edit</button>
+      <button class="oc-dropdown-item" type="button" role="menuitem">Duplicate</button>
+      <div class="oc-dropdown-sub">
+        <button class="oc-dropdown-item" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false">Share</button>
+        <div class="oc-dropdown-submenu" role="menu">
+          <button class="oc-dropdown-item" type="button" role="menuitem">Copy link</button>
+          <button class="oc-dropdown-item" type="button" role="menuitem">Send by email</button>
+        </div>
+      </div>
+      <div class="oc-dropdown-separator" role="separator"></div>
+      <button class="oc-dropdown-item" type="button" role="menuitemcheckbox" aria-checked="true">
+        <span class="oc-dropdown-check" aria-hidden="true"></span>Show archived
+      </button>
+      <div class="oc-dropdown-separator" role="separator"></div>
+      <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" role="menuitem">Delete</button>
+    </div>
+    <!-- arrow keys, Home/End, type-ahead, sub-menus, Esc and Tab -->
+    <script type="module" src="/js/oc-menu.js"></script>
+    """
+}
 ```
 
 ## Reference

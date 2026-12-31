@@ -79,6 +79,20 @@ class SearchHint extends Component
 </p>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <p class="m-var-0 d-flex align-items-center gap-0.5 flex-wrap font-0.8">
+      Open the command palette with
+      <span class="oc-kbd-group"><kbd class="oc-kbd">Ctrl</kbd><kbd class="oc-kbd">K</kbd></span>
+      or press <kbd class="oc-kbd">/</kbd> to search.
+    </p>
+    """
+}
+```
+
 ### In buttons and menus
 
 Keys sit next to labels; `.oc-dropdown-shortcut` and `.oc-command-shortcut` accept them too.
@@ -142,6 +156,17 @@ class SaveShortcut extends Component
     <x-oc::button variant="outline" wire:click="save" wire:keydown.window.ctrl.s.prevent="save">Save <x-oc::kbd keys="⌘+S" /></x-oc::button>
     <x-oc::kbd keys="Ctrl+Shift+P" sep />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button">Save <span class="oc-kbd-group"><kbd class="oc-kbd">⌘</kbd><kbd class="oc-kbd">S</kbd></span></button>
+    <span class="oc-kbd-group"><kbd class="oc-kbd">Ctrl</kbd><span class="oc-kbd-sep">+</span><kbd class="oc-kbd">Shift</kbd><span class="oc-kbd-sep">+</span><kbd class="oc-kbd">P</kbd></span>
+    """
+}
 ```
 
 ## Reference

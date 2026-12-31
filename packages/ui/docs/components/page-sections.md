@@ -126,6 +126,27 @@ class PageSectionsInnerPageHeader extends Component
 </section>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-section-pad--page inline-size-full">
+      <div class="oc-container">
+        <p class="oc-eyebrow">Contact</p>
+        <h2 class="oc-display oc-display--page">Let's talk</h2>
+        <p class="oc-lead">A new project, a question about one of our apps or help with your IT? We would like to hear from you.</p>
+        <p class="oc-meta">Version 2 · 30 October 2026</p>
+        <div class="oc-actions">
+          <a class="oc-btn oc-btn--lg" href="#form">Send a message</a>
+          <a class="oc-btn oc-btn--outline oc-btn--lg" href="tel:+3230000000">Call us</a>
+        </div>
+      </div>
+    </section>
+    """
+}
+```
+
 ### Section head, group title and more row
 
 A section title with a lead, a group title with a count, and a "see all" link under the cards.
@@ -264,6 +285,31 @@ class PageSectionsSectionHeadGroupTitleAndMore extends Component
 </section>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="inline-size-full">
+      <div class="oc-section-head">
+        <p class="oc-eyebrow">Software</p>
+        <h2 class="oc-display oc-display--md">Our own products</h2>
+        <p class="oc-lead">Apps we build, sell and maintain ourselves.</p>
+      </div>
+      <h3 class="oc-group-title">Business apps <span class="oc-group-title__count">3</span></h3>
+      <div class="oc-card-grid">
+        <div class="oc-card oc-card--p-1.25">Product 1</div>
+        <div class="oc-card oc-card--p-1.25">Product 2</div>
+        <div class="oc-card oc-card--p-1.25">Product 3</div>
+      </div>
+      <div class="oc-section-more">
+        <a class="oc-link-arrow" href="#products">See all products</a>
+      </div>
+    </section>
+    """
+}
+```
+
 ### Centered head and buttons
 
 A centered call to action at the end of a page.
@@ -370,6 +416,25 @@ class PageSectionsCenteredHeadAndButtons extends Component
     </div>
   </div>
 </section>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="inline-size-full">
+      <div class="oc-section-head oc-section-head--center">
+        <h2 class="oc-display oc-display--md">Ready for the next step?</h2>
+        <p class="oc-lead oc-lead--center">Tell us what you need; we answer within one working day.</p>
+        <div class="oc-actions oc-actions--center">
+          <a class="oc-btn oc-btn--lg" href="#contact">Start a project</a>
+          <a class="oc-btn oc-btn--ghost oc-btn--lg" href="#work">See our work</a>
+        </div>
+      </div>
+    </section>
+    """
+}
 ```
 
 ## Reference

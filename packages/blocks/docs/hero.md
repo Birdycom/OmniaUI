@@ -108,6 +108,24 @@ class HeroCentered extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-hero">
+      <span class="oc-block-hero-badge">New: purchase orders</span>
+      <h2>Quotes, invoices and stock in one app</h2>
+      <p>Company 1 builds business software for small teams: one web application instead of five separate tools.</p>
+      <div class="oc-block-hero-actions">
+        <button class="oc-btn oc-btn--lg">Book a demo</button>
+        <button class="oc-btn oc-btn--outline oc-btn--lg">See the modules</button>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Split
 
 Text and buttons on the left, room for a screenshot of your product on the right.
@@ -216,6 +234,26 @@ class HeroSplit extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-hero-split">
+      <div>
+        <h2>From quote to invoice without typing twice</h2>
+        <p>A quote becomes an order, the order becomes an invoice and the stock follows. Your accountant gets the export.</p>
+        <div class="oc-block-hero-actions oc-block-hero-actions--start">
+          <button class="oc-btn">Book a demo</button>
+          <button class="oc-btn oc-btn--ghost">How it works</button>
+        </div>
+      </div>
+      <div class="oc-block-hero-visual"><img src="/img/blocks/dashboard-01.jpg" alt="Dashboard of Company 1" width="640" height="400"></div>
+    </div>
+    """
+}
+```
+
 ### Page hero
 
 The page header at the top of an inner page: eyebrow, title, one line of text and buttons (the `.oc-hero` of these docs). Add it with `npx omniaui add page-hero`.
@@ -320,6 +358,24 @@ class PageHero extends Component
         </x-slot:actions>
     </x-oc::block.page-hero>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-hero">
+      <span class="oc-hero-eyebrow">Services</span>
+      <h1 class="oc-hero-title">Kitchens made to measure</h1>
+      <p class="oc-hero-text">Company 1 draws, builds and installs your kitchen, with one contact person from the first visit to the last screw.</p>
+      <div class="oc-hero-actions">
+        <a class="oc-btn" href="#contact">Plan a visit</a>
+        <a class="oc-btn oc-btn--outline" href="#projects">See projects</a>
+      </div>
+    </section>
+    """
+}
 ```
 
 ## Installation

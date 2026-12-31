@@ -99,6 +99,22 @@ class LazyLoadingLazyImages extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full oc-demo-grid--halves-13">
+      <figure class="oc-lazy"><img src="/img/blocks/dashboard-01.jpg" alt="Dashboard" loading="lazy" decoding="async" width="640" height="400"></figure>
+      <figure class="oc-lazy"><img src="/img/blocks/shop-catalog.jpg" alt="Shop catalog" loading="lazy" decoding="async" width="640" height="400"></figure>
+      <figure class="oc-lazy"><img src="/img/blocks/product-detail.jpg" alt="Product detail" loading="lazy" decoding="async" width="640" height="400"></figure>
+      <figure class="oc-lazy row-span-2 contain-size contain-intrinsic-auto-sm oc-lazy--ratio-auto"><img src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy" decoding="async" width="640" height="400"><figcaption>Photo: Serge Cools</figcaption></figure>
+      <figure class="oc-lazy"><img src="/img/blocks/chat-inbox.jpg" alt="Chat inbox" loading="lazy" decoding="async" width="640" height="400"></figure>
+    </div>
+    """
+}
+```
+
 ### Lazy table
 
 #### Lazy loading - lazy table
@@ -325,6 +341,32 @@ class LazyLoadingLazyTable extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="inline-size-full overflow-x-auto">
+    <table class="oc-table oc-table--auto inline-size-full">
+      <thead><tr><th>Product</th><th>Category</th><th data-numeric="">Price</th></tr></thead>
+      <tbody>
+          <tr><td><div class="gap-0.7 flex align-items-center"><figure class="oc-lazy oc-lazy--thumb"><img src="/img/shop/product-1-front.svg" alt="" loading="lazy" decoding="async" width="40" height="40"></figure><span class="whitespace-nowrap"><strong>Product 1</strong><br><small class="oc-text-muted">PRD-0001</small></span></div></td><td>Lighting</td><td data-numeric="">€ 179,00</td></tr>
+          <tr><td><div class="gap-0.7 flex align-items-center"><figure class="oc-lazy oc-lazy--thumb"><img src="/img/shop/product-2.svg" alt="" loading="lazy" decoding="async" width="40" height="40"></figure><span class="whitespace-nowrap"><strong>Product 2</strong><br><small class="oc-text-muted">PRD-0002</small></span></div></td><td>Furniture</td><td data-numeric="">€ 265,00</td></tr>
+          <tr><td><div class="gap-0.7 flex align-items-center"><figure class="oc-lazy oc-lazy--thumb"><img src="/img/shop/product-3.svg" alt="" loading="lazy" decoding="async" width="40" height="40"></figure><span class="whitespace-nowrap"><strong>Product 3</strong><br><small class="oc-text-muted">PRD-0003</small></span></div></td><td>Furniture</td><td data-numeric="">€ 589,00</td></tr>
+          <tr><td><div class="gap-0.7 flex align-items-center"><figure class="oc-lazy oc-lazy--thumb"><img src="/img/shop/product-4.svg" alt="" loading="lazy" decoding="async" width="40" height="40"></figure><span class="whitespace-nowrap"><strong>Product 4</strong><br><small class="oc-text-muted">PRD-0004</small></span></div></td><td>Garden</td><td data-numeric="">€ 22,40</td></tr>
+          <tr><td><div class="gap-0.7 flex align-items-center"><figure class="oc-lazy oc-lazy--thumb"><img src="/img/shop/product-5.svg" alt="" loading="lazy" decoding="async" width="40" height="40"></figure><span class="whitespace-nowrap"><strong>Product 5</strong><br><small class="oc-text-muted">PRD-0005</small></span></div></td><td>Electronics</td><td data-numeric="">€ 129,00</td></tr>
+          <tr><td><div class="gap-0.7 flex align-items-center"><figure class="oc-lazy oc-lazy--thumb"><img src="/img/shop/product-6.svg" alt="" loading="lazy" decoding="async" width="40" height="40"></figure><span class="whitespace-nowrap"><strong>Product 6</strong><br><small class="oc-text-muted">PRD-0006</small></span></div></td><td>Kitchen</td><td data-numeric="">€ 11,95</td></tr>
+          <tr class="oc-lazy-row" aria-hidden="true"><td><div class="gap-0.7 flex align-items-center"><span class="oc-lazy oc-lazy--thumb"></span><span class="oc-lazy-bar oc-lazy-bar--8"></span></div></td><td><span class="oc-lazy-bar oc-lazy-bar--5"></span></td><td><span class="oc-lazy-bar m-inline-start-auto oc-lazy-bar--4"></span></td></tr>
+          <tr class="oc-lazy-row" aria-hidden="true"><td><div class="gap-0.7 flex align-items-center"><span class="oc-lazy oc-lazy--thumb"></span><span class="oc-lazy-bar oc-lazy-bar--8"></span></div></td><td><span class="oc-lazy-bar oc-lazy-bar--5"></span></td><td><span class="oc-lazy-bar m-inline-start-auto oc-lazy-bar--4"></span></td></tr>
+          <tr class="oc-lazy-row" aria-hidden="true"><td><div class="gap-0.7 flex align-items-center"><span class="oc-lazy oc-lazy--thumb"></span><span class="oc-lazy-bar oc-lazy-bar--8"></span></div></td><td><span class="oc-lazy-bar oc-lazy-bar--5"></span></td><td><span class="oc-lazy-bar m-inline-start-auto oc-lazy-bar--4"></span></td></tr>
+      </tbody>
+      <caption class="oc-text-muted font-0.81 p-block-start-0.5 oc-caption--bottom" role="status">Loading 20 more products…</caption>
+    </table>
+    </div>
+    """
+}
+```
+
 ### Placeholder while loading
 
 #### Lazy loading - placeholder while loading
@@ -406,6 +448,19 @@ class LazyLoadingPlaceholderWhileLoading extends Component
     <x-oc::lazy-image :src="$photo" alt="Loading" />
     <x-oc::lazy-image :src="$photo" alt="Loading" preview="/img/blocks/auth-split-photo.webp" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full grid-cols-fill-52">
+      <figure class="oc-lazy" role="img" aria-label="Loading"></figure>
+      <figure class="oc-lazy" style="--oc-lazy-preview: url(/img/blocks/auth-split-photo.webp)" role="img" aria-label="Loading"></figure>
+    </div>
+    """
+}
 ```
 
 ## Reference

@@ -103,6 +103,24 @@ class LayerDimensions extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" popovertarget="oc-popover-demo">Dimensions</button>
+    <div class="oc-popover" id="oc-popover-demo" popover="">
+      <h3 class="oc-popover-title">Dimensions</h3>
+      <p class="oc-popover-text">Set the width and height of the layer.</p>
+      <div class="oc-field mt-0.7">
+        <label class="oc-field-label" for="oc-popover-width">Width</label>
+        <input class="oc-input" id="oc-popover-width" value="100%">
+      </div>
+    </div>
+    """
+}
+```
+
 ### Compound API, side and align
 
 Leave out `trigger` and build the popover from parts: `PopoverTrigger` opens it (it is also the anchor), `PopoverContent` is the panel with `side` (top, right, bottom, left), `align` (start, center, end) and `sideOffset`, and `PopoverAnchor` positions the panel against another element. The open state can be controlled with `open` + `onOpenChange` (Vue `v-model:open`); Escape and a click outside report back. In the HTML, `data-side` and `data-align` set the position. Blade: `<x-oc::popover id>` with `.trigger` and `.content`; `model` ties the open state to a Livewire property.
@@ -207,6 +225,21 @@ class CustomerFilters extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" popovertarget="oc-popover-filters" aria-controls="oc-popover-filters" aria-haspopup="dialog">Filter</button>
+    <div class="oc-popover oc-popover--offset-8" id="oc-popover-filters" role="dialog" data-side="right" data-align="start" popover="">
+      <h3 class="oc-popover-title">Filters</h3>
+      <p class="oc-popover-text">Show customers of Company 1 only.</p>
+      <label class="gap-0.5 flex align-items-center mt-0.7"><input class="oc-checkbox" type="checkbox" checked> Active customers</label>
+    </div>
+    """
+}
+```
+
 ### Trigger width and lazy content
 
 `matchTriggerWidth` makes the panel exactly as wide as its trigger (or `PopoverAnchor`): `data-match-width` with CSS `anchor-size(width)`, and the trigger width in px from the wrapper in browsers without anchor positioning. `lazy` renders the content only from the first open on (heavy lists, data that loads when the panel opens); with `unmountOnClose` it is removed again when the panel closes. Without anchor positioning the measured fallback now flips to the other side when there is no room and shifts the panel back into the viewport. Blade: `match-trigger-width` on `<x-oc::popover.content>`; there the content is rendered on the server, so `lazy` is React and Vue only (use Livewire `lazy` components for server content).
@@ -303,6 +336,21 @@ class CustomerCard extends Component
         </x-oc::popover.content>
     </x-oc::popover>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline inline-size-16 oc-btn--between" type="button" popovertarget="oc-popover-match" aria-controls="oc-popover-match" aria-haspopup="dialog">Customer 1 <span aria-hidden="true">▾</span></button>
+    <div class="oc-popover" id="oc-popover-match" role="dialog" data-side="bottom" data-align="start" data-match-width="" popover="">
+      <h3 class="oc-popover-title">Customer 1</h3>
+      <p class="oc-popover-text">info@company1.example</p>
+      <p class="oc-popover-text">Company 1, 3 open invoices</p>
+    </div>
+    """
+}
 ```
 
 **Blade has no `lazy`.** A Blade popover is rendered on the server with the rest of the page, so its content is already in the HTML before the panel opens; there is nothing for the browser to postpone. Need content that loads only when the panel opens? With Livewire, bind the open state with `model` and wrap the content in `@if ($cardOpen)` (the Livewire tab above), or put a Livewire component with `lazy` inside the panel. Without Livewire, fetch the content yourself on the `toggle` event of the panel (`event.newState === "open"`).
@@ -480,6 +528,40 @@ class LayerSheet extends Component
         </x-slot:footer>
     </x-oc::wire.sheet>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-popover-sheet">Edit layer</button>
+    <dialog class="oc-sheet" id="oc-popover-sheet" closedby="any" aria-labelledby="oc-popover-sheet-title">
+      <div class="oc-sheet-content">
+        <button class="oc-sheet-close" type="button" command="close" commandfor="oc-popover-sheet" aria-label="Close">×</button>
+        <div class="oc-sheet-header">
+          <h2 class="oc-sheet-title" id="oc-popover-sheet-title">Layer of Company 1</h2>
+          <p class="oc-sheet-description">Size and position of the layer.</p>
+        </div>
+        <div class="oc-sheet-body">
+          <button class="oc-btn oc-btn--outline" type="button" popovertarget="oc-popover-in-sheet" aria-controls="oc-popover-in-sheet" aria-haspopup="dialog">Dimensions</button>
+          <div class="oc-popover" id="oc-popover-in-sheet" role="dialog" data-side="bottom" data-align="start" popover="">
+            <h3 class="oc-popover-title">Dimensions</h3>
+            <p class="oc-popover-text">Set the width and height of the layer.</p>
+            <div class="oc-field mt-0.7">
+              <label class="oc-field-label" for="oc-popover-sheet-width">Width</label>
+              <input class="oc-input" id="oc-popover-sheet-width" value="100%">
+            </div>
+          </div>
+        </div>
+        <div class="oc-sheet-footer">
+          <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-popover-sheet">Cancel</button>
+          <button class="oc-btn" type="button" command="close" commandfor="oc-popover-sheet">Save</button>
+        </div>
+      </div>
+    </dialog>
+    """
+}
 ```
 
 ## Reference

@@ -208,6 +208,53 @@ class CompanyForm extends Component
 </form>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:card-account-details-outline mdi:email-outline mdi:map-marker-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <form class="inline-size-cap-44" onsubmit="event.preventDefault()">
+    <details class="oc-form-section" name="contact" open>
+      <summary class="oc-form-section__summary">
+        <span class="oc-form-section__icon">${my_app.icons.webicon("mdi:card-account-details-outline")}</span>
+        <span class="oc-form-section__heading"><span class="oc-form-section__title">General</span><span class="oc-form-section__hint">Name, VAT number and type</span></span>
+        <span class="oc-form-section__status"><span class="oc-badge oc-badge--success">Complete</span></span>
+      </summary>
+      <div class="oc-form-section__body">
+        <div class="oc-field"><label class="oc-field-label" for="fs-name">Name</label><input class="oc-input" id="fs-name" type="text" value="Company 1"></div>
+        <div class="oc-field"><label class="oc-field-label" for="fs-vat">VAT number</label><input class="oc-input" id="fs-vat" type="text" value="BE0000.000.001"></div>
+        <div class="oc-field"><label class="oc-field-label" for="fs-type">Type</label><input class="oc-input" id="fs-type" type="text" value="Company"></div>
+      </div>
+    </details>
+    <details class="oc-form-section" name="contact">
+      <summary class="oc-form-section__summary">
+        <span class="oc-form-section__icon">${my_app.icons.webicon("mdi:map-marker-outline")}</span>
+        <span class="oc-form-section__heading"><span class="oc-form-section__title">Address</span><span class="oc-form-section__hint">Invoice and delivery address</span></span>
+        <span class="oc-form-section__status"></span>
+      </summary>
+      <div class="oc-form-section__body">
+        <div class="oc-field oc-form-section__wide"><label class="oc-field-label" for="fs-street">Street and number</label><input class="oc-input" id="fs-street" type="text" value="Company address 1"></div>
+        <div class="oc-field"><label class="oc-field-label" for="fs-zip">Postal code</label><input class="oc-input" id="fs-zip" type="text" value="1000"></div>
+        <div class="oc-field"><label class="oc-field-label" for="fs-city">City</label><input class="oc-input" id="fs-city" type="text" value="City 1"></div>
+      </div>
+    </details>
+    <details class="oc-form-section" name="contact">
+      <summary class="oc-form-section__summary">
+        <span class="oc-form-section__icon">${my_app.icons.webicon("mdi:email-outline")}</span>
+        <span class="oc-form-section__heading"><span class="oc-form-section__title">Contact</span><span class="oc-form-section__hint">E-mail is not complete</span></span>
+        <span class="oc-form-section__status"><span class="oc-badge oc-badge--destructive">1 error</span></span>
+      </summary>
+      <div class="oc-form-section__body">
+        <div class="oc-field"><label class="oc-field-label" for="fs-mail">E-mail</label><input class="oc-input" id="fs-mail" type="email" value="info@company1" required aria-invalid="true" aria-describedby="fs-mail-error"><p class="oc-field-error" id="fs-mail-error">Add the domain ending, like info@company1.example.</p></div>
+        <div class="oc-field"><label class="oc-field-label" for="fs-phone">Phone</label><input class="oc-input" id="fs-phone" type="tel" value="+32 012 34 56 71"></div>
+      </div>
+    </details>
+    </form>
+    """
+}
+```
+
 ### Errors and warnings from your own checks
 
 The red edge above comes from the browser (`:user-invalid`, `aria-invalid`). When your app checks more (a step without a location, a photo that is too big), set `data-issue="error"` or `"warning"` on the section: the edge and the icon take that color, also while the section is closed, so a problem is never hidden. `.oc-form-section__count` puts the number in the header. React and Vue: `invalid` and `issues`; Blade: `invalid` and `:issues`. `data-issue` also works on `.oc-card`.
@@ -334,6 +381,49 @@ class StepForm extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:image-outline mdi:map-marker-outline mdi:text --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="inline-size-cap-44">
+    <details class="oc-form-section" name="step" data-issue="error">
+      <summary class="oc-form-section__summary">
+        <span class="oc-form-section__icon">${my_app.icons.webicon("mdi:map-marker-outline")}</span>
+        <span class="oc-form-section__heading"><span class="oc-form-section__title">Location</span><span class="oc-form-section__hint">Where the step starts</span></span>
+        <span class="oc-form-section__status"><span class="oc-form-section__count" role="img" aria-label="2 errors">2</span></span>
+      </summary>
+      <div class="oc-form-section__body">
+        <div class="oc-field"><label class="oc-field-label" for="fs-lat">Latitude</label><input class="oc-input" id="fs-lat" type="text" value="" aria-invalid="true"></div>
+        <div class="oc-field"><label class="oc-field-label" for="fs-lng">Longitude</label><input class="oc-input" id="fs-lng" type="text" value="" aria-invalid="true"></div>
+      </div>
+    </details>
+    <details class="oc-form-section" name="step" data-issue="warning">
+      <summary class="oc-form-section__summary">
+        <span class="oc-form-section__icon">${my_app.icons.webicon("mdi:image-outline")}</span>
+        <span class="oc-form-section__heading"><span class="oc-form-section__title">Photo</span><span class="oc-form-section__hint">Shown when the step opens</span></span>
+        <span class="oc-form-section__status"><span class="oc-form-section__count" role="img" aria-label="1 warning">1</span></span>
+      </summary>
+      <div class="oc-form-section__body">
+        <p class="oc-form-section__wide m-0">The photo is wider than 4000 pixels; it will be made smaller when you save.</p>
+      </div>
+    </details>
+    <details class="oc-form-section" name="step">
+      <summary class="oc-form-section__summary">
+        <span class="oc-form-section__icon">${my_app.icons.webicon("mdi:text")}</span>
+        <span class="oc-form-section__heading"><span class="oc-form-section__title">Text</span><span class="oc-form-section__hint">Title and description</span></span>
+        <span class="oc-form-section__status"><span class="oc-badge oc-badge--success">Complete</span></span>
+      </summary>
+      <div class="oc-form-section__body">
+        <div class="oc-field"><label class="oc-field-label" for="fs-title">Title</label><input class="oc-input" id="fs-title" type="text" value="Step 1"></div>
+      </div>
+    </details>
+    </div>
+    """
+}
+```
+
 ### Dense and open from the start
 
 `dense` (`.oc-form-section--dense`) makes the header, icon and body smaller, for a long form in a side sheet or a panel. React and Vue: `defaultOpen` opens a section on the first render and leaves it to the visitor after that; Blade: `open`.
@@ -449,6 +539,39 @@ class CustomerSheet extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:map-marker-outline mdi:phone-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="inline-size-cap-36">
+    <details class="oc-form-section oc-form-section--dense" open>
+      <summary class="oc-form-section__summary">
+        <span class="oc-form-section__icon">${my_app.icons.webicon("mdi:map-marker-outline")}</span>
+        <span class="oc-form-section__heading"><span class="oc-form-section__title">Address</span><span class="oc-form-section__hint">Where we deliver</span></span>
+        <span class="oc-form-section__status"></span>
+      </summary>
+      <div class="oc-form-section__body">
+        <div class="oc-field"><label class="oc-field-label" for="fs-dense-street">Street</label><input class="oc-input" id="fs-dense-street" type="text" value="Main street 1"></div>
+        <div class="oc-field"><label class="oc-field-label" for="fs-dense-city">City</label><input class="oc-input" id="fs-dense-city" type="text" value="City 1"></div>
+      </div>
+    </details>
+    <details class="oc-form-section oc-form-section--dense">
+      <summary class="oc-form-section__summary">
+        <span class="oc-form-section__icon">${my_app.icons.webicon("mdi:phone-outline")}</span>
+        <span class="oc-form-section__heading"><span class="oc-form-section__title">Contact</span><span class="oc-form-section__hint">Phone and e-mail</span></span>
+        <span class="oc-form-section__status"></span>
+      </summary>
+      <div class="oc-form-section__body">
+        <div class="oc-field"><label class="oc-field-label" for="fs-dense-mail">E-mail</label><input class="oc-input" id="fs-dense-mail" type="email" value="info@company1.example"></div>
+      </div>
+    </details>
+    </div>
+    """
+}
+```
+
 ### Module colour
 
 `module` (`data-module`) gives the icon tile, the focus ring of the fields and a `variant="module"` badge the [module colour](./module-color.md). A section with an error or warning keeps its red or orange tile. Inside a `data-module` wrapper every section follows without the prop.
@@ -547,6 +670,29 @@ class DeliveryForm extends Component
         <x-oc::form-field label="Date" for="date"><x-oc::input id="date" type="date" wire:model.blur="date" /></x-oc::form-field>
     </x-oc::form-section>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:truck-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="inline-size-cap-36">
+      <details class="oc-form-section" data-module="teal" open>
+        <summary class="oc-form-section__summary">
+          <span class="oc-form-section__icon">${my_app.icons.webicon("mdi:truck-outline")}</span>
+          <span class="oc-form-section__heading"><span class="oc-form-section__title">Delivery</span><span class="oc-form-section__hint">Address and date</span></span>
+          <span class="oc-form-section__status"><span class="oc-badge oc-badge--module">Planning</span></span>
+        </summary>
+        <div class="oc-form-section__body">
+          <div class="oc-field"><label class="oc-field-label" for="fs-module-street">Street</label><input class="oc-input" id="fs-module-street" type="text" value="Main street 1"></div>
+          <div class="oc-field"><label class="oc-field-label" for="fs-module-date">Date</label><input class="oc-input" id="fs-module-date" type="date" value="2026-12-01"></div>
+        </div>
+      </details>
+    </div>
+    """
+}
 ```
 
 ## Reference

@@ -117,6 +117,26 @@ class FrameworkPicker extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-combobox">
+      <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-list" aria-autocomplete="list" placeholder="Select framework…" aria-label="Framework">
+      <ul class="oc-combobox-list" id="oc-cb-list" role="listbox" aria-label="Frameworks">
+        <li class="oc-combobox-option" role="option" tabindex="-1">Astro</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" aria-selected="true">Laravel</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1">Nuxt</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1">React</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" aria-disabled="true">Svelte (soon)</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1">Vue</li>
+      </ul>
+    </div>
+    """
+}
+```
+
 ### With icons
 
 An icon in front of every option (`.oc-combobox-option-icon`: a webicon, a flag, a small logo) and in front of the chosen value in the field (`.oc-combobox-icon`). "Other" has no icon and still starts where the other labels start. Type car to filter, move with ↓ ↑, choose with Enter or a click: the icon of the choice moves into the field. This demo needs the small script `oc-combobox.js` (`npx omniaui copy-js combobox`) for typing and the keyboard, because a list that filters while you type cannot be built in CSS; the React, Vue and Blade components do the same.
@@ -266,6 +286,48 @@ class PaymentDetails extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/flag -p @iconify-json/mdi omniaui webicons flag:be-4x3 flag:de-4x3 flag:es-4x3 flag:fr-4x3 flag:gb-4x3 flag:it-4x3 flag:nl-4x3 mdi:bank-outline mdi:cash mdi:credit-card-outline mdi:file-document-outline mdi:ticket-percent-outline mdi:wallet-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex flex-wrap gap-2 w-full">
+    <div class="oc-combobox" data-oc-combobox>
+      <span class="oc-combobox-icon" aria-hidden="true">${my_app.icons.webicon("mdi:wallet-outline")}</span>
+      <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-pay" aria-autocomplete="list" placeholder="Payment method" aria-label="Payment method">
+      <input type="hidden" name="payment" value="">
+      <ul class="oc-combobox-list" id="oc-cb-pay" role="listbox" aria-label="Payment methods">
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="transfer"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("mdi:bank-outline")}</span>Bank transfer</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="card"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("mdi:credit-card-outline")}</span>Credit card</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="invoice"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("mdi:file-document-outline")}</span>Invoice</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="cash"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("mdi:cash")}</span>Cash</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="voucher" aria-disabled="true"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("mdi:ticket-percent-outline")}</span>Voucher (soon)</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="other">Other</li>
+        <li class="oc-combobox-empty" role="presentation" hidden>No results</li>
+      </ul>
+    </div>
+    <div class="oc-combobox" data-oc-combobox>
+      <span class="oc-combobox-icon" aria-hidden="true">${my_app.icons.webicon("flag:be-4x3")}</span>
+      <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-country" aria-autocomplete="list" aria-label="Country" value="Belgium">
+      <input type="hidden" name="country" value="be">
+      <ul class="oc-combobox-list" id="oc-cb-country" role="listbox" aria-label="Countries">
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="be" aria-selected="true"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("flag:be-4x3")}</span>Belgium</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="fr"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("flag:fr-4x3")}</span>France</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="de"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("flag:de-4x3")}</span>Germany</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="it"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("flag:it-4x3")}</span>Italy</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="nl"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("flag:nl-4x3")}</span>Netherlands</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="es"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("flag:es-4x3")}</span>Spain</li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="gb"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("flag:gb-4x3")}</span>United Kingdom</li>
+        <li class="oc-combobox-empty" role="presentation" hidden>No results</li>
+      </ul>
+    </div>
+    </div>
+    <script type="module" src="/js/oc-combobox.js"></script>
+    """
+}
+```
+
 ### Two columns: code and description
 
 For lists where the first part is a code (an account number of 3 or 4 digits, a country code): `.oc-combobox--columns` on the wrapper puts the label on a fixed width on the left and the description beside it. Set the width with `--oc-combobox-code-width` (default `5rem`). In React, Vue and Blade pass `columns`.
@@ -356,6 +418,26 @@ class AccountPicker extends Component
         :options="$accounts"
     />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-combobox oc-combobox--columns" data-oc-combobox>
+      <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-account" aria-autocomplete="list" placeholder="Account" aria-label="Account">
+      <input type="hidden" name="account" value="">
+      <ul class="oc-combobox-list" id="oc-cb-account" role="listbox" aria-label="Accounts">
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="100"><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">100</span><span class="oc-combobox-option-description">Capital</span></span></li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="440"><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">440</span><span class="oc-combobox-option-description">Suppliers</span></span></li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="4000"><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">4000</span><span class="oc-combobox-option-description">Customers</span></span></li>
+        <li class="oc-combobox-option" role="option" tabindex="-1" data-value="6040"><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">6040</span><span class="oc-combobox-option-description">Purchases of goods for resale</span></span></li>
+        <li class="oc-combobox-empty" role="presentation" hidden>No results</li>
+      </ul>
+    </div>
+    """
+}
 ```
 
 ### Catalog mode
@@ -643,6 +725,54 @@ class InvoiceLine extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex flex-wrap gap-2 w-full">
+      <div class="p-0.7 round-theme border border-border border-dashed overflow-auto inline-size-cap-20 max-block-size-6.5">
+        <div class="oc-combobox oc-combobox--full" id="cb-catalog-customer" data-oc-combobox data-oc-search="event" data-oc-value-type="number" data-oc-portal>
+          <span class="oc-combobox-icon" aria-hidden="true"><img class="oc-combobox-option-image" src="/img/samples/logo-company-1.svg" alt=""></span>
+          <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="cb-catalog-customer-list" aria-autocomplete="list" aria-label="Customer" placeholder="Search customers" value="Company 1">
+          <input type="hidden" name="customer_id" value="1">
+          <div class="oc-combobox-list oc-combobox-list--panel">
+            <ul class="oc-combobox-options" id="cb-catalog-customer-list" role="listbox" aria-label="Customer">
+              <li class="oc-combobox-option oc-combobox-clear" role="option" tabindex="-1" data-value="" aria-selected="false">No customer</li>
+              <li class="oc-combobox-option" role="option" tabindex="-1" data-value="1" aria-selected="true"><img class="oc-combobox-option-image" src="/img/samples/logo-company-1.svg" alt=""><span class="oc-combobox-option-text"><span class="oc-combobox-option-label">Company 1</span><span class="oc-combobox-option-description">info@company1.example</span></span></li>
+              <li class="oc-combobox-empty" role="presentation" hidden>No results</li>
+            </ul>
+            <div class="oc-combobox-footer"><a href="#catalog" tabindex="-1">Manage customers</a></div>
+          </div>
+        </div>
+        <p class="oc-text-muted mh-0 mb-0 mt-0.7">This box scrolls; the list is not clipped.</p>
+      </div>
+      <div class="oc-combobox oc-combobox--ledger" data-oc-combobox>
+        <span class="oc-combobox-icon" aria-hidden="true"></span>
+        <input class="oc-input oc-combobox-input oc-input--ledger" type="text" role="combobox" aria-expanded="false" aria-controls="cb-catalog-unit" aria-autocomplete="list" aria-label="Unit" placeholder="Unit">
+        <input type="hidden" name="unit" value="">
+        <ul class="oc-combobox-list" id="cb-catalog-unit" role="listbox" aria-label="Unit">
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="piece" aria-selected="false"><span class="oc-combobox-option-emoji" aria-hidden="true">📦</span>Piece</li>
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="hour" aria-selected="false"><span class="oc-combobox-option-emoji" aria-hidden="true">⏱️</span>Hour</li>
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="day" aria-selected="false"><span class="oc-combobox-option-emoji" aria-hidden="true">📅</span>Day</li>
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="km" aria-selected="false"><span class="oc-combobox-option-emoji" aria-hidden="true">🚗</span>Kilometre</li>
+          <li class="oc-combobox-option oc-combobox-custom" role="option" tabindex="-1" aria-selected="false" data-oc-custom-label="Use &quot;{query}&quot;" hidden></li>
+          <li class="oc-combobox-empty" role="presentation" hidden>No results</li>
+        </ul>
+      </div>
+    </div>
+    <script type="module">
+    // Answer the search event with the options; the query tells the script which question this answer belongs to.
+    document.getElementById("cb-catalog-customer").addEventListener("oc-combobox-search", async (e) => {
+      const res = await fetch(`/customers/search?q=$${encodeURIComponent(e.detail.query)}`);
+      e.target.ocSetOptions(await res.json(), e.detail.query);
+    });
+    </script>
+    <script type="module" src="/js/oc-combobox.js"></script>
+    """
+}
+```
+
 ### In a dialog, sheet or drawer
 
 A modal dialog makes everything outside it inert, so a list that moved to `document.body` could not be clicked. Where the browser has popovers, `portal` now keeps the list inside the combobox as `popover="manual"` and shows it in the top layer: above the dialog, fixed under the field, and not cut off by the scrolling dialog body or moved by the sliding sheet panel. Blur and Esc close it (a manual popover has no light dismiss); a press in the list keeps the focus in the field. Older browsers keep the `document.body` list. Dropdowns, popovers and tooltips work in the same dialog. Nothing changes in your markup: `data-oc-portal`, React and Vue `portal`, Blade `portal`.
@@ -836,6 +966,45 @@ class NewInvoice extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-cb-dialog">New invoice</button>
+    <dialog class="oc-modal" id="oc-cb-dialog" closedby="any" aria-labelledby="oc-cb-dialog-title">
+      <div class="oc-modal-content">
+        <div class="oc-modal-header">
+          <h2 class="oc-modal-title" id="oc-cb-dialog-title">New invoice</h2>
+          <p class="oc-modal-description">For Company 1.</p>
+        </div>
+        <div class="oc-modal-body">
+          <label class="oc-field-label" for="oc-cb-dialog-input">Customer</label>
+          <div class="oc-combobox oc-combobox--full" data-oc-combobox="" data-oc-portal="">
+            <input class="oc-input oc-combobox-input" id="oc-cb-dialog-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-dialog-list" aria-autocomplete="list" placeholder="Choose a customer">
+            <ul class="oc-combobox-list" id="oc-cb-dialog-list" role="listbox" aria-label="Customers">
+              <li class="oc-combobox-option" role="option" tabindex="-1" data-value="1">Customer 1</li>
+              <li class="oc-combobox-option" role="option" tabindex="-1" data-value="2">Customer 2</li>
+              <li class="oc-combobox-option" role="option" tabindex="-1" data-value="3">Customer 3</li>
+              <li class="oc-combobox-empty" role="presentation" hidden>No results</li>
+            </ul>
+          </div>
+        </div>
+        <div class="oc-modal-footer">
+          <button class="oc-btn oc-btn--outline oc-btn--icon oc-tooltip" type="button" data-tooltip="More options" aria-label="More options" popovertarget="oc-cb-dialog-menu"><span aria-hidden="true">⋯</span></button>
+          <div class="oc-dropdown-menu" id="oc-cb-dialog-menu" data-side="top" data-align="start" popover="">
+            <button class="oc-dropdown-item" type="button">Save as draft</button>
+            <button class="oc-dropdown-item" type="button">Duplicate last invoice</button>
+          </div>
+          <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-cb-dialog">Cancel</button>
+          <button class="oc-btn" type="button" command="close" commandfor="oc-cb-dialog">Create</button>
+        </div>
+      </div>
+    </dialog>
+    """
+}
+```
+
 ### In a header bar: ghost, header size, icon only
 
 A combobox in an app header (a workspace, a language, a view) should not look like a form field. `triggerVariant="ghost"` (`.oc-combobox--ghost`) drops the border, the shadow and the margin: muted text that gets fuller on hover and focus, with a light background (tinted with `data-module` when there is one; the focus ring is an outline in that colour). `size="header"` (`.oc-combobox--header`) makes it compact: 36px high and as wide as its label, between 6.5rem and 14rem, with the label cut off with an ellipsis; the default `size="full"` fills its box. `iconOnly` (with `size="header"`, `.oc-combobox--icon-only`) is a square 36x36 button without label or chevron. It shows `triggerLabel` (a short code such as "NL", `.oc-combobox-code`), else the icon, image or emoji of the chosen option, else a dots icon. While you type in it (0.18.0), the field opens towards the start over its neighbours and shows the query and the caret (`[data-typing]`); it closes again when you choose or leave it. Give an icon-only trigger a name with `triggerAriaLabel` (or `label`). A header combobox puts its list in `document.body` (`portal`, on by default with `size="header"`), at least 12rem wide, so the bar does not cut it off. It works with `variant="ledger"` too.
@@ -987,6 +1156,47 @@ class HeaderLanguage extends Component
     <x-oc::wire.combobox model="lang" :value="$lang" :options="$languages" wire:key="lang-{{ $lang }}"
         trigger-variant="ghost" size="header" icon-only :trigger-label="$lang" trigger-aria-label="Language" label="Languages" />
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/flag -p @iconify-json/mdi omniaui webicons flag:fr-4x3 flag:gb-4x3 flag:nl-4x3 mdi:domain mdi:format-list-bulleted mdi:view-column-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex flex-wrap align-items-center gap-2 w-full round-theme border border-solid border-border pv-0.3 ph-0.7 bg-card">
+      <strong class="font-0.8 m-inline-end-auto">Invoices</strong>
+      <div class="oc-combobox oc-combobox--ghost oc-combobox--header" data-oc-combobox data-oc-portal>
+        <span class="oc-combobox-icon" aria-hidden="true">${my_app.icons.webicon("mdi:domain")}</span>
+        <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-workspace" aria-autocomplete="list" aria-label="Workspace" value="Company 1">
+        <ul class="oc-combobox-list" id="oc-cb-workspace" role="listbox" aria-label="Workspaces">
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="c1" aria-selected="true"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("mdi:domain")}</span>Company 1</li>
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="c2"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("mdi:domain")}</span>Company 2 with a long trading name</li>
+          <li class="oc-combobox-empty" role="presentation" hidden>No results</li>
+        </ul>
+      </div>
+      <div class="oc-combobox oc-combobox--ghost oc-combobox--header oc-combobox--icon-only" data-oc-combobox data-oc-portal>
+        <span class="oc-combobox-icon" aria-hidden="true" data-oc-fixed><span class="oc-combobox-code">NL</span></span>
+        <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-lang" aria-autocomplete="list" aria-label="Language" value="Nederlands">
+        <ul class="oc-combobox-list" id="oc-cb-lang" role="listbox" aria-label="Languages">
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="nl" aria-selected="true"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("flag:nl-4x3")}</span>Nederlands</li>
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="fr"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("flag:fr-4x3")}</span>Français</li>
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="en"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("flag:gb-4x3")}</span>English</li>
+          <li class="oc-combobox-empty" role="presentation" hidden>No results</li>
+        </ul>
+      </div>
+      <div class="oc-combobox oc-combobox--ghost oc-combobox--header oc-combobox--icon-only" data-oc-combobox data-oc-portal>
+        <span class="oc-combobox-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-webicon="mdi:dots-horizontal"><path d="M16 12a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2"/></svg></span>
+        <input class="oc-input oc-combobox-input" type="text" role="combobox" aria-expanded="false" aria-controls="oc-cb-view" aria-autocomplete="list" aria-label="View">
+        <ul class="oc-combobox-list" id="oc-cb-view" role="listbox" aria-label="Views">
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="list"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("mdi:format-list-bulleted")}</span>List</li>
+          <li class="oc-combobox-option" role="option" tabindex="-1" data-value="board"><span class="oc-combobox-option-icon" aria-hidden="true">${my_app.icons.webicon("mdi:view-column-outline")}</span>Board</li>
+          <li class="oc-combobox-empty" role="presentation" hidden>No results</li>
+        </ul>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

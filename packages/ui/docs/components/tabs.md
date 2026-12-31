@@ -105,6 +105,25 @@ class Tabs extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-tabset">
+      <div class="oc-tab-list" role="tablist">
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-line" checked> Account</label>
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-line"> Password</label>
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-line"> Notifications</label>
+      </div>
+      <div class="oc-tab-panel">Make changes to your account here.</div>
+      <div class="oc-tab-panel">Change your password here.</div>
+      <div class="oc-tab-panel">Choose which e-mails you receive.</div>
+    </div>
+    """
+}
+```
+
 ### Pill
 
 `.oc-tab-list--pill` puts the tabs in a muted track; the active one becomes a raised pill.
@@ -207,6 +226,25 @@ class TabsPill extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-tabset">
+      <div class="oc-tab-list oc-tab-list--pill" role="tablist">
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-pill" checked> Overview</label>
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-pill"> Analytics</label>
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-pill"> Reports</label>
+      </div>
+      <div class="oc-tab-panel">Overview: sales are up 12% this month.</div>
+      <div class="oc-tab-panel">Analytics: 3,240 visits, 4.1% conversion.</div>
+      <div class="oc-tab-panel">Reports: the monthly report is ready to download.</div>
+    </div>
+    """
+}
+```
+
 ### Vertical
 
 `.oc-tab-list--vertical` places the tabs beside the panels, for settings pages with many sections.
@@ -307,6 +345,25 @@ class TabsVertical extends Component
         <x-oc::tabs.panel>Members: invite people and set their role.</x-oc::tabs.panel>
     </x-oc::tabs>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-tabset">
+      <div class="oc-tab-list oc-tab-list--vertical" role="tablist">
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-vertical" checked> General</label>
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-vertical"> Billing</label>
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-vertical"> Members</label>
+      </div>
+      <div class="oc-tab-panel">General: company name, language and time zone.</div>
+      <div class="oc-tab-panel">Billing: plan, invoices and payment method.</div>
+      <div class="oc-tab-panel">Members: invite people and set their role.</div>
+    </div>
+    """
+}
 ```
 
 ### Class-toggle tabs (for existing scripts)
@@ -417,6 +474,23 @@ class TabsClassToggle extends Component
     </div>
     <script type="module" src="/js/oc-tabs.js"></script>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-tab-list oc-tab-list--pill" role="tablist" data-oc-tabs="">
+      <button class="oc-tab-trigger" type="button" role="tab" aria-selected="true" aria-controls="oc-tabs-js-1">Omnia palette</button>
+      <button class="oc-tab-trigger" type="button" role="tab" aria-selected="false" aria-controls="oc-tabs-js-2">HTML palette</button>
+      <button class="oc-tab-trigger" type="button" role="tab" aria-selected="false" aria-controls="oc-tabs-js-3" disabled>RAL palette</button>
+    </div>
+    <div class="oc-tab-panel is-active" id="oc-tabs-js-1" role="tabpanel">The Omnia scale: every color in steps of 10.</div>
+    <div class="oc-tab-panel" id="oc-tabs-js-2" role="tabpanel">The 148 named HTML colors.</div>
+    <div class="oc-tab-panel" id="oc-tabs-js-3" role="tabpanel">The RAL Classic colors.</div>
+    """
+}
 ```
 
 ```html
@@ -555,6 +629,25 @@ class CompanySettings extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-tabs">
+      <div class="oc-tab-list" role="tablist" aria-label="Company settings" data-oc-tabs="">
+        <button class="oc-tab-trigger" type="button" role="tab" id="oc-tabs-cmp-tab-profile" aria-selected="true" aria-controls="oc-tabs-cmp-profile">Profile</button>
+        <button class="oc-tab-trigger" type="button" role="tab" id="oc-tabs-cmp-tab-team" aria-selected="false" aria-controls="oc-tabs-cmp-team">Team</button>
+        <button class="oc-tab-trigger" type="button" role="tab" id="oc-tabs-cmp-tab-billing" aria-selected="false" aria-controls="oc-tabs-cmp-billing">Billing</button>
+      </div>
+      <div class="oc-tab-panel is-active" id="oc-tabs-cmp-profile" role="tabpanel" aria-labelledby="oc-tabs-cmp-tab-profile" tabindex="0">Company 1, info@company1.example.</div>
+      <div class="oc-tab-panel" id="oc-tabs-cmp-team" role="tabpanel" aria-labelledby="oc-tabs-cmp-tab-team" tabindex="0">Three members: Contact 1, Contact 2 and Contact 3.</div>
+      <div class="oc-tab-panel" id="oc-tabs-cmp-billing" role="tabpanel" aria-labelledby="oc-tabs-cmp-tab-billing" tabindex="0">Invoices go to billing@company1.example.</div>
+    </div>
+    """
+}
+```
+
 ### With icons and counts
 
 The type tabs of a list (as in the [Data table](./data-table.md) and the Pro block [Relations list](https://omniaui.eu/ui/blocks/relations-list)): an icon, the label and a count. Add `.oc-data-table-tabs` to the tab list and a `.oc-data-table-tab-count` to every tab; `--success`, `--info` and `--warning` color the count like the type badge in the table. In a data table the tabs filter a column (`data-oc-col-filter`); here they switch panels with the script above.
@@ -685,6 +778,25 @@ class TabsIconsAndCounts extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-tab-list oc-data-table-tabs" role="tablist" aria-label="Relation type" data-oc-tabs="">
+      <button class="oc-tab-trigger" type="button" role="tab" aria-selected="true" aria-controls="oc-tabs-count-1"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:account-group-outline" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 5a3.5 3.5 0 0 0-3.5 3.5A3.5 3.5 0 0 0 12 12a3.5 3.5 0 0 0 3.5-3.5A3.5 3.5 0 0 0 12 5m0 2a1.5 1.5 0 0 1 1.5 1.5A1.5 1.5 0 0 1 12 10a1.5 1.5 0 0 1-1.5-1.5A1.5 1.5 0 0 1 12 7M5.5 8A2.5 2.5 0 0 0 3 10.5c0 .94.53 1.75 1.29 2.18c.36.2.77.32 1.21.32s.85-.12 1.21-.32c.37-.21.68-.51.91-.87A5.42 5.42 0 0 1 6.5 8.5v-.28c-.3-.14-.64-.22-1-.22m13 0c-.36 0-.7.08-1 .22v.28c0 1.2-.39 2.36-1.12 3.31c.12.19.25.34.4.49a2.48 2.48 0 0 0 1.72.7c.44 0 .85-.12 1.21-.32c.76-.43 1.29-1.24 1.29-2.18A2.5 2.5 0 0 0 18.5 8M12 14c-2.34 0-7 1.17-7 3.5V19h14v-1.5c0-2.33-4.66-3.5-7-3.5m-7.29.55C2.78 14.78 0 15.76 0 17.5V19h3v-1.93c0-1.01.69-1.85 1.71-2.52m14.58 0c1.02.67 1.71 1.51 1.71 2.52V19h3v-1.5c0-1.74-2.78-2.72-4.71-2.95M12 16c1.53 0 3.24.5 4.23 1H7.77c.99-.5 2.7-1 4.23-1" /></svg>All<span class="oc-data-table-tab-count">11</span></button>
+      <button class="oc-tab-trigger" type="button" role="tab" aria-selected="false" aria-controls="oc-tabs-count-2"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:account-outline" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 4a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1" /></svg>Customers<span class="oc-data-table-tab-count oc-data-table-tab-count--success">5</span></button>
+      <button class="oc-tab-trigger" type="button" role="tab" aria-selected="false" aria-controls="oc-tabs-count-3"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:domain" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18 15h-2v2h2m0-6h-2v2h2m2 6h-8v-2h2v-2h-2v-2h2v-2h-2V9h8M10 7H8V5h2m0 6H8V9h2m0 6H8v-2h2m0 6H8v-2h2M6 7H4V5h2m0 6H4V9h2m0 6H4v-2h2m0 6H4v-2h2m6-10V3H2v18h20V7z" /></svg>Companies<span class="oc-data-table-tab-count oc-data-table-tab-count--info">4</span></button>
+      <button class="oc-tab-trigger" type="button" role="tab" aria-selected="false" aria-controls="oc-tabs-count-4"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:truck-outline" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18 18.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5s.67 1.5 1.5 1.5m1.5-9H17V12h4.46zM6 18.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5s.67 1.5 1.5 1.5M20 8l3 4v5h-2c0 1.66-1.34 3-3 3s-3-1.34-3-3H9c0 1.66-1.34 3-3 3s-3-1.34-3-3H1V6c0-1.11.89-2 2-2h14v4zM3 6v9h.76c.55-.61 1.35-1 2.24-1s1.69.39 2.24 1H15V6z" /></svg>Suppliers<span class="oc-data-table-tab-count oc-data-table-tab-count--warning">2</span></button>
+    </div>
+    <div class="oc-tab-panel is-active" id="oc-tabs-count-1" role="tabpanel">All 11 relations: customers, companies and suppliers.</div>
+    <div class="oc-tab-panel" id="oc-tabs-count-2" role="tabpanel">5 customers: Customer 1 to Customer 5.</div>
+    <div class="oc-tab-panel" id="oc-tabs-count-3" role="tabpanel">4 companies: Company 1 to Company 4.</div>
+    <div class="oc-tab-panel" id="oc-tabs-count-4" role="tabpanel">2 suppliers: Supplier 1 and Supplier 2.</div>
+    """
+}
+```
+
 ### Many tabs on a narrow screen
 
 A row of tabs that does not fit scrolls sideways, without a scroll bar, and the page does not move along at the end (`overscroll-behavior-x: contain`). The line of the active tab and the focus ring are not cut off. `oc-tabs.js` and the React and Vue tabs scroll the chosen tab into view; in the CSS-only tabset the browser does it when the radio gets focus. Vertical lists do not scroll. This demo is 20rem wide: swipe or use the arrow keys.
@@ -806,6 +918,31 @@ class RoundTabs extends Component
         @endforeach
     </x-oc::tabs>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-tabset inline-size-cap-20">
+      <div class="oc-tab-list" role="tablist">
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-scroll" checked> Overview</label>
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-scroll"> Teams</label>
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-scroll"> Questions</label>
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-scroll"> Photos</label>
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-scroll"> Scores</label>
+        <label class="oc-tab-trigger"><input type="radio" name="oc-tabs-scroll"> Settings</label>
+      </div>
+      <div class="oc-tab-panel">The round at a glance.</div>
+      <div class="oc-tab-panel">Six teams, 18 players.</div>
+      <div class="oc-tab-panel">15 questions in 5 stops.</div>
+      <div class="oc-tab-panel">42 photos to review.</div>
+      <div class="oc-tab-panel">Team 1 leads with 235 points.</div>
+      <div class="oc-tab-panel">Time limits and hints.</div>
+    </div>
+    """
+}
 ```
 
 ### Tabs that link to pages

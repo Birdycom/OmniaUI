@@ -100,6 +100,21 @@ class Checklist extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <ul class="oc-checklist" aria-live="polite" aria-label="Password requirements">
+      <li class="oc-checklist-item is-done">At least 12 characters</li>
+      <li class="oc-checklist-item is-done">One uppercase letter</li>
+      <li class="oc-checklist-item">One number</li>
+      <li class="oc-checklist-item">One symbol</li>
+    </ul>
+    """
+}
+```
+
 ### Card with actions
 
 `--card` turns every item into a row with a title, a hint and an action, for onboarding and setup steps.
@@ -207,6 +222,25 @@ class ChecklistCard extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <ul class="oc-checklist oc-checklist--card">
+      <li class="oc-checklist-item is-done">
+        <span class="oc-checklist-text"><span class="oc-checklist-title">Add company details</span><span class="oc-checklist-hint">Name, VAT number, address</span></span>
+        <a class="oc-btn oc-btn--outline oc-btn--sm" href="/settings/company">Open</a>
+      </li>
+      <li class="oc-checklist-item">
+        <span class="oc-checklist-text"><span class="oc-checklist-title">Connect your bank</span><span class="oc-checklist-hint">Import transactions automatically</span></span>
+        <a class="oc-btn oc-btn--outline oc-btn--sm" href="/settings/bank">Open</a>
+      </li>
+    </ul>
+    """
+}
+```
+
 ### Check marks for selling points
 
 `variant="check"` renders the short list from the [showcase](./showcase.md#lists) (`ul.oc-check-list`): a check mark in the brand color before every line, no state. For product pages and feature blocks.
@@ -275,6 +309,20 @@ class ChecklistCheckVariant extends Component
 <div>
     <x-oc::checklist variant="check" :items="$points" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <ul class="oc-check-list w-full">
+      <li>No JavaScript needed</li>
+      <li>Light and dark mode</li>
+      <li>Omnia colors only</li>
+    </ul>
+    """
+}
 ```
 
 ## Reference

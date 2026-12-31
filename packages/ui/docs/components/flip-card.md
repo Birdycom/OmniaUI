@@ -124,6 +124,30 @@ class FlipCardCheckboxToggle extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-flip-card max-inline-size-18">
+      <input type="checkbox" class="oc-flip-card__toggle" id="oc-flip-demo">
+      <div class="oc-flip-card__inner">
+        <div class="oc-flip-card__face oc-flip-card__face--front">
+          <p class="oc-flip-card__text">Translate</p>
+          <h3 class="oc-flip-card__title">la mariposa</h3>
+          <label class="oc-flip-card__flip" for="oc-flip-demo">Show answer</label>
+        </div>
+        <div class="oc-flip-card__face oc-flip-card__face--back">
+          <p class="oc-flip-card__text">Spanish → English</p>
+          <h3 class="oc-flip-card__title">the butterfly</h3>
+          <label class="oc-flip-card__flip" for="oc-flip-demo">Back to question</label>
+        </div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Hover and focus, vertical
 
 `--hover` flips while the pointer is on the card or while it has keyboard focus (`tabindex="0"`). `--vertical` turns it top over bottom.
@@ -237,6 +261,28 @@ class FlipCardHoverAndVertical extends Component
         <x-slot:back><h3 class="oc-flip-card__title">€12 / month</h3><p class="oc-flip-card__text">Billed yearly. Cancel any time.</p></x-slot:back>
     </x-oc::flip-card>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-flip-card oc-flip-card--hover" tabindex="0" aria-label="Glyph card: hover or focus for the meaning">
+      <div class="oc-flip-card__inner">
+        <div class="oc-flip-card__face oc-flip-card__face--front"><h3 class="oc-flip-card__title oc-flip-card__title--xl">☉</h3><p class="oc-flip-card__text">Hover me</p></div>
+        <div class="oc-flip-card__face oc-flip-card__face--back"><h3 class="oc-flip-card__title">Sun</h3><p class="oc-flip-card__text">A circle with a dot: the sun, a day.</p></div>
+      </div>
+    </div>
+
+    <div class="oc-flip-card oc-flip-card--hover oc-flip-card--vertical" tabindex="0" aria-label="Plan card: hover or focus for the price">
+      <div class="oc-flip-card__inner">
+        <div class="oc-flip-card__face oc-flip-card__face--front"><h3 class="oc-flip-card__title">Pro plan</h3><p class="oc-flip-card__text">Everything a small team needs.</p></div>
+        <div class="oc-flip-card__face oc-flip-card__face--back"><h3 class="oc-flip-card__title">€12 / month</h3><p class="oc-flip-card__text">Billed yearly. Cancel any time.</p></div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

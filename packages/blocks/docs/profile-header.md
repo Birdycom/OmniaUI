@@ -232,6 +232,50 @@ class ProfileHeader extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-profile oc-accent--violet" aria-labelledby="oc-profile-name">
+      <div class="oc-block-profile-banner" style="--oc-profile-banner: url(/img/blocks/auth-split-photo.webp)" aria-hidden="true"></div>
+      <div class="oc-block-profile-bar">
+        <span class="oc-avatar oc-block-profile-avatar" aria-hidden="true">C1</span>
+        <div class="oc-block-profile-info">
+          <h2 class="oc-block-profile-name" id="oc-profile-name">Company 1</h2>
+          <p class="oc-block-profile-meta">@company1 · 12.4K followers · 86 videos</p>
+          <p class="oc-block-profile-bio">Short tutorials about web design, CSS and building small business apps.</p>
+        </div>
+        <div class="oc-block-profile-actions">
+          <button class="oc-btn" type="button">Follow</button>
+          <button class="oc-btn oc-btn--outline" type="button">Share</button>
+        </div>
+      </div>
+      <div class="oc-block-profile-tabs" role="radiogroup" aria-label="Profile sections">
+        <label class="oc-block-profile-tab"><input type="radio" name="oc-profile-tab" checked>Home</label>
+        <label class="oc-block-profile-tab"><input type="radio" name="oc-profile-tab">Videos</label>
+        <label class="oc-block-profile-tab"><input type="radio" name="oc-profile-tab">Playlists</label>
+        <label class="oc-block-profile-tab"><input type="radio" name="oc-profile-tab">About</label>
+      </div>
+      <div class="oc-block-profile-panels">
+        <div class="oc-block-profile-panel">
+          <ul class="oc-block-profile-grid"><li><img class="oc-block-profile-thumb" src="/img/blocks/hero-code.jpg" alt="" loading="lazy"><strong>Video 1</strong><small>Container queries in 8 minutes</small></li><li><img class="oc-block-profile-thumb" src="/img/blocks/charts.jpg" alt="" loading="lazy"><strong>Video 2</strong><small>Colors in OKLCH</small></li><li><img class="oc-block-profile-thumb" src="/img/blocks/form-page.jpg" alt="" loading="lazy"><strong>Video 3</strong><small>A form without JavaScript</small></li></ul>
+        </div>
+        <div class="oc-block-profile-panel">
+          <ul class="oc-block-profile-grid"><li><img class="oc-block-profile-thumb" src="/img/blocks/hero-code.jpg" alt="" loading="lazy"><strong>Video 4</strong><small>Scroll snap carousel</small></li><li><img class="oc-block-profile-thumb" src="/img/blocks/charts.jpg" alt="" loading="lazy"><strong>Video 5</strong><small>Anchor positioning</small></li><li><img class="oc-block-profile-thumb" src="/img/blocks/form-page.jpg" alt="" loading="lazy"><strong>Video 6</strong><small>Dark mode with light-dark()</small></li><li><img class="oc-block-profile-thumb" src="/img/blocks/calendars.jpg" alt="" loading="lazy"><strong>Video 7</strong><small>Dialogs and popovers</small></li></ul>
+        </div>
+        <div class="oc-block-profile-panel">
+          <ul class="oc-block-profile-grid"><li><img class="oc-block-profile-thumb" src="/img/blocks/hero-code.jpg" alt="" loading="lazy"><strong>Playlist 1</strong><small>Modern CSS · 12 videos</small></li><li><img class="oc-block-profile-thumb" src="/img/blocks/charts.jpg" alt="" loading="lazy"><strong>Playlist 2</strong><small>Small business apps · 8 videos</small></li></ul>
+        </div>
+        <div class="oc-block-profile-panel">
+          <p class="oc-block-profile-bio oc-block-profile-bio--flush">Company 1 makes short tutorials about web design and CSS. New videos every Tuesday. Contact: info@company1.example.</p>
+        </div>
+      </div>
+    </section>
+    """
+}
+```
+
 `--compact`: a lower banner and a smaller avatar, here with the green accent.
 
 #### Compact, green accent
@@ -369,6 +413,36 @@ class ProfileHeaderCompactGreenAccent extends Component
         <div class="oc-block-profile-panel"><p class="oc-block-profile-bio oc-block-profile-bio--flush">Project 1 · kitchen · in progress.</p></div>
     </x-oc::block.profile-header>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-profile oc-block-profile--compact oc-accent--green" aria-labelledby="oc-profile-compact-name">
+      <div class="oc-block-profile-banner" aria-hidden="true"></div>
+      <div class="oc-block-profile-bar">
+        <span class="oc-avatar oc-block-profile-avatar" aria-hidden="true">C1</span>
+        <div class="oc-block-profile-info">
+          <h2 class="oc-block-profile-name" id="oc-profile-compact-name">Customer 1</h2>
+          <p class="oc-block-profile-meta">City 1 · Customer since 2021</p>
+        </div>
+        <div class="oc-block-profile-actions"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Edit</button></div>
+      </div>
+      <div class="oc-block-profile-tabs" role="radiogroup" aria-label="Customer sections">
+        <label class="oc-block-profile-tab"><input type="radio" name="oc-profile-compact-tab" checked>Overview</label>
+        <label class="oc-block-profile-tab"><input type="radio" name="oc-profile-compact-tab">Invoices</label>
+        <label class="oc-block-profile-tab"><input type="radio" name="oc-profile-compact-tab">Projects</label>
+      </div>
+      <div class="oc-block-profile-panels">
+        <div class="oc-block-profile-panel"><p class="oc-block-profile-bio oc-block-profile-bio--flush">Customer 1 · info@customer1.example · 3 open quotes.</p></div>
+        <div class="oc-block-profile-panel"><p class="oc-block-profile-bio oc-block-profile-bio--flush">INV-2026-0418 · € 360,58 · paid. INV-2026-0421 · € 180,29 · open.</p></div>
+        <div class="oc-block-profile-panel"><p class="oc-block-profile-bio oc-block-profile-bio--flush">Project 1 · kitchen · in progress.</p></div>
+      </div>
+    </section>
+    """
+}
 ```
 
 ## Installation

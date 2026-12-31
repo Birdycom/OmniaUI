@@ -99,6 +99,28 @@ class AppCardLinks extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-card w-full max-inline-size-30">
+      <div class="oc-card-header">
+        <h3 class="oc-card-title">App 1</h3>
+        <p class="oc-card-description">Plan shifts and leave for a team of any size.</p>
+      </div>
+      <div class="oc-card-content">
+        <ul class="oc-link-row">
+          <li><a href="#">Documentation</a></li>
+          <li><a href="https://store.example/app-1" rel="noopener">Store page</a></li>
+          <li><a href="https://github.com/company1/app-1" rel="noopener">Source</a></li>
+        </ul>
+      </div>
+    </article>
+    """
+}
+```
+
 ### Tones and sizes
 
 `--accent` takes the color of an `.oc-accent--*` parent (as on the product cards), `--muted` is quieter; `--sm` and `--lg` set the size.
@@ -176,6 +198,20 @@ class LinkRows extends Component
     <x-oc::link-row tone="muted" size="sm" :links="[['href' => '#', 'label' => 'Terms'], ['href' => '#', 'label' => 'Privacy'], ['href' => 'https://github.com/company1/app-1/issues', 'label' => 'Report a problem']]" />
     <x-oc::link-row size="lg" :links="[['href' => '#', 'label' => 'Components'], ['href' => 'https://docs.example/app-1', 'label' => 'Docs']]" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <ul class="oc-link-row oc-link-row--accent oc-accent--violet"><li><a href="#">Pricing</a></li><li><a href="https://github.com/company1/app-1" rel="noopener">GitHub</a></li><li><a href="https://registry.example/app-1" rel="noopener">Package</a></li></ul>
+
+    <ul class="oc-link-row oc-link-row--muted oc-link-row--sm"><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="https://github.com/company1/app-1/issues" rel="noopener">Report a problem</a></li></ul>
+
+    <ul class="oc-link-row oc-link-row--lg"><li><a href="#">Components</a></li><li><a href="https://docs.example/app-1" rel="noopener">Docs</a></li></ul>
+    """
+}
 ```
 
 ## Reference

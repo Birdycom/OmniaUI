@@ -130,6 +130,29 @@ class ProjectSections extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-accordion oc-accordion--accent">
+      <details class="oc-accordion-item" name="oc-accent-docs" open>
+        <summary class="oc-accordion-trigger">Customer details <span class="oc-accordion-accent-meta">Complete</span></summary>
+        <div class="oc-accordion-content">Contact 1, Street 1, City 1.</div>
+      </details>
+      <details class="oc-accordion-item oc-accent--violet" name="oc-accent-docs">
+        <summary class="oc-accordion-trigger">Materials <span class="oc-accordion-accent-meta">4 items</span></summary>
+        <div class="oc-accordion-content">Oak worktop, two cabinets, a sink and the tap.</div>
+      </details>
+      <details class="oc-accordion-item oc-accordion-item--warning" name="oc-accent-docs">
+        <summary class="oc-accordion-trigger">Planning <span class="oc-accordion-accent-meta">Needs a date</span></summary>
+        <div class="oc-accordion-content">Pick a start date with the customer.</div>
+      </details>
+    </div>
+    """
+}
+```
+
 ### One color for all items, flush
 
 Put a preset (`.oc-accent--green`, `--cyan`, `--orange`, ...) or `.oc-accordion--success` / `--warning` / `--danger` on the accordion to color every item. With `--flush` only the accent edge stays. Any Omnia token works through `--oc-accordion-accent`.
@@ -208,6 +231,25 @@ class InvoiceTotals extends Component
         <x-oc::accordion.item name="invoices" title="Credit notes">{{ $creditNotes ? $creditNotes.' credit notes' : 'None this month.' }}</x-oc::accordion.item>
     </x-oc::accordion-accent>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-accordion oc-accordion--accent oc-accordion--flush oc-accent--green">
+      <details class="oc-accordion-item" open>
+        <summary class="oc-accordion-trigger">Paid invoices</summary>
+        <div class="oc-accordion-content">12 invoices, € 18,400 in total.</div>
+      </details>
+      <details class="oc-accordion-item">
+        <summary class="oc-accordion-trigger">Credit notes</summary>
+        <div class="oc-accordion-content">None this month.</div>
+      </details>
+    </div>
+    """
+}
 ```
 
 ### One row per check
@@ -347,6 +389,37 @@ class PrivacyScan extends Component
         @endforeach
     </x-oc::accordion-accent>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-accordion oc-accordion--accent inline-size-cap-32">
+      <details class="oc-accordion-item" data-status="error" open>
+        <summary class="oc-accordion-trigger"><span class="oc-accordion-accent-dot"></span>Password found in a leak<span class="oc-accordion-accent-meta">2 sources</span></summary>
+        <div class="oc-accordion-content">Change the password on every site where you used it.</div>
+      </details>
+      <details class="oc-accordion-item" data-status="warn">
+        <summary class="oc-accordion-trigger"><span class="oc-accordion-accent-dot"></span>Email address public<span class="oc-accordion-accent-meta">1 source</span></summary>
+        <div class="oc-accordion-content">Found on a public profile page.</div>
+      </details>
+      <details class="oc-accordion-item" data-status="ok">
+        <summary class="oc-accordion-trigger"><span class="oc-accordion-accent-dot"></span>Phone number<span class="oc-accordion-accent-meta">not found</span></summary>
+        <div class="oc-accordion-content">Nothing found.</div>
+      </details>
+      <details class="oc-accordion-item" data-status="pending">
+        <summary class="oc-accordion-trigger"><span class="oc-accordion-accent-dot"></span>Data brokers<span class="oc-accordion-accent-meta">checking…</span></summary>
+        <div class="oc-accordion-content">Still running.</div>
+      </details>
+      <details class="oc-accordion-item" data-status="skip">
+        <summary class="oc-accordion-trigger"><span class="oc-accordion-accent-dot"></span>Dark web<span class="oc-accordion-accent-meta">not checked</span></summary>
+        <div class="oc-accordion-content">Needs a paid plan.</div>
+      </details>
+    </div>
+    """
+}
 ```
 
 ## Reference

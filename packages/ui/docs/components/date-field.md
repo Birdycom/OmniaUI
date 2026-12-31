@@ -171,6 +171,50 @@ class DateField extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:calendar-blank-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1.5 flex flex-wrap align-items-end">
+    <div class="oc-field">
+      <label class="oc-field-label" for="oc-date-delivery">Delivery date</label>
+      <div class="oc-date-field">
+        <span class="oc-date-field__icon">${my_app.icons.webicon("mdi:calendar-blank-outline")}</span>
+        <input class="oc-date-field__input" id="oc-date-delivery" type="date" value="2026-11-12">
+        <output class="oc-date-field__week" for="oc-date-delivery"></output>
+      </div>
+    </div>
+    <div class="oc-field">
+      <label class="oc-field-label" for="oc-date-start">Start of works</label>
+      <div class="oc-date-field">
+        <span class="oc-date-field__icon">${my_app.icons.webicon("mdi:calendar-blank-outline")}</span>
+        <input class="oc-date-field__input" id="oc-date-start" type="date" value="2027-01-01">
+        <output class="oc-date-field__week" for="oc-date-start" data-oc-week="Week {week} · {year}"></output>
+      </div>
+    </div>
+    <div class="oc-field">
+      <label class="oc-field-label" for="oc-date-plain">Without week</label>
+      <div class="oc-date-field">
+        <span class="oc-date-field__icon">${my_app.icons.webicon("mdi:calendar-blank-outline")}</span>
+        <input class="oc-date-field__input" id="oc-date-plain" type="date" value="2026-12-24">
+
+      </div>
+    </div>
+    <div class="oc-field">
+      <label class="oc-field-label" for="oc-date-small">Small</label>
+      <div class="oc-date-field oc-date-field--sm">
+        <span class="oc-date-field__icon">${my_app.icons.webicon("mdi:calendar-blank-outline")}</span>
+        <input class="oc-date-field__input" id="oc-date-small" type="date" value="2026-11-03">
+        <output class="oc-date-field__week" for="oc-date-small"></output>
+      </div>
+    </div>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/`. Colors are theme tokens, so light and dark mode work without extra classes.

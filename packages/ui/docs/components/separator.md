@@ -121,6 +121,25 @@ class Separator extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="inline-size-full">
+      <p class="m-var-0 font-0.8">Content above</p>
+      <hr class="oc-separator">
+      <p class="m-var-0 font-0.8">Content below</p>
+    </div>
+    <div class="inline-size-full">
+      <p class="m-var-0 font-0.8">Order details</p>
+      <hr class="oc-separator oc-separator--strong">
+      <p class="m-var-0 font-0.8">Payment</p>
+    </div>
+    """
+}
+```
+
 ### Vertical and with label
 
 A vertical separator stretches to the height of a flex row.
@@ -226,6 +245,24 @@ class SeparatorVerticalAndWithLabel extends Component
 
     <x-oc::separator label="or continue with" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="d-flex align-items-center block-size-1.5 font-0.8">
+      <span>Blog</span>
+      <span class="oc-separator oc-separator--vertical" role="separator" aria-orientation="vertical"></span>
+      <span>Docs</span>
+      <span class="oc-separator oc-separator--vertical" role="separator" aria-orientation="vertical"></span>
+      <span>Source</span>
+    </div>
+
+    <div class="oc-separator-text inline-size-full" role="separator"><span>or continue with</span></div>
+    """
+}
 ```
 
 ## Reference

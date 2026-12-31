@@ -78,6 +78,17 @@ class Avatar extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-avatar">U1</span>
+    <span class="oc-avatar"><img src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs"></span>
+    """
+}
+```
+
 ### Sizes
 
 `--sm`, default, `--lg` and `--xl`.
@@ -158,6 +169,19 @@ class AvatarSizes extends Component
     <x-oc::avatar size="lg">LG</x-oc::avatar>
     <x-oc::avatar size="xl">XL</x-oc::avatar>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-avatar oc-avatar--sm">SM</span>
+    <span class="oc-avatar">MD</span>
+    <span class="oc-avatar oc-avatar--lg">LG</span>
+    <span class="oc-avatar oc-avatar--xl">XL</span>
+    """
+}
 ```
 
 ### Group
@@ -254,6 +278,21 @@ class AvatarGroup extends Component
         @endif
     </x-oc::avatar.group>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-avatar-group">
+      <span class="oc-avatar">U1</span>
+      <span class="oc-avatar">U2</span>
+      <span class="oc-avatar">U3</span>
+      <span class="oc-avatar">+4</span>
+    </div>
+    """
+}
 ```
 
 ## Reference

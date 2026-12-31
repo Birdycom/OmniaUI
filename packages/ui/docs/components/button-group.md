@@ -93,6 +93,20 @@ class ButtonGroup extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-btn-group" role="group" aria-label="Text alignment">
+      <button class="oc-btn oc-btn--outline" type="button">Left</button>
+      <button class="oc-btn oc-btn--outline" type="button">Center</button>
+      <button class="oc-btn oc-btn--outline" type="button">Right</button>
+    </div>
+    """
+}
+```
+
 ### Vertical and with text
 
 `--vertical` stacks the buttons; `.oc-btn-group-text` adds a non-interactive cell.
@@ -215,6 +229,24 @@ class ItemCount extends Component
         <x-oc::button variant="outline" aria-label="Increase" wire:click="increase">+</x-oc::button>
     </x-oc::button-group>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-btn-group oc-btn-group--vertical" role="group" aria-label="Zoom">
+      <button class="oc-btn oc-btn--outline" type="button">Zoom in</button>
+      <button class="oc-btn oc-btn--outline" type="button">Zoom out</button>
+    </div>
+    <div class="oc-btn-group" role="group" aria-label="Quantity">
+      <button class="oc-btn oc-btn--outline" type="button" aria-label="Decrease">−</button>
+      <span class="oc-btn-group-text">3 items</span>
+      <button class="oc-btn oc-btn--outline" type="button" aria-label="Increase">+</button>
+    </div>
+    """
+}
 ```
 
 ## Reference

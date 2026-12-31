@@ -127,6 +127,35 @@ class StepList extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-cap-30">
+      <ol class="oc-step-list">
+        <li>Sign in to the account of Service 1.</li>
+        <li>Open <strong>Settings</strong> and choose <strong>Privacy</strong>.</li>
+        <li>Click <a href="#remove">Delete my data</a> and confirm the e-mail you receive.</li>
+      </ol>
+      <details class="oc-severity-card oc-severity-card--high" open>
+        <summary class="oc-severity-card-head">
+          <span class="oc-severity-card-main"><span class="oc-severity-card-title">Address found at Company 1</span></span>
+          <span class="oc-severity-card-level">High</span>
+        </summary>
+        <div class="oc-severity-card-body">
+          <ol class="oc-step-list oc-step-list--sm">
+            <li>Go to the removal page of Company 1.</li>
+            <li>Fill in the e-mail address info@company1.example.</li>
+            <li>Send the request; it takes up to 30 days.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/data-step-list.css`.

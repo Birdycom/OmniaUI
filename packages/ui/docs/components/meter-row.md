@@ -124,6 +124,36 @@ class UsageMeters extends Component
 </x-oc::meter-list>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:timer-sand --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-meter-list inline-size-cap-28">
+      <div class="oc-meter-row" style="--oc-meter: 62%">
+        <span class="oc-meter-row__label">Session (5 hours)</span>
+        <span class="oc-meter-row__value"><strong>62%</strong> · 31k / 50k tokens</span>
+        <span class="oc-meter-row__bar" role="meter" aria-label="Session (5 hours)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"></span>
+        <span class="oc-meter-row__reset">${my_app.icons.webicon("mdi:timer-sand")}Resets in 2 h 14 min</span>
+      </div>
+      <div class="oc-meter-row" data-level="warn" style="--oc-meter: 81%">
+        <span class="oc-meter-row__label">Week</span>
+        <span class="oc-meter-row__value"><strong>81%</strong> · 1.6M / 2M tokens</span>
+        <span class="oc-meter-row__bar" role="meter" aria-label="Week" aria-valuemin="0" aria-valuemax="100" aria-valuenow="81"></span>
+        <span class="oc-meter-row__reset">${my_app.icons.webicon("mdi:timer-sand")}Resets Monday 09:00</span>
+      </div>
+      <div class="oc-meter-row" data-level="critical" style="--oc-meter: 96%">
+        <span class="oc-meter-row__label">Storage</span>
+        <span class="oc-meter-row__value"><strong>96%</strong> · 9.6 / 10 GB</span>
+        <span class="oc-meter-row__bar" role="meter" aria-label="Storage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="96"></span>
+        <span class="oc-meter-row__reset">${my_app.icons.webicon("mdi:timer-sand")}Upgrade or clean up to keep syncing</span>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Sub-line and dense list
 
 A muted second reading under the bar with its own thin bar (`.oc-meter-row__sub`, `.oc-meter-row__subbar`), and `.oc-meter-list--dense` for a tray widget. A meter that updates every few seconds can carry its own fill element (`.oc-meter-row__fill`) and patch its inline width in place. The temperatures are [readings](./reading.md).
@@ -240,6 +270,34 @@ class SystemMeters extends Component
 </x-oc::meter-list>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-meter-list oc-meter-list--dense inline-size-cap-24">
+      <div class="oc-meter-row" style="--oc-meter: 34%">
+        <span class="oc-meter-row__label">CPU</span>
+        <span class="oc-meter-row__value"><strong>34%</strong><span class="oc-reading">52 °C</span></span>
+        <span class="oc-meter-row__bar" role="meter" aria-label="CPU" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34"></span>
+      </div>
+      <div class="oc-meter-row" data-level="warn" style="--oc-meter: 81%">
+        <span class="oc-meter-row__label">GPU</span>
+        <span class="oc-meter-row__value"><strong>81%</strong><span class="oc-reading oc-reading--warm">74 °C</span></span>
+        <span class="oc-meter-row__bar" role="meter" aria-label="GPU" aria-valuemin="0" aria-valuemax="100" aria-valuenow="81"></span>
+        <span class="oc-meter-row__sub">VRAM 2.7 / 8.0 GB<span class="oc-meter-row__subbar" style="--oc-meter: 34%"></span></span>
+      </div>
+      <div class="oc-meter-row" style="--oc-meter: 58%">
+        <span class="oc-meter-row__label">Memory</span>
+        <span class="oc-meter-row__value"><strong>58%</strong> · 18.6 / 32 GB</span>
+        <span class="oc-meter-row__bar" role="meter" aria-label="Memory" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58"><span class="oc-meter-row__fill" style="--oc-meter-fill: 58%"></span></span>
+        <span class="oc-meter-row__sub">Swap 1.2 / 4 GB<span class="oc-meter-row__subbar"><span class="oc-meter-row__fill" style="--oc-meter-fill: 30%"></span></span></span>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Meter list component
 
 The list has its own wrapper: `<MeterList>` in React, `<OcMeterList>` in Vue and `<x-oc::meter-list>` in Blade. `variant` is `compact`, `dense` or `live`; the separate `live` switch adds `--live` next to another variant, here a compact list whose values change every few seconds.
@@ -329,6 +387,27 @@ class QueueMeters extends Component
     <x-oc::meter-row label="Uploads" :percent="$uploads" value="{{ $uploads * 50 / 100 }} / 50 files" />
     <x-oc::meter-row label="Queue" :percent="$queue" value="{{ $queue }} / 100 jobs" />
 </x-oc::meter-list>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-meter-list oc-meter-list--compact oc-meter-list--live inline-size-cap-24">
+      <div class="oc-meter-row" style="--oc-meter: 42%">
+        <span class="oc-meter-row__label">Uploads</span>
+        <span class="oc-meter-row__value"><strong>42%</strong> · 21 / 50 files</span>
+        <span class="oc-meter-row__bar" role="meter" aria-label="Uploads" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"></span>
+      </div>
+      <div class="oc-meter-row" data-level="warn" style="--oc-meter: 78%">
+        <span class="oc-meter-row__label">Queue</span>
+        <span class="oc-meter-row__value"><strong>78%</strong> · 78 / 100 jobs</span>
+        <span class="oc-meter-row__bar" role="meter" aria-label="Queue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78"></span>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

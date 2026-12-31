@@ -144,6 +144,39 @@ class Login extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-authpage oc-block-authpage--plain">
+      <form class="oc-block-authcard" action="#" method="post">
+        <span class="oc-block-authcard-logo"><svg data-icon="mdi:layers-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 18.54l7.37-5.74L21 14.07l-9 7l-9-7l1.62-1.26zM12 16L3 9l9-7l9 7zm0-11.47L6.26 9L12 13.47L17.74 9z" /></svg></span>
+        <div class="oc-block-authcard-head">
+          <h2 class="oc-block-authcard-title">Login to your account</h2>
+          <p class="oc-block-authcard-text">Enter your e-mail below to login</p>
+        </div>
+        <div class="oc-block-authcard-fields">
+          <div class="oc-field">
+            <label class="oc-field-label" for="oc-login01-email">E-mail</label>
+            <input class="oc-input" id="oc-login01-email" name="email" type="email" autocomplete="username" required placeholder="name@company1.example">
+          </div>
+          <div class="oc-field">
+            <label class="oc-field-label" for="oc-login01-password">Password</label>
+            <div class="oc-input-reveal">
+              <input class="oc-input" id="oc-login01-password" name="oc-login01-password" type="password" autocomplete="current-password" required>
+              <button class="oc-input-reveal-button" type="button" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+            </div>
+          </div>
+          <button class="oc-btn oc-block-authcard-submit" type="submit">Login</button>
+        </div>
+        <p class="oc-block-authcard-foot">Don't have an account? <a href="#">Sign up</a></p>
+      </form>
+    </div>
+    """
+}
+```
+
 ### Login 02 - Split with image panel
 
 Two columns: image/brand panel with a quote and the form on the other side; the panel hides when the block is narrow. Snippet: `login-02` (`npx omniaui add login-02`).
@@ -318,6 +351,53 @@ class Login02SplitWithImagePanel extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-authduo">
+      <div class="oc-block-authduo-grid">
+        <aside class="oc-block-authduo-panel oc-block-authduo-panel--image">
+          <a class="oc-block-authduo-logo" href="#"><svg data-icon="mdi:layers-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 18.54l7.37-5.74L21 14.07l-9 7l-9-7l1.62-1.26zM12 16L3 9l9-7l9 7zm0-11.47L6.26 9L12 13.47L17.74 9z" /></svg> Company 1</a>
+          <blockquote class="oc-block-authduo-quote">
+            <p>“This workspace saved me hours of admin every week.”</p>
+            <footer>Customer 1, operations lead</footer>
+          </blockquote>
+        </aside>
+        <div class="oc-block-authduo-form">
+          <form class="oc-block-authcard oc-block-authcard--flat" action="#" method="post">
+            <div class="oc-block-authcard-head">
+              <h2 class="oc-block-authcard-title">Welcome back</h2>
+              <p class="oc-block-authcard-text">Sign in to your workspace</p>
+            </div>
+            <div class="oc-block-authcard-fields">
+              <div class="oc-field">
+                <label class="oc-field-label" for="oc-login02-email">E-mail</label>
+                <input class="oc-input" id="oc-login02-email" name="email" type="email" autocomplete="username" required placeholder="name@company1.example">
+              </div>
+              <div class="oc-field">
+                <label class="oc-field-label" for="oc-login02-password">Password</label>
+                <div class="oc-input-reveal">
+                  <input class="oc-input" id="oc-login02-password" name="oc-login02-password" type="password" autocomplete="current-password" required>
+                  <button class="oc-input-reveal-button" type="button" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+                </div>
+              </div>
+              <div class="oc-block-authcard-row">
+                <label><input class="oc-checkbox" type="checkbox" name="remember"> Remember me</label>
+                <a class="oc-link" href="#">Forgot password?</a>
+              </div>
+              <button class="oc-btn oc-block-authcard-submit" type="submit">Sign in</button>
+            </div>
+            <p class="oc-block-authcard-foot">No account yet? <a href="#">Create one</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Login 03 - Muted background with social buttons
 
 Card on a muted page with social sign-in buttons above the e-mail form. Snippet: `login-03` (`npx omniaui add login-03`).
@@ -473,6 +553,45 @@ class Login03MutedBackgroundWithSocialButtons extends Component
         <x-slot:legal>By clicking continue, you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.</x-slot:legal>
     </x-oc::block.login-03>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-authpage">
+      <form class="oc-block-authcard" action="#" method="post">
+        <span class="oc-block-authcard-logo"><svg data-icon="mdi:layers-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 18.54l7.37-5.74L21 14.07l-9 7l-9-7l1.62-1.26zM12 16L3 9l9-7l9 7zm0-11.47L6.26 9L12 13.47L17.74 9z" /></svg></span>
+        <div class="oc-block-authcard-head">
+          <h2 class="oc-block-authcard-title">Welcome back</h2>
+          <p class="oc-block-authcard-text">Login with your Apple or Google account</p>
+        </div>
+        <div class="oc-block-authsocial">
+          <button class="oc-btn oc-btn--outline" type="button">Apple</button>
+          <button class="oc-btn oc-btn--outline" type="button">Google</button>
+        </div>
+        <div class="oc-separator-text">Or continue with</div>
+        <div class="oc-block-authcard-fields">
+          <div class="oc-field">
+            <label class="oc-field-label" for="oc-login03-email">E-mail</label>
+            <input class="oc-input" id="oc-login03-email" name="email" type="email" autocomplete="username" required placeholder="name@company1.example">
+          </div>
+          <div class="oc-field">
+            <label class="oc-field-label" for="oc-login03-password">Password</label>
+            <div class="oc-input-reveal">
+              <input class="oc-input" id="oc-login03-password" name="oc-login03-password" type="password" autocomplete="current-password" required>
+              <button class="oc-input-reveal-button" type="button" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+            </div>
+          </div>
+          <button class="oc-btn oc-block-authcard-submit" type="submit">Login</button>
+        </div>
+        <p class="oc-block-authcard-foot">Don't have an account? <a href="#">Sign up</a></p>
+        <p class="oc-block-authcard-legal">By clicking continue, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+      </form>
+    </div>
+    """
+}
 ```
 
 ### Login 04 - Form with image on the right

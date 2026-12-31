@@ -130,6 +130,33 @@ class Stats extends Component
 </x-oc::block.stats>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-stats">
+      <div class="oc-block-stat">
+        <div class="oc-block-stat-value">12</div>
+        <div class="oc-block-stat-label">Years in business</div>
+      </div>
+      <div class="oc-block-stat">
+        <div class="oc-block-stat-value">140</div>
+        <div class="oc-block-stat-label">Customers</div>
+      </div>
+      <div class="oc-block-stat">
+        <div class="oc-block-stat-value">35</div>
+        <div class="oc-block-stat-label">Apps in production</div>
+      </div>
+      <div class="oc-block-stat">
+        <div class="oc-block-stat-value">4 h</div>
+        <div class="oc-block-stat-label">Average response time</div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Counting up
 
 The same cards with figures that count up once they scroll into view: CSS only, with the [counter](https://omniaui.eu/ui/components/counter). Add it with `npx omniaui add stats-counter`.
@@ -243,6 +270,29 @@ class StatsCounter extends Component
         </div>
     @endforeach
 </x-oc::block.stats-counter>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-stats">
+      <div class="oc-block-stat">
+        <strong class="oc-block-stat-value oc-counter oc-counter--on-view" style="--oc-counter-to: 12"></strong>
+        <span class="oc-block-stat-label">Years in business</span>
+      </div>
+      <div class="oc-block-stat">
+        <strong class="oc-block-stat-value oc-counter oc-counter--on-view" style="--oc-counter-to: 140; --oc-counter-suffix: '+'"></strong>
+        <span class="oc-block-stat-label">Customers</span>
+      </div>
+      <div class="oc-block-stat">
+        <strong class="oc-block-stat-value oc-counter oc-counter--on-view" style="--oc-counter-to: 98; --oc-counter-suffix: '%'"></strong>
+        <span class="oc-block-stat-label">Projects on time</span>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Installation

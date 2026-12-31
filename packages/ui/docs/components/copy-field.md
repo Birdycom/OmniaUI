@@ -74,6 +74,19 @@ class TwoFactorSetup extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-copy-field">
+      <input class="oc-copy-field-value" type="text" readonly value="JBSWY3DPEHPK3PXP" aria-label="Setup key">
+      <button class="oc-copy-field-button" type="button" onclick="const b = this; navigator.clipboard.writeText(b.previousElementSibling.value); b.classList.add('is-copied'); b.textContent = 'Copied'; setTimeout(function () { b.classList.remove('is-copied'); b.textContent = 'Copy'; }, 1500)">Copy</button>
+    </div>
+    """
+}
+```
+
 ### Large code to read and type over
 
 `.oc-copy-field--display` shows a code people read from a screen or a printout and type in elsewhere (a join code under a QR, a voucher): large, centred, spaced monospace, with an optional caption under it. Show the code in groups for reading and put the raw code in `data-copy` on the button: that is what gets copied. `--oc-copy-chars` (the number of characters shown) lets the code shrink to fit a narrow field; the components set it. `--lg` for a code read from a distance. On paper the button is left out.
@@ -164,6 +177,27 @@ class JoinCodes extends Component
     <x-oc::copy-field display :group="4" :value="$joinCode" label="Join code" caption="Type this code in the app to join." />
     <x-oc::copy-field display="lg" :group="4" :value="$voucher" label="Voucher" caption="Valid until 31 December." />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full grid-cols-fit-64">
+      <div class="oc-copy-field oc-copy-field--display" style="--oc-copy-chars: 9">
+        <input class="oc-copy-field-value" type="text" readonly value="K7QM 2XPA" aria-label="Join code">
+        <button class="oc-copy-field-button" type="button" data-copy="K7QM2XPA" onclick="const b = this; navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-copied'); b.textContent = 'Copied'; setTimeout(function () { b.classList.remove('is-copied'); b.textContent = 'Copy'; }, 1500)">Copy</button>
+        <p class="oc-copy-field-caption">Type this code in the app to join.</p>
+      </div>
+      <div class="oc-copy-field oc-copy-field--display oc-copy-field--lg" style="--oc-copy-chars: 9">
+        <input class="oc-copy-field-value" type="text" readonly value="4821 0937" aria-label="Voucher">
+        <button class="oc-copy-field-button" type="button" data-copy="48210937" onclick="const b = this; navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-copied'); b.textContent = 'Copied'; setTimeout(function () { b.classList.remove('is-copied'); b.textContent = 'Copy'; }, 1500)">Copy</button>
+        <p class="oc-copy-field-caption">Valid until 31 December.</p>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Secrets, long values and feedback
@@ -301,6 +335,42 @@ class ApiAccess extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- the icons are Omnia webicons (mdi:eye, mdi:eye-off, mdi:content-copy, mdi:check) as inline SVG -->
+    <div id="oc-copy-secrets" class="gap-1 grid inline-size-cap-28">
+      <div class="oc-copy-field">
+        <input class="oc-copy-field-value" id="oc-copy-api-key" type="password" readonly value="demo_key_company1_example_9f3a" aria-label="API key" autocomplete="off">
+        <button class="oc-copy-field-toggle" type="button" aria-pressed="false" aria-controls="oc-copy-api-key" aria-label="Show value">
+          <svg class="oc-copy-field-icon-show" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 9a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5a5 5 0 0 1 5-5a5 5 0 0 1 5 5a5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5"/></svg>
+          <svg class="oc-copy-field-icon-hide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.83 9L15 12.16V12a3 3 0 0 0-3-3zm-4.3.8l1.55 1.55c-.05.21-.08.42-.08.65a3 3 0 0 0 3 3c.22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53a5 5 0 0 1-5-5c0-.79.2-1.53.53-2.2M2 4.27l2.28 2.28l.45.45C3.08 8.3 1.78 10 1 12c1.73 4.39 6 7.5 11 7.5c1.55 0 3.03-.3 4.38-.84l.43.42L19.73 22L21 20.73L3.27 3M12 7a5 5 0 0 1 5 5c0 .64-.13 1.26-.36 1.82l2.93 2.93c1.5-1.25 2.7-2.89 3.43-4.75c-1.73-4.39-6-7.5-11-7.5c-1.4 0-2.74.25-4 .7l2.17 2.15C10.74 7.13 11.35 7 12 7"/></svg>
+        </button>
+        <button class="oc-copy-field-button" type="button" data-copied-label="Copied">
+          <svg class="oc-copy-field-icon-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg>
+          <svg class="oc-copy-field-icon-copied" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21 7L9 19l-5.5-5.5l1.41-1.41L9 16.17L19.59 5.59z"/></svg>
+          <span class="oc-copy-field-button-label">Copy</span>
+        </button>
+        <span class="oc-copy-field-status oc-visually-hidden" role="status" aria-live="polite"></span>
+      </div>
+      <div class="oc-copy-field oc-copy-field--wrap">
+        <output class="oc-copy-field-value" aria-label="Invite link">https://company1.example/invite/team/7f3c2a9e-41d8-4b6a-9c1e-2d5f8a0b6e47?ref=customer-1</output>
+        <button class="oc-copy-field-button" type="button" data-copied-label="Copied">
+          <svg class="oc-copy-field-icon-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg>
+          <svg class="oc-copy-field-icon-copied" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21 7L9 19l-5.5-5.5l1.41-1.41L9 16.17L19.59 5.59z"/></svg>
+          <span class="oc-copy-field-button-label">Copy</span>
+        </button>
+        <span class="oc-copy-field-status oc-visually-hidden" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <!-- once per page: the script under "Optional script" (toggle, copy, feedback) -->
+    """
+}
+```
+
 ### Stretch with a narrow column
 
 `block` (`.oc-copy-field--block`): the field stretches with its column, in a grid cell or a flex row, and may shrink below the width of its input; the value ends in an ellipsis. Below 14rem the button keeps only its icon (the label stays for screen readers). `copiedLabel` translates the feedback.
@@ -389,6 +459,38 @@ class ScreenLink extends Component
     <strong>Screen link</strong>
     <x-oc::copy-field block :value="'https://company1.example/screen/'.$token" aria-label="Screen link" wire:key="link-{{ $token }}" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full grid-rows-1fr align-items-stretch grid-cols-fit-44">
+      <div class="oc-card oc-card--p-1 gap-0.5 grid align-start min-inline-0 block-size-full">
+        <strong>Screen link</strong>
+        <div class="oc-copy-field oc-copy-field--block">
+          <input class="oc-copy-field-value" type="text" readonly value="https://company1.example/screen/7f3c2a9e" aria-label="Screen link" autocomplete="off">
+          <button class="oc-copy-field-button" type="button" onclick="navigator.clipboard?.writeText(this.previousElementSibling.value)"><svg class="oc-copy-field-icon-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg><span class="oc-copy-field-button-label">Copy</span></button>
+        </div>
+      </div>
+      <div class="oc-card oc-card--p-1 gap-0.5 grid align-start min-inline-0 block-size-full">
+        <strong>Join code</strong>
+        <div class="oc-copy-field oc-copy-field--block">
+          <input class="oc-copy-field-value" type="text" readonly value="K7QM2XPA" aria-label="Join code" autocomplete="off">
+          <button class="oc-copy-field-button" type="button" onclick="navigator.clipboard?.writeText(this.previousElementSibling.value)"><svg class="oc-copy-field-icon-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg><span class="oc-copy-field-button-label">Copy</span></button>
+        </div>
+      </div>
+      <div class="oc-card oc-card--p-1 gap-0.5 grid block-size-full align-start min-inline-0 oc-card--cols-11">
+        <strong>Narrow: icon only</strong>
+        <div class="oc-copy-field oc-copy-field--block">
+          <input class="oc-copy-field-value" type="text" readonly value="demo_key_company1" aria-label="API key" autocomplete="off">
+          <button class="oc-copy-field-button" type="button" onclick="navigator.clipboard?.writeText(this.previousElementSibling.value)"><svg class="oc-copy-field-icon-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg><span class="oc-copy-field-button-label">Copy</span></button>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

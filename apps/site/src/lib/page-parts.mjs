@@ -31,7 +31,7 @@ function facts(body, slug, { js, inline, snippet }, row) {
   if (base) rows.push(["Main class", `<code>${esc(base)}</code>`]);
   rows.push(["JavaScript", js.length ? `Used in the demos: ${list(js.map((f) => `<code>${esc(f)}</code>`))}` : inline ? "A few lines in a demo" : "None, 0 KB"]);
   const tabs = new Set([...body.querySelectorAll(".oc-demo__tablist label")].map((l) => l.textContent.trim()));
-  rows.push(["Frameworks", list(["HTML", ...["React", "Vue", "Blade", "Livewire"].filter((n) => tabs.has(n))])]);
+  rows.push(["Frameworks", list(["HTML", ...["React", "Vue", "Blade", "Livewire"].filter((n) => tabs.has(n)), ...(tabs.has("Blood") ? ["Blood (experimental)"] : [])])]);
   if (snippet) rows.push(["Add it", `<code>npx omniaui add ${esc(slug)}</code>`]);
   return `<dl class="ocp-facts${row ? " ocp-facts--row" : ""}">${rows.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join("")}</dl>`;
 }

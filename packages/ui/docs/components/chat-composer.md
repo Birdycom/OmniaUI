@@ -118,6 +118,28 @@ class ChatBox extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <form class="oc-chat-composer max-inline-size-lg" action="/messages" method="post">
+      <label class="oc-visually-hidden" for="oc-chat-input">Message</label>
+      <textarea class="oc-chat-composer__input" id="oc-chat-input" name="message" rows="1" placeholder="Write a message…" required></textarea>
+      <div class="oc-chat-composer__bar">
+        <div class="oc-chat-composer__tools">
+          <button type="button" class="oc-chat-composer__tool" aria-label="Attach a file"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 6v11.5a4 4 0 0 1-4 4a4 4 0 0 1-4-4V5a2.5 2.5 0 0 1 2.5-2.5A2.5 2.5 0 0 1 13.5 5v10.5a1 1 0 0 1-1 1a1 1 0 0 1-1-1V6H10v9.5a2.5 2.5 0 0 0 2.5 2.5a2.5 2.5 0 0 0 2.5-2.5V5a4 4 0 0 0-4-4a4 4 0 0 0-4 4v12.5a5.5 5.5 0 0 0 5.5 5.5a5.5 5.5 0 0 0 5.5-5.5V6z"/></svg></button>
+          <button type="button" class="oc-chat-composer__tool" aria-label="Mention someone">@</button>
+          <button type="button" class="oc-chat-composer__tool" aria-label="Insert emoji"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 12a8 8 0 0 0-8-8a8 8 0 0 0-8 8a8 8 0 0 0 8 8a8 8 0 0 0 8-8m2 0a10 10 0 0 1-10 10A10 10 0 0 1 2 12A10 10 0 0 1 12 2a10 10 0 0 1 10 10m-12-3.5c0 .8-.7 1.5-1.5 1.5S7 9.3 7 8.5S7.7 7 8.5 7s1.5.7 1.5 1.5m7 0c0 .8-.7 1.5-1.5 1.5S14 9.3 14 8.5S14.7 7 15.5 7s1.5.7 1.5 1.5m-5 9.73c-1.75 0-3.29-.73-4.19-1.81L9.23 14c.45.72 1.52 1.23 2.77 1.23s2.32-.51 2.77-1.23l1.42 1.42c-.9 1.08-2.44 1.81-4.19 1.81"/></svg></button>
+        </div>
+        <span class="oc-chat-composer__hint">Enter for a new line</span>
+        <button type="submit" class="oc-chat-composer__send" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2l-15 2z"/></svg></button>
+      </div>
+    </form>
+    """
+}
+```
+
 ### Inline row
 
 `.oc-chat-composer--inline` puts tools, field and send on one line, for a narrow chat panel. Same markup, the bar becomes `display: contents`.
@@ -192,6 +214,23 @@ class QuickReply extends Component
         <x-slot:tools><button type="button" class="oc-chat-composer__tool" aria-label="Add">+</button></x-slot:tools>
     </x-oc::chat-composer>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <form class="oc-chat-composer oc-chat-composer--inline max-inline-size-sm" action="/messages" method="post">
+      <label class="oc-visually-hidden" for="oc-chat-inline">Reply</label>
+      <textarea class="oc-chat-composer__input" id="oc-chat-inline" rows="1" placeholder="Reply…" required></textarea>
+      <div class="oc-chat-composer__bar">
+        <div class="oc-chat-composer__tools"><button type="button" class="oc-chat-composer__tool" aria-label="Add">+</button></div>
+        <button type="submit" class="oc-chat-composer__send" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2l-15 2z"/></svg></button>
+      </div>
+    </form>
+    """
+}
 ```
 
 ## Reference

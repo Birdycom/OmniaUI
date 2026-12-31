@@ -111,6 +111,30 @@ class SectionBlock extends Component
 </x-oc::section-block>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-section oc-section--flush inline-size-cap-40">
+      <div class="oc-section-header">
+        <h2 class="oc-section-header__title">Notifications</h2>
+        <span class="oc-section-header__badge-source oc-badge-source">Settings</span>
+        <span class="oc-section-header__badge-version oc-badge-version">v1.2</span>
+        <p class="oc-section-header__desc">Choose which e-mails you receive.</p>
+      </div>
+      <div class="oc-section-content">
+        <p class="m-0">Weekly summary, new invoices and payment reminders are on.</p>
+      </div>
+      <div class="oc-section-footer">
+        <h3 class="oc-section-footer__title">Need more control?</h3>
+        <p class="oc-section-footer__desc">Per-project settings live on each project page.</p>
+      </div>
+    </section>
+    """
+}
+```
+
 ### Header and content only
 
 Every part is optional: leave out the badges and the footer for a plain titled card.
@@ -190,6 +214,24 @@ class SectionBlockHeaderAndContent extends Component
 <x-oc::section-block title="Billing" description="Invoices, payment method and VAT number." class="m-0 inline-size-cap-40">
     <p class="m-0">Next invoice: {{ $nextInvoice }}.</p>
 </x-oc::section-block>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-section oc-section--flush inline-size-cap-40">
+      <div class="oc-section-header">
+        <h2 class="oc-section-header__title">Billing</h2>
+        <p class="oc-section-header__desc">Invoices, payment method and VAT number.</p>
+      </div>
+      <div class="oc-section-content">
+        <p class="m-0">Next invoice: 1 November.</p>
+      </div>
+    </section>
+    """
+}
 ```
 
 ### Utilities only
@@ -287,6 +329,24 @@ class SectionBlockUtilitiesOnly extends Component
     <p class="m-0">Weekly summary, new invoices and payment reminders are on.</p>
   </div>
 </section>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="border border-solid round-3 border-border inline-size-cap-40">
+      <div class="p-2 border-b border-solid border-border">
+        <h2 class="m-0 font-clamp-1.2">Notifications</h2>
+        <p class="mt-1 mb-0">Choose which e-mails you receive.</p>
+      </div>
+      <div class="p-2">
+        <p class="m-0">Weekly summary, new invoices and payment reminders are on.</p>
+      </div>
+    </section>
+    """
+}
 ```
 
 ## Reference

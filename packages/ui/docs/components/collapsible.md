@@ -91,6 +91,27 @@ class CompanyGeneral extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <details class="oc-collapsible" open>
+      <summary>
+        <svg data-icon="mdi:information-outline" class="oc-collapsible-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 9h2V7h-2m1 13c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2m-1 15h2v-6h-2z" /></svg>
+        <span class="oc-collapsible-title">General information</span>
+      </summary>
+      <div class="oc-collapsible-content">
+        <div class="oc-field">
+          <label class="oc-field-label" for="oc-collapsible-name">Name</label>
+          <input class="oc-input" id="oc-collapsible-name" value="Company 1 BV">
+        </div>
+      </div>
+    </details>
+    """
+}
+```
+
 ### Plain, for a list inside a panel
 
 `--plain` drops the card (no background, border or shadow): the sections become a calm list with a thin line between them, for use inside a card, a sheet or a block that already has its own surface. The rows are at least 44px high, easy to tap. Open and close them with a click or with Tab and Enter.
@@ -174,6 +195,29 @@ class CompanyInfo extends Component
         @endforeach
     </x-oc::card>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card w-full oc-card--p-0.5 max-inline-size-30">
+      <details class="oc-collapsible oc-collapsible--plain" open>
+        <summary><span class="oc-collapsible-title">Opening hours</span></summary>
+        <div class="oc-collapsible-content">Monday to Friday, 9:00 to 17:00. Closed on public holidays.</div>
+      </details>
+      <details class="oc-collapsible oc-collapsible--plain">
+        <summary><span class="oc-collapsible-title">Address</span></summary>
+        <div class="oc-collapsible-content">Company 1, Street 1, 1000 City 1.</div>
+      </details>
+      <details class="oc-collapsible oc-collapsible--plain">
+        <summary><span class="oc-collapsible-title">Contact</span></summary>
+        <div class="oc-collapsible-content">info@company1.example</div>
+      </details>
+    </div>
+    """
+}
 ```
 
 ### Hint, maybe at a cost
@@ -269,6 +313,34 @@ class StepHints extends Component
         It is the same year as the tower of the town hall.
     </x-oc::collapsible>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:lightbulb-on-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.7 grid inline-size-cap-30">
+      <details class="oc-collapsible oc-collapsible--hint oc-collapsible--dense">
+        <summary>
+          <span class="oc-collapsible-icon" aria-hidden="true">${my_app.icons.webicon("mdi:lightbulb-on-outline")}</span>
+          <span class="oc-collapsible-title">Show a hint</span>
+          <span class="oc-collapsible-meta">−5 points</span>
+        </summary>
+        <div class="oc-collapsible-content">Look up at the clock above the gate: the year is carved in the stone.</div>
+      </details>
+      <details class="oc-collapsible oc-collapsible--hint oc-collapsible--dense" open>
+        <summary>
+          <span class="oc-collapsible-icon" aria-hidden="true">${my_app.icons.webicon("mdi:lightbulb-on-outline")}</span>
+          <span class="oc-collapsible-title">Second hint</span>
+          <span class="oc-collapsible-meta">−10 points</span>
+        </summary>
+        <div class="oc-collapsible-content">It is the same year as the tower of the town hall.</div>
+      </details>
+    </div>
+    """
+}
 ```
 
 ## Reference

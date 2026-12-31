@@ -120,6 +120,31 @@ class ChartTokens extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="inline-size-full">
+      <ul class="oc-chart-bars" role="img" aria-label="Revenue by quarter: 40, 65, 50, 85 percent of target">
+        <li style="--oc-bar:40%"></li>
+        <li style="--oc-bar:65%"></li>
+        <li style="--oc-bar:50%"></li>
+        <li style="--oc-bar:85%"></li>
+      </ul>
+      <ul class="oc-chart-legend oc-chart-legend--mt-0.75">
+        <li><span class="oc-chart-swatch"></span>Q1</li>
+        <li><span class="oc-chart-swatch"></span>Q2</li>
+        <li><span class="oc-chart-swatch"></span>Q3</li>
+        <li><span class="oc-chart-swatch"></span>Q4</li>
+      </ul>
+    </div>
+    <div class="oc-chart-pie" style="--oc-pie-stops:var(--oc-chart-1) 0 40%, var(--oc-chart-2) 0 65%, var(--oc-chart-3) 0 82%, var(--oc-chart-4) 0 100%" role="img" aria-label="Share: 40, 25, 17, 18 percent"></div>
+    <div class="oc-chart-pie oc-chart-pie--donut" style="--oc-pie-stops:var(--oc-chart-1) 0 40%, var(--oc-chart-2) 0 65%, var(--oc-chart-3) 0 82%, var(--oc-chart-4) 0 100%" role="img" aria-label="Share: 40, 25, 17, 18 percent"></div>
+    """
+}
+```
+
 ### In SVG
 
 Tokens work as paint in inline SVG, so charts follow light and dark mode automatically.
@@ -225,6 +250,26 @@ class ChartInSvg extends Component
     <li><span class="oc-chart-swatch"></span>2026</li><li><span class="oc-chart-swatch"></span>2025</li><li><span class="oc-chart-swatch"></span>2024</li>
   </ul>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.7 grid inline-size-cap-40">
+      <svg viewBox="0 0 220 80" class="inline-size-full block-size-auto" role="img" aria-label="Line chart with three series">
+        <path d="M0 78 H220" stroke="var(--oc-chart-grid)" />
+        <path d="M0 60 L40 45 L80 50 L120 25 L160 30 L220 10" fill="none" stroke="var(--oc-chart-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M0 70 L40 65 L80 55 L120 58 L160 40 L220 35" fill="none" stroke="var(--oc-chart-2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M0 74 L40 72 L80 68 L120 66 L160 60 L220 56" fill="none" stroke="var(--oc-chart-3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <ul class="oc-chart-legend">
+        <li><span class="oc-chart-swatch"></span>2026</li><li><span class="oc-chart-swatch"></span>2025</li><li><span class="oc-chart-swatch"></span>2024</li>
+      </ul>
+    </div>
+    """
+}
 ```
 
 ## Reference

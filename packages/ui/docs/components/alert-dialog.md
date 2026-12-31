@@ -102,6 +102,28 @@ class ContactActions extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--destructive" type="button" command="show-modal" commandfor="oc-alert-dialog-demo">Delete contact</button>
+
+    <dialog class="oc-modal" id="oc-alert-dialog-demo" closedby="closerequest" aria-labelledby="oc-alert-dialog-title" aria-describedby="oc-alert-dialog-text">
+      <div class="oc-modal-content oc-modal-content--sm oc-alert-dialog oc-alert-dialog--warning">
+        <span class="oc-alert-dialog-icon" aria-hidden="true">!</span>
+        <h2 class="oc-modal-title" id="oc-alert-dialog-title">Delete this contact?</h2>
+        <div class="oc-modal-body" id="oc-alert-dialog-text">All related documents stay, but the link to this contact is removed.</div>
+        <div class="oc-modal-footer">
+          <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-alert-dialog-demo">Cancel</button>
+          <button class="oc-btn oc-btn--destructive" type="button" command="close" commandfor="oc-alert-dialog-demo">Delete</button>
+        </div>
+      </div>
+    </dialog>
+    """
+}
+```
+
 ### Why it closed: onOpenChange(open, details)
 
 0.19.0: `onOpenChange(open, details)` in React and the `open-change` event of `OcAlertDialog` in Vue say why the alert dialog closed: `details.reason` is `"close"` (a close button) or `"escape"`; an alert dialog does not close on a click outside, `details.source` is `"user"` or `"api"`. The second argument is optional, so existing handlers keep working. In plain HTML the script in the HTML tab reads the same reasons from the dialog events.
@@ -197,6 +219,44 @@ function report(next: boolean, details: { reason: string; source: string }) {
       confirm-label="Remove" confirm-variant="destructive" @open-change="report" />
   </div>
 </template>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-0.7 justify-items-start">
+      <button class="oc-btn oc-btn--destructive" type="button" command="show-modal" commandfor="oc-alert-dialog-why">Remove Customer 1</button>
+      <p class="oc-text-muted m-0" id="oc-alert-dialog-why-log" role="status">Close the dialog with Escape or a button: the reason shows here.</p>
+    </div>
+
+    <dialog class="oc-modal" id="oc-alert-dialog-why" closedby="closerequest" aria-labelledby="oc-alert-dialog-why-title" aria-describedby="oc-alert-dialog-why-text">
+      <div class="oc-modal-content oc-modal-content--sm oc-alert-dialog oc-alert-dialog--warning">
+        <span class="oc-alert-dialog-icon" aria-hidden="true">!</span>
+        <h2 class="oc-modal-title" id="oc-alert-dialog-why-title">Remove Customer 1?</h2>
+        <div class="oc-modal-body" id="oc-alert-dialog-why-text">Invoices of Customer 1 stay; only the link to the customer is removed.</div>
+        <div class="oc-modal-footer">
+          <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-alert-dialog-why">Cancel</button>
+          <button class="oc-btn oc-btn--destructive" type="button" command="close" commandfor="oc-alert-dialog-why">Remove</button>
+        </div>
+      </div>
+    </dialog>
+    <script>
+      {
+        // Plain HTML: the dialog events give the same reasons as onOpenChange(open, details) in React and Vue.
+        const dialog = document.getElementById("oc-alert-dialog-why");
+        const log = document.getElementById("oc-alert-dialog-why-log");
+        let reason = "close";
+        dialog.addEventListener("keydown", (event) => { if (event.key === "Escape") reason = "escape"; });
+        dialog.addEventListener("close", () => {
+          log.textContent = `open-change: false, reason "$${reason}", source "user"`;
+          reason = "close";
+        });
+      }
+    </script>
+    """
+}
 ```
 
 ## Reference

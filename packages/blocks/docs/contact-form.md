@@ -296,6 +296,104 @@ class ContactPage extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:check mdi:email-outline mdi:headset mdi:map-marker-outline mdi:phone-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-contact-form" aria-label="Contact">
+      <div class="oc-block-contact-form-layout" data-contact-root="">
+        <div class="oc-panel" id="contact-form">
+          <div class="oc-result" role="status" tabindex="-1" data-contact-success="" hidden>
+            <span class="oc-icon-tile oc-icon-tile--sm oc-accent--green" aria-hidden="true">${my_app.icons.webicon("mdi:check")}</span>
+            <h2 class="oc-result__title">Thank you, your message was sent</h2>
+            <p class="oc-result__text">You will get a confirmation by e-mail. We usually answer within one working day.<br>Urgent? Call us on <a href="tel:+3230000000">+32 3 000 00 00</a>.</p>
+            <div class="oc-result__actions">
+              <a class="oc-btn oc-btn--outline" href="#contact-form" data-contact-again="">Send another message</a>
+            </div>
+          </div>
+
+          <div data-contact-body="">
+            <h2 class="oc-block-contact-form-title">Send us a message</h2>
+            <p class="oc-block-contact-form-intro">We usually answer within one working day.</p>
+            <p class="oc-alert oc-alert--danger" role="alert" data-contact-alert="" hidden></p>
+
+            <form class="oc-form oc-form--filled" method="post" action="/contact" novalidate data-contact-form="">
+              <div class="oc-honeypot" aria-hidden="true">
+                <label for="contact-website">Leave this field empty</label>
+                <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="oc-field-group oc-field-group--row">
+                <div class="oc-field">
+                  <label class="oc-field-label" for="contact-name">Name</label>
+                  <input class="oc-input" type="text" id="contact-name" name="name" required maxlength="100" autocomplete="name">
+                </div>
+                <div class="oc-field">
+                  <label class="oc-field-label" for="contact-email">E-mail</label>
+                  <input class="oc-input" type="email" id="contact-email" name="email" required maxlength="254" autocomplete="email">
+                </div>
+              </div>
+
+              <div class="oc-field-group oc-field-group--row">
+                <div class="oc-field">
+                  <label class="oc-field-label" for="contact-phone">Phone <span class="oc-field-label__hint">(optional)</span></label>
+                  <input class="oc-input" type="tel" id="contact-phone" name="phone" maxlength="40" autocomplete="tel" inputmode="tel">
+                </div>
+                <div class="oc-field">
+                  <label class="oc-field-label" for="contact-subject">What is it about?</label>
+                  <select class="oc-select" id="contact-subject" name="subject" required>
+                    <option value="">Choose a subject</option>
+                    <option value="project">A new project</option>
+                    <option value="support">Support</option>
+                    <option value="other">Something else</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="oc-field">
+                <label class="oc-field-label" for="contact-message">Your message</label>
+                <textarea class="oc-input oc-textarea" id="contact-message" name="message" rows="6" required maxlength="5000"></textarea>
+              </div>
+
+              <div class="oc-form-actions">
+                <button class="oc-btn oc-btn--lg" type="submit" data-contact-submit=""><span data-contact-label="">Send message</span></button>
+                <p class="oc-form-note">We only use your details to answer you. See the <a href="#privacy">privacy statement</a>.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="oc-block-contact-form-cards">
+          <article class="oc-block-contact-card">
+            <span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">${my_app.icons.webicon("mdi:email-outline")}</span>
+            <h3 class="oc-block-contact-title">Mail us</h3>
+            <a class="oc-block-contact-line" href="mailto:info@company1.example">info@company1.example</a>
+          </article>
+          <article class="oc-block-contact-card">
+            <span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">${my_app.icons.webicon("mdi:phone-outline")}</span>
+            <h3 class="oc-block-contact-title">Call us</h3>
+            <a class="oc-block-contact-line" href="tel:+3230000000">+32 3 000 00 00</a>
+          </article>
+          <article class="oc-block-contact-card">
+            <span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">${my_app.icons.webicon("mdi:map-marker-outline")}</span>
+            <h3 class="oc-block-contact-title">We come to you</h3>
+            <p class="oc-block-contact-line">We work on location.</p>
+            <p class="oc-block-contact-line">Make an appointment by mail or phone.</p>
+          </article>
+          <article class="oc-block-contact-card">
+            <span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">${my_app.icons.webicon("mdi:headset")}</span>
+            <h3 class="oc-block-contact-title">Helpdesk</h3>
+            <a class="oc-block-contact-line" href="mailto:support@company1.example">support@company1.example</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    """
+}
+```
+
 ### After a failed post
 
 The server renders the errors without JavaScript the same way: `aria-invalid="true"` and `aria-describedby` on the field, `<p class="oc-field-error" id="err-<name>">` under it and the alert above the form.
@@ -419,6 +517,44 @@ class ContactShort extends Component
         </x-slot:fields>
     </x-oc::block.contact-form>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-contact-form" aria-label="Contact">
+      <div class="oc-block-contact-form-layout oc-block-contact-form-layout--stack">
+        <div class="oc-panel">
+          <h2 class="oc-block-contact-form-title">Send us a message</h2>
+          <p class="oc-alert oc-alert--danger" role="alert">Please check the fields in red.</p>
+          <form class="oc-form oc-form--filled" method="post" action="/contact" novalidate>
+            <div class="oc-field-group oc-field-group--row">
+              <div class="oc-field">
+                <label class="oc-field-label" for="contact-err-name">Name</label>
+                <input class="oc-input" type="text" id="contact-err-name" name="name" value="Customer 1">
+              </div>
+              <div class="oc-field">
+                <label class="oc-field-label" for="contact-err-email">E-mail</label>
+                <input class="oc-input" type="email" id="contact-err-email" name="email" value="customer1@" aria-invalid="true" aria-describedby="err-email">
+                <p class="oc-field-error" id="err-email">Fill in a valid e-mail address.</p>
+              </div>
+            </div>
+            <div class="oc-field">
+              <label class="oc-field-label" for="contact-err-message">Your message</label>
+              <textarea class="oc-input oc-textarea" id="contact-err-message" name="message" rows="4" aria-invalid="true" aria-describedby="err-message"></textarea>
+              <p class="oc-field-error" id="err-message">Write a short message.</p>
+            </div>
+            <div class="oc-form-actions">
+              <button class="oc-btn oc-btn--lg" type="submit">Send message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+    """
+}
 ```
 
 ## Sending without a reload

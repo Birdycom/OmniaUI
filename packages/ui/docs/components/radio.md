@@ -77,6 +77,21 @@ class ChoosePlan extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <fieldset class="oc-radio-group">
+      <legend class="oc-label">Plan</legend>
+      <label class="oc-radio-item"><input class="oc-radio" type="radio" name="oc-plan" value="free" checked> Free</label>
+      <label class="oc-radio-item"><input class="oc-radio" type="radio" name="oc-plan" value="pro"> Pro</label>
+      <label class="oc-radio-item"><input class="oc-radio" type="radio" name="oc-plan" value="team" disabled> Team (soon)</label>
+    </fieldset>
+    """
+}
+```
+
 ### Descriptions and card style
 
 Put a `<small>` in the label for a description; `--card` turns each option into a selectable card.
@@ -146,6 +161,19 @@ class Billing extends Component
         <x-oc::wire.checkbox radio model="billing" value="year" class="oc-radio-item oc-radio-item--card"><span>Yearly<small>Two months free.</small></span></x-oc::wire.checkbox>
     </x-oc::radio>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-radio-group">
+      <label class="oc-radio-item oc-radio-item--card"><input class="oc-radio" type="radio" name="oc-bill" value="month" checked><span>Monthly<small>Billed every month, cancel anytime.</small></span></label>
+      <label class="oc-radio-item oc-radio-item--card"><input class="oc-radio" type="radio" name="oc-bill" value="year"><span>Yearly<small>Two months free.</small></span></label>
+    </div>
+    """
+}
 ```
 
 ### With an error
@@ -252,6 +280,22 @@ class ChooseDelivery extends Component
     </x-oc::radio>
     <x-oc::button wire:click="save">Continue</x-oc::button>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <fieldset class="oc-radio-group">
+      <legend class="oc-label">Delivery</legend>
+      <label class="oc-radio-item"><input class="oc-radio" type="radio" name="delivery" value="pickup" aria-invalid="true" aria-describedby="delivery-error"> Pick up at the shop</label>
+      <label class="oc-radio-item"><input class="oc-radio" type="radio" name="delivery" value="courier" aria-invalid="true" aria-describedby="delivery-error"> Courier</label>
+      <label class="oc-radio-item"><input class="oc-radio" type="radio" name="delivery" value="post" aria-invalid="true" aria-describedby="delivery-error"> Post</label>
+      <p class="oc-field-error" id="delivery-error" role="alert">Choose how you want to receive the order.</p>
+    </fieldset>
+    """
+}
 ```
 
 ## Reference

@@ -85,6 +85,18 @@ class ReadingThreeLevels extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-reading">41 °C</span>
+    <span class="oc-reading oc-reading--warm">72 °C</span>
+    <span class="oc-reading oc-reading--hot">88 °C</span>
+    """
+}
+```
+
 ### In a meter row
 
 A reading next to the percentage in a meter row.
@@ -190,6 +202,27 @@ class ReadingInAMeterRow extends Component
         </x-oc::meter-row>
     @endforeach
 </x-oc::meter-list>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-meter-list inline-size-cap-26">
+      <div class="oc-meter-row" style="--oc-meter: 38%">
+        <span class="oc-meter-row__label">CPU</span>
+        <span class="oc-meter-row__value"><strong>38%</strong><span class="oc-reading">57 °C</span></span>
+        <span class="oc-meter-row__bar" role="meter" aria-label="CPU" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38"></span>
+      </div>
+      <div class="oc-meter-row" data-level="warn" style="--oc-meter: 84%">
+        <span class="oc-meter-row__label">GPU</span>
+        <span class="oc-meter-row__value"><strong>84%</strong><span class="oc-reading oc-reading--hot">86 °C</span></span>
+        <span class="oc-meter-row__bar" role="meter" aria-label="GPU" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84"></span>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

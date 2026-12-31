@@ -74,6 +74,19 @@ class DesignPreview extends Component
 </figure>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg">
+      <span class="oc-media-art oc-media-art--3" role="img" aria-label="Kitchen, design"></span>
+      <span class="oc-watermark" aria-hidden="true"><span>Concept</span></span>
+    </figure>
+    """
+}
+```
+
 ### Over a card
 
 `--straight` for horizontal text and `--destructive` for "not final". The button stays clickable through the layer.
@@ -164,6 +177,21 @@ class QuoteCard extends Component
         </x-slot:footer>
     </x-oc::card>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-card relative">
+      <div class="oc-card-header"><h3 class="oc-card-title">Quote 2026-014</h3><p class="oc-card-description">Kitchen renovation, Hasselt</p></div>
+      <div class="oc-card-content">Valid for 30 days. Prices include VAT.</div>
+      <div class="oc-card-footer"><button class="oc-btn" type="button">Accept the quote</button></div>
+      <span class="oc-watermark oc-watermark--straight oc-watermark--destructive" aria-hidden="true"><span>Draft</span></span>
+    </article>
+    """
+}
 ```
 
 ### Tones
@@ -301,6 +329,45 @@ class DraftStamps extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
+      Quote 2026-014
+      <br>
+      Valid for 30 days.
+      <span class="oc-watermark oc-watermark--straight" aria-hidden="true"><span>Draft</span></span>
+    </div>
+    <div class="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
+      Quote 2026-014
+      <br>
+      Valid for 30 days.
+      <span class="oc-watermark oc-watermark--straight oc-watermark--primary" aria-hidden="true">
+        <span>Draft</span>
+      </span>
+    </div>
+    <div class="relative p-0.7 round-theme overflow-hidden block-size-6 bg-card">
+      Quote 2026-014
+      <br>
+      Valid for 30 days.
+      <span class="oc-watermark oc-watermark--straight oc-watermark--destructive" aria-hidden="true">
+        <span>Draft</span>
+      </span>
+    </div>
+    <div class="relative p-0.7 round-theme overflow-hidden text-white-50 block-size-6 bg-duskblue-90">
+      Quote 2026-014
+      <br>
+      Valid for 30 days.
+      <span class="oc-watermark oc-watermark--straight oc-watermark--light" aria-hidden="true">
+        <span>Draft</span>
+      </span>
+    </div>
+    """
+}
+```
+
 ### Tiled
 
 `--tile` repeats the text over the whole box, for proofs and previews you hand out. Give it one span per repeat; `--light` keeps it readable on a dark image.
@@ -369,6 +436,19 @@ class PhotoSample extends Component
         <x-oc::watermark text="Sample" variant="tile" tone="light" :repeat="12" />
     @endunless
 </figure>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg">
+      <span class="oc-media-art oc-media-art--5" role="img" aria-label="Passive house, photo"></span>
+      <span class="oc-watermark oc-watermark--tile oc-watermark--light" aria-hidden="true"><span>Sample</span><span>Sample</span><span>Sample</span><span>Sample</span><span>Sample</span><span>Sample</span><span>Sample</span><span>Sample</span><span>Sample</span><span>Sample</span><span>Sample</span><span>Sample</span></span>
+    </figure>
+    """
+}
 ```
 
 ### Corner stamp
@@ -465,6 +545,25 @@ class PhotoCorners extends Component
         <x-oc::watermark text="Concept" variant="corner-top" tone="primary" />
     </figure>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-1 w-full md:grid-cols-2">
+      <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg">
+        <span class="oc-media-art oc-media-art--6" role="img" aria-label="Garden terrace, photo"></span>
+        <span class="oc-watermark oc-watermark--corner" aria-hidden="true"><span>Preview</span></span>
+      </figure>
+      <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg">
+        <span class="oc-media-art oc-media-art--4" role="img" aria-label="Family house, photo"></span>
+        <span class="oc-watermark oc-watermark--corner-top oc-watermark--primary" aria-hidden="true"><span>Concept</span></span>
+      </figure>
+    </div>
+    """
+}
 ```
 
 ### With a logo or an icon
@@ -615,6 +714,33 @@ class BrandedPhotos extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-1 w-full md:grid-cols-2">
+      <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg">
+        <span class="oc-media-art oc-media-art--2" role="img" aria-label="Product photo"></span>
+        <span class="oc-watermark" aria-hidden="true"><img src="/favicon.svg" alt=""></span>
+      </figure>
+      <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg">
+        <span class="oc-media-art oc-media-art--3" role="img" aria-label="Product photo"></span>
+        <span class="oc-watermark oc-watermark--mono oc-watermark--straight" aria-hidden="true"><img src="/favicon.svg" alt=""></span>
+      </figure>
+      <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg">
+        <span class="oc-media-art oc-media-art--5" role="img" aria-label="Private photo"></span>
+        <span class="oc-watermark oc-watermark--light oc-watermark--straight" aria-hidden="true"><span class="oc-watermark__stack"><svg data-icon="mdi:lock-outline" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17a2 2 0 0 1-2-2c0-1.11.89-2 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2m6 3V10H6v10zm0-12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10c0-1.11.89-2 2-2h1V6a5 5 0 0 1 5-5a5 5 0 0 1 5 5v2zm-6-5a3 3 0 0 0-3 3v2h6V6a3 3 0 0 0-3-3" /></svg><span>Private</span></span></span>
+      </figure>
+      <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg">
+        <span class="oc-media-art oc-media-art--6" role="img" aria-label="Design"></span>
+        <span class="oc-watermark oc-watermark--tile" aria-hidden="true"><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""><img src="/favicon.svg" alt=""></span>
+      </figure>
+    </div>
+    """
+}
+```
+
 ### Tones and your own angle
 
 Default, `--primary`, `--destructive` and `--light`; the tokens set color, opacity, angle and size.
@@ -703,6 +829,21 @@ class DesignStates extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-1 w-full md:grid-cols-2">
+      <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg"><span class="oc-media-art" role="img" aria-label="Design"></span><span class="oc-watermark" aria-hidden="true"><span>Concept</span></span></figure>
+      <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg"><span class="oc-media-art oc-media-art--2" role="img" aria-label="Design"></span><span class="oc-watermark oc-watermark--primary" aria-hidden="true"><span>Concept</span></span></figure>
+      <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg"><span class="oc-media-art oc-media-art--3" role="img" aria-label="Design"></span><span class="oc-watermark oc-watermark--destructive" aria-hidden="true"><span>Void</span></span></figure>
+      <figure class="relative m-0 w-full aspect-16 overflow-hidden rounded-lg"><span class="oc-media-art oc-media-art--4" role="img" aria-label="Design"></span><span class="oc-watermark oc-watermark--tilt-12 oc-watermark--opacity-25" aria-hidden="true"><span>Mock-up</span></span></figure>
+    </div>
+    """
+}
+```
+
 ### Over a browser frame
 
 For a site that is not live yet: the watermark sits on the frame body, under the bar.
@@ -779,6 +920,21 @@ class SitePreview extends Component
         </div>
     </x-oc::browser-frame>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-browser-frame w-full">
+      <span class="oc-browser-frame__bar"><i></i><i></i><i></i></span>
+      <span class="oc-browser-frame__body relative oc-media-art">
+        <span class="oc-watermark oc-watermark--light" aria-hidden="true"><span>Concept</span></span>
+      </span>
+    </span>
+    """
+}
 ```
 
 ## Reference

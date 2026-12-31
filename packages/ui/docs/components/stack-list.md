@@ -73,6 +73,22 @@ class StackListAccentPills extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <ul class="oc-stack-list oc-accent--violet" aria-label="Tech stack">
+      <li class="oc-stack-list__item">PHP 8.4</li>
+      <li class="oc-stack-list__item">MySQL</li>
+      <li class="oc-stack-list__item">TypeScript</li>
+      <li class="oc-stack-list__item">Vue 3</li>
+      <li class="oc-stack-list__item">Docker</li>
+    </ul>
+    """
+}
+```
+
 #### Neutral and small, with icons
 
 HTML:
@@ -176,6 +192,28 @@ class StackListNeutralAndSmallWithIcons extends Component
         <x-oc::stack-list size="sm" class="oc-accent--green" aria-label="Libraries" :items="['React', 'Laravel', 'Node.js', 'PostgreSQL']" />
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-2">
+      <ul class="oc-stack-list oc-stack-list--neutral" aria-label="Platforms">
+        <li class="oc-stack-list__item"><span class="oc-stack-list__icon" aria-hidden="true">▦</span>Web</li>
+        <li class="oc-stack-list__item"><span class="oc-stack-list__icon" aria-hidden="true">▣</span>Desktop</li>
+        <li class="oc-stack-list__item"><span class="oc-stack-list__icon" aria-hidden="true">☍</span>Mobile</li>
+      </ul>
+      <ul class="oc-stack-list oc-stack-list--sm oc-accent--green" aria-label="Libraries">
+        <li class="oc-stack-list__item">React</li>
+        <li class="oc-stack-list__item">Laravel</li>
+        <li class="oc-stack-list__item">Node.js</li>
+        <li class="oc-stack-list__item">PostgreSQL</li>
+      </ul>
+    </div>
+    """
+}
 ```
 
 ## Reference

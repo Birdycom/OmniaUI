@@ -98,6 +98,21 @@ class FactListCard extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <dl class="oc-fact-list">
+      <div><dt>Platform</dt><dd>Web, desktop</dd></div>
+      <div><dt>Built with</dt><dd>PHP 8.4, MySQL</dd></div>
+      <div><dt>License</dt><dd>Subscription</dd></div>
+      <div><dt>Status</dt><dd>Live since 2021</dd></div>
+    </dl>
+    """
+}
+```
+
 #### Plain + accent, compact + stacked
 
 HTML:
@@ -206,6 +221,25 @@ class FactListPlainAccentCompactStacked extends Component
         'Integrations' => 'Payment provider, bookkeeping, newsletter',
     ]" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <dl class="oc-fact-list oc-fact-list--plain oc-fact-list--accent oc-accent--green">
+      <div><dt>Client</dt><dd>Customer 1</dd></div>
+      <div><dt>Year</dt><dd>2025</dd></div>
+      <div><dt>Type</dt><dd>Website + shop</dd></div>
+    </dl>
+
+    <dl class="oc-fact-list oc-fact-list--compact oc-fact-list--stacked">
+      <div><dt>Scope</dt><dd>Design, development, hosting and support</dd></div>
+      <div><dt>Integrations</dt><dd>Payment provider, bookkeeping, newsletter</dd></div>
+    </dl>
+    """
+}
 ```
 
 ## Reference

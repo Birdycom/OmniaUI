@@ -118,6 +118,29 @@ class Highlights extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-carousel block inline-size-cap-34">
+      <div class="oc-carousel-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Highlights">
+        <div class="oc-carousel-item" id="oc-slide-1" role="group" aria-roledescription="slide" aria-label="1 of 4"><div class="oc-aspect oc-aspect--wide oc-aspect--center"><span class="oc-item-title font-1.7">Slide 1</span></div></div>
+        <div class="oc-carousel-item" id="oc-slide-2" role="group" aria-roledescription="slide" aria-label="2 of 4"><div class="oc-aspect oc-aspect--wide oc-aspect--center"><span class="oc-item-title font-1.7">Slide 2</span></div></div>
+        <div class="oc-carousel-item" id="oc-slide-3" role="group" aria-roledescription="slide" aria-label="3 of 4"><div class="oc-aspect oc-aspect--wide oc-aspect--center"><span class="oc-item-title font-1.7">Slide 3</span></div></div>
+        <div class="oc-carousel-item" id="oc-slide-4" role="group" aria-roledescription="slide" aria-label="4 of 4"><div class="oc-aspect oc-aspect--wide oc-aspect--center"><span class="oc-item-title font-1.7">Slide 4</span></div></div>
+      </div>
+      <nav class="oc-carousel-dots" aria-label="Choose a slide">
+        <a class="oc-carousel-dot" href="#oc-slide-1" aria-label="Slide 1"></a>
+        <a class="oc-carousel-dot" href="#oc-slide-2" aria-label="Slide 2"></a>
+        <a class="oc-carousel-dot" href="#oc-slide-3" aria-label="Slide 3"></a>
+        <a class="oc-carousel-dot" href="#oc-slide-4" aria-label="Slide 4"></a>
+      </nav>
+    </div>
+    """
+}
+```
+
 ### Loop
 
 Add `.oc-carousel--loop` and two buttons, `.oc-carousel-prev` and `.oc-carousel-next`: after the last slide, next goes back to the first, and previous on the first goes to the last. The browser's own arrows stop at the ends and a click on a pseudo-element cannot be redirected, so this variant needs the small script `@birdycom/omniaui/carousel.js` (`initCarousels()`). Swipe, snapping, the dots and the keyboard stay CSS. Without the script the buttons stay hidden and the CSS arrows remain, so the carousel never breaks.
@@ -233,6 +256,34 @@ class LoopHighlights extends Component
         @endforeach
     </x-oc::carousel>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- Once per page: the loop buttons need the carousel script (npx omniaui copy-js carousel) -->
+    <script type="module" src="/js/oc-carousel.js"></script>
+
+    <div class="oc-carousel oc-carousel--loop block inline-size-cap-34">
+      <div class="oc-carousel-viewport" id="oc-loop-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Looping highlights">
+        <div class="oc-carousel-item" id="oc-loop-slide-1" role="group" aria-roledescription="slide" aria-label="1 of 4"><div class="oc-aspect oc-aspect--wide oc-aspect--center"><span class="oc-item-title font-1.7">Slide 1</span></div></div>
+        <div class="oc-carousel-item" id="oc-loop-slide-2" role="group" aria-roledescription="slide" aria-label="2 of 4"><div class="oc-aspect oc-aspect--wide oc-aspect--center"><span class="oc-item-title font-1.7">Slide 2</span></div></div>
+        <div class="oc-carousel-item" id="oc-loop-slide-3" role="group" aria-roledescription="slide" aria-label="3 of 4"><div class="oc-aspect oc-aspect--wide oc-aspect--center"><span class="oc-item-title font-1.7">Slide 3</span></div></div>
+        <div class="oc-carousel-item" id="oc-loop-slide-4" role="group" aria-roledescription="slide" aria-label="4 of 4"><div class="oc-aspect oc-aspect--wide oc-aspect--center"><span class="oc-item-title font-1.7">Slide 4 (next: back to 1)</span></div></div>
+      </div>
+      <button class="oc-carousel-prev" type="button" aria-controls="oc-loop-carousel" aria-label="Previous slide">&larr;</button>
+      <button class="oc-carousel-next" type="button" aria-controls="oc-loop-carousel" aria-label="Next slide">&rarr;</button>
+      <nav class="oc-carousel-dots" aria-label="Choose a slide">
+        <a class="oc-carousel-dot" href="#oc-loop-slide-1" aria-label="Slide 1"></a>
+        <a class="oc-carousel-dot" href="#oc-loop-slide-2" aria-label="Slide 2"></a>
+        <a class="oc-carousel-dot" href="#oc-loop-slide-3" aria-label="Slide 3"></a>
+        <a class="oc-carousel-dot" href="#oc-loop-slide-4" aria-label="Slide 4"></a>
+      </nav>
+    </div>
+    """
+}
 ```
 
 ## Reference

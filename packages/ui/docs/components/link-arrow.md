@@ -87,6 +87,20 @@ class LinkArrowForwardBackAndExternal extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <a class="oc-link-arrow" href="/projects/project-1">Read the case study</a>
+
+    <a class="oc-link-arrow oc-link-arrow--back oc-link-arrow--muted" href="/projects">All projects</a>
+
+    <a class="oc-link-arrow oc-link-arrow--external" href="https://docs.example/app-1" rel="noopener">Documentation</a>
+    """
+}
+```
+
 #### Accent color and sizes
 
 HTML:
@@ -164,6 +178,20 @@ class LinkArrowAccentColorAndSizes extends Component
     <x-oc::link-arrow href="/offers" tone="accent" class="oc-accent--orange">Accent orange</x-oc::link-arrow>
     <x-oc::link-arrow href="/pricing" size="lg" tone="accent" class="oc-accent--violet">Large violet</x-oc::link-arrow>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <a class="oc-link-arrow oc-link-arrow--sm" href="/news">Small</a>
+
+    <a class="oc-link-arrow oc-link-arrow--accent oc-accent--orange" href="/offers">Accent orange</a>
+
+    <a class="oc-link-arrow oc-link-arrow--lg oc-link-arrow--accent oc-accent--violet" href="/pricing">Large violet</a>
+    """
+}
 ```
 
 ## Reference

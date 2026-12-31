@@ -187,6 +187,42 @@ class ProductSpecs extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-spec-list">
+      <section class="oc-spec-group">
+        <h3 class="oc-spec-group__title">Dimensions</h3>
+        <dl class="oc-spec-group__rows">
+          <div class="oc-spec-row"><dt>Height</dt><dd>52 cm</dd></div>
+          <div class="oc-spec-row"><dt>Shade diameter</dt><dd>28 cm</dd></div>
+          <div class="oc-spec-row"><dt>Base</dt><dd>18 × 18 cm</dd></div>
+          <div class="oc-spec-row"><dt>Weight</dt><dd>2.4 kg</dd></div>
+        </dl>
+      </section>
+      <section class="oc-spec-group">
+        <h3 class="oc-spec-group__title">Electrical</h3>
+        <dl class="oc-spec-group__rows">
+          <div class="oc-spec-row"><dt>Lamp holder</dt><dd>E27 <small>max. 40 W</small></dd></div>
+          <div class="oc-spec-row"><dt>Cable</dt><dd>1.8 m, with switch</dd></div>
+          <div class="oc-spec-row"><dt>Energy class</dt><dd>A+</dd></div>
+        </dl>
+      </section>
+      <section class="oc-spec-group">
+        <h3 class="oc-spec-group__title">Article</h3>
+        <dl class="oc-spec-group__rows">
+          <div class="oc-spec-row"><dt>Article number</dt><dd>PRD-0001</dd></div>
+          <div class="oc-spec-row"><dt>EAN</dt><dd>5400000000010</dd></div>
+          <div class="oc-spec-row"><dt>Warranty</dt><dd>24 months</dd></div>
+        </dl>
+      </section>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/`. Colors are theme tokens, so light and dark mode work without extra classes.

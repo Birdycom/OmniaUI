@@ -123,6 +123,32 @@ class PasswordResetForgotPassword extends Component
 </x-oc::block.forgot-password>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-authpage oc-block-authpage--plain">
+      <form class="oc-block-authcard" action="#" method="post">
+        <span class="oc-block-authcard-logo"><svg data-icon="mdi:email-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zm-2 0l-8 5l-8-5zm0 12H4V8l8 5l8-5z" /></svg></span>
+        <div class="oc-block-authcard-head">
+          <h2 class="oc-block-authcard-title">Forgot your password?</h2>
+          <p class="oc-block-authcard-text">Enter your e-mail and we will send you a reset link</p>
+        </div>
+        <div class="oc-block-authcard-fields">
+          <div class="oc-field">
+            <label class="oc-field-label" for="oc-forgot-email">E-mail</label>
+            <input class="oc-input" id="oc-forgot-email" name="email" type="email" autocomplete="username" required placeholder="name@company1.example">
+          </div>
+          <button class="oc-btn oc-block-authcard-submit" type="submit">Send reset link</button>
+        </div>
+        <p class="oc-block-authcard-foot"><a href="#">Back to sign in</a></p>
+      </form>
+    </div>
+    """
+}
+```
+
 ### Reset password
 
 Choose a new password: password with reveal, confirmation, a rules hint and submit. Snippet: `reset-password` (`npx omniaui add reset-password`).
@@ -252,6 +278,43 @@ class PasswordResetResetPassword extends Component
     </x-slot:fields>
     <x-slot:footer><a href="/login">Back to sign in</a></x-slot:footer>
 </x-oc::block.reset-password>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-authpage oc-block-authpage--plain">
+      <form class="oc-block-authcard" action="#" method="post">
+        <span class="oc-block-authcard-logo"><svg data-icon="mdi:lock-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17a2 2 0 0 1-2-2c0-1.11.89-2 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2m6 3V10H6v10zm0-12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10c0-1.11.89-2 2-2h1V6a5 5 0 0 1 5-5a5 5 0 0 1 5 5v2zm-6-5a3 3 0 0 0-3 3v2h6V6a3 3 0 0 0-3-3" /></svg></span>
+        <div class="oc-block-authcard-head">
+          <h2 class="oc-block-authcard-title">Set a new password</h2>
+          <p class="oc-block-authcard-text">Your new password must differ from earlier ones</p>
+        </div>
+        <div class="oc-block-authcard-fields">
+          <div class="oc-field">
+            <label class="oc-field-label" for="oc-reset-password">New password</label>
+            <div class="oc-input-reveal">
+              <input class="oc-input" id="oc-reset-password" name="oc-reset-password" type="password" autocomplete="new-password" required>
+              <button class="oc-input-reveal-button" type="button" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+            </div>
+          </div>
+          <div class="oc-field">
+            <label class="oc-field-label" for="oc-reset-confirm">Confirm password</label>
+            <div class="oc-input-reveal">
+              <input class="oc-input" id="oc-reset-confirm" name="oc-reset-confirm" type="password" autocomplete="new-password" required>
+              <button class="oc-input-reveal-button" type="button" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+            </div>
+          </div>
+          <p class="oc-block-authcard-hint">At least 8 characters, with a number and a symbol.</p>
+          <button class="oc-btn oc-block-authcard-submit" type="submit">Reset password</button>
+        </div>
+        <p class="oc-block-authcard-foot"><a href="#">Back to sign in</a></p>
+      </form>
+    </div>
+    """
+}
 ```
 
 ## Reference

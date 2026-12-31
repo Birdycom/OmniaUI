@@ -154,6 +154,43 @@ class BrowserArea extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-context-area" id="oc-ctx-area" tabindex="0">Right-click (or press the menu key) here</div>
+    <div class="oc-dropdown-menu oc-context-menu" id="oc-ctx-menu" popover="" role="menu" aria-label="Actions">
+      <button class="oc-dropdown-item" type="button" role="menuitem">Back <span class="oc-dropdown-shortcut">Alt ←</span></button>
+      <button class="oc-dropdown-item" type="button" role="menuitem">Reload <span class="oc-dropdown-shortcut">Ctrl R</span></button>
+      <div class="oc-dropdown-separator" role="separator"></div>
+      <button class="oc-dropdown-item" type="button" role="menuitemcheckbox" aria-checked="true">Show bookmarks</button>
+      <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button" role="menuitem">Delete</button>
+    </div>
+    <script>
+    (function () {
+      var area = document.getElementById('oc-ctx-area'), menu = document.getElementById('oc-ctx-menu');
+      area.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+        var x = e.clientX, y = e.clientY;
+        function show() {
+          try { menu.showPopover(); } catch (err) { /* already open */ }
+          // Measured once open: inside the screen, left of / above the pointer when it does not fit (any menu size).
+          var w = menu.offsetWidth, h = menu.offsetHeight;
+          menu.style.setProperty('--oc-context-x', (x + w > innerWidth - 8 ? Math.max(8, x - w) : x) + 'px');
+          menu.style.setProperty('--oc-context-y', (y + h > innerHeight - 8 ? Math.max(8, y - h) : y) + 'px');
+        }
+        // Firefox fires contextmenu while the right button is still down: open after the release,
+        // or that release would close the menu again right away.
+        if (e.buttons) window.addEventListener('pointerup', function () { setTimeout(show); }, { once: true });
+        else show();
+      });
+    })();
+    </script>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/components-extra.css`. Colors are theme tokens (`--oc-*`), so light and dark mode work without extra classes.

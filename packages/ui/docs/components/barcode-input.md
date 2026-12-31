@@ -84,6 +84,23 @@ class ArticleBarcode extends Component
 </form>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field max-inline-size-22">
+      <label class="oc-field-label" for="oc-barcode-demo">Our barcode</label>
+      <div class="oc-input-group oc-input-group--affix">
+        <span class="oc-input-addon" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h1.4v14H1zm2.2 0h.7v14h-.7zm1.6 0h1.5v14H4.8zm2.4 0h.7v14H7.2zm1.6 0h.7v14H8.8zm1.5 0h1.4v14h-1.4zm2.2 0H15v14h-.9z" /></svg></span>
+        <input class="oc-input oc-barcode-input-field" id="oc-barcode-demo" name="ean" type="text" maxlength="80" placeholder="EAN-13 or internal code" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="oc-field-description">13 digits is an EAN-13. Anything else is an internal code.</p>
+    </div>
+    """
+}
+```
+
 ### Valid, empty and invalid
 
 `.oc-barcode-preview--empty` fades the bars and shows a hint. An invalid field (`aria-invalid` or `:user-invalid`) also turns the preview border red.
@@ -220,6 +237,50 @@ class BarcodeCheck extends Component
     {{-- Invalid: error-text goes in the preview instead of the code --}}
     <x-oc::barcode-input name="barcode_invalid" :value="$barcodeInvalid" wire:model.live.debounce.400ms="barcodeInvalid" :error="$errors->has('barcodeInvalid')" :error-text="$errors->first('barcodeInvalid') ?? 'Use 8 or 13 digits'" aria-label="Barcode (invalid)" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- Valid -->
+    <div class="oc-barcode-input inline-size-full">
+      <div class="oc-input-group oc-input-group--affix">
+        <span class="oc-input-addon" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h1.4v14H1zm2.2 0h.7v14h-.7zm1.6 0h1.5v14H4.8zm2.4 0h.7v14H7.2zm1.6 0h.7v14H8.8zm1.5 0h1.4v14h-1.4zm2.2 0H15v14h-.9z"/></svg></span>
+        <input class="oc-input oc-barcode-input-field" type="text" value="5412345678908" aria-label="Barcode">
+      </div>
+      <figure class="oc-barcode-preview">
+        <div class="oc-barcode-preview-bars" aria-hidden="true"></div>
+        <figcaption class="oc-barcode-preview-code">5412345678908</figcaption>
+      </figure>
+    </div>
+
+    <!-- Empty -->
+    <div class="oc-barcode-input inline-size-full">
+      <div class="oc-input-group oc-input-group--affix">
+        <span class="oc-input-addon" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h1.4v14H1zm2.2 0h.7v14h-.7zm1.6 0h1.5v14H4.8zm2.4 0h.7v14H7.2zm1.6 0h.7v14H8.8zm1.5 0h1.4v14h-1.4zm2.2 0H15v14h-.9z"/></svg></span>
+        <input class="oc-input oc-barcode-input-field" type="text" placeholder="EAN-13 or own code" aria-label="Barcode (empty)">
+      </div>
+      <figure class="oc-barcode-preview oc-barcode-preview--empty">
+        <div class="oc-barcode-preview-bars" aria-hidden="true"></div>
+        <figcaption class="oc-barcode-preview-code">No code yet</figcaption>
+      </figure>
+    </div>
+
+    <!-- Invalid -->
+    <div class="oc-barcode-input inline-size-full">
+      <div class="oc-input-group oc-input-group--affix">
+        <span class="oc-input-addon" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h1.4v14H1zm2.2 0h.7v14h-.7zm1.6 0h1.5v14H4.8zm2.4 0h.7v14H7.2zm1.6 0h.7v14H8.8zm1.5 0h1.4v14h-1.4zm2.2 0H15v14h-.9z"/></svg></span>
+        <input class="oc-input oc-barcode-input-field" type="text" value="54123" aria-invalid="true" aria-label="Barcode (invalid)">
+      </div>
+      <figure class="oc-barcode-preview oc-barcode-preview--empty">
+        <div class="oc-barcode-preview-bars" aria-hidden="true"></div>
+        <figcaption class="oc-barcode-preview-code">Use 8 or 13 digits</figcaption>
+      </figure>
+    </div>
+    """
+}
 ```
 
 ## Reference

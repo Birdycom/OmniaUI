@@ -132,6 +132,31 @@ class BrandPreview extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full grid-cols-fit-56">
+      <div class="oc-card oc-card--sm">
+        <div class="oc-card-header"><h3 class="oc-card-title">Default tokens</h3></div>
+        <div class="oc-card-content gap-0.7 grid">
+          <input class="oc-input" placeholder="Search">
+          <div class="gap-0.5 flex"><button type="button" class="oc-btn">Save</button><button type="button" class="oc-btn oc-btn--outline">Cancel</button></div>
+        </div>
+      </div>
+      <div class="oc-card oc-card--sm oc-demo-tokens--brand">
+        <div class="oc-card-header"><h3 class="oc-card-title">Custom tokens</h3></div>
+        <div class="oc-card-content gap-0.7 grid">
+          <input class="oc-input" placeholder="Search">
+          <div class="gap-0.5 flex"><button type="button" class="oc-btn">Save</button><button type="button" class="oc-btn oc-btn--outline">Cancel</button></div>
+        </div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Page-wide override
 
 Load your overrides after the OmniaUI CSS. Use palette tokens (`--color-*`) inside `light-dark()` so both modes stay in the Omnia palette.
@@ -246,6 +271,22 @@ class SkipLinkLayout extends Component
     <p id="main-demo" class="m-0 gap-0.5 flex align-items-center"><x-oc::webicon name="mdi:information-outline" /> {{ $message }}</p>
     <p class="m-0"><x-oc::button href="#main-demo"><x-oc::webicon name="mdi:send" />In a button 1.1em</x-oc::button></p>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:information-outline mdi:send --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 overflow-clip grid relative inline-size-full p-block-start-4">
+      <a class="oc-skip-link" href="#main-demo">Skip to content</a>
+      <p class="oc-text-muted m-0">Press Tab in this box: the skip link drops in at the top.</p>
+      <p id="main-demo" class="m-0 gap-0.5 flex align-items-center"><span class="oc-icon">${my_app.icons.webicon("mdi:information-outline")}</span> An inline icon as large as the text (1.25em).</p>
+      <p class="m-0"><a class="oc-btn" href="#main-demo"><span class="oc-icon">${my_app.icons.webicon("mdi:send")}</span>In a button 1.1em</a></p>
+    </div>
+    """
+}
 ```
 
 ## Reference

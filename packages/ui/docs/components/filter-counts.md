@@ -122,6 +122,35 @@ class TransactionFilter extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <fieldset class="oc-filter-counts" aria-label="Show transactions">
+      <label class="oc-filter-counts-item oc-filter-counts-item--success">
+        <input type="radio" name="view" value="active" checked>
+        <span class="oc-filter-counts-value">128</span>
+        <span class="oc-filter-counts-label">Active</span>
+        <span class="oc-filter-counts-hint">Visible in reports</span>
+      </label>
+      <label class="oc-filter-counts-item oc-filter-counts-item--destructive">
+        <input type="radio" name="view" value="deleted">
+        <span class="oc-filter-counts-value">6</span>
+        <span class="oc-filter-counts-label">Deleted</span>
+        <span class="oc-filter-counts-hint">Can be restored</span>
+      </label>
+      <label class="oc-filter-counts-item">
+        <input type="radio" name="view" value="all">
+        <span class="oc-filter-counts-value">134</span>
+        <span class="oc-filter-counts-label">All</span>
+        <span class="oc-filter-counts-hint">Everything together</span>
+      </label>
+    </fieldset>
+    """
+}
+```
+
 ### Compact
 
 `--compact` turns the tiles into small pills ("Active 128") for a toolbar above a table. The hint is hidden.
@@ -230,6 +259,21 @@ class InvoiceFilter extends Component
     {{-- attributes go to the fieldset: the change of a tile bubbles up and sets $status --}}
     <x-oc::filter-counts name="inv" label="Show invoices" compact :options="$options" :value="$status" wire:change="$set('status', $event.target.value)" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <fieldset class="oc-filter-counts oc-filter-counts--compact" aria-label="Show invoices">
+      <label class="oc-filter-counts-item"><input type="radio" name="inv" value="open" checked><span class="oc-filter-counts-value">12</span><span class="oc-filter-counts-label">Open</span></label>
+      <label class="oc-filter-counts-item oc-filter-counts-item--success"><input type="radio" name="inv" value="paid"><span class="oc-filter-counts-value">87</span><span class="oc-filter-counts-label">Paid</span></label>
+      <label class="oc-filter-counts-item oc-filter-counts-item--destructive"><input type="radio" name="inv" value="late"><span class="oc-filter-counts-value">3</span><span class="oc-filter-counts-label">Overdue</span></label>
+      <label class="oc-filter-counts-item oc-filter-counts-item--muted"><input type="radio" name="inv" value="draft" disabled><span class="oc-filter-counts-value">0</span><span class="oc-filter-counts-label">Draft</span></label>
+    </fieldset>
+    """
+}
 ```
 
 ## Reference

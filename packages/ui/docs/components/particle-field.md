@@ -97,6 +97,20 @@ class ParticleFieldBehindAHero extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="round-theme gap-0.5 overflow-hidden place-items-center grid relative inline-size-full align-center isolate min-block-size-18 bg-card">
+      <canvas class="oc-particles oc-particles--local" data-count="70" aria-hidden="true"></canvas>
+      <p class="m-0 text-foreground font-1.6 font-extrabold">See what is out there</p>
+      <p class="m-0 text-muted-foreground">Points and lines in the accent colors.</p>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/`. Colors are theme tokens, so light and dark mode work without extra classes.

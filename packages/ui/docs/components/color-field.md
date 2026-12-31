@@ -96,6 +96,22 @@ class ColorField extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field">
+      <label class="oc-field-label" for="oc-color-demo">Brand color</label>
+      <div class="oc-color-field">
+        <input type="color" id="oc-color-demo" value="#3366cc" aria-label="Pick a color" oninput="this.nextElementSibling.value = this.value">
+        <input class="oc-input" type="text" value="#3366cc" aria-label="Color value" pattern="#[0-9a-fA-F]{6}" onchange="if (this.value && this.checkValidity()) this.previousElementSibling.value = this.value">
+      </div>
+    </div>
+    """
+}
+```
+
 ### Contrast check for a customer's color
 
 When a customer picks a brand color, show at once whether it works. `contrastAgainst` lists the page backgrounds; the field checks text on the color (light or dark text, whichever reads best, at least 4.5:1) and the color on each background (at least 3:1, so a button or a link stands out). A word says the result, the color only repeats it. The yellow is fine for text but disappears on the light page. The same math is exported: `contrastRatio(a, b)` and `pickOnColor(color)` (React, Vue); colors may be theme tokens such as `var(--oc-background)`.
@@ -202,6 +218,41 @@ class ColorFieldContrastCheck extends Component
     <x-oc::color-field label="Brand color" id="brand" name="brand" :value="$brand" :contrast-against="$pages" wire:model.blur="brand" />
     <x-oc::button type="submit">Save</x-oc::button>
 </form>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1.5 grid inline-size-full grid-cols-fit-64">
+    <div class="oc-field">
+      <label class="oc-field-label" for="oc-color-c1">Brand color</label>
+      <div class="oc-color-field">
+        <input type="color" value="#2f80ed" aria-label="Pick a color">
+        <input class="oc-input" type="text" id="oc-color-c1" value="#2f80ed" aria-label="Color value">
+        <ul class="oc-color-field-report" aria-live="polite">
+          <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #2f80ed; --oc-color-field-fg: #0b1020">Aa</span><span>Text on this color</span><span class="oc-color-field-ratio">4.9:1 · OK</span></li>
+          <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #ffffff"><i style="--oc-color-field-dot: #2f80ed"></i></span><span>On the light page</span><span class="oc-color-field-ratio">3.9:1 · OK</span></li>
+          <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #0b1020"><i style="--oc-color-field-dot: #2f80ed"></i></span><span>On the dark page</span><span class="oc-color-field-ratio">4.9:1 · OK</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="oc-field">
+      <label class="oc-field-label" for="oc-color-c2">Brand color</label>
+      <div class="oc-color-field">
+        <input type="color" value="#f2c94c" aria-label="Pick a color">
+        <input class="oc-input" type="text" id="oc-color-c2" value="#f2c94c" aria-label="Color value">
+        <ul class="oc-color-field-report" aria-live="polite">
+          <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #f2c94c; --oc-color-field-fg: #0b1020">Aa</span><span>Text on this color</span><span class="oc-color-field-ratio">11.9:1 · OK</span></li>
+          <li class="oc-color-field-check" data-ok="false"><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #ffffff"><i style="--oc-color-field-dot: #f2c94c"></i></span><span>On the light page</span><span class="oc-color-field-ratio">1.6:1 · Too low</span></li>
+          <li class="oc-color-field-check" data-ok="true"><span class="oc-color-field-sample" aria-hidden="true" style="--oc-color-field-bg: #0b1020"><i style="--oc-color-field-dot: #f2c94c"></i></span><span>On the dark page</span><span class="oc-color-field-ratio">11.9:1 · OK</span></li>
+        </ul>
+      </div>
+    </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

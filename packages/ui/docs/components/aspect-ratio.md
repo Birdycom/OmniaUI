@@ -81,6 +81,18 @@ class AspectRatio extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="inline-size-cap-24">
+      <div class="oc-aspect oc-aspect--center text-white-50 oc-aspect--teal"><span class="font-semibold">16 / 9</span></div>
+    </div>
+    """
+}
+```
+
 ### Presets and custom ratio
 
 The four presets and a custom ratio, each box at the same width, so you can compare the shapes. Put an `img`, `video` or `iframe` inside and it fills the box.
@@ -177,6 +189,22 @@ class AspectRatioPresets extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- Each box takes the width of its parent (here at most 14rem); the height follows from the ratio. The colors are only for the example. -->
+    <div class="oc-aspect oc-aspect--center text-white-50 inline-size-cap-14 oc-aspect--teal"><span class="font-semibold">16 / 9</span></div>
+    <div class="oc-aspect oc-aspect--wide oc-aspect--center text-white-50 inline-size-cap-14 oc-aspect--chocolate"><span class="font-semibold">21 / 9</span></div>
+    <div class="oc-aspect oc-aspect--center text-white-50 inline-size-cap-14 oc-aspect--5-2 oc-aspect--slateblue"><span class="font-semibold">5 / 2</span></div>
+    <div class="oc-aspect oc-aspect--photo oc-aspect--center text-white-50 inline-size-cap-14 oc-aspect--forestgreen"><span class="font-semibold">4 / 3</span></div>
+    <div class="oc-aspect oc-aspect--square oc-aspect--center text-white-50 inline-size-cap-14 oc-aspect--crimson"><span class="font-semibold">1 / 1</span></div>
+    <div class="oc-aspect oc-aspect--portrait oc-aspect--center text-white-50 inline-size-cap-14 oc-aspect--royalblue"><span class="font-semibold">3 / 4</span></div>
+    """
+}
+```
+
 ### Flush: no corners, no background
 
 `.oc-aspect--flush` drops the rounded corners and the muted background: for a picture that runs edge to edge over the width of the page, or inside a card that already clips its corners. Wrappers: the `flush` prop.
@@ -250,6 +278,18 @@ class AspectRatioFlush extends Component
         <img src="/img/blocks/otp-split-photo.webp" width="1000" height="768" loading="lazy" alt="Names carved in a sandstone wall">
     </x-oc::aspect-ratio>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-aspect oc-aspect--wide oc-aspect--flush w-full">
+      <img src="/img/blocks/otp-split-photo.webp" width="1000" height="768" loading="lazy" alt="Names carved in a sandstone wall">
+    </div>
+    """
+}
 ```
 
 ## Reference

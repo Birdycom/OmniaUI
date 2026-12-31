@@ -9,6 +9,7 @@ Whole sections and screens, composed from OmniaCSS utilities and OmniaUI compone
 - **52**Pro
 - **4**categories
 - **4**flavours: HTML, React, Vue, Blade (Livewire uses Blade)
+- Blood (experimental)
 
 ## Add one to your project
 
@@ -17,7 +18,7 @@ Install the package for the styles, then copy the block you need in the flavour 
 ```bash
 npm install @birdycom/omniaui @birdycom/omniaui-blocks
 npx omniaui add pricing                 # plain HTML
-npx omniaui add pricing -f vue          # or -f react, -f blade
+npx omniaui add pricing -f vue          # or -f react, -f blade, -f blood (experimental)
 npx omniaui list blocks
 ```
 

@@ -206,6 +206,51 @@ class StepScreen extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:arrow-left mdi:map-marker-outline mdi:open-in-new mdi:target --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-block-step-view" aria-labelledby="oc-stepview-title">
+      <div class="oc-block-step-view-top">
+        <button class="oc-btn oc-btn--ghost oc-btn--sm" type="button">${my_app.icons.webicon("mdi:arrow-left")} All steps</button>
+        <span class="oc-badge oc-badge--outline">12 m away</span>
+      </div>
+      <figure class="oc-block-step-view-picture">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Town hall seen from the square"><rect width="320" height="180" class="oc-block-art-sky"/><circle cx="262" cy="42" r="18" class="oc-block-art-sun"/><rect x="92" y="62" width="136" height="96" class="oc-block-art-wall"/><path d="M84 66 160 24l76 42z" class="oc-block-art-roof"/><rect x="150" y="34" width="20" height="30" class="oc-block-art-roof"/><rect x="110" y="84" width="18" height="24" class="oc-block-art-sky"/><rect x="151" y="84" width="18" height="24" class="oc-block-art-sky"/><rect x="192" y="84" width="18" height="24" class="oc-block-art-sky"/><rect x="146" y="120" width="28" height="38" class="oc-block-art-roof"/><rect y="158" width="320" height="22" class="oc-block-art-land"/></svg>
+        <figcaption class="oc-block-step-view-badges"><span class="oc-badge oc-badge--info">Step 3</span><span class="oc-badge oc-badge--outline">20 points</span></figcaption>
+      </figure>
+      <h2 class="oc-block-step-view-title" id="oc-stepview-title">Town hall</h2>
+      <p class="oc-block-step-view-place">${my_app.icons.webicon("mdi:map-marker-outline")} Market street 1</p>
+      <div class="oc-block-step-view-text"><p>The town hall stands on the north side of the square. Look at the stone above the main door.</p></div>
+      <p class="oc-block-step-view-task">${my_app.icons.webicon("mdi:target")} Find the year carved above the door.</p>
+      <div class="oc-block-step-view-blocks">
+        <details class="oc-collapsible oc-collapsible--dense">
+          <summary><span class="oc-collapsible-title">Tip</span></summary>
+          <div class="oc-collapsible-content">The year is written in Roman numerals.</div>
+        </details>
+        <div class="oc-alert oc-alert--warning" role="note"><p class="oc-alert-description">Mind the traffic when you cross to the door.</p></div>
+        <a class="oc-btn oc-btn--outline" href="https://example.com/town-hall" target="_blank" rel="noopener noreferrer">More about the town hall ${my_app.icons.webicon("mdi:open-in-new")}</a>
+        <div class="oc-block-step-view-countdown" role="timer" aria-label="Time left" style="--oc-step-view-left: 62%"><span class="oc-block-step-view-countdown-label">Time left</span><b class="oc-block-step-view-countdown-time">0:56</b></div>
+      </div>
+      <div class="oc-block-step-view-question">
+        <span class="oc-block-step-view-kicker">Question · 20 points</span>
+        <p class="oc-block-step-view-ask" id="oc-stepview-ask">In which year was the town hall built?</p>
+        <fieldset class="oc-block-step-view-answers" aria-labelledby="oc-stepview-ask">
+          <label class="oc-radio-item oc-radio-item--card"><input class="oc-radio" type="radio" name="oc-stepview-answer" value="a"><span>1890</span></label>
+          <label class="oc-radio-item oc-radio-item--card"><input class="oc-radio" type="radio" name="oc-stepview-answer" value="b"><span>1910</span></label>
+          <label class="oc-radio-item oc-radio-item--card"><input class="oc-radio" type="radio" name="oc-stepview-answer" value="c"><span>1930</span></label>
+          <label class="oc-radio-item oc-radio-item--card"><input class="oc-radio" type="radio" name="oc-stepview-answer" value="d"><span>1950</span></label>
+        </fieldset>
+        <button class="oc-btn oc-btn--lg oc-block-step-view-send" type="button">Send answer</button>
+        <p class="oc-block-step-view-hint">One try: your first answer counts.</p>
+      </div>
+    </article>
+    """
+}
+```
+
 ### No picture, little time left
 
 Without a photo, `.oc-block-step-view-picture--empty` with `data-number="3"` shows the step number on a flat surface. The countdown has `--low`: the time turns orange and the bar is almost gone (`--done` is for the end). An answer is already picked.
@@ -417,6 +462,50 @@ class StepNoPicture extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:arrow-left mdi:map-marker-outline mdi:open-in-new mdi:target --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-block-step-view" aria-labelledby="oc-stepview-title-empty">
+      <div class="oc-block-step-view-top">
+        <button class="oc-btn oc-btn--ghost oc-btn--sm" type="button">${my_app.icons.webicon("mdi:arrow-left")} All steps</button>
+        <span class="oc-badge oc-badge--outline">12 m away</span>
+      </div>
+      <figure class="oc-block-step-view-picture oc-block-step-view-picture--empty" data-number="3">
+        <figcaption class="oc-block-step-view-badges"><span class="oc-badge oc-badge--info">Step 3</span><span class="oc-badge oc-badge--outline">20 points</span></figcaption>
+      </figure>
+      <h2 class="oc-block-step-view-title" id="oc-stepview-title-empty">Town hall</h2>
+      <p class="oc-block-step-view-place">${my_app.icons.webicon("mdi:map-marker-outline")} Market street 1</p>
+      <div class="oc-block-step-view-text"><p>The town hall stands on the north side of the square. Look at the stone above the main door.</p></div>
+      <p class="oc-block-step-view-task">${my_app.icons.webicon("mdi:target")} Find the year carved above the door.</p>
+      <div class="oc-block-step-view-blocks">
+        <details class="oc-collapsible oc-collapsible--dense">
+          <summary><span class="oc-collapsible-title">Tip</span></summary>
+          <div class="oc-collapsible-content">The year is written in Roman numerals.</div>
+        </details>
+        <div class="oc-alert oc-alert--warning" role="note"><p class="oc-alert-description">Mind the traffic when you cross to the door.</p></div>
+        <a class="oc-btn oc-btn--outline" href="https://example.com/town-hall" target="_blank" rel="noopener noreferrer">More about the town hall ${my_app.icons.webicon("mdi:open-in-new")}</a>
+        <div class="oc-block-step-view-countdown oc-block-step-view-countdown--low" role="timer" aria-label="Time left" style="--oc-step-view-left: 9%"><span class="oc-block-step-view-countdown-label">Time left</span><b class="oc-block-step-view-countdown-time">0:08</b></div>
+      </div>
+      <div class="oc-block-step-view-question">
+        <span class="oc-block-step-view-kicker">Question · 20 points</span>
+        <p class="oc-block-step-view-ask" id="oc-stepview-ask-empty">In which year was the town hall built?</p>
+        <fieldset class="oc-block-step-view-answers" aria-labelledby="oc-stepview-ask-empty">
+          <label class="oc-radio-item oc-radio-item--card"><input class="oc-radio" type="radio" name="oc-stepview-answer-empty" value="a"><span>1890</span></label>
+          <label class="oc-radio-item oc-radio-item--card"><input class="oc-radio" type="radio" name="oc-stepview-answer-empty" value="b" checked><span>1910</span></label>
+          <label class="oc-radio-item oc-radio-item--card"><input class="oc-radio" type="radio" name="oc-stepview-answer-empty" value="c"><span>1930</span></label>
+          <label class="oc-radio-item oc-radio-item--card"><input class="oc-radio" type="radio" name="oc-stepview-answer-empty" value="d"><span>1950</span></label>
+        </fieldset>
+        <button class="oc-btn oc-btn--lg oc-block-step-view-send" type="button">Send answer</button>
+        <p class="oc-block-step-view-hint">One try: your first answer counts.</p>
+      </div>
+    </article>
+    """
+}
+```
+
 ### After the answer: right and wrong
 
 Once the answer is checked, `data-result="correct"` or `"wrong"` on an answer card gives it a green or red edge and a mark; the other cards fade and the radios lock. The result itself is an [alert with an icon](https://omniaui.eu/ui/components/alert) in place of the send button. A hidden word ("Correct", "Wrong") in the marked cards tells a screen reader the same. React and Vue: `question.result = { picked, correct }`, and `feedback` (React prop, Vue slot); Blade: `result` in the `question` array and a `feedback` slot.
@@ -540,6 +629,35 @@ class StepAnswer extends Component
         </x-slot:feedback>
     </x-oc::block.step-view>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:close-circle-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="inline-size-cap-28">
+      <div class="oc-block-step-view-question" data-answered>
+        <span class="oc-block-step-view-kicker">Question · 20 points</span>
+        <p class="oc-block-step-view-ask" id="oc-stepview-done-ask">In which year was the town hall built?</p>
+        <fieldset class="oc-block-step-view-answers" aria-labelledby="oc-stepview-done-ask">
+          <label class="oc-radio-item oc-radio-item--card"><input class="oc-radio" type="radio" name="oc-stepview-done" value="a" disabled><span>1890</span></label>
+          <label class="oc-radio-item oc-radio-item--card" data-result="correct"><input class="oc-radio" type="radio" name="oc-stepview-done" value="b" disabled><span>1910</span><span class="oc-visually-hidden"> Correct</span></label>
+          <label class="oc-radio-item oc-radio-item--card" data-result="wrong"><input class="oc-radio" type="radio" name="oc-stepview-done" value="c" disabled checked><span>1930</span><span class="oc-visually-hidden"> Wrong</span></label>
+          <label class="oc-radio-item oc-radio-item--card"><input class="oc-radio" type="radio" name="oc-stepview-done" value="d" disabled><span>1950</span></label>
+        </fieldset>
+        <div class="oc-alert oc-alert--danger" role="status">
+          <span class="oc-alert-icon" aria-hidden="true">${my_app.icons.webicon("mdi:close-circle-outline")}</span>
+          <div class="oc-alert-body">
+            <h4 class="oc-alert-title">Not quite: it was 1910</h4>
+            <p class="oc-alert-description">0 points for this step. Walk on to the clock.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Installation

@@ -153,6 +153,24 @@ class WeatherCard extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:calendar-week mdi:map-outline mdi:weather-partly-cloudy mdi:weather-sunny --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-glass-stage oc-glass-stage--landscape relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-26">
+      <div class="oc-glass p-1 grid gap-0.5 w-full max-inline-size-xs m-block-start-4" data-oc-glass-drag="">
+        <div class="flex align-items-center justify-between gap-0.5"><strong>City 1</strong><span class="font-0.8">Today</span></div>
+        <div class="flex align-items-center gap-0.5"><span class="oc-glass-icon--2">${my_app.icons.webicon("mdi:weather-partly-cloudy")}</span><span class="font-semibold font-2.5 lineheight-none">21°</span></div>
+        <p class="m-0 font-0.8">Sunny spells, light wind from the west.</p>
+      </div>
+      <nav class="oc-glass-bar" aria-label="Weather"><a class="oc-glass-bar__item" href="#lens-demo" aria-current="page">${my_app.icons.webicon("mdi:weather-sunny")}<span>Today</span></a><a class="oc-glass-bar__item" href="#lens-demo">${my_app.icons.webicon("mdi:calendar-week")}<span>Week</span></a><a class="oc-glass-bar__item" href="#lens-demo">${my_app.icons.webicon("mdi:map-outline")}<span>Map</span></a></nav>
+    </div>
+    """
+}
+```
+
 ### Glass over a photo
 
 **Tip: drag the glass widget over the photo to see the effect.** A widget with a lot of small text over a busy photo: `--frost` keeps the text readable (4.5:1 or more wherever you drag it), the lens still bends the edge.
@@ -290,6 +308,30 @@ class UsageCard extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-26">
+      <img class="absolute inset-0 w-full h-full object-cover object-y-40" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools">
+      <div class="oc-glass oc-glass--frost p-1 grid gap-0.7 w-full max-inline-size-22" data-oc-glass-drag="">
+        <div class="flex align-items-center justify-between gap-0.5"><strong>Usage today</strong><span class="oc-badge oc-badge--outline">Pro plan</span></div>
+        <div class="oc-glass-panel p-0.7 grid gap-0.5">
+          <div class="flex justify-between font-0.8"><span>Session</span><span class="font-num-tabular">34%</span></div>
+          <div class="oc-progress oc-progress--sm oc-progress--glow" role="progressbar" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100" aria-label="Session usage, schedule 20 %"><span class="oc-progress-bar" style="--oc-progress-value: 34%"></span><span class="oc-progress-marker" style="--oc-progress-at: 20%"></span></div>
+        </div>
+        <article class="oc-card p-0.7">
+          <p class="oc-status"><span class="oc-status-dot oc-status-dot--working" aria-hidden="true"></span><span class="oc-status__text">Agent working on the docs</span><span class="oc-status__meta">4:10</span></p>
+        </article>
+        <hr class="oc-glass-divider">
+        <p class="m-0 font-0.8 text-muted-foreground">Resets at 18:00.</p>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Desktop window
 
 In a frameless Electron or Tauri window the OS draws the blur (acrylic, vibrancy) behind a transparent page. `--flat` drops the own blur and the drop shadow, so the window edge stays clean. Here a gradient stands in for the desktop. Together with the [title bar](./titlebar.md).
@@ -416,6 +458,29 @@ class GlassWidget extends Component
         </x-oc::titlebar-body>
     </x-oc::glass>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="relative w-full grid place-items-center p-2 overflow-hidden rounded-lg min-block-size-20 oc-demo-bg--dusk">
+      <div class="oc-glass oc-glass--flat oc-titlebar-window w-full max-inline-size-22 block-size-16">
+        <header class="oc-titlebar">
+          <div class="oc-titlebar__main"><span class="oc-titlebar__title">Widget</span><span class="oc-titlebar__subtitle">Overview</span></div>
+          <div class="oc-titlebar__actions"><button type="button" class="oc-titlebar__btn oc-titlebar__btn--close" aria-label="Close"><svg data-icon="mdi:close" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z" /></svg></button></div>
+        </header>
+        <div class="oc-titlebar-body p-1 grid gap-0.7 align-start">
+          <div class="oc-glass-panel p-0.7">First panel</div>
+          <div class="oc-glass-panel oc-glass-panel--strong p-0.7">Strong panel</div>
+          <div class="oc-glass-panel p-0.7">Scroll for the hairline</div>
+          <div class="oc-glass-panel p-0.7">Last panel</div>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Liquid glass menu bar
@@ -640,6 +705,28 @@ class MediaBars extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:account-circle-outline mdi:compass-outline mdi:format-text mdi:home-variant mdi:image-outline mdi:magnify mdi:pencil-outline mdi:play-box-multiple-outline mdi:shape-outline mdi:share-variant-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-glass-stage relative w-full grid p-2 overflow-hidden rounded-lg justify-items-center align-between min-block-size-24">
+      <img class="absolute inset-0 h-full object-cover oc-demo-photo--w-58" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy">
+      <nav class="oc-glass-bar oc-glass-bar--icons" aria-label="Tools"><label class="oc-glass-bar__item oc-tooltip" data-tooltip="Draw"><input type="radio" name="oc-glass-demo-tools" aria-label="Draw" checked>${my_app.icons.webicon("mdi:pencil-outline")}</label><label class="oc-glass-bar__item oc-tooltip" data-tooltip="Text"><input type="radio" name="oc-glass-demo-tools" aria-label="Text">${my_app.icons.webicon("mdi:format-text")}</label><label class="oc-glass-bar__item oc-tooltip" data-tooltip="Shapes"><input type="radio" name="oc-glass-demo-tools" aria-label="Shapes">${my_app.icons.webicon("mdi:shape-outline")}</label><label class="oc-glass-bar__item oc-tooltip" data-tooltip="Images"><input type="radio" name="oc-glass-demo-tools" aria-label="Images">${my_app.icons.webicon("mdi:image-outline")}</label><span class="oc-glass-bar__sep" aria-hidden="true"></span><label class="oc-glass-bar__item oc-tooltip" data-tooltip="Share"><input type="radio" name="oc-glass-demo-tools" aria-label="Share">${my_app.icons.webicon("mdi:share-variant-outline")}</label></nav>
+      <div class="oc-glass oc-glass--liquid p-1 grid gap-0.5 oc-glass--radius-22 max-inline-size-18">
+        <strong>Now playing</strong>
+        <span class="font-0.8">Track 1 · Artist 1</span>
+      </div>
+      <div class="flex flex-wrap justify-center align-items-center gap-0.5">
+        <nav class="oc-glass-bar" aria-label="Main"><label class="oc-glass-bar__item"><input type="radio" name="oc-glass-demo-bar" checked>${my_app.icons.webicon("mdi:home-variant")}<span>Home</span></label><label class="oc-glass-bar__item"><input type="radio" name="oc-glass-demo-bar">${my_app.icons.webicon("mdi:compass-outline")}<span>Explore</span></label><label class="oc-glass-bar__item"><input type="radio" name="oc-glass-demo-bar">${my_app.icons.webicon("mdi:play-box-multiple-outline")}<span>Library</span></label><label class="oc-glass-bar__item"><input type="radio" name="oc-glass-demo-bar">${my_app.icons.webicon("mdi:account-circle-outline")}<span>Profile</span></label></nav>
+        <div class="oc-glass-bar oc-glass-bar--round"><button class="oc-glass-bar__item" type="button" aria-label="Search">${my_app.icons.webicon("mdi:magnify")}</button></div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Amount of glass
 
 `--clear` lets more of the backdrop through, `--frost` hides more of it; without either you get the default. Works on `.oc-glass`, `.oc-glass--liquid` and `.oc-glass-bar`.
@@ -728,6 +815,28 @@ class GlassAmounts extends Component
     <x-oc::glass liquid class="p-1 grid gap-0.3 oc-glass--round-9"><strong>Now playing</strong><span class="font-0.8">Track 1 · Artist 1</span></x-oc::glass>
     <x-oc::glass liquid class="oc-glass--frost p-1 grid gap-0.3 oc-glass--round-9"><strong>Now playing</strong><span class="font-0.8">Track 1 · Artist 1</span></x-oc::glass>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- Over a photo or a gradient -->
+    <div class="oc-glass oc-glass--liquid oc-glass--clear p-1 grid gap-0.3 relative oc-glass--round-9">
+      <strong>Now playing</strong>
+      <span class="font-0.8">Track 1 · Artist 1</span>
+    </div>
+    <div class="oc-glass oc-glass--liquid p-1 grid gap-0.3 relative oc-glass--round-9">
+      <strong>Now playing</strong>
+      <span class="font-0.8">Track 1 · Artist 1</span>
+    </div>
+    <div class="oc-glass oc-glass--liquid oc-glass--frost p-1 grid gap-0.3 relative oc-glass--round-9">
+      <strong>Now playing</strong>
+      <span class="font-0.8">Track 1 · Artist 1</span>
+    </div>
+    """
+}
 ```
 
 ## Lens

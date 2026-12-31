@@ -83,6 +83,20 @@ class OrderLine extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-number-input">
+      <button class="oc-number-input-step" type="button" data-oc-step="-1" aria-label="Decrease">−</button>
+      <input class="oc-number-input-field" type="number" name="quantity" value="2" min="0" max="99" step="1" aria-label="Quantity">
+      <button class="oc-number-input-step" type="button" data-oc-step="1" aria-label="Increase">+</button>
+    </div>
+    """
+}
+```
+
 ### Full width, small, error and disabled
 
 `--block` stretches the field, `--sm` is for tables and toolbars. `--error` marks a refused value, and a disabled field dims the whole control. Click the buttons, or type a value above `max` in the first two to see `:user-invalid` turn the frame red.
@@ -201,6 +215,35 @@ class TimeEntry extends Component
     <x-oc::number-input :error="$errors->has('quantity')" wire:model.blur="quantity" min="0" max="99" aria-label="Quantity" />
     <x-oc::number-input wire:model="locked" aria-label="Locked amount" disabled />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-number-input oc-number-input--block">
+      <button class="oc-number-input-step" type="button" data-oc-step="-1" aria-label="Decrease">−</button>
+      <input class="oc-number-input-field" type="number" value="1.5" min="0" max="10" step="0.5" aria-label="Hours">
+      <button class="oc-number-input-step" type="button" data-oc-step="1" aria-label="Increase">+</button>
+    </div>
+    <div class="oc-number-input oc-number-input--sm">
+      <button class="oc-number-input-step" type="button" data-oc-step="-1" aria-label="Decrease">−</button>
+      <input class="oc-number-input-field" type="number" value="4" min="1" max="12" aria-label="Pieces">
+      <button class="oc-number-input-step" type="button" data-oc-step="1" aria-label="Increase">+</button>
+    </div>
+    <div class="oc-number-input oc-number-input--error">
+      <button class="oc-number-input-step" type="button" data-oc-step="-1" aria-label="Decrease">−</button>
+      <input class="oc-number-input-field" type="number" value="140" min="0" max="99" aria-label="Quantity" aria-invalid="true">
+      <button class="oc-number-input-step" type="button" data-oc-step="1" aria-label="Increase">+</button>
+    </div>
+    <div class="oc-number-input">
+      <button class="oc-number-input-step" type="button" data-oc-step="-1" aria-label="Decrease" disabled>−</button>
+      <input class="oc-number-input-field" type="number" value="3" aria-label="Locked amount" disabled>
+      <button class="oc-number-input-step" type="button" data-oc-step="1" aria-label="Increase" disabled>+</button>
+    </div>
+    """
+}
 ```
 
 ## Reference

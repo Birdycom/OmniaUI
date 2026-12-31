@@ -109,7 +109,7 @@ export async function catalog(fw) {
     for (const i of regs[kind]?.manifest.items || []) describe[`${kind}:${i.name}`] = i;
   }
   const map = await names();
-  if (fw === "css") {
+  if (fw === "css" || fw === "blood") {
     const entries = [];
     for (const kind of ["component", "block"]) {
       for (const i of regs[kind]?.manifest.items || []) entries.push({ kind, name: i.name, files: [i.file], description: i.description, root: regs[kind].dir, aliases: map[kind]?.[i.name]?.aliases || [] });

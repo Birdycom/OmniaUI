@@ -116,6 +116,27 @@ class HeroMediaPhoto extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-hero-media oc-hero-media--scrim-start w-full oc-hero-media--min-24">
+      <img class="oc-hero-media__media" src="/img/blocks/otp-split-photo.webp" alt="">
+      <div class="oc-hero-media__content">
+        <p class="oc-eyebrow">Company 1</p>
+        <h2 class="oc-display oc-display--md">Software that moves your business forward</h2>
+        <p class="oc-lead">Web applications, desktop tools and support, built around the way your team works.</p>
+        <div class="oc-actions">
+          <a class="oc-btn" href="#image">See our work</a>
+          <a class="oc-btn oc-btn--outline" href="#image">Get in touch</a>
+        </div>
+      </div>
+    </section>
+    """
+}
+```
+
 ### Video with a poster, text centered
 
 For a video the components write a muted, looping `<video>` with `playsinline` and `aria-hidden="true"`, and put the file in `<source media="(prefers-reduced-motion: no-preference)">`. With reduced motion no source matches, the video never loads and the `poster` stays as a still picture. `scrim="full"` darkens the whole picture, `align="center"` centers the text. The preview plays a short looping clip; with reduced motion you see the poster.
@@ -215,6 +236,24 @@ class HeroMediaVideo extends Component
         </div>
     </x-oc::hero-media>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-hero-media oc-hero-media--scrim oc-hero-media--center w-full oc-hero-media--min-24">
+      <video class="oc-hero-media__media" poster="/media/hero-loop.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-hidden="true"><source src="/media/hero-loop.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)"></video>
+      <div class="oc-hero-media__content">
+        <p class="oc-eyebrow">Customer 1</p>
+        <h2 class="oc-display oc-display--md">Every order on time</h2>
+        <p class="oc-lead">From the first quote to the last invoice, in one place.</p>
+        <div class="oc-actions"> <a class="oc-btn" href="#video">Start a project</a> </div>
+      </div>
+    </section>
+    """
+}
 ```
 
 ### Sticky photo, text that scrolls over it

@@ -375,6 +375,138 @@ class ArticlesTable extends Component
 </x-oc::data-table>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:format-list-bulleted mdi:pencil-outline mdi:plus mdi:tune-variant mdi:view-grid-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-data-table oc-data-table--max-18" id="oc-articles" data-page-size="3" data-oc-live="true">
+      <div class="oc-data-table-toolbar">
+        <div class="oc-data-table-heading">
+          <span class="oc-data-table-title">Articles</span>
+          <button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" popovertarget="oc-articles-menu" aria-label="List actions" data-tooltip="List actions">${my_app.icons.webicon("mdi:tune-variant")}</button>
+          <div class="oc-dropdown-menu" id="oc-articles-menu" popover="">
+            <button class="oc-dropdown-item" type="button" data-oc-export="">Export CSV</button>
+            <div class="oc-dropdown-separator"></div>
+            <button class="oc-dropdown-item" type="button" data-oc-density="comfortable">Comfortable rows</button>
+            <button class="oc-dropdown-item" type="button" data-oc-density="compact">Compact rows</button>
+          </div>
+        </div>
+        <input class="oc-input oc-data-table-search" type="search" placeholder="Search articles..." aria-label="Search articles">
+        <div class="oc-filter-pills" role="group" aria-label="Trash filter">
+          <button class="oc-filter-pill" type="button" data-oc-filter="active" aria-current="true">Active only</button>
+          <button class="oc-filter-pill" type="button" data-oc-filter="all">Including trash</button>
+          <button class="oc-filter-pill" type="button" data-oc-filter="deleted">Trash only</button>
+          <button class="oc-filter-pill" type="button" data-oc-filter="archived">Archive only</button>
+        </div>
+        <div class="oc-data-table-view" role="group" aria-label="View">
+          <button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm" type="button" data-oc-view="table" aria-pressed="true" aria-label="Table">${my_app.icons.webicon("mdi:format-list-bulleted")}</button>
+          <button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm" type="button" data-oc-view="grid" aria-label="Cards">${my_app.icons.webicon("mdi:view-grid-outline")}</button>
+        </div>
+        <div class="oc-data-table-actions"><button class="oc-btn oc-btn--sm" type="button">${my_app.icons.webicon("mdi:plus")}New article</button></div>
+        <p class="oc-data-table-sort-summary" data-oc-sort-summary="" role="status"></p>
+      </div>
+      <div class="oc-data-table-bulk" hidden>
+        <span data-oc-selected-count="">0 selected</span>
+        <button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-bulk="export">Export selection</button>
+        <button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-bulk="duplicate">Duplicate</button>
+        <button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-bulk="archive">Move to trash</button>
+        <button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-bulk="restore">Restore</button>
+        <button class="oc-btn oc-btn--destructive oc-btn--sm" type="button" data-oc-bulk="delete">Delete permanently</button>
+        <button class="oc-btn oc-btn--ghost oc-btn--sm" type="button" data-oc-bulk="clear">Clear</button>
+      </div>
+      <div class="oc-data-table-frame">
+        <div class="oc-data-table-scroll">
+          <table class="oc-table oc-data-table-table">
+            <thead>
+              <tr>
+                <th data-oc-col="select" class="oc-data-table-select"><input class="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label="Select all"></th>
+                <th data-oc-col="sku" data-hide-below="sm" data-oc-sort="text" aria-sort="ascending"><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Article ID</button></span></th>
+                <th data-oc-col="name" data-oc-sort="text"><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Name</button></span></th>
+                <th data-oc-col="price" data-hide-below="md" data-oc-sort="numeric" data-numeric=""><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Price</button></span></th>
+                <th data-oc-col="supplier" data-hide-below="md" data-oc-sort="text"><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Supplier</button></span></th>
+                <th data-oc-col="status" data-hide-below="sm" data-oc-sort="text"><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Status</button></span></th>
+                <th data-oc-col="actions" class="w-7.5"><span class="oc-data-table-th">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-oc-row="" data-oc-key="hinge" data-oc-status="active">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Hinge"></td>
+                <td data-oc-col="sku" data-hide-below="sm">SET-HINGE-1105</td>
+                <td data-oc-col="name">Hinge 1105</td>
+                <td data-oc-col="price" data-hide-below="md" data-numeric="" data-oc-value="5.15">5,15</td>
+                <td data-oc-col="supplier" data-hide-below="md">Supplier 1</td>
+                <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--success">Active</span></td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit">${my_app.icons.webicon("mdi:pencil-outline")}</button></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="handle" data-oc-status="active">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Handle"></td>
+                <td data-oc-col="sku" data-hide-below="sm">SET-HANDLE-40</td>
+                <td data-oc-col="name">Handle 40</td>
+                <td data-oc-col="price" data-hide-below="md" data-numeric="" data-oc-value="12.4">12,40</td>
+                <td data-oc-col="supplier" data-hide-below="md">Supplier 1</td>
+                <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--success">Active</span></td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit">${my_app.icons.webicon("mdi:pencil-outline")}</button></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="panel" data-oc-status="active">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Panel"></td>
+                <td data-oc-col="sku" data-hide-below="sm">PANEL-18-WHITE</td>
+                <td data-oc-col="name">Panel 18 white</td>
+                <td data-oc-col="price" data-hide-below="md" data-numeric="" data-oc-value="28">28,00</td>
+                <td data-oc-col="supplier" data-hide-below="md">Supplier 2</td>
+                <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--success">Active</span></td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit">${my_app.icons.webicon("mdi:pencil-outline")}</button></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="led" data-oc-status="active">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select LED"></td>
+                <td data-oc-col="sku" data-hide-below="sm">LED-STRIP-2M</td>
+                <td data-oc-col="name">LED strip</td>
+                <td data-oc-col="price" data-hide-below="md" data-numeric="" data-oc-value="16.9">16,90</td>
+                <td data-oc-col="supplier" data-hide-below="md">Supplier 2</td>
+                <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--success">Active</span></td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit">${my_app.icons.webicon("mdi:pencil-outline")}</button></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="screw" data-oc-status="deleted">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Screw"></td>
+                <td data-oc-col="sku" data-hide-below="sm">SCREW-4X40</td>
+                <td data-oc-col="name">Screw 4x40</td>
+                <td data-oc-col="price" data-hide-below="md" data-numeric="" data-oc-value="0.08">0,08</td>
+                <td data-oc-col="supplier" data-hide-below="md">Supplier 1</td>
+                <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--secondary">Deleted</span></td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit">${my_app.icons.webicon("mdi:pencil-outline")}</button></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="cabinet" data-oc-status="archived">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Cabinet"></td>
+                <td data-oc-col="sku" data-hide-below="sm">ARCH-CABINET-60</td>
+                <td data-oc-col="name">Cabinet 60</td>
+                <td data-oc-col="price" data-hide-below="md" data-numeric="" data-oc-value="240">240,00</td>
+                <td data-oc-col="supplier" data-hide-below="md">Supplier 2</td>
+                <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--secondary">Archived</span></td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit">${my_app.icons.webicon("mdi:pencil-outline")}</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="oc-data-table-empty" hidden>No results</p>
+      </div>
+      <div class="oc-data-table-footer">
+        <p class="oc-data-table-summary" data-oc-summary="">Showing 1–3 of 4</p>
+        <label class="oc-data-table-per-page">Rows per page
+          <select class="oc-select" data-oc-page-size="" aria-label="Rows per page">
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="15">15</option>
+          </select>
+        </label>
+        <nav class="oc-data-table-pager" data-oc-pager="" aria-label="Pagination"></nav>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Version 2: bordered
 
 A tighter look with lines between the columns: add `.oc-data-table--bordered` for a tinted header row, a line between the columns and the sort chevrons always visible; the filter select gets its icon in a zone of its own. Rows are striped in both versions (`.oc-data-table--plain` turns that off). Same script, same markup otherwise: choose the version per list. On a phone the columns do not fit next to each other: drag or scroll the table sideways and the Actions column stays on the right, with a shadow while there is more to the side.
@@ -710,6 +842,133 @@ class ArticlesBordered extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:content-duplicate mdi:export mdi:filter-outline mdi:menu mdi:trash-can-outline mdi:tune-variant --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-data-table oc-data-table--bordered" id="oc-articles-v2" data-page-size="10" data-oc-live="true">
+      <div class="oc-data-table-toolbar">
+        <button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" popovertarget="oc-articles-v2-menu" aria-label="List actions" data-tooltip="List actions">${my_app.icons.webicon("mdi:tune-variant")}</button>
+        <div class="oc-dropdown-menu" id="oc-articles-v2-menu" popover="">
+          <button class="oc-dropdown-item" type="button" data-oc-export="">${my_app.icons.webicon("mdi:export")}Export CSV</button>
+          <button class="oc-dropdown-item" type="button" data-oc-bulk="duplicate">${my_app.icons.webicon("mdi:content-duplicate")}Duplicate selection</button>
+          <button class="oc-dropdown-item" type="button" data-oc-bulk="archive">${my_app.icons.webicon("mdi:trash-can-outline")}Move selection to trash</button>
+        </div>
+        <input class="oc-input oc-data-table-search" type="search" placeholder="Search name or ID…" aria-label="Search articles">
+        <div class="oc-filter-pills" role="group" aria-label="Trash filter">
+          <button class="oc-filter-pill" type="button" data-oc-filter="active" aria-current="true">Active only</button>
+          <button class="oc-filter-pill" type="button" data-oc-filter="all">Including trash</button>
+          <button class="oc-filter-pill" type="button" data-oc-filter="deleted">Trash only</button>
+        </div>
+      </div>
+      <div class="oc-data-table-filters">
+        <label class="oc-data-table-filter">${my_app.icons.webicon("mdi:filter-outline")}<select class="oc-select" data-oc-col-filter="category" aria-label="Category">
+          <option value="" selected>All categories</option>
+          <option value="Labour">Labour</option>
+          <option value="Materials">Materials</option>
+          <option value="Transport">Transport</option>
+        </select></label>
+      </div>
+      <div class="oc-data-table-bulk" hidden>
+        <span data-oc-selected-count="">0 selected</span>
+        <button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-bulk="archive">${my_app.icons.webicon("mdi:trash-can-outline")}Move to trash</button>
+        <button class="oc-btn oc-btn--ghost oc-btn--sm" type="button" data-oc-bulk="clear">Clear</button>
+      </div>
+      <div class="oc-data-table-frame">
+        <div class="oc-data-table-scroll">
+          <table class="oc-table oc-data-table-table">
+            <thead>
+              <tr>
+                <th data-oc-col="select" class="oc-data-table-select"><input class="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label="Select all"></th>
+                <th data-oc-col="sku" data-oc-sort="text" aria-sort="ascending"><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Article ID</button></span></th>
+                <th data-oc-col="name" data-oc-sort="text"><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Name</button></span></th>
+                <th data-oc-col="category" data-oc-sort="text"><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Category</button></span></th>
+                <th data-oc-col="sell" data-oc-sort="numeric" data-numeric=""><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Price</button></span></th>
+                <th data-oc-col="actions" class="w-5 oc-table-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-oc-row="" data-oc-key="art-0001" data-oc-status="active">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Article 1"></td>
+                <td data-oc-col="sku"><span class="oc-data-table-code">ART-0001</span></td>
+                <td data-oc-col="name">Article 1</td>
+                <td data-oc-col="category">Labour</td>
+                <td data-oc-col="sell" data-numeric="" data-oc-value="62.50">€ 62,50</td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Actions for Article 1" data-tooltip="Actions">${my_app.icons.webicon("mdi:menu")}</button></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="art-0002" data-oc-status="active">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Article 2"></td>
+                <td data-oc-col="sku"><span class="oc-data-table-code">ART-0002</span></td>
+                <td data-oc-col="name">Article 2</td>
+                <td data-oc-col="category">Labour</td>
+                <td data-oc-col="sell" data-numeric="" data-oc-value="300.00">€ 300,00</td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Actions for Article 2" data-tooltip="Actions">${my_app.icons.webicon("mdi:menu")}</button></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="art-0003" data-oc-status="active">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Article 3"></td>
+                <td data-oc-col="sku"><span class="oc-data-table-code">ART-0003</span></td>
+                <td data-oc-col="name">Article 3</td>
+                <td data-oc-col="category">Labour</td>
+                <td data-oc-col="sell" data-numeric="" data-oc-value="1.00">€ 1,00</td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Actions for Article 3" data-tooltip="Actions">${my_app.icons.webicon("mdi:menu")}</button></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="art-0004" data-oc-status="active">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Article 4"></td>
+                <td data-oc-col="sku"><span class="oc-data-table-code">ART-0004</span></td>
+                <td data-oc-col="name">Article 4</td>
+                <td data-oc-col="category">Materials</td>
+                <td data-oc-col="sell" data-numeric="" data-oc-value="26.95">€ 26,95</td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Actions for Article 4" data-tooltip="Actions">${my_app.icons.webicon("mdi:menu")}</button></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="art-0005" data-oc-status="active">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Article 5"></td>
+                <td data-oc-col="sku"><span class="oc-data-table-code">ART-0005</span></td>
+                <td data-oc-col="name">Article 5</td>
+                <td data-oc-col="category">Materials</td>
+                <td data-oc-col="sell" data-numeric="" data-oc-value="93.75">€ 93,75</td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Actions for Article 5" data-tooltip="Actions">${my_app.icons.webicon("mdi:menu")}</button></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="art-0006" data-oc-status="active">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Article 6"></td>
+                <td data-oc-col="sku"><span class="oc-data-table-code">ART-0006</span></td>
+                <td data-oc-col="name">Article 6</td>
+                <td data-oc-col="category">Transport</td>
+                <td data-oc-col="sell" data-numeric="" data-oc-value="75.00">€ 75,00</td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Actions for Article 6" data-tooltip="Actions">${my_app.icons.webicon("mdi:menu")}</button></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="art-0007" data-oc-status="active">
+                <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Article 7"></td>
+                <td data-oc-col="sku"><span class="oc-data-table-code">ART-0007</span></td>
+                <td data-oc-col="name">Article 7</td>
+                <td data-oc-col="category">Labour</td>
+                <td data-oc-col="sell" data-numeric="" data-oc-value="93.75">€ 93,75</td>
+                <td data-oc-col="actions"><button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Actions for Article 7" data-tooltip="Actions">${my_app.icons.webicon("mdi:menu")}</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="oc-data-table-empty" hidden>No articles match these filters.</p>
+        </div>
+      </div>
+      <div class="oc-data-table-footer">
+        <p class="oc-data-table-summary" data-oc-summary="Showing {from}–{to} of {total} articles">Showing 1–7 of 7 articles</p>
+        <label class="oc-data-table-per-page">Rows per page
+          <select class="oc-select" data-oc-page-size="" aria-label="Rows per page">
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+        </label>
+        <nav class="oc-data-table-pager" data-oc-pager="" aria-label="Pagination"></nav>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Pro: column widths and row drag
 
 With [OmniaUI Pro](https://omniaui.eu/ui/pro) (`data-table-pro.js` next to the free script): drag the edge of a column header to set its width, remembered per table id, and **Reset column widths** clears it; drag a row by its grip to change the order (the table fires `oc-datatable-reorder` with the new order of the keys). The column chooser in the actions header is the Pro [Column menu](./column-menu.md).
@@ -886,6 +1145,16 @@ class InvoiceList extends Component
             ['key' => 'restore', 'hidden' => true],
         ]" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-data-table" id="oc-dt-bulk" data-page-size="0" data-oc-live="true" data-oc-no-grid=""><div class="oc-data-table-toolbar"><div class="oc-data-table-heading"><span class="oc-data-table-title">Invoices</span><button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" popovertarget="oc-dt-bulk-menu" aria-label="List actions" data-tooltip="List actions"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 13c-1.86 0-3.41 1.28-3.86 3H2v2h2.14c.45 1.72 2 3 3.86 3s3.41-1.28 3.86-3H22v-2H11.86c-.45-1.72-2-3-3.86-3m0 6c-1.1 0-2-.9-2-2s.9-2 2-2s2 .9 2 2s-.9 2-2 2M19.86 6c-.45-1.72-2-3-3.86-3s-3.41 1.28-3.86 3H2v2h10.14c.45 1.72 2 3 3.86 3s3.41-1.28 3.86-3H22V6zM16 9c-1.1 0-2-.9-2-2s.9-2 2-2s2 .9 2 2s-.9 2-2 2" /></svg></button><div class="oc-dropdown-menu" id="oc-dt-bulk-menu" popover="auto"><button class="oc-dropdown-item" type="button" data-oc-export="">Export CSV</button><button class="oc-dropdown-item" type="button" data-oc-bulk="duplicate">Duplicate selection</button><button class="oc-dropdown-item" type="button" data-oc-bulk="archive">Move selection to trash</button><div class="oc-dropdown-separator"></div><button class="oc-dropdown-item" type="button" data-oc-density="comfortable">Comfortable rows</button><button class="oc-dropdown-item" type="button" data-oc-density="compact">Compact rows</button></div></div><input class="oc-input oc-data-table-search" type="search" placeholder="Search..." aria-label="Search Invoices"><p class="oc-data-table-sort-summary" data-oc-sort-summary="" role="status"></p></div><div class="oc-data-table-bulk" hidden><span data-oc-selected-count="">0 selected</span><button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-bulk="export">Export selection</button><button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-bulk="archive">Move to trash</button><button class="oc-btn oc-btn--destructive oc-btn--sm" type="button" data-oc-bulk="delete">Delete permanently</button><button class="oc-btn oc-btn--sm" type="button" data-oc-bulk="remind"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zm-2 0l-8 5l-8-5zm0 12H4V8l8 5l8-5z" /></svg>Send reminder</button><button class="oc-btn oc-btn--ghost oc-btn--sm" type="button" data-oc-bulk="clear">Clear</button></div><div class="oc-data-table-frame"><div class="oc-data-table-scroll"><table class="oc-table oc-data-table-table"><thead><tr><th data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label="Select all"></th><th data-oc-col="number" data-oc-sort="text" class="w-8"><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Number</button></span></th><th data-oc-col="name" data-oc-sort="text" class="min-w-12"><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Customer</button></span></th><th data-oc-col="amount" data-oc-sort="numeric" data-numeric="" class="w-7"><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Amount</button></span></th><th data-oc-col="actions"><span class="oc-data-table-th">Actions</span></th></tr></thead><tbody><tr data-oc-row="" data-oc-key="1" data-oc-status="active"><td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Company 1 with a long trading name"></td><td data-oc-col="number">INV-1001</td><td data-oc-col="name"><span class="oc-data-table-truncate oc-tooltip oc-data-table-truncate--16" data-tooltip="Company 1 with a long trading name">Company 1 with a long trading name</span></td><td data-oc-col="amount" data-numeric="">1 250,00</td><td data-oc-col="actions"><div class="gap-0.3 flex justify-flex-end"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit 1" data-tooltip="Edit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></button></div></td></tr><tr data-oc-row="" data-oc-key="2" data-oc-status="active"><td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Company 2"></td><td data-oc-col="number">INV-1002</td><td data-oc-col="name"><span class="oc-data-table-truncate oc-tooltip oc-data-table-truncate--16" data-tooltip="Company 2">Company 2</span></td><td data-oc-col="amount" data-numeric="">830,50</td><td data-oc-col="actions"><div class="gap-0.3 flex justify-flex-end"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit 2" data-tooltip="Edit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></button></div></td></tr><tr data-oc-row="" data-oc-key="3" data-oc-status="active"><td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Customer 1"></td><td data-oc-col="number">INV-1003</td><td data-oc-col="name"><span class="oc-data-table-truncate oc-tooltip oc-data-table-truncate--16" data-tooltip="Customer 1">Customer 1</span></td><td data-oc-col="amount" data-numeric="">99,00</td><td data-oc-col="actions"><div class="gap-0.3 flex justify-flex-end"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Edit 3" data-tooltip="Edit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></button></div></td></tr></tbody></table></div><p class="oc-data-table-empty" hidden>No results</p></div><div class="oc-data-table-footer"><p class="oc-data-table-summary" data-oc-summary=""></p></div></div>
+    """
+}
 ```
 
 ### Your language, and only what a list needs
@@ -1153,6 +1422,70 @@ class GamesList extends Component
             ]" />
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:pencil-outline mdi:tune-variant --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-data-table" id="oc-games-nl" data-page-size="0" data-oc-no-grid data-oc-labels='{"summary":"{total} spellen","sortedBy":"Gesorteerd op {label}, {dir}","ascending":"oplopend","descending":"aflopend"}'>
+      <div class="oc-data-table-toolbar">
+        <div class="oc-data-table-heading">
+          <span class="oc-data-table-title">Spellen</span>
+          <button class="oc-btn oc-btn--outline oc-btn--icon oc-btn--sm oc-tooltip" type="button" popovertarget="oc-games-nl-menu" aria-label="Lijstacties" data-tooltip="Lijstacties">${my_app.icons.webicon("mdi:tune-variant")}</button>
+          <div class="oc-dropdown-menu" id="oc-games-nl-menu" popover="">
+            <button class="oc-dropdown-item" type="button" data-oc-export="">CSV exporteren</button>
+            <div class="oc-dropdown-separator"></div>
+            <button class="oc-dropdown-item" type="button" data-oc-density="comfortable">Ruime rijen</button>
+            <button class="oc-dropdown-item" type="button" data-oc-density="compact">Compacte rijen</button>
+          </div>
+        </div>
+        <input class="oc-input oc-data-table-search" type="search" placeholder="Zoeken..." aria-label="Spellen zoeken">
+        <p class="oc-data-table-sort-summary" data-oc-sort-summary="" role="status"></p>
+      </div>
+      <div class="oc-data-table-frame">
+        <div class="oc-data-table-scroll">
+          <table class="oc-table oc-data-table-table">
+            <thead>
+              <tr>
+                <th data-oc-col="name" data-oc-sort="text" aria-sort="ascending"><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Naam</button></span></th>
+                <th data-oc-col="date" data-oc-sort="text"><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Datum</button></span></th>
+                <th data-oc-col="players" data-hide-below="sm" data-oc-sort="numeric" data-numeric=""><span class="oc-data-table-th"><button class="oc-table-sort" type="button">Spelers</button></span></th>
+                <th data-oc-col="actions"><span class="oc-data-table-th">Acties</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-oc-row="" data-oc-key="g1" data-oc-status="active">
+                <td data-oc-col="name">Route 1</td>
+                <td data-oc-col="date" data-oc-value="2026-11-08">08/11/2026</td>
+                <td data-oc-col="players" data-hide-below="sm" data-numeric="">42</td>
+                <td data-oc-col="actions"><div class="gap-0.3 flex justify-flex-end"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Route 1 bewerken" data-tooltip="Bewerken">${my_app.icons.webicon("mdi:pencil-outline")}</button></div></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="g2" data-oc-status="active">
+                <td data-oc-col="name">Route 2</td>
+                <td data-oc-col="date" data-oc-value="2026-11-15">15/11/2026</td>
+                <td data-oc-col="players" data-hide-below="sm" data-numeric="">18</td>
+                <td data-oc-col="actions"><div class="gap-0.3 flex justify-flex-end"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Route 2 bewerken" data-tooltip="Bewerken">${my_app.icons.webicon("mdi:pencil-outline")}</button></div></td>
+              </tr>
+              <tr data-oc-row="" data-oc-key="g3" data-oc-status="active">
+                <td data-oc-col="name">Route 3</td>
+                <td data-oc-col="date" data-oc-value="2026-11-22">22/11/2026</td>
+                <td data-oc-col="players" data-hide-below="sm" data-numeric="">27</td>
+                <td data-oc-col="actions"><div class="gap-0.3 flex justify-flex-end"><button class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" type="button" aria-label="Route 3 bewerken" data-tooltip="Bewerken">${my_app.icons.webicon("mdi:pencil-outline")}</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="oc-data-table-empty" hidden>Geen resultaten</p>
+      </div>
+      <div class="oc-data-table-footer">
+        <p class="oc-data-table-summary" data-oc-summary="{total} spellen"></p>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Server-driven
@@ -1571,6 +1904,96 @@ class ArticlesServerTable extends DataTable
         <nav class="oc-data-table-pager" data-oc-pager="" aria-label="Pagination"></nav>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-data-table" id="oc-articles-server" data-page-size="5" data-oc-server="true" data-oc-total="0" data-oc-current-page="1" data-oc-no-grid="" aria-busy="true">
+      <div class="oc-data-table-toolbar">
+        <div class="oc-data-table-heading"> <span class="oc-data-table-title">Articles</span> </div>
+        <input class="oc-input oc-data-table-search" type="search" placeholder="Search name, article ID or supplier..." aria-label="Search Articles">
+        <div class="oc-filter-pills" role="group" aria-label="Trash filter">
+          <button class="oc-filter-pill" type="button" data-oc-filter="active" aria-current="true">Active only</button>
+          <button class="oc-filter-pill" type="button" data-oc-filter="all">Including trash</button>
+          <button class="oc-filter-pill" type="button" data-oc-filter="deleted">Trash only</button>
+          <button class="oc-filter-pill" type="button" data-oc-filter="archived">Archive only</button>
+        </div>
+        <p class="oc-data-table-sort-summary" data-oc-sort-summary="" role="status"></p>
+      </div>
+      <div class="oc-dropdown-menu oc-data-table-colpick" id="oc-articles-server-colpick" popover="auto">
+        <p class="oc-data-table-colpick-title">Columns</p>
+        <label class="oc-dropdown-item">
+          <input type="checkbox" data-oc-visible-col="name" checked disabled>
+          Name
+        </label>
+        <label class="oc-dropdown-item">
+          <input type="checkbox" data-oc-visible-col="sku" checked>
+          Article ID
+        </label>
+        <label class="oc-dropdown-item"><input type="checkbox" data-oc-visible-col="price" checked=""> Price</label>
+        <label class="oc-dropdown-item">
+          <input type="checkbox" data-oc-visible-col="supplier" checked>
+          Supplier
+        </label>
+      </div>
+      <div class="oc-data-table-bulk" hidden>
+        <span data-oc-selected-count="">0 selected</span>
+        <button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-bulk="archive">Move to trash</button>
+        <button class="oc-btn oc-btn--ghost oc-btn--sm" type="button" data-oc-bulk="clear">Clear</button>
+      </div>
+      <div class="oc-data-table-frame">
+        <div class="oc-data-table-scroll">
+          <table class="oc-table oc-data-table-table">
+            <thead>
+              <tr>
+                <th data-oc-col="select">
+                  <input class="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label="Select all">
+                </th>
+                <th data-oc-col="name" data-oc-sort="text">
+                  <span class="oc-data-table-th"><button class="oc-table-sort" type="button">Name</button></span>
+                </th>
+                <th data-oc-col="sku" data-oc-sort="text" data-hide-below="sm">
+                  <span class="oc-data-table-th"><button class="oc-table-sort" type="button">Article ID</button></span>
+                </th>
+                <th data-oc-col="price" data-oc-sort="numeric" data-numeric="" data-hide-below="md">
+                  <span class="oc-data-table-th"><button class="oc-table-sort" type="button">Price</button></span>
+                </th>
+                <th data-oc-col="supplier" data-oc-sort="text" data-hide-below="sm">
+                  <span class="oc-data-table-th"><button class="oc-table-sort" type="button">Supplier</button></span>
+                </th>
+                <th data-oc-col="actions">
+                  <span class="oc-data-table-th">
+                    Actions
+                    <button class="oc-btn oc-btn--plain oc-data-table-columns-btn oc-tooltip" type="button" popovertarget="oc-articles-server-colpick" aria-label="Columns" data-tooltip="Columns">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5v13h17V5zm10 2v9h-3V7zM6 7h3v9H6zm13 9h-3V7h3z"></path></svg>
+                    </button>
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="oc-data-table-empty" hidden="">No articles match.</p>
+      </div>
+      <div class="oc-data-table-footer">
+        <p class="oc-data-table-summary" data-oc-summary=""></p>
+        <label class="oc-data-table-per-page">
+          Rows per page
+          <select class="oc-select" data-oc-page-size="" aria-label="Rows per page">
+            <option value="5" selected="">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+          </select>
+        </label>
+        <nav class="oc-data-table-pager" data-oc-pager="" aria-label="Pagination"></nav>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

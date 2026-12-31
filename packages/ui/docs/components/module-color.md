@@ -176,6 +176,38 @@ class SalesToolbar extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div data-module="green" class="gap-1 grid inline-size-full">
+      <div class="gap-0.5 flex flex-wrap align-items-center">
+        <button class="oc-btn" type="button">New invoice</button>
+        <button class="oc-btn oc-btn--outline" type="button">Export</button>
+        <button class="oc-btn oc-btn--link" type="button">Settings</button>
+        <span class="oc-badge oc-badge--module">Sales</span>
+        <span class="oc-badge" data-module="green">12 open</span>
+      </div>
+      <div class="oc-tabset">
+        <div class="oc-tab-list" role="tablist">
+          <label class="oc-tab-trigger"><input type="radio" name="oc-module-tabs" checked=""> Invoices</label>
+          <label class="oc-tab-trigger"><input type="radio" name="oc-module-tabs"> Quotes</label>
+          <label class="oc-tab-trigger"><input type="radio" name="oc-module-tabs"> Payments</label>
+        </div>
+        <div class="oc-tab-panel">Invoices of Company 1.</div>
+        <div class="oc-tab-panel">Quotes waiting for an answer.</div>
+        <div class="oc-tab-panel">Payments received this month.</div>
+      </div>
+      <div class="oc-field max-inline-size-xs">
+        <label class="oc-field-label" for="oc-module-customer">Customer</label>
+        <input class="oc-input" id="oc-module-customer" value="Customer 1">
+      </div>
+    </div>
+    """
+}
+```
+
 ### The ten colours
 
 Generic colour names, each a `light-dark()` pair from the OmniaCSS palette: a dark tone with white text in light mode, a light tone with dark text in dark mode. Every pair reaches 4.5:1 for the text on the button and for module text on the page, so a badge or a link in the module colour stays readable. Switch the theme to compare.
@@ -335,6 +367,68 @@ class ModuleSwatches extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- blue, green, purple, gold, cyan, pink, red, orange, teal, slate -->
+    <div class="gap-0.7 grid inline-size-full align-items-stretch grid-cols-fill-30">
+      <div data-module="blue" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
+        <code>blue</code>
+        <button class="oc-btn oc-btn--sm" type="button">Save</button>
+        <span class="oc-badge oc-badge--module justify-self-start">Module</span>
+      </div>
+      <div data-module="green" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
+        <code>green</code>
+        <button class="oc-btn oc-btn--sm" type="button">Save</button>
+        <span class="oc-badge oc-badge--module justify-self-start">Module</span>
+      </div>
+      <div data-module="purple" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
+        <code>purple</code>
+        <button class="oc-btn oc-btn--sm" type="button">Save</button>
+        <span class="oc-badge oc-badge--module justify-self-start">Module</span>
+      </div>
+      <div data-module="gold" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
+        <code>gold</code>
+        <button class="oc-btn oc-btn--sm" type="button">Save</button>
+        <span class="oc-badge oc-badge--module justify-self-start">Module</span>
+      </div>
+      <div data-module="cyan" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
+        <code>cyan</code>
+        <button class="oc-btn oc-btn--sm" type="button">Save</button>
+        <span class="oc-badge oc-badge--module justify-self-start">Module</span>
+      </div>
+      <div data-module="pink" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
+        <code>pink</code>
+        <button class="oc-btn oc-btn--sm" type="button">Save</button>
+        <span class="oc-badge oc-badge--module justify-self-start">Module</span>
+      </div>
+      <div data-module="red" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
+        <code>red</code>
+        <button class="oc-btn oc-btn--sm" type="button">Save</button>
+        <span class="oc-badge oc-badge--module justify-self-start">Module</span>
+      </div>
+      <div data-module="orange" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
+        <code>orange</code>
+        <button class="oc-btn oc-btn--sm" type="button">Save</button>
+        <span class="oc-badge oc-badge--module justify-self-start">Module</span>
+      </div>
+      <div data-module="teal" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
+        <code>teal</code>
+        <button class="oc-btn oc-btn--sm" type="button">Save</button>
+        <span class="oc-badge oc-badge--module justify-self-start">Module</span>
+      </div>
+      <div data-module="slate" class="p-0.7 round-theme border border-solid border-border gap-0.5 grid align-start bg-card">
+        <code>slate</code>
+        <button class="oc-btn oc-btn--sm" type="button">Save</button>
+        <span class="oc-badge oc-badge--module justify-self-start">Module</span>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Your own colour
 
 A name that is not in the list sets no colour, so you choose it: set `--oc-module` on the same element (a `light-dark()` pair: dark in light mode, light in dark mode). `--oc-module-soft` is mixed from it; set `--oc-module-fg` too when white (light mode) and near-black (dark mode) do not fit your colour.
@@ -468,6 +562,34 @@ class ProjectsToolbar extends Component
         </x-oc::launcher-card>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div data-module="brand" class="gap-1 grid inline-size-full align-items-stretch grid-cols-fit-60" style="--oc-module: light-dark(var(--color-violet-95), var(--color-violet-50))">
+      <div class="gap-0.7 grid align-start">
+        <div class="gap-0.5 flex flex-wrap align-items-center">
+          <button class="oc-btn" type="button">New project</button>
+          <span class="oc-badge oc-badge--module">Projects</span>
+        </div>
+        <div class="oc-field">
+          <label class="oc-field-label" for="oc-module-project">Project</label>
+          <input class="oc-input" id="oc-module-project" value="Project 1">
+        </div>
+      </div>
+      <a class="oc-launcher" href="#own" aria-current="true">
+        <span class="oc-launcher-icon" aria-hidden="true">
+          <svg data-icon="mdi:account-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1"></path></svg>
+        </span>
+        <h3 class="oc-launcher-title">Projects</h3>
+        <p class="oc-launcher-description">Plans, hours and files per customer.</p>
+      </a>
+    </div>
+    """
+}
 ```
 
 ## Reference

@@ -75,6 +75,24 @@ class ModeBadgeTestLiveBoth extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-mode-badge oc-mode-badge--sm" data-mode="test">Test</span>
+    <span class="oc-mode-badge" data-mode="test">Test</span>
+    <span class="oc-mode-badge oc-mode-badge--lg" data-mode="test">Test</span>
+    <span class="oc-mode-badge oc-mode-badge--sm" data-mode="live">Live</span>
+    <span class="oc-mode-badge" data-mode="live">Live</span>
+    <span class="oc-mode-badge oc-mode-badge--lg" data-mode="live">Live</span>
+    <span class="oc-mode-badge oc-mode-badge--sm" data-mode="both"><span>Test</span><span>Live</span></span>
+    <span class="oc-mode-badge" data-mode="both"><span>Test</span><span>Live</span></span>
+    <span class="oc-mode-badge oc-mode-badge--lg" data-mode="both"><span>Test</span><span>Live</span></span>
+    """
+}
+```
+
 ### In a line of text
 
 The badge sits on the text line, so it can stand next to a status, a code or a link. Its text is a real word (translate it with `labels`), never only a color.
@@ -137,6 +155,22 @@ class ModeBadgeInALineOfText extends Component
     <p>Now running: <x-oc::mode-badge mode="test" /></p>
     <p>Join link works in: <x-oc::mode-badge mode="both" size="sm" /></p>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card w-full max-inline-size-xl">
+      <div class="oc-card-content grid gap-1">
+        <div class="flex flex-wrap gap-1 align-items-center">Now running: <span class="oc-mode-badge" data-mode="test">Test</span> <span class="oc-text-muted">Round 2, started at 10:00</span></div>
+        <div class="flex flex-wrap gap-1 align-items-center">Team code T-4821 works in: <span class="oc-mode-badge oc-mode-badge--sm" data-mode="test">Test</span></div>
+        <div class="flex flex-wrap gap-1 align-items-center">Join link works in: <span class="oc-mode-badge oc-mode-badge--sm" data-mode="both"><span>Test</span><span>Live</span></span></div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Your own mode colors
@@ -226,6 +260,30 @@ class ModeBadgeYourOwnModeColors extends Component
         Team codes start with L. Hand them out on the day.
     </x-oc::card>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-2 w-full max-w-xl" style="--oc-mode-test: var(--color-pink-20); --oc-mode-live: var(--color-skycyan-20); --oc-mode-ink: var(--color-duskblue-90)">
+      <div class="flex flex-wrap gap-1 align-items-center"><span class="oc-mode-badge" data-mode="test">Test</span> <span class="oc-mode-badge" data-mode="live">Live</span> <span class="oc-mode-badge" data-mode="both"><span>Test</span><span>Live</span></span></div>
+      <article class="oc-card oc-card--accent" data-tone="live">
+        <div class="oc-card-band">
+          <span class="oc-mode-badge oc-mode-badge--lg" data-mode="live">Live</span>
+          <p class="oc-card-band__title">Codes for the live round<small>For the players on the day itself.</small></p>
+        </div>
+        <div class="oc-card-content">Team codes start with L. Hand them out on the day.</div>
+      </article>
+    </div>
+
+    <!-- or for the whole app, in your CSS -->
+    <style>
+      :root { --oc-mode-test: var(--color-pink-20); --oc-mode-live: var(--color-skycyan-20); }
+    </style>
+    """
+}
 ```
 
 ### Staging, offline and a frame around the app
@@ -328,6 +386,35 @@ class GameMode extends Component
     <x-oc::mode-badge :mode="$mode" />
     <button type="button" class="oc-btn oc-btn--outline" wire:click="goLive">Go live</button>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full grid-rows-1fr grid-cols-fit-48 align-items-stretch">
+      <div class="oc-card oc-card--p-1.5 gap-0.5 grid grid-rows-auto-1fr justify-items-center align-items-start text-center relative block-size-full">
+        <div class="oc-env-frame oc-env-frame--contained" data-mode="live" aria-hidden="true"></div>
+        <span class="oc-mode-badge" data-mode="live">Live</span>
+        <small>Frame around the app in live mode</small>
+      </div>
+      <div class="oc-card oc-card--p-1.5 gap-0.5 grid grid-rows-auto-1fr justify-items-center align-items-start text-center relative block-size-full">
+        <div class="oc-env-frame oc-env-frame--contained" data-mode="staging" aria-hidden="true"></div>
+        <span class="oc-mode-badge" data-mode="staging">Staging</span>
+        <small>Acceptance environment</small>
+      </div>
+      <div class="oc-card oc-card--p-1.5 gap-0.5 grid grid-rows-auto-1fr justify-items-center align-items-start text-center relative block-size-full">
+        <div class="oc-env-frame oc-env-frame--contained" data-mode="offline" aria-hidden="true"></div>
+        <span class="oc-mode-badge" data-mode="offline">Offline</span>
+        <small>The app works without a network</small>
+      </div>
+    </div>
+
+    <!-- around the whole app (in the layout, once) -->
+    <div class="oc-env-frame" data-mode="live" aria-hidden="true"></div>
+    """
+}
 ```
 
 ## Reference

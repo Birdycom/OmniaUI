@@ -67,6 +67,21 @@ class TechStrip extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-marquee" aria-label="Technologies">
+      <div class="oc-marquee__track">
+        <span class="oc-marquee__item">HTML</span><span class="oc-marquee__item">CSS</span><span class="oc-marquee__item">PHP</span><span class="oc-marquee__item">MySQL</span><span class="oc-marquee__item">TypeScript</span><span class="oc-marquee__item">Node.js</span>
+        <span class="oc-marquee__item" aria-hidden="true">HTML</span><span class="oc-marquee__item" aria-hidden="true">CSS</span><span class="oc-marquee__item" aria-hidden="true">PHP</span><span class="oc-marquee__item" aria-hidden="true">MySQL</span><span class="oc-marquee__item" aria-hidden="true">TypeScript</span><span class="oc-marquee__item" aria-hidden="true">Node.js</span>
+      </div>
+    </div>
+    """
+}
+```
+
 Two strips at different speeds and in opposite directions, for a row of customer names above a row of topics.
 
 #### Two rows: plain names (slow) and reverse (fast)
@@ -137,6 +152,27 @@ class ClientStrips extends Component
     <x-oc::marquee label="Clients" plain speed="slow" :items="$clients" />
     <x-oc::marquee label="Features" reverse speed="fast" class="mt-1" :items="$features" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-marquee oc-marquee--plain oc-marquee--slow" aria-label="Clients">
+      <div class="oc-marquee__track">
+        <span class="oc-marquee__item">Customer 6</span><span class="oc-marquee__item">Customer 1</span><span class="oc-marquee__item">Customer 2</span><span class="oc-marquee__item">Customer 3</span><span class="oc-marquee__item">Customer 4</span><span class="oc-marquee__item">Customer 5</span>
+        <span class="oc-marquee__item" aria-hidden="true">Customer 6</span><span class="oc-marquee__item" aria-hidden="true">Customer 1</span><span class="oc-marquee__item" aria-hidden="true">Customer 2</span><span class="oc-marquee__item" aria-hidden="true">Customer 3</span><span class="oc-marquee__item" aria-hidden="true">Customer 4</span><span class="oc-marquee__item" aria-hidden="true">Customer 5</span>
+      </div>
+    </div>
+    <div class="oc-marquee oc-marquee--reverse oc-marquee--fast mt-1" aria-label="Features">
+      <div class="oc-marquee__track">
+        <span class="oc-marquee__item">light-dark()</span><span class="oc-marquee__item">popover</span><span class="oc-marquee__item">:has()</span><span class="oc-marquee__item">details name</span><span class="oc-marquee__item">container queries</span>
+        <span class="oc-marquee__item" aria-hidden="true">light-dark()</span><span class="oc-marquee__item" aria-hidden="true">popover</span><span class="oc-marquee__item" aria-hidden="true">:has()</span><span class="oc-marquee__item" aria-hidden="true">details name</span><span class="oc-marquee__item" aria-hidden="true">container queries</span>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

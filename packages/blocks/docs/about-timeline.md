@@ -137,6 +137,34 @@ class AboutTimelineAboutWithTimeline extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-about oc-accent--blue" aria-labelledby="oc-about-title">
+      <div class="oc-block-about-inner">
+        <figure class="oc-block-about-media">
+          <img src="/img/blocks/charts.jpg" alt="Charts in an app built by Company 1" loading="lazy">
+          <span class="oc-block-about-badge"><strong>12+</strong>years of building software</span>
+        </figure>
+        <div class="oc-block-about-copy">
+          <p class="oc-eyebrow">About us</p>
+          <h2 class="oc-block-about-title" id="oc-about-title">Software for everyone. Since 2012.</h2>
+          <p>Company 1 started as an IT partner for local businesses. That practical experience is in every line of code we write today.</p>
+          <p>You talk directly to the people who build your software. No layers in between.</p>
+          <ol class="oc-timeline">
+            <li class="oc-timeline__item"><span class="oc-timeline__date">2012</span><p class="oc-timeline__text">Company 1 is founded by two developers.</p></li>
+            <li class="oc-timeline__item"><span class="oc-timeline__date">2019</span><p class="oc-timeline__text">New office and a first own product.</p></li>
+            <li class="oc-timeline__item oc-timeline__item--current"><span class="oc-timeline__date">Today</span><p class="oc-timeline__text">Own products and custom work, from web apps to desktop tools.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    """
+}
+```
+
 `--reverse` puts the picture on the right. Without an `img` the picture is an accent gradient: `oc-accent--green` colors it and the timeline.
 
 #### Reverse (picture right), green accent
@@ -249,6 +277,31 @@ class AboutTimelineReversePictureRightGreenAccent extends Component
         <x-slot:text><p>Most of our clients have been with us for more than five years.</p></x-slot:text>
     </x-oc::block.about-timeline>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-about oc-block-about--reverse oc-accent--green" aria-labelledby="oc-about-rev-title">
+      <div class="oc-block-about-inner">
+        <figure class="oc-block-about-media" aria-hidden="true">
+          <span class="oc-block-about-badge"><strong>40</strong>projects delivered</span>
+        </figure>
+        <div class="oc-block-about-copy">
+          <p class="oc-eyebrow">Our story</p>
+          <h2 class="oc-block-about-title" id="oc-about-rev-title">Small team, long relations.</h2>
+          <p>Most of our clients have been with us for more than five years.</p>
+          <ol class="oc-timeline oc-timeline--accent oc-accent--green">
+            <li class="oc-timeline__item"><span class="oc-timeline__date">2016</span><h3 class="oc-timeline__title">First client</h3><p class="oc-timeline__text">A web shop for a local bakery.</p></li>
+            <li class="oc-timeline__item oc-timeline__item--current"><span class="oc-timeline__date">2026</span><h3 class="oc-timeline__title">Team of eight</h3><p class="oc-timeline__text">Design, development and support under one roof.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    """
+}
 ```
 
 ## Installation

@@ -95,6 +95,28 @@ class PricePrices extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-price oc-price--lg">
+      <div class="oc-price__main"><span class="oc-price__amount">€ 149,00</span></div>
+      <span class="oc-price__note">excl. VAT</span>
+      <span class="oc-price__alt">€ 180,29 incl. VAT</span>
+    </div>
+    <div class="oc-price oc-price--lg oc-price--sale">
+      <div class="oc-price__main"><span class="oc-price__amount">€ 119,00</span><s class="oc-price__old">€ 149,00</s><span class="oc-badge oc-badge--destructive">-20%</span></div>
+      <span class="oc-price__note">incl. VAT · free delivery</span>
+    </div>
+    <div class="oc-price oc-price--sm">
+      <div class="oc-price__main"><span class="oc-price__amount">€ 6,40</span></div>
+      <span class="oc-price__note">per piece · from 10 pieces € 5,90</span>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/`. Colors are theme tokens, so light and dark mode work without extra classes.

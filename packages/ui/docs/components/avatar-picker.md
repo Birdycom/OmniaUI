@@ -178,6 +178,46 @@ class AvatarPicker extends Component
 </form>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:close mdi:upload --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1.5 grid">
+    <div class="oc-avatar-picker" data-oc-max-kb="2048">
+      <label class="oc-avatar-picker__preview oc-tooltip" for="oc-avatar-me" data-tooltip="Choose an image">
+        <span data-oc-initials="">C1</span>
+        <input class="oc-avatar-picker__file" id="oc-avatar-me" type="file" accept="image/png,image/jpeg,image/webp">
+      </label>
+      <div class="oc-avatar-picker__text">
+        <span class="oc-avatar-picker__label">Profile picture</span>
+        <span class="oc-avatar-picker__hint">PNG, JPG or WebP up to 2 MB, at least 256 × 256 px. Drop an image on the circle.</span>
+        <div class="oc-avatar-picker__actions">
+          <button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-avatar-upload="">${my_app.icons.webicon("mdi:upload")}Upload</button>
+          <button type="button" class="oc-btn oc-btn--ghost oc-btn--sm" data-oc-avatar-remove="">${my_app.icons.webicon("mdi:close")}Remove</button>
+        </div>
+      </div>
+    </div>
+    <div class="oc-avatar-picker oc-avatar-picker--square oc-avatar-picker--logo">
+      <label class="oc-avatar-picker__preview oc-tooltip" for="oc-logo-company" data-tooltip="Choose an image">
+        <span data-oc-initials="">CO</span>
+        <input class="oc-avatar-picker__file" id="oc-logo-company" type="file" accept="image/svg+xml,image/png">
+      </label>
+      <div class="oc-avatar-picker__text">
+        <span class="oc-avatar-picker__label">Company logo</span>
+        <span class="oc-avatar-picker__hint">SVG or PNG on a transparent background.</span>
+        <div class="oc-avatar-picker__actions">
+          <button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-avatar-upload="">${my_app.icons.webicon("mdi:upload")}Upload</button>
+          <button type="button" class="oc-btn oc-btn--ghost oc-btn--sm" data-oc-avatar-remove="">${my_app.icons.webicon("mdi:close")}Remove</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/`. Colors are theme tokens, so light and dark mode work without extra classes.

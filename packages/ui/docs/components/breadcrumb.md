@@ -81,6 +81,20 @@ class DocsTrail extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a class="oc-breadcrumb-item" href="/">Home</a>
+      <a class="oc-breadcrumb-item" href="/docs">Docs</a>
+      <span class="oc-breadcrumb-item" aria-current="page">Components</span>
+    </nav>
+    """
+}
+```
+
 ### With icons and chevrons
 
 A webicon (or SVG) before the label of each level, and `.oc-breadcrumb--chevron` for a › between the items: the trail of an app, where every module has its own icon.
@@ -154,6 +168,21 @@ class CustomersTrail extends Component
 <div>
     <x-oc::breadcrumb separator="chevron" :items="$trail" />
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:account-multiple-outline mdi:card-account-details-outline mdi:home-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <nav class="oc-breadcrumb oc-breadcrumb--chevron" aria-label="Breadcrumb">
+      <a class="oc-breadcrumb-item" href="/">${my_app.icons.webicon("mdi:home-outline")}Dashboard</a>
+      <a class="oc-breadcrumb-item" href="/relations">${my_app.icons.webicon("mdi:card-account-details-outline")}Relations</a>
+      <span class="oc-breadcrumb-item" aria-current="page">${my_app.icons.webicon("mdi:account-multiple-outline")}Customers</span>
+    </nav>
+    """
+}
 ```
 
 ### Collapsed trail
@@ -287,6 +316,28 @@ class ProjectTrail extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:file-document-outline mdi:folder-outline mdi:home-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <nav class="oc-breadcrumb oc-breadcrumb--chevron" aria-label="Breadcrumb">
+      <a class="oc-breadcrumb-item" href="/">${my_app.icons.webicon("mdi:home-outline")}Dashboard</a>
+      <span class="oc-breadcrumb-item"><button type="button" class="oc-breadcrumb-ellipsis" popovertarget="oc-bc-more" aria-label="Show 3 more levels"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16 12a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2"/></svg></button>
+        <div class="oc-dropdown-menu" id="oc-bc-more" popover role="menu">
+          <a class="oc-dropdown-item" role="menuitem" href="/relations">Relations</a>
+          <a class="oc-dropdown-item" role="menuitem" href="/customers">Customers</a>
+          <a class="oc-dropdown-item" role="menuitem" href="/customers/1">Company 1</a>
+        </div>
+      </span>
+      <a class="oc-breadcrumb-item" href="/projects">${my_app.icons.webicon("mdi:folder-outline")}Projects</a>
+      <span class="oc-breadcrumb-item" aria-current="page">${my_app.icons.webicon("mdi:file-document-outline")}Kitchen – ground floor</span>
+    </nav>
+    """
+}
+```
+
 ### Above a page title
 
 The usual place: small, right above the heading of the page. Long trails wrap to a new line.
@@ -385,6 +436,24 @@ class InvoiceHeader extends Component
     <x-oc::breadcrumb :items="$this->trail()" />
     <h2 class="m-var-0 font-1.5 font-bold text-foreground">Invoice {{ $number }}</h2>
 </header>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <header class="d-grid gap-0.5">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a class="oc-breadcrumb-item" href="/customers">Customers</a>
+        <a class="oc-breadcrumb-item" href="/customers/1">Company 1</a>
+        <a class="oc-breadcrumb-item" href="/customers/1/invoices">Invoices</a>
+        <span class="oc-breadcrumb-item" aria-current="page">INV-2026-0142</span>
+      </nav>
+      <h2 class="m-var-0 font-1.5 font-bold text-foreground">Invoice INV-2026-0142</h2>
+    </header>
+    """
+}
 ```
 
 ### Long trail with maxItems
@@ -498,6 +567,28 @@ class ProjectHeader extends Component
 <div>
     <x-oc::breadcrumb separator="chevron" :max-items="4" :items="$this->trail()" />
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:home-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <nav class="oc-breadcrumb oc-breadcrumb--chevron" aria-label="Breadcrumb">
+      <a class="oc-breadcrumb-item" tabindex="0">${my_app.icons.webicon("mdi:home-outline")}Dashboard</a>
+      <span class="oc-breadcrumb-item"><button type="button" class="oc-breadcrumb-ellipsis" popovertarget="oc-bc-long" aria-label="Show 3 more levels"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16 12a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2"/></svg></button>
+        <div class="oc-dropdown-menu" id="oc-bc-long" popover="auto" role="menu">
+          <a class="oc-dropdown-item" role="menuitem" href="/relations">Relations</a>
+          <a class="oc-dropdown-item" role="menuitem" href="/customers">Customers</a>
+          <a class="oc-dropdown-item" role="menuitem" href="/customers/1">Company 1</a>
+        </div>
+      </span>
+      <a class="oc-breadcrumb-item" href="/customers/1/projects">Projects</a>
+      <span class="oc-breadcrumb-item" aria-current="page">Kitchen – ground floor</span>
+    </nav>
+    """
+}
 ```
 
 ### Compound parts
@@ -630,6 +721,30 @@ class InvoiceTrail extends Component
         </x-oc::breadcrumb.list>
     </x-oc::breadcrumb>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:chevron-double-right mdi:file-document-outline mdi:home-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <ol class="oc-breadcrumb-list">
+        <li class="oc-breadcrumb-item"><a class="oc-breadcrumb-link" href="/">${my_app.icons.webicon("mdi:home-outline")}Dashboard</a></li>
+        <li class="oc-breadcrumb-separator" role="presentation" aria-hidden="true">${my_app.icons.webicon("mdi:chevron-double-right")}</li>
+        <li class="oc-breadcrumb-item"><button type="button" class="oc-breadcrumb-ellipsis" popovertarget="oc-bc-compound" aria-label="Show 2 more levels"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16 12a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2"/></svg></button>
+          <div class="oc-dropdown-menu" id="oc-bc-compound" popover="auto" role="menu">
+            <a class="oc-dropdown-item" role="menuitem" href="/sales">Sales</a>
+            <a class="oc-dropdown-item" role="menuitem" href="/sales/invoices">Invoices</a>
+          </div>
+        </li>
+        <li class="oc-breadcrumb-separator" role="presentation" aria-hidden="true">${my_app.icons.webicon("mdi:chevron-double-right")}</li>
+        <li class="oc-breadcrumb-item"><span class="oc-breadcrumb-page" aria-current="page">${my_app.icons.webicon("mdi:file-document-outline")}INV-2026-0142</span></li>
+      </ol>
+    </nav>
+    """
+}
 ```
 
 ## Reference

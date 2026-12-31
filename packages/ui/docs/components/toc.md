@@ -119,6 +119,25 @@ class TocTableOfContents extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <nav class="oc-toc" aria-label="On this page">
+      <p class="oc-toc-title">On this page</p>
+      <ul class="oc-toc-list">
+        <li><a class="oc-toc-link" href="#overview">Overview</a></li>
+        <li><a class="oc-toc-link" href="#install" aria-current="true">Install</a></li>
+        <li class="oc-toc-item--sub"><a class="oc-toc-link" href="#npm">With npm</a></li>
+        <li class="oc-toc-item--sub"><a class="oc-toc-link" href="#cdn">From a CDN</a></li>
+        <li><a class="oc-toc-link" href="#usage">Usage</a></li>
+      </ul>
+    </nav>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/docs-ui.css`. Colors are theme tokens (`--oc-*`), so light and dark mode work without extra classes.

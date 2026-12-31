@@ -92,6 +92,21 @@ class MediaThumb extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <a class="oc-media-thumb inline-size-xs" href="#demo" aria-label="Morning light in the dunes, 12 minutes 4 seconds">
+      <div class="oc-media-art oc-media-art--3"></div>
+      <span class="oc-media-thumb__badge">New</span>
+      <span class="oc-media-thumb__duration">12:04</span>
+      <progress class="oc-media-thumb__progress" value="40" max="100" aria-label="Watched 40%">40%</progress>
+    </a>
+    """
+}
+```
+
 ### Live, watched and ratios
 
 `__badge--live` is red; `.is-watched` dims the picture; `--square` and `--portrait` change the ratio for covers and short vertical clips.
@@ -172,6 +187,19 @@ class MediaThumbVariants extends Component
     <x-oc::media-thumb href="#states" :art="2" ratio="square" duration="42:10" aria-label="Album cover" class="inline-size-9" />
     <x-oc::media-thumb href="#states" :art="4" ratio="portrait" duration="0:30" aria-label="Short clip, 30 seconds" class="w-6.5" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <a class="oc-media-thumb inline-size-full" href="#states" aria-label="Live: city council"><div class="oc-media-art oc-media-art--5"></div><span class="oc-media-thumb__badge oc-media-thumb__badge--live">LIVE</span></a>
+    <a class="oc-media-thumb is-watched inline-size-full" href="#states" aria-label="Watched: bread at home, 8 minutes"><div class="oc-media-art oc-media-art--6"></div><span class="oc-media-thumb__duration">8:15</span><progress class="oc-media-thumb__progress" value="100" max="100" aria-label="Watched">100%</progress></a>
+    <a class="oc-media-thumb oc-media-thumb--square inline-size-9" href="#states" aria-label="Album cover"><div class="oc-media-art oc-media-art--2"></div><span class="oc-media-thumb__duration">42:10</span></a>
+    <a class="oc-media-thumb oc-media-thumb--portrait w-6.5" href="#states" aria-label="Short clip, 30 seconds"><div class="oc-media-art oc-media-art--4"></div><span class="oc-media-thumb__duration">0:30</span></a>
+    """
+}
 ```
 
 ## Reference

@@ -153,6 +153,38 @@ class AffixInputCurrencyPercentEmail extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.7 grid inline-size-full grid-cols-fit-48">
+      <div class="oc-field">
+        <label class="oc-field-label" for="oc-price">Selling price excl. VAT</label>
+        <div class="oc-input-group oc-input-group--affix">
+          <span class="oc-input-addon" aria-hidden="true">€</span>
+          <input class="oc-input" id="oc-price" type="text" inputmode="decimal" name="price" value="5,15">
+        </div>
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="oc-margin">Margin %</label>
+        <div class="oc-input-group oc-input-group--affix">
+          <span class="oc-input-addon" aria-hidden="true">%</span>
+          <input class="oc-input" id="oc-margin" type="text" inputmode="decimal" name="margin" value="30">
+        </div>
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="oc-mail">Email</label>
+        <div class="oc-input-group oc-input-group--affix">
+          <span class="oc-input-addon" aria-hidden="true">@</span>
+          <input class="oc-input" id="oc-mail" type="email" name="email" autocomplete="email" placeholder="info@company1.example">
+        </div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Error and disabled
 
 Type an address without `@domain` in the email field above and leave it: `:user-invalid` turns the frame red. Or set `aria-invalid="true"` / `--error` yourself.
@@ -241,6 +273,26 @@ class AffixInputStates extends Component
     <x-oc::affix-input variant="email" value="name@" error aria-label="Email (invalid)" />
     <x-oc::affix-input variant="currency" value="99,00" disabled aria-label="Fixed price" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- Error -->
+    <div class="oc-input-group oc-input-group--affix oc-input-group--error">
+      <span class="oc-input-addon" aria-hidden="true">@</span>
+      <input class="oc-input" type="email" value="name@" aria-invalid="true" aria-label="Email (invalid)">
+    </div>
+
+    <!-- Disabled -->
+    <div class="oc-input-group oc-input-group--affix">
+      <span class="oc-input-addon" aria-hidden="true">&euro;</span>
+      <input class="oc-input" type="text" value="99,00" disabled aria-label="Fixed price">
+    </div>
+    """
+}
 ```
 
 ## Reference

@@ -121,6 +121,26 @@ class ArticleStock extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-stock"><span><span class="oc-stock__count">24</span> in stock</span> <span class="oc-stock__note">· delivered in 1–2 days</span></span>
+    <span class="oc-stock oc-stock--badge">In stock</span>
+
+    <span class="oc-stock" data-level="low">Only <span class="oc-stock__count">3</span> left</span>
+    <span class="oc-stock oc-stock--badge" data-level="low">Low</span>
+
+    <span class="oc-stock" data-level="out">Out of stock</span>
+    <span class="oc-stock oc-stock--badge" data-level="out">Out</span>
+
+    <span class="oc-stock" data-level="order">On order <span class="oc-stock__note">· expected 14 November</span></span>
+    <span class="oc-stock oc-stock--badge" data-level="order">On order</span>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/`. Colors are theme tokens, so light and dark mode work without extra classes.

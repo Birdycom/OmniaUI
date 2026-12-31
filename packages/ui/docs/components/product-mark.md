@@ -88,6 +88,19 @@ class ProductMarkSizesSmDefaultLgXl extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-product-mark oc-product-mark--sm oc-accent--green" aria-hidden="true">&#9670;</span>
+    <span class="oc-product-mark oc-accent--violet" aria-hidden="true">&#9673;</span>
+    <span class="oc-product-mark oc-product-mark--lg oc-accent--orange" aria-hidden="true">&#9650;</span>
+    <span class="oc-product-mark oc-product-mark--xl oc-accent--cyan" aria-hidden="true">&#9733;</span>
+    """
+}
+```
+
 Two quieter or louder styles, and a mark with your own SVG inside.
 
 #### Soft, glow and inline SVG
@@ -166,6 +179,19 @@ class ProductMarkSoftGlowAndInlineSvg extends Component
     <x-oc::product-mark size="lg" glow accent="yellow">&#9728;</x-oc::product-mark>
     <x-oc::product-mark size="lg" accent="violet"><x-oc::webicon name="mdi:console-line" /></x-oc::product-mark>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-product-mark oc-product-mark--lg oc-product-mark--soft oc-accent--blue" aria-hidden="true">&#9993;</span>
+    <span class="oc-product-mark oc-product-mark--lg oc-product-mark--soft oc-accent--red" aria-hidden="true">&#9829;</span>
+    <span class="oc-product-mark oc-product-mark--lg oc-product-mark--glow oc-accent--yellow" aria-hidden="true">&#9728;</span>
+    <span class="oc-product-mark oc-product-mark--lg oc-accent--violet" aria-hidden="true"><svg data-icon="mdi:console-line" viewBox="0 0 24 24" fill="currentColor"><path d="M13 19v-3h8v3zm-4.5-6L2.47 7h4.24l4.96 4.95c.58.59.58 1.55 0 2.12L6.74 19H2.5z"/></svg></span>
+    """
+}
 ```
 
 ## Reference

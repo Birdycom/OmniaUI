@@ -69,6 +69,18 @@ class SaveToLibrary extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-tooltip" data-tooltip="Saved to your library">
+      <button class="oc-btn oc-btn--outline" type="button">Hover or focus me</button>
+    </span>
+    """
+}
+```
+
 ### Icon buttons
 
 The most common use: explain an icon-only button. The button keeps its own `aria-label` for screen readers.
@@ -147,6 +159,18 @@ class RowActions extends Component
     <x-oc::tooltip text="Duplicate"><x-oc::button variant="ghost" icon aria-label="Duplicate" wire:click="duplicate"><x-oc::webicon name="mdi:content-copy" /></x-oc::button></x-oc::tooltip>
     <x-oc::tooltip text="Delete"><x-oc::button variant="ghost" icon aria-label="Delete" wire:click="delete" wire:confirm="Delete this invoice?"><x-oc::webicon name="mdi:delete-outline" /></x-oc::button></x-oc::tooltip>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-tooltip" data-tooltip="Edit"><button class="oc-btn oc-btn--ghost oc-btn--icon" type="button" aria-label="Edit"><span class="font-1.2" aria-hidden="true">✎</span></button></span>
+    <span class="oc-tooltip" data-tooltip="Duplicate"><button class="oc-btn oc-btn--ghost oc-btn--icon" type="button" aria-label="Duplicate"><span class="font-1.2" aria-hidden="true">⧉</span></button></span>
+    <span class="oc-tooltip" data-tooltip="Delete"><button class="oc-btn oc-btn--ghost oc-btn--icon" type="button" aria-label="Delete"><span class="font-1.2" aria-hidden="true">🗑</span></button></span>
+    """
+}
 ```
 
 ### On the element itself
@@ -256,6 +280,20 @@ class CustomerStepper extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-btn-group">
+      <button class="oc-btn oc-btn--outline oc-btn--icon oc-tooltip oc-tooltip--bottom" type="button" data-tooltip="Previous customer" aria-label="Previous customer"><span aria-hidden="true">←</span></button>
+      <button class="oc-btn oc-btn--outline oc-tooltip oc-tooltip--bottom" type="button" data-tooltip="info@company1.example">Customer 1</button>
+      <button class="oc-btn oc-btn--outline oc-btn--icon oc-tooltip oc-tooltip--bottom" type="button" data-tooltip="Next customer" aria-label="Next customer"><span aria-hidden="true">→</span></button>
+    </div>
+    """
+}
+```
+
 ### Multiline
 
 Add `.oc-tooltip--multiline` and every line break in `data-tooltip` (`&#10;` in HTML, `\n` in JavaScript) starts a new line.
@@ -340,6 +378,22 @@ class SaveStatus extends Component
         <x-oc::button variant="outline">Save status</x-oc::button>
     </x-oc::tooltip>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="pt-8">
+      <span class="oc-tooltip oc-tooltip--multiline" data-tooltip="Autosave is on
+    Last saved 2 minutes ago
+    Ctrl S saves now">
+        <button class="oc-btn oc-btn--outline" type="button">Save status</button>
+      </span>
+    </div>
+    """
+}
 ```
 
 ### With a title
@@ -432,6 +486,25 @@ class ColorValues extends Component
         <x-oc::button variant="outline">{{ ucfirst($name) }}: color values</x-oc::button>
     </x-oc::tooltip>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="pt-8">
+      <span class="oc-tooltip">
+        <button class="oc-btn oc-btn--outline" type="button">Red: color values</button>
+        <span class="oc-tooltip__content" role="tooltip"><span class="oc-tooltip__title">red</span>HEX: #FF0000
+    RGB: 255 0 0
+    HSL: 0deg 100% 50%
+    OKLCH: 62.80% 0.2577 29.23deg
+    OKLAB: 62.80% 0.2249 0.1258</span>
+      </span>
+    </div>
+    """
+}
 ```
 
 ### Rich content, delay and open state
@@ -531,6 +604,23 @@ class InvoiceHint extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="pt-8">
+      <span class="oc-tooltip-provider oc-tooltip-provider--delay-400">
+        <span class="oc-tooltip" aria-describedby="oc-tooltip-rich">
+          <button class="oc-btn oc-btn--outline" type="button">Invoice 2026-014</button>
+          <span class="oc-tooltip__content" role="tooltip" id="oc-tooltip-rich"><span class="oc-tooltip__title">Customer 1</span>Due <strong>today</strong>, 1.250,00 EUR</span>
+        </span>
+      </span>
+    </div>
+    """
+}
+```
+
 ### Placement
 
 The default side is top. `.oc-tooltip--bottom`, `--left` and `--right` pick another preferred side.
@@ -607,6 +697,21 @@ class TooltipSides extends Component
         <x-oc::tooltip :side="$side" :text="$text"><x-oc::button variant="outline">{{ ucfirst($side) }}</x-oc::button></x-oc::tooltip>
     @endforeach
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="contain-layout w-full flex flex-wrap gap-1 p-4 place-items-center">
+      <span class="oc-tooltip" data-tooltip="Top (default)"><button class="oc-btn oc-btn--outline" type="button">Top</button></span>
+      <span class="oc-tooltip oc-tooltip--bottom" data-tooltip="Bottom"><button class="oc-btn oc-btn--outline" type="button">Bottom</button></span>
+      <span class="oc-tooltip oc-tooltip--left" data-tooltip="Left"><button class="oc-btn oc-btn--outline" type="button">Left</button></span>
+      <span class="oc-tooltip oc-tooltip--right" data-tooltip="Right"><button class="oc-btn oc-btn--outline" type="button">Right</button></span>
+    </div>
+    """
+}
 ```
 
 ### Automatic placement
@@ -706,6 +811,26 @@ class TooltipCorners extends Component
         <x-oc::tooltip side="left" multiline :text="implode(PHP_EOL, ['Left is preferred', 'and there is room'])"><x-oc::button variant="outline">Bottom right</x-oc::button></x-oc::tooltip>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="contain-layout w-full h-12 flex flex-col justify-between p-2 border border-solid border-gray-50 rounded-lg">
+      <div class="flex justify-between">
+        <span class="oc-tooltip" data-tooltip="No room above: shown below"><button class="oc-btn oc-btn--outline" type="button">Top left</button></span>
+        <span class="oc-tooltip oc-tooltip--right" data-tooltip="No room on the right: shown on the left"><button class="oc-btn oc-btn--outline" type="button">Top right</button></span>
+      </div>
+      <div class="flex justify-between">
+        <span class="oc-tooltip oc-tooltip--bottom" data-tooltip="No room below: shown above"><button class="oc-btn oc-btn--outline" type="button">Bottom left</button></span>
+        <span class="oc-tooltip oc-tooltip--left oc-tooltip--multiline" data-tooltip="Left is preferred
+    and there is room"><button class="oc-btn oc-btn--outline" type="button">Bottom right</button></span>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

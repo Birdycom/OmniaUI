@@ -137,6 +137,37 @@ class ImageZoomZoomLevels extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-image-zoom max-inline-size-xl">
+      <div class="oc-image-zoom__toolbar" role="radiogroup" aria-label="Zoom level">
+        <span class="oc-image-zoom__label">Zoom</span>
+        <label class="oc-image-zoom__level"><input type="radio" name="oc-zoom-demo" value="1" checked>100%</label>
+        <label class="oc-image-zoom__level"><input type="radio" name="oc-zoom-demo" value="1.5">150%</label>
+        <label class="oc-image-zoom__level"><input type="radio" name="oc-zoom-demo" value="2">200%</label>
+        <label class="oc-image-zoom__level"><input type="radio" name="oc-zoom-demo" value="3">300%</label>
+      </div>
+      <div class="oc-image-zoom__viewport" tabindex="0" role="region" aria-label="Harbour map, scroll to pan">
+        <div class="oc-image-zoom__canvas">
+          <div class="oc-media-art oc-media-art--2">
+            <svg viewBox="0 0 160 90" role="img" aria-label="Harbour map" class="inline-size-full block text-foreground block-size-full">
+              <path d="M0 15H160M0 30H160M0 45H160M0 60H160M0 75H160M20 0V90M40 0V90M60 0V90M80 0V90M100 0V90M120 0V90M140 0V90" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width=".3" />
+              <path d="M10 70C40 50 60 80 90 55S140 30 150 20" fill="none" stroke="currentColor" stroke-width="1.2" />
+              <circle cx="90" cy="55" r="3" fill="currentColor" />
+              <text x="94" y="67" font-size="5" fill="currentColor">Harbour</text>
+              <text x="12" y="76" font-size="2" fill="currentColor">Small print: zoom in to read this line.</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Fixed level, square window
 
 Without a toolbar: `.oc-image-zoom--200` (or `--150`, `--250`, `--300`, `--400`) sets the level, `--square` the window ratio. Useful for a "detail" crop next to the full image. Scroll inside the square (or Tab to it and use the arrow keys) to move over the photo.
@@ -222,6 +253,20 @@ class ImageZoomFixedLevel extends Component
     {{-- :levels="[]": no toolbar, the picture stays at the starting level --}}
     <x-oc::image-zoom src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs on a temple wall, detail" :levels="[]" :zoom="2" ratio="square" class="max-inline-size-16" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-image-zoom oc-image-zoom--200 oc-image-zoom--square max-inline-size-16">
+      <div class="oc-image-zoom__viewport" tabindex="0" role="region" aria-label="Photo detail, scroll to pan">
+        <div class="oc-image-zoom__canvas"><img src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs on a temple wall, detail" class="inline-size-full block block-size-full object-cover" loading="lazy"></div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

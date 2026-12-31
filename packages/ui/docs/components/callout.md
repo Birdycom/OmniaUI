@@ -130,6 +130,25 @@ class CalloutTextAndAButton extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full">
+      <div class="oc-callout max-inline-size-26">
+        <div class="oc-callout__text"><strong>Like the app?</strong><span>A small gift keeps it free for everyone.</span></div>
+        <div class="oc-callout__action"><button type="button" class="oc-btn oc-btn--sm">Support</button></div>
+      </div>
+      <div class="oc-callout max-inline-size-17">
+        <div class="oc-callout__text"><strong>Update 2.4 is ready</strong><span>Restart to install it.</span></div>
+        <div class="oc-callout__action"><button type="button" class="oc-btn oc-btn--sm oc-btn--outline">Later</button><button type="button" class="oc-btn oc-btn--sm">Restart</button></div>
+      </div>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/`. Colors are theme tokens, so light and dark mode work without extra classes.

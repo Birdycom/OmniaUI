@@ -123,6 +123,31 @@ class ModuleNav extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <nav aria-label="Module navigation">
+      <ul class="oc-navmenu">
+        <li><a class="oc-navmenu-link" href="#overview" aria-current="page">Overview</a></li>
+        <li><a class="oc-navmenu-link" href="#contacts">Contacts</a></li>
+        <li>
+          <button class="oc-navmenu-link oc-navmenu-link--caret" type="button" popovertarget="oc-navmenu-sales">Sales</button>
+          <div class="oc-dropdown-menu" id="oc-navmenu-sales" popover="">
+            <div class="oc-dropdown-label">Documents</div>
+            <a class="oc-dropdown-item" href="#quotes">Quotes</a>
+            <a class="oc-dropdown-item" href="#orders">Orders</a>
+            <a class="oc-dropdown-item" href="#invoices">Invoices</a>
+          </div>
+        </li>
+        <li><a class="oc-navmenu-link" href="#reports">Reports</a></li>
+      </ul>
+    </nav>
+    """
+}
+```
+
 ### Site variant: `.oc-navmenu--site`
 
 The menu in the header of this site: outlined pills with the current section marked by a primary colored border. Use it inside a [Site header](./site-header.md) or any toolbar. In React, Vue and Blade it is `variant="site"` on the menu.
@@ -208,6 +233,23 @@ class SiteNav extends Component
 <div>
     <x-oc::navmenu label="Site" variant="site" :items="$this->items()" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <nav aria-label="Site">
+      <ul class="oc-navmenu oc-navmenu--site">
+        <li><a class="oc-navmenu-link" href="#home">Home</a></li>
+        <li><a class="oc-navmenu-link" href="#docs" aria-current="page">Docs</a></li>
+        <li><a class="oc-navmenu-link" href="#components">Components</a></li>
+        <li><a class="oc-navmenu-link" href="#blocks">Blocks</a></li>
+      </ul>
+    </nav>
+    """
+}
 ```
 
 Keyboard: Tab through the links, Enter to follow. The list wraps onto more lines on narrow screens; for a collapsing menu use `.oc-topbar--collapsible` (CSS only, see Site header).

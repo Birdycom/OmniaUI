@@ -24,7 +24,7 @@ test("framework tabs without an HTML tab get the HTML tab from the preview", () 
 test("transform renders the Livewire tab label in order", () => {
   const { html } = transform('<oc-demo title="T"><input class="oc-input"><oc-code lang="livewire">&lt;div&gt;&lt;/div&gt;</oc-code><oc-code lang="tsx">&lt;Input /&gt;</oc-code></oc-demo>');
   const labels = [...html.matchAll(/class="oc-demo__tab"><input[^>]*><span>([^<]+)<\/span>/g)].map((m) => m[1]);
-  assert.deepEqual(labels, ["Preview", "HTML", "React", "Livewire"]);
+  assert.deepEqual(labels, ["Preview", "HTML", "React", "Livewire", "Blood"]);
   assert.ok(html.includes('data-lang="livewire"'));
 });
 

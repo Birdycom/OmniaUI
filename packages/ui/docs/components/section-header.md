@@ -126,6 +126,36 @@ class SectionHeaderFullHeaderInASectionCard extends Component
 </section>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-docs-section w-full m-0">
+      <div class="oc-section-header">
+        <h2 class="oc-section-header__title">Justify Content</h2>
+        <span class="oc-section-header__badge-source oc-badge-source">CSS class</span>
+        <span class="oc-section-header__badge-scss oc-badge-source-scss">_alignment.scss</span>
+        <span class="oc-section-header__badge-file oc-badge-source-file">justify-content.html</span>
+        <span class="oc-section-header__badge-version oc-badge-version">v0.2.0</span>
+        <p class="oc-section-header__desc">
+          Aligns flex or grid items along the
+          <strong>main axis</strong>
+          . Generated from the
+          <code>$$justifycontent</code>
+          map as
+          <code>.justify-{key}</code>
+          .
+        </p>
+      </div>
+      <div class="oc-section-content">
+        <p class="m-0">Section content goes here.</p>
+      </div>
+    </section>
+    """
+}
+```
+
 ### Smaller variants
 
 #### Title only, title + version, title + description
@@ -205,6 +235,20 @@ class SectionHeaderTitleOnlyTitleVersionTitleDescription extends Component
     <x-oc::section-block docs class="m-0" title="Title + version" version="v0.4.0" />
     <x-oc::section-block docs class="m-0" title="Title + description" description="A short explanation of the section below the title." />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-2 w-full">
+      <section class="oc-docs-section m-0"><div class="oc-section-header"><h2 class="oc-section-header__title">Title only</h2></div></section>
+      <section class="oc-docs-section m-0"><div class="oc-section-header"><h2 class="oc-section-header__title">Title + version</h2><span class="oc-section-header__badge-version oc-badge-version">v0.4.0</span></div></section>
+      <section class="oc-docs-section m-0"><div class="oc-section-header"><h2 class="oc-section-header__title">Title + description</h2><p class="oc-section-header__desc">A short explanation of the section below the title.</p></div></section>
+    </div>
+    """
+}
 ```
 
 ## Reference

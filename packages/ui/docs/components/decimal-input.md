@@ -89,6 +89,19 @@ class AmountField extends Component
 </form>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field max-inline-size-16">
+      <label class="oc-field-label" for="oc-decimal-demo">Amount</label>
+      <input class="oc-input oc-decimal-input" id="oc-decimal-demo" name="amount" type="text" inputmode="decimal" value="1.234,56" pattern="[0-9.]*(,[0-9]{1,2})?">
+    </div>
+    """
+}
+```
+
 ### With a unit, and invalid
 
 `.oc-decimal-field` puts a unit inside the frame. Type letters in the first field and leave it: the pattern check marks it red, like the second one.
@@ -188,6 +201,26 @@ class Measurements extends Component
 
     <x-oc::decimal-input wire:model.blur="rate" start :error="$errors->has('rate')" aria-label="Rate (left aligned)" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-decimal-field">
+      <input class="oc-input oc-decimal-input" type="text" inputmode="decimal" value="42,5" pattern="[0-9.]*(,[0-9]{1,2})?" aria-label="Surface">
+      <span class="oc-decimal-field-unit">m&sup2;</span>
+    </div>
+
+    <div class="oc-decimal-field">
+      <input class="oc-input oc-decimal-input" type="text" inputmode="decimal" value="12,x" aria-invalid="true" aria-label="Weight (invalid)">
+      <span class="oc-decimal-field-unit">kg</span>
+    </div>
+
+    <input class="oc-input oc-decimal-input oc-decimal-input--start" type="text" inputmode="decimal" value="0,75" aria-label="Rate (left aligned)">
+    """
+}
 ```
 
 ### Currency and percent
@@ -347,6 +380,39 @@ class InvoiceLine extends Component
 </form>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- € before the value (nl-BE), % after it: the affix frame of the affix input around the decimal field -->
+    <div class="gap-1 grid inline-size-full align-items-start grid-cols-fit-48">
+      <div class="oc-field">
+        <label class="oc-field-label" for="oc-dec-eur">Amount excl. VAT</label>
+        <div class="oc-input-group oc-input-group--affix" data-currency="EUR">
+          <span class="oc-input-addon" aria-hidden="true">€</span>
+          <input class="oc-input oc-decimal-input" id="oc-dec-eur" name="amount" type="text" inputmode="decimal" pattern="[0-9.]*(,[0-9]{1,2})?" value="1.234,50">
+        </div>
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="oc-dec-vat">VAT rate</label>
+        <div class="oc-input-group oc-input-group--affix">
+          <input class="oc-input oc-decimal-input" id="oc-dec-vat" name="vat" type="text" inputmode="decimal" pattern="[0-9.]*(,[0-9]{1,2})?" value="21,00">
+          <span class="oc-input-addon" aria-hidden="true">%</span>
+        </div>
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="oc-dec-fr">Amount (fr-BE)</label>
+        <div class="oc-input-group oc-input-group--affix" data-currency="EUR">
+          <input class="oc-input oc-decimal-input" id="oc-dec-fr" name="amount_fr" type="text" inputmode="decimal" value="1 234,50">
+          <span class="oc-input-addon" aria-hidden="true">€</span>
+        </div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Whole numbers, no minus, rounding
 
 `integer`: no decimals and no decimal mark, the numeric keypad on a phone (`inputmode="numeric"`). `allowNegative={false}` (Vue `:allow-negative="false"`) drops the minus sign while typing. The value is rounded to `decimals` half away from zero on the digits you see (`1,005` becomes `1,01`, `2,675` becomes `2,68`, also where binary floating point says otherwise), and `onValueChange` / `v-model` get that rounded number. `parseDecimal`, `formatDecimal` and `roundDecimal` are exported. Blade: `integer`, `allow-negative` (a leading minus in the pattern) and `:allow-negative="false"`.
@@ -461,6 +527,27 @@ class DecimalInputIntegerRounding extends Component
         </x-oc::form-field>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid max-inline-size-md grid-cols-fit-48">
+      <div class="oc-field">
+        <label class="oc-field-label" for="oc-dec-qty">Quantity</label>
+        <input class="oc-input oc-decimal-input" id="oc-dec-qty" name="quantity" type="text" inputmode="numeric" pattern="[0-9.]*" value="12">
+        <p class="oc-field-description">Whole numbers only.</p>
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="oc-dec-price">Unit price</label>
+        <input class="oc-input oc-decimal-input" id="oc-dec-price" name="price" type="text" inputmode="decimal" pattern="[0-9.]*(,[0-9]{1,2})?" value="1,01">
+        <p class="oc-field-description">1,005 is rounded to 1,01.</p>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

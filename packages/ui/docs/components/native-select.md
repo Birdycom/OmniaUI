@@ -80,6 +80,25 @@ class FruitPicker extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field inline-size-cap-16">
+      <label class="oc-field-label" for="oc-ns-fruit">Fruit</label>
+      <select class="oc-select oc-select--custom" id="oc-ns-fruit">
+        <option>Apple</option>
+        <option selected>Banana</option>
+        <option>Blueberry</option>
+        <option>Grapes</option>
+        <option>Pineapple</option>
+      </select>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/components-extra.css`. Colors are theme tokens (`--oc-*`), so light and dark mode work without extra classes.

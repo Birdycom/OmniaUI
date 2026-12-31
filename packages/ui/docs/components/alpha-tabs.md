@@ -115,6 +115,44 @@ class AlphaTabs extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <nav class="oc-alpha-tabs" aria-label="Filter by letter">
+      <a class="oc-alpha-tabs-item oc-alpha-tabs-item--all" href="?letter=all">All</a>
+      <a class="oc-alpha-tabs-item" href="?letter=a">A</a>
+      <a class="oc-alpha-tabs-item" href="?letter=b" aria-current="true">B</a>
+      <a class="oc-alpha-tabs-item" href="?letter=c">C</a>
+      <a class="oc-alpha-tabs-item" href="?letter=d">D</a>
+      <a class="oc-alpha-tabs-item" aria-disabled="true">E</a>
+      <a class="oc-alpha-tabs-item" href="?letter=f">F</a>
+      <a class="oc-alpha-tabs-item" href="?letter=g">G</a>
+      <a class="oc-alpha-tabs-item" href="?letter=h">H</a>
+      <a class="oc-alpha-tabs-item" href="?letter=i">I</a>
+      <a class="oc-alpha-tabs-item" href="?letter=j">J</a>
+      <a class="oc-alpha-tabs-item" href="?letter=k">K</a>
+      <a class="oc-alpha-tabs-item" href="?letter=l">L</a>
+      <a class="oc-alpha-tabs-item" href="?letter=m">M</a>
+      <a class="oc-alpha-tabs-item" href="?letter=n">N</a>
+      <a class="oc-alpha-tabs-item" href="?letter=o">O</a>
+      <a class="oc-alpha-tabs-item" href="?letter=p">P</a>
+      <a class="oc-alpha-tabs-item" aria-disabled="true">Q</a>
+      <a class="oc-alpha-tabs-item" href="?letter=r">R</a>
+      <a class="oc-alpha-tabs-item" href="?letter=s">S</a>
+      <a class="oc-alpha-tabs-item" href="?letter=t">T</a>
+      <a class="oc-alpha-tabs-item" href="?letter=u">U</a>
+      <a class="oc-alpha-tabs-item" href="?letter=v">V</a>
+      <a class="oc-alpha-tabs-item" href="?letter=w">W</a>
+      <a class="oc-alpha-tabs-item" aria-disabled="true">X</a>
+      <a class="oc-alpha-tabs-item" href="?letter=y">Y</a>
+      <a class="oc-alpha-tabs-item" href="?letter=z">Z</a>
+    </nav>
+    """
+}
+```
+
 ### Wrap, small and plain
 
 `--wrap` lets the letters wrap onto more rows. `--sm` makes them smaller and `--plain` removes the frame. Here the items are buttons, for in-page filtering with your own script. Click a letter: it is filled in and the list shows only the products that start with it. This one example needs the few lines of script in the HTML tab, because filtering a list is up to your own code.
@@ -275,6 +313,50 @@ class AlphaFilter extends Component
         @endforeach
     </ul>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.7 grid max-inline-size-xs">
+    <div class="oc-alpha-tabs oc-alpha-tabs--wrap oc-alpha-tabs--sm" id="alpha-demo" role="group" aria-label="Filter by letter">
+      <button class="oc-alpha-tabs-item oc-alpha-tabs-item--all is-active" type="button" aria-pressed="true">All</button>
+      <button class="oc-alpha-tabs-item" type="button" aria-pressed="false">A</button><button class="oc-alpha-tabs-item" type="button" aria-pressed="false">B</button><button class="oc-alpha-tabs-item" type="button" aria-pressed="false">C</button><button class="oc-alpha-tabs-item" type="button" aria-pressed="false">D</button><button class="oc-alpha-tabs-item" type="button" aria-pressed="false" disabled>E</button><button class="oc-alpha-tabs-item" type="button" aria-pressed="false">F</button><button class="oc-alpha-tabs-item" type="button" aria-pressed="false">G</button><button class="oc-alpha-tabs-item" type="button" aria-pressed="false">H</button><button class="oc-alpha-tabs-item" type="button" aria-pressed="false">I</button><button class="oc-alpha-tabs-item" type="button" aria-pressed="false">J</button><button class="oc-alpha-tabs-item" type="button" aria-pressed="false">K</button><button class="oc-alpha-tabs-item" type="button" aria-pressed="false">L</button>
+    </div>
+    <ul id="alpha-demo-list" class="m-0 gap-0.2 grid font-0.8 p-inline-start-1.2">
+      <li>Apricot jam</li>
+      <li>Brown bread</li>
+      <li>Butter</li>
+      <li>Cheddar</li>
+      <li>Dates</li>
+      <li>Flour</li>
+      <li>Grapes</li>
+      <li>Honey</li>
+      <li>Iced tea</li>
+      <li>Jam jars</li>
+      <li>Ketchup</li>
+      <li>Lemons</li>
+    </ul>
+    </div>
+    <script>
+      // Mark the pressed letter and show only the products that start with it.
+      document.getElementById("alpha-demo").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        for (const b of e.currentTarget.querySelectorAll("button")) {
+          b.classList.toggle("is-active", b === btn);
+          b.setAttribute("aria-pressed", String(b === btn));
+        }
+        const letter = btn.dataset.letter || btn.textContent;
+        for (const li of document.querySelectorAll("#alpha-demo-list li")) {
+          li.hidden = letter !== "All" && !li.textContent.startsWith(letter);
+        }
+      });
+    </script>
+    """
+}
 ```
 
 ## Reference

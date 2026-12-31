@@ -100,6 +100,25 @@ class VersionBanner extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="round-theme border border-solid border-border gap-1 pv-0.5 ph-0.7 flex w-full align-items-center">
+      <strong>Projects</strong>
+      <span class="m-inline-start-auto"></span>
+      <div class="oc-version-banner" role="status">
+        <span class="oc-version-banner-dot" aria-hidden="true"></span>
+        <span class="oc-version-banner-text">New version (v0.6.0) available - reload the page</span>
+        <span class="oc-version-banner-short">New version</span>
+        <a class="oc-version-banner-action" href="">Reload</a>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Tones
 
 Default is the warning tone. `--info` uses the primary color, `--success` the success color. `--floating` pins the chip to the bottom end of the window instead.
@@ -199,6 +218,25 @@ class VersionBannerTones extends Component
         <x-oc::version-banner :version="$version" tone="success" short="" action="What's new" href="/changelog">Updated to v0.6.0</x-oc::version-banner>
     @endif
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-version-banner oc-version-banner--info" role="status">
+      <span class="oc-version-banner-dot" aria-hidden="true"></span>
+      <span class="oc-version-banner-text">Update ready</span>
+      <button class="oc-version-banner-action" type="button">Install</button>
+    </div>
+    <div class="oc-version-banner oc-version-banner--success" role="status">
+      <span class="oc-version-banner-dot" aria-hidden="true"></span>
+      <span class="oc-version-banner-text">Updated to v0.6.0</span>
+      <button class="oc-version-banner-action" type="button">What's new</button>
+    </div>
+    """
+}
 ```
 
 ### When to show it

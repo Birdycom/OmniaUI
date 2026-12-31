@@ -112,6 +112,29 @@ class ContactsHeader extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <header class="oc-block-modulehead">
+      <div class="oc-block-modulehead-band">
+        <span class="oc-block-modulehead-icon" aria-hidden="true"><svg data-icon="mdi:account-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1" /></svg></span>
+        <div class="oc-block-modulehead-body">
+          <h2 class="oc-block-modulehead-title">Contacts</h2>
+          <p class="oc-block-modulehead-intro">Manage customers, suppliers and the people who work there.</p>
+          <div class="oc-block-modulehead-meta"><span class="oc-badge oc-badge--info">Pro</span><span class="oc-badge oc-badge--success">Synced</span></div>
+        </div>
+      </div>
+      <div class="oc-block-modulehead-actions">
+        <a class="oc-back-link" href="#">Back to CRM</a>
+        <button class="oc-btn" type="button">New contact</button>
+      </div>
+    </header>
+    """
+}
+```
+
 ### Module colour, eyebrow and fixed height
 
 `module` (`data-module`) turns the band into a flat tint of the [module colour](https://omniaui.eu/ui/components/module-color) and colours the icon tile and the eyebrow. `eyebrow` is a small line above the title (the module or section). `fixedHeight` (`.oc-block-modulehead--fixed`, Blade `fixed-height`) keeps one band height (`--oc-modulehead-height`, 7.5rem) with or without an intro, so the page below does not jump when you switch pages; the intro is cut to two lines. Both bands here are the same height.
@@ -252,6 +275,36 @@ class ProductsHeader extends Component
         <x-slot:icon><x-oc::webicon name="mdi:file-document-outline" bare /></x-slot:icon>
     </x-oc::block.module-header>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid">
+      <header class="oc-block-modulehead oc-block-modulehead--fixed" data-module="green">
+        <div class="oc-block-modulehead-band">
+          <span class="oc-block-modulehead-icon" aria-hidden="true"><svg data-icon="mdi:folder-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18H4V8h16m0-2h-8l-2-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"/></svg></span>
+          <div class="oc-block-modulehead-body">
+            <p class="oc-block-modulehead-eyebrow">Stock</p>
+            <h2 class="oc-block-modulehead-title">Products</h2>
+            <p class="oc-block-modulehead-intro">Everything Company 1 sells, with prices and counts per location.</p>
+          </div>
+        </div>
+      </header>
+      <header class="oc-block-modulehead oc-block-modulehead--fixed" data-module="blue">
+        <div class="oc-block-modulehead-band">
+          <span class="oc-block-modulehead-icon" aria-hidden="true"><svg data-icon="mdi:file-document-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"/></svg></span>
+          <div class="oc-block-modulehead-body">
+            <p class="oc-block-modulehead-eyebrow">Sales</p>
+            <h2 class="oc-block-modulehead-title">Invoices</h2>
+          </div>
+        </div>
+      </header>
+    </div>
+    """
+}
 ```
 
 ## Installation

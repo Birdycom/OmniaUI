@@ -108,6 +108,41 @@ class Portfolio extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-section-pad">
+      <div class="oc-container">
+        <p class="oc-eyebrow">Work</p>
+        <h2 class="oc-display oc-display--md">Websites made to measure. Different for every client.</h2>
+        <div class="oc-card-grid oc-card-grid--min-20">
+          <a class="oc-product-card oc-accent--green p-0 overflow-hidden" href="#">
+            <span class="oc-browser-frame m-1"><span class="oc-browser-frame__bar"><i></i><i></i><i></i></span><img class="oc-browser-frame__body" src="/img/blocks/hero.jpg" alt="Project 1, home page" loading="lazy"></span>
+            <span class="grid gap-0.5 p-1.5 pt-0">
+              <span class="oc-pill oc-pill--accent justify-self-start">Website with CMS</span>
+              <span class="oc-product-card__name">Project 1</span>
+              <span class="oc-product-card__summary">Garden design and maintenance</span>
+              <span class="oc-product-card__more">View the project</span>
+            </span>
+          </a>
+          <a class="oc-product-card oc-accent--blue p-0 overflow-hidden" href="#">
+            <span class="oc-browser-frame m-1"><span class="oc-browser-frame__bar"><i></i><i></i><i></i></span><img class="oc-browser-frame__body" src="/img/blocks/pricing.jpg" alt="Project 2, prices page" loading="lazy"></span>
+            <span class="grid gap-0.5 p-1.5 pt-0">
+              <span class="oc-pill oc-pill--accent justify-self-start">Custom website</span>
+              <span class="oc-product-card__name">Project 2</span>
+              <span class="oc-product-card__summary">Plumbing and central heating</span>
+              <span class="oc-product-card__more">View the project</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+    """
+}
+```
+
 ## Installation
 
 The command writes the file into your project; the code is yours from then on.

@@ -168,6 +168,45 @@ class Attachment extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1.2 grid inline-size-full max-inline-size-40">
+      <ul class="oc-attachment-list" aria-label="Files in this message">
+        <li><a class="oc-attachment oc-attachment--pdf" href="/files/quote.pdf"><span class="oc-attachment__icon" aria-hidden="true">PDF</span><span class="oc-attachment__body"><span class="oc-attachment__name">Quote kitchen Project 1 v2.pdf</span><span class="oc-attachment__size">1.2 MB</span></span></a></li>
+        <li><a class="oc-attachment oc-attachment--sheet" href="/files/measurements.xlsx"><span class="oc-attachment__icon" aria-hidden="true">XLS</span><span class="oc-attachment__body"><span class="oc-attachment__name">Measurements ground floor.xlsx</span><span class="oc-attachment__size">86 KB</span></span></a></li>
+        <li><a class="oc-attachment oc-attachment--doc" href="/files/contract.docx"><span class="oc-attachment__icon" aria-hidden="true">DOC</span><span class="oc-attachment__body"><span class="oc-attachment__name">Contract addendum.docx</span><span class="oc-attachment__size">240 KB</span></span></a></li>
+        <li><a class="oc-attachment oc-attachment--zip" href="/files/plans.zip"><span class="oc-attachment__icon" aria-hidden="true">ZIP</span><span class="oc-attachment__body"><span class="oc-attachment__name">Plans architect.zip</span><span class="oc-attachment__size">14.8 MB</span></span></a></li>
+      </ul>
+
+      <a class="oc-attachment-image" href="/files/worktop-sample.jpg">
+        <img src="/img/blocks/otp-split-photo.webp" alt="Photo of the stone worktop sample">
+        <span class="oc-attachment-image__caption">worktop-sample.jpg · 2.1 MB</span>
+      </a>
+
+      <div class="oc-attachment-list" aria-label="Files to send">
+        <div class="oc-attachment-thumb">
+          <img src="/img/blocks/dashboard-01.jpg" alt="Pasted screenshot">
+          <button type="button" class="oc-attachment__remove" aria-label="Remove screenshot.png">✕</button>
+        </div>
+        <div class="oc-attachment oc-attachment--pdf oc-attachment--uploading" style="--oc-attachment-progress:65%">
+          <span class="oc-attachment__icon" aria-hidden="true">PDF</span>
+          <span class="oc-attachment__body"><span class="oc-attachment__name">Delivery note 4471.pdf</span><span class="oc-attachment__size" role="status">Uploading… 65%</span></span>
+          <button type="button" class="oc-attachment__remove" aria-label="Cancel upload of Delivery note 4471.pdf">✕</button>
+        </div>
+        <div class="oc-attachment oc-attachment--image oc-attachment--error">
+          <span class="oc-attachment__icon" aria-hidden="true">HEIC</span>
+          <span class="oc-attachment__body"><span class="oc-attachment__name">IMG_2048.heic</span><span class="oc-attachment__size">Larger than 25 MB</span></span>
+          <button type="button" class="oc-attachment__remove" aria-label="Remove IMG_2048.heic">✕</button>
+        </div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Above a composer
 
 Put the list of files to send right above the [chat composer](./chat-composer.md). The file input stays a native `<input type="file">`.
@@ -296,6 +335,29 @@ class AttachmentAboveAComposer extends Component
         </x-oc::chat-composer>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.5 grid inline-size-full max-inline-size-lg">
+      <ul class="oc-attachment-list oc-attachment-list--stack" aria-label="Files to send">
+        <li><div class="oc-attachment oc-attachment--image"><span class="oc-attachment__icon"><span class="oc-media-art oc-media-art--3" role="img" aria-label="Preview of screenshot-14-10.png"></span></span><span class="oc-attachment__body"><span class="oc-attachment__name">screenshot-14-10.png</span><span class="oc-attachment__size">412 KB</span></span><button type="button" class="oc-attachment__remove" aria-label="Remove screenshot-14-10.png">✕</button></div></li>
+        <li><div class="oc-attachment oc-attachment--pdf"><span class="oc-attachment__icon" aria-hidden="true">PDF</span><span class="oc-attachment__body"><span class="oc-attachment__name">Floor plan kitchen.pdf</span><span class="oc-attachment__size">3.4 MB</span></span><button type="button" class="oc-attachment__remove" aria-label="Remove Floor plan kitchen.pdf">✕</button></div></li>
+      </ul>
+      <form class="oc-chat-composer oc-chat-composer--inline" action="/messages" method="post" aria-label="Message">
+        <label class="oc-visually-hidden" for="oc-attachment-demo-input">Message</label>
+        <textarea class="oc-chat-composer__input" id="oc-attachment-demo-input" rows="1" placeholder="Add a note to the files…"></textarea>
+        <div class="oc-chat-composer__bar">
+          <div class="oc-chat-composer__tools"><button type="button" class="oc-chat-composer__tool" aria-label="Attach a file"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 6v11.5a4 4 0 0 1-4 4a4 4 0 0 1-4-4V5a2.5 2.5 0 0 1 2.5-2.5A2.5 2.5 0 0 1 13.5 5v10.5a1 1 0 0 1-1 1a1 1 0 0 1-1-1V6H10v9.5a2.5 2.5 0 0 0 2.5 2.5a2.5 2.5 0 0 0 2.5-2.5V5a4 4 0 0 0-4-4a4 4 0 0 0-4 4v12.5a5.5 5.5 0 0 0 5.5 5.5a5.5 5.5 0 0 0 5.5-5.5V6z"/></svg></button></div>
+          <button type="submit" class="oc-chat-composer__send" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2l-15 2z"/></svg></button>
+        </div>
+      </form>
+    </div>
+    """
+}
 ```
 
 ## Reference

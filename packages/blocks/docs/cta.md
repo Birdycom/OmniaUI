@@ -95,6 +95,23 @@ class DemoCta extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-cta">
+      <h2>Want to see it with your own data?</h2>
+      <p>Send us one of your quotes and we show the whole flow, from quote to invoice, in half an hour.</p>
+      <div class="oc-block-hero-actions">
+        <button class="oc-btn oc-btn--lg" type="button">Plan a demo</button>
+        <button class="oc-btn oc-btn--outline oc-btn--lg" type="button">See the prices</button>
+      </div>
+    </div>
+    """
+}
+```
+
 `.oc-block-cta--solid` puts the panel in the brand color and turns the buttons around: the main button becomes light with brand-colored text, an outline button gets a light line. Use it once per page, for the step you most want a visitor to take.
 
 #### Call to Action - solid
@@ -182,6 +199,23 @@ class ProjectCta extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-cta oc-block-cta--solid">
+      <h2>Have a project in mind?</h2>
+      <p>Tell us what you need. We answer within one working day, with a plan and a price.</p>
+      <div class="oc-block-hero-actions">
+        <button class="oc-btn oc-btn--lg" type="button">Start a project</button>
+        <button class="oc-btn oc-btn--outline oc-btn--lg" type="button">Call us</button>
+      </div>
+    </div>
+    """
+}
+```
+
 `.oc-block-cta--center` centers everything, for a closing band at the end of a page. It combines with `--solid`.
 
 #### Call to Action - center
@@ -260,6 +294,22 @@ class SignupCta extends Component
         </x-slot:actions>
     </x-oc::block.cta>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-cta oc-block-cta--center">
+      <h2>Ready to start?</h2>
+      <p>Create an account for Company 1 in two minutes. No card needed.</p>
+      <div class="oc-block-hero-actions">
+        <button class="oc-btn oc-btn--lg" type="button">Create an account</button>
+      </div>
+    </div>
+    """
+}
 ```
 
 `.oc-block-cta--glow` is the quiet festive one: a single soft light in the brand color behind a larger, centered title. The surface stays the card color, so the text keeps its full contrast.
@@ -347,6 +397,23 @@ class GlowCta extends Component
         </x-slot:actions>
     </x-oc::block.cta>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-cta oc-block-cta--glow">
+      <h2>Have a project in mind?</h2>
+      <p>Tell us what you need. We answer within one working day, with a plan and a price.</p>
+      <div class="oc-block-hero-actions">
+        <button class="oc-btn oc-btn--gradient oc-btn--lg" type="button">Start a project</button>
+        <button class="oc-btn oc-btn--glass oc-btn--lg" type="button">Call us</button>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Installation

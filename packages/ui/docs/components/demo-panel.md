@@ -112,6 +112,29 @@ class ButtonDemo extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-demo oc-demo--tabs">
+      <div class="oc-demo__tablist" role="radiogroup" aria-label="View">
+        <label class="oc-demo__tab"><input type="radio" name="oc-demo-view" checked> Preview</label>
+        <label class="oc-demo__tab"><input type="radio" name="oc-demo-view"> Code</label>
+      </div>
+      <div class="oc-demo__preview">
+        <button class="oc-btn">Save</button>
+        <button class="oc-btn oc-btn--outline">Cancel</button>
+      </div>
+      <div class="oc-demo__code">
+        <pre class="oc-code-window__body"><code>&lt;button class="oc-btn"&gt;Save&lt;/button&gt;
+    &lt;button class="oc-btn oc-btn--outline"&gt;Cancel&lt;/button&gt;</code></pre>
+      </div>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/docs-ui.css`. Colors are theme tokens (`--oc-*`), so light and dark mode work without extra classes.

@@ -86,6 +86,31 @@ class NotificationSettings extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="max-inline-size-md">
+      <label class="oc-toggle-field">
+        <span class="oc-toggle-field-text">
+          <span class="oc-toggle-field-label">Email notifications</span>
+          <span class="oc-toggle-field-description" id="oc-tf-1">Get a message when a receipt is processed.</span>
+        </span>
+        <span class="oc-switch"><input type="checkbox" role="switch" name="notify_email" checked aria-describedby="oc-tf-1"><span class="oc-switch-track"></span></span>
+      </label>
+      <label class="oc-toggle-field">
+        <span class="oc-toggle-field-text">
+          <span class="oc-toggle-field-label">Weekly summary</span>
+          <span class="oc-toggle-field-description" id="oc-tf-2">A short overview every Monday.</span>
+        </span>
+        <span class="oc-switch"><input type="checkbox" role="switch" name="weekly" aria-describedby="oc-tf-2"><span class="oc-switch-track"></span></span>
+      </label>
+    </div>
+    """
+}
+```
+
 ### Card, reverse and disabled
 
 `--card` draws a box whose border turns primary while on. `--reverse` puts the switch first (here together with `--card`). A disabled switch dims the row.
@@ -168,6 +193,35 @@ class SecuritySettings extends Component
     <x-oc::toggle-field card reverse wire:model.live="remember" label="Remember me" description="Stay signed in for 30 days." />
     <x-oc::toggle-field card label="Two-factor login" description="Set by your admin." checked disabled />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.7 grid max-inline-size-md">
+      <label class="oc-toggle-field oc-toggle-field--card">
+        <span class="oc-toggle-field-text">
+          <span class="oc-toggle-field-label">Auto backup</span>
+          <span class="oc-toggle-field-description">Every night, to the cloud.</span>
+        </span>
+        <span class="oc-switch"><input type="checkbox" role="switch" checked><span class="oc-switch-track"></span></span>
+      </label>
+      <label class="oc-toggle-field oc-toggle-field--card oc-toggle-field--reverse">
+        <span class="oc-toggle-field-text"><span class="oc-toggle-field-label">Remember me</span><span class="oc-toggle-field-description">Stay signed in for 30 days.</span></span>
+        <span class="oc-switch"><input type="checkbox" role="switch"><span class="oc-switch-track"></span></span>
+      </label>
+      <label class="oc-toggle-field oc-toggle-field--card">
+        <span class="oc-toggle-field-text">
+          <span class="oc-toggle-field-label">Two-factor login</span>
+          <span class="oc-toggle-field-description">Set by your admin.</span>
+        </span>
+        <span class="oc-switch"><input type="checkbox" role="switch" checked disabled><span class="oc-switch-track"></span></span>
+      </label>
+    </div>
+    """
+}
 ```
 
 ### Cards in a grid: switch at the top, rows that line up
@@ -286,6 +340,38 @@ class NotificationSettings extends Component
         <x-oc::toggle-field card align="start" wire:model.live="twoFactor" label="Two-factor login" description="A code from your app at every sign-in." />
     </x-oc::card.grid>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--min-14 oc-card-grid--gap-0.75 oc-card-grid--tracks-auto-1fr">
+      <label class="oc-toggle-field oc-toggle-field--card oc-toggle-field--start">
+        <span class="oc-toggle-field-text">
+          <span class="oc-toggle-field-label">Auto backup</span>
+          <span class="oc-toggle-field-description" id="tf-grid-desc-1">Every night, to the cloud.</span>
+        </span>
+        <span class="oc-switch"><input type="checkbox" role="switch" aria-describedby="tf-grid-desc-1" checked><span class="oc-switch-track"></span></span>
+      </label>
+      <label class="oc-toggle-field oc-toggle-field--card oc-toggle-field--start">
+        <span class="oc-toggle-field-text">
+          <span class="oc-toggle-field-label">Weekly report</span>
+          <span class="oc-toggle-field-description" id="tf-grid-desc-2">A summary of the open invoices, the payments of the week and the quotes that are about to expire, every Monday at 8:00.</span>
+        </span>
+        <span class="oc-switch"><input type="checkbox" role="switch" aria-describedby="tf-grid-desc-2"><span class="oc-switch-track"></span></span>
+      </label>
+      <label class="oc-toggle-field oc-toggle-field--card oc-toggle-field--start">
+        <span class="oc-toggle-field-text">
+          <span class="oc-toggle-field-label">Two-factor login</span>
+          <span class="oc-toggle-field-description" id="tf-grid-desc-3">A code from your app at every sign-in.</span>
+        </span>
+        <span class="oc-switch"><input type="checkbox" role="switch" aria-describedby="tf-grid-desc-3" checked><span class="oc-switch-track"></span></span>
+      </label>
+    </div>
+    """
+}
 ```
 
 ## Reference

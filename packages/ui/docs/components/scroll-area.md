@@ -119,6 +119,26 @@ class ScrollArea extends Component
 </x-oc::scroll-area>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-scroll-area oc-scroll-area--shadows inline-size-cap-20 oc-scroll-area--max-11" tabindex="0" role="region" aria-label="Release notes">
+      <h4 class="mh-0 mb-0.5 mt-0">Release notes</h4>
+      <p>Version 0.9.0 – light-dark() tokens for every component.</p>
+      <p>Version 0.8.0 – sheet, popover and command on native dialog and popover.</p>
+      <p>Version 0.6.0 – toast with CSS auto-dismiss.</p>
+      <p>Version 0.6.0 – segmented control and stepper.</p>
+      <p>Version 0.5.0 – otp input, tag input and copy field.</p>
+      <p>Version 0.4.0 – sidebar with icon-only mode.</p>
+      <p>Version 0.3.0 – tabs, accordion on details.</p>
+      <p>Version 0.2.0 – alerts and badges.</p>
+    </div>
+    """
+}
+```
+
 ### Horizontal
 
 `--x` scrolls sideways and keeps the content on one line.
@@ -190,6 +210,18 @@ class ScrollAreaHorizontal extends Component
 <x-oc::scroll-area x label="Tags" class="inline-size-cap-22">
   <x-oc::badge>design</x-oc::badge> <x-oc::badge>tokens</x-oc::badge> <x-oc::badge>dark mode</x-oc::badge> <x-oc::badge>anchor positioning</x-oc::badge> <x-oc::badge>popover</x-oc::badge> <x-oc::badge>container queries</x-oc::badge> <x-oc::badge>scroll snap</x-oc::badge> <x-oc::badge>view transitions</x-oc::badge> <x-oc::badge>oklch</x-oc::badge> <x-oc::badge>light-dark</x-oc::badge> <x-oc::badge>color-mix</x-oc::badge>
 </x-oc::scroll-area>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-scroll-area oc-scroll-area--x inline-size-cap-22" tabindex="0" role="region" aria-label="Tags">
+      <span class="oc-badge">design</span> <span class="oc-badge">tokens</span> <span class="oc-badge">dark mode</span> <span class="oc-badge">anchor positioning</span> <span class="oc-badge">popover</span> <span class="oc-badge">container queries</span> <span class="oc-badge">scroll snap</span> <span class="oc-badge">view transitions</span> <span class="oc-badge">oklch</span> <span class="oc-badge">light-dark</span> <span class="oc-badge">color-mix</span>
+    </div>
+    """
+}
 ```
 
 ### Scrollbar tokens
@@ -302,6 +334,25 @@ class ActivityList extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-scroll-area oc-scrollbar oc-scrollbar--primary inline-size-cap-20 oc-scroll-area--max-11" tabindex="0" role="region" aria-label="Activity">
+      <p>Order 1 shipped</p>
+      <p>Invoice 2 paid</p>
+      <p>Customer 1 added</p>
+      <p>Quote 3 sent</p>
+      <p>Order 4 packed</p>
+      <p>Invoice 5 overdue</p>
+      <p>Customer 2 updated</p>
+      <p>Order 6 returned</p>
+    </div>
+    """
+}
+```
+
 ### Bare scroll area
 
 Only the scrolling, the themed scrollbar and the focus ring (`.oc-scroll-area--bare`): no padding, border, background or height cap. Size it with your layout, here `flex: 1` with `min-block-size: 0` inside a panel of your own.
@@ -406,6 +457,26 @@ class ScrollAreaBare extends Component
         </x-oc::scroll-area>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="round-theme border border-solid border-border flex font-0.8 flex-column max-inline-size-sm block-size-10">
+      <p class="m-0 pv-0.5 ph-0.7 font-semibold border-be-1 border-b-solid border-b-border">Activity</p>
+      <div class="oc-scroll-area oc-scroll-area--bare flex-1 oc-scroll-area--py-0.5 oc-scroll-area--px-0.75 min-block-0" tabindex="0" role="region" aria-label="Activity">
+        <p>Company 1 sent invoice 1.</p>
+        <p>Customer 1 paid invoice 1.</p>
+        <p>Customer 2 opened quote 2.</p>
+        <p>Company 1 added product 3.</p>
+        <p>Customer 3 signed contract 4.</p>
+        <p>Customer 1 asked a question.</p>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

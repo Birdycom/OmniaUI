@@ -210,6 +210,48 @@ class AuthSplit extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-authsplit">
+      <aside class="oc-block-authsplit-brand oc-block-authsplit-brand--photo" style="--oc-authsplit-photo: url('/img/blocks/auth-split-photo.webp')">
+        <a class="oc-block-authsplit-logo" href="#"><svg data-icon="mdi:home-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81zM12 3L2 12h3v8h6v-6h2v6h6v-8h3" /></svg> Company 1</a>
+        <blockquote class="oc-block-authsplit-quote">
+          <p>“One calm place for contacts, invoices and the day-to-day work.”</p>
+          <footer>User 1, founder</footer>
+        </blockquote>
+      </aside>
+      <div class="oc-block-authsplit-form">
+        <form class="oc-block-authsplit-card" action="#" method="post">
+          <h2 class="oc-block-authsplit-title">Welcome back</h2>
+          <p class="oc-block-authsplit-subtitle">Sign in to your workspace</p>
+          <div class="oc-block-authsplit-fields">
+            <div class="oc-field">
+              <label class="oc-field-label" for="oc-authsplit-email">E-mail</label>
+              <input class="oc-input" id="oc-authsplit-email" name="email" type="email" autocomplete="username" placeholder="name@company1.example" required>
+            </div>
+            <div class="oc-field">
+              <label class="oc-field-label" for="oc-authsplit-password">Password</label>
+              <div class="oc-input-reveal">
+                <input class="oc-input" id="oc-authsplit-password" name="password" type="password" autocomplete="current-password" required>
+                <button class="oc-input-reveal-button" type="button" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+              </div>
+            </div>
+            <div class="oc-block-authsplit-row">
+              <label><input class="oc-checkbox" type="checkbox" name="remember"> Remember me</label>
+              <a class="oc-link" href="#">Forgot password?</a>
+            </div>
+            <button class="oc-btn w-full" type="submit">Sign in</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    """
+}
+```
+
 ## Installation
 
 The command writes the file into your project; the code is yours from then on.

@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 export const cwd = process.cwd();
 export const CONFIG = "omnia.config.json";
-export const FRAMEWORKS = ["css", "vue", "react", "blade"];
+export const FRAMEWORKS = ["css", "vue", "react", "blade", "blood"];
 // Folder of the omniaui CLI (packages/ui/bin); the package root is one level up.
 export const binDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const requireFromProject = createRequire(path.join(cwd, "package.json"));
@@ -44,7 +44,7 @@ export async function loadConfig() {
   try { return await readJson(path.join(cwd, CONFIG)); } catch { return {}; }
 }
 
-/** Detect the flavour from package.json / composer.json: vue, react, blade (Laravel) or css. */
+/** Detect the flavour from package.json / composer.json / package.blood: vue, react, blade, blood or css. */
 export async function detectFramework() {
   let pkg = {};
   try { pkg = await readJson(path.join(cwd, "package.json")); } catch { /* no package.json */ }
@@ -55,7 +55,13 @@ export async function detectFramework() {
   if (!laravel) {
     try { const c = await readJson(path.join(cwd, "composer.json")); laravel = !!{ ...c.require, ...c["require-dev"] }["laravel/framework"]; } catch { /* no composer.json */ }
   }
-  return laravel ? "blade" : "css";
+  if (laravel) return "blade";
+  // Blood: package.blood present and no react/vue in package.json and no composer.json
+  if (await exists(path.join(cwd, "package.blood"))) {
+    const hasComposer = await exists(path.join(cwd, "composer.json"));
+    if (!hasComposer && !deps.vue && !deps.nuxt && !deps.react && !deps.next) return "blood";
+  }
+  return "css";
 }
 
 /** Pick the flavour: --framework flag, then config `framework`, then detection. */
@@ -70,6 +76,7 @@ export async function resolveFramework(flags) {
 export async function defaultDir(fw, legacyKind) {
   const laravel = await exists(path.join(cwd, "artisan"));
   if (fw === "blade") return "resources/views/components/oc";
+  if (fw === "blood") return "components";
   if (fw === "css") return legacyKind ? `omnia/${legacyKind}s` : laravel ? "resources/views/oc-snippets" : "oc-snippets";
   return laravel || (await exists(path.join(cwd, "resources/js"))) ? "resources/js/components/oc" : "src/components/oc";
 }

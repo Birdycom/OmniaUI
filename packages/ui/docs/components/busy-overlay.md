@@ -127,6 +127,25 @@ class SavePhotos extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn" type="button" command="show-modal" commandfor="oc-busy-overlay-demo" data-oc-busy-demo="">Save (demo: closes after 3 seconds)</button>
+    <dialog class="oc-busy-overlay" id="oc-busy-overlay-demo" closedby="none" aria-labelledby="oc-busy-overlay-demo-title" aria-describedby="oc-busy-overlay-demo-text">
+      <span class="oc-spinner" role="status" aria-label="Busy"></span>
+      <h2 class="oc-busy-overlay__title" id="oc-busy-overlay-demo-title">Saving…</h2>
+      <p class="oc-busy-overlay__text" id="oc-busy-overlay-demo-text">The photos are being processed. This can take a minute; please keep this page open.</p>
+    </dialog>
+    <script>
+    // Demo only: the real overlay stays open until the next page loads.
+    document.addEventListener("command", (e) => { if (e.source?.hasAttribute("data-oc-busy-demo")) setTimeout(() => document.getElementById("oc-busy-overlay-demo").close(), 3000); }, true);
+    </script>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/app-busy-overlay.css`. Colors are Omnia theme tokens only.

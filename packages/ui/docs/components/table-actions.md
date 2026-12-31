@@ -185,6 +185,38 @@ class TableActionsIconActions extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-table-wrap">
+      <table class="oc-table">
+        <thead><tr><th>Name</th><th>E-mail</th><th class="oc-table-actions">Actions</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Contact 1</td><td>info@contact1.example</td>
+            <td class="oc-table-actions oc-table-actions--icons oc-table-actions--tinted">
+              <a class="oc-table-actions-icon oc-table-actions-icon--success oc-tooltip" href="#demo" aria-label="View Contact 1" data-tooltip="View"><svg data-icon="mdi:eye-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9a3 3 0 0 1 3 3a3 3 0 0 1-3 3a3 3 0 0 1-3-3a3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5c-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0a9.821 9.821 0 0 0-17.64 0" /></svg></a>
+              <a class="oc-table-actions-icon oc-table-actions-icon--info oc-tooltip" href="#demo" aria-label="Edit Contact 1" data-tooltip="Edit"><svg data-icon="mdi:pencil-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a>
+              <button class="oc-table-actions-icon oc-table-actions-icon--destructive oc-tooltip" type="button" aria-label="Delete Contact 1" data-tooltip="Delete"><svg data-icon="mdi:trash-can-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button>
+            </td>
+          </tr>
+          <tr>
+            <td>Contact 3</td><td>info@contact3.example</td>
+            <td class="oc-table-actions oc-table-actions--icons oc-table-actions--tinted">
+              <a class="oc-table-actions-icon oc-table-actions-icon--success oc-tooltip" href="#demo" aria-label="View Contact 3" data-tooltip="View"><svg data-icon="mdi:eye-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9a3 3 0 0 1 3 3a3 3 0 0 1-3 3a3 3 0 0 1-3-3a3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5c-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0a9.821 9.821 0 0 0-17.64 0" /></svg></a>
+              <a class="oc-table-actions-icon oc-table-actions-icon--info oc-tooltip" href="#demo" aria-label="Edit Contact 3" data-tooltip="Edit"><svg data-icon="mdi:pencil-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a>
+              <button class="oc-table-actions-icon oc-table-actions-icon--destructive oc-tooltip" type="button" aria-label="Delete Contact 3" data-tooltip="Delete (locked)" disabled><svg data-icon="mdi:trash-can-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+}
+```
+
 ### Overflow menu
 
 With more actions, or on narrow screens, use one `.oc-table-actions-more` trigger and a `.oc-dropdown-menu[popover]`. The menu opens toward the start edge, because the column sits at the end of the row. The trigger stays highlighted while the menu is open.
@@ -337,6 +369,35 @@ class TableActionsOverflowMenu extends Component
         </tbody>
     </x-oc::table>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-table-wrap">
+      <table class="oc-table">
+        <thead><tr><th>Name</th><th>E-mail</th><th class="w-4"><span class="oc-visually-hidden">Actions</span></th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Contact 2</td><td>info@contact2.example</td>
+            <td class="oc-table-actions">
+              <button class="oc-table-actions-more" type="button" popovertarget="oc-table-actions-docs-menu" aria-label="Actions for Alan"></button>
+              <div class="oc-dropdown-menu" id="oc-table-actions-docs-menu" popover="">
+                <a class="oc-dropdown-item" href="#overflow-menu">View</a>
+                <a class="oc-dropdown-item" href="#overflow-menu">Edit</a>
+                <button class="oc-dropdown-item" type="button">Duplicate</button>
+                <div class="oc-dropdown-separator"></div>
+                <button class="oc-dropdown-item oc-dropdown-item--destructive" type="button">Delete</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+}
 ```
 
 ## Reference

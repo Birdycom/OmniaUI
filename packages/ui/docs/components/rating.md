@@ -105,6 +105,22 @@ class ProductRating extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-rating" style="--oc-rating: 4.5" role="img" aria-label="4.5 out of 5"></span>
+    <div class="oc-rating-summary">
+      <span class="oc-rating oc-rating--sm" style="--oc-rating: 4.2" role="img" aria-label="4.2 out of 5"></span>
+      <span class="oc-rating-summary__score">4.2</span>
+      <a class="oc-rating-summary__count" href="#reviews">128 reviews</a>
+    </div>
+    <span class="oc-rating oc-rating--lg" style="--oc-rating: 3" role="img" aria-label="3 out of 5"></span>
+    """
+}
+```
+
 ### Pick a rating
 
 Five radio buttons drawn as stars. Hover them and click one, or use the arrow keys.
@@ -186,6 +202,23 @@ class RateProduct extends Component
 </fieldset>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <fieldset class="oc-rating-input oc-rating-input--lg">
+      <legend>Your rating</legend>
+      <label><input type="radio" name="oc-rating-demo" value="1"><span>1 star</span></label>
+      <label><input type="radio" name="oc-rating-demo" value="2"><span>2 stars</span></label>
+      <label><input type="radio" name="oc-rating-demo" value="3"><span>3 stars</span></label>
+      <label><input type="radio" name="oc-rating-demo" value="4" checked><span>4 stars</span></label>
+      <label><input type="radio" name="oc-rating-demo" value="5"><span>5 stars</span></label>
+    </fieldset>
+    """
+}
+```
+
 ### Number of stars
 
 Five stars need nothing. Three to ten stars: the class `.oc-rating--max-N`. Any other number: `--oc-rating-max` as data next to the score. The wrappers pick the right one from `max`.
@@ -236,6 +269,18 @@ Blade:
 <x-oc::rating :value="2.5" :max="3" />
 <x-oc::rating :value="7.5" :max="10" />
 <x-oc::rating :value="9" :max="12" size="sm" />
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-rating oc-rating--max-3" style="--oc-rating: 2.5" role="img" aria-label="2.5 out of 3"></span>
+    <span class="oc-rating oc-rating--max-10" style="--oc-rating: 7.5" role="img" aria-label="7.5 out of 10"></span>
+    <span class="oc-rating oc-rating--sm" style="--oc-rating: 9; --oc-rating-max: 12" role="img" aria-label="9 out of 12"></span>
+    """
+}
 ```
 
 ## Reference

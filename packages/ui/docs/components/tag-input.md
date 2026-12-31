@@ -75,6 +75,25 @@ class ContactTags extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-tag-input" data-name="tags[]">
+      <span class="oc-tag">design <button class="oc-tag-remove" type="button" aria-label="Remove design">×</button></span>
+      <span class="oc-tag">internal <button class="oc-tag-remove" type="button" aria-label="Remove internal">×</button></span>
+      <input type="text" placeholder="Add tag..." aria-label="Add tag" list="oc-tag-options">
+    </div>
+    <div class="oc-tag-suggestions">
+      <button type="button">customer</button>
+      <button type="button">supplier</button>
+      <button type="button">partner</button>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/components.css`. Colors are theme tokens (`--oc-*`), so light and dark mode work without extra classes.

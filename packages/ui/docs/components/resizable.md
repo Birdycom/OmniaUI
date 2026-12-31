@@ -90,6 +90,19 @@ class Resizable extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-resizable inline-size-full block-size-11">
+      <div class="oc-resizable-panel oc-resizable-panel--resizable"><strong>Sidebar</strong><br>Drag the corner grip to resize.</div>
+      <div class="oc-resizable-panel"><strong>Content</strong><br>Takes the remaining space.</div>
+    </div>
+    """
+}
+```
+
 ### Vertical
 
 `.oc-resizable--vertical` stacks the panes; the first one resizes in height.
@@ -172,6 +185,19 @@ class ResizableVertical extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-resizable oc-resizable--vertical inline-size-cap-28 block-size-14">
+      <div class="oc-resizable-panel oc-resizable-panel--resizable"><strong>Editor</strong><br>Drag the grip down or up.</div>
+      <div class="oc-resizable-panel"><strong>Preview</strong><br>Takes the remaining height.</div>
+    </div>
+    """
+}
+```
+
 ### Free box
 
 `.oc-resizable-box` resizes in both directions, like a textarea.
@@ -247,6 +273,18 @@ class ResizableFreeBox extends Component
         <x-oc::resizable.panel>Resize me in both directions.</x-oc::resizable.panel>
     </x-oc::resizable>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-resizable oc-resizable-box inline-size-16 block-size-7">
+      <div class="oc-resizable-panel">Resize me in both directions.</div>
+    </div>
+    """
+}
 ```
 
 ## Reference

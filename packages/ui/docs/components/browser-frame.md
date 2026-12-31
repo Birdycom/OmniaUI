@@ -96,6 +96,26 @@ class BrowserFrame extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <figure class="oc-browser-frame max-inline-size-xl">
+      <div class="oc-browser-frame__bar">
+        <i></i><i></i><i></i>
+        <span class="oc-browser-frame__address">shop.example.com/collections/spring</span>
+        <span class="oc-browser-frame__actions" aria-hidden="true">↻ ⋮</span>
+      </div>
+      <div class="oc-browser-frame__view">
+        <div class="oc-media-art oc-media-art--5" role="img" aria-label="Screenshot of the spring collection page"></div>
+      </div>
+      <figcaption class="oc-browser-frame__caption">Spring collection, 2026 redesign</figcaption>
+    </figure>
+    """
+}
+```
+
 ### Minimal, dark, tilt and live content
 
 `--minimal` keeps only the dots; `--dark` darkens the chrome in both themes; `--tilt` adds a 3D angle that straightens on hover. With `--auto` the view takes the height of live content, here a [Card](./card.md).
@@ -243,6 +263,33 @@ class BrowserFrameVariants extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <figure class="oc-browser-frame oc-browser-frame--minimal inline-size-full">
+      <div class="oc-browser-frame__bar"><i></i><i></i><i></i></div>
+      <div class="oc-browser-frame__view"><div class="oc-media-art oc-media-art--2" role="img" aria-label="Dashboard screenshot"></div></div>
+    </figure>
+    <figure class="oc-browser-frame oc-browser-frame--dark inline-size-full">
+      <div class="oc-browser-frame__bar"><i></i><i></i><i></i><span class="oc-browser-frame__address">app.example.com</span><span class="oc-browser-frame__actions" aria-hidden="true">⋮</span></div>
+      <div class="oc-browser-frame__view"><div class="oc-media-art oc-media-art--3" role="img" aria-label="App screenshot"></div></div>
+    </figure>
+    <figure class="oc-browser-frame oc-browser-frame--tilt inline-size-full">
+      <div class="oc-browser-frame__bar"><i></i><i></i><i></i><span class="oc-browser-frame__address">shop.example.com</span></div>
+      <div class="oc-browser-frame__view"><div class="oc-media-art oc-media-art--4" role="img" aria-label="Shop screenshot"></div></div>
+    </figure>
+    <figure class="oc-browser-frame oc-browser-frame--auto inline-size-full">
+      <div class="oc-browser-frame__bar"><i></i><i></i><i></i><span class="oc-browser-frame__address">localhost:5173</span><span class="oc-browser-frame__actions" aria-hidden="true">↻</span></div>
+      <div class="oc-browser-frame__view p-1">
+        <div class="oc-card"><div class="oc-card-header"><h3 class="oc-card-title">Live HTML</h3><p class="oc-card-description">Any markup can sit in the view.</p></div></div>
+      </div>
+    </figure>
+    """
+}
+```
+
 ### Glow in the accent color
 
 `--glow` gives the frame a soft shadow in the accent color (`--oc-accent-from`, set with an `oc-accent--*` class around it); on hover the screenshot zooms in a little. The zoom stops under reduced motion.
@@ -321,6 +368,21 @@ class BrowserFrameGlow extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-accent--violet p-0.5 gap-1.5 grid inline-size-full align-items-start grid-cols-fit-64">
+    <figure class="oc-browser-frame oc-browser-frame--glow">
+      <div class="oc-browser-frame__bar"><i></i><i></i><i></i><span class="oc-browser-frame__address">app.example.com/customers</span></div>
+      <div class="oc-browser-frame__view"><img src="/img/blocks/data-table.jpg" alt="Customer list with filters"></div>
+    </figure>
+    </div>
+    """
+}
+```
+
 ### Compact frame with a body
 
 The short form used in the [showcase](./showcase.md#code-window): a `div.oc-browser-frame` with only the bar and one `.oc-browser-frame__body` (16 / 10, cropped from the top). The body is the screenshot itself, or a div for your own content. In the components: the `body` prop, with `bodyStyle` / `body-style` for the body.
@@ -389,6 +451,21 @@ class BrowserFrameBody extends Component
 <div>
     <x-oc::browser-frame body :src="$screenshot" alt="Dashboard with the figures of the day" class="oc-browser-frame--cap-24" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="p-0.5 gap-1.5 grid inline-size-full align-items-start grid-cols-fit-64">
+      <div class="oc-browser-frame">
+        <div class="oc-browser-frame__bar"><i></i><i></i><i></i></div>
+        <img class="oc-browser-frame__body" src="/img/blocks/dashboard-01.jpg" alt="Dashboard with the figures of the day">
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

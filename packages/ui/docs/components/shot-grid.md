@@ -125,6 +125,41 @@ class Screenshots extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-shot-grid inline-size-full">
+      <figure class="oc-shot">
+        <button type="button" command="show-modal" commandfor="oc-shot-view-1" aria-label="Open the screenshot: Dashboard"><img src="/img/blocks/dashboard-01.jpg" alt="Dashboard" loading="lazy" width="640" height="400"></button>
+        <figcaption>Dashboard with the figures of the day</figcaption>
+      </figure>
+      <figure class="oc-shot">
+        <button type="button" command="show-modal" commandfor="oc-shot-view-2" aria-label="Open the screenshot: Customer list"><img src="/img/blocks/data-table.jpg" alt="Customer list" loading="lazy" width="640" height="400"></button>
+        <figcaption>Customer list with filters</figcaption>
+      </figure>
+      <figure class="oc-shot">
+        <button type="button" command="show-modal" commandfor="oc-shot-view-3" aria-label="Open the screenshot: Product page"><img src="/img/blocks/product-detail.jpg" alt="Product page" loading="lazy" width="640" height="400"></button>
+        <figcaption>Product page with stock and documents</figcaption>
+      </figure>
+    </div>
+    <dialog class="oc-lightbox" id="oc-shot-view-1" closedby="any" aria-label="Dashboard">
+      <div class="oc-lightbox__bar"><h2 class="oc-lightbox__title">Dashboard with the figures of the day</h2><button type="button" class="oc-lightbox__close" command="close" commandfor="oc-shot-view-1" aria-label="Close">✕</button></div>
+      <div class="oc-lightbox__track"><figure class="oc-lightbox__slide"><div class="oc-lightbox__media"><img src="/img/blocks/dashboard-01.jpg" alt="Dashboard" width="640" height="400"></div></figure></div>
+    </dialog>
+    <dialog class="oc-lightbox" id="oc-shot-view-2" closedby="any" aria-label="Customer list">
+      <div class="oc-lightbox__bar"><h2 class="oc-lightbox__title">Customer list with filters</h2><button type="button" class="oc-lightbox__close" command="close" commandfor="oc-shot-view-2" aria-label="Close">✕</button></div>
+      <div class="oc-lightbox__track"><figure class="oc-lightbox__slide"><div class="oc-lightbox__media"><img src="/img/blocks/data-table.jpg" alt="Customer list" width="640" height="400"></div></figure></div>
+    </dialog>
+    <dialog class="oc-lightbox" id="oc-shot-view-3" closedby="any" aria-label="Product page">
+      <div class="oc-lightbox__bar"><h2 class="oc-lightbox__title">Product page with stock and documents</h2><button type="button" class="oc-lightbox__close" command="close" commandfor="oc-shot-view-3" aria-label="Close">✕</button></div>
+      <div class="oc-lightbox__track"><figure class="oc-lightbox__slide"><div class="oc-lightbox__media"><img src="/img/blocks/product-detail.jpg" alt="Product page" width="640" height="400"></div></figure></div>
+    </dialog>
+    """
+}
+```
+
 ### Browser frame with a product mark
 
 The frame has a neutral shadow. Add `.oc-browser-frame--glow` for a shadow in the accent color and a small zoom on hover.
@@ -212,6 +247,21 @@ class ShotGridScreenshotGridBrowserFrameWithA extends Component
     <x-oc::browser-frame class="oc-accent--green inline-size-cap-34" src="/img/blocks/dashboard-01.jpg" :alt="'Dashboard of '.$product"
         mark="mdi:chart-box-outline" mark-accent="green" />
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:chart-box-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-browser-frame oc-accent--green inline-size-cap-34">
+      <div class="oc-browser-frame__bar"><i></i><i></i><i></i></div>
+      <img class="oc-browser-frame__body" src="/img/blocks/dashboard-01.jpg" alt="Dashboard of Product 1" width="640" height="400">
+      <span class="oc-browser-frame__mark oc-icon-tile oc-icon-tile--lg oc-accent--green" aria-hidden="true">${my_app.icons.webicon("mdi:chart-box-outline")}</span>
+    </div>
+    """
+}
 ```
 
 ## Reference

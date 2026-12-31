@@ -164,6 +164,35 @@ class InvoiceLine extends Component
 </form>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:content-save-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- Standard: 2.5rem controls -->
+    <form class="gap-0.7 grid">
+      <div class="oc-field"><label class="oc-field-label" for="d-desc">Description</label><input class="oc-input" id="d-desc" value="Article 1"></div>
+      <div class="gap-0.7 grid grid-cols-1fr-1fr">
+        <div class="oc-field"><label class="oc-field-label" for="d-qty">Quantity</label><input class="oc-input" id="d-qty" value="2"></div>
+        <div class="oc-field"><label class="oc-field-label" for="d-vat">VAT</label><select class="oc-select" id="d-vat"><option>21%</option><option>6%</option></select></div>
+      </div>
+      <div class="gap-0.5 flex"><button class="oc-btn oc-btn--sm" type="submit">${my_app.icons.webicon("mdi:content-save-outline")}Save</button><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Cancel</button></div>
+    </form>
+
+    <!-- Compact: 2rem controls -->
+    <form class="oc-density-compact gap-0.7 grid">
+      <div class="oc-field"><label class="oc-field-label" for="oc-density-compact-desc">Description</label><input class="oc-input" id="oc-density-compact-desc" value="Article 1"></div>
+      <div class="gap-0.7 grid grid-cols-1fr-1fr">
+        <div class="oc-field"><label class="oc-field-label" for="oc-density-compact-qty">Quantity</label><input class="oc-input" id="oc-density-compact-qty" value="2"></div>
+        <div class="oc-field"><label class="oc-field-label" for="oc-density-compact-vat">VAT</label><select class="oc-select" id="oc-density-compact-vat"><option>21%</option><option>6%</option></select></div>
+      </div>
+      <div class="gap-0.5 flex"><button class="oc-btn oc-btn--sm" type="submit">${my_app.icons.webicon("mdi:content-save-outline")}Save</button><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Cancel</button></div>
+    </form>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/`. Colors are theme tokens, so light and dark mode work without extra classes.

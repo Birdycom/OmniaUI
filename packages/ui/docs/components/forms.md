@@ -100,6 +100,26 @@ class SignIn extends Component
 </form>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-cap-24">
+      <div class="oc-field">
+        <label class="oc-field-label" for="form-email">Email</label>
+        <input class="oc-input" id="form-email" type="email" placeholder="name@example.com">
+        <span class="oc-field-description">We'll never share your email.</span>
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="form-password">Password</label>
+        <input class="oc-input" id="form-password" type="password" placeholder="••••••••">
+      </div>
+    </div>
+    """
+}
+```
+
 ### Error state
 
 `aria-invalid="true"` colors the control; `.oc-field-error` holds the message (link it with `aria-describedby`).
@@ -177,6 +197,20 @@ class Account extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field inline-size-cap-24">
+      <label class="oc-field-label" for="form-username">Username</label>
+      <input class="oc-input" id="form-username" aria-invalid="true" aria-describedby="form-username-error" value="anna">
+      <span class="oc-field-error" id="form-username-error">This username is already taken.</span>
+    </div>
+    """
+}
+```
+
 ### Input group
 
 `.oc-input-addon` before or after the input, inside `.oc-input-group`.
@@ -238,6 +272,19 @@ class Website extends Component
     {{-- input-group passes its attributes, wire:model too, to the input --}}
     <x-oc::input-group prefix="https://" wire:model.blur="website" placeholder="example.com" aria-label="Website" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-input-group inline-size-cap-24">
+      <span class="oc-input-addon">https://</span>
+      <input class="oc-input" placeholder="example.com" aria-label="Website">
+    </div>
+    """
+}
 ```
 
 ### Select, textarea, checkbox, radio and switch
@@ -354,6 +401,31 @@ class Preferences extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-cap-24">
+      <div class="oc-field">
+        <label class="oc-field-label" for="form-country">Country</label>
+        <select class="oc-select" id="form-country"><option>Belgium</option><option>Netherlands</option><option>Germany</option></select>
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="form-message">Message</label>
+        <textarea class="oc-input" id="form-message" placeholder="Type here…" rows="3"></textarea>
+      </div>
+      <div class="gap-1 flex flex-wrap align-items-center">
+        <label class="gap-0.4 flex align-items-center"><input type="checkbox" class="oc-checkbox"> Remember me</label>
+        <label class="gap-0.4 flex align-items-center"><input type="radio" name="form-plan" class="oc-radio" checked> Free</label>
+        <label class="gap-0.4 flex align-items-center"><input type="radio" name="form-plan" class="oc-radio"> Pro</label>
+        <label class="oc-switch"><input type="checkbox" checked aria-label="Notifications"><span class="oc-switch-track"></span></label>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Horizontal field
 
 `.oc-field--horizontal` puts the label next to the control.
@@ -418,6 +490,19 @@ class ApiKey extends Component
         <x-oc::wire.input id="api-key" model="apiKey" readonly />
     </x-oc::form-field>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field oc-field--horizontal inline-size-cap-28">
+      <label class="oc-field-label" for="form-key">API key</label>
+      <input class="oc-input" id="form-key" value="sk-abc123…" readonly>
+    </div>
+    """
+}
 ```
 
 ### Filled form
@@ -626,6 +711,54 @@ class ContactForm extends Component
 </form>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <form class="oc-form oc-form--filled inline-size-cap-34" action="#" onsubmit="return false" novalidate>
+      <div class="oc-honeypot" aria-hidden="true">
+        <label for="filled-website">Leave this field empty</label>
+        <input type="text" id="filled-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="oc-field-group oc-field-group--row">
+        <div class="oc-field">
+          <label class="oc-field-label" for="filled-name">Name</label>
+          <input class="oc-input" id="filled-name" name="name" autocomplete="name" value="Customer 1">
+        </div>
+        <div class="oc-field">
+          <label class="oc-field-label" for="filled-email">E-mail</label>
+          <input class="oc-input" type="email" id="filled-email" name="email" value="customer1@" aria-invalid="true" aria-describedby="filled-email-error">
+          <p class="oc-field-error" id="filled-email-error">Fill in a valid e-mail address.</p>
+        </div>
+      </div>
+      <div class="oc-field-group oc-field-group--row">
+        <div class="oc-field">
+          <label class="oc-field-label" for="filled-phone">Phone <span class="oc-field-label__hint">(optional)</span></label>
+          <input class="oc-input" type="tel" id="filled-phone" name="phone" autocomplete="tel">
+        </div>
+        <div class="oc-field">
+          <label class="oc-field-label" for="filled-subject">What is it about?</label>
+          <select class="oc-select" id="filled-subject" name="subject">
+            <option value="">Choose a subject</option>
+            <option>A new project</option>
+            <option>Support</option>
+          </select>
+        </div>
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="filled-message">Your message</label>
+        <textarea class="oc-input oc-textarea" id="filled-message" name="message" rows="5"></textarea>
+      </div>
+      <div class="oc-form-actions">
+        <button class="oc-btn oc-btn--lg" type="submit">Send message</button>
+        <p class="oc-form-note">We only use your details to answer you. See the <a href="#privacy">privacy statement</a>.</p>
+      </div>
+    </form>
+    """
+}
+```
+
 ### While it sends
 
 Set `aria-busy="true"` on the `.oc-form` while it sends: the submit button dims and shows a progress cursor. Disable the button too, so it is not sent twice. [contact-form.js](https://omniaui.eu/ui/blocks/contact-form) does both.
@@ -728,6 +861,24 @@ class Newsletter extends Component
         </x-oc::button>
     </div>
 </form>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <form class="oc-form oc-form--filled inline-size-cap-34" aria-busy="true" action="#" onsubmit="return false">
+      <div class="oc-field">
+        <label class="oc-field-label" for="busy-email">E-mail</label>
+        <input class="oc-input" type="email" id="busy-email" value="info@company1.example">
+      </div>
+      <div class="oc-form-actions">
+        <button class="oc-btn oc-btn--lg" type="submit" disabled>Sending…</button>
+      </div>
+    </form>
+    """
+}
 ```
 
 ### Tooltip, required, label row
@@ -919,6 +1070,46 @@ class InvoiceContact extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:information-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field-group oc-field-group--row inline-size-cap-40">
+      <div class="oc-field" data-error-key="email">
+        <div class="oc-field-label-row">
+          <label class="oc-field-label" for="fx-email">
+            Email
+            <span class="oc-field-required" aria-hidden="true">*</span>
+          </label>
+          <span class="oc-tooltip oc-field-tooltip-wrap" data-tooltip="We send the invoice to this address.">
+            <button type="button" class="oc-field-tooltip" aria-label="More information" aria-describedby="fx-email-tip">
+              ${my_app.icons.webicon("mdi:information-outline")}
+            </button>
+            <span class="oc-visually-hidden" id="fx-email-tip">We send the invoice to this address.</span>
+          </span>
+        </div>
+        <input class="oc-input" id="fx-email" type="email" value="info@company1" required aria-required="true" aria-invalid="true" aria-describedby="email-error">
+        <p class="oc-field-error" id="email-error" role="alert">Fill in a valid e-mail address.</p>
+      </div>
+      <div class="oc-field">
+        <div class="oc-field-label-row">
+          <label class="oc-field-label" for="fx-reference">Reference</label>
+          <span class="oc-field-label-trailing">Up to 20 characters</span>
+        </div>
+        <input class="oc-input" id="fx-reference" maxlength="20" value="Order 1001" aria-describedby="fx-reference-help">
+        <p class="oc-field-description" id="fx-reference-help">Shown on the invoice.</p>
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label oc-visually-hidden" for="fx-search">Search customers</label>
+        <input class="oc-input" id="fx-search" type="search" placeholder="Search customers">
+      </div>
+    </div>
+    """
+}
+```
+
 ### Mask and validation
 
 An input can format while you type (`mask`: `iban`, `bic`, `vat`, `phone` or a pattern where `9` is a digit, `A` a letter and `*` anything) and check its value when you leave it (`validationType`: `iban` with the mod-97 check and the length per country, `bic`, `vat` for BE and NL, `email`, `phone`). The caret stays behind the character you typed. A wrong value gets `aria-invalid` and the field shows the `validationMessage`; it goes away as soon as the value is right. Type an IBAN with one wrong digit and press Tab. Prefixes and units stay in an [input group](./forms.md#input-group). Plain HTML and Blade use the small script `oc-input-mask.js` (`npx omniaui copy-js input-mask`).
@@ -1073,6 +1264,34 @@ class BankDetails extends Component
         <x-oc::wire.input id="postcode" model="postcode" blur mask="9999 AA" placeholder="1234 AB" />
     </x-oc::form-field>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field-group oc-field-group--row inline-size-cap-40">
+      <div class="oc-field">
+        <label class="oc-field-label" for="mask-iban">IBAN</label>
+        <input class="oc-input" id="mask-iban" name="iban" autocomplete="off" placeholder="BE68 5390 0754 7034" data-oc-mask="iban" data-oc-validate="iban" data-oc-validation-message="This is not a valid IBAN.">
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="mask-vat">VAT number</label>
+        <input class="oc-input" id="mask-vat" name="vat" autocomplete="off" placeholder="BE0123.456.749" data-oc-mask="vat" data-oc-validate="vat" data-oc-validation-message="Use a BE or NL VAT number, such as BE0123.456.749.">
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="mask-phone">Phone</label>
+        <input class="oc-input" id="mask-phone" name="phone" type="tel" placeholder="+32 470 12 34 56" data-oc-mask="phone" data-oc-validate="phone" data-oc-validation-message="Fill in a phone number.">
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="mask-postcode">Postcode (pattern 9999 AA)</label>
+        <input class="oc-input" id="mask-postcode" name="postcode" placeholder="1234 AB" data-oc-mask="9999 AA">
+      </div>
+    </div>
+    <script type="module" src="/js/oc-input-mask.js"></script>
+    """
+}
 ```
 
 ### Ledger fields
@@ -1258,6 +1477,42 @@ class InvoiceLineFields extends Component
         <x-oc::wire.select id="vat" model="vat" :options="['21' => '21%', '6' => '6%', '0' => '0%']" />
     </x-oc::form-field>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex flex-wrap gap-2 w-full">
+      <div class="oc-field oc-field--ledger inline-size-7" data-module="green">
+        <label class="oc-field-label" for="ledger-code">Code</label>
+        <input class="oc-input" id="ledger-code" value="A-1001">
+      </div>
+      <div class="oc-field oc-field--ledger grow shrink basis-12" data-module="green">
+        <label class="oc-field-label" for="ledger-description">Description</label>
+        <input class="oc-input" id="ledger-description" value="Consulting, November">
+      </div>
+      <div class="oc-field oc-field--ledger inline-size-5" data-module="green">
+        <label class="oc-field-label" for="ledger-qty">Qty</label>
+        <input class="oc-input" id="ledger-qty" inputmode="decimal" value="12">
+      </div>
+      <div class="oc-field oc-field--ledger w-6.5" data-module="green">
+        <label class="oc-field-label" for="ledger-unit">Unit</label>
+        <select class="oc-select" id="ledger-unit"><option>Hour</option><option>Day</option><option>Piece</option></select>
+      </div>
+      <div class="oc-field oc-field--ledger w-8.5" data-module="green">
+        <label class="oc-field-label" for="ledger-price">Price</label>
+        <div class="oc-input-group"><span class="oc-input-addon">EUR</span><input class="oc-input" id="ledger-price" inputmode="decimal" value="85.00"></div>
+      </div>
+      <div class="oc-field oc-field--ledger w-5.5" data-module="green">
+        <label class="oc-field-label" for="ledger-vat">VAT</label>
+        <select class="oc-select" id="ledger-vat"><option>21%</option><option>6%</option><option>0%</option></select>
+      </div>
+    </div>
+    <!-- On a control without a field: .oc-input--ledger, .oc-select--ledger, .oc-textarea--ledger, .oc-input-group--ledger -->
+    """
+}
 ```
 
 ## Reference

@@ -97,6 +97,22 @@ class StatusDotStatusRows extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-0.5 inline-size-cap-22">
+      <p class="oc-status"><span class="oc-status-dot oc-status-dot--working" aria-hidden="true"></span><span class="oc-status__text">Working · Reading src/styles/theme.css and three other files</span><span class="oc-status__meta">2:14</span></p>
+      <p class="oc-status"><span class="oc-status-dot oc-status-dot--waiting" aria-hidden="true"></span><span class="oc-status__text">Waiting for your answer</span></p>
+      <p class="oc-status"><span class="oc-status-dot oc-status-dot--done" aria-hidden="true"></span><span class="oc-status__text">Done · 3 files changed</span><span class="oc-status__meta">12 min</span></p>
+      <p class="oc-status"><span class="oc-status-dot oc-status-dot--error" aria-hidden="true"></span><span class="oc-status__text">Stopped: the build failed</span></p>
+      <p class="oc-status"><span class="oc-status-dot oc-status-dot--idle" aria-hidden="true"></span><span class="oc-status__text">Idle</span></p>
+    </div>
+    """
+}
+```
+
 ### Sizes, in a card and on its own
 
 `--sm` and `--lg` set the size. A dot without text next to it needs `role="img"` and an `aria-label`. `--oc-status-dot-color` takes any color.
@@ -214,6 +230,27 @@ class StatusDotSizesAndInACard extends Component
         <x-oc::status tone="working" meta="0:42">Checking the engine tests</x-oc::status>
     </article>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-1 inline-size-cap-24">
+      <div class="flex align-items-center gap-1">
+        <span class="oc-status-dot oc-status-dot--done oc-status-dot--sm" role="img" aria-label="Online"></span>
+        <span class="oc-status-dot oc-status-dot--done" role="img" aria-label="Online"></span>
+        <span class="oc-status-dot oc-status-dot--done oc-status-dot--lg" role="img" aria-label="Online"></span>
+        <span class="oc-status-dot oc-status-dot--lg" style="--oc-status-dot-color: var(--color-violet-60)" role="img" aria-label="Paused"></span>
+      </div>
+      <article class="oc-card p-1 grid gap-0.5">
+        <div class="flex align-items-center justify-between gap-0.5"><strong>Code review agent</strong><span class="oc-badge oc-badge--outline">Model 1</span></div>
+        <p class="oc-status"><span class="oc-status-dot oc-status-dot--working" aria-hidden="true"></span><span class="oc-status__text">Checking the engine tests</span><span class="oc-status__meta">0:42</span></p>
+      </article>
+    </div>
+    """
+}
 ```
 
 ### Status badge and status list
@@ -354,6 +391,31 @@ class StatusDotStatusBadgeAndStatusList extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-1 inline-size-cap-24">
+      <div class="flex align-items-center gap-0.5 flex-wrap">
+        <span class="oc-badge oc-badge--status" data-status="working"><span class="oc-status-dot oc-status-dot--working oc-status-dot--sm" aria-hidden="true"></span>Working</span>
+        <span class="oc-badge oc-badge--status" data-status="waiting">Waiting</span>
+        <span class="oc-badge oc-badge--status" data-status="done">Done</span>
+        <span class="oc-badge oc-badge--status" data-status="error">Error</span>
+        <span class="oc-badge oc-badge--status" data-status="idle">Idle</span>
+      </div>
+      <section class="oc-status-list oc-status-list--dim">
+        <h3 class="oc-status-list__head">2 idle</h3>
+        <ul>
+          <li class="oc-status-list__item"><span class="oc-status-dot oc-status-dot--idle oc-status-dot--sm" aria-hidden="true"></span><span class="oc-status-list__name">Import agent</span><span class="oc-status-list__meta">finished the customer list an hour ago</span></li>
+          <li class="oc-status-list__item"><span class="oc-status-dot oc-status-dot--idle oc-status-dot--sm" aria-hidden="true"></span><span class="oc-status-list__name">Mail agent</span><span class="oc-status-list__meta">nothing to send</span></li>
+        </ul>
+      </section>
+    </div>
+    """
+}
+```
+
 ### Save status for an editor
 
 The same row, ready for the five states of an editor: saving (the dot pulses), saved (with the time), unsaved changes, not saved and offline. It is a polite live region, so a screen reader says the new state without breaking in. React `SaveStatus`, Vue `OcSaveStatus` and Blade `<x-oc::save-status>` take `state`, `savedAt` and `labels` for another language.
@@ -425,6 +487,22 @@ class StatusDotStatusSaveStatus extends Component
     <span wire:loading wire:target="title"><x-oc::save-status state="saving" /></span>
     <span wire:loading.remove wire:dirty.remove wire:target="title"><x-oc::save-status state="saved" :saved-at="$savedAt" /></span>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.7 grid inline-size-cap-24">
+      <p class="oc-status" role="status" aria-live="polite" data-state="saving"><span class="oc-status-dot oc-status-dot--working" aria-hidden="true"></span><span class="oc-status__text">Saving…</span></p>
+      <p class="oc-status" role="status" aria-live="polite" data-state="saved"><span class="oc-status-dot oc-status-dot--done" aria-hidden="true"></span><span class="oc-status__text">Saved</span><span class="oc-status__meta">12:04</span></p>
+      <p class="oc-status" role="status" aria-live="polite" data-state="dirty"><span class="oc-status-dot oc-status-dot--waiting" aria-hidden="true"></span><span class="oc-status__text">Unsaved changes</span></p>
+      <p class="oc-status" role="status" aria-live="polite" data-state="error"><span class="oc-status-dot oc-status-dot--error" aria-hidden="true"></span><span class="oc-status__text">Not saved</span></p>
+      <p class="oc-status" role="status" aria-live="polite" data-state="offline"><span class="oc-status-dot oc-status-dot--idle" aria-hidden="true"></span><span class="oc-status__text">Offline: changes are kept on this device</span></p>
+    </div>
+    """
+}
 ```
 
 ### Sync status: online, queued, offline, compact
@@ -509,6 +587,23 @@ class SyncIndicator extends Component
     <x-oc::save-status :state="$queued ? 'queued' : 'online'" :count="$queued" />
     <button class="oc-btn oc-btn--outline oc-btn--sm" type="button" wire:click="sync">Sync now</button>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex flex-wrap inline-size-full align-items-center gap-row-0.7 gap-x-2">
+      <p class="oc-status" role="status" aria-live="polite" data-state="online"><span class="oc-status-dot oc-status-dot--done" aria-hidden="true"></span><span class="oc-status__text">Online</span></p>
+      <p class="oc-status" role="status" aria-live="polite" data-state="queued"><span class="oc-status-dot oc-status-dot--waiting" aria-hidden="true"></span><span class="oc-status__text">3 changes waiting to sync</span></p>
+      <p class="oc-status" role="status" aria-live="polite" data-state="offline"><span class="oc-status-dot oc-status-dot--idle" aria-hidden="true"></span><span class="oc-status__text">Offline: changes are kept on this device</span></p>
+      <button class="oc-btn oc-btn--outline oc-btn--sm gap-0.5" type="button" aria-label="Menu">Menu
+        <span class="oc-status oc-status--compact oc-tooltip" role="status" aria-live="polite" data-state="queued" data-tooltip="3 changes waiting to sync"><span class="oc-status-dot oc-status-dot--waiting" aria-hidden="true"></span><span class="oc-status__count" aria-hidden="true">3</span><span class="oc-status__text">3 changes waiting to sync</span></span>
+      </button>
+    </div>
+    """
+}
 ```
 
 ## Reference

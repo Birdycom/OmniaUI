@@ -121,6 +121,28 @@ class Command extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-command inline-size-cap-22">
+      <input class="oc-command-input" type="search" role="combobox" aria-expanded="true" aria-controls="oc-command-1-list" aria-autocomplete="list" aria-activedescendant="oc-command-1-1" placeholder="Type a command or search..." aria-label="Search commands">
+      <ul class="oc-command-list" role="listbox" id="oc-command-1-list">
+        <li class="oc-command-group-label" role="presentation">Suggestions</li>
+        <li class="oc-command-item" id="oc-command-1-1" role="option" aria-selected="true">New invoice <span class="oc-command-shortcut">Ctrl N</span></li>
+        <li class="oc-command-item" id="oc-command-1-2" role="option">Open contacts</li>
+        <li class="oc-command-separator" role="presentation" aria-hidden="true"></li>
+        <li class="oc-command-group-label" role="presentation">Settings</li>
+        <li class="oc-command-item" id="oc-command-1-3" role="option">Appearance</li>
+        <li class="oc-command-item" id="oc-command-1-4" role="option" aria-disabled="true">Billing</li>
+      </ul>
+      <div class="oc-command-empty" hidden>No results found.</div>
+    </div>
+    """
+}
+```
+
 ### Why it changed: onSelect and onQueryChange details
 
 0.19.0: `onSelect(item, details)` and `onQueryChange(query, details)` in React, and the `select` and `query-change` events in Vue, get `{ reason, source }` as their second argument: `reason` is `"select"`, `"input"` or `"clear"`, `source` is `"user"`, `"api"` or `"system"`. Existing handlers with one argument keep working. In plain HTML the script in the HTML tab gives the same details.
@@ -249,6 +271,73 @@ function onSelect(item: { label: string }, details: Details) {
 </template>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-0.7 inline-size-cap-22">
+      <div class="oc-command" id="oc-command-why">
+        <input class="oc-command-input" type="search" role="combobox" aria-expanded="true" aria-controls="oc-command-why-list" aria-autocomplete="list" aria-activedescendant="oc-command-why-1" placeholder="Search customers..." aria-label="Search customers">
+        <ul class="oc-command-list" role="listbox" id="oc-command-why-list">
+          <li class="oc-command-group-label" role="presentation">Customers</li>
+          <li class="oc-command-item" id="oc-command-why-1" role="option" aria-selected="true">Customer 1</li>
+          <li class="oc-command-item" id="oc-command-why-2" role="option">Customer 2</li>
+          <li class="oc-command-item" id="oc-command-why-3" role="option">Customer 3</li>
+        </ul>
+        <div class="oc-command-empty" hidden>No results found.</div>
+      </div>
+      <p class="oc-text-muted m-0" id="oc-command-why-log" role="status">Type, clear the search, use the arrow keys and Enter or click a row: the details show here.</p>
+    </div>
+    <script>
+      {
+        // Plain HTML: the same details as onQueryChange / onSelect (React) and query-change / select (Vue).
+        // Keyboard as in the wrappers: arrow up/down move the active row (aria-activedescendant), Enter selects it.
+        const command = document.getElementById("oc-command-why");
+        const input = command.querySelector(".oc-command-input");
+        const items = [...command.querySelectorAll(".oc-command-item")];
+        const label = command.querySelector(".oc-command-group-label");
+        const log = document.getElementById("oc-command-why-log");
+        const visible = () => items.filter((item) => !item.hidden && item.getAttribute("aria-disabled") !== "true");
+        const activate = (item) => {
+          for (const other of items) other.setAttribute("aria-selected", String(other === item));
+          if (item) input.setAttribute("aria-activedescendant", item.id);
+          else input.removeAttribute("aria-activedescendant");
+        };
+        const select = (item) => {
+          activate(item);
+          log.textContent = `select: "$${item.textContent}", reason "select", source "user"`;
+        };
+        input.addEventListener("input", () => {
+          const query = input.value.trim().toLowerCase();
+          for (const item of items) item.hidden = !item.textContent.toLowerCase().includes(query);
+          const shown = visible();
+          // No rows left: the group label goes too, only "No results found." stays.
+          label.hidden = !items.some((item) => !item.hidden);
+          command.querySelector(".oc-command-empty").hidden = !label.hidden;
+          activate(shown[0]);
+          log.textContent = `query-change: "$${input.value}", reason "$${input.value ? "input" : "clear"}", source "user"`;
+        });
+        input.addEventListener("keydown", (event) => {
+          const shown = visible();
+          const current = shown.findIndex((item) => item.getAttribute("aria-selected") === "true");
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            if (!shown.length) return;
+            const step = event.key === "ArrowDown" ? 1 : -1;
+            activate(shown[current < 0 ? (step > 0 ? 0 : shown.length - 1) : (current + step + shown.length) % shown.length]);
+          } else if (event.key === "Enter" && current >= 0) {
+            event.preventDefault();
+            select(shown[current]);
+          }
+        });
+        for (const item of items) item.addEventListener("click", () => select(item));
+      }
+    </script>
+    """
+}
+```
+
 ### Items as children
 
 Next to the `groups` / `items` data, the rows can be written as children: `<CommandGroup>` with `<CommandItem>` in React, `<OcCommandGroup>` / `<OcCommandItem>` in Vue. A row shows its own content (text, `<strong>`, an icon), is searched by its text (or `label`, `keywords`) and may have its own `onSelect` / `@select`. Filtering and the arrow keys and Enter work as before. The rows are read from the children as you write them (also inside fragments, `.map()` and `v-for`); a row inside your own wrapper component is not found, see [Items in your own component](./command.md#children-wrapper). Blade: `<x-oc::command.group>` and `<x-oc::command.item>` (markup only). A row is a flex line with a gap after a leading icon: React and Vue put the text after the icon in one `<span>` for you; in HTML and Blade wrap mixed text such as `<strong>New</strong> invoice` in a `<span>` yourself. Every row has an id (the input points at the active one with `aria-activedescendant`): `<palette id>-option-<value or label>`. In Blade the palette id is your `id` attribute, or a page-unique one; inside a Livewire component that one follows the component, but give the palette its own `id` when it is updated on its own.
@@ -375,6 +464,28 @@ class CommandChildren extends Component
         </x-oc::command.group>
     </x-oc::command>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-command inline-size-cap-24">
+      <input class="oc-command-input" type="search" role="combobox" aria-expanded="true" aria-controls="oc-command-2-list" aria-autocomplete="list" aria-activedescendant="oc-command-2-1" placeholder="Type a command or search..." aria-label="Search commands">
+      <ul class="oc-command-list" role="listbox" id="oc-command-2-list">
+        <li class="oc-command-group-label" role="presentation">Invoices</li>
+        <li class="oc-command-item" id="oc-command-2-1" role="option" aria-selected="true"><span><strong>New</strong> invoice</span> <span class="oc-command-shortcut">Ctrl N</span></li>
+        <li class="oc-command-item" id="oc-command-2-2" role="option">All invoices</li>
+        <li class="oc-command-separator" role="presentation" aria-hidden="true"></li>
+        <li class="oc-command-group-label" role="presentation">Customers</li>
+        <li class="oc-command-item" id="oc-command-2-3" role="option">Customer 1</li>
+        <li class="oc-command-item" id="oc-command-2-4" role="option">Customer 2</li>
+      </ul>
+      <div class="oc-command-empty" hidden>No results found.</div>
+    </div>
+    """
+}
 ```
 
 ### Items in your own component
@@ -656,6 +767,44 @@ class CommandCustomers extends Component
         </div>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- What the right version renders: every row is an li.oc-command-item in the list -->
+    <div class="gap-1 grid inline-size-full grid-cols-fit-56 align-items-stretch">
+      <div class="gap-0.5 grid grid-rows-auto-1fr">
+        <span class="oc-badge oc-badge--destructive justify-self-start">Wrong: own wrapper, customers missing</span>
+        <div class="oc-command block-size-full">
+          <input class="oc-command-input" type="search" role="combobox" aria-expanded="true" aria-controls="oc-command-3-list" aria-autocomplete="list" aria-activedescendant="oc-command-3-1" placeholder="Type a command or search..." aria-label="Search commands">
+          <ul class="oc-command-list" role="listbox" id="oc-command-3-list">
+            <li class="oc-command-group-label" role="presentation">Invoices</li>
+            <li class="oc-command-item" id="oc-command-3-1" role="option" aria-selected="true">New invoice</li>
+          </ul>
+          <div class="oc-command-empty" hidden="">No results found.</div>
+        </div>
+      </div>
+      <div class="gap-0.5 grid grid-rows-auto-1fr">
+        <span class="oc-badge oc-badge--success justify-self-start">Right: CommandItem in .map()</span>
+        <div class="oc-command block-size-full">
+          <input class="oc-command-input" type="search" role="combobox" aria-expanded="true" aria-controls="oc-command-4-list" aria-autocomplete="list" aria-activedescendant="oc-command-4-1" placeholder="Type a command or search..." aria-label="Search commands">
+          <ul class="oc-command-list" role="listbox" id="oc-command-4-list">
+            <li class="oc-command-group-label" role="presentation">Invoices</li>
+            <li class="oc-command-item" id="oc-command-4-1" role="option" aria-selected="true">New invoice</li>
+            <li class="oc-command-separator" role="presentation" aria-hidden="true"></li>
+            <li class="oc-command-group-label" role="presentation">Customers</li>
+            <li class="oc-command-item" id="oc-command-4-2" role="option">Customer 1</li>
+            <li class="oc-command-item" id="oc-command-4-3" role="option">Customer 2</li>
+          </ul>
+          <div class="oc-command-empty" hidden="">No results found.</div>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

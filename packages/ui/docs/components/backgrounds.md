@@ -97,6 +97,22 @@ class BackgroundsGridOrbsAndScanLines extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="round-theme overflow-hidden place-items-center grid relative inline-size-full isolate min-block-size-16">
+      <div class="oc-bg-grid oc-bg-grid--fade oc-bg-grid--size-32 oc-bg-grid--primary" aria-hidden="true"></div>
+      <div class="oc-orb oc-orb--drift -top-6 -left-4 oc-orb--strength-30" aria-hidden="true"></div>
+      <div class="oc-orb oc-orb--sm oc-accent--violet end-2 -bottom-3 oc-orb--strength-30" aria-hidden="true"></div>
+      <div class="oc-scanlines oc-scanlines--local oc-scanlines--primary" aria-hidden="true"></div>
+      <div class="relative font-1.5 font-bold text-foreground">Your content</div>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/`. Colors are theme tokens, so light and dark mode work without extra classes.

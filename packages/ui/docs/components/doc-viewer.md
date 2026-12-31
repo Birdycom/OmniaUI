@@ -132,6 +132,61 @@ class DocViewerDocumentViewer extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-doc-viewer-grid">
+      <figure class="oc-doc-viewer">
+        <figcaption class="oc-doc-viewer__bar">
+          <span class="oc-doc-viewer__label">Quote 1</span>
+          <span class="oc-doc-viewer__meta">PDF · 2.4 MB</span>
+          <button type="button" class="oc-doc-viewer__expand" command="show-modal" commandfor="oc-doc-viewer-demo-pdf" aria-label="Open Quote 1 full screen">⤢</button>
+        </figcaption>
+        <div class="oc-doc-viewer__frame">
+          <img src="/img/blocks/quote-lines.jpg" alt="First page of Quote 1" class="inline-size-full block-size-full block oc-doc-viewer-img--cover oc-doc-viewer-img--top-left" loading="lazy">
+        </div>
+      </figure>
+
+      <figure class="oc-doc-viewer oc-doc-viewer--video">
+        <figcaption class="oc-doc-viewer__bar">
+          <span class="oc-doc-viewer__label">Site visit</span>
+          <span class="oc-doc-viewer__meta">1:42</span>
+        </figcaption>
+        <div class="oc-doc-viewer__frame">
+          <img src="/img/blocks/auth-split-photo.webp" alt="Video still: site visit" class="inline-size-full block-size-full block oc-doc-viewer-img--cover" loading="lazy">
+          <button type="button" class="oc-doc-viewer__open" command="show-modal" commandfor="oc-doc-viewer-demo-video">Click for full screen</button>
+        </div>
+      </figure>
+    </div>
+
+    <dialog class="oc-doc-viewer-dialog" id="oc-doc-viewer-demo-pdf" closedby="any" aria-labelledby="oc-doc-viewer-demo-pdf-title">
+      <div class="oc-doc-viewer-dialog__bar">
+        <h2 class="oc-doc-viewer-dialog__title" id="oc-doc-viewer-demo-pdf-title">Quote 1</h2>
+        <div class="oc-doc-viewer-dialog__actions">
+          <a class="oc-btn oc-btn--outline oc-btn--sm" href="#quote-1.pdf">Download</a>
+          <button type="button" class="oc-doc-viewer-dialog__close" command="close" commandfor="oc-doc-viewer-demo-pdf" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="oc-doc-viewer-dialog__body">
+        <img src="/img/blocks/quote-lines.jpg" alt="Quote 1" class="inline-size-full block block-size-full object-contain" loading="lazy">
+      </div>
+    </dialog>
+
+    <dialog class="oc-doc-viewer-dialog oc-doc-viewer-dialog--video" id="oc-doc-viewer-demo-video" closedby="any" aria-labelledby="oc-doc-viewer-demo-video-title">
+      <div class="oc-doc-viewer-dialog__bar">
+        <h2 class="oc-doc-viewer-dialog__title" id="oc-doc-viewer-demo-video-title">Site visit</h2>
+        <button type="button" class="oc-doc-viewer-dialog__close" command="close" commandfor="oc-doc-viewer-demo-video" aria-label="Close">✕</button>
+      </div>
+      <div class="oc-doc-viewer-dialog__body">
+        <img src="/img/blocks/auth-split-photo.webp" alt="Site visit video" class="inline-size-full block block-size-full object-contain" loading="lazy">
+      </div>
+    </dialog>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/media-doc-viewer.css`. Colors are Omnia theme tokens only.

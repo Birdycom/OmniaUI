@@ -129,6 +129,30 @@ class TitlebarTitleBarWindow extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card oc-titlebar-window w-full p-0 overflow-hidden max-inline-size-sm block-size-16">
+      <header class="oc-titlebar">
+        <div class="oc-titlebar__main"><span class="oc-titlebar__title">App 1</span><span class="oc-titlebar__subtitle">Usage</span></div>
+        <div class="oc-titlebar__actions">
+          <button type="button" class="oc-titlebar__btn" aria-label="Refresh"><svg data-icon="mdi:refresh" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 0 0-8 8a8 8 0 0 0 8 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18a6 6 0 0 1-6-6a6 6 0 0 1 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z" /></svg></button>
+          <button type="button" class="oc-titlebar__btn" aria-label="Minimize"><svg data-icon="mdi:window-minimize" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14H4v-4h16" /></svg></button>
+          <button type="button" class="oc-titlebar__btn oc-titlebar__btn--close" aria-label="Close"><svg data-icon="mdi:close" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z" /></svg></button>
+        </div>
+      </header>
+      <div class="oc-titlebar-body p-1">
+        <p class="m-0">Scroll this area: the bar gets a hairline.</p>
+        <p>Drag the bar to move a frameless window; the buttons stay clickable.</p>
+        <p>Line 3</p><p>Line 4</p><p>Line 5</p><p>Line 6</p><p>Line 7</p><p>Line 8</p>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Bordered and small
 
 `--bordered` shows the hairline all the time (no scrolling body), `--sm` is a lower bar for a small widget.
@@ -253,6 +277,25 @@ class TitlebarTitleBarBorderedAndSmall extends Component
         </div>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-1 w-full max-inline-size-sm">
+      <div class="oc-card p-0 overflow-hidden">
+        <header class="oc-titlebar oc-titlebar--bordered"><div class="oc-titlebar__main"><span class="oc-titlebar__title">Settings</span></div><div class="oc-titlebar__actions"><button type="button" class="oc-titlebar__btn oc-titlebar__btn--close" aria-label="Close"><svg data-icon="mdi:close" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z" /></svg></button></div></header>
+        <div class="p-1">Content</div>
+      </div>
+      <div class="oc-card p-0 overflow-hidden">
+        <header class="oc-titlebar oc-titlebar--sm oc-titlebar--bordered"><div class="oc-titlebar__main"><span class="oc-titlebar__title">Timer</span><span class="oc-titlebar__subtitle">Focus block 2 of 4</span></div><div class="oc-titlebar__actions"><button type="button" class="oc-titlebar__btn oc-titlebar__btn--close" aria-label="Close"><svg data-icon="mdi:close" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z" /></svg></button></div></header>
+        <div class="p-1">Content</div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Electron and Tauri

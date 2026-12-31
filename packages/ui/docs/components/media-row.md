@@ -141,6 +141,31 @@ class UpNext extends Component
 </ul>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <ul class="oc-media-row-list max-inline-size-26" aria-label="Up next">
+      <li class="oc-media-row">
+        <div class="oc-media-thumb"><div class="oc-media-art oc-media-art--3"></div><span class="oc-media-thumb__duration">6:05</span></div>
+        <div class="oc-media-row__text"><h3 class="oc-media-row__title"><a href="#demo">Ten knots every sailor should know</a></h3><p class="oc-media-row__meta">Harbour TV · 98K views</p></div>
+        <button type="button" class="oc-media-row__menu" popovertarget="oc-media-row-menu" aria-label="More actions">⋮</button>
+      </li>
+      <li class="oc-media-row">
+        <div class="oc-media-thumb"><div class="oc-media-art oc-media-art--5"></div><span class="oc-media-thumb__badge oc-media-thumb__badge--live">LIVE</span></div>
+        <div class="oc-media-row__text"><h3 class="oc-media-row__title"><a href="#demo">Regatta day: the final race, live from the start line</a></h3><p class="oc-media-row__meta">Harbour TV · 1.4K watching</p></div>
+        <button type="button" class="oc-media-row__menu" popovertarget="oc-media-row-menu" aria-label="More actions">⋮</button>
+      </li>
+    </ul>
+    <div class="oc-dropdown-menu" id="oc-media-row-menu" popover="">
+      <a class="oc-dropdown-item" href="#demo">Add to queue</a>
+      <a class="oc-dropdown-item" href="#demo">Save to playlist</a>
+    </div>
+    """
+}
+```
+
 ### Numbered playlist
 
 `.oc-media-row-list--numbered` on an `<ol>` adds a number column from a CSS counter. `aria-current="true"` tints the row and swaps the number for a play mark.
@@ -245,6 +270,29 @@ class Playlist extends Component
         <x-oc::media-row href="/watch" :title="$part['title']" :meta="$part['meta']" :current="$part['current']" :thumb="$part['thumb']" />
     @endforeach
 </ol>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <ol class="oc-media-row-list oc-media-row-list--numbered max-inline-size-26" aria-label="Playlist: Cabin build">
+      <li class="oc-media-row">
+        <div class="oc-media-thumb"><div class="oc-media-art"></div><span class="oc-media-thumb__duration">9:12</span><progress class="oc-media-thumb__progress" value="100" max="100" aria-label="Watched">100%</progress></div>
+        <div class="oc-media-row__text"><h3 class="oc-media-row__title"><a href="#numbered">Part 1: clearing the site</a></h3><p class="oc-media-row__meta">North Studio</p></div>
+      </li>
+      <li class="oc-media-row" aria-current="true">
+        <div class="oc-media-thumb"><div class="oc-media-art oc-media-art--2"></div><span class="oc-media-thumb__duration">14:40</span><progress class="oc-media-thumb__progress" value="30" max="100" aria-label="Watched 30%">30%</progress></div>
+        <div class="oc-media-row__text"><h3 class="oc-media-row__title"><a href="#numbered">Part 2: walls and windows</a></h3><p class="oc-media-row__meta">North Studio</p></div>
+      </li>
+      <li class="oc-media-row">
+        <div class="oc-media-thumb"><div class="oc-media-art oc-media-art--4"></div><span class="oc-media-thumb__duration">18:32</span></div>
+        <div class="oc-media-row__text"><h3 class="oc-media-row__title"><a href="#numbered">Part 3: the roof goes on</a></h3><p class="oc-media-row__meta">North Studio</p></div>
+      </li>
+    </ol>
+    """
+}
 ```
 
 ## Reference

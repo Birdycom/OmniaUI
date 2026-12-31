@@ -130,6 +130,29 @@ class ProjectHeader extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <header class="oc-page-header oc-page-header--bordered w-full">
+      <div class="oc-page-header-back"><a class="oc-back-link" href="#demo">Projects</a></div>
+      <div class="oc-page-header-main">
+        <div class="oc-page-header-text">
+          <h2 class="oc-page-header-title">Kitchen renovation <span class="oc-badge oc-badge--success">Active</span></h2>
+          <p class="oc-page-header-subtitle">Street 1, City 1 - started 2 September 2026.</p>
+          <div class="oc-page-header-meta"><span>Owner: Contact 1</span><span>Updated 2 hours ago</span></div>
+        </div>
+        <div class="oc-page-header-actions">
+          <button class="oc-btn oc-btn--outline" type="button">Share</button>
+          <button class="oc-btn" type="button">New quote</button>
+        </div>
+      </div>
+    </header>
+    """
+}
+```
+
 ### Small, in a narrow column
 
 The same markup in a 20rem box: the actions wrap under the title because the container is narrow, even on a wide screen. `--sm` shrinks the title for sub pages. `--sticky` keeps the header on top while the page scrolls.
@@ -213,6 +236,26 @@ class InvoicesHeader extends Component
         <x-slot:actions><x-oc::button size="sm" wire:click="newInvoice">New invoice</x-oc::button></x-slot:actions>
     </x-oc::page-header>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="round-theme border border-solid border-border p-inline-1 pv-0 w-full max-w-xs">
+      <header class="oc-page-header oc-page-header--sm">
+        <div class="oc-page-header-main">
+          <div class="oc-page-header-text">
+            <h2 class="oc-page-header-title">Invoices</h2>
+            <p class="oc-page-header-subtitle">128 invoices, 3 overdue.</p>
+          </div>
+          <div class="oc-page-header-actions"><button class="oc-btn oc-btn--sm" type="button">New invoice</button></div>
+        </div>
+      </header>
+    </div>
+    """
+}
 ```
 
 ## Reference

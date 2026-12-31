@@ -96,6 +96,21 @@ class IconListIconRows extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:database-sync-outline mdi:file-document-outline mdi:shield-lock-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <ul class="oc-icon-list inline-size-cap-26">
+      <li>${my_app.icons.webicon("mdi:shield-lock-outline")}Internal tools behind a login</li>
+      <li>${my_app.icons.webicon("mdi:database-sync-outline")}Links between existing systems</li>
+      <li>${my_app.icons.webicon("mdi:file-document-outline")}Reports and exports</li>
+    </ul>
+    """
+}
+```
+
 ### Points
 
 #### Icon list - points
@@ -177,6 +192,20 @@ class IconListPoints extends Component
 <div>
     <x-oc::icon-list variant="points" accent="violet" class="inline-size-cap-30" :items="$points" />
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:account-key-outline mdi:server-security --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <ul class="oc-icon-list oc-icon-list--points inline-size-cap-30">
+      <li><span class="oc-icon-tile oc-icon-tile--sm oc-accent--violet" aria-hidden="true">${my_app.icons.webicon("mdi:server-security")}</span><span class="oc-icon-list__title">Runs on your own server</span><span class="oc-icon-list__text">Your data does not leave the building.</span></li>
+      <li><span class="oc-icon-tile oc-icon-tile--sm oc-accent--violet" aria-hidden="true">${my_app.icons.webicon("mdi:account-key-outline")}</span><span class="oc-icon-list__title">Only for your team</span><span class="oc-icon-list__text">Sign in with the accounts you already have.</span></li>
+    </ul>
+    """
+}
 ```
 
 ### Accent list, badges and tagline
@@ -272,6 +301,24 @@ class IconListAccentListBadgesAndTagline extends Component
 <div class="oc-accent--green inline-size-cap-34">
     <x-oc::icon-list variant="accent" :pills="['Web app', 'Since 2020']" tagline="Plan every shift in one view" :items="$features" note="The demo resets every hour." />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-accent--green inline-size-cap-34">
+      <div class="oc-badge-row"><span class="oc-pill">Web app</span><span class="oc-pill">Since 2020</span></div>
+      <p class="oc-tagline--accent">Plan every shift in one view</p>
+      <ul class="oc-list--accent">
+        <li>Drag a shift to another day.</li>
+        <li>Everyone sees their own schedule on the phone.</li>
+      </ul>
+      <p class="oc-note">The demo resets every hour.</p>
+    </div>
+    """
+}
 ```
 
 ## Reference

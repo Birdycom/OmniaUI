@@ -127,6 +127,34 @@ class SymbolCard extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-entity-card max-inline-size-34">
+      <div class="oc-entity-card__grid">
+        <div class="oc-entity-card__frame"><span class="oc-entity-card__glyph" aria-hidden="true">☥</span></div>
+        <div class="oc-entity-card__body">
+          <p class="oc-entity-card__eyebrow">Symbol · Ancient Egypt</p>
+          <h3 class="oc-entity-card__title">Ankh</h3>
+          <p class="oc-entity-card__description">The sign of life. Often held by gods in temple reliefs.</p>
+          <dl class="oc-entity-card__facts">
+            <dt>Code</dt><dd>S34</dd>
+            <dt>Period</dt><dd>Early Dynastic onwards</dd>
+            <dt>Reading</dt><dd>ʿnḫ</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="oc-entity-card__footer">
+        <span class="oc-badge oc-badge--secondary">Life</span>
+        <span class="oc-badge oc-badge--secondary">Amulet</span>
+      </div>
+    </article>
+    """
+}
+```
+
 ### Picture, stacked and small
 
 A picture fills the frame. `--stacked` puts the frame on top (good for grids); `--sm` is a compact list item.
@@ -222,6 +250,34 @@ class CollectionCards extends Component
         <x-oc::entity-card size="sm" :glyph="$sign['glyph']" :title="$sign['title']" :description="$sign['description']" />
     @endforeach
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-entity-card oc-entity-card--stacked">
+      <div class="oc-entity-card__grid">
+        <div class="oc-entity-card__frame"><img src="/img/shop/product-4.svg" alt="Clay pot" width="240" height="240"></div>
+        <div class="oc-entity-card__body"><p class="oc-entity-card__eyebrow">Collection · Room 4</p><h3 class="oc-entity-card__title">Clay pot</h3><p class="oc-entity-card__description">Hand-thrown, 3rd century.</p></div>
+      </div>
+    </article>
+
+    <article class="oc-entity-card oc-entity-card--sm">
+      <div class="oc-entity-card__grid">
+        <div class="oc-entity-card__frame"><span class="oc-entity-card__glyph" aria-hidden="true">☉</span></div>
+        <div class="oc-entity-card__body"><h3 class="oc-entity-card__title">Ra</h3><p class="oc-entity-card__description">Sun disk · N5</p></div>
+      </div>
+    </article>
+    <article class="oc-entity-card oc-entity-card--sm">
+      <div class="oc-entity-card__grid">
+        <div class="oc-entity-card__frame"><span class="oc-entity-card__glyph" aria-hidden="true">☾</span></div>
+        <div class="oc-entity-card__body"><h3 class="oc-entity-card__title">Iah</h3><p class="oc-entity-card__description">Moon · N11</p></div>
+      </div>
+    </article>
+    """
+}
 ```
 
 ## Reference

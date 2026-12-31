@@ -117,6 +117,23 @@ class LabelColor extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <fieldset class="oc-color-select" role="radiogroup" aria-label="Label color">
+      <label class="oc-color-select-option" style="--oc-swatch: var(--color-vividblue-95)"><input type="radio" name="color" value="blue" checked><span class="oc-color-select-swatch"></span><span class="oc-color-select-name">Blue</span></label>
+      <label class="oc-color-select-option" style="--oc-swatch: var(--color-teal-80)"><input type="radio" name="color" value="teal"><span class="oc-color-select-swatch"></span><span class="oc-color-select-name">Teal</span></label>
+      <label class="oc-color-select-option" style="--oc-swatch: var(--color-green-60)"><input type="radio" name="color" value="green"><span class="oc-color-select-swatch"></span><span class="oc-color-select-name">Green</span></label>
+      <label class="oc-color-select-option" style="--oc-swatch: var(--color-orange-95)"><input type="radio" name="color" value="orange"><span class="oc-color-select-swatch"></span><span class="oc-color-select-name">Orange</span></label>
+      <label class="oc-color-select-option" style="--oc-swatch: var(--color-red-70)"><input type="radio" name="color" value="red"><span class="oc-color-select-swatch"></span><span class="oc-color-select-name">Red</span></label>
+      <label class="oc-color-select-option oc-tooltip" style="--oc-swatch: var(--color-purple-40)" data-tooltip="Purple, in use"><input type="radio" name="color" value="purple" disabled><span class="oc-color-select-swatch"></span><span class="oc-color-select-name">Purple (in use)</span></label>
+    </fieldset>
+    """
+}
+```
+
 ### List with names, in a popover
 
 `--list` shows a row per color with its name. Put it in a native `popover` to get a dropdown "select" without JavaScript.
@@ -224,6 +241,24 @@ class ColorSelectListInAPopover extends Component
         ]" />
     </x-oc::popover>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" popovertarget="oc-color-select-pop">Choose color</button>
+    <div class="oc-popover" id="oc-color-select-pop" popover="">
+      <fieldset class="oc-color-select oc-color-select--list" role="radiogroup" aria-label="Category color">
+        <label class="oc-color-select-option" style="--oc-swatch: var(--color-vividblue-95)"><input type="radio" name="cat-color" value="blue"><span class="oc-color-select-swatch"></span><span class="oc-color-select-name">Blue</span></label>
+        <label class="oc-color-select-option" style="--oc-swatch: var(--color-green-60)"><input type="radio" name="cat-color" value="green" checked><span class="oc-color-select-swatch"></span><span class="oc-color-select-name">Green</span></label>
+        <label class="oc-color-select-option" style="--oc-swatch: var(--color-orange-95)"><input type="radio" name="cat-color" value="orange"><span class="oc-color-select-swatch"></span><span class="oc-color-select-name">Orange</span></label>
+        <label class="oc-color-select-option" style="--oc-swatch: var(--color-red-70)"><input type="radio" name="cat-color" value="red"><span class="oc-color-select-swatch"></span><span class="oc-color-select-name">Red</span></label>
+      </fieldset>
+    </div>
+    """
+}
 ```
 
 ## Reference

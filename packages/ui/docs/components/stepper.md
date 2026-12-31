@@ -101,6 +101,21 @@ class SetupWizard extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <ol class="oc-stepper" aria-label="Setup steps">
+      <li><button class="oc-stepper-item oc-stepper-item--done" type="button"><span><span class="oc-stepper-label">Company</span><span class="oc-stepper-meta">1/4</span></span></button></li>
+      <li><button class="oc-stepper-item oc-stepper-item--active" type="button" aria-current="step"><span><span class="oc-stepper-label">Invoicing</span><span class="oc-stepper-meta">2/4</span></span></button></li>
+      <li><button class="oc-stepper-item" type="button" disabled><span><span class="oc-stepper-label">Banking</span><span class="oc-stepper-meta">3/4</span></span></button></li>
+      <li><button class="oc-stepper-item" type="button" disabled><span><span class="oc-stepper-label">Team</span><span class="oc-stepper-meta">4/4</span></span></button></li>
+    </ol>
+    """
+}
+```
+
 ### Steps you may open
 
 By default only done steps and the active one can be clicked. `isStepEnabled(index)` (React and Vue) decides it per step: here Team can already be opened while Banking waits for the step before it. You see the difference: a step you may open has a solid outline, a coloured number, a pointer and a hover; a step you may not open is a disabled button, dimmed with a dashed outline and a not-allowed cursor. Blade: `'enabled' => true|false` per step. `aria-current="step"` stays on the active step only.
@@ -202,6 +217,21 @@ class StepperEnabledSteps extends Component
         ['label' => 'Team', 'enabled' => true],
     ]" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <ol class="oc-stepper" aria-label="Setup steps">
+      <li><button class="oc-stepper-item oc-stepper-item--done" type="button"><span><span class="oc-stepper-label">Company</span><span class="oc-stepper-meta">1/4</span></span></button></li>
+      <li><button class="oc-stepper-item oc-stepper-item--active" type="button" aria-current="step"><span><span class="oc-stepper-label">Invoicing</span><span class="oc-stepper-meta">2/4</span></span></button></li>
+      <li><button class="oc-stepper-item" type="button" disabled><span><span class="oc-stepper-label">Banking</span><span class="oc-stepper-meta">3/4</span></span></button></li>
+      <li><button class="oc-stepper-item" type="button"><span><span class="oc-stepper-label">Team</span><span class="oc-stepper-meta">4/4</span></span></button></li>
+    </ol>
+    """
+}
 ```
 
 ## Reference

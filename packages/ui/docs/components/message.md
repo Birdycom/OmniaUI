@@ -222,6 +222,53 @@ class Conversation extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-message-list max-inline-size-xl" role="log" aria-label="Conversation with Customer 1">
+      <div class="oc-message-divider"><span>Tuesday 14 October</span></div>
+
+      <article class="oc-message" aria-label="Customer 1, 09:12">
+        <span class="oc-avatar oc-message__avatar">C1</span>
+        <div class="oc-message__bubble">
+          <p class="oc-message__sender">Customer 1</p>
+          <div class="oc-message__text"><p>Morning Tom! The worktop supplier sent two samples for Project 1.</p></div>
+          <p class="oc-message__meta"><time datetime="2026-10-14T09:12">09:12</time></p>
+        </div>
+      </article>
+      <article class="oc-message oc-message--continued" id="oc-message-demo-question" aria-label="Customer 1, 09:13">
+        <span class="oc-avatar oc-message__avatar">C1</span>
+        <div class="oc-message__bubble">
+          <div class="oc-message__text">
+            <p>Which finish should we order?</p>
+            <ul><li><strong>Calacatta</strong> matt, 20 mm</li><li><strong>Nero Marquina</strong> polished, 12 mm</li></ul>
+            <p>Details are on the <a href="#supplier-sheet">supplier sheet</a>.</p>
+          </div>
+          <p class="oc-message__meta"><time datetime="2026-10-14T09:13">09:13</time></p>
+        </div>
+      </article>
+
+      <article class="oc-message oc-message--out" aria-label="You, 09:20">
+        <span class="oc-avatar oc-message__avatar">C6</span>
+        <div class="oc-message__bubble">
+          <a class="oc-message__quote" tabindex="0"><strong>Customer 1</strong><span>Which finish should we order? Calacatta matt, 20 mm or Nero Marquina polished, 12 mm</span></a>
+          <div class="oc-message__text"><p>Calacatta matt. The client wants the lighter look next to the oak fronts.</p></div>
+          <p class="oc-message__meta"><time datetime="2026-10-14T09:20">09:20</time><span class="oc-message__status oc-message__status--read"><svg data-icon="mdi:check-all" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.41 13.41L6 19l1.41-1.42L1.83 12m20.41-6.42L11.66 16.17L7.5 12l-1.43 1.41L11.66 19l12-12M18 7l-1.41-1.42l-6.35 6.35l1.42 1.41z" /></svg>Read</span></p>
+        </div>
+        <div class="oc-message__actions">
+          <button type="button" class="oc-message__action" aria-label="Reply to this message"><svg data-icon="mdi:reply-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 9.8v.9l1.7.3c2.6.4 4.5 1.4 5.9 2.7c-1.7-.5-3.5-.8-5.6-.8H8v1.3L5.8 12zM10 5l-7 7l7 7v-4.1c5 0 8.5 1.6 11 5.1c-1-5-4-10-11-11" /></svg></button>
+          <button type="button" class="oc-message__action oc-message__action--destructive" aria-label="Delete this message"><svg data-icon="mdi:trash-can-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button>
+        </div>
+      </article>
+
+      <div class="oc-message-divider oc-message-divider--system" role="note"><span>Customer 1 marked this question as answered</span></div>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/parts/media-message.css`. Colors are Omnia theme tokens only.

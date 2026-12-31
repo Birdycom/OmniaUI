@@ -117,6 +117,28 @@ class SiteHeader extends Component
 </x-oc::block.site-header>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <header class="oc-site-header oc-site-header--container">
+      <div class="oc-container oc-site-header__inner">
+        <a class="oc-site-header__brand" href="/"><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">&#9670;</span>Company <span class="oc-text-gradient">1</span></a>
+        <button class="oc-site-header__toggle" popovertarget="site-nav" aria-label="Menu">&#9776;</button>
+        <nav class="oc-site-header__nav" id="site-nav" popover aria-label="Main">
+          <a href="#software" aria-current="page">Software</a>
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a class="oc-btn oc-btn--gradient oc-btn--sm" href="#contact">Start a project</a>
+        </nav>
+      </div>
+    </header>
+    """
+}
+```
+
 ### Folds at its own width
 
 By default the menu folds into the menu button when the _window_ is narrower than 860px. With `.oc-site-header--container` it folds when the _header itself_ is narrower than 860px (53.75rem): for a header in a narrow column, a card, a preview or a side panel. The open menu opens right under that header and is as wide as the header. Below: the same header in a wide box of 56rem (full menu; scroll sideways when this page is narrower) and in a box of 24rem (menu button); open the menu in the narrow one. React `<BlockSiteHeader container>`, Vue `<OcBlockSiteHeader container>`, Blade `<x-oc::block.site-header class="oc-site-header--container">` (the class merges onto the header).
@@ -343,6 +365,61 @@ class SiteHeaderContainer extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:menu --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- The header folds at its own width: here in a column of 24rem, also on a wide screen. -->
+    <div class="gap-1.5 grid inline-size-full">
+      <div class="round-theme border-solid border border-border cq-inline overflow-x-auto">
+        <div class="min-inline-size-4xl">
+          <header class="oc-site-header oc-site-header--container">
+            <div class="oc-container oc-site-header__inner">
+              <a class="oc-site-header__brand" href="#">
+                <span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">◆</span>
+                Company 1
+              </a>
+              <button class="oc-site-header__toggle" popovertarget="site-nav-wide" aria-label="Menu">
+                ${my_app.icons.webicon("mdi:menu")}
+              </button>
+              <nav class="oc-site-header__nav" id="site-nav-wide" popover="" aria-label="Main (wide box)">
+                <a href="#product" aria-current="page">Product</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#customers">Customers</a>
+                <a href="#about">About</a>
+                <a class="oc-btn oc-btn--gradient oc-btn--sm oc-site-header__cta" href="#contact">Contact</a>
+              </nav>
+            </div>
+          </header>
+        </div>
+      </div>
+      <div class="round-theme border-solid border border-border inline-size-sm max-inline-full">
+        <header class="oc-site-header oc-site-header--container">
+          <div class="oc-container oc-site-header__inner">
+            <a class="oc-site-header__brand" href="#">
+              <span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">◆</span>
+              Company 1
+            </a>
+            <button class="oc-site-header__toggle" popovertarget="site-nav-narrow" aria-label="Menu">
+              ${my_app.icons.webicon("mdi:menu")}
+            </button>
+            <nav class="oc-site-header__nav" id="site-nav-narrow" popover="" aria-label="Main (narrow box)">
+              <a href="#product" aria-current="page">Product</a>
+              <a href="#pricing">Pricing</a>
+              <a href="#customers">Customers</a>
+              <a href="#about">About</a>
+              <a class="oc-btn oc-btn--gradient oc-btn--sm oc-site-header__cta" href="#contact">Contact</a>
+            </nav>
+          </div>
+        </header>
+      </div>
+    </div>
+    """
+}
+```
+
 ### With a brand mark
 
 A [brand mark](https://omniaui.eu/ui/components/brand-mark) as the logo, a webicon in the menu button (a block, so the button is as tall as a line of text) and the call to action as `.oc-site-header__cta`: in the open mobile menu it gets room above it.
@@ -484,6 +561,34 @@ class SiteHeaderBrandMark extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:menu --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+                <div class="oc-block-stage">
+    <header class="oc-site-header oc-site-header--container">
+      <div class="oc-container oc-site-header__inner">
+        <a class="oc-brand-mark" href="#" aria-label="Company 1, home">
+          <svg class="oc-brand-mark__icon" viewBox="0 0 40 40" aria-hidden="true"><defs><lineargradient id="oc-hdr-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--oc-brand-1)" /><stop offset="1" stop-color="var(--oc-brand-2)" /></lineargradient></defs><rect width="40" height="40" rx="10" fill="url(#oc-hdr-brand)" /><path d="M12 27V13h9a5 5 0 0 1 0 10h-5v4z" fill="var(--oc-background)" /></svg>
+          <span class="oc-brand-mark__text"><span class="oc-brand-mark__word">Company<span class="oc-brand-mark__accent">1</span></span><span class="oc-brand-mark__tagline">Software &amp; IT</span></span>
+        </a>
+        <button class="oc-site-header__toggle" popovertarget="site-nav-brand" aria-label="Menu">${my_app.icons.webicon("mdi:menu")}</button>
+        <nav class="oc-site-header__nav" id="site-nav-brand" popover="" aria-label="Main">
+          <a href="#software" aria-current="page">Software</a>
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a class="oc-btn oc-btn--gradient oc-btn--sm oc-site-header__cta" href="#contact">Start a project</a>
+        </nav>
+      </div>
+    </header>
+                </div>
+    """
+}
+```
+
 ### With reading progress
 
 `.oc-site-header__progress` is a thin gradient line at the bottom of the header that fills while you scroll the page: a scroll-driven animation, no JavaScript. Scroll this page to see it grow. Browsers without scroll-driven animations simply hide it.
@@ -611,6 +716,31 @@ class SiteHeaderReadingProgress extends Component
         </x-slot:nav>
     </x-oc::block.site-header>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:menu --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+                <div class="oc-block-stage">
+    <header class="oc-site-header oc-site-header--container">
+      <div class="oc-container oc-site-header__inner">
+        <a class="oc-site-header__brand" href="#"><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">◆</span>Company <span class="oc-text-gradient">1</span></a>
+        <button class="oc-site-header__toggle" popovertarget="site-nav-progress" aria-label="Menu">${my_app.icons.webicon("mdi:menu")}</button>
+        <nav class="oc-site-header__nav" id="site-nav-progress" popover="" aria-label="Main">
+          <a href="#blog" aria-current="page">Blog</a>
+          <a href="#guides">Guides</a>
+          <a href="#about">About</a>
+          <a class="oc-btn oc-btn--gradient oc-btn--sm oc-site-header__cta" href="#contact">Subscribe</a>
+        </nav>
+      </div>
+      <span class="oc-site-header__progress" aria-hidden="true"></span>
+    </header>
+                </div>
+    """
+}
 ```
 
 ### Centred menu with actions
@@ -743,6 +873,30 @@ class SiteHeaderCenter extends Component
         <x-slot:actions><x-oc::button variant="ghost" size="sm" href="#">Sign in</x-oc::button><x-oc::button variant="gradient" size="sm" href="#">Start free</x-oc::button></x-slot:actions>
     </x-oc::block.site-header>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+                <div class="oc-block-stage">
+    <header class="oc-site-header oc-site-header--center oc-site-header--container">
+      <div class="oc-container oc-site-header__inner">
+        <a class="oc-site-header__brand" href="#"><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">◆</span>Company 1</a>
+        <button class="oc-site-header__toggle" popovertarget="site-nav-center" aria-label="Menu">☰</button>
+        <nav class="oc-site-header__nav" id="site-nav-center" popover="" aria-label="Main">
+          <a href="#product" aria-current="page">Product</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="oc-site-header__actions"><a class="oc-btn oc-btn--ghost oc-btn--sm" href="#">Sign in</a><a class="oc-btn oc-btn--gradient oc-btn--sm" href="#">Start free</a></div>
+      </div>
+    </header>
+                </div>
+    """
+}
 ```
 
 ### Mega menu
@@ -885,6 +1039,30 @@ class SiteHeaderDark extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+                <div class="oc-block-stage">
+    <header class="oc-site-header oc-site-header--dark oc-site-header--container">
+      <div class="oc-container oc-site-header__inner">
+        <a class="oc-site-header__brand" href="#"><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">◆</span>Company 1</a>
+        <button class="oc-site-header__toggle" popovertarget="site-nav-dark" aria-label="Menu">☰</button>
+        <nav class="oc-site-header__nav" id="site-nav-dark" popover="" aria-label="Main">
+          <a href="#product" aria-current="page">Product</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="oc-site-header__actions"><a class="oc-btn oc-btn--secondary oc-btn--sm" href="#">Contact</a></div>
+      </div>
+    </header>
+                </div>
+    """
+}
+```
+
 ### Floating
 
 `--floating`: the bar as a rounded card with room around it, the shadow fully visible.
@@ -1015,6 +1193,30 @@ class SiteHeaderFloating extends Component
         <x-slot:actions><x-oc::button size="sm" href="#">Get started</x-oc::button></x-slot:actions>
     </x-oc::block.site-header>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+                <div class="oc-block-stage">
+    <header class="oc-site-header oc-site-header--floating oc-site-header--container">
+      <div class="oc-container oc-site-header__inner">
+        <a class="oc-site-header__brand" href="#"><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">◆</span>Company 1</a>
+        <button class="oc-site-header__toggle" popovertarget="site-nav-floating" aria-label="Menu">☰</button>
+        <nav class="oc-site-header__nav" id="site-nav-floating" popover="" aria-label="Main">
+          <a href="#product" aria-current="page">Product</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="oc-site-header__actions"><a class="oc-btn oc-btn--sm" href="#">Get started</a></div>
+      </div>
+    </header>
+                </div>
+    """
+}
 ```
 
 ### Glass over a photo
@@ -1160,6 +1362,31 @@ class SiteHeaderGlassOverAPhoto extends Component
         </x-oc::block.site-header>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+                <div class="oc-block-stage min-block-size-20">
+    <img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs in the Valley of the Kings, photo by Serge Cools" loading="lazy">
+    <header class="oc-site-header oc-site-header--glass oc-site-header--container">
+      <div class="oc-container oc-site-header__inner">
+        <a class="oc-site-header__brand" href="#"><span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">◆</span>Company 1</a>
+        <button class="oc-site-header__toggle" popovertarget="site-nav-glass" aria-label="Menu">☰</button>
+        <nav class="oc-site-header__nav" id="site-nav-glass" popover="" aria-label="Main">
+          <a href="#product" aria-current="page">Product</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="oc-site-header__actions"><a class="oc-btn oc-btn--sm" href="#">Get started</a></div>
+      </div>
+    </header>
+                </div>
+    """
+}
 ```
 
 ## Installation

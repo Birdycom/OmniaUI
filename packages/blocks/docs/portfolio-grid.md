@@ -129,6 +129,41 @@ class PortfolioGridSelected extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-portfolio oc-section-pad" aria-labelledby="oc-portfolio-title">
+      <div class="oc-container">
+        <div class="oc-block-portfolio-head">
+          <div>
+            <p class="oc-eyebrow">Our work</p>
+            <h2 class="oc-display oc-display--md" id="oc-portfolio-title">Selected projects</h2>
+            <p class="oc-block-portfolio-lead">Websites and apps we designed, built and still maintain.</p>
+          </div>
+          <a class="oc-link-arrow" href="#projects">All projects</a>
+        </div>
+        <div class="oc-block-portfolio-grid">
+          <a class="oc-project-card oc-accent--green" href="#p1">
+            <span class="oc-project-card__frame"><span class="oc-project-card__bar" aria-hidden="true"><i></i><i></i><i></i></span><img class="oc-project-card__shot" src="/img/blocks/shop-catalog.jpg" alt="Customer 1, screenshot" loading="lazy"></span>
+            <span class="oc-project-card__body"><span class="oc-project-card__type">Website</span><span class="oc-project-card__name">Customer 1</span><span class="oc-project-card__meta">Food &amp; retail · Antwerp</span><span class="oc-project-card__more">View project</span></span>
+          </a>
+          <a class="oc-project-card oc-accent--violet" href="#p2">
+            <span class="oc-project-card__frame"><span class="oc-project-card__bar" aria-hidden="true"><i></i><i></i><i></i></span><img class="oc-project-card__shot" src="/img/blocks/cms-dashboard.jpg" alt="Customer 2, screenshot" loading="lazy"></span>
+            <span class="oc-project-card__body"><span class="oc-project-card__type">Web app</span><span class="oc-project-card__name">Customer 2</span><span class="oc-project-card__meta">Interior design · Ghent</span><span class="oc-project-card__more">View project</span></span>
+          </a>
+          <a class="oc-project-card oc-accent--orange" href="#p3">
+            <span class="oc-project-card__frame"><span class="oc-project-card__bar" aria-hidden="true"><i></i><i></i><i></i></span><img class="oc-project-card__shot" src="/img/blocks/barcode-maker.jpg" alt="Customer 3, screenshot" loading="lazy"></span>
+            <span class="oc-project-card__body"><span class="oc-project-card__type">Desktop tool</span><span class="oc-project-card__name">Customer 3</span><span class="oc-project-card__meta">Transport · Rotterdam</span><span class="oc-project-card__more">View project</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+    """
+}
+```
+
 `--two`: bigger cards, two per row, for a few important projects.
 
 #### Two wide cards
@@ -235,6 +270,33 @@ class PortfolioGridTwo extends Component
     <x-oc::block.portfolio-grid two :eyebrow="false" title="Case studies" :lead="false" link="All cases" link-href="/cases" link-tone="muted"
         title-id="oc-portfolio-two-title" :projects="$cases" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-portfolio oc-block-portfolio--two oc-section-pad" aria-labelledby="oc-portfolio-two-title">
+      <div class="oc-container">
+        <div class="oc-block-portfolio-head">
+          <h2 class="oc-display oc-display--md" id="oc-portfolio-two-title">Case studies</h2>
+          <a class="oc-link-arrow oc-link-arrow--muted" href="#cases">All cases</a>
+        </div>
+        <div class="oc-block-portfolio-grid">
+          <a class="oc-project-card oc-accent--cyan" href="#c1">
+            <span class="oc-project-card__frame"><span class="oc-project-card__bar" aria-hidden="true"><i></i><i></i><i></i></span><img class="oc-project-card__shot" src="/img/blocks/dashboard-01.jpg" alt="Customer 4, screenshot" loading="lazy"></span>
+            <span class="oc-project-card__body"><span class="oc-project-card__type">Platform</span><span class="oc-project-card__name">Customer 4</span><span class="oc-project-card__meta">Healthcare · 14 locations</span><span class="oc-project-card__more">Read the case</span></span>
+          </a>
+          <a class="oc-project-card oc-accent--red" href="#c2">
+            <span class="oc-project-card__frame"><span class="oc-project-card__bar" aria-hidden="true"><i></i><i></i><i></i></span><img class="oc-project-card__shot" src="/img/blocks/chat-inbox.jpg" alt="Customer 5, screenshot" loading="lazy"></span>
+            <span class="oc-project-card__body"><span class="oc-project-card__type">Mobile + web</span><span class="oc-project-card__name">Customer 5</span><span class="oc-project-card__meta">Events · Brussels</span><span class="oc-project-card__more">Read the case</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+    """
+}
 ```
 
 ## Installation

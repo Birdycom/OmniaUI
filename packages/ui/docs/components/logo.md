@@ -83,6 +83,24 @@ class CustomerLogos extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-logo" data-plate="auto"><img src="/img/samples/logo-company-1.svg" alt="Company 1"></span>
+    <span class="oc-logo" data-plate="auto"><img src="/img/samples/logo-company-2.svg" alt="Company 2"></span>
+    <span class="oc-logo" data-plate="auto"><img src="/img/samples/logo-company-3.svg" alt="Company 3"></span>
+    <span class="oc-logo" data-plate="auto"><img src="/img/samples/logo-company-4.svg" alt="Company 4"></span>
+    <span class="oc-logo" data-plate="auto"><img src="/img/samples/logo-company-1.svg" alt="Company 1"></span>
+    <span class="oc-logo" data-plate="auto"><img src="/img/samples/logo-company-2.svg" alt="Company 2"></span>
+    <span class="oc-logo" data-plate="auto"><img src="/img/samples/logo-company-3.svg" alt="Company 3"></span>
+    <span class="oc-logo" data-plate="auto"><img src="/img/samples/logo-company-4.svg" alt="Company 4"></span>
+    <script type="module" src="/js/oc-logo.js"></script>
+    """
+}
+```
+
 ### The same box for every logo
 
 `--box` gives every logo the same box (`--oc-logo-w` by `--oc-logo-h`), centred and as large as fits, for a row or a wall of customer logos that line up. Narrow the demo with the width buttons: the boxes wrap and stay equal.
@@ -153,6 +171,22 @@ class CustomerLogoGrid extends Component
     </div>
     <script type="module" src="/js/oc-logo.js"></script>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-1 w-full justify-items-center grid-cols-fit-40">
+    <span class="oc-logo oc-logo--box oc-logo--h-2 oc-logo--w-10" data-plate="auto"><img src="/img/samples/logo-company-1.svg" alt="Company 1"></span>
+    <span class="oc-logo oc-logo--box oc-logo--h-2 oc-logo--w-10" data-plate="auto"><img src="/img/samples/logo-company-2.svg" alt="Company 2"></span>
+    <span class="oc-logo oc-logo--box oc-logo--h-2 oc-logo--w-10" data-plate="auto"><img src="/img/samples/logo-company-3.svg" alt="Company 3"></span>
+    <span class="oc-logo oc-logo--box oc-logo--h-2 oc-logo--w-10" data-plate="auto"><img src="/img/samples/logo-company-4.svg" alt="Company 4"></span>
+    </div>
+    <script type="module" src="/js/oc-logo.js"></script>
+    """
+}
 ```
 
 ## Reference

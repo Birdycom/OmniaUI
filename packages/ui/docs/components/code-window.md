@@ -113,6 +113,34 @@ class CodeSample extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-code-window">
+      <div class="oc-code-window__bar">
+        <i></i><i></i><i></i>
+        <span class="oc-code-window__title">index.html</span>
+        <button type="button" class="oc-code-copy" data-copy-target="#sample .code-preview">Copy</button>
+      </div>
+      <!-- Highlighted code: an .oc-code-block (or pre.code-preview) with .hl-tag, .hl-attr, .hl-string … spans -->
+      <div class="oc-code-block" id="sample">…</div>
+    </div>
+
+    <script>
+      // Copy button: copy the text of the element named in data-copy-target, then say "Copied" for 1.5 s.
+      document.addEventListener("click", async (e) => {
+        const b = e.target.closest("[data-copy-target]"); if (!b) return;
+        await navigator.clipboard.writeText(document.querySelector(b.dataset.copyTarget).textContent);
+        b.classList.add("is-copied"); b.textContent = "Copied";
+        setTimeout(() => { b.classList.remove("is-copied"); b.textContent = "Copy"; }, 1500);
+      });
+    </script>
+    """
+}
+```
+
 ### Always dark
 
 The window follows the page theme. `.oc-code-window--dark` keeps it dark on a light page too, as an editor screenshot in a hero (the [hero with code](https://omniaui.eu/ui/blocks/hero-code) block uses it).
@@ -234,6 +262,30 @@ class CodeWindowDark extends Component
   </div>
 </x-oc::code-window>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-code-window oc-code-window--dark">
+      <div class="oc-code-window__bar"><i></i><i></i><i></i><span class="oc-code-window__title">omnia.config.json</span></div>
+      <div class="oc-code-block">
+        <pre class="oc-code-block__gutter" aria-hidden="true">1
+    2
+    3
+    4
+    5</pre>
+        <pre class="code-preview"><code>{
+      <span class="hl-string">"content"</span>: [<span class="hl-string">"resources/**/*.blade.php"</span>, <span class="hl-string">"src/**/*.vue"</span>],
+      <span class="hl-string">"pro"</span>: <span class="hl-keyword">true</span>,
+      <span class="hl-string">"theme"</span>: { <span class="hl-string">"primary"</span>: <span class="hl-string">"vividblue"</span> }
+    }</code></pre>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

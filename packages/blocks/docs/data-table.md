@@ -488,6 +488,156 @@ class ContactsTable extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-card oc-block-datatable" id="oc-block-contacts" data-oc-data-table="" data-oc-live="true">
+      <header class="oc-block-datatable-head">
+        <div>
+          <h2 class="oc-block-datatable-title">Contacts</h2>
+          <p class="oc-block-datatable-description">All customers and suppliers.</p>
+        </div>
+        <div>
+          <button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-export=""><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 12h2v5h16v-5h2v5c0 1.11-.89 2-2 2H4a2 2 0 0 1-2-2zm10 3l5.55-5.46l-1.42-1.41L13 11.25V2h-2v9.25L7.88 8.13L6.46 9.55z" /></svg>Export</button>
+          <button class="oc-btn oc-btn--sm" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z" /></svg>New contact</button>
+        </div>
+      </header>
+      <div class="oc-block-datatable-body">
+        <div class="oc-table-toolbar">
+          <input class="oc-input oc-data-table-search" type="search" placeholder="Search contacts..." aria-label="Search contacts">
+          <div class="oc-filter-pills" role="group" aria-label="Status filter">
+            <button class="oc-filter-pill" type="button" data-oc-filter="active" aria-current="true">Active</button>
+            <button class="oc-filter-pill" type="button" data-oc-filter="all">Including archived</button>
+            <button class="oc-filter-pill" type="button" data-oc-filter="archived">Archived only</button>
+          </div>
+        </div>
+        <div class="oc-block-datatable-bulk oc-data-table-bulk" hidden><span data-oc-selected-count="">0 selected</span><button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-oc-bulk="export"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 12h2v5h16v-5h2v5c0 1.11-.89 2-2 2H4a2 2 0 0 1-2-2zm10 3l5.55-5.46l-1.42-1.41L13 11.25V2h-2v9.25L7.88 8.13L6.46 9.55z" /></svg>Export</button><button class="oc-btn oc-btn--destructive oc-btn--sm" type="button" data-oc-bulk="delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg>Delete</button></div>
+        <div class="oc-table-wrap">
+          <table class="oc-table">
+            <thead>
+              <tr>
+                <th data-oc-col="select" class="w-2.5"><input class="oc-checkbox" type="checkbox" data-oc-select-all="" aria-label="Select all"></th>
+                <th data-oc-col="name" aria-sort="ascending"><button class="oc-table-sort" type="button">Name</button></th>
+                <th data-oc-col="email" data-hide-below="lg"><button class="oc-table-sort" type="button">E-mail</button></th>
+                <th data-oc-col="status" data-hide-below="sm"><button class="oc-table-sort" type="button">Status</button></th>
+                <th data-oc-col="balance" data-numeric=""><button class="oc-table-sort" type="button">Balance</button></th>
+                <th data-oc-col="actions"><span class="oc-visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr data-oc-row="" data-oc-key="contact-1" data-oc-status="active">
+              <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Contact 1"></td>
+              <td data-oc-col="name">Contact 1</td>
+              <td data-oc-col="email" data-hide-below="lg">info@contact1.example</td>
+              <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--success">Active</span></td>
+              <td data-oc-col="balance" data-numeric="">420.00</td>
+              <td class="oc-table-actions" data-oc-col="actions"><a class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" href="#" aria-label="Edit Contact 1" data-tooltip="Edit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a><button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" aria-label="Delete Contact 1" data-tooltip="Delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button></td>
+            </tr>
+            <tr data-oc-row="" data-oc-key="contact-2" data-oc-status="active">
+              <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Contact 2"></td>
+              <td data-oc-col="name">Contact 2</td>
+              <td data-oc-col="email" data-hide-below="lg">info@contact2.example</td>
+              <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--success">Active</span></td>
+              <td data-oc-col="balance" data-numeric="">840.00</td>
+              <td class="oc-table-actions" data-oc-col="actions"><a class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" href="#" aria-label="Edit Contact 2" data-tooltip="Edit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a><button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" aria-label="Delete Contact 2" data-tooltip="Delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button></td>
+            </tr>
+            <tr data-oc-row="" data-oc-key="contact-3" data-oc-status="active">
+              <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Contact 3"></td>
+              <td data-oc-col="name">Contact 3</td>
+              <td data-oc-col="email" data-hide-below="lg">info@contact3.example</td>
+              <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--warning">Pending</span></td>
+              <td data-oc-col="balance" data-numeric="">1260.00</td>
+              <td class="oc-table-actions" data-oc-col="actions"><a class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" href="#" aria-label="Edit Contact 3" data-tooltip="Edit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a><button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" aria-label="Delete Contact 3" data-tooltip="Delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button></td>
+            </tr>
+            <tr data-oc-row="" data-oc-key="contact-4" data-oc-status="archived">
+              <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Contact 4"></td>
+              <td data-oc-col="name">Contact 4</td>
+              <td data-oc-col="email" data-hide-below="lg">info@contact4.example</td>
+              <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--secondary">Archived</span></td>
+              <td data-oc-col="balance" data-numeric="">1680.00</td>
+              <td class="oc-table-actions" data-oc-col="actions"><a class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" href="#" aria-label="Edit Contact 4" data-tooltip="Edit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a><button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" aria-label="Delete Contact 4" data-tooltip="Delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button></td>
+            </tr>
+            <tr data-oc-row="" data-oc-key="contact-5" data-oc-status="active">
+              <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Contact 5"></td>
+              <td data-oc-col="name">Contact 5</td>
+              <td data-oc-col="email" data-hide-below="lg">info@contact5.example</td>
+              <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--success">Active</span></td>
+              <td data-oc-col="balance" data-numeric="">2100.00</td>
+              <td class="oc-table-actions" data-oc-col="actions"><a class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" href="#" aria-label="Edit Contact 5" data-tooltip="Edit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a><button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" aria-label="Delete Contact 5" data-tooltip="Delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button></td>
+            </tr>
+            <tr data-oc-row="" data-oc-key="contact-6" data-oc-status="active">
+              <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Contact 6"></td>
+              <td data-oc-col="name">Contact 6</td>
+              <td data-oc-col="email" data-hide-below="lg">info@contact6.example</td>
+              <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--warning">Pending</span></td>
+              <td data-oc-col="balance" data-numeric="">310.00</td>
+              <td class="oc-table-actions" data-oc-col="actions"><a class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" href="#" aria-label="Edit Contact 6" data-tooltip="Edit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a><button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" aria-label="Delete Contact 6" data-tooltip="Delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button></td>
+            </tr>
+            <tr data-oc-row="" data-oc-key="contact-7" data-oc-status="active">
+              <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Contact 7"></td>
+              <td data-oc-col="name">Contact 7</td>
+              <td data-oc-col="email" data-hide-below="lg">info@contact7.example</td>
+              <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--success">Active</span></td>
+              <td data-oc-col="balance" data-numeric="">975.00</td>
+              <td class="oc-table-actions" data-oc-col="actions"><a class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" href="#" aria-label="Edit Contact 7" data-tooltip="Edit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a><button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" aria-label="Delete Contact 7" data-tooltip="Delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button></td>
+            </tr>
+            <tr data-oc-row="" data-oc-key="contact-8" data-oc-status="archived">
+              <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Contact 8"></td>
+              <td data-oc-col="name">Contact 8</td>
+              <td data-oc-col="email" data-hide-below="lg">info@contact8.example</td>
+              <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--secondary">Archived</span></td>
+              <td data-oc-col="balance" data-numeric="">150.00</td>
+              <td class="oc-table-actions" data-oc-col="actions"><a class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" href="#" aria-label="Edit Contact 8" data-tooltip="Edit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a><button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" aria-label="Delete Contact 8" data-tooltip="Delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button></td>
+            </tr>
+            <tr data-oc-row="" data-oc-key="contact-9" data-oc-status="active">
+              <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Contact 9"></td>
+              <td data-oc-col="name">Contact 9</td>
+              <td data-oc-col="email" data-hide-below="lg">info@contact9.example</td>
+              <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--success">Active</span></td>
+              <td data-oc-col="balance" data-numeric="">3240.00</td>
+              <td class="oc-table-actions" data-oc-col="actions"><a class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" href="#" aria-label="Edit Contact 9" data-tooltip="Edit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a><button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" aria-label="Delete Contact 9" data-tooltip="Delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button></td>
+            </tr>
+            <tr data-oc-row="" data-oc-key="contact-10" data-oc-status="active">
+              <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Contact 10"></td>
+              <td data-oc-col="name">Contact 10</td>
+              <td data-oc-col="email" data-hide-below="lg">info@contact10.example</td>
+              <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--success">Active</span></td>
+              <td data-oc-col="balance" data-numeric="">560.00</td>
+              <td class="oc-table-actions" data-oc-col="actions"><a class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" href="#" aria-label="Edit Contact 10" data-tooltip="Edit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a><button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" aria-label="Delete Contact 10" data-tooltip="Delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button></td>
+            </tr>
+            <tr data-oc-row="" data-oc-key="contact-11" data-oc-status="active">
+              <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Contact 11"></td>
+              <td data-oc-col="name">Contact 11</td>
+              <td data-oc-col="email" data-hide-below="lg">info@contact11.example</td>
+              <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--warning">Pending</span></td>
+              <td data-oc-col="balance" data-numeric="">1890.00</td>
+              <td class="oc-table-actions" data-oc-col="actions"><a class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" href="#" aria-label="Edit Contact 11" data-tooltip="Edit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a><button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" aria-label="Delete Contact 11" data-tooltip="Delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button></td>
+            </tr>
+            <tr data-oc-row="" data-oc-key="contact-12" data-oc-status="active">
+              <td data-oc-col="select"><input class="oc-checkbox" type="checkbox" data-oc-select="" aria-label="Select Contact 12"></td>
+              <td data-oc-col="name">Contact 12</td>
+              <td data-oc-col="email" data-hide-below="lg">info@contact12.example</td>
+              <td data-oc-col="status" data-hide-below="sm"><span class="oc-badge oc-badge--success">Active</span></td>
+              <td data-oc-col="balance" data-numeric="">720.00</td>
+              <td class="oc-table-actions" data-oc-col="actions"><a class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" href="#" aria-label="Edit Contact 12" data-tooltip="Edit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z" /></svg></a><button class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" data-oc-row-action="delete" aria-label="Delete Contact 12" data-tooltip="Delete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z" /></svg></button></td>
+            </tr>
+            </tbody>
+          </table>
+          <p class="oc-data-table-empty" hidden>No contacts found.</p>
+        </div>
+        <div class="oc-table-footer">
+          <span data-oc-summary="Showing {from} to {to} of {total} entries">Showing 1 to 5 of 10 entries</span>
+          <label>Rows per page <select class="oc-select" data-oc-page-size="" aria-label="Rows per page"><option>5</option><option>10</option><option>25</option></select></label>
+          <nav class="oc-data-table-pager" data-oc-pager="" aria-label="Pagination"></nav>
+        </div>
+      </div>
+    </section>
+    """
+}
+```
+
 ### Server-driven: trash pills, columns and loading
 
 The Livewire table (`Omniacss\Livewire\DataTable`) renders this block from the server: search, sort and pages run in the query. It now also has the trash pills (`$trashed`, automatic for a model with SoftDeletes, or your own `trashedOptions()` and `applyTrashed()`), a column chooser (`columnChooser()`, the hidden keys in `$hidden`) and skeleton rows while a request runs. The preview shows the markup it renders; the button switches the loading state. The React, Vue and Blade tabs build the same block and ask the server for every page; a ready-made table with its own layout is the [server-driven Data table](https://omniaui.eu/ui/components/data-table#server) component.
@@ -1100,6 +1250,122 @@ class ArticlesServerTable extends DataTable
 
 {{-- resources/views/articles/index.blade.php --}}
 <livewire:articles-server-table />
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- What the Livewire table renders (wire: attributes left out). While a request runs, aria-busy="true" on the card
+         shows the skeleton body instead of the rows. -->
+    <p class="mh-0 mt-0 mb-0.7">
+      <button class="oc-btn oc-btn--outline oc-btn--sm" type="button" id="oc-block-server-busy" aria-pressed="false">Show the loading state</button>
+    </p>
+    <section class="oc-card oc-block-datatable" id="oc-block-server">
+      <header class="oc-block-datatable-head">
+        <div>
+          <h2 class="oc-block-datatable-title">Articles</h2>
+          <p class="oc-block-datatable-description">Search, sort and pages run on the server.</p>
+        </div>
+      </header>
+      <div class="oc-block-datatable-body">
+        <div class="oc-table-toolbar">
+          <input class="oc-input" type="search" placeholder="Search..." aria-label="Search...">
+          <div class="oc-filter-pills" role="group" aria-label="Trash filter">
+            <button class="oc-filter-pill" type="button" aria-current="true">Active only</button>
+            <button class="oc-filter-pill" type="button">Including trash</button>
+            <button class="oc-filter-pill" type="button">Archive only</button>
+          </div>
+          <span class="oc-table-toolbar-spacer"></span>
+          <button class="oc-btn oc-btn--outline oc-btn--sm" type="button" popovertarget="oc-block-server-columns">Columns</button>
+          <div class="oc-dropdown-menu oc-data-table-colpick" id="oc-block-server-columns" popover="auto">
+            <p class="oc-data-table-colpick-title">Columns</p>
+            <label class="oc-dropdown-item"><input type="checkbox" checked="" disabled=""> Name</label>
+            <label class="oc-dropdown-item"><input type="checkbox" checked=""> Article ID</label>
+            <label class="oc-dropdown-item"><input type="checkbox" checked=""> Price</label>
+            <label class="oc-dropdown-item"><input type="checkbox"> Supplier</label>
+          </div>
+        </div>
+        <div class="oc-table-wrap">
+          <table class="oc-table">
+            <thead>
+              <tr>
+                <th aria-sort="ascending"><a class="oc-table-sort" href="#">Name</a></th>
+                <th><a class="oc-table-sort" href="#">Article ID</a></th>
+                <th data-numeric=""><a class="oc-table-sort" href="#">Price</a></th>
+                <th><span class="oc-visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody class="oc-data-table-skeleton-body" aria-hidden="true">
+              <tr class="oc-data-table-skeleton">
+                <td><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
+                <td><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
+                <td data-numeric=""><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
+                <td></td>
+              </tr>
+              <tr class="oc-data-table-skeleton">
+                <td><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
+                <td><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
+                <td data-numeric=""><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
+                <td></td>
+              </tr>
+              <tr class="oc-data-table-skeleton">
+                <td><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
+                <td><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
+                <td data-numeric=""><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
+                <td></td>
+              </tr>
+              <tr class="oc-data-table-skeleton">
+                <td><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
+                <td><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
+                <td data-numeric=""><span class="oc-skeleton oc-data-table-skeleton-bar"></span></td>
+                <td></td>
+              </tr>
+            </tbody>
+            <tbody class="oc-block-datatable-rows">
+              <tr>
+                <td>Article 1</td>
+                <td>ART-1000</td>
+                <td data-numeric="">4.95</td>
+                <td class="oc-table-actions"><a class="oc-table-row-action" href="#">Edit</a></td>
+              </tr>
+              <tr>
+                <td>Article 2</td>
+                <td>ART-1007</td>
+                <td data-numeric="">41.95</td>
+                <td class="oc-table-actions"><a class="oc-table-row-action" href="#">Edit</a></td>
+              </tr>
+              <tr>
+                <td>Article 3</td>
+                <td>ART-1014</td>
+                <td data-numeric="">78.95</td>
+                <td class="oc-table-actions"><a class="oc-table-row-action" href="#">Edit</a></td>
+              </tr>
+              <tr>
+                <td>Article 4</td>
+                <td>ART-1021</td>
+                <td data-numeric="">25.95</td>
+                <td class="oc-table-actions"><a class="oc-table-row-action" href="#">Edit</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="oc-table-footer">
+          <span>Showing 1 to 4 of 4 entries</span>
+          <label>
+            Rows per page
+            <select class="oc-select" aria-label="Rows per page">
+              <option>10</option>
+              <option>25</option>
+              <option>50</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+    """
+}
 ```
 
 ## Installation

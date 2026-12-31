@@ -90,6 +90,19 @@ class Spinner extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-spinner oc-spinner--sm" role="status" aria-label="Loading"></span>
+    <span class="oc-spinner" role="status" aria-label="Loading"></span>
+    <span class="oc-spinner oc-spinner--lg oc-spinner--primary" role="status" aria-label="Loading"></span>
+    <span class="oc-spinner oc-spinner--xl oc-spinner--muted" role="status" aria-label="Loading"></span>
+    """
+}
+```
+
 ### In a button
 
 Mark the button `aria-busy="true"` and disable it while loading: the button draws the ring itself, in its own text color, and the label stays readable. A leading icon or `.oc-spinner` in the button is hidden then, so the ring never shows twice.
@@ -164,6 +177,17 @@ class SpinnerInAButton extends Component
     <x-oc::button loading>Saving…</x-oc::button>
     <x-oc::button variant="outline" loading>Loading</x-oc::button>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn" type="button" disabled aria-busy="true">Saving…</button>
+    <button class="oc-btn oc-btn--outline" type="button" disabled aria-busy="true">Loading</button>
+    """
+}
 ```
 
 ## Reference

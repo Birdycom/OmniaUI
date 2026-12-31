@@ -110,6 +110,25 @@ class ChangePassword extends Component
 </form>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field max-inline-size-xs">
+      <label class="oc-field-label" for="oc-password-rules-demo">New password</label>
+      <input class="oc-input" id="oc-password-rules-demo" type="password" autocomplete="new-password" aria-describedby="oc-password-rules-demo-list" value="Secret1">
+      <ul class="oc-password-requirements" id="oc-password-rules-demo-list" aria-live="polite" data-oc-password-for="oc-password-rules-demo">
+        <li class="oc-password-requirement" data-min="8">At least 8 characters</li>
+        <li class="oc-password-requirement oc-password-requirement--met" data-pattern="[A-Z]">One uppercase letter</li>
+        <li class="oc-password-requirement oc-password-requirement--met" data-pattern="[0-9]">One number</li>
+        <li class="oc-password-requirement" data-pattern="[^A-Za-z0-9]">One symbol</li>
+      </ul>
+    </div>
+    """
+}
+```
+
 ### Inline
 
 `--inline` puts short rules side by side. Here all states are static (set by the server).
@@ -222,6 +241,25 @@ class PasswordRequirementsInline extends Component
         ]" />
     </x-oc::form-field>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field inline-size-cap-22">
+      <label class="oc-field-label" for="oc-password-rules-inline">Password</label>
+      <input class="oc-input" id="oc-password-rules-inline" type="password" autocomplete="new-password" aria-describedby="oc-password-rules-inline-list" value="Omnia2026">
+      <ul class="oc-password-requirements oc-password-requirements--inline" id="oc-password-rules-inline-list" aria-live="polite" data-oc-password-for="oc-password-rules-inline">
+        <li class="oc-password-requirement oc-password-requirement--met" data-min="8">8+ characters</li>
+        <li class="oc-password-requirement oc-password-requirement--met" data-pattern="[A-Z]">A-Z</li>
+        <li class="oc-password-requirement oc-password-requirement--met" data-pattern="[0-9]">0-9</li>
+        <li class="oc-password-requirement" data-pattern="[^A-Za-z0-9]">Symbol</li>
+      </ul>
+    </div>
+    """
+}
 ```
 
 ## Reference

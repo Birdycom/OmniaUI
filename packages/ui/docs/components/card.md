@@ -164,6 +164,35 @@ class Card extends Component
 </x-oc::card>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card inline-size-cap-24">
+      <div class="oc-card-header">
+        <h3 class="oc-card-title">Create project</h3>
+        <p class="oc-card-description">Deploy your new project in one click.</p>
+      </div>
+      <div class="oc-card-content">
+        <div class="oc-field">
+          <label class="oc-field-label" for="card-project-name">Name</label>
+          <input class="oc-input" id="card-project-name" placeholder="My project">
+        </div>
+        <div class="oc-field">
+          <label class="oc-field-label" for="card-framework">Framework</label>
+          <select class="oc-select" id="card-framework"><option>Laravel</option><option>Vue</option><option>React</option></select>
+        </div>
+      </div>
+      <div class="oc-card-footer">
+        <button type="button" class="oc-btn oc-btn--outline">Cancel</button>
+        <button type="button" class="oc-btn">Deploy</button>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Header action
 
 `.oc-card-action` inside the header sits in the top-right corner: a menu, a badge or a close button. React: `CardAction`, `CardText` and `CardLink`; Vue and Blade: the `action` slot, the `text` prop and `OcCardLink` / `<x-oc::card.link>`.
@@ -271,6 +300,28 @@ class CardHeaderAction extends Component
         <x-oc::card.link href="/projects/1/members" wire:navigate>Manage members</x-oc::card.link>
     </x-slot:footer>
 </x-oc::card>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card inline-size-cap-24">
+      <div class="oc-card-header">
+        <h3 class="oc-card-title">Team members</h3>
+        <p class="oc-card-description">Invite colleagues to this project.</p>
+        <div class="oc-card-action"><span class="oc-badge oc-badge--secondary">3 / 5</span></div>
+      </div>
+      <div class="oc-card-content">
+        <p class="oc-card-text">User 1, User 2 and User 3 have access. Two seats are left on your plan.</p>
+      </div>
+      <div class="oc-card-footer">
+        <a class="oc-card-link" href="/projects/1/members">Manage members</a>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Compact cards in a grid
@@ -384,6 +435,29 @@ class CardCompactGrid extends Component
         <x-oc::card size="sm" :title="$stat['title']" :description="$stat['description']"><strong>{{ $stat['value'] }}</strong></x-oc::card>
     @endforeach
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full grid-cols-fill-48">
+      <div class="oc-card oc-card--sm">
+        <div class="oc-card-header"><h3 class="oc-card-title">Revenue</h3><p class="oc-card-description">This month</p></div>
+        <div class="oc-card-content"><strong>€ 12,480</strong></div>
+      </div>
+      <div class="oc-card oc-card--sm">
+        <div class="oc-card-header"><h3 class="oc-card-title">Invoices</h3><p class="oc-card-description">Open</p></div>
+        <div class="oc-card-content"><strong>14</strong></div>
+      </div>
+      <div class="oc-card oc-card--sm">
+        <div class="oc-card-header"><h3 class="oc-card-title">Customers</h3><p class="oc-card-description">Active</p></div>
+        <div class="oc-card-content"><strong>238</strong></div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Tone, footer line and equal height
@@ -540,6 +614,32 @@ class CardToneFooterLineAndEqualHeight extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full grid-rows-1fr grid-cols-fit-56">
+      <article class="oc-card oc-card--sm oc-card--fill" data-tone="primary">
+        <div class="oc-card-header"><h3 class="oc-card-title">Import</h3><p class="oc-card-description">Working</p></div>
+        <div class="oc-card-content">Reading 240 of 1,200 rows.</div>
+        <div class="oc-card-footer oc-card-footer--divider oc-card-footer--end"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Stop</button></div>
+      </article>
+      <article class="oc-card oc-card--sm oc-card--fill" data-tone="warning">
+        <div class="oc-card-header"><h3 class="oc-card-title">Export</h3><p class="oc-card-description">Waiting for you</p></div>
+        <div class="oc-card-content">Choose the period before the export can start. The file is ready a few seconds later.</div>
+        <div class="oc-card-footer oc-card-footer--divider oc-card-footer--end"><button class="oc-btn oc-btn--sm" type="button">Choose</button></div>
+      </article>
+      <article class="oc-card oc-card--sm oc-card--fill" data-tone="destructive">
+        <div class="oc-card-header"><h3 class="oc-card-title">Backup</h3><p class="oc-card-description">Failed</p></div>
+        <div class="oc-card-content">The disk is full.</div>
+        <div class="oc-card-footer oc-card-footer--divider oc-card-footer--end"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Try again</button></div>
+      </article>
+    </div>
+    """
+}
+```
+
 ### Accent band
 
 A card that belongs to one mode or tone: `.oc-card--accent` with `data-tone` draws a 2px border in that color, and `.oc-card-band` puts a soft band in the same color at the top, with a [mode badge](./mode-badge.md), a title with one line under it, and a status. `data-active="false"` marks the set that is not in use now: a dashed border and a calm band, still easy to read. The band runs from border to border (an accent card has no padding of its own; the text sits in `.oc-card-content`) and has a fixed minimum height, `--oc-card-band-min-h` (4.25rem), so it does not jump when the status comes or goes. Here the cards sit in an `.oc-card-grid--bands` (see [bands in a row](./card.md#bands)): the bands share a row, so both are as high as the tallest one (the status wraps under the title on a narrow card), without a height to guess.
@@ -652,6 +752,32 @@ class CardAccentBand extends Component
         Team codes start with L. Hand them out on the day.
     </x-oc::card>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--bands w-full oc-card-grid--min-16 oc-card-grid--gap-0.5">
+      <article class="oc-card oc-card--accent oc-card--fill" data-tone="test">
+        <div class="oc-card-band">
+          <span class="oc-mode-badge oc-mode-badge--lg" data-mode="test">Test</span>
+          <p class="oc-card-band__title">Codes for the test round<small>Try the route with your own team first.</small></p>
+          <span class="oc-badge oc-badge--outline">Now active</span>
+        </div>
+        <div class="oc-card-content">Team codes start with T. They stop working when the live round starts.</div>
+      </article>
+      <article class="oc-card oc-card--accent oc-card--fill" data-tone="live" data-active="false">
+        <div class="oc-card-band">
+          <span class="oc-mode-badge oc-mode-badge--lg" data-mode="live">Live</span>
+          <p class="oc-card-band__title">Codes for the live round<small>For the players on the day itself.</small></p>
+        </div>
+        <div class="oc-card-content">Team codes start with L. Hand them out on the day.</div>
+      </article>
+    </div>
+    """
+}
 ```
 
 ### Bands in a row, without a fixed height
@@ -802,6 +928,32 @@ class CardBandsInARow extends Component
 </x-oc::card.grid>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--bands w-full oc-card-grid--gap-1 oc-card-grid--min-15">
+      <article class="oc-card oc-card--accent" data-tone="test">
+        <div class="oc-card-band">
+          <span class="oc-mode-badge oc-mode-badge--lg" data-mode="test">Test</span>
+          <p class="oc-card-band__title">Codes for the test round<small>Try the route with your own team first, before the players arrive.</small></p>
+          <span class="oc-badge oc-badge--outline">Now active</span>
+        </div>
+        <div class="oc-card-content">Team codes start with T.</div>
+      </article>
+      <article class="oc-card oc-card--accent" data-tone="live" data-active="false">
+        <div class="oc-card-band">
+          <span class="oc-mode-badge oc-mode-badge--lg" data-mode="live">Live</span>
+          <p class="oc-card-band__title">Codes for the live round<small>For the players.</small></p>
+        </div>
+        <div class="oc-card-content">Team codes start with L. Hand them out on the day.</div>
+      </article>
+    </div>
+    """
+}
+```
+
 ### Cards in a grid: every part on one line
 
 `.oc-card-grid--subgrid` (React `<CardGrid subgrid>`, Vue `<OcCardGrid subgrid>`, Blade `<x-oc::card.grid subgrid>`): the cards share the rows of the grid (CSS subgrid). Each part of a card takes a row, and a header with a title and a description takes two, so the titles, the descriptions, the content and the footers of the cards side by side start on one line, whether a description runs one line or three. The cards are equally high. It works for any card in the grid (product, tint, media and toggle field cards too); the grid counts the parts of its fullest card, up to ten. `tracks` (`--oc-card-tracks`) sizes those rows; give the part that differs in length a `1fr` row (here the description: `auto 1fr auto auto`) and the cards are equally high across rows too. For a card with bands use `--bands`.
@@ -937,6 +1089,32 @@ class PlanCards extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--gap-1 oc-card-grid--min-14 oc-card-grid--tracks-auto-1fr-auto-auto">
+      <article class="oc-card">
+        <div class="oc-card-header"><h3 class="oc-card-title">Starter</h3><p class="oc-card-description">For a small team that starts today.</p></div>
+        <div class="oc-card-content">3 users</div>
+        <div class="oc-card-footer"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Choose Starter</button></div>
+      </article>
+      <article class="oc-card">
+        <div class="oc-card-header"><h3 class="oc-card-title">Business</h3><p class="oc-card-description">For a company with several departments, sites and their own approval flow.</p></div>
+        <div class="oc-card-content">25 users</div>
+        <div class="oc-card-footer"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Choose Business</button></div>
+      </article>
+      <article class="oc-card">
+        <div class="oc-card-header"><h3 class="oc-card-title">Enterprise</h3><p class="oc-card-description">For groups.</p></div>
+        <div class="oc-card-content">Unlimited users</div>
+        <div class="oc-card-footer"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Contact us</button></div>
+      </article>
+    </div>
+    """
+}
+```
+
 ### Bare card
 
 A bare card is the surface without padding and without clipping (`.oc-card--bare`): your own parts go straight in, a table runs from edge to edge and a menu inside may stick out. React `<Card bare>`; Vue and Blade `bare` also leave out the `.oc-card-content` wrapper. `CardAction` (`.oc-card-action`) sits in the top-right corner of the header.
@@ -1065,6 +1243,30 @@ class CardBare extends Component
         <x-slot:footer>{{ count($invoices) }} open</x-slot:footer>
     </x-oc::card>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card oc-card--bare max-inline-size-md">
+      <div class="oc-card-header">
+        <h3 class="oc-card-title">Open invoices</h3>
+        <p class="oc-card-description">Waiting for payment</p>
+        <div class="oc-card-action"><span class="oc-badge">2</span></div>
+      </div>
+      <table class="oc-table">
+        <thead><tr><th>Customer</th><th>Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Customer 1</td><td>&euro; 1.250,00</td></tr>
+          <tr><td>Customer 2</td><td>&euro; 480,50</td></tr>
+        </tbody>
+      </table>
+      <div class="oc-card-footer oc-card-footer--divider">Total &euro; 1.730,50</div>
+    </div>
+    """
+}
 ```
 
 ## Reference

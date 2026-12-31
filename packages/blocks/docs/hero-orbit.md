@@ -211,6 +211,47 @@ class HeroOrbit extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-orbit oc-section-pad">
+      <div class="oc-container oc-split">
+        <div>
+          <p class="oc-eyebrow">Software studio · since 2012</p>
+          <h2 class="oc-display oc-display--md">One team for all your <span class="oc-text-gradient">software</span>.</h2>
+          <p class="oc-lead">Business apps, websites and desktop tools. We design, build and maintain them, and stay your single point of contact.</p>
+          <div class="flex flex-wrap gap-1 mt-2">
+            <a class="oc-btn oc-btn--gradient oc-btn--lg" href="#products">See our products →</a>
+            <a class="oc-btn oc-btn--glass oc-btn--lg" href="#contact">Start a project</a>
+          </div>
+        </div>
+        <div class="oc-block-orbit-visual">
+          <div class="oc-block-orbit-ring" aria-hidden="true">
+            <span class="oc-block-orbit-mark" style="--oc-orbit-angle: 0deg;"><span class="oc-product-mark oc-product-mark--sm oc-accent--green">◆</span></span>
+            <span class="oc-block-orbit-mark" style="--oc-orbit-angle: 60deg;"><span class="oc-product-mark oc-product-mark--sm oc-accent--violet">◉</span></span>
+            <span class="oc-block-orbit-mark" style="--oc-orbit-angle: 120deg;"><span class="oc-product-mark oc-product-mark--sm oc-accent--orange">▲</span></span>
+            <span class="oc-block-orbit-mark" style="--oc-orbit-angle: 180deg;"><span class="oc-product-mark oc-product-mark--sm oc-accent--cyan">★</span></span>
+            <span class="oc-block-orbit-mark" style="--oc-orbit-angle: 240deg;"><span class="oc-product-mark oc-product-mark--sm oc-accent--red">♥</span></span>
+            <span class="oc-block-orbit-mark" style="--oc-orbit-angle: 300deg;"><span class="oc-product-mark oc-product-mark--sm oc-accent--yellow">☀</span></span>
+          </div>
+          <div class="oc-code-window oc-block-orbit-center">
+            <div class="oc-code-window__bar"><i></i><i></i><i></i><span class="oc-code-window__title">products.php</span></div>
+    <pre class="oc-code-window__body">return [
+      'erp'    =&gt; Product 1::class,
+      'shop'   =&gt; Product 2::class,
+      'design' =&gt; Product 3::class,
+      'next'   =&gt; YourProject::class,
+    ];</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+}
+```
+
 ### Floating marks
 
 `.oc-block-orbit-visual--float`: up to eight marks float on fixed places around the window instead of turning on a ring, the window gets a see-through card background, and on a phone the marks are hidden. Hand-written code uses the [token classes](https://omniaui.eu/ui/components/showcase#code-tokens).
@@ -405,6 +446,48 @@ class HeroOrbitFloat extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-orbit oc-section-pad">
+      <div class="oc-container oc-split oc-split--lead">
+        <div>
+          <p class="oc-eyebrow">Software studio · since 2012</p>
+          <h2 class="oc-display oc-display--md">Software that <span class="oc-text-gradient">fits</span>.</h2>
+          <p class="oc-lead">Business apps, websites and IT from one team.</p>
+          <div class="oc-actions">
+            <a class="oc-btn oc-btn--gradient oc-btn--lg" href="#products">See our products</a>
+            <a class="oc-btn oc-btn--glass oc-btn--lg" href="#contact">Start a project</a>
+          </div>
+        </div>
+        <div class="oc-block-orbit-visual oc-block-orbit-visual--float">
+          <div class="oc-block-orbit-ring" aria-hidden="true">
+            <span class="oc-block-orbit-mark"><span class="oc-product-mark oc-product-mark--sm oc-accent--green">◆</span></span>
+            <span class="oc-block-orbit-mark"><span class="oc-product-mark oc-product-mark--sm oc-accent--violet">◉</span></span>
+            <span class="oc-block-orbit-mark"><span class="oc-product-mark oc-product-mark--sm oc-accent--orange">▲</span></span>
+            <span class="oc-block-orbit-mark"><span class="oc-product-mark oc-product-mark--sm oc-accent--cyan">★</span></span>
+            <span class="oc-block-orbit-mark"><span class="oc-product-mark oc-product-mark--sm oc-accent--red">♥</span></span>
+            <span class="oc-block-orbit-mark"><span class="oc-product-mark oc-product-mark--sm oc-accent--yellow">☀</span></span>
+            <span class="oc-block-orbit-mark"><span class="oc-product-mark oc-product-mark--sm oc-accent--blue">■</span></span>
+            <span class="oc-block-orbit-mark"><span class="oc-product-mark oc-product-mark--sm oc-accent--green">●</span></span>
+          </div>
+          <div class="oc-code-window oc-block-orbit-center">
+            <div class="oc-code-window__bar"><i></i><i></i><i></i><span class="oc-code-window__title">company.ts</span></div>
+    <pre class="oc-code-window__body"><span class="oc-tok-k">export const</span> company = {
+      name: <span class="oc-tok-s">"Company 1"</span>,
+      since: <span class="oc-tok-c">2012</span>,
+      apps: <span class="oc-tok-f">build</span>(), <span class="oc-tok-m">// web</span>
+    };</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+}
+```
+
 ### Big product mark in the center
 
 A big product mark in the middle with the small marks turning around it on a faster orbit: `centerMark`, `softMarks`, `markSize`, `startAngle` and `duration`, with `headingLevel` 2 for a hero lower on the page.
@@ -525,6 +608,33 @@ class HeroOrbitCenterMark extends Component
         <x-slot:title>Every module, <span class="oc-text-gradient">one app</span>.</x-slot:title>
     </x-oc::block.hero-orbit>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-block-orbit oc-section-pad">
+      <div class="oc-container oc-split">
+        <div>
+          <p class="oc-eyebrow">Product 1</p>
+          <h2 class="oc-display oc-display--md">Every module, <span class="oc-text-gradient">one app</span>.</h2>
+          <p class="oc-lead">Invoicing, stock, planning and CRM share one database and one login.</p>
+        </div>
+        <div class="oc-block-orbit-visual oc-block-orbit-visual--duration-30">
+          <div class="oc-block-orbit-ring" aria-hidden="true">
+            <span class="oc-block-orbit-mark" style="--oc-orbit-angle: 45deg;"><span class="oc-product-mark oc-product-mark--soft oc-accent--green">€</span></span>
+            <span class="oc-block-orbit-mark" style="--oc-orbit-angle: 135deg;"><span class="oc-product-mark oc-product-mark--soft oc-accent--orange">▦</span></span>
+            <span class="oc-block-orbit-mark" style="--oc-orbit-angle: 225deg;"><span class="oc-product-mark oc-product-mark--soft oc-accent--cyan">◷</span></span>
+            <span class="oc-block-orbit-mark" style="--oc-orbit-angle: 315deg;"><span class="oc-product-mark oc-product-mark--soft oc-accent--violet">☻</span></span>
+          </div>
+          <span class="oc-block-orbit-center oc-product-mark oc-product-mark--xl oc-accent--blue oc-block-orbit-center--mark" aria-hidden="true">◆</span>
+        </div>
+      </div>
+    </section>
+    """
+}
 ```
 
 ## Installation

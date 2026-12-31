@@ -1,12 +1,12 @@
-<!--oc-page {"title": "OmniaUI - Blood", "description": "Use OmniaCSS, the OmniaUI components and the webicons in a Blood web app: html templates that escape every value, icons as inline SVG and a contact form that is safe against bots and attacks.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": [], "since": "0.19.8"}-->
+<!--oc-page {"title": "OmniaUI - Blood", "description": "Use OmniaCSS, the OmniaUI components and the webicons in a Blood web app: html templates that escape every value, icons as inline SVG and a contact form that is safe against bots and attacks.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": [], "since": "0.19.8", "updated": "0.19.9"}-->
 <section class="oc-hero" id="overview" data-oc-no-compat>
         <h1 class="oc-hero-title">Blood</h1>
-        <p class="oc-hero-text">OmniaUI is CSS and HTML, so it fits in the <code>html"""…"""</code> templates of Blood: paste the HTML tab of any free component or block. All free HTML snippets were rendered through Blood 0.0.28 and came out unchanged.</p>
+        <p class="oc-hero-text">OmniaUI is CSS and HTML, so it fits in the <code>html"""…"""</code> templates of Blood: every example of the free components and blocks has a <b>Blood</b> tab. All those examples were built and rendered with Blood 0.0.28; the HTML that came out is the same as in the HTML tab.</p>
       </section>
 
       <div class="oc-alert oc-alert--warning" role="note">
         <h2 class="oc-alert-title">Experimental</h2>
-        <p class="oc-alert-description">Blood is an early pre-alpha and changes with every release. Its makers advise against its cryptography and TLS in production. This page is tested with Blood 0.0.28 on Windows; use it to try things out.</p>
+        <p class="oc-alert-description">Blood is an early pre-alpha and changes with every release. Its makers advise against its cryptography and TLS in production. The Blood tabs, this page and the starter kit are tested with Blood 0.0.28 on Windows; use them to try things out. Something wrong? <a href="https://github.com/Birdycom/OmniaUI/issues/new?template=blood.yml" target="_blank" rel="noopener">Report it on GitHub</a> with your Blood version.</p>
       </div>
 
       <section class="oc-docs-section" id="example">
@@ -32,9 +32,9 @@ blood run   # http://127.0.0.1:8082</oc-code>
           <oc-code lang="shell">blood new my_app &amp;&amp; cd my_app
 mkdir -p static
 curl -L -o static/components.min.css https://cdn.jsdelivr.net/npm/@birdycom/omniaui@0.19/dist/components.min.css
-npx @birdycom/omniacss-cli build --content "*.blood" --output static/omnia.min.css --minify</oc-code>
+npx @birdycom/omniacss-cli build --content "**/*.blood" --output static/omnia.min.css --minify</oc-code>
           <p class="desc"><code>package.blood</code>, then run <code>blood pkg lock</code>:</p>
-          <oc-code lang="rust">Package {
+          <oc-code lang="blood">Package {
     name: "my_app"
     version: "0.1.0"
     entry: "my_app.main"
@@ -71,25 +71,27 @@ body {
           <p class="oc-section-header__desc">One command writes the <a href="webicons.html">webicons</a> you name into a Blood file, from all six sets.</p>
         </div>
         <div class="oc-section-content">
-          <oc-code lang="shell">npm i -D @birdycom/omniaui @iconify-json/mdi @iconify-json/flag
-npx omniaui webicons mdi:plus mdi:check flag:be-4x3 --out icons.blood</oc-code>
-          <oc-code lang="rust">let plus = my_app.icons.webicon("mdi:plus")
+          <oc-code lang="shell">npx -p @birdycom/omniaui -p @iconify-json/mdi -p @iconify-json/flag omniaui webicons mdi:plus mdi:check flag:be-4x3 --out icons.blood</oc-code>
+          <oc-code lang="blood">let plus = my_app.icons.webicon("mdi:plus")
 let flag = my_app.icons.webicon("flag:be-4x3", "xl")   // xs, sm, md, lg or xl
 html"""
 &lt;button type="button" class="oc-btn"&gt;$plus Add&lt;/button&gt;
 $flag
 """</oc-code>
-          <p class="desc">The icons are inline SVG in the color of the text: no icon font and no request. Use <code>--scan .</code> instead of names to collect every icon name in your <code>.blood</code> files.</p>
+          <p class="desc">The icons are inline SVG in the color of the text: no icon font and no request. Use <code>--scan .</code> instead of names to collect every icon name in your <code>.blood</code> files. Do not put a value or an icon inside <code>&lt;template&gt;</code>: Blood leaves it out without an error.</p>
         </div>
       </section>
 
       <section class="oc-docs-section" id="usage">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Usage</h2>
-          <p class="oc-section-header__desc">Paste the HTML and put your values in it.</p>
+          <p class="oc-section-header__desc">Copy the Blood tab of an example, change <code>my_app</code> to the name of your package and put your values in it.</p>
         </div>
         <div class="oc-section-content">
-          <oc-code lang="rust">priv fn card(title: str, text: str, content: html.Html) -&gt; html.Html {
+          <p class="desc">Or let the command write a file, such as <code>components/button.blood</code>. It installs nothing in your project: on macOS and Linux <code>npm install</code> makes symbolic links, and Blood does not build a package that has one.</p>
+          <oc-code lang="shell">npx -p @birdycom/omniaui omniaui add button -f blood
+npx -p @birdycom/omniaui -p @birdycom/omniaui-blocks omniaui add pricing -f blood</oc-code>
+          <oc-code lang="blood">priv fn card(title: str, text: str, content: html.Html) -&gt; html.Html {
     html"""
     &lt;section class="oc-card"&gt;
       &lt;div class="oc-card-header"&gt;
@@ -145,7 +147,7 @@ priv fn contact(sent: bool, error: str, name: str, message: str) -&gt; html.Html
         </div>
         <div class="oc-section-content">
           <p class="desc"><code>main.blood</code>, then <code>blood run</code> and open <code>http://127.0.0.1:8082</code>.</p>
-          <oc-code lang="rust">namespace my_app
+          <oc-code lang="blood">namespace my_app
 
 /// The visitor's address comes from the proxy in front of this server, which must set X-Real-IP itself.
 pub layer Site: http.App needs { std.sys.Fs, std.sys.Clock } fails { ratelimit.Error } {
@@ -246,7 +248,7 @@ pub fn main() fails { std.sys.IoError, http.RouteConflict, ratelimit.Error } {
           <p class="oc-section-header__desc">Most components work with HTML and CSS alone. A few need a small script, such as the data table and the combobox.</p>
         </div>
         <div class="oc-section-content">
-          <oc-code lang="shell">npx omniaui copy-js data-table combobox --to static/js</oc-code>
+          <oc-code lang="shell">npx -p @birdycom/omniaui omniaui copy-js data-table combobox --to static/js</oc-code>
           <oc-code lang="html">&lt;script src="/static/js/oc-data-table.js" defer&gt;&lt;/script&gt;</oc-code>
           <p class="desc">Each file starts on its own. The page of the component tells whether it needs one. </p>
         </div>

@@ -205,6 +205,39 @@ class AppHeader extends Component
 </x-oc::block.app-header>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <header class="oc-block-appbar">
+      <label class="oc-btn oc-btn--ghost oc-btn--icon oc-tooltip oc-tooltip--bottom" for="oc-appbar-toggle" data-tooltip="Toggle sidebar"><svg data-icon="mdi:menu" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" /></svg><span class="oc-visually-hidden">Toggle sidebar</span></label>
+      <nav class="oc-block-appbar-nav" aria-label="Module navigation">
+        <ul class="oc-navmenu">
+          <li><a class="oc-navmenu-link" href="#" aria-current="page">Contacts</a></li>
+          <li><a class="oc-navmenu-link" href="#">Companies</a></li>
+          <li><a class="oc-navmenu-link" href="#">Segments</a></li>
+        </ul>
+      </nav>
+      <div class="oc-block-appbar-actions">
+        <div class="oc-theme-switch" role="radiogroup" aria-label="Theme">
+          <label><input type="radio" name="oc-appbar-theme" value="light"> Light</label>
+          <label><input type="radio" name="oc-appbar-theme" value="dark"> Dark</label>
+        </div>
+        <button class="oc-btn oc-btn--ghost oc-btn--icon" type="button" popovertarget="oc-appbar-user" aria-label="User menu"><span class="oc-avatar oc-avatar--sm">U1</span></button>
+        <div class="oc-dropdown-menu" id="oc-appbar-user" popover="">
+          <div class="oc-dropdown-label">user1@company1.example</div>
+          <a class="oc-dropdown-item" href="#">Profile</a>
+          <a class="oc-dropdown-item" href="#">Settings</a>
+          <div class="oc-dropdown-separator"></div>
+          <a class="oc-dropdown-item" href="#">Log out</a>
+        </div>
+      </div>
+    </header>
+    """
+}
+```
+
 ### Overflow and search
 
 With many modules the links no longer scroll sideways: with `overflow` the links that do not fit move into a **More** menu at the end of the navigation (a ResizeObserver measures again when the bar gets wider or narrower). When the current page sits in that menu, the More button is marked current too. `moreLabel` sets its text. The `search` slot puts a field between the navigation and the actions. Blade: `:overflow="true"` with the script `oc-nav-overflow.js` (`npx omniaui copy-js nav-overflow`) and `<x-slot:search>`; Vue: `overflow` and `#search`. Make the window narrower to see links move into More.
@@ -345,6 +378,33 @@ class AppHeaderSearch extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <header class="oc-block-appbar">
+      <nav class="oc-block-appbar-nav" aria-label="Module navigation" data-oc-nav-overflow="" data-more-label="More">
+        <ul class="oc-navmenu">
+          <li><a class="oc-navmenu-link" href="#">Contacts</a></li>
+          <li><a class="oc-navmenu-link" href="#">Companies</a></li>
+          <li><a class="oc-navmenu-link" href="#">Quotes</a></li>
+          <li><a class="oc-navmenu-link" href="#">Invoices</a></li>
+          <li><a class="oc-navmenu-link" href="#">Products</a></li>
+          <li><a class="oc-navmenu-link" href="#">Stock</a></li>
+          <li><a class="oc-navmenu-link" href="#" aria-current="page">Reports</a></li>
+          <li><a class="oc-navmenu-link" href="#">Settings</a></li>
+        </ul>
+      </nav>
+      <div class="oc-block-appbar-search"><input class="oc-input" type="search" placeholder="Search" aria-label="Search"></div>
+      <div class="oc-block-appbar-actions">
+        <button class="oc-btn oc-btn--ghost oc-btn--icon" type="button" aria-label="User menu"><span class="oc-avatar oc-avatar--sm">U1</span></button>
+      </div>
+    </header>
+    """
+}
+```
+
 ### Search that folds away on a phone
 
 On a narrow bar (below 40rem, measured on the bar itself) a search field takes the room the title and the actions need. `searchCollapse` (Blade `search-collapse`) shrinks it to a magnifier; a tap or Tab opens it over the whole bar and leaving the field folds it again. No script: the field is the button. Click the magnifier below.
@@ -453,6 +513,30 @@ class InvoicesHeader extends Component
         </x-slot:actions>
     </x-oc::block.app-header>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full align-items-start grid-cols-fit-64">
+      <div class="round-theme border-solid border border-border gap-0.5 overflow-hidden grid max-inline-size-22">
+        <header class="oc-block-appbar">
+          <span class="oc-block-appbar-title">Invoices</span>
+          <div class="oc-block-appbar-search oc-block-appbar-search--collapse">
+            <input class="oc-input" type="search" placeholder="Search invoices" aria-label="Search invoices">
+          </div>
+          <div class="oc-block-appbar-actions">
+            <button class="oc-btn oc-btn--ghost oc-btn--icon" type="button" aria-label="User menu">
+              <span class="oc-avatar oc-avatar--sm">U1</span>
+            </button>
+          </div>
+        </header>
+      </div>
+    </div>
+    """
+}
 ```
 
 The search slot does not have to be a plain `.oc-input`: a [Combobox](https://omniaui.eu/ui/components/combobox) (its chevron and value icon give way to the magnifier while it is folded), your own `input[type="search"]` or any field with `role="combobox"` folds the same way. Give a combobox `portal` so its list is not cut off by the bar.

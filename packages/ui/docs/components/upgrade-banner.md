@@ -153,6 +153,32 @@ class PlanLimits extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <aside class="oc-upgrade-banner w-full" aria-label="Plan limits">
+      <span class="oc-upgrade-banner-icon" aria-hidden="true"><svg data-icon="mdi:creation-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9 4l2.5 5.5L17 12l-5.5 2.5L9 20l-2.5-5.5L1 12l5.5-2.5zm0 4.83L8 11l-2.17 1L8 13l1 2.17L10 13l2.17-1L10 11zM19 9l-1.26-2.74L15 5l2.74-1.25L19 1l1.25 2.75L23 5l-2.75 1.26zm0 14l-1.26-2.74L15 19l2.74-1.25L19 15l1.25 2.75L23 19l-2.75 1.26z" /></svg></span>
+      <div class="oc-upgrade-banner-body">
+        <p class="oc-upgrade-banner-title">You are on the free plan <span class="oc-upgrade-banner-plan">Free</span></p>
+        <p class="oc-upgrade-banner-text">Free accounts keep up to 5 projects. Groups, exports and unlimited history come with <a href="#demo">Premium</a>.</p>
+        <div class="oc-upgrade-banner-usage">
+          <span>Projects</span>
+          <meter class="oc-upgrade-banner-meter" min="0" max="5" low="3" high="4" optimum="0" value="4" aria-label="Projects used">4 of 5</meter>
+          <span>4 / 5</span>
+        </div>
+      </div>
+      <div class="oc-upgrade-banner-actions">
+        <a class="oc-btn oc-btn--sm" href="#demo">Upgrade</a>
+        <a class="oc-btn oc-btn--ghost oc-btn--sm" href="#demo">Compare plans</a>
+      </div>
+      <button class="oc-upgrade-banner-dismiss" type="button" aria-label="Dismiss">×</button>
+    </aside>
+    """
+}
+```
+
 ### Premium and compact
 
 `--premium` draws the brand gradient as the frame and uses the primary tone. `--compact` puts everything on one line, for the top of a list or a sidebar.
@@ -275,6 +301,32 @@ class PlanBanners extends Component
         <x-slot:actions><x-oc::button variant="outline" size="sm" href="/billing/upgrade">Upgrade</x-oc::button></x-slot:actions>
     </x-oc::upgrade-banner>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.7 grid w-full">
+      <aside class="oc-upgrade-banner oc-upgrade-banner--premium" aria-label="Try Premium">
+        <span class="oc-upgrade-banner-icon" aria-hidden="true"><svg data-icon="mdi:creation-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9 4l2.5 5.5L17 12l-5.5 2.5L9 20l-2.5-5.5L1 12l5.5-2.5zm0 4.83L8 11l-2.17 1L8 13l1 2.17L10 13l2.17-1L10 11zM19 9l-1.26-2.74L15 5l2.74-1.25L19 1l1.25 2.75L23 5l-2.75 1.26zm0 14l-1.26-2.74L15 19l2.74-1.25L19 15l1.25 2.75L23 19l-2.75 1.26z" /></svg></span>
+        <div class="oc-upgrade-banner-body">
+          <p class="oc-upgrade-banner-title">Try Premium free for 14 days <span class="oc-upgrade-banner-plan">New</span></p>
+          <p class="oc-upgrade-banner-text">Shared groups, a category sidebar and an unlimited feed.</p>
+        </div>
+        <div class="oc-upgrade-banner-actions"><a class="oc-btn oc-btn--sm" href="#premium-compact">Start trial</a></div>
+      </aside>
+      <aside class="oc-upgrade-banner oc-upgrade-banner--compact" aria-label="Plan limits">
+        <div class="oc-upgrade-banner-body">
+          <p class="oc-upgrade-banner-title">Free plan</p>
+          <p class="oc-upgrade-banner-text">The sidebar shows at most 50 of your 72 subscriptions.</p>
+        </div>
+        <div class="oc-upgrade-banner-actions"><a class="oc-btn oc-btn--outline oc-btn--sm" href="#premium-compact">Upgrade</a></div>
+      </aside>
+    </div>
+    """
+}
 ```
 
 ## Reference

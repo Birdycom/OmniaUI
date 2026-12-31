@@ -140,6 +140,37 @@ class TableDesign extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-demo">Open sheet</button>
+
+    <dialog class="oc-sheet" id="oc-sheet-demo" closedby="any" aria-labelledby="oc-sheet-demo-title">
+      <div class="oc-sheet-content">
+        <button class="oc-sheet-close" type="button" command="close" commandfor="oc-sheet-demo" aria-label="Close">×</button>
+        <div class="oc-sheet-header">
+          <h2 class="oc-sheet-title" id="oc-sheet-demo-title">Table design</h2>
+          <p class="oc-sheet-description">Choose the columns you want to see.</p>
+        </div>
+        <div class="oc-sheet-body">
+          <div class="oc-field-group">
+            <label><input class="oc-checkbox" type="checkbox" checked> Name</label>
+            <label><input class="oc-checkbox" type="checkbox" checked> E-mail</label>
+            <label><input class="oc-checkbox" type="checkbox"> Phone</label>
+          </div>
+        </div>
+        <div class="oc-sheet-footer">
+          <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-sheet-demo">Cancel</button>
+          <button class="oc-btn" type="button" command="close" commandfor="oc-sheet-demo">Save</button>
+        </div>
+      </div>
+    </dialog>
+    """
+}
+```
+
 ### Sides
 
 Open each one: the panel slides in from its edge and slides back out when it closes (Esc, the cross, Done or a click on the backdrop), while the backdrop fades. `--left`, `--top` and `--bottom` pick the edge; the default is the right.
@@ -273,6 +304,59 @@ class SheetSides extends Component
         <p class="m-0">Customer 1 · info@company1.example</p>
     </x-oc::wire.sheet>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.7 flex flex-wrap">
+    <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-left">From the left</button>
+    <dialog class="oc-sheet oc-sheet--left" id="oc-sheet-left" closedby="any" aria-labelledby="oc-sheet-left-title">
+      <div class="oc-sheet-content">
+        <button class="oc-sheet-close" type="button" command="close" commandfor="oc-sheet-left" aria-label="Close">×</button>
+        <div class="oc-sheet-header">
+          <h2 class="oc-sheet-title" id="oc-sheet-left-title">Menu</h2>
+          <p class="oc-sheet-description">A navigation panel on the start side.</p>
+        </div>
+        <div class="oc-sheet-body"><p class="m-0">Customer 1 · info@company1.example</p></div>
+        <div class="oc-sheet-footer">
+          <button class="oc-btn" type="button" command="close" commandfor="oc-sheet-left">Done</button>
+        </div>
+      </div>
+    </dialog>
+    <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-top">From the top</button>
+    <dialog class="oc-sheet oc-sheet--top" id="oc-sheet-top" closedby="any" aria-labelledby="oc-sheet-top-title">
+      <div class="oc-sheet-content">
+        <button class="oc-sheet-close" type="button" command="close" commandfor="oc-sheet-top" aria-label="Close">×</button>
+        <div class="oc-sheet-header">
+          <h2 class="oc-sheet-title" id="oc-sheet-top-title">Search</h2>
+          <p class="oc-sheet-description">A panel that drops down from the top.</p>
+        </div>
+        <div class="oc-sheet-body"><p class="m-0">Customer 1 · info@company1.example</p></div>
+        <div class="oc-sheet-footer">
+          <button class="oc-btn" type="button" command="close" commandfor="oc-sheet-top">Done</button>
+        </div>
+      </div>
+    </dialog>
+    <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-bottom">From the bottom</button>
+    <dialog class="oc-sheet oc-sheet--bottom" id="oc-sheet-bottom" closedby="any" aria-labelledby="oc-sheet-bottom-title">
+      <div class="oc-sheet-content">
+        <button class="oc-sheet-close" type="button" command="close" commandfor="oc-sheet-bottom" aria-label="Close">×</button>
+        <div class="oc-sheet-header">
+          <h2 class="oc-sheet-title" id="oc-sheet-bottom-title">Share</h2>
+          <p class="oc-sheet-description">A bottom sheet, as on a phone.</p>
+        </div>
+        <div class="oc-sheet-body"><p class="m-0">Customer 1 · info@company1.example</p></div>
+        <div class="oc-sheet-footer">
+          <button class="oc-btn" type="button" command="close" commandfor="oc-sheet-bottom">Done</button>
+        </div>
+      </div>
+    </dialog>
+    </div>
+    """
+}
 ```
 
 ### Glass, inset and a footer panel
@@ -561,6 +645,69 @@ class GameMenu extends Component
 </x-oc::wire.sheet>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-full">
+      <button class="oc-btn oc-btn--outline justify-self-start" type="button" command="show-modal" commandfor="oc-sheet-glass">Open the glass menu</button>
+      <div class="oc-glass-stage oc-glass-stage--landscape oc-glass-stage--rounded relative inline-size-full block-size-22">
+        <dialog class="oc-sheet oc-sheet--left oc-sheet--glass inset-y-0 absolute left-0 end-auto oc-sheet--inset-18" open aria-labelledby="oc-sheet-glass-preview-title">
+          <div class="oc-sheet-content">
+            <div class="oc-sheet-header">
+              <h2 class="oc-sheet-title" id="oc-sheet-glass-preview-title">Menu</h2>
+              <p class="oc-sheet-description">Team 1, round 2 of 5</p>
+            </div>
+            <div class="oc-sheet-body">
+              <details class="oc-collapsible oc-collapsible--plain" open>
+                <summary><span class="oc-collapsible-title">Settings</span></summary>
+                <div class="oc-collapsible-content">Language, sound and the size of the text.</div>
+              </details>
+              <details class="oc-collapsible oc-collapsible--plain">
+                <summary><span class="oc-collapsible-title">Help</span></summary>
+                <div class="oc-collapsible-content">Call the organiser at any time.</div>
+              </details>
+            </div>
+            <div class="oc-sheet-footer oc-sheet-footer--panel">
+              <strong>Company 1</strong>
+              <div class="oc-sheet-description">App 1 2.4.0</div>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </div>
+    <dialog class="oc-sheet oc-sheet--left oc-sheet--glass oc-sheet--inset" id="oc-sheet-glass" closedby="any" aria-labelledby="oc-sheet-glass-title">
+      <div class="oc-sheet-content">
+        <button class="oc-sheet-close oc-close--round" type="button" command="close" commandfor="oc-sheet-glass" aria-label="Close">&times;</button>
+        <div class="oc-sheet-header">
+          <h2 class="oc-sheet-title" id="oc-sheet-glass-title">Menu</h2>
+          <p class="oc-sheet-description">Team 1, round 2 of 5</p>
+        </div>
+        <div class="oc-sheet-body">
+          <details class="oc-collapsible oc-collapsible--plain" open>
+            <summary><span class="oc-collapsible-title">Settings</span></summary>
+            <div class="oc-collapsible-content">Language, sound and the size of the text.</div>
+          </details>
+          <details class="oc-collapsible oc-collapsible--plain">
+            <summary><span class="oc-collapsible-title">Help</span></summary>
+            <div class="oc-collapsible-content">Call the organiser at any time, or send a message from this menu.</div>
+          </details>
+          <details class="oc-collapsible oc-collapsible--plain">
+            <summary><span class="oc-collapsible-title">About this game</span></summary>
+            <div class="oc-collapsible-content">Five rounds in the old town, about two hours on foot.</div>
+          </details>
+        </div>
+        <div class="oc-sheet-footer oc-sheet-footer--panel">
+          <strong>Company 1</strong>
+          <div class="oc-sheet-description">App 1 2.4.0 &middot; &copy; 2026 Company 1</div>
+        </div>
+      </div>
+    </dialog>
+    """
+}
+```
+
 ### Floating, rounded and a centered bottom sheet
 
 `floating` (`.oc-sheet--floating`): the panel floats free of the edge, with a margin on every side (`--oc-sheet-margin`, 0.75rem), all corners rounded (`--oc-radius-xl`) and a border all around. That is not `inset`, which keeps a strip of the page free on a phone. `rounded` (`.oc-sheet--rounded`) only rounds the corners that face the page. A bottom sheet is no longer as wide as a tablet or desktop screen: from 48rem it is centered with `--oc-sheet-max` (40rem); phones keep the full width.
@@ -692,6 +839,45 @@ class TeamPanel extends Component
         <p>The panel floats free of the edge: a margin on every side, all corners rounded.</p>
     </x-oc::wire.sheet>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.5 flex flex-wrap">
+      <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-float">Open the floating panel</button>
+      <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-sheet-share">Open the bottom sheet</button>
+    </div>
+
+    <dialog class="oc-sheet oc-sheet--floating" id="oc-sheet-float" closedby="any" aria-labelledby="oc-sheet-float-title">
+      <div class="oc-sheet-content">
+        <button class="oc-sheet-close" type="button" command="close" commandfor="oc-sheet-float" aria-label="Close">&times;</button>
+        <div class="oc-sheet-header">
+          <h2 class="oc-sheet-title" id="oc-sheet-float-title">Team 1</h2>
+          <p class="oc-sheet-description">Round 2 of 5, 3 players</p>
+        </div>
+        <div class="oc-sheet-body">
+          <p>The panel floats free of the edge: a margin on every side, all corners rounded.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="oc-sheet oc-sheet--bottom oc-sheet--rounded" id="oc-sheet-share" closedby="any" aria-labelledby="oc-sheet-share-title">
+      <div class="oc-sheet-content">
+        <button class="oc-sheet-close" type="button" command="close" commandfor="oc-sheet-share" aria-label="Close">&times;</button>
+        <div class="oc-sheet-header">
+          <h2 class="oc-sheet-title" id="oc-sheet-share-title">Share</h2>
+          <p class="oc-sheet-description">On a wide screen the sheet is centered (max. 40rem).</p>
+        </div>
+        <div class="oc-sheet-body">
+          <p>Send the link to Customer 1 or copy it.</p>
+        </div>
+      </div>
+    </dialog>
+    """
+}
 ```
 
 ## Reference

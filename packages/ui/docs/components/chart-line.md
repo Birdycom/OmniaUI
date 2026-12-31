@@ -144,6 +144,46 @@ class VisitorsChart extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <figure class="oc-chart-line oc-chart-line--dots max-inline-size-40">
+      <figcaption class="oc-chart-line__head">
+        <span class="oc-chart-line__title">Visitors</span>
+        <span class="oc-chart-line__sub">January – June 2026</span>
+      </figcaption>
+      <div class="oc-chart-line__body">
+        <ul class="oc-chart-line__y" aria-hidden="true"><li>320</li><li>240</li><li>160</li><li>80</li><li>0</li></ul>
+        <div class="oc-chart-line__plot">
+          <svg class="oc-chart-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <g class="oc-chart-line__series">
+              <path class="oc-chart-line__area" d="M0 41.87 C3.33 35.68 13.33 7.34 20 4.69 C26.67 4.69 33.33 13.85 40 25.94 C46.67 38.02 53.33 75.73 60 77.19 C66.67 77.19 73.33 42.03 80 34.69 C86.67 33.13 96.67 33.39 100 33.13 L100 100 L0 100 Z" />
+              <path class="oc-chart-line__path" d="M0 41.87 C3.33 35.68 13.33 7.34 20 4.69 C26.67 4.69 33.33 13.85 40 25.94 C46.67 38.02 53.33 75.73 60 77.19 C66.67 77.19 73.33 42.03 80 34.69 C86.67 33.13 96.67 33.39 100 33.13" />
+            </g>
+            <g class="oc-chart-line__series">
+              <path class="oc-chart-line__area" d="M0 75 C3.33 68.75 13.33 39.58 20 37.5 C26.67 37.5 33.33 61.98 40 62.5 C46.67 62.5 53.33 41.15 60 40.63 C66.67 40.63 73.33 56.77 80 59.38 C86.67 59.38 96.67 56.77 100 56.25 L100 100 L0 100 Z" />
+              <path class="oc-chart-line__path" d="M0 75 C3.33 68.75 13.33 39.58 20 37.5 C26.67 37.5 33.33 61.98 40 62.5 C46.67 62.5 53.33 41.15 60 40.63 C66.67 40.63 73.33 56.77 80 59.38 C86.67 59.38 96.67 56.77 100 56.25" />
+            </g>
+          </svg>
+          <ul class="oc-chart-line__cols" style="--n:6" aria-label="Visitors per month">
+            <li class="oc-chart-line__col" style="--x:0" tabindex="0" aria-label="January: Desktop 186, Mobile 80"><i class="oc-chart-line__dot" style="--y:58.13%"></i><i class="oc-chart-line__dot" style="--y:25%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>January</strong><span class="oc-chart-line__row">Desktop<b>186</b></span><span class="oc-chart-line__row">Mobile<b>80</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:1" tabindex="0" aria-label="February: Desktop 305, Mobile 200"><i class="oc-chart-line__dot" style="--y:95.31%"></i><i class="oc-chart-line__dot" style="--y:62.5%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>February</strong><span class="oc-chart-line__row">Desktop<b>305</b></span><span class="oc-chart-line__row">Mobile<b>200</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:2" tabindex="0" aria-label="March: Desktop 237, Mobile 120"><i class="oc-chart-line__dot" style="--y:74.06%"></i><i class="oc-chart-line__dot" style="--y:37.5%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>March</strong><span class="oc-chart-line__row">Desktop<b>237</b></span><span class="oc-chart-line__row">Mobile<b>120</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:3" tabindex="0" aria-label="April: Desktop 73, Mobile 190"><i class="oc-chart-line__dot" style="--y:22.81%"></i><i class="oc-chart-line__dot" style="--y:59.38%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>April</strong><span class="oc-chart-line__row">Desktop<b>73</b></span><span class="oc-chart-line__row">Mobile<b>190</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:4" tabindex="0" aria-label="May: Desktop 209, Mobile 130"><i class="oc-chart-line__dot" style="--y:65.31%"></i><i class="oc-chart-line__dot" style="--y:40.63%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>May</strong><span class="oc-chart-line__row">Desktop<b>209</b></span><span class="oc-chart-line__row">Mobile<b>130</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:5" tabindex="0" aria-label="June: Desktop 214, Mobile 140"><i class="oc-chart-line__dot" style="--y:66.88%"></i><i class="oc-chart-line__dot" style="--y:43.75%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>June</strong><span class="oc-chart-line__row">Desktop<b>214</b></span><span class="oc-chart-line__row">Mobile<b>140</b></span></span></li>
+          </ul>
+        </div>
+        <ol class="oc-chart-line__x" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mar</li><li>Apr</li><li>May</li><li>Jun</li></ol>
+      </div>
+      <ul class="oc-chart-legend"><li><span class="oc-chart-swatch"></span>Desktop</li><li><span class="oc-chart-swatch"></span>Mobile</li></ul>
+    </figure>
+    """
+}
+```
+
 ### Area chart
 
 Add `--area` to fill under each line. The second series is dashed (`.oc-chart-line__path--dashed`) to compare with last year; five gridline rows via `--oc-chart-line-rows`.
@@ -311,6 +351,48 @@ class RevenueChart extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <figure class="oc-chart-line oc-chart-line--area max-inline-size-40">
+      <figcaption class="oc-chart-line__head">
+        <span class="oc-chart-line__title">Revenue per month</span>
+        <span class="oc-chart-line__value">€ 24.0k</span>
+      </figcaption>
+      <div class="oc-chart-line__body">
+        <ul class="oc-chart-line__y" aria-hidden="true"><li>25k</li><li>20k</li><li>15k</li><li>10k</li><li>5k</li><li>0</li></ul>
+        <div class="oc-chart-line__plot" style="--oc-chart-line-rows:5">
+          <svg class="oc-chart-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <g class="oc-chart-line__series">
+              <path class="oc-chart-line__area" d="M0 50.4 C2.38 49.27 9.52 44.13 14.29 43.6 C19.05 43.6 23.81 47.2 28.57 47.2 C33.33 45.4 38.1 36.6 42.86 32.8 C47.62 29 52.38 24.93 57.14 24.4 C61.9 24.4 66.67 29.6 71.43 29.6 C76.19 28 80.95 19.07 85.71 14.8 C90.48 10.53 97.62 5.8 100 4 L100 100 L0 100 Z" />
+              <path class="oc-chart-line__path" d="M0 50.4 C2.38 49.27 9.52 44.13 14.29 43.6 C19.05 43.6 23.81 47.2 28.57 47.2 C33.33 45.4 38.1 36.6 42.86 32.8 C47.62 29 52.38 24.93 57.14 24.4 C61.9 24.4 66.67 29.6 71.43 29.6 C76.19 28 80.95 19.07 85.71 14.8 C90.48 10.53 97.62 5.8 100 4" />
+            </g>
+            <g class="oc-chart-line__series">
+              <path class="oc-chart-line__area" d="M0 67.6 C2.38 67 9.52 65.53 14.29 64 C19.05 62.47 23.81 58.93 28.57 58.4 C33.33 58.4 38.1 60.8 42.86 60.8 C47.62 60.27 52.38 57.27 57.14 55.2 C61.9 53.13 66.67 49 71.43 48.4 C76.19 48.4 80.95 51.6 85.71 51.6 C90.48 50.47 97.62 43.27 100 41.6 L100 100 L0 100 Z" />
+              <path class="oc-chart-line__path oc-chart-line__path--dashed" d="M0 67.6 C2.38 67 9.52 65.53 14.29 64 C19.05 62.47 23.81 58.93 28.57 58.4 C33.33 58.4 38.1 60.8 42.86 60.8 C47.62 60.27 52.38 57.27 57.14 55.2 C61.9 53.13 66.67 49 71.43 48.4 C76.19 48.4 80.95 51.6 85.71 51.6 C90.48 50.47 97.62 43.27 100 41.6" />
+            </g>
+          </svg>
+          <ul class="oc-chart-line__cols" style="--n:8" aria-label="Data points">
+            <li class="oc-chart-line__col" style="--x:0" tabindex="0" aria-label="March: 2026 € 12.4k, 2025 € 8.1k"><i class="oc-chart-line__dot" style="--y:49.6%"></i><i class="oc-chart-line__dot" style="--y:32.4%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>March</strong><span class="oc-chart-line__row">2026<b>€ 12.4k</b></span><span class="oc-chart-line__row">2025<b>€ 8.1k</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:1" tabindex="0" aria-label="April: 2026 € 14.1k, 2025 € 9k"><i class="oc-chart-line__dot" style="--y:56.4%"></i><i class="oc-chart-line__dot" style="--y:36%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>April</strong><span class="oc-chart-line__row">2026<b>€ 14.1k</b></span><span class="oc-chart-line__row">2025<b>€ 9k</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:2" tabindex="0" aria-label="May: 2026 € 13.2k, 2025 € 10.4k"><i class="oc-chart-line__dot" style="--y:52.8%"></i><i class="oc-chart-line__dot" style="--y:41.6%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>May</strong><span class="oc-chart-line__row">2026<b>€ 13.2k</b></span><span class="oc-chart-line__row">2025<b>€ 10.4k</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:3" tabindex="0" aria-label="June: 2026 € 16.8k, 2025 € 9.8k"><i class="oc-chart-line__dot" style="--y:67.2%"></i><i class="oc-chart-line__dot" style="--y:39.2%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>June</strong><span class="oc-chart-line__row">2026<b>€ 16.8k</b></span><span class="oc-chart-line__row">2025<b>€ 9.8k</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:4" tabindex="0" aria-label="July: 2026 € 18.9k, 2025 € 11.2k"><i class="oc-chart-line__dot" style="--y:75.6%"></i><i class="oc-chart-line__dot" style="--y:44.8%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>July</strong><span class="oc-chart-line__row">2026<b>€ 18.9k</b></span><span class="oc-chart-line__row">2025<b>€ 11.2k</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:5" tabindex="0" aria-label="August: 2026 € 17.6k, 2025 € 12.9k"><i class="oc-chart-line__dot" style="--y:70.4%"></i><i class="oc-chart-line__dot" style="--y:51.6%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>August</strong><span class="oc-chart-line__row">2026<b>€ 17.6k</b></span><span class="oc-chart-line__row">2025<b>€ 12.9k</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:6" tabindex="0" aria-label="September: 2026 € 21.3k, 2025 € 12.1k"><i class="oc-chart-line__dot" style="--y:85.2%"></i><i class="oc-chart-line__dot" style="--y:48.4%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>September</strong><span class="oc-chart-line__row">2026<b>€ 21.3k</b></span><span class="oc-chart-line__row">2025<b>€ 12.1k</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:7" tabindex="0" aria-label="October: 2026 € 24k, 2025 € 14.6k"><i class="oc-chart-line__dot" style="--y:96%"></i><i class="oc-chart-line__dot" style="--y:58.4%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>October</strong><span class="oc-chart-line__row">2026<b>€ 24k</b></span><span class="oc-chart-line__row">2025<b>€ 14.6k</b></span></span></li>
+          </ul>
+        </div>
+        <ol class="oc-chart-line__x" aria-hidden="true"><li>Mar</li><li>Apr</li><li>May</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Oct</li></ol>
+      </div>
+      <ul class="oc-chart-legend"><li><span class="oc-chart-swatch"></span>2026</li><li><span class="oc-chart-swatch"></span>2025</li></ul>
+    </figure>
+    """
+}
+```
+
 ### Sparkline
 
 `--spark` drops the axes, the grid and the legend and stays inside a narrow stat card or a table cell. The tooltip opens above the line.
@@ -451,6 +533,42 @@ class SignupSparkline extends Component
         />
     </x-oc::card>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card oc-card--py-1 oc-card--px-1.25 inline-size-full max-inline-size-xs">
+      <figure class="oc-chart-line oc-chart-line--spark oc-chart-line--area">
+        <figcaption class="oc-chart-line__head"><span class="oc-chart-line__sub">Weekly sign-ups</span><span class="oc-chart-line__value">74</span></figcaption>
+        <div class="oc-chart-line__body">
+          <div class="oc-chart-line__plot">
+            <svg class="oc-chart-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <g class="oc-chart-line__series">
+                <path class="oc-chart-line__area" d="M0 47.5 C1.85 46.25 7.41 40.63 11.11 40 C14.81 40 18.52 43.75 22.22 43.75 C25.93 43.13 29.63 38.96 33.33 36.25 C37.04 33.54 40.74 28.33 44.44 27.5 C48.15 27.5 51.85 31.25 55.56 31.25 C59.26 30.21 62.96 22.5 66.67 21.25 C70.37 21.25 74.07 23.75 77.78 23.75 C81.48 22.29 85.19 15.21 88.89 12.5 C92.59 9.79 98.15 8.33 100 7.5 L100 100 L0 100 Z" />
+                <path class="oc-chart-line__path" d="M0 47.5 C1.85 46.25 7.41 40.63 11.11 40 C14.81 40 18.52 43.75 22.22 43.75 C25.93 43.13 29.63 38.96 33.33 36.25 C37.04 33.54 40.74 28.33 44.44 27.5 C48.15 27.5 51.85 31.25 55.56 31.25 C59.26 30.21 62.96 22.5 66.67 21.25 C70.37 21.25 74.07 23.75 77.78 23.75 C81.48 22.29 85.19 15.21 88.89 12.5 C92.59 9.79 98.15 8.33 100 7.5" />
+              </g>
+            </svg>
+          <ul class="oc-chart-line__cols" style="--n:10" aria-label="Data points">
+            <li class="oc-chart-line__col" style="--x:0" tabindex="0" aria-label="Week 34: Sign-ups 42"><i class="oc-chart-line__dot" style="--y:52.5%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Week 34</strong><span class="oc-chart-line__row">Sign-ups<b>42</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:1" tabindex="0" aria-label="Week 35: Sign-ups 48"><i class="oc-chart-line__dot" style="--y:60%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Week 35</strong><span class="oc-chart-line__row">Sign-ups<b>48</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:2" tabindex="0" aria-label="Week 36: Sign-ups 45"><i class="oc-chart-line__dot" style="--y:56.25%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Week 36</strong><span class="oc-chart-line__row">Sign-ups<b>45</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:3" tabindex="0" aria-label="Week 37: Sign-ups 51"><i class="oc-chart-line__dot" style="--y:63.75%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Week 37</strong><span class="oc-chart-line__row">Sign-ups<b>51</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:4" tabindex="0" aria-label="Week 38: Sign-ups 58"><i class="oc-chart-line__dot" style="--y:72.5%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Week 38</strong><span class="oc-chart-line__row">Sign-ups<b>58</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:5" tabindex="0" aria-label="Week 39: Sign-ups 55"><i class="oc-chart-line__dot" style="--y:68.75%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Week 39</strong><span class="oc-chart-line__row">Sign-ups<b>55</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:6" tabindex="0" aria-label="Week 40: Sign-ups 63"><i class="oc-chart-line__dot" style="--y:78.75%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Week 40</strong><span class="oc-chart-line__row">Sign-ups<b>63</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:7" tabindex="0" aria-label="Week 41: Sign-ups 61"><i class="oc-chart-line__dot" style="--y:76.25%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Week 41</strong><span class="oc-chart-line__row">Sign-ups<b>61</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:8" tabindex="0" aria-label="Week 42: Sign-ups 70"><i class="oc-chart-line__dot" style="--y:87.5%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Week 42</strong><span class="oc-chart-line__row">Sign-ups<b>70</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:9" tabindex="0" aria-label="Week 43: Sign-ups 74"><i class="oc-chart-line__dot" style="--y:92.5%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>Week 43</strong><span class="oc-chart-line__row">Sign-ups<b>74</b></span></span></li>
+          </ul>
+          </div>
+        </div>
+      </figure>
+    </div>
+    """
+}
 ```
 
 ### Charts side by side: one axis width
@@ -649,6 +767,126 @@ class QuarterCharts extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--subgrid w-full oc-card-grid--min-16 oc-chart-line--axis-3">
+      <figure class="oc-chart-line oc-chart-line--dots">
+        <figcaption class="oc-chart-line__head">
+          <span class="oc-chart-line__title">Orders</span>
+          <span class="oc-chart-line__sub">Per quarter</span>
+        </figcaption>
+        <div class="oc-chart-line__body">
+          <ul class="oc-chart-line__y" aria-hidden="true">
+            <li>80</li>
+            <li>60</li>
+            <li>40</li>
+            <li>20</li>
+            <li>0</li>
+          </ul>
+          <div class="oc-chart-line__plot">
+            <svg class="oc-chart-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="oc-chart-line__series"><path class="oc-chart-line__area" d="M0 50 C5.56 44.79 22.22 21.25 33.33 18.75 C44.44 18.75 55.56 35 66.67 35 C77.78 33.13 94.44 12.08 100 7.5 L100 100 L0 100 Z"></path><path class="oc-chart-line__path" d="M0 50 C5.56 44.79 22.22 21.25 33.33 18.75 C44.44 18.75 55.56 35 66.67 35 C77.78 33.13 94.44 12.08 100 7.5"></path></g></svg>
+            <ul class="oc-chart-line__cols" style="--n:4" aria-label="Orders per quarter">
+              <li class="oc-chart-line__col" style="--x:0" tabindex="0" aria-label="Q1: Orders 40">
+                <i class="oc-chart-line__dot" style="--y:50%"></i>
+                <span class="oc-chart-line__tip" aria-hidden="true">
+                  <strong>Q1</strong>
+                  <span class="oc-chart-line__row">Orders<b>40</b></span>
+                </span>
+              </li>
+              <li class="oc-chart-line__col" style="--x:1" tabindex="0" aria-label="Q2: Orders 65">
+                <i class="oc-chart-line__dot" style="--y:81.25%"></i>
+                <span class="oc-chart-line__tip" aria-hidden="true">
+                  <strong>Q2</strong>
+                  <span class="oc-chart-line__row">Orders<b>65</b></span>
+                </span>
+              </li>
+              <li class="oc-chart-line__col" style="--x:2" tabindex="0" aria-label="Q3: Orders 52">
+                <i class="oc-chart-line__dot" style="--y:65%"></i>
+                <span class="oc-chart-line__tip" aria-hidden="true">
+                  <strong>Q3</strong>
+                  <span class="oc-chart-line__row">Orders<b>52</b></span>
+                </span>
+              </li>
+              <li class="oc-chart-line__col" style="--x:3" tabindex="0" aria-label="Q4: Orders 74">
+                <i class="oc-chart-line__dot" style="--y:92.5%"></i>
+                <span class="oc-chart-line__tip" aria-hidden="true">
+                  <strong>Q4</strong>
+                  <span class="oc-chart-line__row">Orders<b>74</b></span>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <ol class="oc-chart-line__x" aria-hidden="true">
+            <li>Q1</li>
+            <li>Q2</li>
+            <li>Q3</li>
+            <li>Q4</li>
+          </ol>
+        </div>
+      </figure>
+      <figure class="oc-chart-line oc-chart-line--dots">
+        <figcaption class="oc-chart-line__head">
+          <span class="oc-chart-line__title">Revenue</span>
+          <span class="oc-chart-line__sub">Per quarter, in euro</span>
+        </figcaption>
+        <div class="oc-chart-line__body">
+          <ul class="oc-chart-line__y" aria-hidden="true">
+            <li>12,000</li>
+            <li>9,000</li>
+            <li>6,000</li>
+            <li>3,000</li>
+            <li>0</li>
+          </ul>
+          <div class="oc-chart-line__plot">
+            <svg class="oc-chart-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="oc-chart-line__series"><path class="oc-chart-line__area" d="M0 31.67 C5.56 29.72 22.22 25 33.33 20 C44.44 15 55.56 2.78 66.67 1.67 C77.78 1.67 94.44 11.39 100 13.33 L100 100 L0 100 Z"></path><path class="oc-chart-line__path" d="M0 31.67 C5.56 29.72 22.22 25 33.33 20 C44.44 15 55.56 2.78 66.67 1.67 C77.78 1.67 94.44 11.39 100 13.33"></path></g></svg>
+            <ul class="oc-chart-line__cols" style="--n:4" aria-label="Revenue per quarter">
+              <li class="oc-chart-line__col" style="--x:0" tabindex="0" aria-label="Q1: Revenue 8,200">
+                <i class="oc-chart-line__dot" style="--y:68.33%"></i>
+                <span class="oc-chart-line__tip" aria-hidden="true">
+                  <strong>Q1</strong>
+                  <span class="oc-chart-line__row">Revenue<b>8,200</b></span>
+                </span>
+              </li>
+              <li class="oc-chart-line__col" style="--x:1" tabindex="0" aria-label="Q2: Revenue 9,600">
+                <i class="oc-chart-line__dot" style="--y:80%"></i>
+                <span class="oc-chart-line__tip" aria-hidden="true">
+                  <strong>Q2</strong>
+                  <span class="oc-chart-line__row">Revenue<b>9,600</b></span>
+                </span>
+              </li>
+              <li class="oc-chart-line__col" style="--x:2" tabindex="0" aria-label="Q3: Revenue 11,800">
+                <i class="oc-chart-line__dot" style="--y:98.33%"></i>
+                <span class="oc-chart-line__tip" aria-hidden="true">
+                  <strong>Q3</strong>
+                  <span class="oc-chart-line__row">Revenue<b>11,800</b></span>
+                </span>
+              </li>
+              <li class="oc-chart-line__col" style="--x:3" tabindex="0" aria-label="Q4: Revenue 10,400">
+                <i class="oc-chart-line__dot" style="--y:86.67%"></i>
+                <span class="oc-chart-line__tip" aria-hidden="true">
+                  <strong>Q4</strong>
+                  <span class="oc-chart-line__row">Revenue<b>10,400</b></span>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <ol class="oc-chart-line__x" aria-hidden="true">
+            <li>Q1</li>
+            <li>Q2</li>
+            <li>Q3</li>
+            <li>Q4</li>
+          </ol>
+        </div>
+      </figure>
+    </div>
+    <!-- or on one chart: <figure class="oc-chart-line oc-chart-line--axis-3"> -->
+    """
+}
+```
+
 ### Fade and isolate
 
 `oc-chart-line--fade` fades the area under every series to transparent. With `isolate` the legend items are buttons: a click shows only that series (`data-selected="2"`, the others at 8%), a second click shows all again. React and Vue handle the click; in plain HTML or Blade you set `data-selected` and `aria-pressed` yourself. Live data: pass new `series` values each tick (keep the last N points yourself).
@@ -735,6 +973,49 @@ Blade:
 <x-oc::chart-line title="Visitors" fade :selected="1"
     :series="[['name' => 'Desktop', 'values' => [186, 305, 237, 73, 209, 214]], ['name' => 'Mobile', 'values' => [80, 200, 120, 190, 130, 140]]]"
     :labels="['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']" />
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <figure data-selected="2" class="oc-chart-line oc-chart-line--dots oc-chart-line--fade max-inline-size-40">
+      <figcaption class="oc-chart-line__head">
+        <span class="oc-chart-line__title">Visitors</span>
+        <span class="oc-chart-line__sub">January – June 2026</span>
+      </figcaption>
+      <div class="oc-chart-line__body">
+        <ul class="oc-chart-line__y" aria-hidden="true"><li>320</li><li>240</li><li>160</li><li>80</li><li>0</li></ul>
+        <div class="oc-chart-line__plot">
+          <svg class="oc-chart-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <g class="oc-chart-line__series">
+              <path class="oc-chart-line__area" d="M0 41.87 C3.33 35.68 13.33 7.34 20 4.69 C26.67 4.69 33.33 13.85 40 25.94 C46.67 38.02 53.33 75.73 60 77.19 C66.67 77.19 73.33 42.03 80 34.69 C86.67 33.13 96.67 33.39 100 33.13 L100 100 L0 100 Z" />
+              <path class="oc-chart-line__path" d="M0 41.87 C3.33 35.68 13.33 7.34 20 4.69 C26.67 4.69 33.33 13.85 40 25.94 C46.67 38.02 53.33 75.73 60 77.19 C66.67 77.19 73.33 42.03 80 34.69 C86.67 33.13 96.67 33.39 100 33.13" />
+            </g>
+            <g class="oc-chart-line__series">
+              <path class="oc-chart-line__area" d="M0 75 C3.33 68.75 13.33 39.58 20 37.5 C26.67 37.5 33.33 61.98 40 62.5 C46.67 62.5 53.33 41.15 60 40.63 C66.67 40.63 73.33 56.77 80 59.38 C86.67 59.38 96.67 56.77 100 56.25 L100 100 L0 100 Z" />
+              <path class="oc-chart-line__path" d="M0 75 C3.33 68.75 13.33 39.58 20 37.5 C26.67 37.5 33.33 61.98 40 62.5 C46.67 62.5 53.33 41.15 60 40.63 C66.67 40.63 73.33 56.77 80 59.38 C86.67 59.38 96.67 56.77 100 56.25" />
+            </g>
+          </svg>
+          <ul class="oc-chart-line__cols" style="--n:6" aria-label="Visitors per month">
+            <li class="oc-chart-line__col" style="--x:0" tabindex="0" aria-label="January: Desktop 186, Mobile 80"><i class="oc-chart-line__dot" style="--y:58.13%"></i><i class="oc-chart-line__dot" style="--y:25%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>January</strong><span class="oc-chart-line__row">Desktop<b>186</b></span><span class="oc-chart-line__row">Mobile<b>80</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:1" tabindex="0" aria-label="February: Desktop 305, Mobile 200"><i class="oc-chart-line__dot" style="--y:95.31%"></i><i class="oc-chart-line__dot" style="--y:62.5%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>February</strong><span class="oc-chart-line__row">Desktop<b>305</b></span><span class="oc-chart-line__row">Mobile<b>200</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:2" tabindex="0" aria-label="March: Desktop 237, Mobile 120"><i class="oc-chart-line__dot" style="--y:74.06%"></i><i class="oc-chart-line__dot" style="--y:37.5%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>March</strong><span class="oc-chart-line__row">Desktop<b>237</b></span><span class="oc-chart-line__row">Mobile<b>120</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:3" tabindex="0" aria-label="April: Desktop 73, Mobile 190"><i class="oc-chart-line__dot" style="--y:22.81%"></i><i class="oc-chart-line__dot" style="--y:59.38%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>April</strong><span class="oc-chart-line__row">Desktop<b>73</b></span><span class="oc-chart-line__row">Mobile<b>190</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:4" tabindex="0" aria-label="May: Desktop 209, Mobile 130"><i class="oc-chart-line__dot" style="--y:65.31%"></i><i class="oc-chart-line__dot" style="--y:40.63%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>May</strong><span class="oc-chart-line__row">Desktop<b>209</b></span><span class="oc-chart-line__row">Mobile<b>130</b></span></span></li>
+            <li class="oc-chart-line__col" style="--x:5" tabindex="0" aria-label="June: Desktop 214, Mobile 140"><i class="oc-chart-line__dot" style="--y:66.88%"></i><i class="oc-chart-line__dot" style="--y:43.75%"></i><span class="oc-chart-line__tip" aria-hidden="true"><strong>June</strong><span class="oc-chart-line__row">Desktop<b>214</b></span><span class="oc-chart-line__row">Mobile<b>140</b></span></span></li>
+          </ul>
+        </div>
+        <ol class="oc-chart-line__x" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mar</li><li>Apr</li><li>May</li><li>Jun</li></ol>
+      </div>
+      <ul class="oc-chart-legend">
+        <li><button type="button" aria-pressed="false"><span class="oc-chart-swatch"></span>Desktop</button></li>
+        <li><button type="button" aria-pressed="true"><span class="oc-chart-swatch"></span>Mobile</button></li>
+      </ul>
+    </figure>
+    """
+}
 ```
 
 ## Reference

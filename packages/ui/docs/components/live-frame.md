@@ -76,6 +76,21 @@ class SitePreviewFrame extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-browser-frame">
+      <div class="oc-browser-frame__bar"><i></i><i></i><i></i><span class="oc-browser-frame__address">company1.example</span></div>
+      <div class="oc-browser-frame__view oc-live-frame">
+        <iframe src="/samples/company-1.html" title="Company 1 home page" loading="lazy" scrolling="no"></iframe>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Another size, as a picture
 
 Set the virtual size with `--oc-live-w` and `--oc-live-h`; the frame takes that ratio. `--static` lets clicks and scrolling pass by, for a preview that is not meant to be used.
@@ -154,6 +169,23 @@ class ScreenSizes extends Component
         <x-oc::live-frame static :width="$size['width']" :height="$size['height']" :class="'rounded-lg min-inline-size-10 '.$size['grow']" :src="$page" :title="$size['title']" />
     @endforeach
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex flex-wrap gap-1 w-full">
+      <div class="oc-live-frame oc-live-frame--static rounded-lg oc-live-frame--grow-1.6 min-inline-size-10" style="--oc-live-w: 1680; --oc-live-h: 1050">
+        <iframe src="/samples/company-1.html" title="Company 1, wide screen" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+      </div>
+      <div class="oc-live-frame oc-live-frame--static rounded-lg oc-live-frame--grow-0.75 min-inline-size-10" style="--oc-live-w: 768; --oc-live-h: 1024">
+        <iframe src="/samples/company-1.html" title="Company 1, tablet" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### On a phone and a television, only to look at
@@ -239,6 +271,29 @@ class DevicePreview extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex flex-wrap gap-2 w-full align-items-flex-end">
+      <figure class="m-0 grid gap-1 nogrow noshrink basis-13">
+        <div class="oc-live-frame oc-live-frame--phone" style="--oc-live-w: 390; --oc-live-h: 844">
+          <iframe src="/samples/company-1.html" title="Company 1 on a phone" loading="lazy" scrolling="no" tabindex="-1" inert aria-hidden="true"></iframe>
+        </div>
+        <figcaption>Phone, 390 x 844</figcaption>
+      </figure>
+      <figure class="m-0 grid gap-1 grow shrink basis-18">
+        <div class="oc-live-frame oc-live-frame--tv" style="--oc-live-w: 1280; --oc-live-h: 720">
+          <iframe src="/samples/company-1.html" title="Company 1 on a television" loading="lazy" scrolling="no" tabindex="-1" inert aria-hidden="true"></iframe>
+        </div>
+        <figcaption>Television, 1280 x 720</figcaption>
+      </figure>
+    </div>
+    """
+}
+```
+
 ### On a laptop
 
 `--laptop` puts a thin bezel around the page and a base under it, a little wider than the screen, with the notch to open the lid. The page is 1440 x 900 by default in the wrappers. The frame leaves room for the base on both sides and below, so it never sticks out of its column; drag the preview to phone width to check. Colors: `--oc-live-bezel` and `--oc-live-base`.
@@ -298,6 +353,21 @@ class LaptopPreview extends Component
     <x-oc::live-frame device="laptop" inert :src="$page" title="Company 1 on a laptop" />
     <figcaption class="text-center">Laptop, 1440 x 900</figcaption>
 </figure>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <figure class="m-0 grid gap-1 w-full m-inline-auto max-inline-size-40">
+      <div class="oc-live-frame oc-live-frame--laptop" style="--oc-live-w: 1440; --oc-live-h: 900">
+        <iframe src="/samples/company-1.html" title="Company 1 on a laptop" loading="lazy" scrolling="no" tabindex="-1" inert aria-hidden="true"></iframe>
+      </div>
+      <figcaption class="text-center">Laptop, 1440 x 900</figcaption>
+    </figure>
+    """
+}
 ```
 
 ### With a watermark
@@ -395,6 +465,22 @@ class ConceptPreview extends Component
         <x-oc::button wire:click="approve">Approve the concept</x-oc::button>
     @endunless
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-browser-frame">
+      <div class="oc-browser-frame__bar"><i></i><i></i><i></i><span class="oc-browser-frame__address">new.example.com</span></div>
+      <div class="oc-browser-frame__view oc-live-frame oc-live-frame--static">
+        <iframe src="/samples/company-1.html" title="New site, preview" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+        <span class="oc-watermark" aria-hidden="true"><span>Concept</span></span>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Any content
@@ -502,6 +588,25 @@ class RevenuePreview extends Component
         </div>
     </x-oc::live-frame>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-live-frame rounded-lg" style="--oc-live-w: 800; --oc-live-h: 250">
+      <div class="oc-live-frame__content p-2 grid gap-1">
+        <h3 class="m-0">Revenue this month</h3>
+        <div class="grid grid-cols-3 gap-1">
+          <article class="oc-card"><div class="oc-card-header"><p class="oc-card-description">Invoices</p><h3 class="oc-card-title">€ 48,250</h3></div></article>
+          <article class="oc-card"><div class="oc-card-header"><p class="oc-card-description">Open</p><h3 class="oc-card-title">€ 6,120</h3></div></article>
+          <article class="oc-card"><div class="oc-card-header"><p class="oc-card-description">Customers</p><h3 class="oc-card-title">312</h3></div></article>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### How it scales

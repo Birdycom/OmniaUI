@@ -28,6 +28,7 @@ import { proLabel } from "./pro.mjs";
 import { apiSection, proApiSection } from "./api-section.mjs";
 import { componentHead, blockHead, fillJumpList } from "./page-parts.mjs";
 import { isMarkdownPage } from "../../../../scripts/lib/page-md.mjs";
+import { BLOOD_VERSION, htmlToBlood } from "../../../../packages/ui/bin/lib/blood.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/&amp;|&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
 
@@ -55,9 +56,9 @@ function nearestHeading(el) {
 }
 
 // Tab labels for the code languages of a demo.
-const DEMO_LANGS = { html: "HTML", css: "CSS", js: "JavaScript", javascript: "JavaScript", ts: "TypeScript", vue: "Vue", jsx: "React", tsx: "React", react: "React", blade: "Blade", livewire: "Livewire", php: "PHP", shell: "Shell", bash: "Shell", json: "JSON", scss: "SCSS" };
-// Tab order of a demo, whatever the order in the page source: HTML | React | Vue | Blade | Livewire, other languages after.
-const TAB_ORDER = { html: 0, tsx: 1, jsx: 1, react: 1, vue: 2, blade: 3, livewire: 4 };
+const DEMO_LANGS = { html: "HTML", css: "CSS", js: "JavaScript", javascript: "JavaScript", ts: "TypeScript", vue: "Vue", jsx: "React", tsx: "React", react: "React", blade: "Blade", livewire: "Livewire", blood: "Blood", php: "PHP", shell: "Shell", bash: "Shell", json: "JSON", scss: "SCSS" };
+// Tab order of a demo, whatever the order in the page source: HTML | React | Vue | Blade | Livewire | Blood, other languages after.
+const TAB_ORDER = { html: 0, tsx: 1, jsx: 1, react: 1, vue: 2, blade: 3, livewire: 4, blood: 5 };
 const FRAMEWORK_LANGS = new Set(["tsx", "jsx", "react", "vue", "blade", "livewire"]);
 /** Sort a demo's code tabs (stable) and add the HTML tab from the preview when only framework tabs are given. */
 export function orderDemoCodes(codes, previewCode) {
@@ -65,6 +66,17 @@ export function orderDemoCodes(codes, previewCode) {
   if (list.length && !list.some((c) => c.lang === "html") && list.some((c) => FRAMEWORK_LANGS.has(c.lang)) && previewCode?.trim()) list.unshift({ code: previewCode, lang: "html" });
   return list.map((c, i) => ({ c, i, rank: TAB_ORDER[c.lang] ?? 99 })).sort((a, b) => a.rank - b.rank || a.i - b.i).map((x) => x.c);
 }
+/** Markup of another framework in the HTML tab (<Button>, <x-oc::…>), which Blood cannot send to a browser. */
+const FOREIGN_TAG = /<(?:[A-Z]|x-)/;
+/** Add the Blood tab (experimental) to a demo with framework tabs: always made from its HTML, so it cannot fall behind. */
+export function withBlood(codes) {
+  const html = codes.find((c) => c.lang === "html")?.code;
+  if (!html || codes.some((c) => c.lang === "blood") || !codes.some((c) => FRAMEWORK_LANGS.has(c.lang))) return codes;
+  if (FOREIGN_TAG.test(html.replace(/<script\b[\s\S]*?<\/script\s*>|<!--[\s\S]*?-->/gi, ""))) return codes;
+  return [...codes, { lang: "blood", code: htmlToBlood(html) }];
+}
+/** The line above the Blood code: experimental, and where to report a problem. */
+const bloodNote = (page) => `<p class="oc-demo__beta"><strong>Experimental.</strong> Checked with Blood ${BLOOD_VERSION}. Something wrong? <a href="https://github.com/Birdycom/OmniaUI/issues/new?template=blood.yml&amp;component=${encodeURIComponent(page)}" target="_blank" rel="noopener">Report it on GitHub</a>. New to this? <a href="/ui/frameworks-blood.html">Set up Blood</a>.</p>`;
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const WIDTH_ICONS = {
   desktop: svgIcon('<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'),
@@ -400,7 +412,7 @@ export function transform(content, route = "", { head = "" } = {}) {
   const demoMarkup = [...body.querySelectorAll("oc-demo")].map((d) => d.innerHTML).join(" ");
 
   // 1. Demo panels: a bar (title, Preview | code tabs, preview widths) -> preview -> one code panel per tab.
-  //    Every <oc-code> child becomes a tab, ordered HTML | React | Vue | Blade | Livewire (orderDemoCodes); without one,
+  //    Every <oc-code> child becomes a tab, ordered HTML | React | Vue | Blade | Livewire (orderDemoCodes), then Blood made from the HTML (withBlood); without one,
   //    or with framework tabs only, the HTML tab comes from the preview.
   //    Tabs and widths are radio inputs (CSS :has(), no JavaScript); styles in public/css/oc-docs-v2.css.
   const pageTitle = body.querySelector("h1")?.textContent.trim() || "";
@@ -414,17 +426,18 @@ export function transform(content, route = "", { head = "" } = {}) {
       return { code: c.textContent, lang: c.getAttribute("lang") || "html" };
     }).filter((c) => c.code.trim() && !pro);
     const preview = demo.innerHTML;
-    const codes = pro ? [] : orderDemoCodes(given, previewToCode(preview));
+    const codes = pro ? [] : withBlood(orderDemoCodes(given, previewToCode(preview)));
     if (!codes.length && !pro) codes.push({ code: previewToCode(preview), lang: "html" });
     const n = ++demoCount;
     // <oc-demo size="tall"> gives popovers/dropdowns room to open inside the preview.
     const size = demo.getAttribute("size") ? ` oc-demo__preview--${demo.getAttribute("size")}` : "";
-    const tab = (value, label, checked = false) => `<label class="oc-demo__tab"><input type="radio" name="oc-demo-${n}" value="${value}"${checked ? " checked" : ""}><span>${label}</span></label>`;
+    // The Blood tab shows the preview above its code (data-with-preview).
+    const tab = (value, label, checked = false) => `<label class="oc-demo__tab"><input type="radio" name="oc-demo-${n}" value="${value}"${label === "Blood" ? " data-with-preview" : ""}${checked ? " checked" : ""}><span>${label}</span></label>`;
     const tabs = [tab("preview", "Preview", true), ...(pro ? [tab("code-1", "Code")] : codes.map((c, i) => tab(`code-${i + 1}`, DEMO_LANGS[c.lang] || c.lang.toUpperCase())))].join("");
     const width = (value, label, icon, checked = false) => `<label class="oc-demo__width oc-tooltip" data-tooltip="${label}"><input type="radio" name="oc-demo-${n}-width" value="${value}" aria-label="${label}"${checked ? " checked" : ""}>${icon}</label>`;
     const widths = [width("full", "Full width", WIDTH_ICONS.desktop, true), width("tablet", "Tablet (48rem)", WIDTH_ICONS.tablet), width("phone", "Phone (24rem)", WIDTH_ICONS.phone)].join("");
     const panels = pro ? `<div class="oc-demo__code oc-demo__pro-lock" data-code="1">${PRO_LOCK}</div>`
-      : codes.map((c, i) => `<div class="oc-demo__code" data-code="${i + 1}">${codeBlock(c.code, c.lang)}</div>`).join("");
+      : codes.map((c, i) => `<div class="oc-demo__code" data-code="${i + 1}">${c.lang === "blood" ? bloodNote(pageTitle) : ""}${codeBlock(c.code, c.lang)}</div>`).join("");
     // A theme switch inside a demo (app header, app shell, the theme-switch component) themes only that preview:
     // .oc-theme-scope on the preview, and its own radio name so it is not grouped with the site header switch.
     // The code panels keep the original names (they were taken from `preview` above).

@@ -107,6 +107,32 @@ class CompanyHistory extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <ol class="oc-timeline">
+      <li class="oc-timeline__item">
+        <time class="oc-timeline__date" datetime="2012">2012</time>
+        <h3 class="oc-timeline__title">Company 1 is founded</h3>
+        <p class="oc-timeline__text">Two developers start building websites for local shops.</p>
+      </li>
+      <li class="oc-timeline__item">
+        <time class="oc-timeline__date" datetime="2019">2019</time>
+        <h3 class="oc-timeline__title">First own product</h3>
+        <p class="oc-timeline__text">A small invoicing app grows into a modular business suite.</p>
+      </li>
+      <li class="oc-timeline__item oc-timeline__item--current">
+        <span class="oc-timeline__date">Today</span>
+        <h3 class="oc-timeline__title">Products and custom work</h3>
+        <p class="oc-timeline__text">Web apps, desktop tools and plugins for clients across Europe.</p>
+      </li>
+    </ol>
+    """
+}
+```
+
 #### Compact, accent line, large spacing
 
 HTML:
@@ -233,6 +259,27 @@ class ReleaseTimeline extends Component
     <x-oc::timeline compact :items="$history" />
     <x-oc::timeline accent size="lg" class="oc-accent--green" :items="$releases" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-split w-full align-items-start">
+      <ol class="oc-timeline">
+        <li><strong>2012</strong><span>Company founded</span></li>
+        <li><strong>2019</strong><span>First own product</span></li>
+        <li><strong>2026</strong><span>Version 2.0</span></li>
+      </ol>
+      <ol class="oc-timeline oc-timeline--accent oc-timeline--lg oc-accent--green">
+        <li class="oc-timeline__item"><span class="oc-timeline__date">v1.0</span><p class="oc-timeline__text">Public release.</p></li>
+        <li class="oc-timeline__item"><span class="oc-timeline__date">v1.4</span><p class="oc-timeline__text">Dark mode and exports.</p></li>
+        <li class="oc-timeline__item oc-timeline__item--current"><span class="oc-timeline__date">v2.0</span><p class="oc-timeline__text">New editor, in beta.</p></li>
+      </ol>
+    </div>
+    """
+}
 ```
 
 ## Reference

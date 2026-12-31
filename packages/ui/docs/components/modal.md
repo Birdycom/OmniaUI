@@ -109,6 +109,29 @@ class Contacts extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn" command="show-modal" commandfor="oc-modal-demo">Open modal</button>
+
+    <dialog class="oc-modal" id="oc-modal-demo" closedby="any" aria-labelledby="oc-modal-demo-title">
+      <div class="oc-modal-content">
+        <div class="oc-modal-header">
+          <h2 class="oc-modal-title" id="oc-modal-demo-title">Are you sure?</h2>
+          <p class="oc-modal-description">This action cannot be undone.</p>
+        </div>
+        <div class="oc-modal-footer">
+          <button class="oc-btn oc-btn--outline" command="close" commandfor="oc-modal-demo">Cancel</button>
+          <button class="oc-btn oc-btn--destructive" command="close" commandfor="oc-modal-demo">Delete</button>
+        </div>
+      </div>
+    </dialog>
+    """
+}
+```
+
 ### Why it closed: onOpenChange(open, details)
 
 0.19.0: `onOpenChange(open, details)` in React and the `open-change` event of `OcModal` in Vue say why the dialog closed: `details.reason` is `"close"` (a close button), `"escape"` or `"backdrop"` (a click outside), `details.source` is `"user"` or `"api"`. The second argument is optional, so existing handlers keep working. In plain HTML the script in the HTML tab reads the same reasons from the dialog events.
@@ -210,6 +233,48 @@ function report(next: boolean, details: { reason: string; source: string }) {
     </OcModal>
   </div>
 </template>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-0.7 justify-items-start">
+      <button class="oc-btn" type="button" command="show-modal" commandfor="oc-modal-why">Open modal</button>
+      <p class="oc-text-muted m-0" id="oc-modal-why-log" role="status">Close the dialog with Escape, a click outside or a button: the reason shows here.</p>
+    </div>
+
+    <dialog class="oc-modal" id="oc-modal-why" closedby="any" aria-labelledby="oc-modal-why-title">
+      <div class="oc-modal-content">
+        <div class="oc-modal-header">
+          <h2 class="oc-modal-title" id="oc-modal-why-title">Archive Customer 1?</h2>
+          <p class="oc-modal-description">You can restore it later from the archive.</p>
+        </div>
+        <div class="oc-modal-footer">
+          <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-modal-why">Cancel</button>
+          <button class="oc-btn" type="button" command="close" commandfor="oc-modal-why">Archive</button>
+        </div>
+      </div>
+    </dialog>
+    <script>
+      {
+        // Plain HTML: the dialog events give the same reasons as onOpenChange(open, details) in React and Vue.
+        const dialog = document.getElementById("oc-modal-why");
+        const log = document.getElementById("oc-modal-why-log");
+        let reason = "close";
+        dialog.addEventListener("keydown", (event) => { if (event.key === "Escape") reason = "escape"; });
+        dialog.addEventListener("pointerdown", (event) => { if (event.target === dialog) reason = "backdrop"; });
+        // A press on the dialog itself (its edge) that leaves it open is no backdrop click: forget it.
+        dialog.addEventListener("pointerup", () => setTimeout(() => { if (dialog.open) reason = "close"; }));
+        dialog.addEventListener("close", () => {
+          log.textContent = `open-change: false, reason "$${reason}", source "user"`;
+          reason = "close";
+        });
+      }
+    </script>
+    """
+}
 ```
 
 ### Form with a body
@@ -349,6 +414,40 @@ class EditProfile extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn" command="show-modal" commandfor="oc-modal-profile">Edit profile</button>
+
+    <dialog class="oc-modal" id="oc-modal-profile" closedby="any" aria-labelledby="oc-modal-profile-title">
+      <div class="oc-modal-content">
+        <button class="oc-modal-close" command="close" commandfor="oc-modal-profile" aria-label="Close">×</button>
+        <div class="oc-modal-header">
+          <h2 class="oc-modal-title" id="oc-modal-profile-title">Edit profile</h2>
+          <p class="oc-modal-description">Make changes to your profile here.</p>
+        </div>
+        <div class="oc-modal-body">
+          <div class="oc-field">
+            <label class="oc-field-label" for="modal-name">Name</label>
+            <input class="oc-input" id="modal-name" value="Customer 7">
+          </div>
+          <div class="oc-field">
+            <label class="oc-field-label" for="modal-user">Username</label>
+            <input class="oc-input" id="modal-user" value="@anna">
+          </div>
+        </div>
+        <div class="oc-modal-footer">
+          <button class="oc-btn oc-btn--outline" command="close" commandfor="oc-modal-profile">Cancel</button>
+          <button class="oc-btn" command="close" commandfor="oc-modal-profile">Save changes</button>
+        </div>
+      </div>
+    </dialog>
+    """
+}
+```
+
 ### Sizes
 
 `.oc-modal-content--sm`, `--lg`, `--xl` and `--full` change the width; the default sits in between.
@@ -470,6 +569,39 @@ class ModalSizes extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.5 flex flex-wrap">
+      <button class="oc-btn oc-btn--outline" command="show-modal" commandfor="oc-modal-sm">Small</button>
+      <button class="oc-btn oc-btn--outline" command="show-modal" commandfor="oc-modal-lg">Large</button>
+      <button class="oc-btn oc-btn--outline" command="show-modal" commandfor="oc-modal-full">Full</button>
+    </div>
+
+    <dialog class="oc-modal" id="oc-modal-sm" closedby="any" aria-label="Small modal">
+      <div class="oc-modal-content oc-modal-content--sm">
+        <div class="oc-modal-header"><h2 class="oc-modal-title">Small</h2><p class="oc-modal-description">For a short confirmation.</p></div>
+        <div class="oc-modal-footer"><button class="oc-btn" command="close" commandfor="oc-modal-sm">OK</button></div>
+      </div>
+    </dialog>
+    <dialog class="oc-modal" id="oc-modal-lg" closedby="any" aria-label="Large modal">
+      <div class="oc-modal-content oc-modal-content--lg">
+        <div class="oc-modal-header"><h2 class="oc-modal-title">Large</h2><p class="oc-modal-description">For forms with more fields.</p></div>
+        <div class="oc-modal-footer"><button class="oc-btn" command="close" commandfor="oc-modal-lg">OK</button></div>
+      </div>
+    </dialog>
+    <dialog class="oc-modal" id="oc-modal-full" closedby="any" aria-label="Full modal">
+      <div class="oc-modal-content oc-modal-content--full">
+        <div class="oc-modal-header"><h2 class="oc-modal-title">Full</h2><p class="oc-modal-description">Fills the screen, for editors and previews.</p></div>
+        <div class="oc-modal-footer"><button class="oc-btn" command="close" commandfor="oc-modal-full">OK</button></div>
+      </div>
+    </dialog>
+    """
+}
+```
+
 ### Round close button
 
 `.oc-close--round` makes the close button a circle; it works on the close button of a modal, a sheet and a confirm or alert dialog. In React the components draw that button themselves: `closeRound` adds the class and `closeClassName` one of your own (Vue `close-round` and `close-class`, Blade the same). A modal and an alert dialog only get a close button when you ask for it: `closeButton`, or one of the two options. Open it and hover the cross.
@@ -565,6 +697,26 @@ class ModalRoundCloseButton extends Component
     <x-oc::wire.modal name="notice" size="sm" close-round title="New version" :description="'App 1 '.$version.' is ready. Your work is saved.'" />
     {{-- also: close-button (a plain ×), close-class="my-close", and close-round on the sheet and the confirm dialog --}}
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-modal-round">Open the notice</button>
+
+    <dialog class="oc-modal" id="oc-modal-round" closedby="any" aria-labelledby="oc-modal-round-title">
+      <div class="oc-modal-content oc-modal-content--sm">
+        <button class="oc-modal-close oc-close--round" type="button" command="close" commandfor="oc-modal-round" aria-label="Close">&times;</button>
+        <div class="oc-modal-header">
+          <h2 class="oc-modal-title" id="oc-modal-round-title">New version</h2>
+          <p class="oc-modal-description">App 1 2.5.0 is ready. Your work is saved.</p>
+        </div>
+      </div>
+    </dialog>
+    """
+}
 ```
 
 ### Compound Dialog
@@ -733,6 +885,38 @@ class TermsDialog extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn" type="button" aria-haspopup="dialog" aria-controls="oc-dialog-terms" command="show-modal" commandfor="oc-dialog-terms">Read the terms</button>
+
+    <dialog class="oc-modal" id="oc-dialog-terms" closedby="any" aria-labelledby="oc-dialog-terms-title" aria-describedby="oc-dialog-terms-description">
+      <div class="oc-modal-content oc-modal-content--scroll">
+        <button class="oc-modal-close" type="button" command="close" commandfor="oc-dialog-terms" aria-label="Close">×</button>
+        <div class="oc-modal-header">
+          <h2 class="oc-modal-title" id="oc-dialog-terms-title">Terms of service</h2>
+          <p class="oc-modal-description" id="oc-dialog-terms-description">Company 1, version 3.</p>
+        </div>
+        <div class="oc-modal-body">
+          <p>1. Customer 1 uses the app for its own business.</p>
+          <p>2. Invoices are sent to info@company1.example.</p>
+          <p>3. Data stays in the region the customer chose.</p>
+          <p>4. Either party can end the agreement with one month notice.</p>
+          <p>5. Support answers within two working days.</p>
+          <p>6. Changes to these terms are announced one month ahead.</p>
+        </div>
+        <div class="oc-modal-footer">
+          <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-dialog-terms">Decline</button>
+          <button class="oc-btn" type="button" command="close" commandfor="oc-dialog-terms">Accept</button>
+        </div>
+      </div>
+    </dialog>
+    """
+}
+```
+
 ### Class toggle
 
 For existing scripts: a `div.oc-modal` with `.oc-modal-overlay` opens when your code adds `.is-open`. Focus handling is then up to that script.
@@ -848,6 +1032,29 @@ class ConfirmNotice extends Component
         </x-slot:footer>
     </x-oc::wire.modal>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" onclick="document.getElementById('demo-modal-class').classList.add('is-open')">Open (class toggle)</button>
+
+    <div class="oc-modal" id="demo-modal-class">
+      <div class="oc-modal-overlay" onclick="this.parentElement.classList.remove('is-open')"></div>
+      <div class="oc-modal-content oc-modal-content--sm">
+        <div class="oc-modal-header">
+          <h3 class="oc-modal-title">Confirm</h3>
+          <p class="oc-modal-description">Opened by adding <code>.is-open</code>.</p>
+        </div>
+        <div class="oc-modal-footer">
+          <button class="oc-btn" onclick="this.closest('.oc-modal').classList.remove('is-open')">Close</button>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

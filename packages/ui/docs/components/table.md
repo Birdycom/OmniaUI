@@ -208,6 +208,48 @@ class TeamMembers extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-table-wrap">
+      <table class="oc-table">
+        <caption>Team members</caption>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Role</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="text-right">Projects</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>User 1</td>
+            <td>Admin</td>
+            <td><span class="oc-badge oc-badge--success">Active</span></td>
+            <td class="text-right">12</td>
+          </tr>
+          <tr>
+            <td>User 2</td>
+            <td>Editor</td>
+            <td><span class="oc-badge oc-badge--success">Active</span></td>
+            <td class="text-right">7</td>
+          </tr>
+          <tr>
+            <td>User 3</td>
+            <td>Viewer</td>
+            <td><span class="oc-badge oc-badge--secondary">Inactive</span></td>
+            <td class="text-right">2</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+}
+```
+
 ### Column widths
 
 `.oc-table` uses `table-layout: fixed`, so a width utility on a header cell fixes that column (`.w-10`, `.w-perc-1/3`, …); the other columns share the rest.
@@ -314,6 +356,27 @@ class UserTable extends Component
         </tbody>
     </x-oc::table>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-table-wrap">
+      <table class="oc-table">
+        <thead>
+          <tr><th class="w-6">#</th><th class="w-perc-1/3">Name (1/3)</th><th>Role (rest)</th><th>Status (rest)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>User 1</td><td>Admin</td><td>Active</td></tr>
+          <tr><td>2</td><td>User 2</td><td>Editor</td><td>Active</td></tr>
+          <tr><td>3</td><td>User 3</td><td>Viewer</td><td>Inactive</td></tr>
+        </tbody>
+      </table>
+    </div>
+    """
+}
 ```
 
 ### Footer row
@@ -435,6 +498,30 @@ class OrderLines extends Component
         </tfoot>
     </x-oc::table>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-table-wrap">
+      <table class="oc-table">
+        <thead>
+          <tr><th>Item</th><th data-numeric="">Quantity</th><th data-numeric="">Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Item 1</td><td data-numeric="">2</td><td data-numeric="">€ 40,00</td></tr>
+          <tr><td>Item 2</td><td data-numeric="">5</td><td data-numeric="">€ 125,50</td></tr>
+          <tr><td>Item 3</td><td data-numeric="">1</td><td data-numeric="">€ 9,95</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Total</th><td data-numeric="">8</td><td data-numeric="">€ 175,45</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    """
+}
 ```
 
 ### Columns by their content, fewer on a narrow screen
@@ -561,6 +648,37 @@ class RouteTable extends Component
         </tbody>
     </x-oc::table>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:content-copy mdi:pencil-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-table-wrap">
+      <table class="oc-table oc-table--auto">
+        <thead>
+          <tr><th>Name</th><th data-hide-below="md">Date</th><th data-hide-below="sm" data-numeric>Players</th><th><span class="oc-visually-hidden">Actions</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Route 1 through the old town</td>
+            <td data-hide-below="md">8 November 2026</td>
+            <td data-hide-below="sm" data-numeric>42</td>
+            <td class="oc-table-actions oc-table-actions--icons"><button class="oc-table-actions-icon oc-table-actions-icon--primary oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit">${my_app.icons.webicon("mdi:pencil-outline")}<span class="oc-table-action-label">Edit</span></button><button class="oc-table-actions-icon oc-tooltip" type="button" aria-label="Copy" data-tooltip="Copy">${my_app.icons.webicon("mdi:content-copy")}<span class="oc-table-action-label">Copy</span></button></td>
+          </tr>
+          <tr>
+            <td>Route 2</td>
+            <td data-hide-below="md">15 November 2026</td>
+            <td data-hide-below="sm" data-numeric>18</td>
+            <td class="oc-table-actions oc-table-actions--icons"><button class="oc-table-actions-icon oc-table-actions-icon--primary oc-tooltip" type="button" aria-label="Edit" data-tooltip="Edit">${my_app.icons.webicon("mdi:pencil-outline")}<span class="oc-table-action-label">Edit</span></button><button class="oc-table-actions-icon oc-tooltip" type="button" aria-label="Copy" data-tooltip="Copy">${my_app.icons.webicon("mdi:content-copy")}<span class="oc-table-action-label">Copy</span></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+}
 ```
 
 ### Expandable table (CSS only)
@@ -699,6 +817,36 @@ class SpacingReference extends Component
         </table>
     </x-oc::expandable-table>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-expandable-table w-full">
+      <table class="oc-table-ref">
+        <thead><tr><th class="w-perc-1/3">Class</th><th>CSS</th></tr></thead>
+        <tbody>
+          <tr><td><code>.p-1</code></td><td>padding: 1rem</td></tr>
+          <tr><td><code>.p-2</code></td><td>padding: 2rem</td></tr>
+          <!-- the last visible row, faded -->
+          <tr class="oc-expandable-table__row-dimmed"><td><code>.p-3</code></td><td>padding: 3rem</td></tr>
+          <!-- hidden until "Show more" -->
+          <tr class="oc-expandable-table__row-more"><td><code>.p-4</code></td><td>padding: 4rem</td></tr>
+          <tr class="oc-expandable-table__row-more"><td><code>.p-5</code></td><td>padding: 5rem</td></tr>
+        </tbody>
+      </table>
+      <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
+        <label class="oc-btn oc-btn--secondary oc-expandable-table__trigger">
+          <input type="checkbox" class="oc-expandable-table__toggle">
+          <span class="oc-expandable-table__more">Show more</span>
+          <span class="oc-expandable-table__less">Show less</span>
+        </label>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

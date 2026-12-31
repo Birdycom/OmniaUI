@@ -134,6 +134,42 @@ class ServicesBlock extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:application-cog-outline mdi:headset mdi:monitor mdi:web --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-features">
+      <h2>What we do</h2>
+      <p>Four services from one team, with one contact person.</p>
+      <div class="oc-block-features-grid">
+        <div class="oc-block-feature-card">
+          <div class="oc-block-feature-icon">${my_app.icons.webicon("mdi:application-cog-outline")}</div>
+          <h3>Business apps</h3>
+          <p>Software built around how your company works.</p>
+        </div>
+        <div class="oc-block-feature-card">
+          <div class="oc-block-feature-icon">${my_app.icons.webicon("mdi:web")}</div>
+          <h3>Websites</h3>
+          <p>Fast sites that you edit yourself, without a developer.</p>
+        </div>
+        <div class="oc-block-feature-card">
+          <div class="oc-block-feature-icon">${my_app.icons.webicon("mdi:monitor")}</div>
+          <h3>Hardware</h3>
+          <p>Computers, screens and networks, installed on site.</p>
+        </div>
+        <div class="oc-block-feature-card">
+          <div class="oc-block-feature-icon">${my_app.icons.webicon("mdi:headset")}</div>
+          <h3>Support</h3>
+          <p>One phone number for every question, answered the same day.</p>
+        </div>
+      </div>
+    </div>
+    """
+}
+```
+
 ## Installation
 
 The command writes the file into your project; the code is yours from then on.

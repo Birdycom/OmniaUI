@@ -88,6 +88,21 @@ class ShowcaseTitleStack extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div>
+      <p class="oc-eyebrow">Software development · for small companies</p>
+      <h2 class="oc-display oc-display--md">We build software that moves you <span class="oc-text-gradient">forward</span>.</h2>
+      <p class="oc-lead">A lead paragraph in the muted color with a comfortable line length.</p>
+      <p class="oc-display oc-display--md oc-accent--green"><span class="oc-text-accent">Accent gradient</span></p>
+    </div>
+    """
+}
+```
+
 ### A larger display title
 
 `.oc-display--xl` is one step above `.oc-display` (up to 6rem on a wide screen, 3rem on a phone), for a home page hero.
@@ -214,6 +229,27 @@ class ShowcaseIconTilesInEveryAccent extends Component
   <span class="oc-pill oc-pill--accent oc-accent--green"><span class="oc-status-dot"></span>Live</span>
   <span class="oc-pill oc-pill--accent oc-accent--green"><span class="oc-status-dot oc-status-dot--strong"></span>Live (strong)</span>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex flex-wrap gap-2 align-items-center">
+      <span class="oc-icon-tile oc-icon-tile--sm" aria-hidden="true">◆</span>
+      <span class="oc-icon-tile oc-accent--green" aria-hidden="true">◆</span>
+      <span class="oc-icon-tile oc-icon-tile--lg oc-accent--orange" aria-hidden="true">⚒</span>
+      <span class="oc-icon-tile oc-icon-tile--lg oc-accent--violet oc-icon-tile--float" aria-hidden="true">◉</span>
+      <span class="oc-icon-tile oc-accent--red" aria-hidden="true">▶</span>
+      <span class="oc-icon-tile oc-accent--yellow" aria-hidden="true">★</span>
+      <span class="oc-icon-tile oc-accent--cyan" aria-hidden="true">▦</span>
+      <span class="oc-pill">Own product</span>
+      <span class="oc-pill oc-pill--accent oc-accent--green"><span class="oc-status-dot"></span>Live</span>
+      <span class="oc-pill oc-pill--accent oc-accent--green"><span class="oc-status-dot oc-status-dot--strong"></span>Live (strong)</span>
+    </div>
+    """
+}
 ```
 
 ### Product card
@@ -346,6 +382,38 @@ class ShowcaseProductCards extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid w-full">
+      <a class="oc-product-card oc-accent--green" href="#product-card">
+        <div class="oc-product-card__top"><span class="oc-icon-tile" aria-hidden="true">◆</span><span class="oc-pill">Own product</span></div>
+        <h3 class="oc-product-card__name">Product 1</h3>
+        <p class="oc-product-card__tagline">Modular ERP for small businesses</p>
+        <p class="oc-product-card__summary">CRM, sales, invoicing, bookkeeping and stock in one application.</p>
+        <span class="oc-product-card__more">Discover</span>
+      </a>
+      <a class="oc-product-card oc-accent--violet" href="#product-card">
+        <div class="oc-product-card__top"><span class="oc-icon-tile" aria-hidden="true">◉</span><span class="oc-pill">Framework</span></div>
+        <h3 class="oc-product-card__name">OmniaCSS</h3>
+        <p class="oc-product-card__tagline">Design system behind our apps</p>
+        <p class="oc-product-card__summary">Utilities, components, blocks and 10,000+ icons.</p>
+        <span class="oc-product-card__more">Discover</span>
+      </a>
+      <a class="oc-product-card oc-accent--orange" href="#product-card">
+        <div class="oc-product-card__top"><span class="oc-icon-tile" aria-hidden="true">⚒</span><span class="oc-pill">Custom work</span></div>
+        <h3 class="oc-product-card__name">Product 2</h3>
+        <p class="oc-product-card__tagline">Platform for interior builders</p>
+        <p class="oc-product-card__summary">Projects, quotes, stock, planning and HR in one app.</p>
+        <span class="oc-product-card__more">Discover</span>
+      </a>
+    </div>
+    """
+}
+```
+
 ### Code window & browser frame
 
 #### Code window and browser frame
@@ -452,6 +520,25 @@ class ShowcaseCodeWindow extends Component
     <x-oc::code-window title="projects.php" :code="$code" />
     <x-oc::browser-frame body src="/img/blocks/dashboard-01.jpg" alt="Dashboard screenshot" class="oc-accent--blue" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+                <div class="oc-split w-full">
+                  <div class="oc-code-window">
+                    <div class="oc-code-window__bar"><i></i><i></i><i></i><span class="oc-code-window__title">projects.php</span></div>
+    <pre class="oc-code-window__body">return [
+      'erp'    =&gt; Erp::class,
+      'design' =&gt; OmniaCSS::class,
+    ];</pre>
+                  </div>
+                  <div class="oc-browser-frame oc-accent--blue"><div class="oc-browser-frame__bar"><i></i><i></i><i></i></div><img class="oc-browser-frame__body" src="/img/blocks/dashboard-01.jpg" alt="Dashboard screenshot"></div>
+                </div>
+    """
+}
 ```
 
 ### Stat strip (with counters)
@@ -564,6 +651,21 @@ class ShowcaseStatStrip extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-stat-strip w-full">
+      <div class="oc-stat-strip__item"><span class="oc-stat-strip__value"><span class="oc-counter oc-counter--on-view" style="--oc-counter-to: 25"></span></span><span class="oc-stat-strip__suffix oc-stat-strip__value">+</span><span class="oc-stat-strip__label">years of IT experience</span></div>
+      <div class="oc-stat-strip__item"><span class="oc-stat-strip__value"><span class="oc-counter oc-counter--on-view" style="--oc-counter-to: 8"></span></span><span class="oc-stat-strip__label">own products and apps</span></div>
+      <div class="oc-stat-strip__item"><span class="oc-stat-strip__value"><span class="oc-counter oc-counter--on-view" style="--oc-counter-to: 4"></span></span><span class="oc-stat-strip__label">platforms: web, desktop, WordPress, npm</span></div>
+      <div class="oc-stat-strip__item"><span class="oc-stat-strip__value">1</span><span class="oc-stat-strip__label">point of contact</span></div>
+    </div>
+    """
+}
+```
+
 ### Key figures over the full width
 
 An `.oc-band` runs over the full width of the page with a line above and below; the figures stay in the `.oc-container`. `.oc-stat-strip--plain` drops the strip's own lines and background. With four figures the strip shows two rows of two up to 960px.
@@ -666,6 +768,25 @@ class ShowcaseStatStripInABand extends Component
 </section>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <section class="oc-band w-full" aria-label="Key figures">
+      <div class="oc-container">
+        <div class="oc-stat-strip oc-stat-strip--plain">
+          <div class="oc-stat-strip__item"><span class="oc-stat-strip__value">25</span><span class="oc-stat-strip__suffix oc-stat-strip__value">+</span><span class="oc-stat-strip__label">years of experience</span></div>
+          <div class="oc-stat-strip__item"><span class="oc-stat-strip__value">8</span><span class="oc-stat-strip__label">own products</span></div>
+          <div class="oc-stat-strip__item"><span class="oc-stat-strip__value">4</span><span class="oc-stat-strip__label">platforms</span></div>
+          <div class="oc-stat-strip__item"><span class="oc-stat-strip__value">1</span><span class="oc-stat-strip__label">point of contact</span></div>
+        </div>
+      </div>
+    </section>
+    """
+}
+```
+
 ### Steps, timeline, fact list, tag list, check list
 
 #### Steps
@@ -744,6 +865,21 @@ class ShowcaseSteps extends Component
   <li><h3>Build</h3><p>Short iterations.</p></li>
   <li><h3>Support</h3><p>For years.</p></li>
 </ol>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <ol class="oc-steps w-full">
+      <li><h3>Listen</h3><p>Your workflow first.</p></li>
+      <li><h3>Design</h3><p>Screens and data model.</p></li>
+      <li><h3>Build</h3><p>Short iterations.</p></li>
+      <li><h3>Support</h3><p>For years.</p></li>
+    </ol>
+    """
+}
 ```
 
 #### Timeline, fact list, tag list and check list
@@ -840,6 +976,29 @@ class ShowcaseTimelineFactListTagListAnd extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-split w-full align-items-start">
+      <ol class="oc-timeline">
+        <li><strong>2001</strong><span>Company founded</span></li>
+        <li><strong>2015</strong><span>First own ERP</span></li>
+        <li><strong>2026</strong><span>OmniaCSS 0.4</span></li>
+      </ol>
+      <dl class="oc-fact-list">
+        <div><dt>Platform</dt><dd>Web</dd></div>
+        <div><dt>Language</dt><dd>PHP 8.4</dd></div>
+        <div><dt>License</dt><dd>MIT</dd></div>
+      </dl>
+      <ul class="oc-tag-list oc-accent--violet"><li>PHP</li><li>MySQL</li><li>OmniaCSS</li></ul>
+      <ul class="oc-check-list"><li>No JavaScript needed</li><li>Light and dark mode</li><li>Omnia colors only</li></ul>
+    </div>
+    """
+}
+```
+
 #### Marquee (hover to pause)
 
 HTML:
@@ -906,6 +1065,21 @@ class ShowcaseMarqueeHoverToPause extends Component
     {{-- the items are rendered twice (the copy is aria-hidden); hover or focus pauses it --}}
     <x-oc::marquee class="w-full" :items="['anchor positioning', 'view transitions', 'light-dark()', '@starting-style', 'popover']" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-marquee w-full">
+      <div class="oc-marquee__track">
+        <span class="oc-marquee__item">anchor positioning</span><span class="oc-marquee__item">view transitions</span><span class="oc-marquee__item">light-dark()</span><span class="oc-marquee__item">@starting-style</span><span class="oc-marquee__item">popover</span>
+        <span class="oc-marquee__item" aria-hidden="true">anchor positioning</span><span class="oc-marquee__item" aria-hidden="true">view transitions</span><span class="oc-marquee__item" aria-hidden="true">light-dark()</span><span class="oc-marquee__item" aria-hidden="true">@starting-style</span><span class="oc-marquee__item" aria-hidden="true">popover</span>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Backdrop & reveal on scroll
@@ -1014,6 +1188,25 @@ class ShowcaseBackdropInsideASection extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-14">
+      <div class="oc-backdrop oc-backdrop--local" aria-hidden="true">
+        <i class="oc-backdrop__blob"></i>
+        <i class="oc-backdrop__grid"></i>
+      </div>
+      <p class="oc-eyebrow">Backdrop</p>
+      <h3 class="oc-display oc-display--md m-0">Depth without images</h3>
+    </div>
+
+    <section class="oc-reveal">Slides in on scroll</section>
+    """
+}
+```
+
 ### Split with a ratio
 
 `.oc-split--lead` gives the text column more room, `--media` the image column. `.oc-split__media` centers an image or a large tile and puts it first on a phone, where an `.oc-icon-tile--xl` shrinks to 7rem. In an `.oc-panel` the split works the same.
@@ -1116,6 +1309,25 @@ class ShowcaseSplitWithAProductMark extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-panel w-full">
+      <div class="oc-split oc-split--lead">
+        <div>
+          <p class="oc-eyebrow">Product 1</p>
+          <h3 class="oc-display oc-display--md">Plan every shift in one view</h3>
+          <p class="oc-lead">Schedules, leave and hours for the whole team.</p>
+        </div>
+        <div class="oc-split__media"><img src="/img/blocks/dashboard-01.jpg" alt="Planning overview with shifts per team" class="w-full rounded-md" width="640" height="400"></div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Split reversed
 
 `.oc-split--reverse` puts the columns the other way round: the image on the start side, the text on the end side. The HTML keeps its order, so screen readers and the keyboard still meet the text first, and the `--lead` / `--media` ratio stays with its column. On a phone the split stacks as usual. Use it to alternate sections down a page.
@@ -1207,6 +1419,24 @@ class ShowcaseSplitReversed extends Component
   </div>
   <div class="oc-split__media"><img class="round-3 w-full h-auto" src="/img/blocks/otp-split-photo.webp" width="1000" height="768" loading="lazy" alt="Names carved in a sandstone wall"></div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- Text first in the HTML; on a wide screen the image sits on the start side -->
+    <div class="oc-split oc-split--media oc-split--reverse w-full">
+      <div>
+        <p class="oc-eyebrow">Product 2</p>
+        <h3 class="oc-display oc-display--md">Every order in one place</h3>
+        <p class="oc-lead">Quotes, orders and invoices for Customer 1, side by side.</p>
+      </div>
+      <div class="oc-split__media"><img class="round-3 w-full h-auto" src="/img/blocks/otp-split-photo.webp" width="1000" height="768" loading="lazy" alt="Names carved in a sandstone wall"></div>
+    </div>
+    """
+}
 ```
 
 ### Hand-written code in a window
@@ -1303,6 +1533,22 @@ class ShowcaseCodeTokens extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+                <div class="oc-code-window inline-size-cap-30">
+                  <div class="oc-code-window__bar"><i></i><i></i><i></i><span class="oc-code-window__title">project.ts</span></div>
+    <pre class="oc-code-window__body"><span class="oc-tok-k">const</span> project = <span class="oc-tok-f">plan</span>({
+      customer: <span class="oc-tok-s">"Customer 1"</span>,
+      weeks: <span class="oc-tok-c">6</span>, <span class="oc-tok-m">// from idea to launch</span>
+    });</pre>
+                </div>
+    """
+}
+```
+
 ### Backdrop in your own colors
 
 A theme sets the blobs and the grid with tokens: `--oc-backdrop-1`, `-2`, `-3`, `--oc-backdrop-3-opacity` and `--oc-backdrop-grid`, on `:root` or on the backdrop itself.
@@ -1380,6 +1626,20 @@ class ShowcaseBackdropWithThemeColors extends Component
   <p class="oc-eyebrow">Your colors</p>
   <h3 class="oc-display oc-display--md m-0">Same depth, own palette</h3>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="relative w-full overflow-hidden p-4 round-3 isolate min-block-size-14">
+      <div class="oc-backdrop oc-backdrop--local oc-backdrop--vivid" aria-hidden="true"><i class="oc-backdrop__blob"></i><i class="oc-backdrop__grid"></i></div>
+      <p class="oc-eyebrow">Your colors</p>
+      <h3 class="oc-display oc-display--md m-0">Same depth, own palette</h3>
+    </div>
+    """
+}
 ```
 
 ## Reference

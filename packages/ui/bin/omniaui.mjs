@@ -19,10 +19,11 @@ import { fileURLToPath } from "node:url";
 const HELP = `
 OmniaUI CLI
 
-  omniaui add <name...> [-f css|vue|react|blade] [--kind component|block]
+  omniaui add <name...> [-f css|vue|react|blade|blood] [--kind component|block]
                                         copy components/blocks into your project (you own the code); the name
                                         is the one on omniaui.eu and works in every flavour (old wrapper names such
-                                        as topbar or lazy-image too); without a wrapper you get the HTML snippet
+                                        as topbar or lazy-image too); without a wrapper you get the HTML snippet;
+                                        blood is experimental (Blood functions)
   omniaui add <name...> -f vue --import  print the import line for the npm package instead
   omniaui list [blocks|components] [-f vue]  show what can be added in a flavour
   omniaui copy-js [name...] [--to public/js]  copy the scripts (data table, carousel, barcode; Pro: spotlight, ecosystem map,
@@ -38,13 +39,13 @@ OmniaUI CLI
                                         stay untouched); --skills-dir adds another skills folder
 
 Options:
-  -f, --framework <fw>   css | vue | react | blade (default: "framework" in omnia.config.json, else detected
-                         from package.json / composer.json, else css)
+  -f, --framework <fw>   css | vue | react | blade | blood (default: "framework" in omnia.config.json, else detected
+                         from package.json / composer.json / package.blood, else css)
   -k, --kind <kind>      component | block (needed when a name exists as both)
       --dir <dir>        target folder (alias --to); defaults per flavour:
                          vue/react: resources/js/components/oc (Laravel) or src/components/oc,
                          css: resources/views/oc-snippets (Laravel) or oc-snippets,
-                         blade: resources/views/components/oc; copy-js: public/js (or js)
+                         blade: resources/views/components/oc, blood: components; copy-js: public/js (or js)
       --all              add every component (or block with --kind block)
       --force            overwrite existing files
       --dry-run          show what would be copied

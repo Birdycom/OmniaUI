@@ -207,6 +207,48 @@ class PrivacyPage extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- Demo only: a framed scroll box, so the links scroll the text inside it and not the whole page; a narrower side
+         column and gap than on a full page (--oc-doc-aside, --oc-doc-gap), so the text keeps a readable width in the preview -->
+    <div class="round-theme border border-solid border-border overflow-auto pv-1 ph-1.2 inline-size-full max-block-size-28 oc-doc-layout--aside-10 oc-doc-layout--gap-1.5-2">
+    <div class="oc-doc-layout inline-size-full">
+      <aside class="oc-doc-layout__aside">
+        <nav class="oc-toc" aria-label="On this page">
+          <p class="oc-toc-group-label">Articles</p>
+          <ul class="oc-toc-list">
+            <li><a class="oc-toc-link" href="#doc-who" aria-current="true">1. Who we are</a></li>
+            <li><a class="oc-toc-link" href="#doc-data">2. What data we keep</a></li>
+            <li><a class="oc-toc-link" href="#doc-rights">3. Your rights</a></li>
+          </ul>
+          <p class="oc-toc-group-label">Annexes</p>
+          <ul class="oc-toc-list">
+            <li><a class="oc-toc-link" href="#doc-cookies">A. Cookies</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <div class="oc-doc-layout__main">
+        <div class="oc-prose oc-prose--legal oc-prose--ruled">
+          <h2 id="doc-who">1. Who we are</h2>
+          <p>Company 1 builds and maintains software for small teams. You can reach us at info@company1.example.</p>
+          <h2 id="doc-data">2. What data we keep</h2>
+          <p>Only what we need to deliver the service: your name, your e-mail address and the invoices of your plan.</p>
+          <ul><li>Account data, as long as the account exists.</li><li>Invoices, for seven years.</li></ul>
+          <h2 id="doc-rights">3. Your rights</h2>
+          <p>You can ask to see, correct or delete your data at any time. We answer within 30 days.</p>
+          <h2 id="doc-cookies">A. Cookies</h2>
+          <p>We only use the cookies that keep you signed in and remember your language.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+    """
+}
+```
+
 ## Sticky offset
 
 `--oc-sticky-offset` is where sticky parts stop: `.oc-doc-layout__aside`, `.oc-toc` and `.oc-page-header--sticky`. It is also the scroll padding of the page, so a heading you jump to stays clear of the header. With an `.oc-site-header` outside `<main>` it follows the header on its own: `--oc-site-header-height` (4.5rem) plus 1rem. Another header: set it yourself.

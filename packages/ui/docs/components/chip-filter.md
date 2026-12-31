@@ -121,6 +121,21 @@ class TypeFilter extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <fieldset class="oc-chip-filter" aria-label="Filter by type">
+      <label class="oc-chip-filter-item"><input type="checkbox" name="type" value="video" checked> Video <span class="oc-chip-filter-count">24</span></label>
+      <label class="oc-chip-filter-item"><input type="checkbox" name="type" value="audio"> Audio <span class="oc-chip-filter-count">8</span></label>
+      <label class="oc-chip-filter-item"><input type="checkbox" name="type" value="image" checked> Images <span class="oc-chip-filter-count">112</span></label>
+      <label class="oc-chip-filter-item"><input type="checkbox" name="type" value="docs" disabled> Documents <span class="oc-chip-filter-count">0</span></label>
+    </fieldset>
+    """
+}
+```
+
 ### One choice, small, scrolling
 
 Radios give a single choice (arrow keys move between chips). `--sm` makes them compact; `--scroll` keeps them on one line that scrolls sideways on small screens. Click a chip or use the arrow keys: only one stays on. The row is narrower than the chips, so scroll it sideways to reach Scheduled.
@@ -233,6 +248,22 @@ class ScanMode extends Component
     <x-oc::chip-filter name="mode" label="Scan mode" size="sm" scroll :options="$modes" :value="$mode"
         wire:change="$set('mode', $event.target.value)" class="max-inline-size-xs" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-chip-filter oc-chip-filter--sm oc-chip-filter--scroll max-inline-size-xs" role="radiogroup" aria-label="Scan mode">
+      <label class="oc-chip-filter-item"><input type="radio" name="mode" value="quick" checked> Quick</label>
+      <label class="oc-chip-filter-item"><input type="radio" name="mode" value="full"> Full scan</label>
+      <label class="oc-chip-filter-item"><input type="radio" name="mode" value="deep"> Deep scan</label>
+      <label class="oc-chip-filter-item"><input type="radio" name="mode" value="custom"> Custom rules</label>
+      <label class="oc-chip-filter-item"><input type="radio" name="mode" value="scheduled"> Scheduled</label>
+    </div>
+    """
+}
 ```
 
 ## Reference

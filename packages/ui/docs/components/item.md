@@ -109,6 +109,23 @@ class TwoFactorItem extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-item oc-item--outline">
+      <div class="oc-item-media oc-item-media--icon"><svg data-icon="mdi:shield-outline" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M21 11c0 5.55-3.84 10.74-9 12c-5.16-1.26-9-6.45-9-12V5l9-4l9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21" /></svg></div>
+      <div class="oc-item-content">
+        <p class="oc-item-title">Two-factor authentication</p>
+        <p class="oc-item-description">Verify sign-ins with an authenticator app.</p>
+      </div>
+      <div class="oc-item-actions"><button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Enable</button></div>
+    </div>
+    """
+}
+```
+
 ### Group, links and sizes
 
 Wrap items in `.oc-item-group`; a link item gets a hover background.
@@ -242,6 +259,24 @@ class FileItems extends Component
 
     <x-oc::item variant="muted" title="Invoices are sent at 08:00" description="Change the time in the settings of your company." />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-item-group oc-item--outline round-theme p-0.2 border border-solid">
+      <a class="oc-item oc-item--sm" href="/files/invoice-2026-014.pdf"><div class="oc-item-media oc-item-media--icon"><svg data-icon="mdi:file-document-outline" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"/></svg></div><div class="oc-item-content"><p class="oc-item-title">invoice-2026-014.pdf</p><p class="oc-item-description">128 KB · today</p></div><div class="oc-item-actions"><svg data-icon="mdi:chevron-right" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"/></svg></div></a>
+      <hr class="oc-item-separator">
+      <a class="oc-item oc-item--sm" href="/files/contracts"><div class="oc-item-media oc-item-media--icon"><svg data-icon="mdi:folder-outline" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M20 18H4V8h16m0-2h-8l-2-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"/></svg></div><div class="oc-item-content"><p class="oc-item-title">Contracts</p><p class="oc-item-description">12 files</p></div><div class="oc-item-actions"><svg data-icon="mdi:chevron-right" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"/></svg></div></a>
+    </div>
+
+    <div class="oc-item oc-item--muted">
+      <div class="oc-item-content"><p class="oc-item-title">Invoices are sent at 08:00</p><p class="oc-item-description">Change the time in the settings of your company.</p></div>
+    </div>
+    """
+}
 ```
 
 ## Reference

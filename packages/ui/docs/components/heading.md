@@ -85,6 +85,24 @@ class Heading extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-heading">
+      <h2 class="oc-heading-title">Profile</h2>
+      <p class="oc-heading-description">Update your name and e-mail address.</p>
+    </div>
+
+    <div class="oc-heading oc-heading--sm">
+      <h3 class="oc-heading-title">Password</h3>
+      <p class="oc-heading-description">Use a long, random password.</p>
+    </div>
+    """
+}
+```
+
 ## Reference
 
 Styles live in `packages/ui/src/components.css`. Colors are theme tokens (`--oc-*`), so light and dark mode work without extra classes.

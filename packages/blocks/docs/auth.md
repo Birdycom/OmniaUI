@@ -180,6 +180,35 @@ class AuthAuthentication extends Component
 </x-oc::block.auth>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-block-auth">
+      <div class="oc-block-auth-card">
+        <h2>Sign in</h2>
+        <p class="oc-block-subtitle">Enter your credentials to continue</p>
+        <div class="oc-form-group">
+          <label class="oc-label">Email</label>
+          <input class="oc-input" type="email" autocomplete="email" placeholder="name@company1.example">
+        </div>
+        <div class="oc-form-group">
+          <label class="oc-label">Password</label>
+          <input class="oc-input" type="password" autocomplete="current-password">
+        </div>
+        <button class="oc-btn w-full">Sign in</button>
+        <div class="oc-block-auth-divider">or continue with</div>
+        <button class="oc-btn oc-btn--outline w-full">Sign in with Google</button>
+      </div>
+      <div class="oc-block-auth-footer">
+        Don't have an account? <a href="#">Sign up</a>
+      </div>
+    </div>
+    """
+}
+```
+
 ## Installation
 
 The command writes the file into your project; the code is yours from then on.

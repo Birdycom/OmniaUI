@@ -138,6 +138,44 @@ class RouteOrder extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:chevron-down mdi:chevron-up --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- once: <script type="module" src="/js/oc-sortable-list.js"></script> (npx omniaui copy-js sortable-list) -->
+    <div class="inline-size-full max-inline-size-md">
+      <ol class="oc-sortable-list" data-oc-sortable aria-label="Route order">
+        <li class="oc-sortable-item" data-id="stop-1">
+          <button type="button" class="oc-sortable-row-grip" aria-label="Move Town hall"></button>
+          <span class="oc-sortable-item__body">Town hall</span>
+          <span class="oc-sortable-item__arrows"><button type="button" data-oc-move="up" aria-label="Move up: Town hall">${my_app.icons.webicon("mdi:chevron-up")}</button><button type="button" data-oc-move="down" aria-label="Move down: Town hall">${my_app.icons.webicon("mdi:chevron-down")}</button></span>
+        </li>
+        <li class="oc-sortable-item" data-id="stop-2">
+          <button type="button" class="oc-sortable-row-grip" aria-label="Move Old harbour"></button>
+          <span class="oc-sortable-item__body">Old harbour</span>
+          <span class="oc-sortable-item__arrows"><button type="button" data-oc-move="up" aria-label="Move up: Old harbour">${my_app.icons.webicon("mdi:chevron-up")}</button><button type="button" data-oc-move="down" aria-label="Move down: Old harbour">${my_app.icons.webicon("mdi:chevron-down")}</button></span>
+        </li>
+        <li class="oc-sortable-item" data-id="stop-3">
+          <button type="button" class="oc-sortable-row-grip" aria-label="Move Windmill"></button>
+          <span class="oc-sortable-item__body">Windmill</span>
+          <span class="oc-sortable-item__arrows"><button type="button" data-oc-move="up" aria-label="Move up: Windmill">${my_app.icons.webicon("mdi:chevron-up")}</button><button type="button" data-oc-move="down" aria-label="Move down: Windmill">${my_app.icons.webicon("mdi:chevron-down")}</button></span>
+        </li>
+        <li class="oc-sortable-item" data-id="stop-4">
+          <button type="button" class="oc-sortable-row-grip" aria-label="Move Market square"></button>
+          <span class="oc-sortable-item__body">Market square</span>
+          <span class="oc-sortable-item__arrows"><button type="button" data-oc-move="up" aria-label="Move up: Market square">${my_app.icons.webicon("mdi:chevron-up")}</button><button type="button" data-oc-move="down" aria-label="Move down: Market square">${my_app.icons.webicon("mdi:chevron-down")}</button></span>
+        </li>
+      </ol>
+    </div>
+    <script>
+      document.querySelector(".oc-sortable-list").addEventListener("oc-reorder", (e) => console.log(e.detail.order));
+    </script>
+    """
+}
+```
+
 ## Reference
 
 Styles in `packages/ui/src/parts/app-sortable-list.css`, behaviour in `packages/ui/src/sortable-list.js`. The grip is the one of the [Sortable row](./sortable-row.md).

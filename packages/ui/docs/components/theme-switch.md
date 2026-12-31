@@ -114,6 +114,30 @@ class ThemeSwitch extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid inline-size-cap-24 justify-items-start">
+      <fieldset class="oc-theme-switch" aria-label="Color theme">
+        <label><input type="radio" name="oc-theme" value="system" checked> System</label>
+        <label><input type="radio" name="oc-theme" value="light"> Light</label>
+        <label><input type="radio" name="oc-theme" value="dark"> Dark</label>
+      </fieldset>
+      <div class="oc-card inline-size-full">
+        <div class="oc-card-header">
+          <h3 class="oc-card-title">Monthly report</h3>
+          <p class="oc-card-description">Follows the theme you pick.</p>
+        </div>
+        <div class="oc-card-content"><p class="oc-card-text">Revenue is up 12% compared with last month.</p></div>
+        <div class="oc-card-footer"><button type="button" class="oc-btn oc-btn--outline">Details</button><button type="button" class="oc-btn">Download</button></div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### With icons
 
 Add `.oc-theme-switch--icons` for a compact switch with a monitor, sun and moon. Each label keeps its text in `.oc-theme-switch__text`: hidden on screen, read by screen readers. A `title` gives a tooltip. A webicon next to visible text works without the modifier.
@@ -198,6 +222,27 @@ class ThemeSwitchIcons extends Component
     <x-oc::theme-switch name="oc-theme-icons" icons />
     <x-oc::theme-switch name="oc-theme-icons-text" icons="text" label="Color theme, with text" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-theme-scope gap-1 flex flex-wrap align-items-center">
+      <fieldset class="oc-theme-switch oc-theme-switch--icons" aria-label="Color theme">
+        <label class="oc-tooltip" data-tooltip="System"><input type="radio" name="oc-theme-icons" value="system" checked><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:monitor" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21 16H3V4h18m0-2H3c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2" /></svg><span class="oc-theme-switch__text">System</span></label>
+        <label class="oc-tooltip" data-tooltip="Light"><input type="radio" name="oc-theme-icons" value="light"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:white-balance-sunny" aria-hidden="true" focusable="false"><path fill="currentColor" d="m3.55 19.09l1.41 1.41l1.8-1.79l-1.42-1.42M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6s6-2.69 6-6c0-3.32-2.69-6-6-6m8 7h3v-2h-3m-2.76 7.71l1.8 1.79l1.41-1.41l-1.79-1.8M20.45 5l-1.41-1.4l-1.8 1.79l1.42 1.42M13 1h-2v3h2M6.76 5.39L4.96 3.6L3.55 5l1.79 1.81zM1 13h3v-2H1m12 9h-2v3h2" /></svg><span class="oc-theme-switch__text">Light</span></label>
+        <label class="oc-tooltip" data-tooltip="Dark"><input type="radio" name="oc-theme-icons" value="dark"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:weather-night" aria-hidden="true" focusable="false"><path fill="currentColor" d="m17.75 4.09l-2.53 1.94l.91 3.06l-2.63-1.81l-2.63 1.81l.91-3.06l-2.53-1.94L12.44 4l1.06-3l1.06 3zm3.5 6.91l-1.64 1.25l.59 1.98l-1.7-1.17l-1.7 1.17l.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85c-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14c.4-.4.82-.76 1.27-1.08c.75-.53 1.93.36 1.85 1.19c-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82c-2.81 3.14-2.7 7.96.31 10.98c3.02 3.01 7.84 3.12 10.98.31" /></svg><span class="oc-theme-switch__text">Dark</span></label>
+      </fieldset>
+      <fieldset class="oc-theme-switch" aria-label="Color theme, with text">
+        <label><input type="radio" name="oc-theme-icons-text" value="system" checked><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:monitor" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21 16H3V4h18m0-2H3c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2" /></svg> System</label>
+        <label><input type="radio" name="oc-theme-icons-text" value="light"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:white-balance-sunny" aria-hidden="true" focusable="false"><path fill="currentColor" d="m3.55 19.09l1.41 1.41l1.8-1.79l-1.42-1.42M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6s6-2.69 6-6c0-3.32-2.69-6-6-6m8 7h3v-2h-3m-2.76 7.71l1.8 1.79l1.41-1.41l-1.79-1.8M20.45 5l-1.41-1.4l-1.8 1.79l1.42 1.42M13 1h-2v3h2M6.76 5.39L4.96 3.6L3.55 5l1.79 1.81zM1 13h3v-2H1m12 9h-2v3h2" /></svg> Light</label>
+        <label><input type="radio" name="oc-theme-icons-text" value="dark"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:weather-night" aria-hidden="true" focusable="false"><path fill="currentColor" d="m17.75 4.09l-2.53 1.94l.91 3.06l-2.63-1.81l-2.63 1.81l.91-3.06l-2.53-1.94L12.44 4l1.06-3l1.06 3zm3.5 6.91l-1.64 1.25l.59 1.98l-1.7-1.17l-1.7 1.17l.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85c-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14c.4-.4.82-.76 1.27-1.08c.75-.53 1.93.36 1.85 1.19c-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82c-2.81 3.14-2.7 7.96.31 10.98c3.02 3.01 7.84 3.12 10.98.31" /></svg> Dark</label>
+      </fieldset>
+    </div>
+    """
+}
 ```
 
 React `<ThemeSwitch icons />`, Vue `<OcThemeSwitch icons />`, Blade `<x-oc::theme-switch :icons="true" />`. Load the [webicons](../webicons.md) script for `<iconify-icon>`.
@@ -305,6 +350,30 @@ class ThemeToggle extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1.5 flex flex-wrap align-items-center">
+      <!-- Icon only, for a header. The aria-label tells screen readers what it does. -->
+      <button class="oc-btn oc-btn--outline oc-btn--icon" type="button" data-oc-theme-toggle="" aria-label="Switch between light and dark">
+        <svg class="oc-theme-img--light" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:weather-night" aria-hidden="true" focusable="false"><path fill="currentColor" d="m17.75 4.09l-2.53 1.94l.91 3.06l-2.63-1.81l-2.63 1.81l.91-3.06l-2.53-1.94L12.44 4l1.06-3l1.06 3zm3.5 6.91l-1.64 1.25l.59 1.98l-1.7-1.17l-1.7 1.17l.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85c-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14c.4-.4.82-.76 1.27-1.08c.75-.53 1.93.36 1.85 1.19c-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82c-2.81 3.14-2.7 7.96.31 10.98c3.02 3.01 7.84 3.12 10.98.31" /></svg>
+        <svg class="oc-theme-img--dark" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:white-balance-sunny" aria-hidden="true" focusable="false"><path fill="currentColor" d="m3.55 19.09l1.41 1.41l1.8-1.79l-1.42-1.42M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6s6-2.69 6-6c0-3.32-2.69-6-6-6m8 7h3v-2h-3m-2.76 7.71l1.8 1.79l1.41-1.41l-1.79-1.8M20.45 5l-1.41-1.4l-1.8 1.79l1.42 1.42M13 1h-2v3h2M6.76 5.39L4.96 3.6L3.55 5l1.79 1.81zM1 13h3v-2H1m12 9h-2v3h2" /></svg>
+      </button>
+
+      <!-- With text: the label names the theme you get. -->
+      <button class="oc-btn oc-btn--outline" type="button" data-oc-theme-toggle="">
+        <svg class="oc-theme-img--light" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:weather-night" aria-hidden="true" focusable="false"><path fill="currentColor" d="m17.75 4.09l-2.53 1.94l.91 3.06l-2.63-1.81l-2.63 1.81l.91-3.06l-2.53-1.94L12.44 4l1.06-3l1.06 3zm3.5 6.91l-1.64 1.25l.59 1.98l-1.7-1.17l-1.7 1.17l.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85c-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14c.4-.4.82-.76 1.27-1.08c.75-.53 1.93.36 1.85 1.19c-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82c-2.81 3.14-2.7 7.96.31 10.98c3.02 3.01 7.84 3.12 10.98.31" /></svg>
+        <svg class="oc-theme-img--dark" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:white-balance-sunny" aria-hidden="true" focusable="false"><path fill="currentColor" d="m3.55 19.09l1.41 1.41l1.8-1.79l-1.42-1.42M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6s6-2.69 6-6c0-3.32-2.69-6-6-6m8 7h3v-2h-3m-2.76 7.71l1.8 1.79l1.41-1.41l-1.79-1.8M20.45 5l-1.41-1.4l-1.8 1.79l1.42 1.42M13 1h-2v3h2M6.76 5.39L4.96 3.6L3.55 5l1.79 1.81zM1 13h3v-2H1m12 9h-2v3h2" /></svg>
+        <span class="oc-theme-img--light">Dark theme</span>
+        <span class="oc-theme-img--dark">Light theme</span>
+      </button>
+    </div>
+    """
+}
+```
+
 ### Language and theme together in a header
 
 The settings of an app header as one small group: the language as a round flag button and the theme as one button, both without a frame until hover, each with its name in a tooltip under it. `.oc-header-settings` lines them up; it works in a glass header too. React `HeaderSettings` (with `ThemeToggle` for the theme alone), Vue `OcHeaderSettings` and Blade `<x-oc::header-settings>` build it from a list of languages; the flags come from the language codes. **Try it:** the theme button below switches only this demo box; in your app it switches the whole page. The React and Vue versions are controlled (`value` / `onChange`, `v-model`): your app decides what a click themes.
@@ -388,6 +457,33 @@ class AppHeader extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/flag -p @iconify-json/mdi omniaui webicons flag:fr-4x3 flag:gb-4x3 flag:nl-4x3 mdi:weather-night mdi:white-balance-sunny --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex justify-between gap-1 w-full round-theme border border-solid border-border pv-0.5 ph-0.7 align-items-center">
+      <strong>Company 1</strong>
+      <div class="oc-header-settings" role="group" aria-label="Settings">
+        <button type="button" class="oc-language-select oc-language-select--ghost oc-language-select--icon oc-tooltip oc-tooltip--bottom" popovertarget="oc-hs-lang" aria-label="Language: Nederlands" data-tooltip="Language: Nederlands">
+          <span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:nl-4x3")}</span>
+        </button>
+        <div class="oc-dropdown-menu oc-language-menu" id="oc-hs-lang" popover aria-label="Language">
+          <button type="button" class="oc-dropdown-item" lang="nl" popovertarget="oc-hs-lang" popovertargetaction="hide" aria-current="true"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:nl-4x3")}</span><span>Nederlands</span><span class="oc-language-menu-code" aria-hidden="true">NL</span></button>
+          <button type="button" class="oc-dropdown-item" lang="en" popovertarget="oc-hs-lang" popovertargetaction="hide"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:gb-4x3")}</span><span>English</span><span class="oc-language-menu-code" aria-hidden="true">EN</span></button>
+          <button type="button" class="oc-dropdown-item" lang="fr" popovertarget="oc-hs-lang" popovertargetaction="hide"><span class="oc-language-flag" aria-hidden="true">${my_app.icons.webicon("flag:fr-4x3")}</span><span>Français</span><span class="oc-language-menu-code" aria-hidden="true">FR</span></button>
+        </div>
+        <button class="oc-btn oc-btn--icon oc-btn--ghost oc-tooltip oc-tooltip--bottom" type="button" data-oc-theme-toggle aria-label="Switch between light and dark" data-tooltip="Light or dark">
+          <span class="oc-theme-img--light">${my_app.icons.webicon("mdi:weather-night")}</span>
+          <span class="oc-theme-img--dark">${my_app.icons.webicon("mdi:white-balance-sunny")}</span>
+        </button>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Cards for a settings page
 
 On a settings page there is room to show all three choices large: add `.oc-theme-switch--cards`. Click a card to switch; "System" follows the setting of the device. No script is needed for the switching itself.
@@ -453,6 +549,20 @@ class ThemeCards extends Component
 <div>
     <x-oc::theme-switch class="oc-theme-switch--cards inline-size-cap-30" name="oc-theme" icons="text" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <fieldset class="oc-theme-switch oc-theme-switch--cards inline-size-cap-30" aria-label="Color theme">
+      <label><input type="radio" name="oc-theme" value="system" checked><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:monitor" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21 16H3V4h18m0-2H3c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2" /></svg> System</label>
+      <label><input type="radio" name="oc-theme" value="light"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:white-balance-sunny" aria-hidden="true" focusable="false"><path fill="currentColor" d="m3.55 19.09l1.41 1.41l1.8-1.79l-1.42-1.42M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6s6-2.69 6-6c0-3.32-2.69-6-6-6m8 7h3v-2h-3m-2.76 7.71l1.8 1.79l1.41-1.41l-1.79-1.8M20.45 5l-1.41-1.4l-1.8 1.79l1.42 1.42M13 1h-2v3h2M6.76 5.39L4.96 3.6L3.55 5l1.79 1.81zM1 13h3v-2H1m12 9h-2v3h2" /></svg> Light</label>
+      <label><input type="radio" name="oc-theme" value="dark"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:weather-night" aria-hidden="true" focusable="false"><path fill="currentColor" d="m17.75 4.09l-2.53 1.94l.91 3.06l-2.63-1.81l-2.63 1.81l.91-3.06l-2.53-1.94L12.44 4l1.06-3l1.06 3zm3.5 6.91l-1.64 1.25l.59 1.98l-1.7-1.17l-1.7 1.17l.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85c-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14c.4-.4.82-.76 1.27-1.08c.75-.53 1.93.36 1.85 1.19c-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82c-2.81 3.14-2.7 7.96.31 10.98c3.02 3.01 7.84 3.12 10.98.31" /></svg> Dark</label>
+    </fieldset>
+    """
+}
 ```
 
 ### Remembering the choice

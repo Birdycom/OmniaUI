@@ -112,6 +112,41 @@ class InvoiceActions extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-toast-container oc-toast-container--static">
+      <div class="oc-toast oc-toast--success" role="status">
+        <span class="oc-toast-icon" aria-hidden="true">✓</span>
+        <div class="oc-toast-body">
+          <p class="oc-toast-title">Contact saved</p>
+          <p class="oc-toast-description">Your changes are stored.</p>
+        </div>
+        <button class="oc-toast-close" type="button" aria-label="Dismiss">×</button>
+      </div>
+      <div class="oc-toast oc-toast--error" role="alert">
+        <span class="oc-toast-icon" aria-hidden="true">!</span>
+        <div class="oc-toast-body">
+          <p class="oc-toast-title">Could not send invoice</p>
+          <p class="oc-toast-description">The e-mail address is invalid.</p>
+        </div>
+        <button class="oc-toast-close" type="button" aria-label="Dismiss">×</button>
+      </div>
+      <div class="oc-toast oc-toast--warning" role="status">
+        <span class="oc-toast-icon" aria-hidden="true">!</span>
+        <div class="oc-toast-body"><p class="oc-toast-title">License expires in 3 days</p></div>
+      </div>
+      <div class="oc-toast oc-toast--info" role="status">
+        <span class="oc-toast-icon" aria-hidden="true">i</span>
+        <div class="oc-toast-body"><p class="oc-toast-title">A new version is available</p></div>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Show on the page
 
 Press a button: the toast appears in the fixed container at the bottom right of this page and fades out after `--oc-toast-duration` (`.oc-toast--auto`, CSS only). Adding the toast is your app's job; here a few lines of script do it.
@@ -223,6 +258,39 @@ class ToastButtons extends Component
     <button class="oc-btn oc-btn--outline" type="button" wire:click="notify('warning', 'License expires in 3 days')">Warning</button>
     <button class="oc-btn oc-btn--outline" type="button" wire:click="notify('info', 'A new version is available')">Info</button>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-0.5 flex flex-wrap">
+      <button type="button" class="oc-btn" onclick="ocDemoToast('success', 'Contact saved')">Success</button>
+      <button type="button" class="oc-btn oc-btn--destructive" onclick="ocDemoToast('error', 'Could not send invoice')">Error</button>
+      <button type="button" class="oc-btn oc-btn--outline" onclick="ocDemoToast('warning', 'License expires in 3 days')">Warning</button>
+      <button type="button" class="oc-btn oc-btn--outline" onclick="ocDemoToast('info', 'A new version is available')">Info</button>
+    </div>
+    <script>
+      // Adds an auto-dismissing toast to one fixed container on the page; CSS fades it out, the script removes it afterwards.
+      function ocDemoToast(variant, title) {
+        let stack = document.getElementById("oc-demo-toasts");
+        if (!stack) {
+          stack = Object.assign(document.createElement("div"), { id: "oc-demo-toasts", className: "oc-toast-container" });
+          document.body.append(stack);
+        }
+        const toast = document.createElement("div");
+        toast.className = `oc-toast oc-toast--$${variant} oc-toast--auto`;
+        toast.setAttribute("role", variant === "error" ? "alert" : "status");
+        toast.innerHTML = `<span class="oc-toast-icon" aria-hidden="true">$${{ success: "✓", info: "i" }[variant] ?? "!"}</span><div class="oc-toast-body"><p class="oc-toast-title"></p></div><button class="oc-toast-close" type="button" aria-label="Dismiss">×</button>`;
+        toast.querySelector(".oc-toast-title").textContent = title;
+        toast.querySelector(".oc-toast-close").addEventListener("click", () => toast.remove());
+        toast.addEventListener("animationend", (e) => { if (e.animationName === "oc-toast-out") toast.remove(); });
+        stack.append(toast);
+      }
+    </script>
+    """
+}
 ```
 
 ### Above an open dialog

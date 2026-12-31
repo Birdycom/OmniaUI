@@ -120,6 +120,25 @@ class DefinitionList extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-dl-panel" role="region" aria-label="Company data">
+      <h3 class="oc-dl-title">Company data found</h3>
+      <p class="oc-dl-description">Retrieved from the VAT register.</p>
+      <dl class="oc-dl">
+        <div class="oc-dl-row"><dt class="oc-dl-term">Name</dt><dd class="oc-dl-detail">Company 1 BV</dd></div>
+        <div class="oc-dl-row"><dt class="oc-dl-term">Enterprise number</dt><dd class="oc-dl-detail">BE 0123.456.789</dd></div>
+        <div class="oc-dl-row"><dt class="oc-dl-term">Address</dt><dd class="oc-dl-detail">Main Street 1, 2000 Antwerp</dd></div>
+      </dl>
+      <div class="oc-dl-footer"><button class="oc-btn oc-btn--sm" type="button">Use these details</button></div>
+    </div>
+    """
+}
+```
+
 ### Glossary
 
 `.oc-dl--glossary` on the `dl` for a term and its explanation: the term bold, the explanation normal text, and both start on the same line. Term column `--oc-dl-term-width` (30%).
@@ -213,6 +232,23 @@ class DefinitionListGlossary extends Component
         'Personal data' => 'Any information about a person who can be identified, directly or indirectly.',
     ]" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-dl-panel" role="region" aria-label="Definitions">
+      <h3 class="oc-dl-title">Definitions</h3>
+      <dl class="oc-dl oc-dl--glossary">
+        <div class="oc-dl-row"><dt class="oc-dl-term">Service</dt><dd class="oc-dl-detail">The software and the support that Company 1 delivers under this agreement.</dd></div>
+        <div class="oc-dl-row"><dt class="oc-dl-term">Customer</dt><dd class="oc-dl-detail">The person or company that orders the service and pays the invoices.</dd></div>
+        <div class="oc-dl-row"><dt class="oc-dl-term">Personal data</dt><dd class="oc-dl-detail">Any information about a person who can be identified, directly or indirectly.</dd></div>
+      </dl>
+    </div>
+    """
+}
 ```
 
 ### Numbered
@@ -309,6 +345,23 @@ class DefinitionListNumbered extends Component
         'Training' => 'Short sessions for the team, with a written guide to keep.',
     ]" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-dl-panel" role="region" aria-label="Services">
+      <h3 class="oc-dl-title">Services</h3>
+      <dl class="oc-dl oc-dl--glossary oc-dl--numbered">
+        <div class="oc-dl-row"><dt class="oc-dl-term">Software on demand</dt><dd class="oc-dl-detail">A web application built around the way Company 1 works, from the first sketch to the release.</dd></div>
+        <div class="oc-dl-row"><dt class="oc-dl-term">Hosting and support</dt><dd class="oc-dl-detail">Updates, backups and a person to call when something does not work.</dd></div>
+        <div class="oc-dl-row"><dt class="oc-dl-term">Training</dt><dd class="oc-dl-detail">Short sessions for the team, with a written guide to keep.</dd></div>
+      </dl>
+    </div>
+    """
+}
 ```
 
 ### Stat list
@@ -420,6 +473,25 @@ class TeamScore extends Component
     <h3 class="oc-dl-title">Score of Team 1</h3>
     <x-oc::stat-list :items="$rows" :total="['label' => 'Total', 'value' => $total]" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-dl-panel inline-size-cap-24" role="region" aria-label="Score of Team 1">
+      <h3 class="oc-dl-title">Score of Team 1</h3>
+      <dl class="oc-dl oc-dl--stat">
+        <div class="oc-dl-row"><dt class="oc-dl-term">Questions<span class="oc-dl-sub">12 of 15 right</span></dt><dd class="oc-dl-detail">120</dd></div>
+        <div class="oc-dl-row"><dt class="oc-dl-term">Photo tasks</dt><dd class="oc-dl-detail">85</dd></div>
+        <div class="oc-dl-row"><dt class="oc-dl-term">Time bonus<span class="oc-dl-sub">4 minutes early</span></dt><dd class="oc-dl-detail">40</dd></div>
+        <div class="oc-dl-row"><dt class="oc-dl-term">Hints used</dt><dd class="oc-dl-detail">-10</dd></div>
+        <div class="oc-dl-row oc-dl-row--total"><dt class="oc-dl-term">Total</dt><dd class="oc-dl-detail">235</dd></div>
+      </dl>
+    </div>
+    """
+}
 ```
 
 ## Reference

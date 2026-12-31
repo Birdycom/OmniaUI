@@ -104,6 +104,28 @@ class MobileNumber extends Component
 </form>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field max-inline-size-22">
+      <label class="oc-field-label" for="oc-phone-demo">Mobile number</label>
+      <div class="oc-phone-input">
+        <select class="oc-phone-input-dial" name="phone_dial" aria-label="Country code">
+          <option value="+32" selected>BE +32</option>
+          <option value="+31">NL +31</option>
+          <option value="+33">FR +33</option>
+          <option value="+49">DE +49</option>
+        </select>
+        <input class="oc-phone-input-number" id="oc-phone-demo" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="470 12 34 56" pattern="[0-9 ]{8,14}">
+      </div>
+      <p class="oc-field-description">Digits only; spaces are fine.</p>
+    </div>
+    """
+}
+```
+
 ### Invalid and small
 
 Set `aria-invalid="true"` on the number (server error), or let `:user-invalid` mark a wrong pattern after typing. `--sm` makes it compact.
@@ -204,6 +226,27 @@ class PhoneCheck extends Component
         <x-oc::phone-input size="sm" :countries="['+32' => 'BE +32']" placeholder="470 12 34 56" aria-label="Phone (small)" />
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-field max-inline-size-22">
+      <label class="oc-field-label" for="oc-phone-error">Phone</label>
+      <div class="oc-phone-input">
+        <select class="oc-phone-input-dial" aria-label="Country code"><option>NL +31</option></select>
+        <input class="oc-phone-input-number" id="oc-phone-error" type="tel" value="12" aria-invalid="true" aria-describedby="oc-phone-error-msg">
+      </div>
+      <p class="oc-field-error" id="oc-phone-error-msg">This number is too short.</p>
+    </div>
+    <div class="oc-phone-input oc-phone-input--sm max-inline-size-16">
+      <select class="oc-phone-input-dial" aria-label="Country code"><option>BE +32</option></select>
+      <input class="oc-phone-input-number" type="tel" placeholder="470 12 34 56" aria-label="Phone (small)">
+    </div>
+    """
+}
 ```
 
 ### Grouping per country
@@ -339,6 +382,42 @@ class PhoneInputGrouping extends Component
         <x-oc::phone-input id="oc-phone-nl" dial-model="dial" :dial="$dial" :value="$phone" :formats="['+352' => '### ### ###']" wire:model.blur="phone" />
     </x-oc::form-field>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 grid max-inline-size-lg grid-cols-fit-56">
+      <div class="oc-field">
+        <label class="oc-field-label" for="oc-phone-be">Mobile number</label>
+        <div class="oc-phone-input">
+          <select class="oc-phone-input-dial" name="oc-phone-be_dial" aria-label="Country code">
+          <option value="+32" selected>BE +32</option>
+          <option value="+31">NL +31</option>
+          <option value="+33">FR +33</option>
+          <option value="+49">DE +49</option>
+          </select>
+          <input class="oc-phone-input-number" id="oc-phone-be" name="oc-phone-be" type="tel" inputmode="tel" autocomplete="tel-national" value="470 12 34 56">
+        </div>
+      </div>
+      <div class="oc-field">
+        <label class="oc-field-label" for="oc-phone-nl">Mobile number</label>
+        <div class="oc-phone-input">
+          <select class="oc-phone-input-dial" name="oc-phone-nl_dial" aria-label="Country code">
+          <option value="+32">BE +32</option>
+          <option value="+31" selected>NL +31</option>
+          <option value="+33">FR +33</option>
+          <option value="+49">DE +49</option>
+          </select>
+          <input class="oc-phone-input-number" id="oc-phone-nl" name="oc-phone-nl" type="tel" inputmode="tel" autocomplete="tel-national" value="6 12 34 56 78">
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/js/oc-form-extras.js"></script>
+    """
+}
 ```
 
 ## Reference

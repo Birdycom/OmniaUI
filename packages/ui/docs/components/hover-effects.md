@@ -94,6 +94,23 @@ class HoverEffectsFourEffects extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:arrow-expand mdi:arrow-up-bold-outline mdi:pause-circle-outline mdi:white-balance-sunny --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-feature-card oc-hover-lift"><span class="oc-icon-tile oc-icon-tile--sm oc-accent--blue" aria-hidden="true">${my_app.icons.webicon("mdi:arrow-up-bold-outline")}</span><h3 class="oc-feature-card__title">Lift</h3><p class="oc-feature-card__text">For cards that are links: they come up to meet the pointer.</p></article>
+
+    <article class="oc-feature-card oc-hover-grow"><span class="oc-icon-tile oc-icon-tile--sm oc-accent--green" aria-hidden="true">${my_app.icons.webicon("mdi:arrow-expand")}</span><h3 class="oc-feature-card__title">Grow</h3><p class="oc-feature-card__text">For tiles in a tight grid, where there is no room to move up.</p></article>
+
+    <article class="oc-feature-card oc-hover-glow oc-accent--violet"><span class="oc-icon-tile oc-icon-tile--sm oc-accent--violet" aria-hidden="true">${my_app.icons.webicon("mdi:white-balance-sunny")}</span><h3 class="oc-feature-card__title">Glow</h3><p class="oc-feature-card__text">For a calm page: no movement, only light.</p></article>
+
+    <article class="oc-feature-card oc-hover-none"><span class="oc-icon-tile oc-icon-tile--sm oc-accent--cyan" aria-hidden="true">${my_app.icons.webicon("mdi:pause-circle-outline")}</span><h3 class="oc-feature-card__title">None</h3><p class="oc-feature-card__text">For cards that only show information.</p></article>
+    """
+}
+```
+
 ### Your own distance and speed
 
 #### Hover effects - your own distance and speed
@@ -169,6 +186,20 @@ class HoverEffectsYourOwnDistanceAndSpeed extends Component
     <x-oc::feature-card class="oc-hover-lift" icon="mdi:tune-variant" accent="blue" title="Slow and high"><code>--oc-hover-lift: 10px</code> and <code>--oc-hover-duration: 0.7s</code> on the grid.</x-oc::feature-card>
     <x-oc::feature-card class="oc-hover-lift" icon="mdi:view-grid-outline" accent="green" title="Same grid">Every card in the grid follows the tokens.</x-oc::feature-card>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:tune-variant mdi:view-grid-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid inline-size-full oc-hover--lift-10 oc-hover--duration-0.7">
+      <article class="oc-feature-card oc-hover-lift"><span class="oc-icon-tile oc-icon-tile--sm oc-accent--blue" aria-hidden="true">${my_app.icons.webicon("mdi:tune-variant")}</span><h3 class="oc-feature-card__title">Slow and high</h3><p class="oc-feature-card__text"><code>--oc-hover-lift: 10px</code> and <code>--oc-hover-duration: 0.7s</code> on the grid.</p></article>
+      <article class="oc-feature-card oc-hover-lift"><span class="oc-icon-tile oc-icon-tile--sm oc-accent--green" aria-hidden="true">${my_app.icons.webicon("mdi:view-grid-outline")}</span><h3 class="oc-feature-card__title">Same grid</h3><p class="oc-feature-card__text">Every card in the grid follows the tokens.</p></article>
+    </div>
+    """
+}
 ```
 
 ## Reference

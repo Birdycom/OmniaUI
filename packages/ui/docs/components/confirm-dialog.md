@@ -122,6 +122,35 @@ class DeleteProject extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--destructive" type="button" command="show-modal" commandfor="oc-confirm-dialog-docs">Delete project</button>
+
+    <dialog class="oc-modal" id="oc-confirm-dialog-docs" closedby="any" aria-labelledby="oc-confirm-dialog-docs-title" aria-describedby="oc-confirm-dialog-docs-text">
+      <div class="oc-modal-content oc-alert-dialog oc-alert-dialog--error oc-alert-dialog--confirm">
+        <button class="oc-alert-dialog-close" type="button" command="close" commandfor="oc-confirm-dialog-docs" aria-label="Close">×</button>
+        <span class="oc-alert-dialog-icon" aria-hidden="true">×</span>
+        <h2 class="oc-modal-title" id="oc-confirm-dialog-docs-title">Delete "Kitchen renovation"?</h2>
+        <form class="oc-alert-dialog-form" method="dialog">
+          <div class="oc-modal-body" id="oc-confirm-dialog-docs-text">This removes the project, its quotes and all files. This cannot be undone.</div>
+          <label class="oc-alert-dialog-typed">
+            <span>Type <code>DELETE</code> to confirm</span>
+            <input class="oc-input" name="confirm" pattern="DELETE" required autocomplete="off">
+          </label>
+          <div class="oc-modal-footer">
+            <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-confirm-dialog-docs">Cancel</button>
+            <button class="oc-btn oc-btn--destructive oc-alert-dialog-confirm" type="submit" value="confirm">Delete project</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+    """
+}
+```
+
 ### Why it closed: onOpenChange(open, details)
 
 0.19.0: `onOpenChange(open, details)` in React and the `open-change` event of `OcConfirmDialog` in Vue say why the confirm dialog closed: `details.reason` is `"close"` (a close button), `"escape"` or `"backdrop"` (a click outside), `details.source` is `"user"` or `"api"`. The second argument is optional, so existing handlers keep working. In plain HTML the script in the HTML tab reads the same reasons from the dialog events.
@@ -220,6 +249,50 @@ function report(next: boolean, details: { reason: string; source: string }) {
       confirm-label="Archive" @open-change="report" />
   </div>
 </template>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grid gap-0.7 justify-items-start">
+      <button class="oc-btn" type="button" command="show-modal" commandfor="oc-confirm-dialog-why">Archive Company 1</button>
+      <p class="oc-text-muted m-0" id="oc-confirm-dialog-why-log" role="status">Close the dialog with Escape, a click outside, the cross or a button: the reason shows here.</p>
+    </div>
+
+    <dialog class="oc-modal" id="oc-confirm-dialog-why" closedby="any" aria-labelledby="oc-confirm-dialog-why-title" aria-describedby="oc-confirm-dialog-why-text">
+      <div class="oc-modal-content oc-alert-dialog oc-alert-dialog--question oc-alert-dialog--confirm">
+        <button class="oc-alert-dialog-close" type="button" command="close" commandfor="oc-confirm-dialog-why" aria-label="Close">×</button>
+        <span class="oc-alert-dialog-icon" aria-hidden="true">?</span>
+        <h2 class="oc-modal-title" id="oc-confirm-dialog-why-title">Archive Company 1?</h2>
+        <form class="oc-alert-dialog-form" method="dialog">
+          <div class="oc-modal-body" id="oc-confirm-dialog-why-text">Its customers and invoices move to the archive. You can restore them later.</div>
+          <div class="oc-modal-footer">
+            <button class="oc-btn oc-btn--outline" type="button" command="close" commandfor="oc-confirm-dialog-why">Cancel</button>
+            <button class="oc-btn oc-alert-dialog-confirm" type="submit" value="confirm">Archive</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+    <script>
+      {
+        // Plain HTML: the dialog events give the same reasons as onOpenChange(open, details) in React and Vue.
+        const dialog = document.getElementById("oc-confirm-dialog-why");
+        const log = document.getElementById("oc-confirm-dialog-why-log");
+        let reason = "close";
+        dialog.addEventListener("keydown", (event) => { if (event.key === "Escape") reason = "escape"; });
+        dialog.addEventListener("pointerdown", (event) => { if (event.target === dialog) reason = "backdrop"; });
+        // A press on the dialog itself (its edge) that leaves it open is no backdrop click: forget it.
+        dialog.addEventListener("pointerup", () => setTimeout(() => { if (dialog.open) reason = "close"; }));
+        dialog.addEventListener("close", () => {
+          log.textContent = `open-change: false, reason "$${reason}", source "user"`;
+          reason = "close";
+        });
+      }
+    </script>
+    """
+}
 ```
 
 ### Three buttons: discard, cancel, save
@@ -328,6 +401,32 @@ class QuoteEditor extends Component
         You changed the quote. Leaving now loses those changes.
     </x-oc::wire.alert-dialog>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button class="oc-btn oc-btn--outline" type="button" command="show-modal" commandfor="oc-confirm-dialog-save">Leave page</button>
+
+    <dialog class="oc-modal" id="oc-confirm-dialog-save" closedby="any" aria-labelledby="oc-confirm-dialog-save-title" aria-describedby="oc-confirm-dialog-save-text">
+      <div class="oc-modal-content oc-alert-dialog oc-alert-dialog--question oc-alert-dialog--confirm">
+        <button class="oc-alert-dialog-close" type="button" command="close" commandfor="oc-confirm-dialog-save" aria-label="Close">×</button>
+        <span class="oc-alert-dialog-icon" aria-hidden="true">?</span>
+        <h2 class="oc-modal-title" id="oc-confirm-dialog-save-title">Save your changes?</h2>
+        <form class="oc-alert-dialog-form" method="dialog">
+          <div class="oc-modal-body" id="oc-confirm-dialog-save-text">You changed the quote. Leaving now loses those changes.</div>
+          <div class="oc-modal-footer">
+            <button class="oc-btn oc-btn--ghost oc-alert-dialog-discard" type="submit" value="discard">Don't save</button>
+            <button class="oc-btn oc-btn--outline" type="submit" value="cancel">Cancel</button>
+            <button class="oc-btn" type="submit" value="save">Save</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+    """
+}
 ```
 
 ## Reference

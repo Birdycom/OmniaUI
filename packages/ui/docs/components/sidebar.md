@@ -313,6 +313,81 @@ class AppNavigation extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="grow shrink basis-15 oc-demo-cell--min-15">
+    <p class="oc-demo-hint">App sidebar</p>
+    <aside class="oc-sidebar" aria-label="Main navigation">
+      <div class="oc-sidebar-header">
+        <a class="oc-sidebar-menu-button oc-sidebar-menu-button--lg" href="#">
+          <svg data-icon="mdi:home-outline" class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81zM12 3L2 12h3v8h6v-6h2v6h6v-8h3" /></svg>
+          <span class="oc-sidebar-menu-label"><strong>Company 1</strong></span>
+        </a>
+      </div>
+      <div class="oc-sidebar-content">
+        <div class="oc-sidebar-group">
+          <div class="oc-sidebar-group-label">Platform</div>
+          <ul class="oc-sidebar-menu">
+            <li><a class="oc-sidebar-menu-button" href="#" aria-current="page"><svg data-icon="mdi:home-outline" class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81zM12 3L2 12h3v8h6v-6h2v6h6v-8h3" /></svg><span class="oc-sidebar-menu-label">Dashboard</span></a></li>
+            <li><a class="oc-sidebar-menu-button" href="#"><svg data-icon="mdi:account-outline" class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1" /></svg><span class="oc-sidebar-menu-label">Contacts</span><span class="oc-sidebar-menu-badge">12</span></a></li>
+            <li>
+              <details class="oc-sidebar-collapsible" open>
+                <summary class="oc-sidebar-menu-button"><svg data-icon="mdi:file-document-outline" class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z" /></svg><span class="oc-sidebar-menu-label">Invoices</span></summary>
+                <ul class="oc-sidebar-menu-sub">
+                  <li><a class="oc-sidebar-menu-button" href="#">Sales</a></li>
+                  <li><a class="oc-sidebar-menu-button" href="#">Purchases</a></li>
+                </ul>
+              </details>
+            </li>
+            <li><a class="oc-sidebar-menu-button" href="#"><svg data-icon="mdi:chart-bar" class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 21H2V3h2v16h2v-9h4v9h2V6h4v13h2v-5h4z" /></svg><span class="oc-sidebar-menu-label">Reports</span></a></li>
+          </ul>
+        </div>
+        <div class="oc-sidebar-separator"></div>
+        <div class="oc-sidebar-group">
+          <ul class="oc-sidebar-menu">
+            <li><a class="oc-sidebar-menu-button" href="#"><svg data-icon="mdi:cog-outline" class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 8a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m-2 12c-.25 0-.46-.18-.5-.42l-.37-2.65c-.63-.25-1.17-.59-1.69-.99l-2.49 1.01c-.22.08-.49 0-.61-.22l-2-3.46a.493.493 0 0 1 .12-.64l2.11-1.66L4.5 12l.07-1l-2.11-1.63a.493.493 0 0 1-.12-.64l2-3.46c.12-.22.39-.31.61-.22l2.49 1c.52-.39 1.06-.73 1.69-.98l.37-2.65c.04-.24.25-.42.5-.42h4c.25 0 .46.18.5.42l.37 2.65c.63.25 1.17.59 1.69.98l2.49-1c.22-.09.49 0 .61.22l2 3.46c.13.22.07.49-.12.64L19.43 11l.07 1l-.07 1l2.11 1.63c.19.15.25.42.12.64l-2 3.46c-.12.22-.39.31-.61.22l-2.49-1c-.52.39-1.06.73-1.69.98l-.37 2.65c-.04.24-.25.42-.5.42zm1.25-18l-.37 2.61c-1.2.25-2.26.89-3.03 1.78L5.44 7.35l-.75 1.3L6.8 10.2a5.55 5.55 0 0 0 0 3.6l-2.12 1.56l.75 1.3l2.43-1.04c.77.88 1.82 1.52 3.01 1.76l.37 2.62h1.52l.37-2.61c1.19-.25 2.24-.89 3.01-1.77l2.43 1.04l.75-1.3l-2.12-1.55c.4-1.17.4-2.44 0-3.61l2.11-1.55l-.75-1.3l-2.41 1.04a5.42 5.42 0 0 0-3.03-1.77L12.75 4z" /></svg><span class="oc-sidebar-menu-label">Settings</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-sidebar-footer">
+        <div class="oc-user">
+          <span class="oc-avatar oc-avatar--sm">U1</span>
+          <span class="oc-user-text"><span class="oc-user-name">User 1</span><span class="oc-user-email">user1@company1.example</span></span>
+        </div>
+      </div>
+    </aside>
+    </div>
+    <div class="grow shrink basis-15 oc-demo-cell--min-15">
+    <p class="oc-demo-hint">Docs sidebar (<code>.oc-sidebar--docs</code>)</p>
+    <nav class="oc-sidebar oc-sidebar--docs" aria-label="OmniaCSS Docs">
+      <h2 class="oc-sidebar-title">OmniaCSS Docs</h2>
+      <p class="oc-sidebar-group-label">Getting started</p>
+      <ul class="oc-sidebar-menu">
+        <li><a class="oc-sidebar-menu-button" href="#">Introduction</a></li>
+        <li><a class="oc-sidebar-menu-button" href="#">Installation</a></li>
+      </ul>
+      <p class="oc-sidebar-group-label">Layout</p>
+      <ul class="oc-sidebar-menu">
+        <li>
+          <a class="oc-sidebar-menu-button is-active" href="#">Flexbox</a>
+          <ul class="oc-sidebar-menu-sub">
+            <li><a class="oc-sidebar-menu-button" aria-current="page" href="#">Flex direction</a></li>
+            <li><a class="oc-sidebar-menu-button" href="#">Flex wrap</a></li>
+            <li><a class="oc-sidebar-menu-button" href="#">Gap</a></li>
+          </ul>
+        </li>
+        <li><a class="oc-sidebar-menu-button" href="#">Grid</a></li>
+        <li><a class="oc-sidebar-menu-button" href="#">Container queries</a></li>
+      </ul>
+    </nav>
+    </div>
+    """
+}
+```
+
 |  | App sidebar `.oc-sidebar` | Docs sidebar `.oc-sidebar--docs` |
 | --- | --- | --- |
 | Purpose | Application navigation: modules, settings, user. | Documentation navigation: many pages in titled groups. |
@@ -504,6 +579,52 @@ class CollapsibleSidebar extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:account-group-outline mdi:cog-outline mdi:map-marker-path mdi:view-dashboard-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="flex flex-wrap gap-2 w-full">
+    <aside class="oc-sidebar oc-sidebar--h-19" aria-label="Main navigation">
+      <div class="oc-sidebar-content">
+        <ul class="oc-sidebar-menu">
+          <li><a class="oc-sidebar-menu-button" tabindex="0" aria-current="page"><span class="oc-sidebar-menu-icon">${my_app.icons.webicon("mdi:view-dashboard-outline")}</span><span class="oc-sidebar-menu-label">Dashboard</span></a></li>
+          <li><a class="oc-sidebar-menu-button" tabindex="0"><span class="oc-sidebar-menu-icon">${my_app.icons.webicon("mdi:map-marker-path")}</span><span class="oc-sidebar-menu-label">Routes</span></a></li>
+          <li><a class="oc-sidebar-menu-button" tabindex="0"><span class="oc-sidebar-menu-icon">${my_app.icons.webicon("mdi:account-group-outline")}</span><span class="oc-sidebar-menu-label">Teams</span></a></li>
+          <li><a class="oc-sidebar-menu-button" tabindex="0"><span class="oc-sidebar-menu-icon">${my_app.icons.webicon("mdi:cog-outline")}</span><span class="oc-sidebar-menu-label">Settings</span></a></li>
+        </ul>
+      </div>
+      <div class="oc-sidebar-footer">
+        <div class="oc-sidebar-meta oc-tooltip oc-tooltip--right" data-tooltip="App 1 2.4.0 &middot; &copy; 2026 Company 1" tabindex="0">
+          <span class="oc-sidebar-meta__brand">App 1</span>
+          <span class="oc-sidebar-meta__version">2.4.0</span>
+          <span class="oc-sidebar-meta__copy">&copy; 2026 Company 1</span>
+        </div>
+      </div>
+    </aside>
+    <aside class="oc-sidebar oc-sidebar--collapsed oc-sidebar--h-19" aria-label="Main navigation, collapsed">
+      <div class="oc-sidebar-content">
+        <ul class="oc-sidebar-menu">
+          <li><a class="oc-sidebar-menu-button" tabindex="0" aria-current="page"><span class="oc-sidebar-menu-icon">${my_app.icons.webicon("mdi:view-dashboard-outline")}</span><span class="oc-sidebar-menu-label">Dashboard</span></a></li>
+          <li><a class="oc-sidebar-menu-button" tabindex="0"><span class="oc-sidebar-menu-icon">${my_app.icons.webicon("mdi:map-marker-path")}</span><span class="oc-sidebar-menu-label">Routes</span></a></li>
+          <li><a class="oc-sidebar-menu-button" tabindex="0"><span class="oc-sidebar-menu-icon">${my_app.icons.webicon("mdi:account-group-outline")}</span><span class="oc-sidebar-menu-label">Teams</span></a></li>
+          <li><a class="oc-sidebar-menu-button" tabindex="0"><span class="oc-sidebar-menu-icon">${my_app.icons.webicon("mdi:cog-outline")}</span><span class="oc-sidebar-menu-label">Settings</span></a></li>
+        </ul>
+      </div>
+      <div class="oc-sidebar-footer">
+        <div class="oc-sidebar-meta oc-tooltip oc-tooltip--right" data-tooltip="App 1 2.4.0 &middot; &copy; 2026 Company 1" tabindex="0">
+          <span class="oc-sidebar-meta__brand">App 1</span>
+          <span class="oc-sidebar-meta__version">2.4.0</span>
+          <span class="oc-sidebar-meta__copy">&copy; 2026 Company 1</span>
+        </div>
+      </div>
+    </aside>
+    </div>
+    """
+}
+```
+
 ### Meta line on two lines, and collapsed in your own rail
 
 `.oc-sidebar-meta--wrap` is for a narrow rail: brand and version on the first line, the copyright whole on a second line (no dot, no "…", and no tooltip because everything is visible). `.oc-sidebar-meta--collapsed` gives the collapsed look (only the version, the whole line as a tooltip) in a rail that is not an `.oc-sidebar`; set it from your own state or media query. Hover the version on the right or Tab to it.
@@ -608,6 +729,31 @@ class SidebarMetaLines extends Component
     <x-oc::sidebar.meta wrap :brand="$brand" :version="$version" copyright="© 2026 Company 1" />
     <x-oc::sidebar.meta collapsed :brand="$brand" :version="$version" copyright="© 2026 Company 1" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="gap-1 flex align-items-flex-start">
+      <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex inline-size-11 flex-column justify-flex-end block-size-9 bg-surface">
+        <div class="oc-sidebar-meta oc-sidebar-meta--wrap oc-tooltip oc-tooltip--right" data-tooltip="App 1 2.4.0 &middot; &copy; 2026 Company 1" tabindex="0">
+          <span class="oc-sidebar-meta__brand">App 1</span>
+          <span class="oc-sidebar-meta__version">2.4.0</span>
+          <span class="oc-sidebar-meta__copy">&copy; 2026 Company 1</span>
+        </div>
+      </div>
+      <div class="round-theme border border-solid border-border pv-0.7 ph-0.5 flex flex-column justify-flex-end block-size-9 inline-size-3.5 bg-surface">
+        <div class="oc-sidebar-meta oc-sidebar-meta--collapsed oc-tooltip oc-tooltip--right" data-tooltip="App 1 2.4.0 &middot; &copy; 2026 Company 1" tabindex="0">
+          <span class="oc-sidebar-meta__brand">App 1</span>
+          <span class="oc-sidebar-meta__version">2.4.0</span>
+          <span class="oc-sidebar-meta__copy">&copy; 2026 Company 1</span>
+        </div>
+      </div>
+    </div>
+    """
+}
 ```
 
 ### Provider, trigger, rail and inset
@@ -837,6 +983,49 @@ class AppShell extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- Load sidebar.js once: <script type="module" src="/js/oc-sidebar.js"></script> -->
+    <div class="oc-sidebar-provider round-theme border border-solid border-border overflow-hidden oc-sidebar-provider--h-24" data-oc-sidebar-provider data-oc-persist="docs-demo">
+      <aside class="oc-sidebar" aria-label="Main navigation">
+        <div class="oc-sidebar-header">
+          <a class="oc-sidebar-menu-button oc-sidebar-menu-button--lg" href="#">
+            <svg class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81zM12 3L2 12h3v8h6v-6h2v6h6v-8h3"/></svg>
+            <span class="oc-sidebar-menu-label"><strong>Company 1</strong></span>
+          </a>
+        </div>
+        <div class="oc-sidebar-content">
+          <div class="oc-sidebar-group">
+            <div class="oc-sidebar-group-label">Platform</div>
+            <ul class="oc-sidebar-menu">
+              <li><a class="oc-sidebar-menu-button oc-tooltip oc-tooltip--right" data-tooltip="Dashboard" href="#" aria-current="page"><svg class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 3v6h8V3m-8 18h8V11h-8M3 21h8v-6H3m0-2h8V3H3z"/></svg><span class="oc-sidebar-menu-label">Dashboard</span></a></li>
+              <li>
+                <a class="oc-sidebar-menu-button oc-tooltip oc-tooltip--right" data-tooltip="Projects" href="#"><svg class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18H4V8h16m0-2h-8l-2-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"/></svg><span class="oc-sidebar-menu-label">Projects</span></a>
+                <button class="oc-sidebar-menu-action oc-sidebar-menu-action--hover oc-tooltip oc-tooltip--bottom" type="button" aria-label="New project" data-tooltip="New project"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg></button>
+              </li>
+              <li><a class="oc-sidebar-menu-button oc-tooltip oc-tooltip--right" data-tooltip="Inbox" href="#"><svg class="oc-sidebar-menu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 15h-4a3 3 0 0 1-3 3a3 3 0 0 1-3-3H5V5h14m0-2H5c-1.11 0-2 .9-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"/></svg><span class="oc-sidebar-menu-label">Inbox</span><span class="oc-sidebar-menu-badge">4</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+      <button class="oc-sidebar-rail" type="button" tabindex="-1" aria-label="Toggle sidebar" data-oc-sidebar-rail></button>
+      <main class="oc-sidebar-inset">
+        <div class="gap-0.5 pv-0.5 ph-0.7 flex align-items-center border-be-1 border-b-solid border-b-border">
+          <button class="oc-btn oc-btn--ghost oc-btn--icon oc-btn--sm oc-sidebar-trigger oc-tooltip oc-tooltip--bottom" type="button" aria-label="Toggle sidebar" data-tooltip="Toggle sidebar" aria-expanded="true" data-oc-sidebar-trigger><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+          <strong>Dashboard</strong>
+        </div>
+        <div class="p-1">
+          <p>Click the menu button, the edge of the sidebar or press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>B</kbd>. The choice is remembered (reload the page). On a phone the sidebar opens over the page.</p>
+        </div>
+      </main>
+    </div>
+    """
+}
+```
+
 ### OmniaCSS docs sidebar
 
 The sidebar of this documentation. It is generated at build time from `public/data/oc-*-nav.json` and uses exactly this component. Snippet: `packages/ui/snippets/sidebar-docs.html`.
@@ -1008,6 +1197,36 @@ class DocsNavigation extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <nav class="oc-sidebar oc-sidebar--docs" aria-label="OmniaCSS Docs">
+      <h2 class="oc-sidebar-title">OmniaCSS Docs</h2>
+      <p class="oc-sidebar-group-label">Getting started</p>
+      <ul class="oc-sidebar-menu">
+        <li><a class="oc-sidebar-menu-button" href="#">Introduction</a></li>
+        <li><a class="oc-sidebar-menu-button" href="#">Installation</a></li>
+      </ul>
+      <p class="oc-sidebar-group-label">Layout</p>
+      <ul class="oc-sidebar-menu">
+        <li>
+          <a class="oc-sidebar-menu-button is-active" href="#">Flexbox</a>
+          <ul class="oc-sidebar-menu-sub">
+            <li><a class="oc-sidebar-menu-button" aria-current="page" href="#">Flex direction</a></li>
+            <li><a class="oc-sidebar-menu-button" href="#">Flex wrap</a></li>
+            <li><a class="oc-sidebar-menu-button" href="#">Gap</a></li>
+          </ul>
+        </li>
+        <li><a class="oc-sidebar-menu-button" href="#">Grid</a></li>
+        <li><a class="oc-sidebar-menu-button" href="#">Container queries</a></li>
+      </ul>
+    </nav>
+    """
+}
+```
+
 ### How it is built
 
 - **Root**: a`<nav>`with`.oc-sidebar.oc-sidebar--docs`and an`aria-label`that names the section, so a screen reader announces "OmniaCSS Docs, navigation".
@@ -1125,6 +1344,23 @@ class PageToc extends Component
 <div>
     <x-oc::toc title="On This Page" :items="$this->items()" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <nav class="oc-toc" aria-label="On this page">
+      <p class="oc-toc-title">On This Page</p>
+      <ul class="oc-toc-list">
+        <li><a class="oc-toc-link" href="#overview" aria-current="true">Overview</a></li>
+        <li class="oc-toc-item--sub"><a class="oc-toc-link" href="#anatomy">Anatomy</a></li>
+        <li><a class="oc-toc-link" href="#reference">Reference</a></li>
+      </ul>
+    </nav>
+    """
+}
 ```
 
 ## Reference

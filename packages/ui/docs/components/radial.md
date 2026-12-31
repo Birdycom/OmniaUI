@@ -66,6 +66,30 @@ Blade:
 <x-oc::radial :rings="[['label' => 'Resource 1', 'value' => 72], ['label' => 'Resource 2', 'value' => 48], ['label' => 'Resource 3', 'value' => 31]]" center="72%" caption="Resource 1" />
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <figure class="oc-radial" aria-label="Resource 1 72%, Resource 2 48%, Resource 3 31%">
+      <div class="oc-radial__plot">
+        <svg class="oc-radial__svg" viewBox="0 0 100 100" aria-hidden="true">
+          <g class="oc-radial__ring" style="--oc-radial-value: 72"><circle class="oc-radial__track" cx="50" cy="50" r="46" pathLength="100" /><circle class="oc-radial__arc" cx="50" cy="50" r="46" pathLength="100" /></g>
+          <g class="oc-radial__ring" style="--oc-radial-value: 48"><circle class="oc-radial__track" cx="50" cy="50" r="37" pathLength="100" /><circle class="oc-radial__arc" cx="50" cy="50" r="37" pathLength="100" /></g>
+          <g class="oc-radial__ring" style="--oc-radial-value: 31"><circle class="oc-radial__track" cx="50" cy="50" r="28" pathLength="100" /><circle class="oc-radial__arc" cx="50" cy="50" r="28" pathLength="100" /></g>
+        </svg>
+        <div class="oc-radial__center"><span class="oc-radial__value">72%</span><span class="oc-radial__caption">Resource 1</span></div>
+      </div>
+      <ul class="oc-radial__legend">
+        <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 1</span><span class="oc-radial__amount">72%</span></li>
+        <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 2</span><span class="oc-radial__amount">48%</span></li>
+        <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 3</span><span class="oc-radial__amount">31%</span></li>
+      </ul>
+    </figure>
+    """
+}
+```
+
 ### Live
 
 `oc-radial--live` shortens the transition for a value that changes every few seconds.
@@ -124,6 +148,32 @@ Blade:
 
 ```blade
 <x-oc::radial :rings="[['label' => 'Resource 1', 'value' => 91], ['label' => 'Resource 2', 'value' => 64], ['label' => 'Resource 3', 'value' => 38], ['label' => 'Resource 4', 'value' => 12]]" center="91%" caption="Resource 1" live />
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <figure class="oc-radial oc-radial--live" aria-label="Resource 1 91%, Resource 2 64%, Resource 3 38%, Resource 4 12%">
+      <div class="oc-radial__plot">
+        <svg class="oc-radial__svg" viewBox="0 0 100 100" aria-hidden="true">
+          <g class="oc-radial__ring" style="--oc-radial-value: 91"><circle class="oc-radial__track" cx="50" cy="50" r="46" pathLength="100" /><circle class="oc-radial__arc" cx="50" cy="50" r="46" pathLength="100" /></g>
+          <g class="oc-radial__ring" style="--oc-radial-value: 64"><circle class="oc-radial__track" cx="50" cy="50" r="37" pathLength="100" /><circle class="oc-radial__arc" cx="50" cy="50" r="37" pathLength="100" /></g>
+          <g class="oc-radial__ring" style="--oc-radial-value: 38"><circle class="oc-radial__track" cx="50" cy="50" r="28" pathLength="100" /><circle class="oc-radial__arc" cx="50" cy="50" r="28" pathLength="100" /></g>
+          <g class="oc-radial__ring" style="--oc-radial-value: 12"><circle class="oc-radial__track" cx="50" cy="50" r="19" pathLength="100" /><circle class="oc-radial__arc" cx="50" cy="50" r="19" pathLength="100" /></g>
+        </svg>
+        <div class="oc-radial__center"><span class="oc-radial__value">91%</span><span class="oc-radial__caption">Resource 1</span></div>
+      </div>
+      <ul class="oc-radial__legend">
+        <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 1</span><span class="oc-radial__amount">91%</span></li>
+        <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 2</span><span class="oc-radial__amount">64%</span></li>
+        <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 3</span><span class="oc-radial__amount">38%</span></li>
+        <li><span class="oc-radial__swatch"></span><span class="oc-radial__label">Resource 4</span><span class="oc-radial__amount">12%</span></li>
+      </ul>
+    </figure>
+    """
+}
 ```
 
 ## Reference

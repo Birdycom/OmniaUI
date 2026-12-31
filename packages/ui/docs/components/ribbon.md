@@ -90,6 +90,19 @@ class RibbonPickACorner extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card"><span class="oc-ribbon oc-ribbon--top-start">New</span> … </div>
+    <div class="oc-card"><span class="oc-ribbon oc-ribbon--success">Paid</span> … </div>
+    <div class="oc-card"><span class="oc-ribbon oc-ribbon--bottom-start oc-ribbon--warning">Due soon</span> … </div>
+    <div class="oc-card"><span class="oc-ribbon oc-ribbon--bottom-end oc-ribbon--destructive">Overdue</span> … </div>
+    """
+}
+```
+
 ### On a document
 
 A large _Paid_ ribbon on an invoice: the status reads at a glance, and the date it was paid stays in the details below.
@@ -213,6 +226,28 @@ class RibbonOnADocument extends Component
 </article>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <article class="oc-card oc-card--p-1.5 gap-1 grid inline-size-full max-inline-size-30">
+      <span class="oc-ribbon oc-ribbon--success oc-ribbon--lg">Paid</span>
+      <header class="gap-0.2 grid">
+        <span class="oc-text-muted font-0.81">Invoice</span>
+        <strong class="font-1.2">2026-0042</strong>
+        <span class="font-0.8">Customer 1 · info@company1.example</span>
+      </header>
+      <dl class="m-0 grid font-0.8 grid-cols-auto-1fr gap-col-1 gap-y-0.2">
+        <dt class="oc-text-muted">Invoice date</dt><dd class="m-0">2 November 2026</dd>
+        <dt class="oc-text-muted">Paid on</dt><dd class="m-0">9 November 2026</dd>
+        <dt class="oc-text-muted">Total</dt><dd class="m-0"><strong>€ 1.210,00</strong></dd>
+      </dl>
+    </article>
+    """
+}
+```
+
 ### Tones and sizes
 
 Three sizes and four tones, plus two variables for any other color. A short word reads best: the band is cut off at the edges of the box.
@@ -319,6 +354,24 @@ class RibbonTonesAndSizes extends Component
     <x-oc::ribbon class="oc-ribbon--slateblue">Pro</x-oc::ribbon>
     <!-- Each ribbon is the first child of its card: <div class="oc-card"><x-oc::ribbon>…</x-oc::ribbon> … </div> -->
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <span class="oc-ribbon oc-ribbon--sm">New</span>
+    <span class="oc-ribbon">New</span>
+    <span class="oc-ribbon oc-ribbon--lg">New</span>
+    <span class="oc-ribbon oc-ribbon--success">Paid</span>
+    <span class="oc-ribbon oc-ribbon--warning">Beta</span>
+    <span class="oc-ribbon oc-ribbon--destructive">Sale</span>
+    <span class="oc-ribbon oc-ribbon--muted">Draft</span>
+    <span class="oc-ribbon oc-ribbon--slateblue">Pro</span>
+    <!-- Each ribbon is the first child of its card: <div class="oc-card"><span class="oc-ribbon">…</span> … </div> -->
+    """
+}
 ```
 
 ## Reference

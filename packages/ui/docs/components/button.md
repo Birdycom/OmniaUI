@@ -121,6 +121,23 @@ class ButtonVariants extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button type="button" class="oc-btn">Default</button>
+    <button type="button" class="oc-btn oc-btn--secondary">Secondary</button>
+    <button type="button" class="oc-btn oc-btn--outline">Outline</button>
+    <button type="button" class="oc-btn oc-btn--outline-destructive">Delete</button>
+    <button type="button" class="oc-btn oc-btn--ghost">Ghost</button>
+    <button type="button" class="oc-btn oc-btn--link">Link</button>
+    <button type="button" class="oc-btn oc-btn--destructive">Destructive</button>
+    <button type="button" class="oc-btn oc-btn--success">Success</button>
+    """
+}
+```
+
 ### Sizes
 
 `--xs`, `--sm` and `--lg` around the default; `--icon` makes a square button for a single icon.
@@ -206,6 +223,21 @@ class ButtonSizes extends Component
     <x-oc::button size="lg">Large</x-oc::button>
     <x-oc::button icon aria-label="Add to favorites"><x-oc::webicon name="mdi:star-outline" /></x-oc::button>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:star-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <button type="button" class="oc-btn oc-btn--xs">Extra small</button>
+    <button type="button" class="oc-btn oc-btn--sm">Small</button>
+    <button type="button" class="oc-btn">Medium (default)</button>
+    <button type="button" class="oc-btn oc-btn--lg">Large</button>
+    <button type="button" class="oc-btn oc-btn--icon" aria-label="Add to favorites">${my_app.icons.webicon("mdi:star-outline")}</button>
+    """
+}
 ```
 
 ### With webicons
@@ -418,6 +450,46 @@ class ButtonIcons extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/material-symbols -p @iconify-json/mdi omniaui webicons material-symbols:upload mdi:arrow-right mdi:dots-vertical mdi:filter-variant mdi:format-list-bulleted mdi:menu mdi:plus mdi:printer-outline mdi:trash-can-outline mdi:tray-arrow-down mdi:tune-variant mdi:view-grid-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="d-grid grid-cols-max-1fr gap-row-0.7 gap-col-1 align-items-center">
+      <span class="oc-text-muted font-0.81">Icon first</span>
+      <div class="d-flex flex-wrap gap-0.5 align-items-center">
+        <button type="button" class="oc-btn">${my_app.icons.webicon("mdi:plus")}New customer</button>
+        <button type="button" class="oc-btn oc-btn--outline">${my_app.icons.webicon("mdi:tray-arrow-down")}Export</button>
+        <button type="button" class="oc-btn oc-btn--secondary">${my_app.icons.webicon("mdi:filter-variant")}Filters</button>
+        <button type="button" class="oc-btn oc-btn--destructive">${my_app.icons.webicon("mdi:trash-can-outline")}Delete</button>
+      </div>
+      <span class="oc-text-muted font-0.81">Icon last</span>
+      <div class="d-flex flex-wrap gap-0.5 align-items-center">
+        <a class="oc-btn oc-btn--outline" href="/onboarding/step-2">Next step${my_app.icons.webicon("mdi:arrow-right")}</a>
+        <button type="button" class="oc-btn oc-btn--ghost">Print${my_app.icons.webicon("mdi:printer-outline")}</button>
+      </div>
+      <span class="oc-text-muted font-0.81">Icon only</span>
+      <div class="d-flex flex-wrap gap-0.5 align-items-center">
+        <button type="button" class="oc-btn oc-btn--icon" aria-label="Add">${my_app.icons.webicon("mdi:plus")}</button>
+        <button type="button" class="oc-btn oc-btn--icon oc-btn--outline" aria-label="Filters">${my_app.icons.webicon("mdi:tune-variant")}</button>
+        <button type="button" class="oc-btn oc-btn--icon oc-btn--outline" aria-label="List view">${my_app.icons.webicon("mdi:format-list-bulleted")}</button>
+        <button type="button" class="oc-btn oc-btn--icon oc-btn--outline" aria-label="Grid view">${my_app.icons.webicon("mdi:view-grid-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--icon oc-btn--secondary" aria-label="Menu">${my_app.icons.webicon("mdi:menu")}</button>
+        <button type="button" class="oc-btn oc-btn--icon oc-btn--ghost" aria-label="More actions">${my_app.icons.webicon("mdi:dots-vertical")}</button>
+      </div>
+      <span class="oc-text-muted font-0.81">Sizes</span>
+      <div class="d-flex flex-wrap gap-0.5 align-items-center">
+        <button type="button" class="oc-btn oc-btn--icon oc-btn--outline oc-btn--xs" aria-label="Upload (extra small)">${my_app.icons.webicon("material-symbols:upload")}</button>
+        <button type="button" class="oc-btn oc-btn--icon oc-btn--outline oc-btn--sm" aria-label="Upload (small)">${my_app.icons.webicon("material-symbols:upload")}</button>
+        <button type="button" class="oc-btn oc-btn--icon oc-btn--outline" aria-label="Upload">${my_app.icons.webicon("material-symbols:upload")}</button>
+        <button type="button" class="oc-btn oc-btn--icon oc-btn--outline oc-btn--lg" aria-label="Upload (large)">${my_app.icons.webicon("material-symbols:upload")}</button>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Loading
 
 `aria-busy="true"` shows a spinner in front of the label (it takes the place of a leading icon) and blocks clicks; add `disabled` on a `<button>` so a form is not sent twice. React, Vue and Blade: the `loading` prop does both.
@@ -513,6 +585,22 @@ class ButtonLoading extends Component
     <x-oc::button variant="soft-primary" size="sm" wire:click="sync" wire:loading.attr="aria-busy" wire:target="sync">Sync</x-oc::button>
     <x-oc::button variant="outline" size="sm" icon aria-label="Refresh" wire:click="refresh" wire:loading.attr="aria-busy" wire:target="refresh"><x-oc::webicon name="mdi:refresh" /></x-oc::button>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:content-save-outline mdi:refresh --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="d-flex flex-wrap gap-0.5 align-items-center">
+      <button type="button" class="oc-btn" aria-busy="true" disabled>${my_app.icons.webicon("mdi:content-save-outline")}Saving…</button>
+      <button type="button" class="oc-btn oc-btn--outline" aria-busy="true" disabled>Sending invoice</button>
+      <button type="button" class="oc-btn oc-btn--soft-primary oc-btn--sm" aria-busy="true" disabled>Syncing</button>
+      <button type="button" class="oc-btn oc-btn--icon oc-btn--outline oc-btn--sm" aria-busy="true" disabled aria-label="Refreshing">${my_app.icons.webicon("mdi:refresh")}</button>
+    </div>
+    """
+}
 ```
 
 ### Row actions (soft)
@@ -773,6 +861,48 @@ class QuoteActions extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:archive-arrow-down-outline mdi:check-circle-outline mdi:email-fast-outline mdi:eye-outline mdi:folder-download-outline mdi:pause-circle-outline mdi:pencil-outline mdi:trash-can-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-table-wrap">
+    <table class="oc-table oc-table--auto whitespace-nowrap">
+      <thead><tr><th>Quote</th><th>Customer</th><th data-numeric="">Total</th><th class="oc-table-actions w-14">Actions</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>OF-2026-0142</td><td>Company 1</td><td data-numeric="">€ 12.480,00</td>
+          <td><div class="d-flex gap-0.3 justify-flex-end">
+            <button type="button" class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Edit OF-2026-0142" data-tooltip="Edit">${my_app.icons.webicon("mdi:pencil-outline")}</button>
+            <button type="button" class="oc-btn oc-btn--soft-success oc-btn--icon oc-btn--sm oc-tooltip" aria-label="View OF-2026-0142" data-tooltip="View">${my_app.icons.webicon("mdi:eye-outline")}</button>
+            <button type="button" class="oc-btn oc-btn--soft-info oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Load OF-2026-0142 into a project" data-tooltip="Load into project">${my_app.icons.webicon("mdi:folder-download-outline")}</button>
+            <button type="button" class="oc-btn oc-btn--soft-warning oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Archive OF-2026-0142" data-tooltip="Archive">${my_app.icons.webicon("mdi:archive-arrow-down-outline")}</button>
+            <button type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Delete OF-2026-0142" data-tooltip="Delete">${my_app.icons.webicon("mdi:trash-can-outline")}</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>OF-2026-0141</td><td>Company 2</td><td data-numeric="">€ 3.215,50</td>
+          <td><div class="d-flex gap-0.3 justify-flex-end">
+            <button type="button" class="oc-btn oc-btn--soft-primary oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Edit OF-2026-0141" data-tooltip="Edit">${my_app.icons.webicon("mdi:pencil-outline")}</button>
+            <button type="button" class="oc-btn oc-btn--soft-success oc-btn--icon oc-btn--sm oc-tooltip" aria-label="View OF-2026-0141" data-tooltip="View">${my_app.icons.webicon("mdi:eye-outline")}</button>
+            <button type="button" class="oc-btn oc-btn--soft-info oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Load OF-2026-0141 into a project" data-tooltip="Load into project">${my_app.icons.webicon("mdi:folder-download-outline")}</button>
+            <button type="button" class="oc-btn oc-btn--soft-warning oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Archive OF-2026-0141" data-tooltip="Archive">${my_app.icons.webicon("mdi:archive-arrow-down-outline")}</button>
+            <button type="button" class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" aria-label="Delete OF-2026-0141" data-tooltip="Delete">${my_app.icons.webicon("mdi:trash-can-outline")}</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="d-flex flex-wrap gap-0.5 align-items-center m-block-start-1">
+      <button type="button" class="oc-btn oc-btn--soft-primary oc-btn--sm">${my_app.icons.webicon("mdi:email-fast-outline")}Send reminder</button>
+      <button type="button" class="oc-btn oc-btn--soft-success oc-btn--sm">${my_app.icons.webicon("mdi:check-circle-outline")}Mark as paid</button>
+      <button type="button" class="oc-btn oc-btn--soft-warning oc-btn--sm">${my_app.icons.webicon("mdi:pause-circle-outline")}Put on hold</button>
+    </div>
+    """
+}
+```
+
 ### Soft gradient
 
 `--soft` is the neutral member of the soft family: a calm vertical gradient from the OmniaCSS colour tokens, white-2 to mistblue-20 in light mode and black-40 to black-20 in dark mode, picked with [`light-dark()` with images](https://omniacss.eu/docs/colors/functions#light-dark-images). Browsers that do not take images in `light-dark()` yet get the same gradient from `light-dark()` colour stops. Hover, pressed, focus, disabled and loading work as on every button, in every size and as an icon button. Below the same buttons in a `.scheme-light` and a `.scheme-dark` area.
@@ -929,6 +1059,50 @@ class SoftButtons extends Component
         </div>
     @endforeach
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:plus mdi:star-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="scheme-light d-grid gap-0.7">
+      <!-- sizes -->
+      <div class="d-flex flex-wrap align-items-center gap-0.5">
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--xs">Extra small</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--sm">Small</button>
+        <button type="button" class="oc-btn oc-btn--soft">Medium</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--lg">Large</button>
+      </div>
+      <!-- icon, icon only, loading and disabled -->
+      <div class="d-flex flex-wrap align-items-center gap-0.5">
+        <button type="button" class="oc-btn oc-btn--soft">${my_app.icons.webicon("mdi:plus")}New customer</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--icon" aria-label="Add to favorites">${my_app.icons.webicon("mdi:star-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft" aria-busy="true" disabled>Saving</button>
+        <button type="button" class="oc-btn oc-btn--soft" disabled>Archived</button>
+      </div>
+    </div>
+
+    <!-- the same buttons; light-dark() picks the dark gradient here -->
+    <div class="scheme-dark d-grid gap-0.7">
+      <!-- sizes -->
+      <div class="d-flex flex-wrap align-items-center gap-0.5">
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--xs">Extra small</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--sm">Small</button>
+        <button type="button" class="oc-btn oc-btn--soft">Medium</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--lg">Large</button>
+      </div>
+      <!-- icon, icon only, loading and disabled -->
+      <div class="d-flex flex-wrap align-items-center gap-0.5">
+        <button type="button" class="oc-btn oc-btn--soft">${my_app.icons.webicon("mdi:plus")}New customer</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--icon" aria-label="Add to favorites">${my_app.icons.webicon("mdi:star-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft" aria-busy="true" disabled>Saving</button>
+        <button type="button" class="oc-btn oc-btn--soft" disabled>Archived</button>
+      </div>
+    </div>
+    """
+}
 ```
 
 In colour: a `tone` (`.oc-btn--soft-primary`, `-success`, `-warning`, `-destructive`, `-info` next to `.oc-btn--soft`), a [module colour](./module-color.md) on the button (`data-module`, any Omnia colour family) or your own colour in one variable, `--oc-btn-tone`, set on one class of your own (below: `.brand-soft`). Both ends of the gradient, the edge and the label are mixed from it per theme; the label keeps at least 4.5:1. For both ends by hand: `--oc-btn-soft-from` and `--oc-btn-soft-to`, each a `light-dark()` pair.
@@ -1253,6 +1427,108 @@ class SoftColours extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:account-group-outline mdi:alert-outline mdi:arrow-right mdi:check mdi:chevron-right mdi:content-save-outline mdi:delete-outline mdi:heart-outline mdi:information-outline mdi:open-in-new mdi:share-variant-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="scheme-light d-grid gap-0.7">
+      <!-- text -->
+      <div class="d-flex flex-wrap align-items-center gap-0.5">
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-primary">Primary</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success">Success</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-warning">Warning</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive">Destructive</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-info">Info</button>
+        <button type="button" class="oc-btn oc-btn--soft" data-module="teal">Module teal</button>
+        <button type="button" class="oc-btn oc-btn--soft" data-module="purple">Module purple</button>
+        <!-- your own colour: one class that sets one variable (see the style below) -->
+        <button type="button" class="oc-btn oc-btn--soft brand-soft">Own colour</button>
+      </div>
+      <!-- icon before or after the label -->
+      <div class="d-flex flex-wrap align-items-center gap-0.5">
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-primary">${my_app.icons.webicon("mdi:content-save-outline")}Save</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success">${my_app.icons.webicon("mdi:check")}Approve</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-warning">${my_app.icons.webicon("mdi:alert-outline")}Review</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive">${my_app.icons.webicon("mdi:delete-outline")}Delete</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-info">Details${my_app.icons.webicon("mdi:chevron-right")}</button>
+        <button type="button" class="oc-btn oc-btn--soft" data-module="teal">Open team${my_app.icons.webicon("mdi:open-in-new")}</button>
+        <button type="button" class="oc-btn oc-btn--soft" data-module="purple">Share${my_app.icons.webicon("mdi:share-variant-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft brand-soft">Continue${my_app.icons.webicon("mdi:arrow-right")}</button>
+      </div>
+      <!-- icon only: always an aria-label -->
+      <div class="d-flex flex-wrap align-items-center gap-0.5">
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-primary oc-btn--icon" aria-label="Save">${my_app.icons.webicon("mdi:content-save-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success oc-btn--icon" aria-label="Approve">${my_app.icons.webicon("mdi:check")}</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-warning oc-btn--icon" aria-label="Review">${my_app.icons.webicon("mdi:alert-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive oc-btn--icon" aria-label="Delete">${my_app.icons.webicon("mdi:delete-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-info oc-btn--icon" aria-label="Details">${my_app.icons.webicon("mdi:information-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--icon" data-module="teal" aria-label="Open team">${my_app.icons.webicon("mdi:account-group-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--icon" data-module="purple" aria-label="Share">${my_app.icons.webicon("mdi:share-variant-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft brand-soft oc-btn--icon" aria-label="Add to favourites">${my_app.icons.webicon("mdi:heart-outline")}</button>
+      </div>
+      <!-- loading (the first icon makes way for the spinner) and disabled -->
+      <div class="d-flex flex-wrap align-items-center gap-0.5">
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive" aria-busy="true" disabled>${my_app.icons.webicon("mdi:delete-outline")}Deleting</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success" disabled>${my_app.icons.webicon("mdi:check")}Approved</button>
+        <button type="button" class="oc-btn oc-btn--soft" data-module="teal" disabled>Open team${my_app.icons.webicon("mdi:open-in-new")}</button>
+        <button type="button" class="oc-btn oc-btn--soft brand-soft oc-btn--icon" aria-label="Add to favourites" disabled>${my_app.icons.webicon("mdi:heart-outline")}</button>
+      </div>
+    </div>
+
+    <!-- the same buttons; light-dark() picks the dark ends here -->
+    <div class="scheme-dark d-grid gap-0.7">
+      <!-- text -->
+      <div class="d-flex flex-wrap align-items-center gap-0.5">
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-primary">Primary</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success">Success</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-warning">Warning</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive">Destructive</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-info">Info</button>
+        <button type="button" class="oc-btn oc-btn--soft" data-module="teal">Module teal</button>
+        <button type="button" class="oc-btn oc-btn--soft" data-module="purple">Module purple</button>
+        <button type="button" class="oc-btn oc-btn--soft brand-soft">Own colour</button>
+      </div>
+      <!-- icon before or after the label -->
+      <div class="d-flex flex-wrap align-items-center gap-0.5">
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-primary">${my_app.icons.webicon("mdi:content-save-outline")}Save</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success">${my_app.icons.webicon("mdi:check")}Approve</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-warning">${my_app.icons.webicon("mdi:alert-outline")}Review</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive">${my_app.icons.webicon("mdi:delete-outline")}Delete</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-info">Details${my_app.icons.webicon("mdi:chevron-right")}</button>
+        <button type="button" class="oc-btn oc-btn--soft" data-module="teal">Open team${my_app.icons.webicon("mdi:open-in-new")}</button>
+        <button type="button" class="oc-btn oc-btn--soft" data-module="purple">Share${my_app.icons.webicon("mdi:share-variant-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft brand-soft">Continue${my_app.icons.webicon("mdi:arrow-right")}</button>
+      </div>
+      <!-- icon only: always an aria-label -->
+      <div class="d-flex flex-wrap align-items-center gap-0.5">
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-primary oc-btn--icon" aria-label="Save">${my_app.icons.webicon("mdi:content-save-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success oc-btn--icon" aria-label="Approve">${my_app.icons.webicon("mdi:check")}</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-warning oc-btn--icon" aria-label="Review">${my_app.icons.webicon("mdi:alert-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive oc-btn--icon" aria-label="Delete">${my_app.icons.webicon("mdi:delete-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-info oc-btn--icon" aria-label="Details">${my_app.icons.webicon("mdi:information-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--icon" data-module="teal" aria-label="Open team">${my_app.icons.webicon("mdi:account-group-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--icon" data-module="purple" aria-label="Share">${my_app.icons.webicon("mdi:share-variant-outline")}</button>
+        <button type="button" class="oc-btn oc-btn--soft brand-soft oc-btn--icon" aria-label="Add to favourites">${my_app.icons.webicon("mdi:heart-outline")}</button>
+      </div>
+      <!-- loading (the first icon makes way for the spinner) and disabled -->
+      <div class="d-flex flex-wrap align-items-center gap-0.5">
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-destructive" aria-busy="true" disabled>${my_app.icons.webicon("mdi:delete-outline")}Deleting</button>
+        <button type="button" class="oc-btn oc-btn--soft oc-btn--soft-success" disabled>${my_app.icons.webicon("mdi:check")}Approved</button>
+        <button type="button" class="oc-btn oc-btn--soft" data-module="teal" disabled>Open team${my_app.icons.webicon("mdi:open-in-new")}</button>
+        <button type="button" class="oc-btn oc-btn--soft brand-soft oc-btn--icon" aria-label="Add to favourites" disabled>${my_app.icons.webicon("mdi:heart-outline")}</button>
+      </div>
+    </div>
+
+    <style>
+      /* your own colour: one variable on one class */
+      .brand-soft { --oc-btn-tone: var(--color-coral-60); }
+    </style>
+    """
+}
+```
+
 ### Plain icon
 
 `--plain`: only the icon, no surface and no padding, muted until hovered (or while its menu is open, `aria-expanded="true"`). For icons in a card header, a tree row or next to a field.
@@ -1341,6 +1617,22 @@ class ButtonPlain extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:close mdi:cog-outline mdi:content-copy mdi:pencil-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="d-flex flex-wrap gap-1 align-items-center">
+      <span class="d-inline-flex gap-0.5 align-items-center">Kitchen – ground floor <button type="button" class="oc-btn oc-btn--plain" aria-label="Rename">${my_app.icons.webicon("mdi:pencil-outline")}</button></span>
+      <button type="button" class="oc-btn oc-btn--plain" aria-label="Copy">${my_app.icons.webicon("mdi:content-copy")}</button>
+      <button type="button" class="oc-btn oc-btn--plain" aria-label="Settings" aria-expanded="true">${my_app.icons.webicon("mdi:cog-outline")}</button>
+      <button type="button" class="oc-btn oc-btn--plain" aria-label="Remove">${my_app.icons.webicon("mdi:close")}</button>
+    </div>
+    """
+}
+```
+
 ### Disabled
 
 The native `disabled` attribute, or `aria-disabled="true"` when the button must stay focusable (for a tooltip that explains why).
@@ -1411,6 +1703,17 @@ class ButtonDisabled extends Component
     <x-oc::button disabled>Disabled</x-oc::button>
     <x-oc::button variant="outline" aria-disabled="true">Aria disabled</x-oc::button>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button type="button" class="oc-btn" disabled>Disabled</button>
+    <button type="button" class="oc-btn oc-btn--outline" aria-disabled="true">Aria disabled</button>
+    """
+}
 ```
 
 ### Gradient, glass and pill
@@ -1590,6 +1893,50 @@ class ButtonShowcase extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:play-circle-outline mdi:plus mdi:rocket-launch-outline mdi:share-variant-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <!-- gradient next to the flat default -->
+    <button type="button" class="oc-btn">Default</button>
+    <a class="oc-btn oc-btn--gradient" href="/signup">Get started</a>
+
+    <!-- another accent on the button (or on a parent) -->
+    <button type="button" class="oc-btn oc-btn--gradient oc-accent--green">Green</button>
+    <button type="button" class="oc-btn oc-btn--gradient oc-accent--orange">Orange</button>
+    <button type="button" class="oc-btn oc-btn--gradient oc-accent--violet">Violet</button>
+
+    <!-- glass on a photo: it blurs what lies behind it -->
+    <div class="relative overflow-hidden d-flex align-items-start justify-center p-1">
+      <img class="absolute inset-0 w-full h-full object-cover" src="/img/blocks/auth-split-photo.webp" alt="" aria-hidden="true">
+      <div class="relative d-flex flex-wrap align-items-center justify-center gap-0.5">
+        <a class="oc-btn oc-btn--glass" href="/docs">Read the docs</a>
+        <a class="oc-btn oc-btn--glass oc-btn--pill" href="/video">
+          ${my_app.icons.webicon("mdi:play-circle-outline")}
+          Watch the video
+        </a>
+      </div>
+    </div>
+
+    <!-- pill: round ends on any variant -->
+    <button type="button" class="oc-btn oc-btn--pill">
+      ${my_app.icons.webicon("mdi:plus")}
+      New project
+    </button>
+    <button type="button" class="oc-btn oc-btn--pill oc-btn--outline">Book a demo</button>
+    <a class="oc-btn oc-btn--pill oc-btn--gradient" href="/launch">
+      ${my_app.icons.webicon("mdi:rocket-launch-outline")}
+      Launch
+    </a>
+    <button type="button" class="oc-btn oc-btn--pill oc-btn--icon oc-btn--outline" aria-label="Share">
+      ${my_app.icons.webicon("mdi:share-variant-outline")}
+    </button>
+    """
+}
+```
+
 ### Inline link button
 
 `--inline` with `--link`: a button inside running text, with no button padding or height, in the size of the text around it. For an action ("reset", "sign in again") inside a sentence; a real link stays an `<a>`.
@@ -1666,6 +2013,16 @@ class SessionExpired extends Component
 
 {{-- resources/views/livewire/session-expired.blade.php --}}
 <p class="m-0 max-inline-size-lg">Your session expired. <x-oc::button variant="link" inline href="/login">Sign in again</x-oc::button> to see the latest numbers, or <x-oc::button variant="link" inline wire:click="resetCounters">reset the counters</x-oc::button>.</p>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <p class="m-0 max-inline-size-lg">Your session expired. <button type="button" class="oc-btn oc-btn--link oc-btn--inline">Sign in again</button> to see the latest numbers, or <button type="button" class="oc-btn oc-btn--link oc-btn--inline">reset the counters</button>.</p>
+    """
+}
 ```
 
 ### Toggle button ("Show more")
@@ -1758,6 +2115,20 @@ class ShowMore extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-showmore">
+      <p>This sentence is always visible.</p>
+      <p class="oc-showmore__extra">This one appears after pressing the button.</p>
+      <label class="oc-btn oc-btn--secondary oc-btn--toggle"><input type="checkbox"><span class="oc-btn-toggle__off">Show more</span><span class="oc-btn-toggle__on">Show less</span></label>
+    </div>
+    """
+}
+```
+
 ### Button group
 
 `.oc-btn-group` joins buttons into one control; see [Button group](./button-group.md) for more.
@@ -1845,6 +2216,20 @@ class AlignButtons extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-btn-group">
+      <button type="button" class="oc-btn oc-btn--outline">Left</button>
+      <button type="button" class="oc-btn oc-btn--outline">Center</button>
+      <button type="button" class="oc-btn oc-btn--outline">Right</button>
+    </div>
+    """
+}
+```
+
 ### Icon props and `as`
 
 Instead of putting a webicon in the label yourself, pass its name: `iconStart` before the label, `iconEnd` after it (a loading spinner takes the place of the start icon). `as` renders the button classes on another element or component: `as="a"` with an `href`, or your router link (React `as={Link}`, Vue `as` or `is`). The boolean `icon` still makes the square icon-only button. Blade: `icon-start`, `icon-end`, `as="a"`.
@@ -1930,6 +2315,29 @@ class CustomerActions extends Component
     <x-oc::button as="a" href="/onboarding/step-2" variant="outline" icon-end="mdi:arrow-right">Next step</x-oc::button>
     <x-oc::button icon variant="outline" icon-start="mdi:printer-outline" aria-label="Print" />
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:arrow-right mdi:plus mdi:printer-outline --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="d-flex flex-wrap gap-0.5 align-items-center">
+      <button type="button" class="oc-btn">
+        ${my_app.icons.webicon("mdi:plus")}
+        New customer
+      </button>
+      <a class="oc-btn oc-btn--outline" tabindex="0">
+        Next step
+        ${my_app.icons.webicon("mdi:arrow-right")}
+      </a>
+      <button type="button" class="oc-btn oc-btn--icon oc-btn--outline" aria-label="Print">
+        ${my_app.icons.webicon("mdi:printer-outline")}
+      </button>
+    </div>
+    """
+}
 ```
 
 ### Your own element: `asChild`
@@ -2022,6 +2430,27 @@ class InvoiceUpload extends Component
     <x-oc::button as="a" href="/invoices" wire:navigate variant="outline" icon-start="mdi:file-document-outline">Invoices</x-oc::button>
     <x-oc::button as="label" variant="secondary" icon-start="mdi:upload">Upload file<input type="file" wire:model="file" hidden></x-oc::button>
 </div>
+```
+
+Blood:
+
+```blood
+// npx -p @birdycom/omniaui -p @iconify-json/mdi omniaui webicons mdi:file-document-outline mdi:upload --out icons.blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="d-flex flex-wrap gap-0.5 align-items-center">
+      <a class="oc-btn oc-btn--outline" tabindex="0">
+        ${my_app.icons.webicon("mdi:file-document-outline")}
+        Invoices
+      </a>
+      <label class="oc-btn oc-btn--secondary">
+        ${my_app.icons.webicon("mdi:upload")}
+        Upload file
+        <input type="file" hidden>
+      </label>
+    </div>
+    """
+}
 ```
 
 ### Module colour
@@ -2135,6 +2564,27 @@ class StockActions extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="d-flex flex-wrap gap-0.5 align-items-center">
+      <button class="oc-btn" type="button" data-module="blue">Sales</button>
+      <button class="oc-btn" type="button" data-module="green">Stock</button>
+      <button class="oc-btn" type="button" data-module="orange">Planning</button>
+
+      <!-- inside a module: soft-primary and link follow too, outline keeps its look -->
+      <span data-module="teal" class="d-inline-flex gap-0.5">
+        <button class="oc-btn oc-btn--soft-primary" type="button">Soft</button>
+        <button class="oc-btn oc-btn--link" type="button">Link</button>
+        <button class="oc-btn oc-btn--outline" type="button">Outline</button>
+      </span>
+    </div>
+    """
+}
+```
+
 ### Floating icons
 
 `float` (`.oc-btn--float`) lets small icons rise behind the label, fade out and drift a little: a quiet invitation on a Donate or Support button. `"hearts"` is the default; give a webicon name for another icon (`mdi:star` is built into the CSS; React, Vue and Blade turn any other registered webicon into the mask). The icons are a light tint of the label colour, behind the text, and only `transform` and `opacity` animate. With reduced motion they do not show.
@@ -2232,6 +2682,35 @@ class DonateButton extends Component
     <x-oc::button float="hearts">Support us</x-oc::button>
     <x-oc::button float="mdi:star" module="gold">Add to favourites</x-oc::button>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="d-flex flex-wrap gap-0.7 align-items-center">
+      <button class="oc-btn oc-btn--float oc-btn--lg" type="button" data-module="pink" data-float-icon="mdi:heart">
+        <span class="oc-btn-float" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        Donate
+      </button>
+      <button class="oc-btn oc-btn--float" type="button" data-float-icon="mdi:heart">
+        <span class="oc-btn-float" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        Support us
+      </button>
+      <button class="oc-btn oc-btn--float" type="button" data-module="gold" data-float-icon="mdi:star">
+        <span class="oc-btn-float" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        Add to favourites
+      </button>
+    </div>
+
+    <!-- another icon: data-float-icon="mdi:star" is built in; for any other webicon set the mask yourself in your CSS -->
+    <style>
+      .float-gift { --oc-btn-float-icon: url("data:image/svg+xml,..."); }
+    </style>
+    <button class="oc-btn oc-btn--float float-gift" type="button">...</button>
+    """
+}
 ```
 
 ### Theming tokens
@@ -2383,6 +2862,38 @@ class ContactBand extends Component
         <x-oc::button variant="ghost" inherit href="/about">Read more</x-oc::button>
     </div>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <style>
+      :root {
+        --oc-btn-radius: 2px;
+        --oc-btn-hover-mix: 82%;              /* 82% primary, 18% tint on hover */
+        --oc-btn-hover-tint: var(--oc-info);
+        --oc-btn-hover-opacity: 1;
+        --oc-btn-outline-mix: 55%;            /* outline border: 55% of the label colour */
+        --oc-btn-disabled-opacity: 0.45;
+      }
+    </style>
+
+    <button type="button" class="oc-btn">Save</button>
+    <button type="button" class="oc-btn oc-btn--outline">Cancel</button>
+    <button type="button" class="oc-btn" disabled="">Send</button>
+    <button type="button" class="oc-btn">Save</button>
+    <button type="button" class="oc-btn oc-btn--outline">Cancel</button>
+    <button type="button" class="oc-btn" disabled="">Send</button>
+
+    <!-- on a dark band: the button follows the text colour of the band -->
+    <div class="bg-foreground text-background">
+      <button type="button" class="oc-btn oc-btn--outline oc-btn--inherit">Contact</button>
+      <button type="button" class="oc-btn oc-btn--ghost oc-btn--inherit">Read more</button>
+    </div>
+    """
+}
 ```
 
 ## Reference

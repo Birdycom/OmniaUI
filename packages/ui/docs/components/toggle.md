@@ -98,6 +98,20 @@ class TextFormatting extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-toggle-group" role="group" aria-label="Text formatting">
+      <label class="oc-toggle oc-toggle--outline oc-toggle--icon oc-tooltip" data-tooltip="Bold"><input type="checkbox" name="fmt" value="bold" aria-label="Bold" checked><svg data-icon="mdi:format-bold" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M13.5 15.5H10v-3h3.5A1.5 1.5 0 0 1 15 14a1.5 1.5 0 0 1-1.5 1.5m-3.5-9h3A1.5 1.5 0 0 1 14.5 8A1.5 1.5 0 0 1 13 9.5h-3m5.6 1.29c.97-.68 1.65-1.79 1.65-2.79c0-2.26-1.75-4-4-4H7v14h7.04c2.1 0 3.71-1.7 3.71-3.79c0-1.52-.86-2.82-2.15-3.42" /></svg></label>
+      <label class="oc-toggle oc-toggle--outline oc-toggle--icon oc-tooltip" data-tooltip="Italic"><input type="checkbox" name="fmt" value="italic" aria-label="Italic"><svg data-icon="mdi:format-italic" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M10 4v3h2.21l-3.42 8H6v3h8v-3h-2.21l3.42-8H18V4z" /></svg></label>
+      <label class="oc-toggle oc-toggle--outline oc-toggle--icon oc-tooltip" data-tooltip="Underline"><input type="checkbox" name="fmt" value="underline" aria-label="Underline"><svg data-icon="mdi:format-underline" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M5 21h14v-2H5zm7-4a6 6 0 0 0 6-6V3h-2.5v8a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 11V3H6v8a6 6 0 0 0 6 6" /></svg></label>
+    </div>
+    """
+}
+```
+
 ### Single choice
 
 Radio inputs sharing one `name` give a single-select group, the arrow keys included.
@@ -188,6 +202,20 @@ class TextAlignment extends Component
         <x-oc::toggle icon radio wire:model.live="align" value="right" aria-label="Right"><x-oc::webicon name="mdi:format-align-right" /></x-oc::toggle>
     </x-oc::toggle.group>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-toggle-group" role="radiogroup" aria-label="Alignment">
+      <label class="oc-toggle oc-toggle--icon"><input type="radio" name="oc-align" value="left" aria-label="Left" checked><svg data-icon="mdi:format-align-left" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M3 3h18v2H3zm0 4h12v2H3zm0 4h18v2H3zm0 4h12v2H3zm0 4h18v2H3z" /></svg></label>
+      <label class="oc-toggle oc-toggle--icon"><input type="radio" name="oc-align" value="center" aria-label="Center"><svg data-icon="mdi:format-align-center" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M3 3h18v2H3zm4 4h10v2H7zm-4 4h18v2H3zm4 4h10v2H7zm-4 4h18v2H3z" /></svg></label>
+      <label class="oc-toggle oc-toggle--icon"><input type="radio" name="oc-align" value="right" aria-label="Right"><svg data-icon="mdi:format-align-right" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M3 3h18v2H3zm6 4h12v2H9zm-6 4h18v2H3zm6 4h12v2H9zm-6 4h18v2H3z" /></svg></label>
+    </div>
+    """
+}
 ```
 
 ### Standalone, sizes and button
@@ -312,6 +340,23 @@ class ToggleOptions extends Component
         <x-oc::toggle variant="outline" wire:model.live="letters" value="b"> B</x-oc::toggle>
     </x-oc::toggle.group>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <label class="oc-toggle oc-toggle--outline oc-toggle--sm"><input type="checkbox" checked> Small</label>
+    <label class="oc-toggle oc-toggle--outline"><input type="checkbox"> Italic</label>
+    <label class="oc-toggle oc-toggle--outline oc-toggle--lg"><input type="checkbox"> Large</label>
+    <button class="oc-toggle oc-toggle--outline" type="button" aria-pressed="true">Pressed button</button>
+    <div class="oc-toggle-group oc-toggle-group--spaced" role="group" aria-label="Spaced">
+      <label class="oc-toggle oc-toggle--outline"><input type="checkbox" checked> A</label>
+      <label class="oc-toggle oc-toggle--outline"><input type="checkbox"> B</label>
+    </div>
+    """
+}
 ```
 
 ## Reference

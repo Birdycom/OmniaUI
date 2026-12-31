@@ -82,6 +82,27 @@ class ProjectCard extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <a class="oc-project-card oc-accent--green" href="#project">
+      <span class="oc-project-card__frame">
+        <span class="oc-project-card__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="oc-project-card__shot" role="img" aria-label="Customer 1 website, screenshot"></span>
+      </span>
+      <span class="oc-project-card__body">
+        <span class="oc-project-card__type">Website</span>
+        <span class="oc-project-card__name">Customer 1</span>
+        <span class="oc-project-card__meta">Food &amp; retail · Antwerp</span>
+        <span class="oc-project-card__more">View project</span>
+      </span>
+    </a>
+    """
+}
+```
+
 Two cards in a grid; the second one is `--flat`, with the picture edge to edge and no frame.
 
 #### Grid, with the flat variant
@@ -171,6 +192,25 @@ class ProjectCardGridWithTheFlatVariant extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-card-grid oc-card-grid--subgrid w-full">
+      <a class="oc-project-card oc-accent--violet" href="#p2">
+        <span class="oc-project-card__frame"><span class="oc-project-card__bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="oc-project-card__shot" role="img" aria-label="Customer 3, screenshot"></span></span>
+        <span class="oc-project-card__body"><span class="oc-project-card__type">Web app</span><span class="oc-project-card__name">Customer 3</span><span class="oc-project-card__meta">Interior design · Ghent</span><span class="oc-project-card__more">View project</span></span>
+      </a>
+      <a class="oc-project-card oc-project-card--flat oc-accent--orange" href="#p3">
+        <span class="oc-project-card__frame"><span class="oc-project-card__bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="oc-project-card__shot" role="img" aria-label="Customer 2, screenshot"></span></span>
+        <span class="oc-project-card__body"><span class="oc-project-card__type">Desktop tool</span><span class="oc-project-card__name">Customer 2</span><span class="oc-project-card__meta">Transport · Rotterdam</span><span class="oc-project-card__more">View project</span></span>
+      </a>
+    </div>
+    """
+}
+```
+
 ### Option: glow
 
 The shadow under the preview is neutral. `.oc-project-card--glow` gives it the accent color.
@@ -245,6 +285,27 @@ class ProjectCardGlow extends Component
 <div>
     <x-oc::project-card href="#p4" class="oc-accent--blue" type="Website" name="Customer 4" meta="Services · Brussels" image-alt="Customer 4 website, screenshot" glow />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <a class="oc-project-card oc-project-card--glow oc-accent--blue" href="#p4">
+      <span class="oc-project-card__frame">
+        <span class="oc-project-card__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="oc-project-card__shot" role="img" aria-label="Customer 4 website, screenshot"></span>
+      </span>
+      <span class="oc-project-card__body">
+        <span class="oc-project-card__type">Website</span>
+        <span class="oc-project-card__name">Customer 4</span>
+        <span class="oc-project-card__meta">Services · Brussels</span>
+        <span class="oc-project-card__more">View project</span>
+      </span>
+    </a>
+    """
+}
 ```
 
 ## Reference

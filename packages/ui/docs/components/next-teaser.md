@@ -88,6 +88,20 @@ class NextProduct extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <a class="oc-next-teaser oc-accent--violet w-full" href="#next">
+      <span class="oc-next-teaser__label">Next product</span>
+      <span class="oc-next-teaser__name"><span class="oc-product-mark oc-product-mark--sm oc-accent--violet" aria-hidden="true">◉</span>Product 1</span>
+      <span class="oc-next-teaser__tagline">The design system behind our apps</span>
+    </a>
+    """
+}
+```
+
 A pair at the end of a case study: the previous project on the left, the next one on the right.
 
 #### Previous and next pair
@@ -170,6 +184,27 @@ class ProjectPager extends Component
     <x-oc::next-teaser prev class="oc-accent--green" href="/work/customer-1" label="Previous project" name="Customer 1" tagline="Website and web shop" />
     <x-oc::next-teaser class="oc-accent--orange" href="/work/customer-2" label="Next project" name="Customer 2" tagline="Desktop planning tool" />
 </nav>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <nav class="oc-split w-full" aria-label="More projects">
+      <a class="oc-next-teaser oc-next-teaser--prev oc-accent--green" href="#prev">
+        <span class="oc-next-teaser__label">Previous project</span>
+        <span class="oc-next-teaser__name">Customer 1</span>
+        <span class="oc-next-teaser__tagline">Website and web shop</span>
+      </a>
+      <a class="oc-next-teaser oc-accent--orange" href="#next2">
+        <span class="oc-next-teaser__label">Next project</span>
+        <span class="oc-next-teaser__name">Customer 2</span>
+        <span class="oc-next-teaser__tagline">Desktop planning tool</span>
+      </a>
+    </nav>
+    """
+}
 ```
 
 ## Reference

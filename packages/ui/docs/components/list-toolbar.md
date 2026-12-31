@@ -202,6 +202,37 @@ class ProductList extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-list-toolbar-scope w-full">
+      <div class="oc-list-toolbar" role="toolbar" aria-label="Products">
+        <div class="oc-list-toolbar-search"><input class="oc-input" type="search" placeholder="Search products" aria-label="Search products"></div>
+        <span class="oc-list-toolbar-count">3 items</span>
+        <span class="oc-list-toolbar-spacer"></span>
+        <div class="oc-list-toolbar-views" role="radiogroup" aria-label="View">
+          <label class="oc-list-toolbar-view oc-tooltip" data-tooltip="Cards"><input type="radio" name="oc-list-view-docs" value="cards" checked aria-label="Cards"><svg data-icon="mdi:view-grid-outline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11h8V3H3m2 2h4v4H5m8 12h8v-8h-8m2 2h4v4h-4M3 21h8v-8H3m2 2h4v4H5m8-16v8h8V3m-2 6h-4V5h4Z" /></svg></label>
+          <label class="oc-list-toolbar-view oc-tooltip" data-tooltip="Table"><input type="radio" name="oc-list-view-docs" value="table" aria-label="Table"><svg data-icon="mdi:table" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m0 4v4h6V8zm8 0v4h6V8zm-8 6v4h6v-4zm8 0v4h6v-4z" /></svg></label>
+        </div>
+        <div class="oc-list-toolbar-actions"><button class="oc-btn oc-btn--sm" type="button">New product</button></div>
+      </div>
+      <div class="oc-list-toolbar-panel" data-view="cards">
+        <div class="gap-0.7 grid grid-cols-fill-40">
+          <div class="oc-card oc-card--sm"><div class="oc-card-content">Oak table</div></div>
+          <div class="oc-card oc-card--sm"><div class="oc-card-content">Linen chair</div></div>
+          <div class="oc-card oc-card--sm"><div class="oc-card-content">Brass lamp</div></div>
+        </div>
+      </div>
+      <div class="oc-list-toolbar-panel" data-view="table">
+        <table class="oc-table"><thead><tr><th>Product</th></tr></thead><tbody><tr><td>Oak table</td></tr><tr><td>Linen chair</td></tr><tr><td>Brass lamp</td></tr></tbody></table>
+      </div>
+    </div>
+    """
+}
+```
+
 ### Bordered and sticky
 
 `--bordered` frames the bar (nice above a card grid). `--sticky` keeps it at the top of its scroll container. On screens below 36rem the search field takes the whole first row.
@@ -301,6 +332,24 @@ class ListToolbarBorderedToolbar extends Component
         </x-slot:actions>
     </x-oc::list-toolbar>
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-list-toolbar oc-list-toolbar--bordered w-full" role="toolbar" aria-label="Invoices">
+      <div class="oc-list-toolbar-search"><input class="oc-input" type="search" placeholder="Search invoices" aria-label="Search invoices"></div>
+      <span class="oc-list-toolbar-count">128 invoices</span>
+      <span class="oc-list-toolbar-spacer"></span>
+      <div class="oc-list-toolbar-actions">
+        <button class="oc-btn oc-btn--outline oc-btn--sm" type="button">Export</button>
+        <button class="oc-btn oc-btn--sm" type="button">New invoice</button>
+      </div>
+    </div>
+    """
+}
 ```
 
 ## Reference

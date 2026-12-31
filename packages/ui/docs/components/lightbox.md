@@ -131,6 +131,65 @@ class AlbumViewer extends Component
 </div>
 ```
 
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <div class="oc-lightbox-thumbs">
+      <button type="button" class="oc-lightbox-thumb" command="show-modal" commandfor="oc-lightbox-demo" data-oc-lightbox-slide="oc-lightbox-demo-1" aria-label="Open photo 1: Harbour at dawn"><span class="oc-media-art"></span></button>
+      <button type="button" class="oc-lightbox-thumb" command="show-modal" commandfor="oc-lightbox-demo" data-oc-lightbox-slide="oc-lightbox-demo-2" aria-label="Open photo 2: Forest trail"><span class="oc-media-art oc-media-art--4"></span></button>
+      <button type="button" class="oc-lightbox-thumb" command="show-modal" commandfor="oc-lightbox-demo" data-oc-lightbox-slide="oc-lightbox-demo-3" aria-label="Open photo 3: Desert road"><span class="oc-media-art oc-media-art--6"></span></button>
+    </div>
+    <dialog class="oc-lightbox" id="oc-lightbox-demo" closedby="any" aria-label="Photo viewer">
+      <div class="oc-lightbox__bar">
+        <h2 class="oc-lightbox__title">Holiday photos</h2>
+        <button type="button" class="oc-lightbox__close" command="close" commandfor="oc-lightbox-demo" aria-label="Close">✕</button>
+      </div>
+      <div class="oc-lightbox__track" tabindex="0" autofocus aria-label="Photos, use the arrow keys">
+        <figure class="oc-lightbox__slide" id="oc-lightbox-demo-1">
+          <div class="oc-lightbox__media"><div class="oc-media-art" role="img" aria-label="Harbour at dawn"></div></div>
+          <a class="oc-lightbox__nav oc-lightbox__nav--prev" href="#oc-lightbox-demo-3" aria-label="Previous photo">←</a>
+          <a class="oc-lightbox__nav oc-lightbox__nav--next" href="#oc-lightbox-demo-2" aria-label="Next photo">→</a>
+          <figcaption class="oc-lightbox__caption"><span class="oc-lightbox__counter">1 / 3</span> Harbour at dawn</figcaption>
+        </figure>
+        <figure class="oc-lightbox__slide" id="oc-lightbox-demo-2">
+          <div class="oc-lightbox__media"><div class="oc-media-art oc-media-art--4" role="img" aria-label="Forest trail"></div></div>
+          <a class="oc-lightbox__nav oc-lightbox__nav--prev" href="#oc-lightbox-demo-1" aria-label="Previous photo">←</a>
+          <a class="oc-lightbox__nav oc-lightbox__nav--next" href="#oc-lightbox-demo-3" aria-label="Next photo">→</a>
+          <figcaption class="oc-lightbox__caption"><span class="oc-lightbox__counter">2 / 3</span> Forest trail</figcaption>
+        </figure>
+        <figure class="oc-lightbox__slide" id="oc-lightbox-demo-3">
+          <div class="oc-lightbox__media"><div class="oc-media-art oc-media-art--6" role="img" aria-label="Desert road"></div></div>
+          <a class="oc-lightbox__nav oc-lightbox__nav--prev" href="#oc-lightbox-demo-2" aria-label="Previous photo">←</a>
+          <a class="oc-lightbox__nav oc-lightbox__nav--next" href="#oc-lightbox-demo-1" aria-label="Next photo">→</a>
+          <figcaption class="oc-lightbox__caption"><span class="oc-lightbox__counter">3 / 3</span> Desert road</figcaption>
+        </figure>
+      </div>
+    </dialog>
+    <script>
+    document.addEventListener("command", (e) => {
+      const id = e.source?.dataset.ocLightboxSlide;
+      if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "nearest", inline: "center" }));
+    }, true);
+    // Optional: prev / next scroll without putting #slide in the address and the history (without this script they
+    // are plain links), and closing removes a slide hash of this viewer from the address.
+    document.addEventListener("click", (e) => {
+      const nav = e.target.closest?.("dialog.oc-lightbox a.oc-lightbox__nav");
+      const slide = nav && document.getElementById(decodeURIComponent(nav.hash.slice(1)));
+      if (!slide) return;
+      e.preventDefault();
+      slide.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest", inline: "center" });
+    });
+    document.addEventListener("close", (e) => {
+      const slide = e.target.matches?.("dialog.oc-lightbox") && location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (slide && e.target.contains(slide)) history.replaceState(history.state, "", location.pathname + location.search);
+    }, true);
+    </script>
+    """
+}
+```
+
 ### Single image
 
 `.oc-lightbox--single` hides the arrows and the counter. Handy for "click to enlarge" on a product photo.
@@ -212,6 +271,28 @@ class ProductPhoto extends Component
 <div class="inline-size-14" wire:ignore>
     <x-oc::lightbox id="product-photo" :title="$name" :label="$name" :images="[['src' => $photo, 'alt' => $name, 'caption' => $details]]" />
 </div>
+```
+
+Blood:
+
+```blood
+pub fn example() -> html.Html {
+    html"""
+    <button type="button" class="oc-lightbox-thumb inline-size-14" command="show-modal" commandfor="oc-lightbox-one" aria-label="Enlarge: Studio lamp"><span class="oc-media-art oc-media-art--3"></span></button>
+    <dialog class="oc-lightbox oc-lightbox--single" id="oc-lightbox-one" closedby="any" aria-label="Studio lamp">
+      <div class="oc-lightbox__bar">
+        <h2 class="oc-lightbox__title">Studio lamp</h2>
+        <button type="button" class="oc-lightbox__close" command="close" commandfor="oc-lightbox-one" aria-label="Close">✕</button>
+      </div>
+      <div class="oc-lightbox__track">
+        <figure class="oc-lightbox__slide">
+          <div class="oc-lightbox__media"><div class="oc-media-art oc-media-art--3" role="img" aria-label="Studio lamp"></div></div>
+          <figcaption class="oc-lightbox__caption">Brushed brass, 42 cm</figcaption>
+        </figure>
+      </div>
+    </dialog>
+    """
+}
 ```
 
 ## Reference
