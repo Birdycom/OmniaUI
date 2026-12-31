@@ -1,6 +1,6 @@
 # Price
 
-Source: https://omniaui.eu/ui/components/price (version 0.19.7)
+Source: https://omniaui.eu/ui/components/price (version 0.19.8)
 
 How shops and quotes show a price: the amount, an optional old price and discount badge, a VAT note and the other amount (incl. or excl. VAT). Tabular digits, so prices line up in lists and tables. [All components](../components.md).
 
@@ -88,7 +88,7 @@ class PricePrices extends Component
 }
 
 {{-- resources/views/livewire/price-prices.blade.php --}}
-<div class="flex flex-wrap items-end gap-3">
+<div class="flex flex-wrap align-items-end gap-3">
     <x-oc::price :amount="149" note="excl. VAT" alt="€ 180,29 incl. VAT" size="lg" />
     <x-oc::price :amount="119" :old="149" discount="-20%" note="incl. VAT · free delivery" size="lg" sale />
     <x-oc::price :amount="6.40" note="per piece · from 10 pieces € 5,90" size="sm" />

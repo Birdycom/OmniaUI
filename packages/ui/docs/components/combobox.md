@@ -1,6 +1,6 @@
 # Combobox
 
-Source: https://omniaui.eu/ui/components/combobox (version 0.19.7)
+Source: https://omniaui.eu/ui/components/combobox (version 0.19.8)
 
 An input with a listbox of suggestions, with or without an icon in front of each option. The CSS draws the field, the chevron and the list, and opens the list while the wrapper has focus. Filtering, keyboard selection and the ARIA bookkeeping come from the React, Vue or Blade component, or from the small script `oc-combobox.js`. [All components](../components.md).
 
@@ -845,7 +845,7 @@ A combobox in an app header (a workspace, a language, a view) should not look li
 HTML:
 
 ```html
-<div class="flex flex-wrap items-center gap-2 w-full round-theme border border-solid border-border pv-0.3 ph-0.7 bg-card">
+<div class="flex flex-wrap align-items-center gap-2 w-full round-theme border border-solid border-border pv-0.3 ph-0.7 bg-card">
   <strong class="font-0.8 m-inline-end-auto">Invoices</strong>
   <div class="oc-combobox oc-combobox--ghost oc-combobox--header" data-oc-combobox data-oc-portal>
     <span class="oc-combobox-icon" aria-hidden="true"><iconify-icon icon="mdi:domain" aria-hidden="true"></iconify-icon></span>
@@ -898,7 +898,7 @@ export function Example() {
   const [workspace, setWorkspace] = useState("c1");
   const [lang, setLang] = useState("nl");
   return (
-    <header className="flex items-center gap-2">
+    <header className="flex align-items-center gap-2">
       <strong className="mr-auto">Invoices</strong>
       <Combobox triggerVariant="ghost" size="header" label="Workspace" options={workspaces} value={workspace} onChange={setWorkspace} />
       <Combobox triggerVariant="ghost" size="header" iconOnly triggerLabel={lang} triggerAriaLabel="Language"
@@ -929,7 +929,7 @@ const lang = ref('nl')
 </script>
 
 <template>
-  <header class="flex items-center gap-2">
+  <header class="flex align-items-center gap-2">
     <strong class="mr-auto">Invoices</strong>
     <OcCombobox v-model="workspace" trigger-variant="ghost" size="header" label="Workspace" :options="workspaces" />
     <OcCombobox v-model="lang" trigger-variant="ghost" size="header" icon-only :trigger-label="lang" trigger-aria-label="Language"
@@ -941,7 +941,7 @@ const lang = ref('nl')
 Blade:
 
 ```blade
-<header class="flex items-center gap-2">
+<header class="flex align-items-center gap-2">
     <strong class="mr-auto">Invoices</strong>
     <x-oc::combobox trigger-variant="ghost" size="header" label="Workspace" value="c1" :options="[
         'c1' => ['label' => 'Company 1', 'icon' => 'mdi:domain'],

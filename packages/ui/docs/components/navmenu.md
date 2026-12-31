@@ -1,6 +1,6 @@
 # Navigation menu
 
-Source: https://omniaui.eu/ui/components/navmenu (version 0.19.7)
+Source: https://omniaui.eu/ui/components/navmenu (version 0.19.8)
 
 Header navigation. Items with children combine `.oc-navmenu-link--caret` with the dropdown component (popover + anchor positioning). [All components](../components.md).
 

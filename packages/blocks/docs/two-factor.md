@@ -1,6 +1,6 @@
 # Two-factor setup
 
-Source: https://omniaui.eu/ui/blocks/two-factor (version 0.19.7)
+Source: https://omniaui.eu/ui/blocks/two-factor (version 0.19.8)
 
 Steps for enabling two-factor authentication. Uses the OTP input, copy field and recovery codes components. [All blocks](./blocks.md).
 

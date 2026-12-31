@@ -1,4 +1,4 @@
-<!--oc-page {"title": "OmniaUI - Combobox", "category": "Forms", "description": "Input with a listbox of suggestions: icons, server search, a clear row and a manage link. Filtering and choosing come from a wrapper or script.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": []}-->
+<!--oc-page {"updated":"0.19.8","title": "OmniaUI - Combobox", "category": "Forms", "description": "Input with a listbox of suggestions: icons, server search, a clear row and a manage link. Filtering and choosing come from a wrapper or script.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": []}-->
 <section class="oc-hero" id="overview">
         <h1 class="oc-hero-title">Combobox</h1>
         <p class="oc-hero-text">An input with a listbox of suggestions, with or without an icon in front of each option. The CSS draws the field, the chevron and the list, and opens the list while the wrapper has focus. Filtering, keyboard selection and the ARIA bookkeeping come from the React, Vue or Blade component, or from the small script <code>oc-combobox.js</code>. <a href="../components.html">All components</a>.</p>
@@ -795,7 +795,7 @@ class NewInvoice extends Component
           <h3 class="oc-section-content__title mt-2" id="header-trigger">In a header bar: ghost, header size, icon only <span class="oc-badge-version">v0.17.2</span></h3>
           <p class="oc-section-content__desc">A combobox in an app header (a workspace, a language, a view) should not look like a form field. <code>triggerVariant="ghost"</code> (<code>.oc-combobox--ghost</code>) drops the border, the shadow and the margin: muted text that gets fuller on hover and focus, with a light background (tinted with <code>data-module</code> when there is one; the focus ring is an outline in that colour). <code>size="header"</code> (<code>.oc-combobox--header</code>) makes it compact: 36px high and as wide as its label, between 6.5rem and 14rem, with the label cut off with an ellipsis; the default <code>size="full"</code> fills its box. <code>iconOnly</code> (with <code>size="header"</code>, <code>.oc-combobox--icon-only</code>) is a square 36x36 button without label or chevron. It shows <code>triggerLabel</code> (a short code such as "NL", <code>.oc-combobox-code</code>), else the icon, image or emoji of the chosen option, else a dots icon. While you type in it (0.18.0), the field opens towards the start over its neighbours and shows the query and the caret (<code>[data-typing]</code>); it closes again when you choose or leave it. Give an icon-only trigger a name with <code>triggerAriaLabel</code> (or <code>label</code>). A header combobox puts its list in <code>document.body</code> (<code>portal</code>, on by default with <code>size="header"</code>), at least 12rem wide, so the bar does not cut it off. It works with <code>variant="ledger"</code> too.</p>
           <oc-demo title="Combobox - in a header bar" size="tall" hint="Hover and click the workspace, the language code and the dots.">
-<div class="flex flex-wrap items-center gap-2 w-full round-theme border border-solid border-border pv-0.3 ph-0.7 bg-card">
+<div class="flex flex-wrap align-items-center gap-2 w-full round-theme border border-solid border-border pv-0.3 ph-0.7 bg-card">
   <strong class="font-0.8 m-inline-end-auto">Invoices</strong>
   <div class="oc-combobox oc-combobox--ghost oc-combobox--header" data-oc-combobox data-oc-portal>
     <span class="oc-combobox-icon" aria-hidden="true"><iconify-icon icon="mdi:domain" aria-hidden="true"></iconify-icon></span>
@@ -826,7 +826,7 @@ class NewInvoice extends Component
     </ul>
   </div>
 </div>
-<oc-code lang="html">&lt;div class="flex flex-wrap items-center gap-2 w-full round-theme border border-solid border-border pv-0.3 ph-0.7 bg-card"&gt;
+<oc-code lang="html">&lt;div class="flex flex-wrap align-items-center gap-2 w-full round-theme border border-solid border-border pv-0.3 ph-0.7 bg-card"&gt;
   &lt;strong class="font-0.8 m-inline-end-auto"&gt;Invoices&lt;/strong&gt;
   &lt;div class="oc-combobox oc-combobox--ghost oc-combobox--header" data-oc-combobox data-oc-portal&gt;
     &lt;span class="oc-combobox-icon" aria-hidden="true"&gt;&lt;iconify-icon icon="mdi:domain" aria-hidden="true"&gt;&lt;/iconify-icon&gt;&lt;/span&gt;
@@ -874,7 +874,7 @@ export function Example() {
   const [workspace, setWorkspace] = useState("c1");
   const [lang, setLang] = useState("nl");
   return (
-    &lt;header className="flex items-center gap-2"&gt;
+    &lt;header className="flex align-items-center gap-2"&gt;
       &lt;strong className="mr-auto"&gt;Invoices&lt;/strong&gt;
       &lt;Combobox triggerVariant="ghost" size="header" label="Workspace" options={workspaces} value={workspace} onChange={setWorkspace} /&gt;
       &lt;Combobox triggerVariant="ghost" size="header" iconOnly triggerLabel={lang} triggerAriaLabel="Language"
@@ -900,14 +900,14 @@ const lang = ref('nl')
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;header class="flex items-center gap-2"&gt;
+  &lt;header class="flex align-items-center gap-2"&gt;
     &lt;strong class="mr-auto"&gt;Invoices&lt;/strong&gt;
     &lt;OcCombobox v-model="workspace" trigger-variant="ghost" size="header" label="Workspace" :options="workspaces" /&gt;
     &lt;OcCombobox v-model="lang" trigger-variant="ghost" size="header" icon-only :trigger-label="lang" trigger-aria-label="Language"
       label="Languages" :options="languages" /&gt;
   &lt;/header&gt;
 &lt;/template&gt;</oc-code>
-<oc-code lang="blade">&lt;header class="flex items-center gap-2"&gt;
+<oc-code lang="blade">&lt;header class="flex align-items-center gap-2"&gt;
     &lt;strong class="mr-auto"&gt;Invoices&lt;/strong&gt;
     &lt;x-oc::combobox trigger-variant="ghost" size="header" label="Workspace" value="c1" :options="[
         'c1' =&gt; ['label' =&gt; 'Company 1', 'icon' =&gt; 'mdi:domain'],

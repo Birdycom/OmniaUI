@@ -1,6 +1,6 @@
 # Go
 
-Source: https://omniaui.eu/ui/frameworks-go (version 0.19.7)
+Source: https://omniaui.eu/ui/frameworks-go (version 0.19.8)
 
 OmniaUI is CSS and HTML, so a Go server needs no Node and no build step: link the stylesheets and paste the HTML tab of any component or block in a template. All free snippets were rendered through `html/template` without a visible difference.
 
@@ -207,4 +207,4 @@ Each file starts on its own. The page of the component tells whether it needs on
 - **Reference**:[Components](./components.md)and[Blocks](https://omniaui.eu/ui/blocks)document every class and modifier.
 - **Go**:[html/template](https://pkg.go.dev/html/template)·[net/http](https://pkg.go.dev/net/http)·[CrossOriginProtection](https://pkg.go.dev/net/http#CrossOriginProtection)
 - **Security**:[OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
-- **Other flavours**:[Rust](./frameworks-rust.md),[React](./frameworks-react.md),[Vue](./frameworks-vue.md),[Laravel](./frameworks-laravel.md)and the[starter kits](./starter-kits.md).
+- **Other flavours**:[Rust](./frameworks-rust.md),[Blood](./frameworks-blood.md),[React](./frameworks-react.md),[Vue](./frameworks-vue.md),[Laravel](./frameworks-laravel.md)and the[starter kits](./starter-kits.md).

@@ -1,6 +1,6 @@
 # Brand mark
 
-Source: https://omniaui.eu/ui/components/brand-mark (version 0.19.7)
+Source: https://omniaui.eu/ui/components/brand-mark (version 0.19.8)
 
 Build the logo of a site from an icon and text instead of an image: the mark (an inline SVG or an `<img>`) with a soft glow in the brand color, the word mark with one part in the brand gradient, and a small tagline under it. Three sizes, for the header, the footer and a hero or map. [All components](../components.md).
 
@@ -126,7 +126,7 @@ import { BrandMark } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap align-items-center gap-2">
       <BrandMark href="/" name="Company" accent="1" tagline="Software & IT" size="sm" aria-label="Company 1, home"
         icon={<svg className="oc-brand-mark__icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="oc-brand-grad-sm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--oc-brand-1)" /><stop offset="1" stopColor="var(--oc-brand-2)" /></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#oc-brand-grad-sm)" /><path d="M12 27V13h9a5 5 0 0 1 0 10h-5v4z" fill="var(--oc-background)" /></svg>}
       />
@@ -149,7 +149,7 @@ import { OcBrandMark } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center gap-2">
+  <div class="flex flex-wrap align-items-center gap-2">
     <OcBrandMark name="Company" accent="1" tagline="Software & IT" size="sm" aria-label="Company 1, home">
       <template #icon><svg class="oc-brand-mark__icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="oc-brand-grad-sm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--oc-brand-1)"/><stop offset="1" stop-color="var(--oc-brand-2)"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#oc-brand-grad-sm)"/><path d="M12 27V13h9a5 5 0 0 1 0 10h-5v4z" fill="var(--oc-background)"/></svg></template>
     </OcBrandMark>
@@ -166,7 +166,7 @@ import { OcBrandMark } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<div class="flex flex-wrap items-center gap-2">
+<div class="flex flex-wrap align-items-center gap-2">
     <x-oc::brand-mark name="Company" accent="1" tagline="Software & IT" size="sm" aria-label="Company 1, home">
         <x-slot:icon><svg class="oc-brand-mark__icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="oc-brand-grad-sm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--oc-brand-1)"/><stop offset="1" stop-color="var(--oc-brand-2)"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#oc-brand-grad-sm)"/><path d="M12 27V13h9a5 5 0 0 1 0 10h-5v4z" fill="var(--oc-background)"/></svg></x-slot:icon>
     </x-oc::brand-mark>
@@ -197,7 +197,7 @@ class BrandMarkSizes extends Component
 }
 
 {{-- resources/views/livewire/brand-mark-sizes.blade.php --}}
-<div class="flex flex-wrap items-center gap-2">
+<div class="flex flex-wrap align-items-center gap-2">
     <x-oc::brand-mark name="Company" accent="1" tagline="Software & IT" size="sm" aria-label="Company 1, home">
         <x-slot:icon><svg class="oc-brand-mark__icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="oc-brand-grad-sm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--oc-brand-1)"/><stop offset="1" stop-color="var(--oc-brand-2)"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#oc-brand-grad-sm)"/><path d="M12 27V13h9a5 5 0 0 1 0 10h-5v4z" fill="var(--oc-background)"/></svg></x-slot:icon>
     </x-oc::brand-mark>

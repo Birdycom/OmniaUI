@@ -1,6 +1,6 @@
 # Link arrow
 
-Source: https://omniaui.eu/ui/components/link-arrow (version 0.19.7)
+Source: https://omniaui.eu/ui/components/link-arrow (version 0.19.8)
 
 A text link with an arrow that slides on hover and keyboard focus. For "Read more", "All projects" or back links. The arrow is a CSS pseudo-element, so the link text stays clean. [All components](../components.md).
 
@@ -80,7 +80,7 @@ class LinkArrowForwardBackAndExternal extends Component
 }
 
 {{-- resources/views/livewire/link-arrow-forward-back-and-external.blade.php --}}
-<div class="flex flex-wrap items-center gap-2">
+<div class="flex flex-wrap align-items-center gap-2">
     <x-oc::link-arrow href="/projects/project-1">Read the case study</x-oc::link-arrow>
     <x-oc::link-arrow href="/projects" direction="back" tone="muted">All projects</x-oc::link-arrow>
     <x-oc::link-arrow href="https://docs.example/app-1" direction="external" rel="noopener">Documentation</x-oc::link-arrow>
@@ -159,7 +159,7 @@ class LinkArrowAccentColorAndSizes extends Component
 }
 
 {{-- resources/views/livewire/link-arrow-accent-color-and-sizes.blade.php --}}
-<div class="flex flex-wrap items-center gap-2">
+<div class="flex flex-wrap align-items-center gap-2">
     <x-oc::link-arrow href="/news" size="sm">Small</x-oc::link-arrow>
     <x-oc::link-arrow href="/offers" tone="accent" class="oc-accent--orange">Accent orange</x-oc::link-arrow>
     <x-oc::link-arrow href="/pricing" size="lg" tone="accent" class="oc-accent--violet">Large violet</x-oc::link-arrow>

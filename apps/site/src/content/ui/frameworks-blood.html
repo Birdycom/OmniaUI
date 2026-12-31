@@ -1,0 +1,268 @@
+<!--oc-page {"title": "OmniaUI - Blood", "description": "Use OmniaCSS, the OmniaUI components and the webicons in a Blood web app: html templates that escape every value, icons as inline SVG and a contact form that is safe against bots and attacks.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": [], "since": "0.19.8"}-->
+<section class="oc-hero" id="overview" data-oc-no-compat>
+        <h1 class="oc-hero-title">Blood</h1>
+        <p class="oc-hero-text">OmniaUI is CSS and HTML, so it fits in the <code>html"""…"""</code> templates of Blood: paste the HTML tab of any free component or block. All free HTML snippets were rendered through Blood 0.0.28 and came out unchanged.</p>
+      </section>
+
+      <div class="oc-alert oc-alert--warning" role="note">
+        <h2 class="oc-alert-title">Experimental</h2>
+        <p class="oc-alert-description">Blood is an early pre-alpha and changes with every release. Its makers advise against its cryptography and TLS in production. This page is tested with Blood 0.0.28 on Windows; use it to try things out.</p>
+      </div>
+
+      <section class="oc-docs-section" id="example">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Example</h2>
+          <p class="oc-section-header__desc">A server in Blood with OmniaCSS, OmniaUI and the webicons. No JavaScript.</p>
+        </div>
+        <div class="oc-section-content">
+          <div class="gx-shot--themed mb-1"><img class="gx-light w-full h-auto round-1 border-1" src="/img/starter-kits/blood.webp" alt="Example app in Blood with buttons, badges, icons, a table and a contact form" width="1600" height="1000" loading="lazy"><img class="gx-dark w-full h-auto round-1 border-1" src="/img/starter-kits/blood-dark.webp" alt="Example app in Blood with buttons, badges, icons, a table and a contact form, dark" width="1600" height="1000" loading="lazy"></div>
+          <oc-code lang="shell">git clone https://github.com/Birdycom/omniaui-blood-starter-kit my-app
+cd my-app
+blood test
+blood run   # http://127.0.0.1:8082</oc-code>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="installation">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Installation</h2>
+          <p class="oc-section-header__desc">Uses the <code>http</code>, <code>html</code> and <code>ratelimit</code> packages that come with Blood.</p>
+        </div>
+        <div class="oc-section-content">
+          <oc-code lang="shell">blood new my_app &amp;&amp; cd my_app
+mkdir -p static
+curl -L -o static/components.min.css https://cdn.jsdelivr.net/npm/@birdycom/omniaui@0.19/dist/components.min.css
+npx @birdycom/omniacss-cli build --content "*.blood" --output static/omnia.min.css --minify</oc-code>
+          <p class="desc"><code>package.blood</code>, then run <code>blood pkg lock</code>:</p>
+          <oc-code lang="rust">Package {
+    name: "my_app"
+    version: "0.1.0"
+    entry: "my_app.main"
+    deps: [
+        Dep { name: "html", source: .Blood }
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "ratelimit", source: .Blood }
+    ]
+    grants: [
+        Grant { via: ["http", "schedule"], source: .Blood, caps: [.Clock] }
+        Grant { via: ["http", "tls"], source: .Blood, caps: [.Fs] }
+        Grant { via: ["http", "tls.io"], source: .Blood, caps: [.Fs, .Net] }
+    ]
+}</oc-code>
+          <p class="desc"><code>static/app.css</code>:</p>
+          <oc-code lang="css">/* The components go in a layer below the utilities, so a class such as mb-1 wins on a component. */
+@layer omnia-base, omniaui, omnia;
+@import url("components.min.css") layer(omniaui);
+
+body {
+  font-family: system-ui, sans-serif;
+}</oc-code>
+          <ul class="oc-docs-list">
+            <li><strong><code>omnia.min.css</code></strong>: only the utilities that your <code>.blood</code> files use. Run the command again when you use a new class.</li>
+            <li><strong><code>components.min.css</code></strong>: every component, with the theme colors for light and dark.</li>
+            <li><strong>Blocks</strong>: add <code>blocks.min.css</code> of <code>@birdycom/omniaui-blocks</code> in the same way for a page with a <a href="blocks.html">block</a>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="icons">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Icons</h2>
+          <p class="oc-section-header__desc">One command writes the <a href="webicons.html">webicons</a> you name into a Blood file, from all six sets.</p>
+        </div>
+        <div class="oc-section-content">
+          <oc-code lang="shell">npm i -D @birdycom/omniaui @iconify-json/mdi @iconify-json/flag
+npx omniaui webicons mdi:plus mdi:check flag:be-4x3 --out icons.blood</oc-code>
+          <oc-code lang="rust">let plus = my_app.icons.webicon("mdi:plus")
+let flag = my_app.icons.webicon("flag:be-4x3", "xl")   // xs, sm, md, lg or xl
+html"""
+&lt;button type="button" class="oc-btn"&gt;$plus Add&lt;/button&gt;
+$flag
+"""</oc-code>
+          <p class="desc">The icons are inline SVG in the color of the text: no icon font and no request. Use <code>--scan .</code> instead of names to collect every icon name in your <code>.blood</code> files.</p>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="usage">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Usage</h2>
+          <p class="oc-section-header__desc">Paste the HTML and put your values in it.</p>
+        </div>
+        <div class="oc-section-content">
+          <oc-code lang="rust">priv fn card(title: str, text: str, content: html.Html) -&gt; html.Html {
+    html"""
+    &lt;section class="oc-card"&gt;
+      &lt;div class="oc-card-header"&gt;
+        &lt;h2 class="oc-card-title"&gt;$title&lt;/h2&gt;
+        &lt;p class="oc-card-description"&gt;$text&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="oc-card-content"&gt;
+        &lt;div class="flex flex-wrap align-items-center gap-1"&gt;$content&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    """
+}
+
+priv fn buttons() -&gt; html.Html {
+    html"""
+    &lt;button type="button" class="oc-btn"&gt;${icon("mdi:plus")} Add&lt;/button&gt;
+    &lt;button type="button" class="oc-btn oc-btn--outline"&gt;${icon("mdi:cart-outline")} Order&lt;/button&gt;
+    &lt;button type="button" class="oc-btn oc-btn--outline-destructive"&gt;${icon("mdi:trash-can-outline")} Delete&lt;/button&gt;
+    """
+}
+
+priv fn contact(sent: bool, error: str, name: str, message: str) -&gt; html.Html {
+    html"""
+    &lt;section class="oc-panel"&gt;
+      &lt;h2 class="oc-card-title mb-1"&gt;Contact&lt;/h2&gt;
+      ${notice(sent, error)}
+      &lt;form class="oc-form" method="post" action="/contact"&gt;
+        &lt;div class="oc-honeypot" aria-hidden="true"&gt;
+          &lt;label for="website"&gt;Leave this field empty&lt;/label&gt;
+          &lt;input id="website" name="website" tabindex="-1" autocomplete="off"&gt;
+        &lt;/div&gt;
+        &lt;div class="oc-field"&gt;
+          &lt;label class="oc-field-label" for="name"&gt;Name&lt;/label&gt;
+          &lt;input class="oc-input" id="name" name="name" value="$name" required maxlength="100" autocomplete="name"&gt;
+        &lt;/div&gt;
+        &lt;div class="oc-field"&gt;
+          &lt;label class="oc-field-label" for="message"&gt;Message&lt;/label&gt;
+          &lt;textarea class="oc-input oc-textarea" id="message" name="message" rows="5" required maxlength="5000"&gt;$message&lt;/textarea&gt;
+        &lt;/div&gt;
+        &lt;button class="oc-btn" type="submit"&gt;${icon("mdi:send-outline")} Send message&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+    """
+}</oc-code>
+          <p class="desc">Start the markup on a new line after <code>html"""</code>. <code>$name</code> and <code>${expression}</code> are escaped for the place where they stand; a value of the type <code>html.Html</code> goes in as markup. Write a dollar sign as <code>$$</code>.</p>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="server">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">A server with a safe form</h2>
+          <p class="oc-section-header__desc">One page, one form, and the checks that every public form needs.</p>
+        </div>
+        <div class="oc-section-content">
+          <p class="desc"><code>main.blood</code>, then <code>blood run</code> and open <code>http://127.0.0.1:8082</code>.</p>
+          <oc-code lang="rust">namespace my_app
+
+/// The visitor's address comes from the proxy in front of this server, which must set X-Real-IP itself.
+pub layer Site: http.App needs { std.sys.Fs, std.sys.Clock } fails { ratelimit.Error } {
+    let hits: std.sync.Shared&lt;std.sync.Mutex&lt;ratelimit.KeyedLimiter&lt;str&gt;&gt;&gt; = five_per_minute()?
+
+    fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+        b.add(.Get, "/", 0)?
+        b.add(.Post, "/contact", 1)?
+        b.add(.Get, "/static/{file}", 2)?
+    }
+
+    fn handle(mut req: http.Request) -&gt; http.Response {
+        if http.unmatched_response(req) is .Some(answer) { return secure(move answer) }
+        match req.route_id {
+            0 =&gt; {
+                let sent = (std.bytes.to_str(req.query()) ?? "") == "sent=1"
+                secure(http.Response.html(200, my_app.pages.home(sent, "", "", "")))
+            }
+            1 =&gt; {
+                if !same_site(req) { return secure(http.Response.text(403, "This form was sent from another site.")) }
+                let key = req.header("X-Real-IP") ?? "direct"
+                let now = std.sys.Clock.now()
+                if !std.sync.Shared.with_mutex(hits, { mut h =&gt; h.allow(key, now) ?? false }) {
+                    let answer = http.Response.text(429, "Too many requests, try again in a minute.")
+                    return secure(answer.with_header("Retry-After", "60"))
+                }
+                secure(contact(req))
+            }
+            _ =&gt; {
+                let file = req.param(0) ?? ""
+                let options = http.FileOptions { index: .None, cache_control: .Some("public, max-age=3600") }
+                secure(http.serve_file(std.path.OsPath.from_str("static"), "/$file", req, options))
+            }
+        }
+    }
+}
+
+/// At most 10,000 visitors are remembered, so a flood of addresses cannot fill the memory.
+priv fn five_per_minute() -&gt; std.sync.Shared&lt;std.sync.Mutex&lt;ratelimit.KeyedLimiter&lt;str&gt;&gt;&gt; fails { ratelimit.Error } {
+    let config = ratelimit.KeyedConfig { rate: ratelimit.Rate.per_minute(5), burst: 5, max_keys: 10_000 }
+    std.sync.Shared.new_mutex&lt;ratelimit.KeyedLimiter&lt;str&gt;&gt;(ratelimit.KeyedLimiter.new&lt;str&gt;(config)?)
+}
+
+/// A browser says where a form comes from; without an Origin the post is refused.
+priv fn same_site(req: http.Request) -&gt; bool {
+    let origin = req.header("Origin") ?? ""
+    let host = req.header("Host") ?? ""
+    let site = req.header("Sec-Fetch-Site") ?? "same-origin"
+    site == "same-origin" &amp;&amp; !host.is_empty() &amp;&amp; (origin == "https://$host" || origin == "http://$host")
+}
+
+priv fn contact(req: http.Request) -&gt; http.Response {
+    let fields = http.Form.parse(std.bytes.to_str(req.body_bytes()) ?? "")
+    let done = http.Response.empty(303).with_header("Location", "/?sent=1")
+    // People never see this field; a bot fills it in. Answer as if it worked.
+    if !(http.Form.get_cloned(fields, "website") ?? "").is_empty() { return done }
+    let name = http.Form.get_cloned(fields, "name") ?? ""
+    let message = http.Form.get_cloned(fields, "message") ?? ""
+    if name.trim().is_empty() || name.len() &gt; 100 || message.trim().is_empty() || message.len() &gt; 5000 {
+        return http.Response.html(422, my_app.pages.home(false, "Fill in your name and a message.", name, message))
+    }
+    // Save or send the message here.
+    done
+}
+
+priv fn secure(move r: http.Response) -&gt; http.Response {
+    (move r)
+        .with_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'")
+        .with_header("X-Content-Type-Options", "nosniff")
+        .with_header("Referrer-Policy", "strict-origin-when-cross-origin")
+}
+
+pub fn main() fails { std.sys.IoError, http.RouteConflict, ratelimit.Error } {
+    let config = http.Config { max_body: 65_536, idle_ms: 10_000, read_progress_ms: 5_000, write_ms: 10_000 }
+    provide { std.sys.Host, Site } {
+        std.sys.Stdio.eprintln("http://127.0.0.1:8082")
+        http.serve_with(8082, http.ServeOptions { config }, { _ =&gt; .Continue })?
+    }
+}</oc-code>
+          <table class="oc-table-ref">
+            <thead><tr><th class="w-perc-1/3">Against</th><th>In this example</th></tr></thead>
+            <tbody>
+              <tr><td>Injected markup (XSS)</td><td><code>html"""…"""</code> escapes every value for text, attribute or link. Use <code>html.Html.raw_trusted</code> only for markup you wrote yourself.</td></tr>
+              <tr><td>Forged forms (CSRF)</td><td><code>same_site</code> refuses a form that another site posts (403), by its <code>Origin</code> and <code>Sec-Fetch-Site</code> headers.</td></tr>
+              <tr><td>Spam bots</td><td>The hidden <code>website</code> field (<code>oc-honeypot</code>): when it is filled in, the message is dropped.</td></tr>
+              <tr><td>Floods and guessing</td><td>Five posts per visitor per minute, then 429. Put the same limit on a sign-in form, also per account.</td></tr>
+              <tr><td>Large or slow requests</td><td><code>max_body</code> stops at 64 kB, and a request that stalls is closed after five seconds.</td></tr>
+              <tr><td>Foreign scripts and framing</td><td>The <code>Content-Security-Policy</code>, <code>nosniff</code> and <code>Referrer-Policy</code> headers.</td></tr>
+            </tbody>
+          </table>
+          <p class="desc">Blood does not tell the server the address of the visitor, so put a proxy such as Caddy or nginx in front. It handles HTTPS, passes the <code>Host</code> header and sets <code>X-Real-IP</code> itself, over any value the visitor sent. Without a proxy all visitors share one limit. Add <code>Strict-Transport-Security</code> in the proxy.</p>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="scripts">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Components with a script</h2>
+          <p class="oc-section-header__desc">Most components work with HTML and CSS alone. A few need a small script, such as the data table and the combobox.</p>
+        </div>
+        <div class="oc-section-content">
+          <oc-code lang="shell">npx omniaui copy-js data-table combobox --to static/js</oc-code>
+          <oc-code lang="html">&lt;script src="/static/js/oc-data-table.js" defer&gt;&lt;/script&gt;</oc-code>
+          <p class="desc">Each file starts on its own. The page of the component tells whether it needs one. </p>
+        </div>
+      </section>
+
+      <section class="oc-docs-section" id="source">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">Source &amp; further reading</h2>
+          
+        </div>
+        <div class="oc-section-content">
+          <ul class="oc-docs-list">
+            <li><strong>Reference</strong>: <a href="components.html">Components</a> and <a href="blocks.html">Blocks</a> document every class and modifier.</li>
+            <li><strong>Blood</strong>: <a href="https://blood-lang.org/" target="_blank" rel="noopener">blood-lang.org</a> · <a href="https://github.com/anomalyco/blood/tree/dev/pkg/html" target="_blank" rel="noopener">html</a> · <a href="https://github.com/anomalyco/blood/tree/dev/pkg/http" target="_blank" rel="noopener">http</a> · <a href="https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md" target="_blank" rel="noopener">security policy</a></li>
+            <li><strong>Security</strong>: <a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener">OWASP Cheat Sheet Series</a></li>
+            <li><strong>Other flavours</strong>: <a href="frameworks-rust.html">Rust</a>, <a href="frameworks-go.html">Go</a>, <a href="frameworks-react.html">React</a>, <a href="frameworks-vue.html">Vue</a>, <a href="frameworks-laravel.html">Laravel</a> and the <a href="starter-kits.html">starter kits</a>.</li>
+          </ul>
+        </div>
+      </section>

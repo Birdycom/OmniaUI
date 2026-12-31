@@ -1,6 +1,6 @@
 # Footer Block
 
-Source: https://omniaui.eu/ui/blocks/footer (version 0.19.7)
+Source: https://omniaui.eu/ui/blocks/footer (version 0.19.8)
 
 Multi-column footer with link groups and bottom bar. [All blocks](./blocks.md).
 

@@ -1,6 +1,6 @@
 # Webicon
 
-Source: https://omniaui.eu/ui/components/webicon (version 0.19.7)
+Source: https://omniaui.eu/ui/components/webicon (version 0.19.8)
 
 An icon by its name, such as `mdi:home-outline` or `flag:be-4x3`, from the six webicon sets: MDI, MDI Light, Material Symbols, SVG Spinners, Flags and VSCode Icons. It is drawn as inline SVG in `currentColor`, from icon data your app bundles itself: nothing is fetched from the network and no icon script runs in the browser. See every icon in the [webicons catalog](../webicons.md). [All components](../components.md).
 
@@ -106,7 +106,7 @@ HTML:
 <svg class="oc-icon oc-icon--md" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:bell-outline" aria-hidden="true"><path fill="currentColor" d="M10 21h4c0 1.1-.9 2-2 2s-2-.9-2-2m11-2v1H3v-1l2-2v-6c0-3.1 2-5.8 5-6.7V4c0-1.1.9-2 2-2s2 .9 2 2v.3c3 .9 5 3.6 5 6.7v6zm-4-8c0-2.8-2.2-5-5-5s-5 2.2-5 5v7h10z"/></svg>
 <svg class="oc-icon oc-icon--lg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:bell-outline" aria-hidden="true"><path fill="currentColor" d="M10 21h4c0 1.1-.9 2-2 2s-2-.9-2-2m11-2v1H3v-1l2-2v-6c0-3.1 2-5.8 5-6.7V4c0-1.1.9-2 2-2s2 .9 2 2v.3c3 .9 5 3.6 5 6.7v6zm-4-8c0-2.8-2.2-5-5-5s-5 2.2-5 5v7h10z"/></svg>
 <svg class="oc-icon oc-icon--xl" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:bell-outline" aria-hidden="true"><path fill="currentColor" d="M10 21h4c0 1.1-.9 2-2 2s-2-.9-2-2m11-2v1H3v-1l2-2v-6c0-3.1 2-5.8 5-6.7V4c0-1.1.9-2 2-2s2 .9 2 2v.3c3 .9 5 3.6 5 6.7v6zm-4-8c0-2.8-2.2-5-5-5s-5 2.2-5 5v7h10z"/></svg>
-<span class="flex items-center gap-1">
+<span class="flex align-items-center gap-1">
   <svg class="oc-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:bell-outline" aria-hidden="true"><path fill="currentColor" d="M10 21h4c0 1.1-.9 2-2 2s-2-.9-2-2m11-2v1H3v-1l2-2v-6c0-3.1 2-5.8 5-6.7V4c0-1.1.9-2 2-2s2 .9 2 2v.3c3 .9 5 3.6 5 6.7v6zm-4-8c0-2.8-2.2-5-5-5s-5 2.2-5 5v7h10z"/></svg>
   <span>Text at the same size</span>
 </span>
@@ -120,7 +120,7 @@ React:
 <Webicon name="mdi:bell-outline" size="md" />
 <Webicon name="mdi:bell-outline" size="lg" />
 <Webicon name="mdi:bell-outline" size="xl" />
-<span className="flex items-center gap-1">
+<span className="flex align-items-center gap-1">
   <Webicon name="mdi:bell-outline" />
   <span>Text at the same size</span>
 </span>
@@ -134,7 +134,7 @@ Vue:
 <OcWebicon name="mdi:bell-outline" size="md" />
 <OcWebicon name="mdi:bell-outline" size="lg" />
 <OcWebicon name="mdi:bell-outline" size="xl" />
-<span class="flex items-center gap-1">
+<span class="flex align-items-center gap-1">
   <OcWebicon name="mdi:bell-outline" />
   <span>Text at the same size</span>
 </span>
@@ -148,7 +148,7 @@ Blade:
 <x-oc::webicon name="mdi:bell-outline" size="md" />
 <x-oc::webicon name="mdi:bell-outline" size="lg" />
 <x-oc::webicon name="mdi:bell-outline" size="xl" />
-<span class="flex items-center gap-1">
+<span class="flex align-items-center gap-1">
   <x-oc::webicon name="mdi:bell-outline" />
   <span>Text at the same size</span>
 </span>
@@ -178,7 +178,7 @@ class WebiconSizes extends Component
     <x-oc::webicon name="mdi:bell-outline" size="md" />
     <x-oc::webicon name="mdi:bell-outline" size="lg" />
     <x-oc::webicon name="mdi:bell-outline" size="xl" />
-    <span class="flex items-center gap-1">
+    <span class="flex align-items-center gap-1">
         <x-oc::webicon name="mdi:bell-outline" />
         <span>Text at the same size</span>
     </span>
@@ -195,9 +195,9 @@ HTML:
 
 ```html
 <ul class="grid gap-1 m-0 p-0 w-full list-none">
-  <li class="flex items-center gap-1"><svg class="oc-icon oc-icon--md text-success" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:check-circle" role="img" aria-label="Paid"><title>Paid</title><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"/></svg><span>Invoice 1 for Customer 1</span></li>
-  <li class="flex items-center gap-1"><svg class="oc-icon oc-icon--md text-warning" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:clock-outline" role="img" aria-label="Waiting"><title>Waiting</title><path fill="currentColor" d="M12 20a8 8 0 0 0 8-8a8 8 0 0 0-8-8a8 8 0 0 0-8 8a8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10a10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67l-.75 1.23L11 13V7z"/></svg><span>Invoice 2 for Customer 2</span></li>
-  <li class="flex items-center gap-1"><svg class="oc-icon oc-icon--md text-destructive" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:alert-circle-outline" role="img" aria-label="Overdue"><title>Overdue</title><path fill="currentColor" d="M11 15h2v2h-2zm0-8h2v6h-2zm1-5C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18a8 8 0 0 1-8-8a8 8 0 0 1 8-8a8 8 0 0 1 8 8a8 8 0 0 1-8 8"/></svg><span>Invoice 3 for Customer 3</span></li>
+  <li class="flex align-items-center gap-1"><svg class="oc-icon oc-icon--md text-success" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:check-circle" role="img" aria-label="Paid"><title>Paid</title><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"/></svg><span>Invoice 1 for Customer 1</span></li>
+  <li class="flex align-items-center gap-1"><svg class="oc-icon oc-icon--md text-warning" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:clock-outline" role="img" aria-label="Waiting"><title>Waiting</title><path fill="currentColor" d="M12 20a8 8 0 0 0 8-8a8 8 0 0 0-8-8a8 8 0 0 0-8 8a8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10a10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67l-.75 1.23L11 13V7z"/></svg><span>Invoice 2 for Customer 2</span></li>
+  <li class="flex align-items-center gap-1"><svg class="oc-icon oc-icon--md text-destructive" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:alert-circle-outline" role="img" aria-label="Overdue"><title>Overdue</title><path fill="currentColor" d="M11 15h2v2h-2zm0-8h2v6h-2zm1-5C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18a8 8 0 0 1-8-8a8 8 0 0 1 8-8a8 8 0 0 1 8 8a8 8 0 0 1-8 8"/></svg><span>Invoice 3 for Customer 3</span></li>
 </ul>
 ```
 
@@ -265,7 +265,7 @@ In a button the icon is 1.1 times the font size and sits before the label. An ic
 HTML:
 
 ```html
-<div class="flex flex-wrap items-center gap-1">
+<div class="flex flex-wrap align-items-center gap-1">
   <button class="oc-btn" type="button"><svg class="oc-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:download" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg>Download</button>
   <button class="oc-btn oc-btn--outline" type="button"><svg class="oc-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:pencil-outline" aria-hidden="true"><path fill="currentColor" d="m14.06 9l.94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83l3.75 3.75l1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>Edit</button>
   <button class="oc-btn oc-btn--ghost oc-btn--icon" type="button" aria-label="Settings"><svg class="oc-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" data-webicon="mdi:cog-outline" aria-hidden="true"><path fill="currentColor" d="M12 8a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m-2 12c-.25 0-.46-.18-.5-.42l-.37-2.65c-.63-.25-1.17-.59-1.69-.99l-2.49 1.01c-.22.08-.49 0-.61-.22l-2-3.46a.493.493 0 0 1 .12-.64l2.11-1.66L4.5 12l.07-1l-2.11-1.63a.493.493 0 0 1-.12-.64l2-3.46c.12-.22.39-.31.61-.22l2.49 1c.52-.39 1.06-.73 1.69-.98l.37-2.65c.04-.24.25-.42.5-.42h4c.25 0 .46.18.5.42l.37 2.65c.63.25 1.17.59 1.69.98l2.49-1c.22-.09.49 0 .61.22l2 3.46c.13.22.07.49-.12.64L19.43 11l.07 1l-.07 1l2.11 1.63c.19.15.25.42.12.64l-2 3.46c-.12.22-.39.31-.61.22l-2.49-1c-.52.39-1.06.73-1.69.98l-.37 2.65c-.04.24-.25.42-.5.42zm1.25-18l-.37 2.61c-1.2.25-2.26.89-3.03 1.78L5.44 7.35l-.75 1.3L6.8 10.2a5.55 5.55 0 0 0 0 3.6l-2.12 1.56l.75 1.3l2.43-1.04c.77.88 1.82 1.52 3.01 1.76l.37 2.62h1.52l.37-2.61c1.19-.25 2.24-.89 3.01-1.77l2.43 1.04l.75-1.3l-2.12-1.55c.4-1.17.4-2.44 0-3.61l2.11-1.55l-.75-1.3l-2.41 1.04a5.42 5.42 0 0 0-3.03-1.77L12.75 4z"/></svg></button>
@@ -340,6 +340,8 @@ npx omniaui webicons --scan src --out src/webicons.json
 npx omniaui webicons mdi:home-outline mdi:cog-outline flag:be-4x3 --out src/webicons.json
 ```
 
+An `--out` file that ends in `.blood` becomes a module with `webicon("mdi:plus")` for [Blood](../frameworks-blood.md#icons).
+
 ```tsx
 // main.tsx (React) or main.ts (Vue): once, before the app renders
 import { addWebicons } from "@birdycom/omniaui-react"; // Vue: from "@birdycom/omniaui-vue"
@@ -403,7 +405,7 @@ Styles live in `packages/ui/src/parts/site-base.css`.
 | `registerWebicons(set, names?)` | An Iconify JSON set, whole or only `names` (React, Vue) |
 | `addWebicons(icons)` | A map by full name (the file of `npx omniaui webicons`), a 24x24 path or an SVG body per name, or a set (React, Vue) |
 | `hasWebicon(name)` / `getWebicon(name)` | Is it registered / its data (body, box) |
-| `npx omniaui webicons [name…] --scan <dir> --out <file>` | A JSON file with only those icons, from the installed `@iconify-json` sets; without `--out` it prints the JSON |
+| `npx omniaui webicons [name…] --scan <dir> --out <file>` | A JSON file with only those icons, from the installed `@iconify-json` sets, or a Blood module when the file ends in `.blood`; without `--out` it prints the JSON |
 
 ## Framework wrappers
 

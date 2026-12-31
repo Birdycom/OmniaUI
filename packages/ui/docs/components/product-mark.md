@@ -1,6 +1,6 @@
 # Product mark
 
-Source: https://omniaui.eu/ui/components/product-mark (version 0.19.7)
+Source: https://omniaui.eu/ui/components/product-mark (version 0.19.8)
 
 An app-icon tile for a product logo, glyph or SVG, filled with the accent gradient. Browsers that support `corner-shape: squircle` draw a real squircle; others show a rounded square. [All components](../components.md).
 
@@ -80,7 +80,7 @@ class ProductMarkSizesSmDefaultLgXl extends Component
 }
 
 {{-- resources/views/livewire/product-mark-sizes-sm-default-lg-xl.blade.php --}}
-<div class="flex flex-wrap items-center gap-2">
+<div class="flex flex-wrap align-items-center gap-2">
     <x-oc::product-mark size="sm" accent="green">&#9670;</x-oc::product-mark>
     <x-oc::product-mark accent="violet">&#9673;</x-oc::product-mark>
     <x-oc::product-mark size="lg" accent="orange">&#9650;</x-oc::product-mark>
@@ -160,7 +160,7 @@ class ProductMarkSoftGlowAndInlineSvg extends Component
 }
 
 {{-- resources/views/livewire/product-mark-soft-glow-and-inline-svg.blade.php --}}
-<div class="flex flex-wrap items-center gap-2">
+<div class="flex flex-wrap align-items-center gap-2">
     <x-oc::product-mark size="lg" soft accent="blue">&#9993;</x-oc::product-mark>
     <x-oc::product-mark size="lg" soft accent="red">&#9829;</x-oc::product-mark>
     <x-oc::product-mark size="lg" glow accent="yellow">&#9728;</x-oc::product-mark>

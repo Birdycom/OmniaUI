@@ -1,6 +1,6 @@
 # Radio group
 
-Source: https://omniaui.eu/ui/components/radio (version 0.19.7)
+Source: https://omniaui.eu/ui/components/radio (version 0.19.8)
 
 Native radio inputs with the theme accent. `.oc-radio` styles the input; `.oc-radio-group` and `.oc-radio-item` lay out the choices, optionally as selectable cards using `:has(:checked)`. [All components](../components.md).
 

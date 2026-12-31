@@ -1,6 +1,6 @@
 # Avatar
 
-Source: https://omniaui.eu/ui/components/avatar (version 0.19.7)
+Source: https://omniaui.eu/ui/components/avatar (version 0.19.8)
 
 A round picture of a person or company: initials, or a photo with an `alt` text. Four sizes and an overlapping group for teams. [All components](../components.md).
 
@@ -72,7 +72,7 @@ class Avatar extends Component
 }
 
 {{-- resources/views/livewire/avatar.blade.php --}}
-<div class="flex items-center gap-1">
+<div class="flex align-items-center gap-1">
     <x-oc::avatar>U1</x-oc::avatar>
     <x-oc::avatar src="/img/blocks/auth-split-photo.webp" alt="Hieroglyphs" />
 </div>
@@ -152,7 +152,7 @@ class AvatarSizes extends Component
 }
 
 {{-- resources/views/livewire/avatar-sizes.blade.php --}}
-<div class="flex items-center gap-1">
+<div class="flex align-items-center gap-1">
     <x-oc::avatar size="sm">SM</x-oc::avatar>
     <x-oc::avatar>MD</x-oc::avatar>
     <x-oc::avatar size="lg">LG</x-oc::avatar>

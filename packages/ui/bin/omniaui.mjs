@@ -31,6 +31,7 @@ OmniaUI CLI
                                         a small JSON file with only the webicons you use (mdi:, mdi-light:, material-symbols:,
                                         svg-spinners:, flag:, vscode-icons:), read from @iconify-json/<set> in node_modules;
                                         no network. React/Vue: addWebicons(json). Blade: config omniacss.webicons.files
+                                        --out icons.blood writes a Blood source file
   omniaui agents [--skills-dir <dir>] [--remove] [--dry-run]
                                         install the OmniaUI skill in .agents/skills/omniaui and an OmniaUI block in
                                         AGENTS.md (between markers; the rest of the file and other instruction files

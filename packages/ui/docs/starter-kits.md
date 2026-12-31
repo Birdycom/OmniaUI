@@ -1,6 +1,6 @@
 # Starter kits
 
-Source: https://omniaui.eu/ui/starter-kits (version 0.19.7)
+Source: https://omniaui.eu/ui/starter-kits (version 0.19.8)
 
 A Laravel app with sign-in, settings and a dashboard, ready to build on. The screens are the same in every kit; you choose the stack. Free and MIT licensed, without Tailwind.
 
@@ -73,6 +73,16 @@ Filament panel
 A Filament 5 admin panel whose own pages use OmniaUI Blade components; Filament's colors come from the OmniaUI palette. No Tailwind build.
 
 [Open the live demo](https://demo-filament.omniaui.eu/admin)
+
+![Example app in Blood](https://omniaui.eu/img/starter-kits/blood.webp)![Example app in Blood, dark](https://omniaui.eu/img/starter-kits/blood-dark.webp)
+
+Blood
+
+Experimental: plain HTML from a server in Blood, with free components, webicons and a safe contact form. No Laravel, no sign-in and no live demo.
+
+`git clone https://github.com/Birdycom/omniaui-blood-starter-kit my-app`
+
+[GitHub](https://github.com/Birdycom/omniaui-blood-starter-kit)[Guide](./frameworks-blood.md)
 
 ## What is in which kit
 

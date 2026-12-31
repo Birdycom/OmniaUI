@@ -1,6 +1,6 @@
 # Hover effects
 
-Source: https://omniaui.eu/ui/components/hover-effects (version 0.19.7)
+Source: https://omniaui.eu/ui/components/hover-effects (version 0.19.8)
 
 One class on any card (`.oc-card`, feature, link, product, price, project …) chooses its hover effect. All effects share one smooth curve, and a lifted card keeps its hover area, so it does not bounce at the bottom edge. [All components](../components.md).
 
