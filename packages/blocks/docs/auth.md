@@ -1,6 +1,6 @@
 # Authentication Block
 
-Source: https://omniaui.eu/ui/blocks/auth (version 0.19.8)
+Source: https://omniaui.eu/ui/blocks/auth (version 0.19.9)
 
 Login/registration form block: centered card with fields and optional social login. [All blocks](./blocks.md).
 

@@ -1,6 +1,6 @@
 # Hero Block
 
-Source: https://omniaui.eu/ui/blocks/hero (version 0.19.8)
+Source: https://omniaui.eu/ui/blocks/hero (version 0.19.9)
 
 Full-width hero sections for landing pages: centered or split layout. [All blocks](./blocks.md).
 
