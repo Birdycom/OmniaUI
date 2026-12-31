@@ -20,3 +20,7 @@ npx omniaui copy-js                # the scripts (data table, carousel, barcode,
 ```
 
 MIT
+
+## Blood (experimental)
+
+`npx -p @birdycom/omniaui omniaui add button -f blood` writes a free component as a [Blood](https://github.com/anomalyco/blood) (blood-lang) `html` template. See the [Blood guide](https://omniaui.eu/ui/frameworks-blood) and the [starter kit](https://github.com/Birdycom/omniaui-blood-starter-kit).

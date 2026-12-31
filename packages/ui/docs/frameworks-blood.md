@@ -1,4 +1,4 @@
-# Blood
+# Blood UI components and CSS
 
 Source: https://omniaui.eu/ui/frameworks-blood (version 0.19.8)
 

@@ -120,7 +120,8 @@ test("every \"omniaui add\" command on the site and in the READMEs works", async
     for (const m of dec(text).matchAll(/omniaui add ((?:[a-z0-9][a-z0-9-]*)(?: [a-z0-9][a-z0-9-]*)*)((?: (?:--kind|-k) (?:component|block))?)((?: (?:-f|--framework) [a-z]+)?)/g)) {
       const names = m[1].split(" ").filter((n) => !["block", "component"].includes(n));
       const kind = m[2] ? m[2].trim().split(" ")[1] : /^ ?block /.test(m[1]) ? "block" : undefined;
-      const fws = m[3] ? [m[3].trim().split(" ")[1]] : FWS;
+      // Blood is made from the HTML files (see v0199-blood-add.test.mjs)
+      const fws = m[3] ? [m[3].trim().split(" ")[1].replace(/^blood$/, "html")] : FWS;
       for (const name of names) {
         if (proNames.has(name)) continue; // needs the licensed package: the Pro message is tested below
         for (const fw of fws) {
