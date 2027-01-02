@@ -1,6 +1,6 @@
 # Blood UI components and CSS
 
-Source: https://omniaui.eu/ui/frameworks-blood (version 0.19.9)
+Source: https://omniaui.eu/ui/frameworks-blood (version 0.19.10)
 
 OmniaUI is CSS and HTML, so it fits in the `html"""…"""` templates of Blood: every example of the free components and blocks has a **Blood** tab. All those examples were built and rendered with Blood 0.0.28; the HTML that came out is the same as in the HTML tab.
 

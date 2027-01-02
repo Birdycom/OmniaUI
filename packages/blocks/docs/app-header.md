@@ -1,6 +1,6 @@
 # App header
 
-Source: https://omniaui.eu/ui/blocks/app-header (version 0.19.9)
+Source: https://omniaui.eu/ui/blocks/app-header (version 0.19.10)
 
 A sticky-height header bar: collapse toggle, module navigation (navmenu component), theme switch and a user menu (dropdown). [All blocks](./blocks.md).
 

@@ -1,6 +1,6 @@
 # Go
 
-Source: https://omniaui.eu/ui/frameworks-go (version 0.19.9)
+Source: https://omniaui.eu/ui/frameworks-go (version 0.19.10)
 
 OmniaUI is CSS and HTML, so a Go server needs no Node and no build step: link the stylesheets and paste the HTML tab of any component or block in a template. All free snippets were rendered through `html/template` without a visible difference.
 

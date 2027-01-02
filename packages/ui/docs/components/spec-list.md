@@ -1,6 +1,6 @@
 # Spec list
 
-Source: https://omniaui.eu/ui/components/spec-list (version 0.19.9)
+Source: https://omniaui.eu/ui/components/spec-list (version 0.19.10)
 
 The specifications of a product in groups (dimensions, electrical, package …): a label and a value per row, digits in columns. Two columns of groups when the list is wide enough, one with `--stack`. [All components](../components.md).
 

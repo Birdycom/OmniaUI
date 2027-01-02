@@ -431,8 +431,8 @@ export function transform(content, route = "", { head = "" } = {}) {
     const n = ++demoCount;
     // <oc-demo size="tall"> gives popovers/dropdowns room to open inside the preview.
     const size = demo.getAttribute("size") ? ` oc-demo__preview--${demo.getAttribute("size")}` : "";
-    // The Blood tab shows the preview above its code (data-with-preview).
-    const tab = (value, label, checked = false) => `<label class="oc-demo__tab"><input type="radio" name="oc-demo-${n}" value="${value}"${label === "Blood" ? " data-with-preview" : ""}${checked ? " checked" : ""}><span>${label}</span></label>`;
+    // The preview stays in view above the code of every tab; only a Pro demo hides it (CSS: .oc-demo--pro).
+    const tab = (value, label, checked = false) => `<label class="oc-demo__tab"><input type="radio" name="oc-demo-${n}" value="${value}"${checked ? " checked" : ""}><span>${label}</span></label>`;
     const tabs = [tab("preview", "Preview", true), ...(pro ? [tab("code-1", "Code")] : codes.map((c, i) => tab(`code-${i + 1}`, DEMO_LANGS[c.lang] || c.lang.toUpperCase())))].join("");
     const width = (value, label, icon, checked = false) => `<label class="oc-demo__width oc-tooltip" data-tooltip="${label}"><input type="radio" name="oc-demo-${n}-width" value="${value}" aria-label="${label}"${checked ? " checked" : ""}>${icon}</label>`;
     const widths = [width("full", "Full width", WIDTH_ICONS.desktop, true), width("tablet", "Tablet (48rem)", WIDTH_ICONS.tablet), width("phone", "Phone (24rem)", WIDTH_ICONS.phone)].join("");

@@ -1,6 +1,6 @@
 # Alert dialog
 
-Source: https://omniaui.eu/ui/components/alert-dialog (version 0.19.9)
+Source: https://omniaui.eu/ui/components/alert-dialog (version 0.19.10)
 
 A `<dialog class="oc-modal">` whose content carries a round status icon. The type is a modifier on the content element and tints the icon. [All components](../components.md).
 

@@ -1,6 +1,6 @@
 # Stack list
 
-Source: https://omniaui.eu/ui/components/stack-list (version 0.19.9)
+Source: https://omniaui.eu/ui/components/stack-list (version 0.19.10)
 
 Technology pills that show what a product or project is built with. The pills take the element accent, or a neutral look. [All components](../components.md).
 

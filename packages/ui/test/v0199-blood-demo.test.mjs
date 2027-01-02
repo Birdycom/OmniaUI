@@ -3,6 +3,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { highlight } from "../../../apps/site/src/lib/highlight.mjs";
 import { transform, withBlood } from "../../../apps/site/src/lib/transform.mjs";
 import { htmlToBlood } from "../bin/lib/blood.mjs";
@@ -27,7 +28,7 @@ test("the page shows the tab, that it is experimental and where to report", () =
   assert.match(html, /<strong>Experimental\.<\/strong> Checked with Blood \d+\.\d+\.\d+\./);
   assert.ok(html.includes('href="https://github.com/Birdycom/OmniaUI/issues/new?template=blood.yml&component=Date%20%26%20time"'), html);
   assert.ok(html.includes('data-lang="blood"') && html.includes("$$5"));
-  assert.equal(html.match(/data-with-preview(?:="")?><span>Blood/g)?.length, 1, "the example stays in view above the Blood code");
+  assert.ok(!html.includes("data-with-preview"));
   assert.equal(html.match(/oc-demo__beta/g).length, 1, "only above the Blood code");
 });
 
@@ -39,4 +40,11 @@ test("highlighting keeps the text and the number of lines", () => {
   const text = out.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
   assert.equal(text, code);
   assert.ok(out.includes('<span class="hl-keyword">pub</span>') && out.includes('<span class="hl-tag">&lt;a</span>') && out.includes('<span class="hl-comment">// npx -p @birdycom/omniaui'));
+});
+
+test("the example stays in view with every code tab; only Pro hides it", () => {
+  const css = readFileSync(new URL("../../../public/css/oc-docs-v2.css", import.meta.url), "utf8");
+  const rules = css.split("\n").filter((line) => line.includes(".oc-demo__preview") && line.includes("display: none"));
+  assert.equal(rules.length, 1);
+  assert.ok(rules[0].startsWith(".oc-demo--pro:has("));
 });

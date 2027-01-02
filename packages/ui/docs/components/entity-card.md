@@ -1,6 +1,6 @@
 # Entity card
 
-Source: https://omniaui.eu/ui/components/entity-card (version 0.19.9)
+Source: https://omniaui.eu/ui/components/entity-card (version 0.19.10)
 
 A framed square cell with a picture, glyph or icon, next to a detail column: eyebrow, title, description and a small list of facts. Use it for dictionary entries, symbols, collection items or products. It stacks by itself in narrow containers (container query). [All components](../components.md).
 

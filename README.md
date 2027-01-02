@@ -12,7 +12,7 @@ Wrappers for React, Vue and Laravel (Blade + Livewire) use exactly the same mark
 [![(Packagist) Laravel](https://img.shields.io/github/actions/workflow/status/Birdycom/OmniaUI/split-php.yml?label=%28Packagist%29%20Laravel&logo=github)](https://github.com/Birdycom/OmniaUI/actions/workflows/split-php.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-**Version:** `0.19.9` — the same value in `package.json`, every `@birdycom/omniaui*` package and OmniaCSS (`MAJOR.MINOR.PATCH`).
+**Version:** `0.19.10` — the same value in `package.json`, every `@birdycom/omniaui*` package and OmniaCSS (`MAJOR.MINOR.PATCH`).
 
 **Site:** https://omniaui.eu · **CSS docs:** https://omniacss.eu/docs/index.html · **CSS framework:** [OmniaCSS](https://github.com/Birdycom/OmniaCSS)
 
@@ -128,6 +128,7 @@ See [php-packages/README.md](php-packages/README.md).
 
 | Version | Date | Changes |
 |--------|-------|-----|
+| `0.19.10` | 2027-01-02 | The example stays in view above the code of every tab, and the page slides to the code under a tall example |
 | `0.19.9` | 2026-12-31 | Blood: every free component and block shows its Blood code with a preview, and omniaui add -f blood puts it in your project (experimental) |
 | `0.19.8` | 2026-12-31 | Blood: OmniaUI and the webicons in a Blood web app, with a guide and a starter kit |
 | `0.19.7` | 2026-12-27 | Patch: lange tooltiptekst breekt af, tijd- en weekveld even hoog, omlijnde rode knop |
