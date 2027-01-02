@@ -1,6 +1,6 @@
 # Starter kits
 
-Source: https://omniaui.eu/ui/starter-kits (version 0.19.10)
+Source: https://omniaui.eu/ui/starter-kits (version 0.19.11)
 
 A Laravel app with sign-in, settings and a dashboard, ready to build on. The screens are the same in every kit; you choose the stack. Free and MIT licensed, without Tailwind.
 
