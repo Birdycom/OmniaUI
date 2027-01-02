@@ -2,11 +2,11 @@
 
 Source: https://omniaui.eu/ui/frameworks-blood (version 0.19.11)
 
-OmniaUI is CSS and HTML, so it fits in the `html"""…"""` templates of Blood: every example of the free components and blocks has a **Blood** tab. All those examples were built and rendered with Blood 0.0.28; the HTML that came out is the same as in the HTML tab.
+OmniaUI is CSS and HTML, so it fits in the `html"""…"""` templates of Blood: every example of the free components and blocks has a **Blood** tab. All those examples were built and rendered with Blood 0.0.30; the HTML that came out is the same as in the HTML tab.
 
 ## Experimental
 
-Blood is an early pre-alpha and changes with every release. Its makers advise against its cryptography and TLS in production. The Blood tabs, this page and the starter kit are tested with Blood 0.0.28 on Windows; use them to try things out. Something wrong? [Report it on GitHub](https://github.com/Birdycom/OmniaUI/issues/new?template=blood.yml) with your Blood version.
+Blood is an early pre-alpha and changes with every release. Its makers advise against its cryptography and TLS in production. The Blood tabs, this page and the starter kit are tested with Blood 0.0.30 on Windows; use them to try things out. Something wrong? [Report it on GitHub](https://github.com/Birdycom/OmniaUI/issues/new?template=blood.yml) with your Blood version.
 
 ## Example
 
@@ -73,7 +73,7 @@ body {
 One command writes the [webicons](./webicons.md) you name into a Blood file, from all six sets.
 
 ```shell
-npx -p @birdycom/omniaui -p @iconify-json/mdi -p @iconify-json/flag omniaui webicons mdi:plus mdi:check flag:be-4x3 --out icons.blood
+npx -p @birdycom/omniaui -p @iconify-json/mdi -p @iconify-json/flag omniaui webicons mdi:plus mdi:cart-outline mdi:trash-can-outline mdi:send-outline flag:be-4x3 --out icons.blood
 ```
 
 ```blood
@@ -98,9 +98,37 @@ npx -p @birdycom/omniaui omniaui add button -f blood
 npx -p @birdycom/omniaui -p @birdycom/omniaui-blocks omniaui add pricing -f blood
 ```
 
-A block with the same name as a component, such as `site-footer`, needs its own folder: add `--dir blocks` and call it as `my_app.blocks.site_footer()`.
+A block with the same name as a component, such as `site-footer`, needs its own folder: add `--kind block --dir blocks` and call it as `my_app.blocks.site_footer()`.
+
+A page with these parts, `pages.blood`:
 
 ```blood
+namespace my_app.pages
+
+priv fn icon(name: str, size: str = "") -> html.Html { my_app.icons.webicon(name, size) }
+
+pub fn home(sent: bool, error: str, name: str, message: str) -> html.Html {
+    html"""
+    <!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>My app</title>
+      <link rel="stylesheet" href="/static/app.css">
+      <link rel="stylesheet" href="/static/omnia.min.css">
+    </head>
+    <body>
+      <main class="container p-2 grid gap-2">
+        <h1>My app</h1>
+        ${card("Buttons", "One class per variant, with an icon.", buttons())}
+        ${contact(sent, error, name, message)}
+      </main>
+    </body>
+    </html>
+    """
+}
+
 priv fn card(title: str, text: str, content: html.Html) -> html.Html {
     html"""
     <section class="oc-card">
@@ -121,6 +149,20 @@ priv fn buttons() -> html.Html {
     <button type="button" class="oc-btn oc-btn--outline">${icon("mdi:cart-outline")} Order</button>
     <button type="button" class="oc-btn oc-btn--outline-destructive">${icon("mdi:trash-can-outline")} Delete</button>
     """
+}
+
+priv fn notice(sent: bool, error: str) -> html.Html {
+    if sent {
+        html"""
+        <p class="oc-alert oc-alert--success mb-1" role="status">Thank you, your message was sent.</p>
+        """
+    } else if !error.is_empty() {
+        html"""
+        <p class="oc-alert oc-alert--danger mb-1" role="alert">$error</p>
+        """
+    } else {
+        html.Html.empty()
+    }
 }
 
 priv fn contact(sent: bool, error: str, name: str, message: str) -> html.Html {
@@ -154,7 +196,7 @@ Start the markup on a new line after `html"""`. `$name` and `${expression}` are 
 
 One page, one form, and the checks that every public form needs.
 
-`main.blood`, then `blood run` and open `http://127.0.0.1:8082`.
+`main.blood`. Build the utilities again with the last command of [Installation](./frameworks-blood.md#installation), then run `blood run` and open `http://127.0.0.1:8082`. Is that port in use by another program? Change 8082 in this file; it is there twice.
 
 ```blood
 namespace my_app

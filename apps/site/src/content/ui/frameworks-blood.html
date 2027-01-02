@@ -1,12 +1,12 @@
 <!--oc-page {"title": "OmniaUI - Blood UI components and CSS", "description": "Free UI components, CSS utilities and icons for web apps in the Blood programming language (blood-lang): html templates, inline SVG icons and a safe contact form.", "layout": "sidebar", "shell": "ui", "shellClass": "ocd-shell", "bodyClass": "", "head": [], "since": "0.19.8", "updated": "0.19.11"}-->
 <section class="oc-hero" id="overview" data-oc-no-compat>
         <h1 class="oc-hero-title">Blood UI components and CSS</h1>
-        <p class="oc-hero-text">OmniaUI is CSS and HTML, so it fits in the <code>html"""…"""</code> templates of Blood: every example of the free components and blocks has a <b>Blood</b> tab. All those examples were built and rendered with Blood 0.0.28; the HTML that came out is the same as in the HTML tab.</p>
+        <p class="oc-hero-text">OmniaUI is CSS and HTML, so it fits in the <code>html"""…"""</code> templates of Blood: every example of the free components and blocks has a <b>Blood</b> tab. All those examples were built and rendered with Blood 0.0.30; the HTML that came out is the same as in the HTML tab.</p>
       </section>
 
       <div class="oc-alert oc-alert--warning" role="note">
         <h2 class="oc-alert-title">Experimental</h2>
-        <p class="oc-alert-description">Blood is an early pre-alpha and changes with every release. Its makers advise against its cryptography and TLS in production. The Blood tabs, this page and the starter kit are tested with Blood 0.0.28 on Windows; use them to try things out. Something wrong? <a href="https://github.com/Birdycom/OmniaUI/issues/new?template=blood.yml" target="_blank" rel="noopener">Report it on GitHub</a> with your Blood version.</p>
+        <p class="oc-alert-description">Blood is an early pre-alpha and changes with every release. Its makers advise against its cryptography and TLS in production. The Blood tabs, this page and the starter kit are tested with Blood 0.0.30 on Windows; use them to try things out. Something wrong? <a href="https://github.com/Birdycom/OmniaUI/issues/new?template=blood.yml" target="_blank" rel="noopener">Report it on GitHub</a> with your Blood version.</p>
       </div>
 
       <section class="oc-docs-section" id="example">
@@ -71,7 +71,7 @@ body {
           <p class="oc-section-header__desc">One command writes the <a href="webicons.html">webicons</a> you name into a Blood file, from all six sets.</p>
         </div>
         <div class="oc-section-content">
-          <oc-code lang="shell">npx -p @birdycom/omniaui -p @iconify-json/mdi -p @iconify-json/flag omniaui webicons mdi:plus mdi:check flag:be-4x3 --out icons.blood</oc-code>
+          <oc-code lang="shell">npx -p @birdycom/omniaui -p @iconify-json/mdi -p @iconify-json/flag omniaui webicons mdi:plus mdi:cart-outline mdi:trash-can-outline mdi:send-outline flag:be-4x3 --out icons.blood</oc-code>
           <oc-code lang="blood">let plus = my_app.icons.webicon("mdi:plus")
 let flag = my_app.icons.webicon("flag:be-4x3", "xl")   // xs, sm, md, lg or xl
 html"""
@@ -91,8 +91,35 @@ $flag
           <p class="desc">Or let the command write a file, such as <code>components/button.blood</code>. It installs nothing in your project: on macOS and Linux <code>npm install</code> makes symbolic links, and Blood does not build a package that has one.</p>
           <oc-code lang="shell">npx -p @birdycom/omniaui omniaui add button -f blood
 npx -p @birdycom/omniaui -p @birdycom/omniaui-blocks omniaui add pricing -f blood</oc-code>
-          <p class="desc">A block with the same name as a component, such as <code>site-footer</code>, needs its own folder: add <code>--dir blocks</code> and call it as <code>my_app.blocks.site_footer()</code>.</p>
-          <oc-code lang="blood">priv fn card(title: str, text: str, content: html.Html) -&gt; html.Html {
+          <p class="desc">A block with the same name as a component, such as <code>site-footer</code>, needs its own folder: add <code>--kind block --dir blocks</code> and call it as <code>my_app.blocks.site_footer()</code>.</p>
+          <p class="desc">A page with these parts, <code>pages.blood</code>:</p>
+          <oc-code lang="blood">namespace my_app.pages
+
+priv fn icon(name: str, size: str = "") -&gt; html.Html { my_app.icons.webicon(name, size) }
+
+pub fn home(sent: bool, error: str, name: str, message: str) -&gt; html.Html {
+    html"""
+    &lt;!doctype html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+      &lt;meta charset="utf-8"&gt;
+      &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+      &lt;title&gt;My app&lt;/title&gt;
+      &lt;link rel="stylesheet" href="/static/app.css"&gt;
+      &lt;link rel="stylesheet" href="/static/omnia.min.css"&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+      &lt;main class="container p-2 grid gap-2"&gt;
+        &lt;h1&gt;My app&lt;/h1&gt;
+        ${card("Buttons", "One class per variant, with an icon.", buttons())}
+        ${contact(sent, error, name, message)}
+      &lt;/main&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;
+    """
+}
+
+priv fn card(title: str, text: str, content: html.Html) -&gt; html.Html {
     html"""
     &lt;section class="oc-card"&gt;
       &lt;div class="oc-card-header"&gt;
@@ -112,6 +139,20 @@ priv fn buttons() -&gt; html.Html {
     &lt;button type="button" class="oc-btn oc-btn--outline"&gt;${icon("mdi:cart-outline")} Order&lt;/button&gt;
     &lt;button type="button" class="oc-btn oc-btn--outline-destructive"&gt;${icon("mdi:trash-can-outline")} Delete&lt;/button&gt;
     """
+}
+
+priv fn notice(sent: bool, error: str) -&gt; html.Html {
+    if sent {
+        html"""
+        &lt;p class="oc-alert oc-alert--success mb-1" role="status"&gt;Thank you, your message was sent.&lt;/p&gt;
+        """
+    } else if !error.is_empty() {
+        html"""
+        &lt;p class="oc-alert oc-alert--danger mb-1" role="alert"&gt;$error&lt;/p&gt;
+        """
+    } else {
+        html.Html.empty()
+    }
 }
 
 priv fn contact(sent: bool, error: str, name: str, message: str) -&gt; html.Html {
@@ -147,7 +188,7 @@ priv fn contact(sent: bool, error: str, name: str, message: str) -&gt; html.Html
           <p class="oc-section-header__desc">One page, one form, and the checks that every public form needs.</p>
         </div>
         <div class="oc-section-content">
-          <p class="desc"><code>main.blood</code>, then <code>blood run</code> and open <code>http://127.0.0.1:8082</code>.</p>
+          <p class="desc"><code>main.blood</code>. Build the utilities again with the last command of <a href="#installation">Installation</a>, then run <code>blood run</code> and open <code>http://127.0.0.1:8082</code>. Is that port in use by another program? Change 8082 in this file; it is there twice.</p>
           <oc-code lang="blood">namespace my_app
 
 /// The visitor's address comes from the proxy in front of this server, which must set X-Real-IP itself.
