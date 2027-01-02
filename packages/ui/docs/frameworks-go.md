@@ -197,10 +197,12 @@ npx omniaui copy-js data-table combobox --to static/js
 ```
 
 ```html
-<script src="/static/js/oc-data-table.js" defer></script>
+<script type="module" src="/static/js/oc-data-table.js"></script>
 ```
 
-Each file starts on its own. The page of the component tells whether it needs one. Icons: `npx omniaui webicons`, see [Webicons](./webicons.md).
+Each file starts on its own. They are modules, so `type="module"` is required. The page of the component tells whether it needs one. Icons: `npx omniaui webicons`, see [Webicons](./webicons.md).
+
+Some examples have a small `<script>` or an attribute such as `oninput` in their markup. The `Content-Security-Policy` of the server above blocks those. Put that code in a file in `static` and load it with a script tag.
 
 ## Source & further reading
 

@@ -98,6 +98,8 @@ npx -p @birdycom/omniaui omniaui add button -f blood
 npx -p @birdycom/omniaui -p @birdycom/omniaui-blocks omniaui add pricing -f blood
 ```
 
+A block with the same name as a component, such as `site-footer`, needs its own folder: add `--dir blocks` and call it as `my_app.blocks.site_footer()`.
+
 ```blood
 priv fn card(title: str, text: str, content: html.Html) -> html.Html {
     html"""
@@ -253,14 +255,16 @@ Blood does not tell the server the address of the visitor, so put a proxy such a
 Most components work with HTML and CSS alone. A few need a small script, such as the data table and the combobox.
 
 ```shell
-npx -p @birdycom/omniaui omniaui copy-js data-table combobox --to static/js
+npx -p @birdycom/omniaui omniaui copy-js data-table combobox --to static
 ```
 
 ```html
-<script src="/static/js/oc-data-table.js" defer></script>
+<script type="module" src="/static/oc-data-table.js"></script>
 ```
 
-Each file starts on its own. The page of the component tells whether it needs one.
+Each file starts on its own. They are modules, so `type="module"` is required. The page of the component tells whether it needs one.
+
+Some examples have a small `<script>` or an attribute such as `oninput` in their markup. The `Content-Security-Policy` of the server above blocks those. Put that code in a file in `static` and load it with a script tag.
 
 ## Source & further reading
 

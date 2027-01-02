@@ -88,13 +88,23 @@ async function copyFiles(root, files, targetDir, fw, flags, done) {
   return copied;
 }
 
+/** The Blood namespace of a target folder: the package plus the folders below the project, "blocks" -> shop.blocks. */
+function bloodNamespace(dir, pkg) {
+  const parts = path.relative(cwd, path.resolve(cwd, dir)).split(/[\\/]/).filter(Boolean).map((part) => part.replace(/-/g, "_"));
+  if (!parts.every((part) => /^[a-z_][a-z0-9_]*$/.test(part))) {
+    throw new Error(`"${dir}" cannot be a Blood namespace: use a folder in the project with lowercase letters, digits, _ or -`);
+  }
+  return [pkg, ...parts].join(".");
+}
+
 /** An HTML snippet into the target folder (no sub-folders). css: name.html; blade: name.blade.php (a view you can call as
  *  <x-oc.name />); blood: name.blood (a Blood function); vue/react: name.html, markup to use in your components. */
 async function copySnippet(entry, dir, fw, flags, pkgName) {
   const file = fw === "blade" ? `${entry.name}.blade.php` : fw === "blood" ? `${entry.name.replace(/-/g, "_")}.blood` : path.basename(entry.files[0]);
   const target = path.resolve(cwd, dir, file);
   const shown = posix(path.relative(cwd, target));
-  if (!flags.force && (await exists(target))) { console.log(`  skip    ${shown} (exists, use --force)`); return 0; }
+  const folderNs = fw === "blood" ? bloodNamespace(dir, pkgName || "my_app") : "";
+  if (!flags.force && (await exists(target))) { console.log(`  skip    ${shown} (exists, use --force${fw === "blood" ? ", or --dir for another folder" : ""})`); return 0; }
   if (!flags["dry-run"]) {
     await fs.mkdir(path.dirname(target), { recursive: true });
     const text = await fs.readFile(path.join(entry.root, entry.files[0]), "utf8");
@@ -102,7 +112,7 @@ async function copySnippet(entry, dir, fw, flags, pkgName) {
       const fnName = bloodFnName(entry.name.replace(/-/g, "_"));
       const ns = pkgName || "my_app";
       const body = htmlToBlood(text, { name: fnName, namespace: ns });
-      const header = `// OmniaUI ${entry.name}, experimental: checked with Blood ${BLOOD_VERSION}. Problems: https://github.com/Birdycom/OmniaUI/issues\nnamespace ${ns}.components\n\n`;
+      const header = `// OmniaUI ${entry.name}, experimental: checked with Blood ${BLOOD_VERSION}. Problems: https://github.com/Birdycom/OmniaUI/issues\nnamespace ${folderNs}\n\n`;
       await fs.writeFile(target, `${header}${body}\n`);
     } else {
       await fs.writeFile(target, fw === "blade" ? snippetToBlade(text) : text);
@@ -113,11 +123,10 @@ async function copySnippet(entry, dir, fw, flags, pkgName) {
 }
 
 /** The line a user pastes to use the npm package (or Blade tag) instead of copying code. */
-async function importLine(fw, root, entry, pkgName) {
+async function importLine(fw, root, entry, pkgName, dir) {
   if (fw === "blood") {
     const fnName = bloodFnName(entry.name.replace(/-/g, "_"));
-    const ns = pkgName || "my_app";
-    return `${ns}.components.${fnName}()`;
+    return `${bloodNamespace(dir, pkgName || "my_app")}.${fnName}()`;
   }
   if (entry.html) return `<!-- ${entry.name}: HTML with oc- classes, no ${fw} component; the markup is @birdycom/omniaui${entry.kind === "block" ? "-blocks/blocks" : "/snippets"}/${entry.name}.html -->`;
   if (fw === "vue") {
@@ -158,16 +167,16 @@ export async function cmdAdd(args, flags) {
       if (m) pkgName = m[1];
     } catch { /* default my_app */ }
   }
+  const dir = flags.dir || flags.to || (await defaultDir(fw, legacyKind));
 
   if (flags.import) {
-    for (const entry of selected) console.log(await importLine(fw, cat.root, entry, pkgName));
+    for (const entry of selected) console.log(await importLine(fw, cat.root, entry, pkgName, dir));
     if (fw === "vue" || fw === "react") {
       try { requireFromProject.resolve(`@birdycom/omniaui-${fw}/package.json`); } catch { console.log(`Package not installed in this project. Install it with: ${INSTALL_HINT[fw]}`); }
     }
     return;
   }
 
-  const dir = flags.dir || flags.to || (await defaultDir(fw, legacyKind));
   console.log(`${fw} → ${dir}${flags["dry-run"] ? " (dry run)" : ""}`);
   let total = 0;
   const done = new Set();

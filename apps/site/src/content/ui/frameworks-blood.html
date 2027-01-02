@@ -91,6 +91,7 @@ $flag
           <p class="desc">Or let the command write a file, such as <code>components/button.blood</code>. It installs nothing in your project: on macOS and Linux <code>npm install</code> makes symbolic links, and Blood does not build a package that has one.</p>
           <oc-code lang="shell">npx -p @birdycom/omniaui omniaui add button -f blood
 npx -p @birdycom/omniaui -p @birdycom/omniaui-blocks omniaui add pricing -f blood</oc-code>
+          <p class="desc">A block with the same name as a component, such as <code>site-footer</code>, needs its own folder: add <code>--dir blocks</code> and call it as <code>my_app.blocks.site_footer()</code>.</p>
           <oc-code lang="blood">priv fn card(title: str, text: str, content: html.Html) -&gt; html.Html {
     html"""
     &lt;section class="oc-card"&gt;
@@ -248,9 +249,10 @@ pub fn main() fails { std.sys.IoError, http.RouteConflict, ratelimit.Error } {
           <p class="oc-section-header__desc">Most components work with HTML and CSS alone. A few need a small script, such as the data table and the combobox.</p>
         </div>
         <div class="oc-section-content">
-          <oc-code lang="shell">npx -p @birdycom/omniaui omniaui copy-js data-table combobox --to static/js</oc-code>
-          <oc-code lang="html">&lt;script src="/static/js/oc-data-table.js" defer&gt;&lt;/script&gt;</oc-code>
-          <p class="desc">Each file starts on its own. The page of the component tells whether it needs one. </p>
+          <oc-code lang="shell">npx -p @birdycom/omniaui omniaui copy-js data-table combobox --to static</oc-code>
+          <oc-code lang="html">&lt;script type="module" src="/static/oc-data-table.js"&gt;&lt;/script&gt;</oc-code>
+          <p class="desc">Each file starts on its own. They are modules, so <code>type="module"</code> is required. The page of the component tells whether it needs one. </p>
+          <p class="desc">Some examples have a small <code>&lt;script&gt;</code> or an attribute such as <code>oninput</code> in their markup. The <code>Content-Security-Policy</code> of the server above blocks those. Put that code in a file in <code>static</code> and load it with a script tag.</p>
         </div>
       </section>
 

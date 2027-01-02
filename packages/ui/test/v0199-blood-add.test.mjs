@@ -85,3 +85,23 @@ test("blood: --import prints the call expression", async () => {
   const out = run(dir, "add", "button", "-f", "blood", "--import");
   assert.match(out, /shop\.components\.button\(\)/);
 });
+
+test("blood: the namespace follows the folder, the icons stay in the package", async () => {
+  const dir = await project({ "package.blood": 'name: "shop"\n' });
+  for (const [folder, ns] of [["components", "shop.components"], ["blocks", "shop.blocks"], ["src/ui-blocks", "shop.src.ui_blocks"]]) {
+    run(dir, "add", "date-field", "-f", "blood", "--dir", folder);
+    const text = await fs.readFile(path.join(dir, folder, "date_field.blood"), "utf8");
+    assert.ok(text.includes(`\nnamespace ${ns}\n`), ns);
+    assert.match(text, /\$\{shop\.icons\.webicon\(/);
+    assert.match(run(dir, "add", "date-field", "-f", "blood", "--dir", folder), /--dir for another folder/);
+  }
+  assert.match(run(dir, "add", "date-field", "-f", "blood", "--import", "--dir", "blocks"), /shop\.blocks\.date_field\(\)/);
+});
+
+test("blood: a folder that cannot be a namespace is refused before anything is written", async () => {
+  const dir = await project({ "package.blood": 'name: "shop"\n' });
+  for (const folder of [`../${path.basename(dir)}-x`, "My Blocks", "2col"]) {
+    assert.throws(() => run(dir, "add", "button", "-f", "blood", "--dir", folder), /cannot be a Blood namespace/);
+    assert.ok(!(await has(dir, path.join(folder, "button.blood"))), folder);
+  }
+});
